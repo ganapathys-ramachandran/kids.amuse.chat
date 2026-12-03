@@ -27,8 +27,11 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - No cookies, localStorage, sessionStorage, IndexedDB, fetch/XHR/beacons, or URL/history changes.
 - The **only** outbound request is a fixed visit-counter pixel:
   `https://amusechat.goatcounter.com/count?p=<fixed page path>` (no-JS, no cookie, `referrerpolicy="no-referrer"`,
-  nothing added to the URL). GoatCounter site `amusechat` should have every optional data field turned
-  off (referrer, user agent, screen size, country, region, language, sessions) so it keeps only a count.
+  nothing added to the URL). GoatCounter site `amusechat` (created 2026-12-03 under the user's existing account): the user
+  turned off referrer, user agent, screen size, country, region and language, and **kept sessions and
+  visitor counts** so it can count unique visitors. GoatCounter does that with a hash of IP + user agent
+  and a salt it rotates, held server-side; nothing is stored on the device and no ids go in the URL.
+  Don't add GoatCounter's `count.js` snippet: it is third-party JS and sends title, referrer and screen size.
 - The Ko-fi link (`https://ko-fi.com/ganapathy`) is the only other external URL, opened only on a tap.
 - The CSP enforces this: `default-src 'none'`, `img-src` allows only self, data: and the counter host.
 
