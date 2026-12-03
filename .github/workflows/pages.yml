@@ -28,7 +28,7 @@ jobs:
       - run: python -m unittest discover tests -v
         env:
           VERBOSE_BROWSER_TESTS: "1"
-      - run: node --test tests/
+      - run: node --test tests/app.test.js
 
   build:
     needs: test

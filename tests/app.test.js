@@ -1,4 +1,4 @@
-// Logic and conversation tests, including corner cases. Node built-ins only: node --test tests/
+// Logic and conversation tests, including corner cases. Node built-ins only: node --test tests/app.test.js
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");

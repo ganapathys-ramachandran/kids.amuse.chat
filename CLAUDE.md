@@ -39,7 +39,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   runs `tests/browser/index.html` in headless Chrome (no deps; `--virtual-time-budget`
   fast-forwards typing delays). Skipped locally without Chrome, required in CI. `CHROME=` overrides;
   `VERBOSE_BROWSER_TESTS=1` lists each in-browser test.
-- `node --test tests/`: game logic and conversation-graph corner cases.
+- `node --test tests/app.test.js`: game logic and conversation-graph corner cases.
 - `tests/browser/spy.js` wraps every storage/network/history API before the site loads; the last
   browser tests assert it recorded nothing after visiting every node and playing both games.
 - On 2026-12-03, 10 deliberately injected bugs (storage write, fetch, tracking image, double tap,
