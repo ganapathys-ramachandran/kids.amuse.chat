@@ -1,0 +1,640 @@
+// In-browser tests for the instrument. Run by tests/test_browser.py in headless Chrome (timers are
+// fast-forwarded), or open tests/browser/index.html in any browser to watch.
+(function () {
+  "use strict";
+  const L = window.AmuseLogic;
+  const app = window.AmuseMusic;
+  const fake = window.__fakeEngine;
+
+  const tests = [];
+  const test = (name, fn) => tests.push({ name, fn });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function assert(cond, msg) {
+    if (!cond) throw new Error(msg || "assertion failed");
+  }
+  function eq(a, b, msg) {
+    const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
+    if (x !== y) throw new Error(`${msg || "not equal"}: got ${x}, want ${y}`);
+  }
+  function near(a, b, eps, msg) {
+    if (!(Math.abs(a - b) <= eps)) throw new Error(`${msg || "not near"}: got ${a}, want ${b} ± ${eps}`);
+  }
+
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const keys = () => $$("#keyboard .key");
+
+  // Engine calls since a mark.
+  let mark = 0;
+  const since = () => fake.calls.slice(mark);
+  const callsOf = (fn) => since().filter((c) => c.fn === fn);
+  function fresh() {
+    app.reset();
+    mark = fake.calls.length;
+  }
+
+  function center(node) {
+    node.scrollIntoView({ block: "center" });
+    const r = node.getBoundingClientRect();
+    // Low on the key, so a white key isn't covered by a black one.
+    return { x: r.left + r.width / 2, y: r.top + r.height * (node.classList.contains("white") ? 0.85 : 0.5) };
+  }
+  function pointer(type, target, at, id = 1) {
+    const ev = new PointerEvent(type, {
+      bubbles: true, cancelable: true, composed: true, clientX: at.x, clientY: at.y,
+      pointerId: id, pointerType: "touch", isPrimary: id === 1, button: type === "pointermove" ? -1 : 0,
+    });
+    target.dispatchEvent(ev);
+    return ev;
+  }
+  function key(type, code, extra = {}) {
+    const ev = new KeyboardEvent(type, Object.assign({ code, bubbles: true, cancelable: true }, extra));
+    (extra.target || document).dispatchEvent(ev);
+    return ev;
+  }
+  const kb = () => $("#keyboard");
+
+  /* ---------- Building the instrument ---------- */
+
+  test("builds 17 keys, 4 pads with faders, 4 knobs and 8 beat dots", () => {
+    eq(keys().length, 17);
+    eq($$("#keyboard .key.black").length, 7);
+    eq($$("#drums .pad").length, 4);
+    eq($$("#drums .fader").length, 4);
+    eq($$("#knobs .knob").length, 4);
+    eq($$("#loop-beats .beat").length, 8);
+    eq($$("#loop-beats .beat.bar").length, 2);
+  });
+
+  test("keys show their note and computer key, and say both to screen readers", () => {
+    const k = keys();
+    eq($(".key-note", k[0]).textContent, "C");
+    eq($(".key-code", k[0]).textContent, "A");
+    eq($(".key-code", k[1]).textContent, "W");
+    eq($(".key-note", k[1]), null, "black keys show only the computer key");
+    eq(k[16].getAttribute("aria-label"), "E, computer key ;");
+    eq(k[3].getAttribute("aria-label"), "D♯ (black key), computer key E");
+  });
+
+  test("black keys sit on top of the white keys between them", () => {
+    const k = keys();
+    const c = k[0].getBoundingClientRect();
+    const cs = k[1].getBoundingClientRect();
+    const d = k[2].getBoundingClientRect();
+    assert(cs.left > c.left && cs.right < d.right, "C♯ between C and D");
+    near(cs.left + cs.width / 2, c.right, 3, "centred on the line");
+    assert(cs.height < c.height, "shorter than white keys");
+  });
+
+  test("nothing makes a sound (or an AudioContext) before the first tap", () => {
+    eq(app.engine, null);
+  });
+
+  /* ---------- Touch and mouse ---------- */
+
+  test("tap a key: note on when the finger lands, off when it lifts", () => {
+    fresh();
+    const k = keys()[4]; // E
+    pointer("pointerdown", kb(), center(k));
+    eq(app.engine, fake, "first tap starts the sound engine");
+    eq(callsOf("noteOn"), [{ fn: "noteOn", midi: 64, voice: "piano" }]);
+    assert(k.classList.contains("down"), "key looks pressed");
+    eq($("#now-playing").textContent.split(" ")[0], "E");
+    pointer("pointerup", kb(), center(k));
+    eq(callsOf("noteOff").length, 1);
+    assert(!k.classList.contains("down"));
+    eq(app.held(), 0);
+  });
+
+  test("first tap sends every knob and fader setting to the engine", () => {
+    const first = fake.calls.slice(0, 8).map((c) => c.fn + ":" + c.id);
+    for (const kn of L.KNOBS) assert(first.includes("setKnob:" + kn.id), kn.id);
+    for (const d of L.DRUMS) assert(first.includes("setDrumVolume:" + d.id), d.id);
+  });
+
+  test("two fingers play two notes at once (a chord)", () => {
+    fresh();
+    pointer("pointerdown", kb(), center(keys()[0]), 1);
+    pointer("pointerdown", kb(), center(keys()[4]), 2);
+    pointer("pointerdown", kb(), center(keys()[7]), 3);
+    eq(callsOf("noteOn").map((c) => c.midi), [60, 64, 67]);
+    eq(app.held(), 3);
+    pointer("pointerup", kb(), center(keys()[4]), 2);
+    eq(callsOf("noteOff").length, 1);
+    eq(app.held(), 2);
+    pointer("pointercancel", kb(), center(keys()[0]), 1);
+    pointer("pointerup", kb(), center(keys()[7]), 3);
+    eq(app.held(), 0);
+    eq($$("#keyboard .key.down").length, 0);
+  });
+
+  test("sliding a finger along the keys plays each one (glissando)", () => {
+    fresh();
+    pointer("pointerdown", kb(), center(keys()[0]));
+    pointer("pointermove", kb(), center(keys()[0])); // same key: nothing new
+    pointer("pointermove", kb(), center(keys()[2]));
+    pointer("pointermove", kb(), center(keys()[4]));
+    eq(callsOf("noteOn").map((c) => c.midi), [60, 62, 64]);
+    eq(callsOf("noteOff").length, 2);
+    eq($$("#keyboard .key.down").length, 1);
+    pointer("pointerup", kb(), center(keys()[4]));
+    eq(app.held(), 0);
+  });
+
+  test("sliding off the keyboard lets go of the note", () => {
+    fresh();
+    pointer("pointerdown", kb(), center(keys()[2]));
+    const r = kb().getBoundingClientRect();
+    pointer("pointermove", kb(), { x: r.left + 10, y: r.bottom + 40 });
+    eq(callsOf("noteOff").length, 1);
+    eq(app.held(), 0);
+  });
+
+  test("the keyboard and pads don't scroll or zoom the page while playing", () => {
+    eq(getComputedStyle(kb()).touchAction, "none");
+    eq(getComputedStyle($("#pad-kick")).touchAction, "none");
+    assert(pointer("pointerdown", kb(), center(keys()[0])).defaultPrevented, "pointerdown prevented");
+    pointer("pointerup", kb(), center(keys()[0]));
+  });
+
+  test("Enter or Space on a focused key (a click with no pointer) plays a short note", async () => {
+    fresh();
+    keys()[9].click();
+    eq(callsOf("noteOn").map((c) => c.midi), [69]);
+    await sleep(400);
+    eq(callsOf("noteOff").length, 1);
+    eq(app.held(), 0);
+  });
+
+  /* ---------- Computer keyboard ---------- */
+
+  test("A plays middle C; holding it doesn't repeat; letting go stops it", () => {
+    fresh();
+    const down = key("keydown", "KeyA");
+    assert(down.defaultPrevented, "piano keys don't type or scroll");
+    key("keydown", "KeyA", { repeat: true });
+    key("keydown", "KeyA", { repeat: true });
+    eq(callsOf("noteOn").map((c) => c.midi), [60]);
+    key("keyup", "KeyA");
+    eq(callsOf("noteOff").length, 1);
+  });
+
+  test("the whole home row and the row above play a chromatic scale", () => {
+    fresh();
+    for (const code of L.PIANO_CODES) {
+      key("keydown", code);
+      key("keyup", code);
+    }
+    eq(callsOf("noteOn").map((c) => c.midi), Array.from({ length: 17 }, (_, i) => 60 + i));
+    eq(app.held(), 0);
+  });
+
+  test("shortcuts with Ctrl, Cmd or Alt and other keys are left alone", () => {
+    fresh();
+    for (const extra of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }]) {
+      assert(!key("keydown", "KeyA", extra).defaultPrevented, JSON.stringify(extra));
+    }
+    assert(!key("keydown", "KeyQ").defaultPrevented);
+    assert(!key("keydown", "Tab").defaultPrevented, "Tab still moves focus");
+    eq(callsOf("noteOn").length, 0);
+  });
+
+  test("Z and X change octave, stop at the ends, and the buttons agree", () => {
+    fresh();
+    key("keydown", "KeyX");
+    eq($("#octave-label").textContent, "high");
+    key("keydown", "KeyA");
+    key("keyup", "KeyA");
+    eq(callsOf("noteOn")[0].midi, 72);
+    key("keydown", "KeyX");
+    eq(app.state.octave, L.OCTAVE_MAX);
+    assert($("#octave-up").disabled, "+ disabled at the top");
+    for (let i = 0; i < 6; i++) $("#octave-down").click();
+    eq(app.state.octave, L.OCTAVE_MIN);
+    eq($("#octave-label").textContent, "deep");
+    assert($("#octave-down").disabled && !$("#octave-up").disabled);
+    eq(keys()[0].getAttribute("aria-label"), "C, computer key A");
+  });
+
+  test("changing octave while holding a key lets go of it cleanly", () => {
+    fresh();
+    key("keydown", "KeyD");
+    key("keydown", "KeyX");
+    eq(callsOf("noteOff").length, 1);
+    eq(app.held(), 0);
+    key("keyup", "KeyD"); // nothing left to release
+    eq(callsOf("noteOff").length, 1);
+  });
+
+  test("piano/synth switch changes the voice and shows which is on", () => {
+    fresh();
+    $("#voice-synth").click();
+    eq($("#voice-synth").getAttribute("aria-pressed"), "true");
+    eq($("#voice-piano").getAttribute("aria-pressed"), "false");
+    key("keydown", "KeyF");
+    key("keyup", "KeyF");
+    eq(callsOf("noteOn")[0], { fn: "noteOn", midi: 65, voice: "synth" });
+    $("#voice-piano").click();
+    eq(app.state.voice, "piano");
+  });
+
+  test("switching away from the page lets go of every held note", () => {
+    fresh();
+    key("keydown", "KeyA");
+    pointer("pointerdown", kb(), center(keys()[7]), 5);
+    eq(app.held(), 2);
+    window.dispatchEvent(new Event("blur"));
+    eq(app.held(), 0);
+    eq(callsOf("noteOff").length, 2);
+  });
+
+  /* ---------- Drums ---------- */
+
+  test("drum pads play on tap, on Enter, and on keys 1 to 4", () => {
+    fresh();
+    pointer("pointerdown", $("#pad-kick"), center($("#pad-kick")));
+    $("#pad-snare").click(); // keyboard activation
+    key("keydown", "Digit3");
+    key("keydown", "Digit4");
+    eq(callsOf("drum").map((c) => c.id), ["kick", "snare", "hat", "clap"]);
+    assert($("#pad-clap").classList.contains("hit"), "pad flashes");
+  });
+
+  /* ---------- Sliders ---------- */
+
+  test("faders are sliders: arrows, Page keys, Home and End, with spoken values", () => {
+    fresh();
+    const f = $("#fader-snare");
+    eq(f.getAttribute("role"), "slider");
+    eq(f.getAttribute("aria-label"), "Snare volume");
+    eq(f.tabIndex, 0);
+    eq(f.getAttribute("aria-valuenow"), "80");
+    key("keydown", "", { key: "ArrowRight", target: f });
+    eq(f.getAttribute("aria-valuenow"), "85");
+    key("keydown", "", { key: "PageDown", target: f });
+    eq(f.getAttribute("aria-valuenow"), "65");
+    key("keydown", "", { key: "Home", target: f });
+    eq(f.getAttribute("aria-valuetext"), "silent");
+    key("keydown", "", { key: "ArrowDown", target: f });
+    eq(f.getAttribute("aria-valuenow"), "0", "can't go below 0");
+    key("keydown", "", { key: "End", target: f });
+    eq(f.getAttribute("aria-valuenow"), "100");
+    eq(callsOf("setDrumVolume").map((c) => c.value), [85, 65, 0, 100]);
+    eq(app.state.faders.snare, 100);
+  });
+
+  test("dragging a fader follows the finger", () => {
+    fresh();
+    const f = $("#fader-hat");
+    f.scrollIntoView({ block: "center" });
+    const r = f.getBoundingClientRect();
+    const y = r.top + r.height / 2;
+    pointer("pointerdown", f, { x: r.left + r.width * 0.25, y });
+    eq(f.getAttribute("aria-valuenow"), "25");
+    pointer("pointermove", f, { x: r.left - 50, y });
+    eq(f.getAttribute("aria-valuenow"), "0");
+    pointer("pointermove", f, { x: r.right + 50, y });
+    pointer("pointerup", f, { x: r.right + 50, y });
+    eq(f.getAttribute("aria-valuenow"), "100");
+    pointer("pointermove", f, { x: r.left, y });
+    eq(f.getAttribute("aria-valuenow"), "100", "stops following after the finger lifts");
+  });
+
+  test("knobs: arrow keys turn them, the word changes, and the engine hears it", () => {
+    fresh();
+    const k = $("#knob-brightness");
+    eq(k.getAttribute("aria-valuenow"), "70");
+    eq(k.getAttribute("aria-valuetext"), "70 of 100, sparkly");
+    key("keydown", "", { key: "Home", target: k });
+    eq(k.getAttribute("aria-valuetext"), "0 of 100, muffled");
+    eq($(".knob-word", k.parentNode).textContent, "muffled");
+    key("keydown", "", { key: "PageUp", target: k });
+    key("keydown", "", { key: "PageUp", target: k });
+    key("keydown", "", { key: "PageUp", target: k });
+    eq($(".knob-word", k.parentNode).textContent, "mellow");
+    eq(callsOf("setKnob").map((c) => [c.id, c.value]), [["brightness", 0], ["brightness", 20], ["brightness", 40], ["brightness", 60]]);
+  });
+
+  test("arrow keys on a knob don't also play or scroll", () => {
+    fresh();
+    const k = $("#knob-echo");
+    const ev = key("keydown", "", { key: "ArrowUp", target: k });
+    assert(ev.defaultPrevented, "page doesn't scroll");
+    eq(callsOf("noteOn").length + callsOf("drum").length, 0);
+  });
+
+  test("dragging a knob upward turns it up, downward turns it down", () => {
+    fresh();
+    const k = $("#knob-wobble");
+    const c = center(k);
+    pointer("pointerdown", k, c);
+    pointer("pointermove", k, { x: c.x, y: c.y - 75 });
+    eq(k.getAttribute("aria-valuenow"), "50");
+    pointer("pointermove", k, { x: c.x, y: c.y + 500 });
+    eq(k.getAttribute("aria-valuenow"), "0");
+    pointer("pointerup", k, c);
+    eq(document.activeElement, k, "focus follows the knob being turned");
+    key("keydown", "", { key: "End", target: k });
+    key("keydown", "", { key: "Home", target: k });
+  });
+
+  /* ---------- Loop recorder ---------- */
+
+  const loopLen = () => app.loop.len;
+
+  test("loop starts empty: only Record works, and it says so", () => {
+    fresh();
+    assert(!$("#loop-record").disabled);
+    assert($("#loop-play").disabled && $("#loop-stop").disabled && $("#loop-clear").disabled);
+    eq($("#loop-status").textContent, "Empty loop. Tap Record, then play something!");
+    eq($("#loop-status").getAttribute("role"), "status");
+    $("#loop-play").click();
+    eq(app.loop.startedAt, null, "Play does nothing on an empty loop");
+  });
+
+  test("record a beat and a note; they come back round at the same spot in the loop", async () => {
+    fresh();
+    $("#loop-record").click();
+    eq($("#loop-record").getAttribute("aria-pressed"), "true");
+    assert(app.loop.startedAt !== null, "recording starts the loop");
+    const start = app.loop.startedAt;
+    await sleep(700);
+    key("keydown", "Digit1");
+    await sleep(600);
+    key("keydown", "KeyG");
+    await sleep(400);
+    key("keyup", "KeyG");
+    eq(app.loop.events.length, 2);
+    eq($("#loop-status").textContent, "Recording… 2 sounds so far. Tap Record again to stop.");
+    $("#loop-record").click();
+    eq($("#loop-record").getAttribute("aria-pressed"), "false");
+    const [kick, note] = app.loop.events;
+    eq([kick.type, kick.drum, note.type, note.midi, note.voice], ["drum", "kick", "note", 67, "piano"]);
+    near(note.dur, 0.4, 0.06, "note length from key down to key up");
+    const step = L.stepSeconds();
+    near(kick.at / step, Math.round(kick.at / step), 1e-6, "tidy timing snaps to a 16th");
+    mark = fake.calls.length;
+    await sleep(loopLen() * 1000 + 200);
+    const drums = callsOf("drum");
+    const notes = callsOf("playNote");
+    eq(drums.length, 1, "kick replayed once in the next pass");
+    eq(notes.length, 1, "note replayed once in the next pass");
+    near(drums[0].when, start + loopLen() + kick.at, 1e-6, "kick time");
+    near(notes[0].when, start + loopLen() + note.at, 1e-6, "note time");
+    eq([notes[0].midi, notes[0].voice], [67, "piano"]);
+    near(notes[0].dur, note.dur, 1e-9);
+    eq(callsOf("click").length, 0, "no metronome once recording stops");
+    assert($("#loop-status").textContent.startsWith("Looping 2 sounds"), $("#loop-status").textContent);
+  });
+
+  test("while looping, Stop is on, Play is off, and the beat dots move", () => {
+    assert(!$("#loop-stop").disabled && $("#loop-play").disabled && !$("#loop-clear").disabled);
+    eq($$("#loop-beats .beat.on").length, 1);
+  });
+
+  test("Stop stops; Play starts again from the top; Clear empties the loop", async () => {
+    $("#loop-stop").click();
+    eq(app.loop.startedAt, null);
+    eq($$("#loop-beats .beat.on").length, 0);
+    eq($("#loop-status").textContent, "Stopped. 2 sounds ready to play.");
+    mark = fake.calls.length;
+    await sleep(loopLen() * 1000);
+    eq(callsOf("drum").length + callsOf("playNote").length, 0, "silence after Stop");
+    $("#loop-play").click();
+    assert(app.loop.startedAt !== null);
+    await sleep(loopLen() * 1000 + 100);
+    eq(callsOf("drum").length, 1, "plays the first pass too, since nothing was played by hand");
+    $("#loop-clear").click();
+    eq(app.loop.events.length, 0);
+    eq(app.loop.startedAt, null);
+    assert($("#loop-play").disabled && $("#loop-clear").disabled);
+  });
+
+  test("the metronome clicks on every beat while recording, louder on beat 1 of each bar", async () => {
+    fresh();
+    $("#loop-record").click();
+    await sleep(loopLen() * 1000 + 50);
+    const clicks = callsOf("click");
+    assert(clicks.length >= 8 && clicks.length <= 10, "about 8 clicks per loop, got " + clicks.length);
+    eq(clicks.slice(0, 8).map((c) => c.accent), [true, false, false, false, true, false, false, false]);
+    near(clicks[1].when - clicks[0].when, L.beatSeconds(), 1e-6);
+    $("#loop-stop").click();
+    eq(app.state.recording, false, "Stop also stops recording");
+  });
+
+  test("tidy timing can be turned off to keep exact timing", async () => {
+    fresh();
+    $("#loop-tidy").click();
+    eq($("#loop-tidy").getAttribute("aria-pressed"), "false");
+    $("#loop-record").click();
+    await sleep(333);
+    key("keydown", "Digit2");
+    const at = app.loop.events[0].at;
+    const step = L.stepSeconds();
+    assert(Math.abs(at / step - Math.round(at / step)) > 1e-3, "not snapped: " + at);
+    $("#loop-clear").click();
+  });
+
+  test("a note held when recording stops still gets a length", async () => {
+    fresh();
+    $("#loop-record").click();
+    key("keydown", "KeyH");
+    $("#loop-record").click();
+    await sleep(200);
+    key("keyup", "KeyH");
+    near(app.loop.events[0].dur, 0.2, 0.06);
+    $("#loop-clear").click();
+  });
+
+  test("a full loop says so and won't record more", () => {
+    fresh();
+    for (let i = 0; i < L.LOOP.maxEvents; i++) app.loop.events.push({ type: "drum", drum: "hat", at: 0, bornPass: -1 });
+    $("#loop-record").click();
+    eq(app.state.recording, false);
+    assert($("#loop-status").textContent.startsWith("Loop is full"), $("#loop-status").textContent);
+    $("#loop-clear").click();
+    eq(app.loop.events.length, 0);
+  });
+
+  test("notes played by hand while not recording aren't added to the loop", () => {
+    fresh();
+    key("keydown", "KeyA");
+    key("keyup", "KeyA");
+    key("keydown", "Digit1");
+    eq(app.loop.events.length, 0);
+  });
+
+  /* ---------- Accessibility ---------- */
+
+  test("every button and slider has a name, and sliders say their value", () => {
+    for (const b of $$("button")) assert((b.getAttribute("aria-label") || b.textContent).trim(), "unnamed button");
+    for (const s of $$("[role=slider]")) {
+      assert(s.getAttribute("aria-label"), "unnamed slider");
+      for (const a of ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext"]) assert(s.hasAttribute(a), a);
+      eq(s.tabIndex, 0);
+    }
+  });
+
+  test("keys and pads are real buttons, reachable with Tab", () => {
+    for (const b of $$("#keyboard .key, #drums .pad")) {
+      eq(b.tagName, "BUTTON");
+      eq(b.type, "button");
+      assert(b.tabIndex >= 0);
+    }
+  });
+
+  /* ---------- The real sound engine, rendered silently ---------- */
+
+  async function render(seconds, play) {
+    const sr = 44100;
+    const ctx = new OfflineAudioContext(1, Math.ceil(sr * seconds), sr);
+    const engine = window.AmuseSound.createEngine(ctx);
+    play(engine);
+    // Rendering runs on the audio thread, outside Chrome's fast-forwarded clock. Wait in 1 ms steps so
+    // the virtual clock creeps instead of jumping to the end of the budget while the audio renders.
+    let buf = null;
+    let failed = null;
+    ctx.startRendering().then((b) => (buf = b), (e) => (failed = e));
+    for (let i = 0; !buf && !failed && i < 200000; i++) await sleep(1);
+    if (failed) throw failed;
+    assert(buf, "rendering timed out");
+    const data = buf.getChannelData(0);
+    const slice = (a, b) => data.subarray(Math.floor(a * sr), Math.floor(b * sr));
+    const peak = (d) => d.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    const finite = data.every(Number.isFinite);
+    return { data, slice, peak, finite, engine };
+  }
+
+  for (const d of L.DRUMS) {
+    test(`real engine: the ${d.name.toLowerCase()} makes a short sound`, async () => {
+      const r = await render(1, (e) => e.drum(d.id, 0));
+      assert(r.finite, "no NaN");
+      assert(r.peak(r.slice(0, 0.3)) > 0.05, "audible");
+      assert(r.peak(r.slice(0.6, 1)) < 0.002, "and then quiet");
+    });
+  }
+
+  test("real engine: a piano note rings, then fades away after release", async () => {
+    const r = await render(2, (e) => {
+      e.setKnob("fade", 0);
+      e.playNote(60, "piano", 0, 0.5);
+    });
+    assert(r.finite);
+    assert(r.peak(r.slice(0.05, 0.45)) > 0.05, "audible while held");
+    assert(r.peak(r.slice(1.2, 2)) < 0.002, "silent after letting go");
+  });
+
+  test("real engine: a long fade keeps ringing after release", async () => {
+    const r = await render(2, (e) => {
+      e.setKnob("fade", 100);
+      e.playNote(60, "synth", 0, 0.3);
+    });
+    assert(r.peak(r.slice(0.8, 1)) > 0.01, "still ringing");
+  });
+
+  test("real engine: everything at once, all knobs up, never clips or breaks", async () => {
+    const r = await render(3, (e) => {
+      for (const k of L.KNOBS) e.setKnob(k.id, 100);
+      for (const d of L.DRUMS) e.setDrumVolume(d.id, 100);
+      for (let i = 0; i < 17; i++) e.playNote(48 + i, i % 2 ? "synth" : "piano", 0.01 * i, 1);
+      for (let t = 0; t < 2; t += 0.125) for (const d of L.DRUMS) e.drum(d.id, t);
+      e.click(true, 0);
+    });
+    assert(r.finite, "no NaN or Infinity");
+    assert(r.peak(r.data) <= 1.0, "peak " + r.peak(r.data));
+  });
+
+  test("real engine: echo fades out on its own", async () => {
+    const r = await render(6, (e) => {
+      e.setKnob("echo", 100);
+      e.setKnob("fade", 0);
+      e.playNote(72, "synth", 0, 0.1);
+    });
+    assert(r.peak(r.slice(0.4, 0.6)) > 0.005, "echoes are heard");
+    assert(r.peak(r.slice(5, 6)) < 0.01, "and die away");
+  });
+
+  test("real engine: the safety curve is straight for normal levels and never passes full scale", () => {
+    const c = window.AmuseSound.softClipCurve(2049);
+    const at = (x) => c[Math.round(((x / 2 + 1) / 2) * (c.length - 1))];
+    near(at(0), 0, 1e-6);
+    near(at(0.5), 0.5, 1e-3, "untouched below the knee");
+    near(at(-0.5), -0.5, 1e-3);
+    assert(c.every((v) => Math.abs(v) <= 0.95), "never reaches full scale");
+    for (let i = 1; i < c.length; i++) assert(c[i] >= c[i - 1], "always rising");
+  });
+
+  test("real engine: silent when the drum fader is at 0", async () => {
+    const r = await render(0.5, (e) => {
+      e.setDrumVolume("kick", 0);
+      e.drum("kick", 0.1);
+    });
+    assert(r.peak(r.data) < 1e-4, "peak " + r.peak(r.data));
+  });
+
+  test("real engine: holding many keys steals the oldest note, never more than the limit", async () => {
+    await render(0.2, (e) => {
+      for (let i = 0; i < 30; i++) e.noteOn(50 + i, "piano");
+      eq(e.liveCount(), window.AmuseSound.MAX_VOICES);
+      e.allOff();
+      eq(e.liveCount(), 0);
+    });
+  });
+
+  test("real engine: unknown drums and junk knob values are ignored safely", async () => {
+    const r = await render(0.3, (e) => {
+      e.drum("cowbell", 0);
+      e.setKnob("brightness", "loud");
+      e.setDrumVolume("triangle", 50);
+      e.playNote(60, "kazoo", 0, 0.1); // unknown voice falls back to piano
+    });
+    assert(r.finite);
+  });
+
+  /* ---------- Privacy: run last, after everything has been played ---------- */
+
+  test("PRIVACY: nothing was stored, sent, loaded, recorded or put in the address bar", async () => {
+    app.reset();
+    const spy = window.__spy;
+    eq(spy.calls.slice(), [], "storage, network or microphone APIs were used");
+    eq(spy.errors, [], "page errors");
+    eq(location.href, spy.start.href, "URL changed");
+    eq(history.length, spy.start.historyLength, "history changed");
+    const resources = performance.getEntriesByType("resource").map((r) => r.name);
+    for (const url of resources) assert(url.startsWith("file:") || url.startsWith(location.origin), "loaded " + url);
+  });
+
+  test("PRIVACY: storage is empty and there is no way to type anything", async () => {
+    window.__spy.pause();
+    eq(window.__spy.calls.length, window.__spy.paused, "no storage use before this check");
+    eq(document.cookie, "", "cookies");
+    eq(localStorage.length, 0, "localStorage");
+    eq(sessionStorage.length, 0, "sessionStorage");
+    if (indexedDB.databases) {
+      const dbs = await Promise.race([indexedDB.databases(), sleep(1000).then(() => null)]);
+      if (dbs) eq(dbs.length, 0, "IndexedDB");
+    }
+    eq($$("input, textarea, select, form, iframe, audio, video, [contenteditable]").length, 0, "places to type or media");
+  });
+
+  /* ---------- Runner ---------- */
+
+  async function runAll() {
+    const out = document.getElementById("results");
+    const results = [];
+    for (const t of tests) {
+      const started = Date.now();
+      try {
+        await t.fn();
+        results.push({ name: t.name, ok: true, ms: Date.now() - started });
+      } catch (e) {
+        results.push({ name: t.name, ok: false, error: String((e && e.message) || e) });
+      }
+      out.textContent = JSON.stringify(results, null, 1);
+    }
+    out.dataset.status = results.every((r) => r.ok) ? "pass" : "fail";
+  }
+
+  runAll();
+})();

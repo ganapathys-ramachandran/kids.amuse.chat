@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>music.amuse.chat browser tests</title>
+  <link rel="stylesheet" href="../../site/styles.css">
+</head>
+<body>
+  <!-- Same elements the real page gives the scripts. -->
+  <div class="seg">
+    <button type="button" id="voice-piano" aria-pressed="true">Piano</button>
+    <button type="button" id="voice-synth" aria-pressed="false">Synth</button>
+  </div>
+  <button type="button" id="octave-down">−</button>
+  <span id="octave-label">middle</span>
+  <button type="button" id="octave-up">+</button>
+  <div class="keyboard" id="keyboard" role="group" aria-label="Piano keys"></div>
+  <p id="now-playing"></p>
+  <div class="drums" id="drums"></div>
+  <div class="knobs" id="knobs"></div>
+  <div id="loop-beats"></div>
+  <button type="button" id="loop-tidy" aria-pressed="true">Tidy timing</button>
+  <p id="loop-status" role="status"></p>
+  <button type="button" id="loop-record" aria-pressed="false">Record</button>
+  <button type="button" id="loop-play" disabled>Play</button>
+  <button type="button" id="loop-stop" disabled>Stop</button>
+  <button type="button" id="loop-clear" disabled>Clear</button>
+
+  <pre id="results" data-status="running">[]</pre>
+
+  <script src="spy.js"></script>
+  <script src="../../site/js/logic.js"></script>
+  <script src="../../site/js/sound.js"></script>
+  <script src="fake-engine.js"></script>
+  <script src="../../site/js/app.js"></script>
+  <script src="dom-tests.js"></script>
+</body>
+</html>
