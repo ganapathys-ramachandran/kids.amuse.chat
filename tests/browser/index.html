@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>study.amuse.chat browser tests</title>
+  <link rel="stylesheet" href="../../site/styles.css">
+</head>
+<body>
+  <!-- Same elements the real page gives the scripts. -->
+  <button type="button" id="start-over">Start over</button>
+  <section id="log" role="log" aria-live="polite" aria-label="Chat with Idly"></section>
+  <nav aria-label="Your replies"><div id="replies"></div></nav>
+
+  <pre id="results" data-status="running">[]</pre>
+
+  <script src="spy.js"></script>
+  <script src="../../site/js/logic.js"></script>
+  <script src="../../site/js/flow.js"></script>
+  <script src="../../site/js/games.js"></script>
+  <script src="../../site/js/chat.js"></script>
+  <script src="dom-tests.js"></script>
+</body>
+</html>
