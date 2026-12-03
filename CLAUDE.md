@@ -3,6 +3,14 @@
 Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
 
+## Site layout (decided 2026-12-03: room for future subjects)
+- `site/index.html`: "Pick a lesson" page, no JavaScript. Lesson 1 = AI (live); Maths, Science,
+  Coding are "coming soon" cards (not links). Each lesson gets its own folder, e.g. `site/maths/`.
+- `site/ai/index.html`: the AI chat (Lesson 1). Shared `styles.css` and `js/` stay at the site root;
+  when a second lesson arrives, give it its own flow file rather than growing `flow.js`.
+- New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
+  (`/study` for the lessons page, `/study/ai` for the AI chat).
+
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.
 - IDLY = **Intelligence, Data, Learning & You**. The menu is those four letters, 3 lessons each:
@@ -18,7 +26,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - Nothing about a child is stored or sent. There is nowhere to type: no inputs, forms or uploads.
 - No cookies, localStorage, sessionStorage, IndexedDB, fetch/XHR/beacons, or URL/history changes.
 - The **only** outbound request is a fixed visit-counter pixel:
-  `https://amusechat.goatcounter.com/count?p=/study` (no-JS, no cookie, `referrerpolicy="no-referrer"`,
+  `https://amusechat.goatcounter.com/count?p=<fixed page path>` (no-JS, no cookie, `referrerpolicy="no-referrer"`,
   nothing added to the URL). GoatCounter site `amusechat` should have every optional data field turned
   off (referrer, user agent, screen size, country, region, language, sessions) so it keeps only a count.
 - The Ko-fi link (`https://ko-fi.com/ganapathy`) is the only other external URL, opened only on a tap.

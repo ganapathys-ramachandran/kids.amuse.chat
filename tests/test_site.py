@@ -1,9 +1,11 @@
 """Static checks for study.amuse.chat. Stdlib only: python3 -m unittest discover tests
 
-Two groups:
-- SiteTests: structure, links, CSP, script loading.
-- PrivacyTests: nothing about a child can be typed, stored or sent. The only request that leaves
-  the site is one fixed visit-counter pixel (plus the Ko-fi link a grown-up may click).
+The site is a lessons page (site/index.html, no JavaScript) plus one folder per lesson.
+Lesson 1 is the AI chat (site/ai/index.html). Groups:
+- HubTests: the lessons page links only to lessons that exist; "coming soon" ones aren't links.
+- SiteTests: the AI chat's structure, links, CSP, script loading.
+- PrivacyTests: on every page, nothing about a child can be typed, stored or sent. The only request
+  that leaves the site is one fixed visit-counter pixel per page (plus the Ko-fi link).
 """
 
 import re
@@ -16,8 +18,11 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 KOFI = "https://ko-fi.com/ganapathy"
 DOMAIN = "study.amuse.chat"
 COUNTER_HOST = "amusechat.goatcounter.com"
-COUNTER_URL = f"https://{COUNTER_HOST}/count?p=/study"
-ALLOWED_EXTERNAL = {KOFI, COUNTER_URL}
+# Every page and the fixed path its counter pixel reports. Add new lessons here.
+PAGES = {"index.html": "/study", "ai/index.html": "/study/ai"}
+CHAT = "ai/index.html"
+COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
+ALLOWED_EXTERNAL = {KOFI} | COUNTER_URLS
 
 
 class Collector(HTMLParser):
@@ -59,10 +64,21 @@ def js_code_only(src):
     return re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`', '""', code)
 
 
-def parse_page():
+def parse_page(rel=CHAT):
     page = Collector()
-    page.feed(read(SITE / "index.html"))
+    page.feed(read(SITE / rel))
     return page
+
+
+def local_target(page_rel, href):
+    """The file a relative link from page_rel points at (a folder means its index.html)."""
+    target = (SITE / page_rel).parent / href.split("#")[0]
+    return target / "index.html" if href.endswith("/") or target.is_dir() else target
+
+
+def pages():
+    """Every .html page in site/, as paths relative to site/."""
+    return sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
 
 
 def csp_directives(page):
@@ -75,9 +91,42 @@ def csp_directives(page):
     return out
 
 
+class HubTests(unittest.TestCase):
+    def setUp(self):
+        self.page = parse_page("index.html")
+
+    def test_every_page_is_known(self):
+        self.assertEqual(pages(), sorted(PAGES), "add new pages to PAGES (and give them a counter path)")
+
+    def test_lesson_1_is_ai(self):
+        lessons = [a for a in self.page.links if "lesson" in a.get("class", "").split()]
+        self.assertEqual([a["href"] for a in lessons], ["ai/"])
+        self.assertIn("Lesson 1", read(SITE / "index.html"))
+
+    def test_internal_links_reach_real_pages(self):
+        for a in self.page.links:
+            href = a["href"]
+            if not href.startswith(("https://", "#")):
+                self.assertTrue(local_target("index.html", href).is_file(), f"broken link {href}")
+
+    def test_coming_soon_lessons_are_not_links(self):
+        html = read(SITE / "index.html")
+        soon = re.findall(r'<(\w+) class="lesson soon"', html)
+        self.assertGreaterEqual(len(soon), 1)
+        self.assertTrue(all(tag != "a" for tag in soon))
+
+    def test_lessons_page_has_no_javascript(self):
+        self.assertEqual(self.page.scripts, [])
+        self.assertNotIn("script-src", csp_directives(self.page))
+
+    def test_chat_links_back_to_lessons(self):
+        chat = parse_page(CHAT)
+        self.assertIn("../", [a.get("href") for a in chat.links])
+
+
 class SiteTests(unittest.TestCase):
     def setUp(self):
-        self.html = read(SITE / "index.html")
+        self.html = read(SITE / CHAT)
         self.page = parse_page()
 
     def test_cname_is_the_domain(self):
@@ -92,22 +141,34 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_links_are_https_and_safe(self):
-        for a in self.page.links:
-            href = a.get("href", "")
-            if href.startswith("#"):
-                self.assertIn(href[1:], self.page.ids, f"broken anchor {href}")
-                continue
-            self.assertTrue(href.startswith("https://"), f"non-HTTPS link {href}")
-            self.assertEqual(a.get("target"), "_blank", href)
-            self.assertEqual(a.get("rel"), "noopener noreferrer", href)
+        for rel in PAGES:
+            page = parse_page(rel)
+            for a in page.links:
+                href = a.get("href", "")
+                if href.startswith("#"):
+                    self.assertIn(href[1:], page.ids, f"{rel}: broken anchor {href}")
+                    continue
+                if not re.match(r"^[a-z][a-z0-9+.-]*:|^//", href):
+                    self.assertTrue(local_target(rel, href).is_file(), f"{rel}: broken link {href}")
+                    continue
+                self.assertTrue(href.startswith("https://"), f"{rel}: non-HTTPS link {href}")
+                self.assertEqual(a.get("target"), "_blank", href)
+                self.assertEqual(a.get("rel"), "noopener noreferrer", href)
 
     def test_kofi_link_matches_blog_everywhere(self):
-        self.assertIn(KOFI, [a.get("href") for a in self.page.links])
-        for src in [self.html] + [read(p) for p in js_files()]:
+        for rel in PAGES:
+            self.assertIn(KOFI, [a.get("href") for a in parse_page(rel).links], rel)
+        for src in [read(SITE / rel) for rel in PAGES] + [read(p) for p in js_files()]:
             for url in re.findall(r"https?://(?:www\.)?ko-fi\.com/[\w-]+", src):
                 self.assertEqual(url, KOFI)
 
     def test_strict_csp(self):
+        for rel in PAGES:
+            d = csp_directives(parse_page(rel))
+            self.assertEqual(d.get("default-src"), ["'none'"], rel)
+            self.assertEqual(d.get("style-src"), ["'self'"], rel)
+            self.assertEqual(d.get("base-uri"), ["'none'"], rel)
+            self.assertEqual(d.get("form-action"), ["'none'"], rel)
         d = csp_directives(self.page)
         self.assertEqual(d.get("default-src"), ["'none'"])
         self.assertEqual(d.get("script-src"), ["'self'"])
@@ -125,20 +186,29 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(src, "inline <script> not allowed")
             self.assertNotRegex(src, r"^(https?:)?//", f"remote script {src}")
             self.assertIn("defer", s, f"{src} should be deferred")
-            self.assertTrue((SITE / src).is_file(), src)
+            self.assertTrue(local_target(CHAT, src).is_file(), src)
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["js/logic.js", "js/flow.js", "js/games.js", "js/chat.js"])
+        self.assertEqual(order, ["../js/logic.js", "../js/flow.js", "../js/games.js", "../js/chat.js"])
 
     def test_every_script_file_is_loaded(self):
         loaded = {s.get("src") for s in self.page.scripts}
         for p in js_files():
-            self.assertIn(f"js/{p.name}", loaded)
+            self.assertIn(f"../js/{p.name}", loaded)
+
+    def test_stylesheet_resolves_on_every_page(self):
+        for rel in PAGES:
+            sheets = [a["href"] for t, a in parse_page(rel).tags if t == "link" and a.get("rel") == "stylesheet"]
+            self.assertEqual(len(sheets), 1, rel)
+            self.assertEqual(local_target(rel, sheets[0]).resolve(), (SITE / "styles.css").resolve(), rel)
 
     def test_no_inline_styles_or_handlers(self):
-        self.assertNotRegex(self.html, r"\sstyle=")
-        self.assertNotRegex(self.html, r"\son[a-z]+=")
+        for rel in PAGES:
+            html = read(SITE / rel)
+            self.assertNotRegex(html, r"\sstyle=", rel)
+            self.assertNotRegex(html, r"\son[a-z]+=", rel)
+            self.assertNotRegex(html, r"<script(?![^>]*\ssrc=)", f"inline script in {rel}")
 
     def test_works_without_javascript_message(self):
         self.assertIn("<noscript>", self.html)
@@ -146,15 +216,15 @@ class SiteTests(unittest.TestCase):
 
 class PrivacyTests(unittest.TestCase):
     def setUp(self):
-        self.html = read(SITE / "index.html")
-        self.page = parse_page()
+        self.pages = {rel: parse_page(rel) for rel in PAGES}
         self.js = {p.name: read(p) for p in js_files()}
 
     def test_no_way_to_type_or_upload_anything(self):
         banned_tags = {"input", "textarea", "select", "form", "iframe", "object", "embed", "video", "audio", "canvas"}
-        for tag, attrs in self.page.tags:
-            self.assertNotIn(tag, banned_tags, f"<{tag}> in index.html")
-            self.assertNotIn("contenteditable", attrs)
+        for rel, page in self.pages.items():
+            for tag, attrs in page.tags:
+                self.assertNotIn(tag, banned_tags, f"<{tag}> in {rel}")
+                self.assertNotIn("contenteditable", attrs)
         for name, src in self.js.items():
             self.assertNotRegex(src, r"""(createElement|el)\(\s*["'](input|textarea|select|form|iframe|object|embed|video|audio|canvas)["']""", name)
             self.assertNotIn("contentEditable", src, name)
@@ -188,51 +258,59 @@ class PrivacyTests(unittest.TestCase):
 
     def test_only_allowed_external_urls_anywhere(self):
         found = set()
-        for tag, a in self.page.tags:
-            for attr in ("href", "src", "action", "data", "poster", "srcset"):
-                v = a.get(attr)
-                if not v or v.startswith("#"):
-                    continue
-                if v.startswith("data:"):
-                    self.assertEqual((tag, a.get("rel")), ("link", "icon"), "data: URLs only for the favicon")
-                    continue
-                if re.match(r"^(https?:)?//", v):
-                    found.add(v)
-                else:
-                    self.assertTrue((SITE / v).is_file(), f"missing local file {v}")
+        for rel, page in self.pages.items():
+            for tag, a in page.tags:
+                for attr in ("href", "src", "action", "data", "poster", "srcset"):
+                    v = a.get(attr)
+                    if not v or v.startswith("#"):
+                        continue
+                    if v.startswith("data:"):
+                        self.assertEqual((tag, a.get("rel")), ("link", "icon"), "data: URLs only for the favicon")
+                        continue
+                    if re.match(r"^[a-z][a-z0-9+.-]*:|^//", v):
+                        found.add(v)
+                    else:
+                        self.assertTrue(local_target(rel, v).is_file(), f"{rel}: missing local file {v}")
         for src in self.js.values():
             found |= set(re.findall(r"""https?://[^\s"'<>)`]+""", src))
         self.assertTrue(found <= ALLOWED_EXTERNAL, f"unexpected URLs: {found - ALLOWED_EXTERNAL}")
 
     def test_counter_pixel_carries_nothing_about_the_visitor(self):
-        remote = [i for i in self.page.imgs if i.get("src", "").startswith("http")]
-        self.assertEqual(len(remote), 1, "exactly one remote image: the counter")
-        px = remote[0]
-        url = urlsplit(px["src"])
-        self.assertEqual(url.scheme, "https")
-        self.assertEqual(url.netloc, COUNTER_HOST)
-        self.assertEqual(url.path, "/count")
-        self.assertEqual(parse_qsl(url.query), [("p", "/study")], "fixed path only: no title, referrer, size or ids")
-        self.assertEqual(px.get("referrerpolicy"), "no-referrer")
-        self.assertEqual(px.get("alt"), "")
+        for rel, page in self.pages.items():
+            remote = [i for i in page.imgs if i.get("src", "").startswith("http")]
+            self.assertEqual(len(remote), 1, f"{rel}: exactly one remote image, the counter")
+            px = remote[0]
+            url = urlsplit(px["src"])
+            self.assertEqual(url.scheme, "https")
+            self.assertEqual(url.netloc, COUNTER_HOST)
+            self.assertEqual(url.path, "/count")
+            self.assertEqual(parse_qsl(url.query), [("p", PAGES[rel])], f"{rel}: fixed path only, no title, referrer, size or ids")
+            self.assertEqual(px.get("referrerpolicy"), "no-referrer", rel)
+            self.assertEqual(px.get("alt"), "", rel)
+
+    def test_counter_paths_are_distinct(self):
+        self.assertEqual(len(set(PAGES.values())), len(PAGES))
 
     def test_csp_blocks_every_other_connection(self):
-        d = csp_directives(self.page)
-        # No connect-src: falls back to default-src 'none', so fetch/XHR/WebSocket/beacon are blocked.
-        self.assertNotIn("connect-src", d)
-        self.assertNotIn("frame-src", d)
-        self.assertNotIn("media-src", d)
-        self.assertEqual(sorted(d.get("img-src")), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]))
+        for rel, page in self.pages.items():
+            d = csp_directives(page)
+            # No connect-src: falls back to default-src 'none', so fetch/XHR/WebSocket/beacon are blocked.
+            self.assertNotIn("connect-src", d, rel)
+            self.assertNotIn("frame-src", d, rel)
+            self.assertNotIn("media-src", d, rel)
+            self.assertEqual(sorted(d.get("img-src")), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]), rel)
 
     def test_no_third_party_fonts_or_styles(self):
-        for tag, a in self.page.tags:
-            if tag == "link" and a.get("rel") == "stylesheet":
-                self.assertNotRegex(a.get("href", ""), r"^(https?:)?//")
+        for page in self.pages.values():
+            for tag, a in page.tags:
+                if tag == "link" and a.get("rel") == "stylesheet":
+                    self.assertNotRegex(a.get("href", ""), r"^(https?:)?//")
         self.assertNotRegex(read(SITE / "styles.css"), r"@import|url\(\s*['\"]?(https?:)?//")
 
     def test_referrer_policy_is_strict(self):
-        policy = next(m["content"] for m in self.page.metas if m.get("name") == "referrer")
-        self.assertIn(policy, {"no-referrer", "strict-origin-when-cross-origin", "same-origin"})
+        for rel, page in self.pages.items():
+            policy = next(m["content"] for m in page.metas if m.get("name") == "referrer")
+            self.assertIn(policy, {"no-referrer", "strict-origin-when-cross-origin", "same-origin"}, rel)
 
 
 if __name__ == "__main__":
