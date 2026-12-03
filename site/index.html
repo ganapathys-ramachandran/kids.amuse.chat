@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Amuse: Make Music in Your Browser</title>
+  <meta name="description" content="Play piano and synth keys, tap drums, twist friendly sound knobs and record a loop, right in your browser. For curious kids, free, no sign-up.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='14' width='88' height='72' rx='14' fill='%23fffaf0' stroke='%236741d9' stroke-width='6'/%3E%3Crect x='30' y='17' width='10' height='40' fill='%232b2622'/%3E%3Crect x='60' y='17' width='10' height='40' fill='%232b2622'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="js/logic.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="brand">
+        <span class="logo" aria-hidden="true"><span></span><span></span></span>
+        <span>Amuse <small>make music</small></span>
+      </p>
+      <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Ko-fi</a>
+    </div>
+  </header>
+
+  <main class="wrap studio" id="main">
+    <h1 class="visually-hidden">Amuse: play keys and drums, and record a loop</h1>
+    <noscript><p class="noscript">The instrument needs JavaScript turned on to make sounds. Ask a grown-up to help!</p></noscript>
+
+    <section class="panel" aria-labelledby="keys-title">
+      <div class="panel-head">
+        <h2 id="keys-title">Keys</h2>
+        <div class="seg" role="group" aria-label="Sound">
+          <button type="button" class="seg-btn" id="voice-piano" aria-pressed="true">Piano</button>
+          <button type="button" class="seg-btn" id="voice-synth" aria-pressed="false">Synth</button>
+        </div>
+        <div class="octave" role="group" aria-label="Octave">
+          <button type="button" class="round" id="octave-down" aria-label="Lower octave (computer key Z)">−</button>
+          <span class="octave-label" id="octave-label">middle</span>
+          <button type="button" class="round" id="octave-up" aria-label="Higher octave (computer key X)">+</button>
+        </div>
+      </div>
+      <div class="keyboard" id="keyboard" role="group" aria-label="Piano keys"></div>
+      <p class="now-playing" id="now-playing">Tap a key, or type A S D F G H J K on a computer.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="drums-title">
+      <div class="panel-head">
+        <h2 id="drums-title">Drums</h2>
+        <p class="hint">keys 1 2 3 4 · slide to change volume</p>
+      </div>
+      <div class="drums" id="drums"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="knobs-title">
+      <div class="panel-head">
+        <h2 id="knobs-title">Sound knobs</h2>
+        <p class="hint">drag up or down, or use arrow keys</p>
+      </div>
+      <div class="knobs" id="knobs"></div>
+    </section>
+
+    <section class="panel tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">Tiny tips <small>(open one if you're curious)</small></h2>
+      <details>
+        <summary>What's a note?</summary>
+        <p>A note is one sound with a <strong>pitch</strong>: how high or low it is. Keys further right are higher. Notes are named with letters, C D E F G A B, and then the names start again one <strong>octave</strong> up. Try C, then the next C: same name, sounds like a higher twin.</p>
+      </details>
+      <details>
+        <summary>What's a beat?</summary>
+        <p>The beat is the steady pulse you tap your foot to. Here it goes 96 times a minute. Four beats make a <strong>bar</strong>. Watch the dots at the bottom light up on each beat while the loop plays.</p>
+      </details>
+      <details>
+        <summary>What's a loop?</summary>
+        <p>A loop is a short bit of music that repeats round and round. This one is 2 bars long (8 beats). Record a drum beat, then record again to add a tune on top. Lots of songs are built this way!</p>
+      </details>
+      <details>
+        <summary>What do the knobs do?</summary>
+        <p>Knobs change how a note sounds, not which note it is. <strong>Brightness</strong> lets the fizzy high bits through. <strong>Echo</strong> repeats the sound like a canyon. <strong>Wobble</strong> makes the pitch wave up and down. <strong>Fade out</strong> sets how long a note rings after you let go.</p>
+      </details>
+      <details>
+        <summary>No sound?</summary>
+        <p>Turn the volume up. On an iPhone or iPad, flip the silent switch off too. Sound starts after your first tap, because browsers wait for you to say hello first.</p>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <p>Nothing you play is saved or sent anywhere. Close the page and your loop melts away, like a sandcastle at high tide.</p>
+      <p>Made with curiosity by Ganu. If it made you smile, <a class="kofi" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> buy me a coffee</a></p>
+    </footer>
+  </main>
+
+  <nav class="loop-bar" aria-label="Loop recorder">
+    <div class="wrap">
+      <div class="loop-top">
+        <div class="beats" id="loop-beats" aria-hidden="true"></div>
+        <button type="button" class="tidy" id="loop-tidy" aria-pressed="true">Tidy timing</button>
+      </div>
+      <p class="loop-status" id="loop-status" role="status">Empty loop. Tap Record, then play something!</p>
+      <div class="loop-buttons">
+        <button type="button" class="loop-btn rec" id="loop-record" aria-pressed="false"><span aria-hidden="true">●</span> Record</button>
+        <button type="button" class="loop-btn" id="loop-play" disabled><span aria-hidden="true">▶</span> Play</button>
+        <button type="button" class="loop-btn" id="loop-stop" disabled><span aria-hidden="true">■</span> Stop</button>
+        <button type="button" class="loop-btn" id="loop-clear" disabled><span aria-hidden="true">✕</span> Clear</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the
+       visitor is put in the URL, and no referrer is sent. Only a total is kept. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p=/music" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>
