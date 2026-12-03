@@ -232,3 +232,21 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Lessons page (site/index.html): no JavaScript. */
+a.brand { color: var(--fg); text-decoration: none; }
+.hub { padding-top: 1.5rem; padding-bottom: 2.5rem; }
+.hub h1 { margin: 0 0 0.4rem; font-size: 1.7rem; }
+.hub-lead { margin: 0 0 1.25rem; color: var(--muted); }
+.lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.85rem; }
+.lessons > li { display: flex; }
+.lesson { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem; background: var(--card); border: 2px solid var(--rule); border-radius: 16px; color: var(--fg); text-decoration: none; }
+a.lesson { border-color: var(--idly-edge); }
+a.lesson:hover { border-color: var(--accent); }
+.lesson-num { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.lesson-name { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; font-weight: 800; }
+.lesson-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.45; flex: 1; }
+.lesson-go { font-weight: 700; color: var(--accent); }
+.lesson.soon { border-style: dashed; }
+.lesson.soon .lesson-name, .lesson.soon .lesson-go { color: var(--muted); }
+.hub-note { margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
