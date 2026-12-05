@@ -4,7 +4,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
 
 ## Site layout (decided 2026-12-03: room for future subjects)
-- `site/index.html`: "Pick a lesson" page, no JavaScript. Lesson 1 = AI (live); Maths, Science,
+- `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total). Lesson 1 = AI (live); Maths, Science,
   Coding are "coming soon" cards (not links). Each lesson gets its own folder, e.g. `site/maths/`.
 - `site/ai/index.html`: the AI chat (Lesson 1). Shared `styles.css` and `js/` stay at the site root;
   when a second lesson arrives, give it its own flow file rather than growing `flow.js`.
@@ -24,8 +24,13 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Privacy promise (tested, keep it true)
 - Nothing about a child is stored or sent. There is nowhere to type: no inputs, forms or uploads.
-- No cookies, localStorage, sessionStorage, IndexedDB, fetch/XHR/beacons, or URL/history changes.
-- The **only** outbound request is a fixed visit-counter pixel:
+- No cookies, localStorage, sessionStorage, IndexedDB, XHR/beacons, or URL/history changes.
+- Visit total (added 2026-12-04, user asked for a blog-style counter): the lessons page footer shows
+  "👀 N visits and counting" from one read of `https://amusechat.goatcounter.com/counter/TOTAL.json` by
+  `site/js/visits.js` (`credentials: "omit"`, `referrerPolicy: "no-referrer"`, line stays `hidden` if JS
+  is off or the read fails). Only that file may call `fetch`, only the lessons page loads it, and only
+  that page's CSP has `connect-src` (exactly that URL). Same file as in music.amuse.chat.
+- Otherwise the only outbound request is a fixed visit-counter pixel:
   `https://amusechat.goatcounter.com/count?p=<fixed page path>` (no-JS, no cookie, `referrerpolicy="no-referrer"`,
   nothing added to the URL). GoatCounter site `amusechat` (created 2026-12-03 under the user's existing account): the user
   turned off referrer, user agent, screen size, country, region and language, and **kept sessions and
@@ -50,7 +55,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   runs `tests/browser/index.html` in headless Chrome (no deps; `--virtual-time-budget`
   fast-forwards typing delays). Skipped locally without Chrome, required in CI. `CHROME=` overrides;
   `VERBOSE_BROWSER_TESTS=1` lists each in-browser test.
-- `node --test tests/app.test.js`: game logic and conversation-graph corner cases.
+- `node --test tests/app.test.js tests/visits.test.js`: game logic, conversation-graph corner cases, visit total.
 - `tests/browser/spy.js` wraps every storage/network/history API before the site loads; the last
   browser tests assert it recorded nothing after visiting every node and playing both games.
 - On 2026-12-03, 10 deliberately injected bugs (storage write, fetch, tracking image, double tap,

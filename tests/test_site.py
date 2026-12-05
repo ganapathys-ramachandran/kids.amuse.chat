@@ -1,11 +1,12 @@
 """Static checks for study.amuse.chat. Stdlib only: python3 -m unittest discover tests
 
-The site is a lessons page (site/index.html, no JavaScript) plus one folder per lesson.
+The site is a lessons page (site/index.html, whose only script is the visit total) plus one folder per lesson.
 Lesson 1 is the AI chat (site/ai/index.html). Groups:
 - HubTests: the lessons page links only to lessons that exist; "coming soon" ones aren't links.
 - SiteTests: the AI chat's structure, links, CSP, script loading.
-- PrivacyTests: on every page, nothing about a child can be typed, stored or sent. The only request
-  that leaves the site is one fixed visit-counter pixel per page (plus the Ko-fi link).
+- PrivacyTests: on every page, nothing about a child can be typed, stored or sent. The only requests
+  that leave the site are one fixed visit-counter pixel per page and, on the lessons page, one read of
+  the public visit total (plus the Ko-fi link).
 """
 
 import re
@@ -22,7 +23,12 @@ COUNTER_HOST = "amusechat.goatcounter.com"
 PAGES = {"index.html": "/study", "ai/index.html": "/study/ai"}
 CHAT = "ai/index.html"
 COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
-ALLOWED_EXTERNAL = {KOFI} | COUNTER_URLS
+TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
+ALLOWED_EXTERNAL = {KOFI, TOTAL_URL} | COUNTER_URLS
+# The one file allowed to make a request: it reads the public visit total for the lessons page footer.
+VISITS_JS = "visits.js"
+# Pages that show the visit total (and so may connect to TOTAL_URL).
+SHOWS_TOTAL = {"index.html"}
 
 
 class Collector(HTMLParser):
@@ -115,9 +121,10 @@ class HubTests(unittest.TestCase):
         self.assertGreaterEqual(len(soon), 1)
         self.assertTrue(all(tag != "a" for tag in soon))
 
-    def test_lessons_page_has_no_javascript(self):
-        self.assertEqual(self.page.scripts, [])
-        self.assertNotIn("script-src", csp_directives(self.page))
+    def test_lessons_page_only_loads_the_visit_total(self):
+        self.assertEqual(self.page.scripts, [{"src": "js/visits.js", "defer": None}])
+        self.assertEqual(csp_directives(self.page).get("script-src"), ["'self'"])
+        self.assertIn('class="visits" hidden', read(SITE / "index.html"), "hidden until the total arrives")
 
     def test_chat_links_back_to_lessons(self):
         chat = parse_page(CHAT)
@@ -195,7 +202,8 @@ class SiteTests(unittest.TestCase):
     def test_every_script_file_is_loaded(self):
         loaded = {s.get("src") for s in self.page.scripts}
         for p in js_files():
-            self.assertIn(f"../js/{p.name}", loaded)
+            if p.name != VISITS_JS:
+                self.assertIn(f"../js/{p.name}", loaded)
 
     def test_stylesheet_resolves_on_every_page(self):
         for rel in PAGES:
@@ -240,7 +248,19 @@ class PrivacyTests(unittest.TestCase):
         for name, src in self.js.items():
             code = js_code_only(src)
             for b in banned:
+                if b == "fetch" and name == VISITS_JS:
+                    continue  # checked by test_visit_total_is_one_fixed_cookieless_read
                 self.assertIsNone(re.search(rf"\b{b}\b", code), f"{b} used in {name}")
+
+    def test_visit_total_is_one_fixed_cookieless_read(self):
+        code = strip_js_comments(self.js[VISITS_JS])
+        self.assertEqual(re.findall(r"https?://[^\s\"'`]+", code), [TOTAL_URL], "one fixed URL")
+        self.assertEqual(len(re.findall(r"\bfetch\b", js_code_only(code))), 2, "fetch only in the one guarded call")
+        self.assertIn("get(TOTAL_URL, OPTIONS)", code)
+        self.assertIn('credentials: "omit"', code)
+        self.assertIn('referrerPolicy: "no-referrer"', code)
+        self.assertNotRegex(code, r"TOTAL_URL\s*[+`]|\$\{", "nothing appended to the URL")
+        self.assertNotRegex(code, r"innerHTML|insertAdjacentHTML|outerHTML", "number is shown as text only")
 
     def test_api_ban_catches_real_use_but_not_copy(self):
         self.assertIsNone(re.search(r"\blocation\b", js_code_only('say("no locations here");')))
@@ -294,8 +314,12 @@ class PrivacyTests(unittest.TestCase):
     def test_csp_blocks_every_other_connection(self):
         for rel, page in self.pages.items():
             d = csp_directives(page)
-            # No connect-src: falls back to default-src 'none', so fetch/XHR/WebSocket/beacon are blocked.
-            self.assertNotIn("connect-src", d, rel)
+            # connect-src: only the public visit total, only where it's shown. Without it, connect-src
+            # falls back to default-src 'none', so every fetch/XHR/WebSocket/beacon is blocked.
+            if rel in SHOWS_TOTAL:
+                self.assertEqual(d.get("connect-src"), [TOTAL_URL], rel)
+            else:
+                self.assertNotIn("connect-src", d, rel)
             self.assertNotIn("frame-src", d, rel)
             self.assertNotIn("media-src", d, rel)
             self.assertEqual(sorted(d.get("img-src")), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]), rel)
