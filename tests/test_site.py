@@ -20,8 +20,9 @@ KOFI = "https://ko-fi.com/ganapathy"
 DOMAIN = "study.amuse.chat"
 COUNTER_HOST = "amusechat.goatcounter.com"
 # Every page and the fixed path its counter pixel reports. Add new lessons here.
-PAGES = {"index.html": "/study", "ai/index.html": "/study/ai"}
+PAGES = {"index.html": "/study", "ai/index.html": "/study/ai", "coding/index.html": "/study/coding"}
 CHAT = "ai/index.html"
+CODING = "coding/index.html"
 COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
 TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
 LEVEL_COUNT_BASE = f"https://{COUNTER_HOST}/count"
@@ -107,10 +108,11 @@ class HubTests(unittest.TestCase):
     def test_every_page_is_known(self):
         self.assertEqual(pages(), sorted(PAGES), "add new pages to PAGES (and give them a counter path)")
 
-    def test_lesson_1_is_ai(self):
+    def test_lesson_1_is_ai_and_lesson_2_is_coding(self):
         lessons = [a for a in self.page.links if "lesson" in a.get("class", "").split()]
-        self.assertEqual([a["href"] for a in lessons], ["ai/"])
+        self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/"])
         self.assertIn("Lesson 1", read(SITE / "index.html"))
+        self.assertIn("Lesson 2", read(SITE / "index.html"))
 
     def test_internal_links_reach_real_pages(self):
         for a in self.page.links:
@@ -130,8 +132,8 @@ class HubTests(unittest.TestCase):
         self.assertIn('class="visits" hidden', read(SITE / "index.html"), "hidden until the total arrives")
 
     def test_chat_links_back_to_lessons(self):
-        chat = parse_page(CHAT)
-        self.assertIn("../", [a.get("href") for a in chat.links])
+        for rel in (CHAT, CODING):
+            self.assertIn("../", [a.get("href") for a in parse_page(rel).links], rel)
 
 
 class SiteTests(unittest.TestCase):
@@ -202,11 +204,13 @@ class SiteTests(unittest.TestCase):
         order = [s.get("src") for s in self.page.scripts]
         self.assertEqual(order, ["../js/logic.js", "../js/levels.js", "../js/flow.js", "../js/games.js", "../js/counter.js", "../js/chat.js"])
 
-    def test_every_script_file_is_loaded(self):
-        loaded = {s.get("src") for s in self.page.scripts}
+    def test_every_script_file_is_loaded_somewhere(self):
+        loaded = set()
+        for rel in PAGES:
+            for sc in parse_page(rel).scripts:
+                loaded.add(local_target(rel, sc["src"]).resolve())
         for p in js_files():
-            if p.name != VISITS_JS:
-                self.assertIn(f"../js/{p.name}", loaded)
+            self.assertIn(p.resolve(), loaded, f"{p.name} isn't loaded by any page")
 
     def test_stylesheet_resolves_on_every_page(self):
         for rel in PAGES:
@@ -223,6 +227,38 @@ class SiteTests(unittest.TestCase):
 
     def test_works_without_javascript_message(self):
         self.assertIn("<noscript>", self.html)
+
+
+class CodingPageTests(unittest.TestCase):
+    def setUp(self):
+        self.html = read(SITE / CODING)
+        self.page = parse_page(CODING)
+
+    def test_ids_used_by_scripts_exist(self):
+        for needed in ("log", "replies", "start-over"):
+            self.assertIn(needed, self.page.ids)
+
+    def test_scripts_load_in_dependency_order(self):
+        order = [s.get("src") for s in self.page.scripts]
+        self.assertEqual(order, ["../js/coding-logic.js", "../js/coding-flow.js", "../js/coding-games.js", "../js/counter.js", "../js/chat.js"])
+        for s in self.page.scripts:
+            self.assertIn("defer", s, s["src"])
+            self.assertTrue(local_target(CODING, s["src"]).is_file(), s["src"])
+
+    def test_loads_only_its_own_lesson(self):
+        srcs = " ".join(s.get("src") for s in self.page.scripts)
+        for other in ("/flow.js", "/levels.js", "/games.js", "/logic.js"):
+            self.assertNotIn(other, srcs.replace("coding-", "x"))
+
+    def test_strict_csp(self):
+        d = csp_directives(self.page)
+        self.assertEqual(d.get("default-src"), ["'none'"])
+        self.assertEqual(d.get("script-src"), ["'self'"])
+        self.assertNotIn("connect-src", d)
+
+    def test_works_without_javascript_message_and_says_coding(self):
+        self.assertIn("<noscript>", self.html)
+        self.assertIn("Lesson 2: Coding", self.html)
 
 
 class PrivacyTests(unittest.TestCase):
@@ -263,6 +299,7 @@ class PrivacyTests(unittest.TestCase):
         self.assertEqual(re.findall(r"\.src\s*=\s*([^;]+);", code), ["url"], "img.src only from urlFor")
         self.assertIn("const urlFor = (path) => `${COUNT_URL}?p=${path}`;", code)
         self.assertIn('paths[`level${n}`] = `/study/ai/level${n}`;', code)
+        self.assertIn('paths[`code${n}`] = `/study/coding/level${n}`;', code)
         self.assertIn('paths.l12grad = "/study/ai/graduated";', code)
         self.assertLess(code.index('img.referrerPolicy = "no-referrer"'), code.index("img.src = url"), "no referrer, set before src")
         self.assertEqual(len(re.findall(r"\bImage\b", js_code_only(code))), 1, "one image, nowhere else")

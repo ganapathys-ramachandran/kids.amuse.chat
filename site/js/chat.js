@@ -48,7 +48,8 @@
   const speakerOf = (item, node) => (typeof item === "object" && item.who) || node.who || DEFAULT_WHO;
 
   function renderItem(item, who) {
-    if (typeof item === "string") return botMessage(rich(item), who);
+    // A line starting with 📖 is a chapter title: shown as a storybook title card.
+    if (typeof item === "string") return botMessage(rich(item), who, item.startsWith("📖") ? "chapter" : "");
     if (typeof item.text === "string") return botMessage(rich(item.text), who);
     if (item.list) return botMessage(el("ul", { className: "bubble-list" }, ...item.list.map((t) => el("li", null, rich(t)))), who);
     if (item.widget) return botMessage(games[item.widget](), who, "wide");

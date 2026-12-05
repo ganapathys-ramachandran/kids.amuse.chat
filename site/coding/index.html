@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Lesson 2: Coding · Amuse Study</title>
+  <meta name="description" content="A coding story on Amuse: help Botty the robot make a birthday breakfast with exact instructions, sequences and loops. Tap-only puzzles for curious kids, free, no sign-up.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='58' rx='44' ry='30' fill='%23fff7e6' stroke='%23e0a43a' stroke-width='6'/%3E%3Ccircle cx='36' cy='54' r='5' fill='%23333'/%3E%3Ccircle cx='64' cy='54' r='5' fill='%23333'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../js/coding-logic.js" defer></script>
+  <script src="../js/coding-flow.js" defer></script>
+  <script src="../js/coding-games.js" defer></script>
+  <script src="../js/counter.js" defer></script>
+  <script src="../js/chat.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../">
+        <span class="face face-dosa" aria-hidden="true"><span></span><span></span></span>
+        <span>Amuse <small><span class="sub-long">Lesson 2 · coding with Dosa</span><span class="sub-short">Lesson 2 · Coding</span></small></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn ghost small" type="button" id="start-over">Start over</button>
+        <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Ko-fi</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap chat" id="main">
+    <h1 class="visually-hidden">Amuse: learn to code with Dosa</h1>
+    <section id="log" class="log" role="log" aria-live="polite" aria-label="Chat with Dosa"></section>
+    <noscript><p class="noscript">Dosa needs JavaScript turned on to chat. Ask a grown-up to help!</p></noscript>
+  </main>
+
+  <nav class="replies-bar" aria-label="Your replies">
+    <div class="wrap replies" id="replies"></div>
+  </nav>
+
+  <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the
+       visitor is put in the URL, and no referrer is sent. Only a total is kept. js/counter.js also
+       counts which levels get opened, with fixed paths like /study/coding/level2 and nothing else. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p=/study/coding" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>

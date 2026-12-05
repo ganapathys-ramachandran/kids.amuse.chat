@@ -17,7 +17,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-HARNESS = Path(__file__).resolve().parent / "browser" / "index.html"
+HARNESS = Path(__file__).resolve().parent / "browser" / "index.html"  # the AI lesson
+CODING_HARNESS = Path(__file__).resolve().parent / "browser" / "coding.html"
 CANDIDATES = [
     os.environ.get("CHROME", ""),
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -39,7 +40,7 @@ def find_chrome():
     return None
 
 
-def run_harness(chrome):
+def run_harness(chrome, harness=HARNESS):
     profile = tempfile.mkdtemp(prefix="study-amuse-chrome-")
     try:
         cmd = [
@@ -53,7 +54,7 @@ def run_harness(chrome):
             f"--user-data-dir={profile}",
             "--virtual-time-budget=3600000",
             "--dump-dom",
-            HARNESS.as_uri(),
+            harness.as_uri(),
         ]
         if os.environ.get("CI"):
             cmd.insert(1, "--no-sandbox")  # CI containers lack the user namespaces Chrome's sandbox needs
@@ -67,20 +68,26 @@ def run_harness(chrome):
 
 
 class BrowserTests(unittest.TestCase):
-    def test_chat_games_and_privacy_in_a_real_browser(self):
+    def check(self, harness, minimum):
         chrome = find_chrome()
         if not chrome:
             if os.environ.get("CI"):
                 self.fail("Chrome not found in CI")
             self.skipTest("Chrome not found; set CHROME=/path/to/chrome")
-        status, results = run_harness(chrome)
+        status, results = run_harness(chrome, harness)
         failures = [r for r in results if not r["ok"]]
         report = "\n".join(f"  {'ok  ' if r['ok'] else 'FAIL'} {r['name']}" + ("" if r["ok"] else f"\n       {r['error']}") for r in results)
         if os.environ.get("VERBOSE_BROWSER_TESTS"):
-            print("\n" + report)
+            print(f"\n{harness.name}:\n" + report)
         self.assertEqual(failures, [], "\n" + report)
         self.assertEqual(status, "pass", f"harness did not finish (status {status}); ran {len(results)} tests\n{report}")
-        self.assertGreaterEqual(len(results), 20)
+        self.assertGreaterEqual(len(results), minimum)
+
+    def test_chat_games_and_privacy_in_a_real_browser(self):
+        self.check(HARNESS, 20)
+
+    def test_coding_lesson_robot_and_privacy_in_a_real_browser(self):
+        self.check(CODING_HARNESS, 15)
 
 
 if __name__ == "__main__":

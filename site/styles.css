@@ -253,3 +253,30 @@ a.lesson:hover { border-color: var(--accent); }
 .visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
 .visits[hidden] { display: none; }
 .visit-count { color: var(--fg); }
+
+/* ---------- Coding lesson: recipe and Botty the robot ---------- */
+.recipe-done { margin: 0.4rem 0; padding-left: 1.4rem; }
+.recipe-done li { margin: 0.15rem 0; font-weight: 700; }
+.robot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; max-width: 17rem; margin: 0.4rem 0 0.6rem; }
+.robot-grid .cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; line-height: 1;
+  background: var(--bg); border: 2px solid var(--rule); border-radius: 10px; transition: background-color 0.15s;
+}
+.robot-grid .cell.wall { background: var(--rule); }
+.robot-grid .cell.trail { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); border-color: var(--accent); }
+.robot-grid .cell.bot { border-color: var(--accent); }
+.robot-grid .cell.goal .face { width: 2.1rem; height: 1.5rem; }
+.btn.arrow { min-width: 3rem; font-size: 1.15rem; }
+.robot-program { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.3rem 0; padding: 0; counter-reset: step; }
+.robot-program li { counter-increment: step; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--rule); font-weight: 700; font-size: 0.9rem; }
+.robot-program li::before { content: counter(step) ". "; color: var(--muted); font-weight: 400; }
+.robot-program li.empty { color: var(--muted); font-weight: 400; }
+.robot-program li.empty::before { content: none; }
+
+/* Storybook chapter titles ("📖 **Chapter 1: …**") */
+.msg.chapter .bubble {
+  font-size: 1.15rem; text-align: center; padding: 0.8rem 1.1rem;
+  background: color-mix(in srgb, var(--idly-edge) 14%, var(--card));
+  border: 2px dashed var(--idly-edge); border-radius: 16px;
+}
+.msg.chapter .bubble strong { display: block; }
