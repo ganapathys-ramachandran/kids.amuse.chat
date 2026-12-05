@@ -461,6 +461,21 @@
     eq($("#log").getAttribute("role"), "log");
   });
 
+  test("level counter: after visiting every screen, each level and graduation was counted exactly once", async () => {
+    const C = window.IdlyCount;
+    const expected = Object.values(C.PATHS).map(C.urlFor).sort();
+    eq(expected.length, 12, "levels 2 to 12 plus graduation");
+    eq(window.__countSent.slice().sort(), expected, "level pings");
+    for (const url of window.__countSent) assert(url.startsWith("https://amusechat.goatcounter.com/count?p=/study/ai/"), url);
+  });
+
+  test("level counter: opening a level again, or starting over, sends nothing new", async () => {
+    const before = window.__countSent.length;
+    await goTo("level3");
+    await goTo("level3");
+    eq(window.__countSent.length, before, "no repeats in the same page load");
+  });
+
   /* ---------- Privacy: run last, after every screen and game has been used ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {
