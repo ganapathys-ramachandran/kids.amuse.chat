@@ -233,7 +233,7 @@ a { color: var(--accent); }
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
 }
 
-/* Lessons page (site/index.html): no JavaScript. */
+/* Lessons page (site/index.html): no JavaScript except the footer visit total. */
 a.brand { color: var(--fg); text-decoration: none; }
 .hub { padding-top: 1.5rem; padding-bottom: 2.5rem; }
 .hub h1 { margin: 0 0 0.4rem; font-size: 1.7rem; }
@@ -250,3 +250,6 @@ a.lesson:hover { border-color: var(--accent); }
 .lesson.soon { border-style: dashed; }
 .lesson.soon .lesson-name, .lesson.soon .lesson-go { color: var(--muted); }
 .hub-note { margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.visits[hidden] { display: none; }
+.visit-count { color: var(--fg); }
