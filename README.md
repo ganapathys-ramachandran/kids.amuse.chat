@@ -1,7 +1,10 @@
 # Amuse music
 
-A little instrument in the browser for curious kids: piano and synth keys, drums, sound knobs and a
-loop recorder. Every sound is made with the Web Audio API. Nothing is recorded, stored or sent.
+A little instrument in the browser for curious kids: piano, flute, veena, harmonium and synth keys,
+drums or a mridangam, sound knobs, a loop recorder, and songs to learn key by key (with note names in
+C D E or Sa Ri Ga). A **Standard** layout keeps it simple; **Advanced** adds more knobs, tempo, loop
+length and a 16-step beat maker. Every sound is made with the Web Audio API. Nothing is recorded,
+stored or sent.
 
 Live: https://music.amuse.chat
 

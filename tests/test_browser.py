@@ -51,7 +51,7 @@ def run_harness(chrome):
             "--disable-extensions",
             "--disable-background-networking",
             f"--user-data-dir={profile}",
-            "--virtual-time-budget=900000",
+            "--virtual-time-budget=5000000",
             "--dump-dom",
             HARNESS.as_uri(),
         ]

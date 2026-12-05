@@ -55,24 +55,50 @@
 
   /* ---------- Drums ---------- */
 
-  const DRUMS = [
-    { id: "kick", name: "Kick", says: "boom", code: "Digit1" },
-    { id: "snare", name: "Snare", says: "tak", code: "Digit2" },
-    { id: "hat", name: "Hi-hat", says: "tss", code: "Digit3" },
-    { id: "clap", name: "Clap", says: "clap", code: "Digit4" },
+  // Two kits share the pads and keys 1 to 4. The mridangam is the double-headed drum of Carnatic
+  // music: thom is the left (bass) head, tha / dhi / nam are strokes on the right (tuned) head.
+  const KITS = [
+    { id: "drums", name: "Drums" },
+    { id: "mridangam", name: "Mridangam" },
   ];
-  const drumForCode = (code) => DRUMS.find((d) => d.code === code) || null;
+  const DRUMS = [
+    { id: "kick", kit: "drums", name: "Kick", says: "boom", code: "Digit1" },
+    { id: "snare", kit: "drums", name: "Snare", says: "tak", code: "Digit2" },
+    { id: "hat", kit: "drums", name: "Hi-hat", says: "tss", code: "Digit3" },
+    { id: "clap", kit: "drums", name: "Clap", says: "clap", code: "Digit4" },
+    { id: "thom", kit: "mridangam", name: "Thom", says: "thom", hint: "bass head", code: "Digit1" },
+    { id: "tha", kit: "mridangam", name: "Tha", says: "tha", hint: "slap", code: "Digit2" },
+    { id: "dhi", kit: "mridangam", name: "Dhi", says: "dhi", hint: "short ring", code: "Digit3" },
+    { id: "nam", kit: "mridangam", name: "Nam", says: "nam", hint: "bell ring", code: "Digit4" },
+  ];
+  const drumsOf = (kit) => DRUMS.filter((d) => d.kit === kit);
+  const drumForCode = (code, kit = "drums") => DRUMS.find((d) => d.code === code && d.kit === kit) || null;
 
   /* ---------- Knobs and faders: 0..100 in, sound settings out ---------- */
 
+  // `tech` is the grown-up name, shown under the knob in the advanced layout.
   const KNOBS = [
-    { id: "brightness", name: "Brightness", words: ["muffled", "mellow", "sparkly"], start: 70 },
-    { id: "echo", name: "Echo", words: ["none", "roomy", "canyon"], start: 15 },
-    { id: "wobble", name: "Wobble", words: ["steady", "wavy", "wibbly"], start: 0 },
-    { id: "fade", name: "Fade out", words: ["short", "medium", "long"], start: 25 },
+    { id: "brightness", name: "Brightness", tech: "filter cutoff", words: ["muffled", "mellow", "sparkly"], start: 70 },
+    { id: "echo", name: "Echo", tech: "delay", words: ["none", "roomy", "canyon"], start: 15 },
+    { id: "wobble", name: "Wobble", tech: "vibrato", words: ["steady", "wavy", "wibbly"], start: 0 },
+    { id: "fade", name: "Fade out", tech: "release", words: ["short", "medium", "long"], start: 25 },
+    { id: "attack", name: "Fade in", tech: "attack", words: ["instant", "soft", "slow swell"], start: 0, advanced: true },
+    { id: "squelch", name: "Squelch", tech: "resonance", words: ["smooth", "wah", "squelchy"], start: 10, advanced: true },
+    { id: "thickness", name: "Thickness", tech: "detune", words: ["thin", "chorus", "huge"], start: 0, advanced: true },
+    { id: "volume", name: "Keys volume", tech: "gain", words: ["quiet", "medium", "loud"], start: 75, advanced: true },
   ];
   const FADER_START = 80;
-  const VOICES = ["piano", "synth"];
+
+  // Instruments for the keys. Flute, veena and harmonium are the ones heard in Carnatic and
+  // Hindustani music; all are synthesized, so they are friendly cousins rather than recordings.
+  const INSTRUMENTS = [
+    { id: "piano", name: "Piano", about: "Hammers hit strings, so each note starts strong and slowly fades." },
+    { id: "flute", name: "Flute", about: "A bamboo flute (venu or bansuri): you blow across a hole, so it sounds soft and breathy and holds as long as your breath." },
+    { id: "veena", name: "Veena", about: "The veena is a big Carnatic string instrument. Strings are plucked and slide into the note, so it twangs and then rings." },
+    { id: "harmonium", name: "Harmonium", about: "Air pumped by hand flows past metal reeds. It holds a note for as long as you press, a bit like a reedy organ." },
+    { id: "synth", name: "Synth", about: "An electronic sound made from buzzy waves. Try it with Squelch and Thickness in the advanced layout." },
+  ];
+  const VOICES = INSTRUMENTS.map((i) => i.id);
 
   /** Any value to a whole number 0..100; junk (NaN, undefined, text) becomes `fallback`. */
   function pct(v, fallback = 0) {
@@ -95,6 +121,14 @@
         return { depthCents: 50 * p * p, rateHz: 3 + 4 * p };
       case "fade": // release time after letting go of a key: 0.04 s .. 3 s
         return { releaseSec: 0.04 * Math.pow(75, p) };
+      case "attack": // fade-in time: 2 ms (instant) .. 1.5 s (slow swell)
+        return { attackSec: 0.002 * Math.pow(750, p) };
+      case "squelch": // filter resonance (Q): 0.7 (flat) .. 14 (wah); the safety curve keeps peaks in check
+        return { q: 0.7 * Math.pow(20, p) };
+      case "thickness": // a second copy of each note, detuned up to 30 cents, for a chorus
+        return { spreadCents: 30 * p };
+      case "volume": // keys loudness; squared like the faders, 75 gives the original level
+        return { gain: 0.8 * p * p };
     }
   }
 
@@ -111,6 +145,9 @@
   /* ---------- Loop recorder ---------- */
 
   const LOOP = { bpm: 96, beatsPerBar: 4, bars: 2, stepsPerBeat: 4, maxEvents: 300 };
+  const TEMPO_MIN = 60;
+  const TEMPO_MAX = 160;
+  const BAR_CHOICES = [1, 2, 4];
   const EPS = 1e-6;
 
   const beatSeconds = (cfg = LOOP) => 60 / cfg.bpm;
@@ -124,9 +161,92 @@
     return q >= len - EPS ? 0 : q;
   }
 
+  /** A loop with its own copy of the settings, so tempo and length can change per loop. */
   function createLoop(cfg = LOOP) {
-    return { cfg, len: loopSeconds(cfg), events: [], startedAt: null };
+    const own = Object.assign({}, cfg);
+    return { cfg: own, len: loopSeconds(own), events: [], startedAt: null };
   }
+
+  const clampTempo = (bpm) => {
+    const n = Math.round(Number(bpm));
+    return Number.isFinite(n) ? Math.min(TEMPO_MAX, Math.max(TEMPO_MIN, n)) : LOOP.bpm;
+  };
+
+  /**
+   * Change the tempo of a stopped loop. Every sound keeps its place in the music (same beat), so
+   * times and note lengths stretch or shrink with the beat. Returns false (and changes nothing) while
+   * the loop is running.
+   */
+  function setTempo(loop, bpm) {
+    if (isRunning(loop)) return false;
+    const next = clampTempo(bpm);
+    const ratio = loop.cfg.bpm / next;
+    loop.cfg.bpm = next;
+    loop.len = loopSeconds(loop.cfg);
+    for (const ev of loop.events) {
+      ev.at *= ratio;
+      if (ev.dur) ev.dur *= ratio;
+    }
+    return true;
+  }
+
+  /**
+   * Change a stopped loop's length to 1, 2 or 4 bars. Growing repeats what's there so it sounds the
+   * same; shrinking keeps only the bars that fit. Step-grid hits are rebuilt for every bar.
+   */
+  function setBars(loop, bars) {
+    if (isRunning(loop) || !BAR_CHOICES.includes(bars) || bars === loop.cfg.bars) return false;
+    const oldBars = loop.cfg.bars;
+    const oldLen = loop.len;
+    const steps = gridSteps(loop);
+    loop.cfg.bars = bars;
+    loop.len = loopSeconds(loop.cfg);
+    let played = loop.events.filter((ev) => !ev.grid);
+    if (bars > oldBars) {
+      const copies = [];
+      for (let k = 1; k < bars / oldBars; k++) for (const ev of played) copies.push(Object.assign({}, ev, { at: ev.at + k * oldLen }));
+      played = played.concat(copies);
+    } else {
+      played = played.filter((ev) => ev.at < loop.len - EPS);
+    }
+    loop.events = played.slice(0, loop.cfg.maxEvents);
+    for (const [drum, step] of steps) addGridHits(loop, drum, step);
+    return true;
+  }
+
+  /* ---------- Step grid: 16 steps per bar, the same pattern every bar ---------- */
+
+  const STEPS_PER_BAR = 16;
+  const isGridHit = (ev, drum, step) => ev.grid === true && ev.drum === drum && ev.step === step;
+
+  /** [drum, step] pairs that are switched on in the grid. */
+  function gridSteps(loop) {
+    const seen = new Map();
+    for (const ev of loop.events) if (ev.grid) seen.set(ev.drum + "@" + ev.step, [ev.drum, ev.step]);
+    return [...seen.values()];
+  }
+
+  const stepIsOn = (loop, drum, step) => loop.events.some((ev) => isGridHit(ev, drum, step));
+
+  function addGridHits(loop, drum, step) {
+    const s = stepSeconds(loop.cfg);
+    for (let bar = 0; bar < loop.cfg.bars && loop.events.length < loop.cfg.maxEvents; bar++) {
+      loop.events.push({ type: "drum", drum, grid: true, step, at: (bar * STEPS_PER_BAR + step) * s, bornPass: -1 });
+    }
+  }
+
+  /** Switch a grid step on or off for a drum. Returns the new state, or null for a bad step. */
+  function toggleStep(loop, drum, step) {
+    if (!Number.isInteger(step) || step < 0 || step >= STEPS_PER_BAR || !DRUMS.some((d) => d.id === drum)) return null;
+    if (stepIsOn(loop, drum, step)) {
+      loop.events = loop.events.filter((ev) => !isGridHit(ev, drum, step));
+      return false;
+    }
+    addGridHits(loop, drum, step);
+    return stepIsOn(loop, drum, step);
+  }
+
+  const stepAt = (loop, t) => Math.floor((positionAt(loop, t) + EPS) / stepSeconds(loop.cfg)) % STEPS_PER_BAR;
 
   const isRunning = (loop) => loop.startedAt !== null;
   const passAt = (loop, t) => Math.floor((t - loop.startedAt + EPS) / loop.len);
@@ -181,12 +301,102 @@
     return out;
   }
 
+  /* ---------- Note names: letters, or Carnatic sargam with C as Sa ---------- */
+
+  const SARGAM = ["Sa", "Ri₁", "Ri", "Ga₁", "Ga", "Ma", "Ma₂", "Pa", "Da₁", "Da", "Ni₁", "Ni"];
+  const sargamName = (midi) => SARGAM[((midi % 12) + 12) % 12];
+  const NAMINGS = ["letters", "sargam"];
+  const nameOf = (midi, naming) => (naming === "sargam" ? sargamName(midi) : noteName(midi));
+  /** Scientific name with octave number, e.g. A4, for the advanced readout. */
+  const fullName = (midi) => noteName(midi) + (Math.floor(midi / 12) - 1);
+
+  /* ---------- Learn a song ---------- */
+
+  // Songs are written as notes from middle C: C D E F G A B, "#" for sharp, "'" for the next octave
+  // up, "," for one down, and one "-" per extra beat. "|" separates phrases. Only traditional and
+  // public-domain tunes.
+  const SONGS = [
+    { id: "sarali1", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,
+      notes: "C D E F G A B C' | C' B A G F E D C" },
+    { id: "sarali2", title: "Sarali varisai 2", from: "the second Carnatic practice exercise", bpm: 80,
+      notes: "C D C D C D E F | C D E F G A B C' | C' B C' B C' B A G | C' B A G F E D C" },
+    { id: "twinkle", title: "Twinkle, Twinkle, Little Star", from: "an old French tune", bpm: 96,
+      notes: "C C G G A A G- | F F E E D D C- | G G F F E E D- | G G F F E E D- | C C G G A A G- | F F E E D D C-" },
+    { id: "ode", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 100,
+      notes: "E E F G G F E D | C C D E E- D D- | E E F G G F E D | C C D E D- C C-" },
+    { id: "mary", title: "Mary Had a Little Lamb", from: "an American nursery rhyme, 1830", bpm: 100,
+      notes: "E D C D E E E- | D D D- E G G- | E D C D E E E E | D D E D C---" },
+    { id: "jingle", title: "Jingle Bells (chorus)", from: "James Lord Pierpont, 1857", bpm: 110,
+      notes: "E E E- E E E- | E G C D E--- | F F F F F E E E | E D D E D- G-" },
+  ];
+
+  const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  /** "C D# G'-" -> [{ midi, beats, phrase }]. Throws on anything it doesn't understand. */
+  function parseSong(text) {
+    const out = [];
+    let phrase = 0;
+    for (const tok of String(text).trim().split(/\s+/)) {
+      if (tok === "|") {
+        phrase++;
+        continue;
+      }
+      const m = /^([A-G])(#?)([',]*)(-*)$/.exec(tok);
+      if (!m) throw new Error("bad note " + tok);
+      const shift = [...m[3]].reduce((n, c) => n + (c === "'" ? 12 : -12), 0);
+      out.push({ midi: BASE_MIDI + LETTER[m[1]] + (m[2] ? 1 : 0) + shift, beats: 1 + m[4].length, phrase });
+    }
+    return out;
+  }
+
+  const songById = (id) => SONGS.find((s) => s.id === id) || null;
+
+  /** A lesson waits for the right key each time: no timer, no score to lose, only progress. */
+  function createLesson(song) {
+    return { song, notes: parseSong(song.notes), index: 0, mistakes: 0, done: false };
+  }
+
+  const lessonTarget = (lesson) => (lesson && !lesson.done ? lesson.notes[lesson.index] : null);
+
+  /** Pressing a note during a lesson: the right one moves on, a wrong one just counts as a try. */
+  function lessonPress(lesson, midi) {
+    const target = lessonTarget(lesson);
+    if (!target) return { ok: false, done: Boolean(lesson && lesson.done) };
+    if (midi !== target.midi) {
+      lesson.mistakes++;
+      return { ok: false, done: false, hint: midi < target.midi ? "higher" : "lower" };
+    }
+    lesson.index++;
+    lesson.done = lesson.index >= lesson.notes.length;
+    return { ok: true, done: lesson.done };
+  }
+
+  /** When each note of a song starts and how long it lasts, in seconds, for the Listen button. */
+  function songTimeline(notes, bpm) {
+    const beat = 60 / clampTempo(bpm);
+    let t = 0;
+    return notes.map((n) => {
+      const item = { midi: n.midi, at: t, dur: n.beats * beat * 0.9 };
+      t += n.beats * beat;
+      return item;
+    });
+  }
+
+  /** The octave shift that puts a song's notes on the keys (the 17 keys span C to the E above). */
+  function octaveForSong(notes) {
+    const lo = Math.min(...notes.map((n) => n.midi));
+    return clampOctave(Math.floor((lo - BASE_MIDI) / 12));
+  }
+
   const api = {
     NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
     codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
-    DRUMS, drumForCode, KNOBS, FADER_START, VOICES, pct, knobParams, faderGain, knobWord,
-    LOOP, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize, createLoop, isRunning,
-    passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
+    KITS, DRUMS, drumsOf, drumForCode, KNOBS, FADER_START, INSTRUMENTS, VOICES, pct, knobParams, faderGain, knobWord,
+    LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
+    createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
+    clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,
+    SARGAM, sargamName, NAMINGS, nameOf, fullName, SONGS, parseSong, songById, createLesson, lessonTarget,
+    lessonPress, songTimeline, octaveForSong,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AmuseLogic = api;

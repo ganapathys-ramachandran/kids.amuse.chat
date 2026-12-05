@@ -23,6 +23,7 @@
     click(accent, when) { calls.push({ fn: "click", accent, when }); },
     setKnob(id, value) { calls.push({ fn: "setKnob", id, value }); },
     setDrumVolume(id, value) { calls.push({ fn: "setDrumVolume", id, value }); },
+    setTempo(bpm) { calls.push({ fn: "setTempo", bpm }); },
     allOff() { calls.push({ fn: "allOff" }); },
     liveCount: () => live,
     resume: () => Promise.resolve(),

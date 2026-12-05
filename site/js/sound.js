@@ -94,25 +94,97 @@
       return o;
     }
 
+    let attackSec = L.knobParams("attack").attackSec;
+    let spreadCents = 0;
+
+    function noiseSource(when) {
+      const src = ctx.createBufferSource();
+      src.buffer = noise;
+      src.loop = true;
+      src.start(when);
+      return src;
+    }
+
     function startVoice(midi, kind, when) {
       const f = L.midiToFreq(midi);
       const out = ctx.createGain();
       const g = out.gain;
       g.setValueAtTime(0, when);
-      let oscs;
+      const oscs = [];
+      const extras = []; // other sources (breath noise) that also need stopping
+      let dest = out;
+      // Every oscillator goes through here, so Thickness can add a detuned twin to any instrument.
+      const add = (type, freq, detune, level) => {
+        const o = osc(type, freq, detune, level, dest, when);
+        oscs.push(o);
+        if (spreadCents > 1) oscs.push(osc(type, freq, detune + spreadCents, level * 0.6, dest, when));
+        return o;
+      };
+      const peakAt = (base) => when + Math.max(base, attackSec);
+      const lowpass = (from, to, tau, q) => {
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.Q.value = q;
+        lp.frequency.setValueAtTime(Math.min(from, 18000), when);
+        if (to) lp.frequency.setTargetAtTime(Math.min(to, 18000), when, tau);
+        lp.connect(out);
+        dest = lp;
+      };
+
       if (kind === "synth") {
         // Two slightly detuned bright waves: buzzy and wide. Holds while the key is down.
-        oscs = [osc("sawtooth", f, -6, 0.32, out, when), osc("square", f, 6, 0.18, out, when)];
-        g.linearRampToValueAtTime(1, when + 0.015);
-        g.setTargetAtTime(0.7, when + 0.015, 0.12);
+        add("sawtooth", f, -6, 0.32);
+        add("square", f, 6, 0.18);
+        g.linearRampToValueAtTime(1, peakAt(0.015));
+        g.setTargetAtTime(0.7, peakAt(0.015), 0.12);
+      } else if (kind === "flute") {
+        // Nearly pure tone with a whisper of breath on top; swells in gently and holds.
+        add("sine", f, 0, 0.55);
+        add("sine", 2 * f, 0, 0.06);
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = Math.min(3 * f, 12000);
+        bp.Q.value = 1.2;
+        const breath = ctx.createGain();
+        breath.gain.value = 0.05;
+        const n = noiseSource(when);
+        n.connect(bp);
+        bp.connect(breath);
+        breath.connect(out);
+        extras.push(n);
+        g.linearRampToValueAtTime(1, peakAt(0.07));
+        g.setTargetAtTime(0.85, peakAt(0.07), 0.25);
+      } else if (kind === "veena") {
+        // Plucked: bright at first, then the filter closes; the pitch slides up into the note (a tiny
+        // gamaka), then the string rings and fades.
+        lowpass(8 * f, 2 * f, 0.25, 2);
+        const a = add("sawtooth", f, 0, 0.32);
+        const b = add("triangle", f, 0, 0.35);
+        for (const o of [a, b]) {
+          o.detune.setValueAtTime(-60, when);
+          o.detune.linearRampToValueAtTime(0, when + 0.07);
+        }
+        g.linearRampToValueAtTime(1, peakAt(0.005));
+        g.setTargetAtTime(0, peakAt(0.005), 1.1);
+      } else if (kind === "harmonium") {
+        // Reeds: a square and a slightly sharp sawtooth beat against each other, plus a soft reed an
+        // octave down, through a fixed tone filter. Holds while the key is down.
+        lowpass(Math.min(4000, f * 10), 0, 0, 0.7);
+        add("square", f, 0, 0.2);
+        add("sawtooth", f, 5, 0.16);
+        add("sawtooth", f / 2, 0, 0.06);
+        g.linearRampToValueAtTime(1, peakAt(0.04));
+        g.setTargetAtTime(0.85, peakAt(0.04), 0.2);
       } else {
-        // Soft triangle plus a couple of quieter overtones, struck and then slowly dying, like a piano.
-        oscs = [osc("triangle", f, 0, 0.6, out, when), osc("sine", 2 * f, 0, 0.22, out, when), osc("sine", 3 * f, 0, 0.06, out, when)];
-        g.linearRampToValueAtTime(1, when + 0.004);
-        g.setTargetAtTime(0, when + 0.004, 0.7);
+        // Piano: soft triangle plus a couple of quieter overtones, struck and then slowly dying.
+        add("triangle", f, 0, 0.6);
+        add("sine", 2 * f, 0, 0.22);
+        add("sine", 3 * f, 0, 0.06);
+        g.linearRampToValueAtTime(1, peakAt(0.004));
+        g.setTargetAtTime(0, peakAt(0.004), 0.7);
       }
       out.connect(keysBus);
-      const voice = { out, oscs, ended: false };
+      const voice = { out, oscs, extras, ended: false };
       oscs[0].onended = () => {
         for (const o of oscs) {
           try { lfoDepth.disconnect(o.detune); } catch (e) { /* already disconnected */ }
@@ -128,7 +200,7 @@
       g.cancelScheduledValues(when);
       g.setTargetAtTime(0, when, releaseSec / 4); // from whatever level it's at, fade over ~releaseSec
       const end = when + releaseSec * 1.6 + 0.05;
-      for (const o of voice.oscs) o.stop(end);
+      for (const o of voice.oscs.concat(voice.extras)) o.stop(end);
     }
 
     /** Start a held note now. Returns an id for noteOff. */
@@ -221,6 +293,46 @@
       },
     };
 
+    /** A decaying tone, the building block of the mridangam's tuned strokes. */
+    function ring(freq, peak, when, decay, out, type = "sine") {
+      const o = ctx.createOscillator();
+      o.type = type;
+      o.frequency.value = freq;
+      const g = envelope(peak, when, decay);
+      o.connect(g);
+      g.connect(out);
+      o.start(when);
+      o.stop(when + decay + 0.05);
+      o.onended = () => g.disconnect();
+      return o;
+    }
+
+    // Mridangam: the right head is tuned to Sa (here C); the left head is the big bass.
+    const SA = L.midiToFreq(L.BASE_MIDI);
+    Object.assign(DRUM_SOUNDS, {
+      thom(when, out) { // open bass stroke on the left head
+        const o = ring(120, 1, when, 0.55, out);
+        o.frequency.setValueAtTime(120, when);
+        o.frequency.exponentialRampToValueAtTime(72, when + 0.18);
+        noiseBurst(when, 0.06, "lowpass", 400, 0.7, connectTo(envelope(0.3, when, 0.05), out));
+      },
+      tha(when, out) { // damped slap on the right head: all click, no ring
+        noiseBurst(when, 0.07, "bandpass", 2500, 1, connectTo(envelope(0.6, when, 0.05), out));
+        ring(330, 0.35, when, 0.05, out, "triangle");
+      },
+      dhi(when, out) { // centre stroke on the right head: a short, round ring at Sa
+        ring(SA, 0.5, when, 0.25, out);
+        ring(2 * SA, 0.15, when, 0.12, out);
+        noiseBurst(when, 0.03, "highpass", 3000, 0.7, connectTo(envelope(0.2, when, 0.02), out));
+      },
+      nam(when, out) { // edge stroke on the right head: bright and ringing, like a little bell at Sa
+        ring(SA, 0.35, when, 0.9, out);
+        ring(2 * SA, 0.25, when, 0.7, out);
+        ring(3.01 * SA, 0.12, when, 0.5, out);
+        noiseBurst(when, 0.03, "highpass", 3000, 0.7, connectTo(envelope(0.25, when, 0.02), out));
+      },
+    });
+
     function connectTo(node, out) {
       node.connect(out);
       return node;
@@ -260,6 +372,10 @@
         lfo.frequency.setTargetAtTime(p.rateHz, t, 0.02);
       }
       if (id === "fade") releaseSec = p.releaseSec;
+      if (id === "attack") attackSec = p.attackSec;
+      if (id === "squelch") tone.Q.setTargetAtTime(p.q, t, 0.02);
+      if (id === "thickness") spreadCents = p.spreadCents;
+      if (id === "volume") keysBus.gain.setTargetAtTime(p.gain, t, 0.02);
     }
 
     function setDrumVolume(id, value) {
@@ -268,11 +384,16 @@
       drumFaders[id].gain.setTargetAtTime(drumLevels[id], now(), 0.02);
     }
 
+    /** Echoes follow the tempo: a dotted eighth, so they land between beats. */
+    function setTempo(bpm) {
+      delay.delayTime.setTargetAtTime((60 / L.clampTempo(bpm)) * 0.75, now(), 0.05);
+    }
+
     for (const k of L.KNOBS) setKnob(k.id, k.start);
     tone.frequency.value = L.knobParams("brightness").cutoffHz;
 
     return {
-      now, noteOn, noteOff, playNote, allOff, drum, click, setKnob, setDrumVolume,
+      now, noteOn, noteOff, playNote, allOff, drum, click, setKnob, setDrumVolume, setTempo,
       liveCount: () => live.size,
       resume: () => (ctx.state === "suspended" && ctx.resume ? ctx.resume().catch(() => {}) : Promise.resolve()),
     };
