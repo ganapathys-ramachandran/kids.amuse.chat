@@ -22,8 +22,9 @@
   <script>
     // Record level pings instead of sending them, so tests never add fake visits to the dashboard.
     window.__countSent = [];
-    window.IdlyCount = Object.assign({}, window.IdlyCount, window.IdlyCount.createCounter((url) => window.__countSent.push(url)));
+    window.IdlyCount = Object.assign({}, window.IdlyCount, window.IdlyCount.createCounter((url) => window.__countSent.push(url), window.IdlyCount.table));
   </script>
+  <script src="../../site/js/story.js"></script>
   <script src="../../site/js/chat.js"></script>
   <script src="dom-tests.js"></script>
 </body>

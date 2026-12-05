@@ -1,9 +1,15 @@
 // Renders the guided conversation in FLOW as a chat with tap-to-reply buttons.
 (function (root) {
   "use strict";
-  const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL } = root.IdlyFlow;
+  const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, STORY } = root.IdlyFlow;
   const games = root.IdlyGames;
   const el = games.el;
+  // Mix-and-match stories (story.js): a new cast, setting and set of secrets every play. A lesson
+  // without a STORY spec (or a page without story.js) just plays as written.
+  const S = root.IdlyStory || { pickStory: () => ({ vars: {}, flags: {} }), fill: (t) => t, visibleReplies: (r) => r };
+  const rand = () => (typeof root.IdlyRandom === "function" ? root.IdlyRandom() : Math.random()); // tests can fix it
+  let story = S.pickStory(STORY, rand);
+  const fill = (text) => S.fill(text, story.vars);
 
   const log = document.getElementById("log");
   const bar = document.getElementById("replies");
@@ -45,14 +51,22 @@
     msg.classList.toggle("cont", !!prev && prev.classList.contains("bot") && prev.dataset.who === msg.dataset.who);
   }
 
-  const speakerOf = (item, node) => (typeof item === "object" && item.who) || node.who || DEFAULT_WHO;
+  // A speaker can be a placeholder like "{face}" (whoever this play's story is about).
+  function speakerOf(item, node) {
+    const who = fill((typeof item === "object" && item.who) || node.who || DEFAULT_WHO);
+    return Object.prototype.hasOwnProperty.call(CHARACTERS, who) ? who : DEFAULT_WHO;
+  }
 
-  function renderItem(item, who) {
+  function renderItem(item, who, nodeId) {
     // A line starting with 📖 is a chapter title: shown as a storybook title card.
-    if (typeof item === "string") return botMessage(rich(item), who, item.startsWith("📖") ? "chapter" : "");
-    if (typeof item.text === "string") return botMessage(rich(item.text), who);
-    if (item.list) return botMessage(el("ul", { className: "bubble-list" }, ...item.list.map((t) => el("li", null, rich(t)))), who);
-    if (item.widget) return botMessage(games[item.widget](), who, "wide");
+    if (typeof item === "string") return botMessage(rich(fill(item)), who, item.startsWith("📖") ? "chapter" : "");
+    if (typeof item.text === "string") return botMessage(rich(fill(item.text)), who);
+    if (item.list) return botMessage(el("ul", { className: "bubble-list" }, ...item.list.map((t) => el("li", null, rich(fill(t))))), who);
+    if (item.widget) {
+      // A puzzle calls solved() when it's won; counter.js decides whether that's counted.
+      const solved = () => root.IdlyCount && root.IdlyCount.seen(`${nodeId}:solved`);
+      return botMessage(games[item.widget]({ solved, story, rand }), who, "wide");
+    }
     if (item.kofi) {
       return botMessage(
         el("a", { className: "kofi", href: KOFI_URL, target: "_blank", rel: "noopener noreferrer" }, el("span", { textContent: "☕", "aria-hidden": "true" }), " Support on Ko-fi"),
@@ -81,26 +95,27 @@
       log.append(typing);
       groupWithPrevious(typing);
       scrollToEnd();
-      const text = typeof item === "string" ? item : item.text;
+      const text = fill(typeof item === "string" ? item : item.text);
       await sleep(Math.min(1100, 350 + (text ? text.length : 60) * 8));
       if (token !== run) return;
-      const msg = renderItem(item, who);
+      const msg = renderItem(item, who, id);
       typing.replaceWith(msg);
       groupWithPrevious(msg);
       scrollToEnd();
     }
-    showReplies(node.replies, token);
+    showReplies(S.visibleReplies(node.replies, story.flags), token);
   }
 
   function showReplies(replies, token) {
     if (token !== run) return;
     let answered = false; // a fast double tap must only answer once
     const buttons = replies.map((r) => {
-      const b = el("button", { type: "button", className: "chip", textContent: r.label });
+      const label = fill(r.label);
+      const b = el("button", { type: "button", className: "chip" + (r.when ? " secret" : ""), textContent: label });
       b.addEventListener("click", () => {
         if (answered || token !== run) return;
         answered = true;
-        log.append(el("div", { className: "msg me" }, el("div", { className: "bubble", textContent: r.label })));
+        log.append(el("div", { className: "msg me" }, el("div", { className: "bubble", textContent: label })));
         play(r.to);
       });
       return b;
@@ -109,12 +124,14 @@
     scrollToEnd();
   }
 
-  function startOver() {
+  // Every start (and "Start over") is a new play: a new story is picked. Tests may pass a fixed story.
+  function startOver(fixed) {
+    story = fixed && typeof fixed === "object" && fixed.vars && fixed.flags ? fixed : S.pickStory(STORY, rand);
     log.replaceChildren();
     play(START);
   }
 
-  document.getElementById("start-over").addEventListener("click", startOver);
-  root.IdlyChat = { rich, startOver }; // read-only hooks for the browser tests
+  document.getElementById("start-over").addEventListener("click", () => startOver());
+  root.IdlyChat = { rich, startOver, story: () => story, fill }; // read-only hooks for the browser tests
   startOver();
 })(this);

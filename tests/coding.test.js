@@ -6,7 +6,9 @@ const assert = require("node:assert/strict");
 const L = require("../site/js/coding-logic.js");
 const C = require("../site/js/coding-flow.js");
 const AI = require("../site/js/flow.js");
-const { FLOW, START, DEFAULT_WHO, CHARACTERS, WIDGETS, WORDS, LAST_LEVEL, KOFI_URL } = C;
+const S = require("../site/js/story.js");
+const { FLOW, START, DEFAULT_WHO, CHARACTERS, WIDGETS, WORDS, LAST_LEVEL, KOFI_URL, STORY } = C;
+const STORIES = S.allStories(STORY); // every cast × obstacle × place combination, all secrets on
 
 const block = (dir, times = 1) => ({ dir, times });
 const prog = (s) => s.split(" ").map((t) => { const [d, n] = t.split("x"); return block(d, n ? Number(n) : 1); });
@@ -130,6 +132,9 @@ const nodes = Object.entries(FLOW);
 const itemText = (i) => (typeof i === "string" ? [i] : typeof i.text === "string" ? [i.text] : i.list || []);
 const textsOf = (node) => node.say.flatMap(itemText);
 const speakerOf = (item, node) => (typeof item === "object" && item.who) || node.who || DEFAULT_WHO;
+const FACES = [...new Set(STORY.pick.cast.map((c) => c.face))];
+// Every speaker a node could have across all stories.
+const speakersOf = (item, node) => { const w = speakerOf(item, node); return w === "{face}" ? FACES : [w]; };
 function distances(from) {
   const dist = new Map([[from, 0]]);
   const queue = [from];
@@ -165,7 +170,8 @@ test("everything is reachable, and the menu is never far", () => {
   assert.deepEqual(Object.keys(FLOW).filter((id) => !seen.has(id)), []);
   for (const [id] of nodes) {
     const taps = distances(id).get("menu");
-    const inChain = /^c\dq\d|Q(Yes|No)?$/.test(id);
+    // Questions, quizzes and story choices (forks, endings, secret scenes) may be a few taps further.
+    const inChain = /^c\dq\d|Q(Yes|No)?$|fork|stove|shelf|party|end[A-Z]|secret/.test(id);
     assert.ok(taps !== undefined && taps <= (inChain ? 6 : 2), `${id} is ${taps} taps from the menu`);
   }
 });
@@ -194,13 +200,13 @@ test("it reads like a story: chapters open with narration, end on a cliffhanger,
     assert.ok(all.includes("Botty"), `Botty is in chapter ${n}`);
     // The story path: from the chapter start, "What happens next? ▶" and the puzzle replies reach the puzzle.
     const widget = own.find(([, node]) => node.say.some((i) => i.widget));
-    assert.ok(widget && distances(`code${n}`).get(widget[0]) <= 5, `chapter ${n}: puzzle within a few taps`);
+    assert.ok(widget && distances(`code${n}`).get(widget[0]) <= 6, `chapter ${n}: puzzle within a few taps`);
     if (n < LAST_LEVEL) {
       assert.ok(/To be continued/.test(all), `chapter ${n} ends on a cliffhanger`);
       assert.ok(own.some(([, node]) => node.replies.some((r) => r.to === `code${n + 1}`)), `chapter ${n} links to chapter ${n + 1}`);
     }
   }
-  assert.ok(textsOf(FLOW.c3party).join(" ").includes("The end… for now!"));
+  for (const end of ["c3endDance", "c3endSong", "c3endFire"]) assert.ok(textsOf(FLOW[end]).join(" ").includes("The end… for now!"), end);
 });
 
 test("each level introduces its new words in bold", () => {
@@ -233,9 +239,9 @@ test("items are well formed, every widget is used, Ko-fi once, every friend spea
   const used = new Set();
   const speakers = new Set();
   for (const [id, node] of nodes) {
-    if (node.who !== undefined) assert.ok(node.who in CHARACTERS, id);
+    if (node.who !== undefined) assert.ok(node.who in CHARACTERS || node.who === "{face}", id);
     for (const item of node.say) {
-      speakers.add(speakerOf(item, node));
+      for (const w of speakersOf(item, node)) speakers.add(w);
       if (typeof item === "string") continue;
       const keys = Object.keys(item).sort().join(",");
       if (typeof item.text === "string") assert.ok(keys === "text,who" && item.who in CHARACTERS, id);
@@ -253,11 +259,13 @@ test("items are well formed, every widget is used, Ko-fi once, every friend spea
   }
 });
 
-test("copy is bubble-sized, bold is balanced, no HTML, and it never asks for personal info", () => {
+test("copy is bubble-sized in every story, bold is balanced, no HTML, and it never asks for personal info", () => {
   const asks = /\b(what('?s| is) your (name|age|school|address|email|phone)|how old are you|where do you live|tell me your|send (me )?a (photo|picture))\b/i;
   for (const [id, node] of nodes) {
-    for (const t of textsOf(node)) {
-      assert.ok(t.trim() && t.length <= 240, `${id}: ${t.length} chars`);
+    for (const raw of textsOf(node)) {
+      const longest = Math.max(...STORIES.map((st) => S.fill(raw, st.vars).length));
+      assert.ok(raw.trim() && longest <= 240, `${id}: ${longest} chars in the longest story`);
+      const t = S.fill(raw, STORIES[0].vars);
       assert.equal((t.match(/\*\*/g) || []).length % 2, 0, `${id}: unbalanced **`);
       assert.ok(!/<[a-z]/i.test(t), `${id}: HTML`);
       assert.ok(!asks.test(t), `${id}: asks for personal info`);
@@ -268,7 +276,9 @@ test("copy is bubble-sized, bold is balanced, no HTML, and it never asks for per
 test("conversation is plain JSON, and counted level hubs exist", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(FLOW)), FLOW);
   const counter = require("../site/js/counter.js");
-  for (let n = 1; n <= LAST_LEVEL; n++) assert.equal(counter.pathFor(`code${n}`), `/study/coding/level${n}`);
+  const table = counter.buildTable(C);
+  for (let n = 1; n <= LAST_LEVEL; n++) assert.equal(table[`code${n}`], `/study/coding/level${n}`);
+  for (let n = 1; n <= LAST_LEVEL; n++) assert.ok(C.CHAPTERS[n - 1].solved.length === 1, `chapter ${n} has one puzzle`);
 });
 
 test("the grown-ups note credits the author and says how the lessons may be reused", () => {
@@ -276,4 +286,144 @@ test("the grown-ups note credits the author and says how the lessons may be reus
   assert.match(all, /Made by Ganapathy Subramanian Ramachandran\./);
   assert.match(all, /\*\*CC BY 4\.0\*\*/);
   assert.match(all, /credit/);
+});
+
+/* ---------- Mix-and-match stories ---------- */
+
+test("story pieces: every placeholder in the text is a story detail, and every detail is used", () => {
+  const known = new Set(STORIES.flatMap((st) => Object.keys(st.vars)));
+  const used = new Set();
+  for (const [id, node] of nodes) {
+    const texts = [...textsOf(node), ...node.replies.map((r) => r.label), node.who || ""];
+    for (const t of texts) for (const k of S.placeholders(t)) {
+      assert.ok(known.has(k), `${id}: unknown {${k}}`);
+      used.add(k);
+    }
+  }
+  assert.deepEqual([...used].sort(), [...known].sort(), "unused story details");
+  // Every combination fills every placeholder, and every cast entry has the same details.
+  const keys = (o) => Object.keys(o).sort().join(",");
+  for (const group of Object.values(STORY.pick)) for (const o of group) assert.equal(keys(o), keys(group[0]));
+  for (const st of STORIES) {
+    for (const [, node] of nodes) for (const t of textsOf(node)) assert.deepEqual(S.placeholders(S.fill(t, st.vars)), [], t);
+  }
+  assert.equal(STORIES.length, 27, "3 casts × 3 obstacles × 3 places");
+});
+
+test("story pieces: the friend in the story is a real member of the gang, with a face", () => {
+  for (const c of STORY.pick.cast) {
+    assert.ok(c.face in CHARACTERS, c.face);
+    assert.equal(CHARACTERS[c.face].name, c.friend);
+  }
+});
+
+test("pickStory: one of each, seeded randomness repeats, and every option can come up", () => {
+  const L2 = require("../site/js/coding-logic.js");
+  const a = S.pickStory(STORY, L2.seeded(1));
+  const b = S.pickStory(STORY, L2.seeded(1));
+  assert.deepEqual(a, b);
+  assert.ok(Object.isFrozen(a) && Object.isFrozen(a.vars) && Object.isFrozen(a.flags));
+  const seen = { friend: new Set(), obstacles: new Set(), place: new Set(), secret1: new Set() };
+  const r = L2.seeded(2);
+  for (let i = 0; i < 200; i++) {
+    const st = S.pickStory(STORY, r);
+    for (const k of ["friend", "obstacles", "place"]) seen[k].add(st.vars[k]);
+    seen.secret1.add(st.flags.secret1);
+  }
+  assert.equal(seen.friend.size, 3);
+  assert.equal(seen.obstacles.size, 3);
+  assert.equal(seen.place.size, 3);
+  assert.deepEqual([...seen.secret1].sort(), [false, true], "secrets sometimes hidden, sometimes not");
+});
+
+test("pickStory and fill can't be tricked by odd specs or text", () => {
+  assert.deepEqual(S.pickStory(null), S.EMPTY);
+  assert.deepEqual(S.pickStory("x"), S.EMPTY);
+  const st = S.pickStory({ pick: { "bad key": [{ a: "1" }], g: [{ ok: "yes", n: 3, "x y": "no", __proto__: { evil: "1" } }], empty: [] }, chance: { f: 1, g: "1", "h i": 1 } }, () => 0);
+  assert.deepEqual({ ...st.vars }, { ok: "yes" });
+  assert.deepEqual({ ...st.flags }, { f: true });
+  assert.equal(S.fill("{ok} {missing} {constructor} {__proto__}", st.vars), "yes {missing} {constructor} {__proto__}");
+  assert.equal(S.fill(5, st.vars), 5);
+});
+
+test("secrets: each is behind one hidden reply, only shows when its flag is on, and leads back to the story", () => {
+  const flags = Object.keys(STORY.chance);
+  assert.deepEqual(flags, ["secret1", "secret2", "secret3"]);
+  const secretReplies = nodes.flatMap(([id, node]) => node.replies.filter((r) => r.when).map((r) => ({ from: id, ...r })));
+  assert.deepEqual(secretReplies.map((r) => r.when).sort(), flags, "one hidden reply per secret");
+  for (const r of secretReplies) {
+    assert.ok(/secret/.test(r.to), `${r.from} -> ${r.to}`);
+    // The secret scene can only be reached through its hidden reply.
+    const others = nodes.filter(([id]) => id !== r.from).flatMap(([, n]) => n.replies).filter((x) => x.to === r.to && !x.when);
+    assert.deepEqual(others, [], `${r.to} has an open door`);
+    assert.ok(FLOW[r.to].replies.some((x) => x.label === "What happens next? ▶"), `${r.to} rejoins the story`);
+    const from = FLOW[r.from].replies;
+    assert.ok(S.visibleReplies(from, { [r.when]: false }).length >= 1, `${r.from}: still has replies when the secret is hidden`);
+    assert.equal(S.visibleReplies(from, { [r.when]: false }).some((x) => x.to === r.to), false);
+    assert.equal(S.visibleReplies(from, { [r.when]: true }).some((x) => x.to === r.to), true);
+  }
+  for (const [id, node] of nodes) assert.ok(node.replies.some((r) => !r.when), `${id}: never only secret replies`);
+});
+
+test("forks and endings: two routes to the maze, three endings, and every ending can try another", () => {
+  assert.deepEqual(FLOW.c2fork.replies.map((r) => r.to), ["c2stove", "c2shelf"]);
+  for (const route of ["c2stove", "c2shelf"]) assert.ok(distances(route).get("c2robot") === 1, `${route} reaches the maze`);
+  const endings = FLOW.c3party.replies.map((r) => r.to);
+  assert.deepEqual(endings, ["c3endDance", "c3endSong", "c3endFire"]);
+  const scenes = endings.map((e) => textsOf(FLOW[e])[0]);
+  assert.equal(new Set(scenes).size, 3, "three different endings");
+  for (const e of endings) {
+    assert.ok(FLOW[e].replies.some((r) => r.to === "c3party"), `${e}: try another ending`);
+    assert.ok(FLOW[e].replies.some((r) => r.to === "c3q1"), `${e}: on to the quiz`);
+  }
+});
+
+/* ---------- Fresh mazes ---------- */
+
+test("mazes: hundreds of fresh mazes are all solvable, the right size, and 'best' is honest", () => {
+  for (const kind of ["first", "loops", "secret"]) {
+    const r = L.seeded(99);
+    const recipe = L.KINDS[kind];
+    const layouts = new Set();
+    for (let i = 0; i < 300; i++) {
+      const p = L.makeMaze(kind, r);
+      assert.ok(p !== L.PUZZLES.first && p !== L.PUZZLES.loops, `${kind}: never falls back`);
+      assert.equal(p.size, recipe.size);
+      assert.equal(p.loops, recipe.loops);
+      assert.ok(Object.isFrozen(p) && Object.isFrozen(p.walls));
+      const program = L.solve(p);
+      assert.ok(program, `${kind}: solvable`);
+      assert.equal(L.run(p, program).outcome, "goal");
+      assert.equal(program.length, p.best);
+      assert.ok(program.length <= L.MAX_BLOCKS, "fits in Botty's memory");
+      assert.ok(!L.isWall(p, ...p.start) && !L.isWall(p, ...p.goal));
+      if (recipe.moves) {
+        assert.ok(fewestMoves(p) >= recipe.moves[0] && fewestMoves(p) <= recipe.moves[1], `${kind}: route length`);
+      }
+      if (kind === "loops") assert.equal(p.best, 2);
+      layouts.add(JSON.stringify([p.start, p.goal, p.walls]));
+    }
+    assert.ok(layouts.size >= (kind === "loops" ? 8 : 100), `${kind}: plenty of different mazes (${layouts.size})`);
+  }
+});
+
+test("mazes: 'best' really is the fewest steps (checked against every shorter program)", () => {
+  const r = L.seeded(7);
+  for (let i = 0; i < 25; i++) {
+    const p = L.makeMaze("first", r);
+    // Without loops, fewest blocks = fewest moves = breadth-first distance.
+    assert.equal(p.best, fewestMoves(p));
+  }
+  const tiny = { size: 5, start: [0, 0], goal: [4, 0], walls: [], loops: true };
+  assert.deepEqual(L.solve(tiny), [{ dir: "right", times: 4 }]);
+  assert.equal(L.solve({ size: 5, start: [0, 0], goal: [4, 4], walls: [[1, 0], [0, 1]], loops: true }), null, "boxed in");
+});
+
+test("mazes: turning and flipping keeps the loops corridor a 2-step puzzle", () => {
+  for (let turns = 0; turns < 4; turns++) {
+    for (const flip of [false, true]) {
+      const p = L.transform(L.PUZZLES.loops, turns, flip);
+      assert.equal(L.solve(p).length, 2, `turns ${turns} flip ${flip}`);
+    }
+  }
 });

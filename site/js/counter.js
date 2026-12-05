@@ -1,35 +1,65 @@
-// Level counter: tells GoatCounter "someone opened Level 3" (or "someone graduated"), so we can see
-// which levels kids use, in the AI and Coding lessons. Decided with the site owner on 2026-12-05.
+// Chapter counter: tells GoatCounter "someone opened Chapter 3", "someone finished Chapter 3" or
+// "someone solved Chapter 3's puzzle" or "someone found Chapter 3's secret", so we can see where kids
+// stop and which paths they take. Decided with the site owner
+// on 2026-12-05.
 //
-// What is sent: one fixed path from the list below, as the same kind of no-cookie image request as the
-// page's visit-counter pixel, with no referrer. Never answers, never anything a child chose inside a
-// lesson, never ids. Each path at most once per page load. Any node not in the list sends nothing.
+// Scalable: each lesson's flow declares what to count (COUNT_BASE, CHAPTERS, COUNT_EXTRA); this file
+// turns that into a fixed table once, at page load. New chapters and new lessons need no change here.
+//
+// What is sent: one path from that table, as the same kind of no-cookie image request as the page's
+// visit-counter pixel, with no referrer. Every path must match PATH_RX, e.g. /study/ai/level3/done.
+// Never answers (right and wrong answers count the same), never ids. Each path at most once per page
+// load. Anything not in the table sends nothing.
 (function (root) {
   "use strict";
 
   const COUNT_URL = "https://amusechat.goatcounter.com/count";
-  const AI_LEVELS = 12; // AI lesson: level hubs "level2".."level12" (Level 1 is the page itself)
-  const CODING_LEVELS = 3; // Coding lesson: level hubs "code1".."code3"
+  // /study/<lesson>/level<1-99>, optionally /done, /solved or /secret; or /study/<lesson>/graduated.
+  const PATH_RX = /^\/study\/[a-z]{2,20}\/(level[1-9][0-9]?(\/(done|solved|secret))?|graduated)$/;
+  const BASE_RX = /^\/study\/[a-z]{2,20}$/;
+  const EXTRA_RX = /^graduated$/;
+  // A chat node id, or "<node id>:solved" for a puzzle widget shown on that node.
+  const EVENT_RX = /^[A-Za-z][A-Za-z0-9]{0,40}(:solved)?$/;
 
-  // Chat node id -> fixed counter path. Node ids are unique across lessons.
-  const PATHS = (() => {
-    const paths = Object.create(null);
-    for (let n = 2; n <= AI_LEVELS; n++) paths[`level${n}`] = `/study/ai/level${n}`;
-    paths.l12grad = "/study/ai/graduated";
-    for (let n = 1; n <= CODING_LEVELS; n++) paths[`code${n}`] = `/study/coding/level${n}`;
-    return Object.freeze(paths);
-  })();
+  const has = (obj, key) => !!obj && Object.prototype.hasOwnProperty.call(obj, key);
 
-  const pathFor = (id) => (typeof id === "string" && Object.prototype.hasOwnProperty.call(PATHS, id) ? PATHS[id] : null);
+  // Build the table (event id -> fixed path) from a lesson's flow:
+  //   COUNT_BASE:  "/study/ai"
+  //   CHAPTERS:    [{ n, hub, ends: [node ids], solved: [node ids or "<node>:solved"], secrets: [node ids] }]
+  //   COUNT_EXTRA: { "<node id>": "graduated" }
+  // Anything malformed is left out (never sent), rather than breaking the chat.
+  function buildTable(flow) {
+    const table = Object.create(null);
+    if (!flow || typeof flow.COUNT_BASE !== "string" || !BASE_RX.test(flow.COUNT_BASE) || !Array.isArray(flow.CHAPTERS)) {
+      return Object.freeze(table);
+    }
+    const base = flow.COUNT_BASE;
+    const isEvent = (id) => typeof id === "string" && EVENT_RX.test(id) && has(flow.FLOW, id.replace(/:solved$/, ""));
+    const put = (id, path) => {
+      if (isEvent(id) && PATH_RX.test(path) && !(id in table)) table[id] = path;
+    };
+    for (const ch of flow.CHAPTERS) {
+      if (!ch || !Number.isInteger(ch.n) || ch.n < 1 || ch.n > 99) continue;
+      put(ch.hub, `${base}/level${ch.n}`);
+      for (const id of [].concat(ch.ends || [])) put(id, `${base}/level${ch.n}/done`);
+      for (const id of [].concat(ch.solved || [])) put(id, `${base}/level${ch.n}/solved`);
+      for (const id of [].concat(ch.secrets || [])) put(id, `${base}/level${ch.n}/secret`);
+    }
+    for (const [id, name] of Object.entries(flow.COUNT_EXTRA || {})) {
+      if (typeof name === "string" && EXTRA_RX.test(name)) put(id, `${base}/${name}`);
+    }
+    return Object.freeze(table);
+  }
+
   const urlFor = (path) => `${COUNT_URL}?p=${path}`;
 
   // send(url) does the request; it's swapped for a recorder in tests.
-  function createCounter(send) {
+  function createCounter(send, table) {
     const sent = new Set();
     return {
       seen(id) {
-        const path = pathFor(id);
-        if (!path || sent.has(path)) return null;
+        const path = typeof id === "string" && has(table, id) ? table[id] : null;
+        if (!path || !PATH_RX.test(path) || sent.has(path)) return null;
         sent.add(path);
         try {
           send(urlFor(path));
@@ -49,7 +79,10 @@
     img.src = url;
   }
 
-  const api = { COUNT_URL, PATHS, pathFor, urlFor, createCounter };
+  const api = { COUNT_URL, PATH_RX, buildTable, urlFor, createCounter };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else root.IdlyCount = Object.assign({}, api, createCounter(imageSend));
+  else {
+    const table = buildTable(root.IdlyFlow);
+    root.IdlyCount = Object.assign({}, api, { table }, createCounter(imageSend, table));
+  }
 })(typeof window !== "undefined" ? window : undefined);

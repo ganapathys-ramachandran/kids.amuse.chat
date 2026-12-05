@@ -19,8 +19,18 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - Levels: 1 instructions (silly literal robot, dosa recipe), 2 sequences (Botty the robot on a 5x5
   grid, bugs/debugging, shortest path = 5), 3 loops (×2/×3/×4 repeat, best = 2 blocks).
   Planned next: 4 if/else, 5 debugging, 6 variables, 7 functions, 8 events, 9 algorithms, 10 build it.
-  Add a level: nodes in `coding-flow.js`, bump `LAST_LEVEL`, add it to `menu`, bump `CODING_LEVELS`
-  in `counter.js` (paths `/study/coding/level<n>`).
+  Add a chapter: nodes in `coding-flow.js`, bump `LAST_LEVEL`, add it to `menu` (counting follows
+  automatically from `CHAPTERS`; a puzzle widget should call `opts.solved()` on a win).
+- **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we
+  write over a real AI, to keep the scripted/safe and on-device promises): `site/js/story.js` picks a
+  cast (Idly/Vada/Pongal + occasion), obstacles (tiffin towers/sleeping cats/pickle jars) and place
+  (garden/rooftop/market street) per play from `STORY` in `coding-flow.js`, and fills `{placeholders}`
+  (also in labels and `who: "{face}"`). `STORY.chance` hides each of 3 secrets in ~half of plays;
+  replies with `when: "secretN"` show only then (dashed chip). Forks: `c2fork` (stove/shelf), endings
+  `c3endDance/Song/Fire`. Mazes are generated per card (`makeMaze`, `solve`, 🔀 New maze); the secret
+  tunnel is a 6x6 loops maze. Secrets found are counted as `/study/coding/level<n>/secret`.
+  Tests check all 27 story combinations (length, placeholders), 900 generated mazes, and fixed stories
+  in the browser (`IdlyChat.startOver(story)`, seeded `window.IdlyRandom`).
 - Tests: `tests/coding.test.js` (Node) and `tests/browser/coding.html` + `coding-tests.js` (Chrome).
 
 ## Brand and content (decided by the user)
@@ -58,12 +68,18 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   `site/js/visits.js` (`credentials: "omit"`, `referrerPolicy: "no-referrer"`, line stays `hidden` if JS
   is off or the read fails). Only that file may call `fetch`, only the lessons page loads it, and only
   that page's CSP has `connect-src` (exactly that URL). Same file as in music.amuse.chat.
-- Level counts (user chose this 2026-12-05 to see which levels kids use): `site/js/counter.js`
-  sends one image request `https://amusechat.goatcounter.com/count?p=/study/ai/level<2..12>` (or
-  `/study/ai/graduated`) the first time a level hub (or `l12grad`) is shown in a page load. Fixed
-  paths only, no referrer, never answers. It's the only file allowed `Image`/`img.src` (tests enforce);
-  the browser harness swaps the sender for a recorder so tests never hit GoatCounter. The grown-ups
-  note now says "answers never leave the device" and that level opens are counted; keep it true.
+- Chapter counts (user chose this 2026-12-05 to see where kids stop): `site/js/counter.js` sends one
+  image request `https://amusechat.goatcounter.com/count?p=<path>` the first time (per page load) a
+  chapter is **opened** (`/study/<lesson>/level<n>`), **finished** (`.../level<n>/done`, sent by either
+  last quiz answer, so answers never leak) or its puzzle **solved** (`.../level<n>/solved`), plus
+  `/study/ai/graduated`. Paths must match `PATH_RX` when the table is built and again when sent.
+  It's the only file allowed `Image`/`img.src` (tests enforce); harnesses swap the sender for a recorder.
+- Scalable: each lesson's flow exports `COUNT_BASE`, `CHAPTERS` (`{ n, hub, ends, solved }`) and optional
+  `COUNT_EXTRA`; counter.js builds its table from that. A new chapter or lesson needs no counter change.
+  Puzzle widgets get `{ solved }` from chat.js and call it on a win (counts as `<node>:solved`).
+  AI Chapter 1's hub is the letters `menu`, so its "opened" count includes anyone who opens the menu.
+- Reading it in GoatCounter: finished ÷ opened per chapter = how many keep going. Totals only, never one
+  child's path (on purpose). The grown-ups notes say opens and finishes are counted; keep that true.
 - Otherwise the only outbound request is a fixed visit-counter pixel:
   `https://amusechat.goatcounter.com/count?p=<fixed page path>` (no-JS, no cookie, `referrerpolicy="no-referrer"`,
   nothing added to the URL). GoatCounter site `amusechat` (created 2026-12-03 under the user's existing account): the user

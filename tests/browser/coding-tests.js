@@ -2,10 +2,15 @@
 // (timers are fast-forwarded), or open tests/browser/coding.html in any browser to watch.
 (function () {
   "use strict";
-  const { FLOW, START, CHARACTERS, DEFAULT_WHO, LAST_LEVEL } = window.IdlyFlow;
+  const { FLOW, START, CHARACTERS, DEFAULT_WHO, LAST_LEVEL, STORY } = window.IdlyFlow;
   const L = window.CodingLogic;
-  const speakerOf = (item, node) => (typeof item === "object" && item.who) || node.who || DEFAULT_WHO;
+  const S = window.IdlyStory;
   const chat = window.IdlyChat;
+  // Tests play fixed stories with every secret switched on; STORIES[0] unless a test picks another.
+  const STORIES = S.allStories(STORY);
+  let story = STORIES[0];
+  const fill = (t) => S.fill(t, story.vars);
+  const speakerOf = (item, node) => fill((typeof item === "object" && item.who) || node.who || DEFAULT_WHO);
 
   const tests = [];
   const test = (name, fn) => tests.push({ name, fn });
@@ -39,8 +44,9 @@
     b.click();
     await waitChips();
   }
-  async function fresh() {
-    chat.startOver();
+  async function fresh(which) {
+    story = which || STORIES[0];
+    chat.startOver(story);
     await waitChips();
   }
   function pathTo(target) {
@@ -55,9 +61,9 @@
     for (let id = target; prev.get(id); id = prev.get(id).from) path.unshift(prev.get(id).label);
     return path;
   }
-  async function goTo(id) {
-    await fresh();
-    for (const label of pathTo(id)) await tap(label);
+  async function goTo(id, which) {
+    await fresh(which);
+    for (const label of pathTo(id)) await tap(fill(label));
   }
   function latestBotMessages() {
     const all = $$("#log .msg");
@@ -82,7 +88,7 @@
     eq(labels(), FLOW[START].replies.map((r) => r.label));
   });
 
-  test("every node shows exactly its messages, widgets and replies", async () => {
+  test("every node shows exactly its messages (story details filled in), widgets and replies", async () => {
     for (const id of Object.keys(FLOW)) {
       await goTo(id);
       const node = FLOW[id];
@@ -93,14 +99,56 @@
         eq(shown[i].dataset.who, who, `${id}[${i}] speaker`);
         eq($(".who-name", shown[i]).textContent, CHARACTERS[who].name, `${id}[${i}] name tag`);
         const bubble = $(".bubble", shown[i]);
-        if (typeof item === "string") eq(bubble.textContent, plain(item), `${id}[${i}] text`);
-        else if (typeof item.text === "string") eq(bubble.textContent, plain(item.text), `${id}[${i}] text`);
+        if (typeof item === "string") eq(bubble.textContent, plain(fill(item)), `${id}[${i}] text`);
+        else if (typeof item.text === "string") eq(bubble.textContent, plain(fill(item.text)), `${id}[${i}] text`);
         else if (item.list) eq($$("li", bubble).length, item.list.length, `${id}[${i}] list`);
         else if (item.widget) assert($(".widget", bubble), `${id}[${i}] widget`);
         else if (item.kofi) assert($("a.kofi", bubble), `${id}[${i}] Ko-fi`);
       });
-      eq(labels(), node.replies.map((r) => r.label), `${id}: replies`);
+      eq(labels(), node.replies.map((r) => fill(r.label)), `${id}: replies (all secrets on)`);
+      assert(!/[{}]/.test($("#log").textContent), `${id}: a {placeholder} was left unfilled`);
     }
+  });
+
+  /* ---------- Mix-and-match stories ---------- */
+
+  test("each cast changes who Botty helps, who says thanks, and the words in the story", async () => {
+    for (const st of STORIES.filter((x, i) => i % 9 === 0)) {
+      // One story per cast (9 obstacle × place combos each).
+      await goTo("c2paths", st);
+      const first = latestBotMessages()[0];
+      eq(first.dataset.who, st.vars.face, "the friend thanks Botty");
+      assert($(".bubble", first).textContent.startsWith(`${st.vars.friend} here!`), "their own words");
+      assert($("#log").textContent.includes(st.vars.occasion), "the occasion");
+      assert($("#log").textContent.includes(st.vars.obstacles), "the obstacles");
+    }
+  });
+
+  test("hidden secrets: with a secret off, its reply never shows", async () => {
+    const off = { vars: STORIES[0].vars, flags: { secret1: false, secret2: false, secret3: false } };
+    await goTo("c1recipe", off);
+    assert(!labels().some((l) => /sparkle/.test(l)), "no sparkle");
+    eq(labels(), FLOW.c1recipe.replies.filter((r) => !r.when).map((r) => r.label));
+    await goTo("c1recipe");
+    const glint = chips().find((c) => /sparkle/.test(c.textContent));
+    assert(glint && glint.classList.contains("secret"), "secret reply shown, dashed");
+  });
+
+  test("forks: both kitchen routes lead to the maze, and all three endings can be reached", async () => {
+    for (const route of ["The busy stove 🔥", "The wobbly shelf 🪜"]) {
+      await goTo("c2fork");
+      await tap(route);
+      await tap("What happens next? ▶");
+      assert(lastWidget() && lastWidget().classList.contains("robot"), `${route}: maze`);
+    }
+    await goTo("c3party");
+    const endings = [];
+    for (const e of ["A dance loop 💃", "A song loop 🎵", "Fireworks! 🎆"]) {
+      await tap(e);
+      endings.push(latestBotMessages()[0].textContent);
+      await tap("Try another ending");
+    }
+    eq(new Set(endings).size, 3, "three different endings");
   });
 
   test("chapter titles show as storybook title cards", async () => {
@@ -139,27 +187,48 @@
     eq($$(".recipe-pile button", w).filter((b) => !b.hidden).length, L.RECIPE.length, "all steps back");
   });
 
-  /* ---------- Robot ---------- */
+  /* ---------- Robot (fresh mazes every time, so tests read the maze and plan from it) ---------- */
 
-  const robotAt = (w) => $$(".robot-grid .cell", w).findIndex((c) => c.classList.contains("bot"));
   const idx = (p, [x, y]) => y * p.size + x;
+  const robotAt = (w) => $$(".robot-grid .cell", w).findIndex((c) => c.classList.contains("bot"));
   async function runAndWait(w) {
     click(w, "▶ Run");
     await waitFor(() => !button(w, "▶ Run").disabled && /Yay|Bonk|Whoa|stopped|instructions first/.test($(".bot-line", w).textContent), "robot to finish");
     return $(".bot-line", w).textContent;
   }
+  function enter(w, program) {
+    for (const b of program) {
+      click(w, `Add step: ${b.dir}`);
+      if (b.times > 1) click(w, `Repeat the last step ${b.times} times`);
+    }
+  }
+  const inside = (p, x, y) => x >= 0 && y >= 0 && x < p.size && y < p.size;
+  // A program that walks to a square next to a wall and then steps into it.
+  function bonkProgram(p) {
+    for (let y = 0; y < p.size; y++) for (let x = 0; x < p.size; x++) {
+      if (L.isWall(p, x, y) || (x === p.goal[0] && y === p.goal[1])) continue;
+      for (const [dir, [dx, dy]] of Object.entries(L.DIRS)) {
+        if (!inside(p, x + dx, y + dy) || !L.isWall(p, x + dx, y + dy)) continue;
+        const path = L.solve({ ...p, goal: [x, y], loops: false });
+        // Skip routes that pass over the real goal (Botty would stop there first).
+        if (path && !L.run(p, path).path.some(([a, b]) => a === p.goal[0] && b === p.goal[1])) return path.concat([{ dir, times: 1 }]);
+      }
+    }
+    return null;
+  }
 
-  test("robot: the grid shows Botty, the idli and the walls, and describes them", async () => {
+  test("robot: the grid shows Botty, the friend, the story's obstacles, and describes them", async () => {
     await goTo("c2robot");
     const w = lastWidget();
-    const p = L.PUZZLES.first;
+    const p = w.puzzle;
     const cells = $$(".robot-grid .cell", w);
-    eq(cells.length, p.size * p.size, "25 squares");
+    eq(cells.length, p.size * p.size, "squares");
     eq(robotAt(w), idx(p, p.start), "Botty at the start");
-    assert(cells[idx(p, p.goal)].classList.contains("goal"), "idli at the goal");
-    for (const wall of p.walls) assert(cells[idx(p, wall)].classList.contains("wall"), "wall " + wall);
-    assert(/Botty the robot is at row 1, column 1/.test($(".robot-grid", w).getAttribute("aria-label")), "screen-reader description");
-    eq($$("button", w).filter((b) => /^×/.test(b.textContent)).length, 0, "no loop buttons in Level 2");
+    assert($(`.face-${story.vars.face}`, cells[idx(p, p.goal)]), "the friend's face at the goal");
+    for (const wall of p.walls) eq(cells[idx(p, wall)].textContent, story.vars.wall, "obstacle " + wall);
+    const label = $(".robot-grid", w).getAttribute("aria-label");
+    assert(label.includes(`${story.vars.friend} is at`) && label.includes("Tiffin towers at"), label);
+    eq($$("button", w).filter((b) => /^×/.test(b.textContent)).length, 0, "no loop buttons in Chapter 2");
   });
 
   test("robot: running nothing asks for instructions", async () => {
@@ -169,42 +238,64 @@
     await waitFor(() => /instructions first/.test($(".bot-line", w).textContent), "message");
   });
 
-  test("robot: a wall is a bug, then fixing the program reaches the idli", async () => {
+  test("robot: the shortest program wins, with no 'can you do better' nudge", async () => {
     await goTo("c2robot");
     const w = lastWidget();
-    const p = L.PUZZLES.first;
-    click(w, "Add step: right");
-    assert(/Bonk/.test(await runAndWait(w)), "bonk");
-    eq(robotAt(w), idx(p, p.start), "Botty didn't move into the wall");
-    click(w, "↩️ Undo");
-    eq($$(".robot-program li", w).map((li) => li.textContent), ["No steps yet"]);
-    for (const d of ["down", "down", "right", "right", "right"]) click(w, `Add step: ${d}`);
-    eq($$(".robot-program li", w).length, 5, "5 steps listed");
+    const p = w.puzzle;
+    const best = L.solve(p);
+    enter(w, best);
     const msg = await runAndWait(w);
-    assert(/Yay! 🎉 Botty reached Idly in 5 steps\.$/.test(msg), msg);
-    eq(robotAt(w), idx(p, p.goal), "Botty on the idli");
-    eq($$(".robot-grid .cell.trail", w).length, 5, "trail of 5 squares behind Botty");
+    eq(msg, `Yay! 🎉 Botty reached ${story.vars.friend} in ${best.length} steps.`);
+    eq(robotAt(w), idx(p, p.goal), "Botty on the goal");
+    eq($$(".robot-grid .cell.trail", w).length, best.length, "trail behind Botty");
   });
 
-  test("robot: edges, too-short programs, and a longer route that still asks for 5", async () => {
+  test("robot: bumping an obstacle is a bug, named after the story's obstacle", async () => {
     await goTo("c2robot");
     const w = lastWidget();
-    click(w, "Add step: up");
+    const prog = bonkProgram(w.puzzle);
+    assert(prog, "this maze has a reachable obstacle");
+    enter(w, prog);
+    const msg = await runAndWait(w);
+    assert(msg.startsWith(`Bonk! ${story.vars.wall} Botty bumped into a ${story.vars.obstacle} on move ${L.moveCount(prog)}.`), msg);
+  });
+
+  test("robot: edges, too-short programs, and a longer route that asks for the best", async () => {
+    await goTo("c2robot");
+    const w = lastWidget();
+    const p = w.puzzle;
+    const off = Object.entries(L.DIRS).find(([, [dx, dy]]) => !inside(p, p.start[0] + dx, p.start[1] + dy))[0];
+    enter(w, [{ dir: off, times: 1 }]);
     assert(/edge/.test(await runAndWait(w)), "edge");
     click(w, "Clear");
-    click(w, "Add step: down");
+    const best = L.solve(p);
+    enter(w, best.slice(0, 1));
     assert(/still over there/.test(await runAndWait(w)), "short");
     click(w, "Clear");
-    for (const d of ["down", "down", "down", "right", "right", "right", "up"]) click(w, `Add step: ${d}`);
-    assert(/in 7 steps\. Can you do it in 5\?/.test(await runAndWait(w)), "nudges toward shorter");
+    enter(w, best.concat([{ dir: off, times: 1 }])); // one step too many: Botty stops at the goal anyway
+    assert((await runAndWait(w)).endsWith(`Can you do it in ${p.best}?`), "nudges toward the shortest");
+  });
+
+  test("robot: 🔀 New maze gives a different maze and clears the program", async () => {
+    await goTo("c2robot");
+    const w = lastWidget();
+    const before = JSON.stringify(w.puzzle);
+    click(w, "Add step: down");
+    click(w, "🔀 New maze");
+    assert(JSON.stringify(w.puzzle) !== before, "different maze");
+    eq($$(".robot-program li", w).map((li) => li.textContent), ["No steps yet"]);
+    eq(robotAt(w), idx(w.puzzle, w.puzzle.start), "Botty back at the (new) start");
+    const best = L.solve(w.puzzle);
+    enter(w, best);
+    assert(/^Yay!/.test(await runAndWait(w)), "the new maze is solvable");
   });
 
   test("robot: buttons are locked while Botty runs", async () => {
     await goTo("c2robot");
     const w = lastWidget();
-    for (const d of ["down", "down", "right", "right", "right"]) click(w, `Add step: ${d}`);
+    enter(w, L.solve(w.puzzle));
     click(w, "▶ Run");
-    assert(button(w, "▶ Run").disabled && button(w, "Add step: up").disabled && button(w, "Clear").disabled, "locked");
+    assert(button(w, "▶ Run").disabled && button(w, "Add step: up").disabled && button(w, "Clear").disabled && button(w, "🔀 New maze").disabled, "locked");
     await waitFor(() => !button(w, "▶ Run").disabled, "unlock");
   });
 
@@ -217,19 +308,27 @@
     eq($$(".robot-program li", w).length, L.MAX_BLOCKS);
   });
 
-  test("robot with loops: down ×4, right ×4 wins in 2 steps", async () => {
+  test("robot with loops: the corridor (turned or flipped) is won in 2 steps", async () => {
     await goTo("c3robot");
     const w = lastWidget();
-    const p = L.PUZZLES.loops;
+    const p = w.puzzle;
     assert(button(w, "Repeat the last step 4 times").disabled, "nothing to repeat yet");
-    click(w, "Add step: down");
-    click(w, "Repeat the last step 4 times");
-    click(w, "Add step: right");
-    click(w, "Repeat the last step 4 times");
-    eq($$(".robot-program li", w).map((li) => li.textContent), ["⬇️ down ×4", "➡️ right ×4"]);
+    const best = L.solve(p);
+    eq(best.length, 2);
+    enter(w, best);
     const msg = await runAndWait(w);
-    assert(/in 2 steps\. Without loops that would be 8 steps!$/.test(msg), msg);
-    eq(robotAt(w), idx(p, p.goal), "Botty on the idli");
+    eq(msg, `Yay! 🎉 Botty reached ${story.vars.friend} in 2 steps. Without loops that would be ${L.moveCount(best)} steps!`);
+  });
+
+  test("secret tunnel: a bigger 6×6 maze with loops, solvable in its best", async () => {
+    await goTo("c3secret");
+    const w = lastWidget();
+    const p = w.puzzle;
+    eq(p.size, 6);
+    assert($(".robot-grid", w).classList.contains("big"), "6-wide grid");
+    const best = L.solve(p);
+    enter(w, best);
+    assert((await runAndWait(w)).startsWith(`Yay! 🎉 Botty reached ${story.vars.friend} in ${best.length} steps.`), "won");
   });
 
   test("two robot cards don't share a program", async () => {
@@ -245,10 +344,31 @@
 
   /* ---------- Counting and privacy (run last) ---------- */
 
-  test("level counter: each coding level was counted exactly once, nothing else", async () => {
+  test("chapter counter: each chapter opened, finished, puzzle solved and secret found, once each, nothing else", async () => {
     const C = window.IdlyCount;
-    const expected = Array.from({ length: LAST_LEVEL }, (_, i) => C.urlFor(`/study/coding/level${i + 1}`)).sort();
+    const expected = Array.from({ length: LAST_LEVEL }, (_, i) => ["", "/done", "/solved", "/secret"].map((s) => C.urlFor(`/study/coding/level${i + 1}${s}`))).flat().sort();
     eq(window.__countSent.slice().sort(), expected);
+  });
+
+  test("chapter counter: a puzzle only counts as solved when it's actually won", async () => {
+    const C = window.IdlyCount;
+    const sent = [];
+    const probe = C.createCounter((url) => sent.push(url), C.table);
+    const real = window.IdlyCount;
+    window.IdlyCount = Object.assign({}, real, probe);
+    try {
+      await goTo("c2robot");
+      const w = lastWidget();
+      enter(w, bonkProgram(w.puzzle));
+      await runAndWait(w); // bonk: not solved
+      eq(sent.filter((u) => u.endsWith("/solved")), [], "a bug isn't a win");
+      click(w, "Clear");
+      enter(w, L.solve(w.puzzle));
+      await runAndWait(w);
+      eq(sent.filter((u) => u.endsWith("/solved")), [C.urlFor("/study/coding/level2/solved")], "the win counts");
+    } finally {
+      window.IdlyCount = real;
+    }
   });
 
   test("every button has a name", async () => {
