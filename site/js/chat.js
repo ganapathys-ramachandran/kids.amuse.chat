@@ -70,6 +70,8 @@
   async function play(id) {
     const token = ++run;
     const node = FLOW[id];
+    // Level hubs and graduation are counted (fixed paths only, once per page load). See counter.js.
+    if (root.IdlyCount) root.IdlyCount.seen(id);
     bar.replaceChildren();
     for (const item of node.say) {
       const who = speakerOf(item, node);

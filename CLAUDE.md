@@ -35,11 +35,18 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 ## Privacy promise (tested, keep it true)
 - Nothing about a child is stored or sent. There is nowhere to type: no inputs, forms or uploads.
 - No cookies, localStorage, sessionStorage, IndexedDB, XHR/beacons, or URL/history changes.
+- Answers and choices inside lessons never leave the device.
 - Visit total (added 2026-12-04, user asked for a blog-style counter): the lessons page footer shows
   "👀 N visits and counting" from one read of `https://amusechat.goatcounter.com/counter/TOTAL.json` by
   `site/js/visits.js` (`credentials: "omit"`, `referrerPolicy: "no-referrer"`, line stays `hidden` if JS
   is off or the read fails). Only that file may call `fetch`, only the lessons page loads it, and only
   that page's CSP has `connect-src` (exactly that URL). Same file as in music.amuse.chat.
+- Level counts (user chose this 2026-12-05 to see which levels kids use): `site/js/counter.js`
+  sends one image request `https://amusechat.goatcounter.com/count?p=/study/ai/level<2..12>` (or
+  `/study/ai/graduated`) the first time a level hub (or `l12grad`) is shown in a page load. Fixed
+  paths only, no referrer, never answers. It's the only file allowed `Image`/`img.src` (tests enforce);
+  the browser harness swaps the sender for a recorder so tests never hit GoatCounter. The grown-ups
+  note now says "answers never leave the device" and that level opens are counted; keep it true.
 - Otherwise the only outbound request is a fixed visit-counter pixel:
   `https://amusechat.goatcounter.com/count?p=<fixed page path>` (no-JS, no cookie, `referrerpolicy="no-referrer"`,
   nothing added to the URL). GoatCounter site `amusechat` (created 2026-12-03 under the user's existing account): the user

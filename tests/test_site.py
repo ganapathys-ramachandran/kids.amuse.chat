@@ -24,7 +24,10 @@ PAGES = {"index.html": "/study", "ai/index.html": "/study/ai"}
 CHAT = "ai/index.html"
 COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
 TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
-ALLOWED_EXTERNAL = {KOFI, TOTAL_URL} | COUNTER_URLS
+LEVEL_COUNT_BASE = f"https://{COUNTER_HOST}/count"
+ALLOWED_EXTERNAL = {KOFI, TOTAL_URL, LEVEL_COUNT_BASE} | COUNTER_URLS
+# The one file allowed to count level opens (an image request, like the pixel, with fixed paths).
+COUNTER_JS = "counter.js"
 # The one file allowed to make a request: it reads the public visit total for the lessons page footer.
 VISITS_JS = "visits.js"
 # Pages that show the visit total (and so may connect to TOTAL_URL).
@@ -197,7 +200,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/logic.js", "../js/levels.js", "../js/flow.js", "../js/games.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/logic.js", "../js/levels.js", "../js/flow.js", "../js/games.js", "../js/counter.js", "../js/chat.js"])
 
     def test_every_script_file_is_loaded(self):
         loaded = {s.get("src") for s in self.page.scripts}
@@ -250,7 +253,22 @@ class PrivacyTests(unittest.TestCase):
             for b in banned:
                 if b == "fetch" and name == VISITS_JS:
                     continue  # checked by test_visit_total_is_one_fixed_cookieless_read
+                if b == "Image" and name == COUNTER_JS:
+                    continue  # checked by test_level_counter_sends_only_fixed_paths
                 self.assertIsNone(re.search(rf"\b{b}\b", code), f"{b} used in {name}")
+
+    def test_level_counter_sends_only_fixed_paths(self):
+        code = strip_js_comments(self.js[COUNTER_JS])
+        self.assertEqual(re.findall(r"https?://[^\s\"'`]+", code), [LEVEL_COUNT_BASE], "one fixed URL")
+        self.assertEqual(re.findall(r"\.src\s*=\s*([^;]+);", code), ["url"], "img.src only from urlFor")
+        self.assertIn("const urlFor = (path) => `${COUNT_URL}?p=${path}`;", code)
+        self.assertIn('paths[`level${n}`] = `/study/ai/level${n}`;', code)
+        self.assertIn('paths.l12grad = "/study/ai/graduated";', code)
+        self.assertLess(code.index('img.referrerPolicy = "no-referrer"'), code.index("img.src = url"), "no referrer, set before src")
+        self.assertEqual(len(re.findall(r"\bImage\b", js_code_only(code))), 1, "one image, nowhere else")
+        self.assertNotRegex(code, r"fetch|XMLHttpRequest|sendBeacon|innerHTML", "nothing else")
+        chat = read(SITE / "js" / "chat.js")
+        self.assertIn("root.IdlyCount.seen(id)", chat, "chat passes only the node id")
 
     def test_visit_total_is_one_fixed_cookieless_read(self):
         code = strip_js_comments(self.js[VISITS_JS])
@@ -271,6 +289,8 @@ class PrivacyTests(unittest.TestCase):
         # The only URL JS ever creates is the Ko-fi constant: no src= or href= built from anything else.
         for name, src in self.js.items():
             code = strip_js_comments(src)
+            if name == COUNTER_JS:
+                continue  # its one img.src is checked by test_level_counter_sends_only_fixed_paths
             self.assertNotRegex(code, r"\.(src|href|action|formAction)\s*=", name)
             self.assertNotRegex(code, r"""setAttribute\(\s*["'](src|href|action)""", name)
             for m in re.finditer(r"href:\s*([^,}]+)", code):

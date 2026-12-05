@@ -18,6 +18,12 @@
   <script src="../../site/js/levels.js"></script>
   <script src="../../site/js/flow.js"></script>
   <script src="../../site/js/games.js"></script>
+  <script src="../../site/js/counter.js"></script>
+  <script>
+    // Record level pings instead of sending them, so tests never add fake visits to the dashboard.
+    window.__countSent = [];
+    window.IdlyCount = Object.assign({}, window.IdlyCount, window.IdlyCount.createCounter((url) => window.__countSent.push(url)));
+  </script>
   <script src="../../site/js/chat.js"></script>
   <script src="dom-tests.js"></script>
 </body>
