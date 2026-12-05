@@ -17,7 +17,7 @@
   --hat: #2b8a3e;
   --clap: #c2255c;
   --kofi: #ff5e5b;
-  --max: 52rem;
+  --max: 60rem;
   color-scheme: light dark;
 }
 
@@ -102,7 +102,7 @@ button { font: inherit; color: inherit; }
 /* The keyboard: 4 grid columns per white key, black keys sit across the line between two whites. */
 .keyboard {
   display: grid; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 60% 40%;
-  height: 11.5rem; position: relative;
+  height: clamp(13rem, 30vh, 17rem); position: relative;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .key {
@@ -118,8 +118,8 @@ button { font: inherit; color: inherit; }
   grid-row: 1 / 2; z-index: 2; background: var(--black-key); color: #f3ede4;
   border-radius: 0 0 0.4rem 0.4rem; box-shadow: inset 0 -0.25rem 0 rgba(255, 255, 255, 0.12);
 }
-.key-note { font-weight: 800; font-size: 1rem; }
-.key-code { font-size: 0.7rem; opacity: 0.6; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; }
+.key-note { font-weight: 800; font-size: 1.2rem; }
+.key-code { font-size: 0.8rem; opacity: 0.6; font-family: ui-monospace, Menlo, monospace; text-transform: uppercase; }
 .key.white.down { background: var(--white-key-down); transform: translateY(2px); box-shadow: none; }
 .key.black.down { background: var(--black-key-down); transform: translateY(2px); }
 .key.loop-lit:not(.down) { background: var(--lit); color: #2b2622; }
@@ -190,6 +190,9 @@ button { font: inherit; color: inherit; }
 .site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-bottom: 0.5rem; }
 .site-footer p { margin: 0.4rem 0; }
 .site-footer .kofi { margin-left: 0.25rem; font-size: 0.85rem; }
+.visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; }
+.visits[hidden] { display: none; }
+.visit-count { color: var(--fg); }
 
 /* Loop recorder: always at the bottom, so Record is one thumb away */
 .loop-bar {
@@ -222,7 +225,7 @@ button { font: inherit; color: inherit; }
 /* Phones: one octave (C to C) so keys stay finger-sized. */
 @media (max-width: 34rem) {
   .key.extra { display: none; }
-  .keyboard { height: 10.5rem; }
+  .keyboard { height: 14rem; }
   .knob { width: 56px; height: 56px; }
   .pad-says { font-size: 1rem; }
   .drums, .knobs { gap: 0.45rem; }

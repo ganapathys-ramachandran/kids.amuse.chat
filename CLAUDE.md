@@ -5,7 +5,7 @@ Part of the Amuse family of playful learning sites for kids (about 8 to 13), nex
 a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Started 2026-12-02.
 
 ## What's on the page
-- **Keys**: 17 keys, C4 to E5 (phones show one octave, C to C). Computer keys: home row `A S D F G
+- **Keys** (made bigger 2026-12-04: page max width 60rem, keyboard `clamp(13rem, 30vh, 17rem)` tall, 14rem on phones): 17 keys, C4 to E5 (phones show one octave, C to C). Computer keys: home row `A S D F G
   H J K L ;` are the white keys, `W E T Y U O P` the black keys, `Z`/`X` change octave
   (deep, low, middle, high). Piano/Synth switch. Multitouch and sliding across keys (glissando).
 - **Drums**: Kick, Snare, Hi-hat, Clap on keys `1 2 3 4`, each with a volume fader.
@@ -18,10 +18,14 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 ## Privacy promise (tested, keep it true)
 - Nothing about a child is stored, recorded or sent. No inputs, forms or uploads: knobs and faders are
   `role="slider"` divs, not `<input>`. No microphone, camera, MIDI, audio files or media elements.
-- No cookies, localStorage, sessionStorage, IndexedDB, fetch/XHR/beacons, or URL/history changes.
-- The **only** outbound request is the no-JS visit-counter pixel
-  `https://amusechat.goatcounter.com/count?p=/music` (`referrerpolicy="no-referrer"`). Same GoatCounter
-  site as study (`amusechat`); keep its optional data fields turned off.
+- No cookies, localStorage, sessionStorage, IndexedDB, XHR/beacons, or URL/history changes.
+- Outbound requests: the no-JS visit-counter pixel `https://amusechat.goatcounter.com/count?p=/music`
+  (`referrerpolicy="no-referrer"`), and (added 2026-12-04, user asked for a blog-style counter) one
+  read of the public total `https://amusechat.goatcounter.com/counter/TOTAL.json` by `site/js/visits.js`
+  (`credentials: "omit"`, `referrerPolicy: "no-referrer"`). It fills the footer line "👀 N visits and
+  counting", which stays `hidden` if JS is off or the read fails. `visits.js` is the only file allowed
+  to call `fetch` (tests enforce it); CSP `connect-src` allows exactly that one URL. Same GoatCounter
+  site as study (`amusechat`, "allow visitor counts" on); keep its optional data fields turned off.
 - The Ko-fi link (`https://ko-fi.com/ganapathy`) is the only other external URL, opened only on a tap.
 - CSP: `default-src 'none'`, first-party scripts and styles only, `img-src` self, data: and the counter.
   Web Audio needs no CSP permission. JS sets layout through CSSOM (`el.style.gridColumn`,
@@ -45,7 +49,7 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   `test_browser.py`, which runs `tests/browser/index.html` in headless Chrome (no deps,
   `--virtual-time-budget` fast-forwards the loop). Skipped locally without Chrome, required in CI.
   `VERBOSE_BROWSER_TESTS=1` lists each in-browser test.
-- `node --test tests/`: logic and timing corner cases.
+- `node --test tests/`: logic and timing corner cases (`logic.test.js`) and the visit total (`visits.test.js`).
 - Browser harness: `spy.js` wraps storage, network, history, microphone/MIDI and audio-loading APIs
   before the site loads; `fake-engine.js` swaps in a recording engine so UI tests check exactly what
   would play and when. The real engine is rendered with OfflineAudioContext (drums audible then quiet,
