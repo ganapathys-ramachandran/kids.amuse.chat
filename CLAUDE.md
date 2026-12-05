@@ -44,6 +44,11 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   `📖 **Chapter n: Title**` card (chat.js styles lines starting with 📖) and *italic* narration; each
   quiz ends with a *To be continued…* cliffhanger; `l12grad` ends with **The end.** Copy says
   "chapter", node ids and counter paths still say `level<n>`. Picker labels: `Ch n · Title`.
+- **Mix-and-match** (user, 2026-12-05, same engine as Coding: `story.js`): `STORY` in `flow.js` picks the
+  weather Idly wakes up to, who sends the Ch 3 letter, the name of Dosa's chatbot cousin (Ch 7-8) and
+  Pongal's trip (Ch 10); 81 combinations. Secrets (each ~half of plays, `when: "secretN"`): `l1secret`
+  (mistakes jar), `l6secret` (brightest light), `l12secret` (old tiffin), counted as `/level<n>/secret`.
+  Graduation `l12grad` offers 3 endings: `l12endSchool`, `l12endStars`, `l12endCafe` (Botty cameo).
 - **Levels** (user, 2026-12-05: "slowly increase levels", then "all the way to level 12"). Level 1 =
   the IDLY letters. Level 2 (`level2`, `l2*`) is in `flow.js`. Levels 3 to 12 are data in
   `site/js/levels.js` (loaded before `flow.js`, merged into `FLOW`; it throws on duplicate ids):

@@ -35,7 +35,7 @@
     start: {
       say: [
         "📖 **Idly's Big Brain Adventure**",
-        "*In a busy kitchen called Tiffin Town, a soft, round rice cake opened its eyes for the very first time…*",
+        "*One {weather} morning, in a busy kitchen called Tiffin Town, a soft, round rice cake opened its eyes for the very first time…* {weatherEmoji}",
         "Hi! I'm **Idly** 👋 I have a brain made of numbers, and I know… absolutely nothing yet! 🙈",
         "My name stands for **I**ntelligence, **D**ata, **L**earning & **Y**ou. That's everything you need to understand AI!",
         "Will you help me find out what it all means? My tiffin friends will help too!",
@@ -239,7 +239,18 @@
         { label: "Fair or unfair?", to: "bias" },
         { label: "Can AI be wrong?", to: "poori" },
         MENU,
+        { label: "🫙 Shake the jar?", to: "l1secret", when: "secret1" },
       ],
+    },
+    // Secret 1 of 3 (only in some plays): reached only through the hidden reply above.
+    l1secret: {
+      who: "poori",
+      say: [
+        "*Rattle, rattle… a tiny folded note fell out of the jar!* 📜",
+        "It said: \"Every mistake is a clue for learning. Love, Future Idly.\" 💛",
+        "🔍 *Secret 1 of 3 found! The others only appear in some stories. Keep playing to find them all.*",
+      ],
+      replies: [{ label: "Back to the story ▶", to: "menu" }],
     },
 
     /* ---------- Y: Spot the fake ---------- */
@@ -800,8 +811,8 @@
       who: "pongal",
       say: [
         "Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids (about 8 to 13) understand AI.",
-        "The chat is **scripted**, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
-        "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened and finished (like \"Chapter 3\"). No names, answers or locations.",
+        "The chat is **scripted**, not a real AI, so it can't say anything unexpected. It's mixed and matched from pieces we wrote, so it changes a little each play. Nothing to type, and answers never leave the device.",
+        "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened and finished, and secrets found (like \"Chapter 3\"). No names, answers or locations.",
         "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
         "If it helped, you can buy us a coffee (or an idly). It keeps the lessons coming.",
         { kofi: true },
@@ -831,17 +842,43 @@
   const LEVELS = (loaded && Array.isArray(loaded.LEVELS) && loaded.LEVELS) || [];
   mergeLevels(FLOW, LEVELS);
 
-  // What counter.js counts: "chapter opened" (hub), "chapter finished" (either last quiz answer) and
-  // "puzzle solved". Chapter 1's hub is the letters menu. New chapters in levels.js are picked up here.
+  // What counter.js counts: "chapter opened" (hub), "chapter finished" (either last quiz answer),
+  // "puzzle solved" and "secret found". Chapter 1's hub is the letters menu. New chapters in levels.js
+  // (and their "l<n>secret" scenes) are picked up here.
   const COUNT_BASE = "/study/ai";
   const CHAPTERS = [
-    { n: 1, hub: "menu", ends: ["quiz3Yes", "quiz3No"] },
+    { n: 1, hub: "menu", ends: ["quiz3Yes", "quiz3No"], secrets: ["l1secret"] },
     { n: 2, hub: "level2", ends: ["l2quiz4Yes", "l2quiz4No"], solved: ["l2hotWin"] },
-    ...LEVELS.map((l) => ({ n: l.n, hub: `level${l.n}`, ends: [`l${l.n}q3Yes`, `l${l.n}q3No`] })),
+    ...LEVELS.map((l) => ({
+      n: l.n,
+      hub: `level${l.n}`,
+      ends: [`l${l.n}q3Yes`, `l${l.n}q3No`],
+      secrets: Object.keys(l.nodes).filter((id) => id === `l${l.n}secret`),
+    })),
   ];
+
+  // Mix-and-match (story.js): one of each is picked every play, and each secret shows in about half
+  // of plays. Tests check every combination fits the bubbles.
+  const STORY = {
+    pick: {
+      morning: [
+        { weather: "rainy", weatherEmoji: "🌧️" },
+        { weather: "sunny", weatherEmoji: "☀️" },
+        { weather: "windy", weatherEmoji: "🍃" },
+      ],
+      sender: [{ sender: "the Mayor of Tiffin Town" }, { sender: "the Tiffin Town Library" }, { sender: "the Post Office" }],
+      cousin: [{ cousin: "Chatty" }, { cousin: "Blabby" }, { cousin: "Professor Gab" }],
+      trip: [
+        { trip: "the seaside", tripEmoji: "🏖️" },
+        { trip: "the mountains", tripEmoji: "⛰️" },
+        { trip: "the big city", tripEmoji: "🏙️" },
+      ],
+    },
+    chance: { secret1: 0.5, secret2: 0.5, secret3: 0.5 },
+  };
   const COUNT_EXTRA = { l12grad: "graduated" };
 
-  const api = { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, mergeLevels, COUNT_BASE, CHAPTERS, COUNT_EXTRA };
+  const api = { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, mergeLevels, COUNT_BASE, CHAPTERS, COUNT_EXTRA, STORY };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.IdlyFlow = api;
 })(this);

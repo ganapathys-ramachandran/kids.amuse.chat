@@ -63,7 +63,7 @@
   level(3, "Idly gets a job", "idly", ["classification", "prediction", "recommendation", "generative", "filter bubble", "labels"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level3", "idly", [
       "📖 **Chapter 3: Idly gets a job**",
-      "*A letter arrived: \"Dear Idly, Tiffin Town needs your help!\"* 📬 Sorting the post, guessing the weather, picking songs… four jobs at once!",
+      "*A letter arrived from {sender}: \"Dear Idly, Tiffin Town needs your help!\"* 📬 Sorting post, guessing weather, picking songs… four jobs at once!",
       "AI does a few kinds of jobs, again and again. Let's meet them, and see how they choose what you watch.",
     ], [
       { label: "AI's four jobs", to: "l3jobs" },
@@ -289,7 +289,14 @@
       "*Puff!* Neural networks were *inspired* by brains, but they're much simpler. 🎈",
       "Your brain has about 86 billion real neurons, runs on about as much power as a dim light bulb, and can learn from just one or two examples.",
       "AI often needs thousands of examples to learn what you learn from one. You're pretty amazing! ✨",
-    ], [quizStart, hub, MENU]);
+    ], [quizStart, hub, MENU, { label: "✨ Follow the bright light?", to: "l6secret", when: "secret2" }]);
+
+    // Secret 2 of 3 (only in some plays).
+    add("l6secret", "idly", [
+      "*Deep inside Idly's brain, one light glowed brighter than all the rest…* ✨",
+      "It was my very first memory: the day *you* taught me what a cat is. 🐱 That's where all my learning began!",
+      "🔍 *Secret 2 of 3 found!*",
+    ], [{ label: "Back to the story ▶", to: "level6" }, MENU]);
 
     quiz("pongal", [
       { say: ["Chapter 6 quiz! 🥣 Question 1 of 3: a computer neuron says YES when…"],
@@ -367,7 +374,7 @@
       { say: ["Last one! **Asking only your best friends gives a fair sample of all kids.** True or false?"],
         right: ["False", "Correct! ✅ A fair sample needs lots of different kids."],
         wrong: ["True", "Not quite! A fair **sample** needs lots of different kids."], rightFirst: false },
-    ], nextLevel("*Case closed! Then Dosa's phone buzzed: \"Hi cousin! Guess what? I'm a chatbot now!\"* 📱 To be continued…"));
+    ], nextLevel("*Case closed! Then Dosa's phone buzzed: \"Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!\"* 📱 To be continued…"));
   });
 
   /* ======================= Level 8: inside a chatbot ======================= */
@@ -375,7 +382,7 @@
   level(8, "The chatty cousin", "dosa", ["pretraining", "fine-tuning", "feedback", "temperature", "hallucination", "guardrails"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level8", "dosa", [
       "📖 **Chapter 8: The chatty cousin**",
-      "*Dosa's little cousin bot had grown up into a big, chatty chatbot!* 📱 \"How did that happen?\" Dosa wondered.",
+      "*Dosa's little cousin bot, {cousin}, had grown up into a big, chatty chatbot!* 📱 \"How did that happen?\" Dosa wondered.",
       "You know chatbots guess tokens. But how does a token-guesser become a helpful assistant? Let's unroll it!",
     ], [
       { label: "Step 1: read everything", to: "l8pre" },
@@ -487,7 +494,7 @@
   level(10, "Out in the world", "pongal", ["accessibility", "data centres", "energy", "laws"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level10", "pongal", [
       "📖 **Chapter 10: Out in the world**",
-      "*Pongal packed a tiffin and took Idly on a trip, far beyond Tiffin Town.* 🎒",
+      "*Pongal packed a tiffin and took Idly on a trip to {trip}, far beyond Tiffin Town.* {tripEmoji}",
       "AI isn't only on screens. It helps people, changes jobs and uses energy. Let's take a look.",
     ], [
       { label: "How AI helps people", to: "l10help" },
@@ -665,6 +672,13 @@
         "🔍 Keep asking how the apps around you work.",
         "💛 Build things that help people, fairly and kindly.",
       ] },
+    ], [quizStart, hub, MENU, { label: "🔑 What's in the old tiffin?", to: "l12secret", when: "secret3" }]);
+
+    // Secret 3 of 3 (only in some plays).
+    add("l12secret", "pongal", [
+      "*Pongal opened a dusty old tiffin box. Inside was a tiny chef's hat with a golden A on it.* 👩‍🍳",
+      "\"This hat only appears for the bravest explorers,\" Pongal whispered. \"Wear it at your graduation!\"",
+      "🔍 *Secret 3 of 3 found! Found them all? You're a true Tiffin Town explorer.*",
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
@@ -685,8 +699,23 @@
       { who: "poori", text: "You never fall for puffed-up answers! 🎈" },
       { who: "vada", text: "You keep secrets secret, and spot fakes! 🕵️" },
       { who: "pongal", text: "And you think about both sides. So proud! 🥣" },
-      "*And that's how a rice cake who knew nothing became an AI Master Chef.* Keep being curious, kind and in charge of AI. 💛 **The end.**",
-    ], [ALL, MENU]);
+      "*So… what should Idly do next?*",
+    ], [
+      { label: "Open a school 🏫", to: "l12endSchool" },
+      { label: "Explore the stars 🔭", to: "l12endStars" },
+      { label: "Open a robot café ☕", to: "l12endCafe" },
+    ]);
+
+    // Three endings: kids choose what Idly does next.
+    const ending = (id, scene) =>
+      add(id, "idly", [
+        scene,
+        "*And that's how a rice cake who knew nothing became an AI Master Chef.* Keep being curious, kind and in charge of AI. 💛 **The end.**",
+        "*There are 3 endings. Which ones have you found?*",
+      ], [{ label: "Try another ending", to: "l12grad" }, ALL, MENU]);
+    ending("l12endSchool", "I opened a tiny school in Tiffin Town, where every rice cake learns: **guess, check, nudge, repeat**. 🏫 The very first lesson? *Always double-check.*");
+    ending("l12endStars", "I helped scientists sort millions of star photos, spotting **patterns** nobody had noticed. 🔭 Somewhere out there, a new star is now called *Idly-1*. ✨");
+    ending("l12endCafe", "I opened a robot café, and Botty served the dosas. ☕🤖 The menu says: *Made with AI, checked by humans.*");
   });
 
   const api = { LEVELS };

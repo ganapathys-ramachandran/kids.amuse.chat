@@ -2,7 +2,12 @@
 // (timers are fast-forwarded), or open tests/browser/index.html in any browser to watch.
 (function () {
   "use strict";
-  const { FLOW, START, KOFI_URL, CHARACTERS, DEFAULT_WHO } = window.IdlyFlow;
+  const { FLOW, START, KOFI_URL, CHARACTERS, DEFAULT_WHO, STORY } = window.IdlyFlow;
+  const S = window.IdlyStory;
+  // Tests play a fixed story with every secret switched on (the real page picks one at random).
+  const STORIES = S.allStories(STORY);
+  let story = STORIES[0];
+  const fill = (t) => S.fill(t, story.vars);
   const { CLUES, TRAINING, TESTING, BIAS, GRID, PICTURES, parsePicture, countOn } = window.IdlyLogic;
   const speakerOf = (item, node) => (typeof item === "object" && item.who) || node.who || DEFAULT_WHO;
   const chat = window.IdlyChat;
@@ -41,8 +46,9 @@
     await waitChips();
   }
 
-  async function fresh() {
-    chat.startOver();
+  async function fresh(which) {
+    story = which || STORIES[0];
+    chat.startOver(story);
     await waitChips();
   }
 
@@ -60,8 +66,8 @@
     return path;
   }
 
-  async function goTo(id) {
-    await fresh();
+  async function goTo(id, which) {
+    await fresh(which);
     for (const label of pathTo(id)) await tap(label);
   }
 
@@ -96,15 +102,40 @@
         eq(shown[i].dataset.who, who, `${id}[${i}] speaker`);
         eq($(".who-name", shown[i]).textContent, CHARACTERS[who].name, `${id}[${i}] name tag`);
         assert($(`.avatar.face-${who}`, shown[i]), `${id}[${i}] face`);
-        if (typeof item === "string") eq(bubble.textContent, plain(item), `${id}[${i}] text`);
-        else if (typeof item.text === "string") eq(bubble.textContent, plain(item.text), `${id}[${i}] text`);
+        if (typeof item === "string") eq(bubble.textContent, plain(fill(item)), `${id}[${i}] text`);
+        else if (typeof item.text === "string") eq(bubble.textContent, plain(fill(item.text)), `${id}[${i}] text`);
         else if (item.list) eq($$("li", bubble).length, item.list.length, `${id}[${i}] list items`);
         else if (item.widget) assert($(".widget", bubble), `${id}[${i}] widget missing`);
         else if (item.kofi) assert($("a.kofi", bubble), `${id}[${i}] Ko-fi missing`);
       });
-      eq(labels(), node.replies.map((r) => r.label), `${id}: replies`);
+      eq(labels(), node.replies.map((r) => r.label), `${id}: replies (all secrets on)`);
       eq($$("#log .typing").length, 0, `${id}: typing dots left behind`);
+      assert(!/\{[a-zA-Z]+\}/.test($("#log").textContent), `${id}: a {placeholder} was left unfilled`);
     }
+  });
+
+  test("each story fills in its own details, and a hidden secret's reply never shows", async () => {
+    const last = STORIES[STORIES.length - 1];
+    await goTo("level8", last);
+    assert($("#log").textContent.includes(last.vars.cousin), "the cousin's name");
+    await goTo("level10", last);
+    assert($("#log").textContent.includes(last.vars.trip), "the trip");
+    await goTo("mistakes", { vars: last.vars, flags: { secret1: false, secret2: false, secret3: false } });
+    assert(!labels().some((l) => /Shake the jar/.test(l)), "secret hidden");
+    await goTo("mistakes");
+    const jar = chips().find((c) => /Shake the jar/.test(c.textContent));
+    assert(jar && jar.classList.contains("secret"), "secret shown, dashed");
+  });
+
+  test("graduation offers three different endings, and you can try another", async () => {
+    await goTo("l12grad");
+    const seen = [];
+    for (const e of ["Open a school 🏫", "Explore the stars 🔭", "Open a robot café ☕"]) {
+      await tap(e);
+      seen.push(latestBotMessages()[0].textContent);
+      await tap("Try another ending");
+    }
+    eq(new Set(seen).size, 3, "three endings");
   });
 
   test("the child's reply appears as their own bubble", async () => {
@@ -464,7 +495,7 @@
   test("chapter counter: after visiting every screen, every chapter opened and finished was counted exactly once", async () => {
     const C = window.IdlyCount;
     const expected = [...new Set(Object.values(C.table))].map(C.urlFor).sort();
-    eq(expected.length, 12 * 2 + 2, "12 opened + 12 finished + hot-and-cold solved + graduated");
+    eq(expected.length, 12 * 2 + 1 + 3 + 1, "12 opened + 12 finished + hot-and-cold solved + 3 secrets + graduated");
     eq(window.__countSent.slice().sort(), expected, "chapter pings");
     for (const url of window.__countSent) assert(url.startsWith("https://amusechat.goatcounter.com/count?p=/study/ai/"), url);
   });
