@@ -5,6 +5,11 @@ loop recorder. Every sound is made with the Web Audio API. Nothing is recorded, 
 
 Live: https://music.amuse.chat
 
+## Contributing
+
+Ideas and fixes are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Everyone who helps is thanked in
+[CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## License
 
 - **Code:** [MIT](LICENSE).
