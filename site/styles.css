@@ -190,6 +190,7 @@ button { font: inherit; color: inherit; }
 .site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding-bottom: 0.5rem; }
 .site-footer p { margin: 0.4rem 0; }
 .site-footer .kofi { margin-left: 0.25rem; font-size: 0.85rem; }
+.copyright { font-size: 0.78rem; }
 .visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; }
 .visits[hidden] { display: none; }
 .visit-count { color: var(--fg); }
