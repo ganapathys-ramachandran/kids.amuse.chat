@@ -278,16 +278,59 @@ test("no kid gets stuck: the menu is 2 taps away, or at the end of a quiz", () =
   // The header's "Start over" button is always there too; this checks the chat itself.
   for (const [id] of nodes) {
     const taps = distances(id).get("menu");
-    const inQuiz = /^(quiz|fake)\d/.test(id);
-    assert.ok(taps !== undefined && taps <= (inQuiz ? 6 : 2), `${id} is ${taps} taps from the menu`);
+    // Question chains (quizzes, spot the fake, Level 2 games) may be longer; they end near the menu.
+    const inQuiz = /^(quiz|fake)\d|^l2(quiz|hot|exam|prompt)\d?/.test(id);
+    assert.ok(taps !== undefined && taps <= (inQuiz ? 8 : 2), `${id} is ${taps} taps from the menu`);
   }
 });
 
-test("the menu is the four IDLY letters, plus friends, quiz and grown-ups", () => {
+test("the menu is the four IDLY letters, then Level 2, friends and grown-ups", () => {
   const labels = FLOW.menu.replies.map((r) => r.label);
   assert.deepEqual(labels.slice(0, 4), ["I · Intelligence", "D · Data", "L · Learning", "Y · You"]);
   const targets = FLOW.menu.replies.map((r) => r.to);
-  for (const t of ["friends", "quiz1", "grownups"]) assert.ok(targets.includes(t), t);
+  for (const t of ["level2", "friends", "grownups"]) assert.ok(targets.includes(t), t);
+});
+
+/* ---------- Levels ---------- */
+
+const level2Ids = nodes.map(([id]) => id).filter((id) => id === "level2" || id.startsWith("l2"));
+
+test("Level 2 is reachable from the greeting, the menu and the end of the Level 1 quiz", () => {
+  assert.ok(FLOW.start.replies.some((r) => r.to === "level2"));
+  assert.ok(FLOW.menu.replies.some((r) => r.to === "level2"));
+  for (const end of ["quiz3Yes", "quiz3No"]) assert.ok(FLOW[end].replies.some((r) => r.to === "level2"), end);
+});
+
+test("every Level 2 lesson is one tap from the Level 2 menu, and the menu is one tap further", () => {
+  const dist = distances("level2");
+  for (const id of ["l2loss", "l2hot1", "l2exam", "l2tokens", "l2context", "l2prompt1", "l2privacy", "l2quiz1"]) {
+    assert.ok(dist.get(id) <= 2, `${id} is ${dist.get(id)} taps from the Level 2 menu`);
+  }
+  assert.ok(FLOW.level2.replies.some((r) => r.to === "menu"));
+});
+
+test("Level 2 stays inside Level 2 (plus the main menu), so the levels don't tangle", () => {
+  for (const id of level2Ids) {
+    for (const r of FLOW[id].replies) assert.ok(r.to === "menu" || level2Ids.includes(r.to), `${id} -> ${r.to}`);
+  }
+});
+
+test("Level 2 introduces its new words in bold", () => {
+  const all = level2Ids.flatMap((id) => textsOf(FLOW[id])).join(" ");
+  for (const w of ["weights", "loss", "overfitting", "tokens", "context window", "prompt", "server"]) {
+    assert.ok(all.includes(`**${w}**`), `${w} should be introduced in bold`);
+  }
+});
+
+test("hot and cold: every wrong nudge explains itself and sends you back to try again", () => {
+  for (const step of ["l2hot1", "l2hot2", "l2hot3"]) {
+    const outs = FLOW[step].replies.map((r) => r.to);
+    assert.equal(outs.length, 2, step);
+    const oops = outs.filter((o) => o.endsWith("Oops"));
+    assert.deepEqual(oops, [`${step}Oops`], `${step}: exactly one wrong nudge`);
+    assert.deepEqual(FLOW[oops[0]].replies.map((r) => r.to), [step], `${oops[0]} should go back to ${step}`);
+  }
+  assert.deepEqual(distances("l2hot1").get("l2hotWin"), 3, "three right nudges win");
 });
 
 test("every lesson and game is at most 2 taps from the menu", () => {
@@ -356,7 +399,7 @@ test("bot messages are bubble-sized and their **bold** markers are balanced", ()
 
 test("each quiz and spot-the-fake question has one right and one wrong answer, both moving on", () => {
   const rightStart = /^(Correct|Exactly|Right|Great detective work)!/;
-  for (const q of ["quiz1", "quiz2", "quiz3", "fake1", "fake2"]) {
+  for (const q of ["quiz1", "quiz2", "quiz3", "fake1", "fake2", "l2exam", "l2prompt1", "l2prompt2", "l2quiz1", "l2quiz2", "l2quiz3", "l2quiz4"]) {
     const outs = FLOW[q].replies.map((r) => r.to);
     assert.equal(outs.length, 2, q);
     const next = (id) => FLOW[id].replies.map((r) => r.to);

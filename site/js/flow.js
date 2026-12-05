@@ -26,6 +26,7 @@
   };
 
   const MENU = { label: "Show me the menu", to: "menu" };
+  const L2MENU = { label: "Level 2 menu", to: "level2" };
 
   const FLOW = {
     start: {
@@ -40,6 +41,7 @@
         { label: "Meet your friends!", to: "friends" },
         { label: "Let's play a game!", to: "games" },
         { label: "Show me all the lessons", to: "menu" },
+        { label: "I've done Level 1!", to: "level2" },
         { label: "I'm a grown-up", to: "grownups" },
       ],
     },
@@ -104,14 +106,14 @@
     },
 
     menu: {
-      say: ["Pick a letter of my name. Each one is a set of lessons!"],
+      say: ["**Level 1:** pick a letter of my name. Each one is a set of lessons! Done them all? Try **Level 2**."],
       replies: [
         { label: "I · Intelligence", to: "letterI" },
         { label: "D · Data", to: "letterD" },
         { label: "L · Learning", to: "letterL" },
         { label: "Y · You", to: "letterY" },
+        { label: "Level 2 · a bit harder", to: "level2" },
         { label: "Meet the gang", to: "friends" },
-        { label: "Quiz me!", to: "quiz1" },
         { label: "I'm a grown-up", to: "grownups" },
       ],
     },
@@ -431,18 +433,317 @@
       say: [
         "Correct! ✅ AI guesses, and guesses can be wrong. Always double-check.",
         { who: "poori", text: "No puffed-up answers fool you! 🎈" },
-        "You're officially **AI-smart**! 🏅",
+        "You're officially **AI-smart**! 🏅 Ready for something a bit spicier?",
       ],
-      replies: [MENU],
+      replies: [{ label: "Try Level 2!", to: "level2" }, MENU],
     },
     quiz3No: {
       who: "pongal",
       say: [
         "Not quite! AI guesses, and guesses can be wrong. Always double-check with a book or a grown-up.",
         { who: "poori", text: "That's me! I puff up and sound sure, but I can be wrong. 🎈" },
-        "Still, great job finishing the quiz! 🏅",
+        "Still, great job finishing the quiz! 🏅 Ready for something a bit spicier?",
       ],
-      replies: [MENU],
+      replies: [{ label: "Try Level 2!", to: "level2" }, MENU],
+    },
+
+    /* ======================= Level 2: a bit harder ======================= */
+    // Builds on Level 1. New words are in **bold**: weights, loss, overfitting, tokens,
+    // context window, prompt, server. Level 3 is "still cooking".
+
+    level2: {
+      say: [
+        "Welcome to **Level 2**! 🎉 Same snacks, slightly spicier ideas. 🌶️",
+        "You know AI learns from examples. Now let's see *how* it gets better, how chatbots read, and how to use AI like a pro.",
+      ],
+      replies: [
+        { label: "How AI learns from oops", to: "l2loss" },
+        { label: "Memorise or understand?", to: "l2exam" },
+        { label: "How chatbots read words", to: "l2tokens" },
+        { label: "Ask AI better questions", to: "l2prompt1" },
+        { label: "Where do my words go?", to: "l2privacy" },
+        { label: "Level 2 quiz", to: "l2quiz1" },
+        MENU,
+      ],
+    },
+
+    /* ---------- L2: learning from mistakes (guess, check, nudge) ---------- */
+
+    l2loss: {
+      say: [
+        "How does AI actually *get better*? It plays a giant game of **hot and cold**. 🔥🧊",
+        {
+          list: [
+            "1️⃣ **Guess:** make a guess, like \"this is a cat\".",
+            "2️⃣ **Check:** compare it with the right answer.",
+            "3️⃣ **Nudge:** tweak its numbers a tiny bit, so the next guess is closer.",
+            "🔁 **Repeat**, millions of times!",
+          ],
+        },
+        "Want to try being my teacher?",
+      ],
+      replies: [{ label: "Play hot and cold", to: "l2hot1" }, L2MENU],
+    },
+    l2hot1: {
+      say: [
+        "I'm guessing how many idlis fit in a tiffin box. The real answer is **12**, but pretend I don't know. 🤫",
+        "My first guess: **4**. Which way should I nudge?",
+      ],
+      replies: [
+        { label: "Higher! 🔥", to: "l2hot2" },
+        { label: "Lower! 🧊", to: "l2hot1Oops" },
+      ],
+    },
+    l2hot1Oops: {
+      say: ["Hmm, 4 is already less than 12. Going lower would make me *more* wrong! 🙈"],
+      replies: [{ label: "Try again", to: "l2hot1" }],
+    },
+    l2hot2: {
+      say: ["Okay, higher! My next guess: **20**. 🤔"],
+      replies: [
+        { label: "Higher! 🔥", to: "l2hot2Oops" },
+        { label: "Lower! 🧊", to: "l2hot3" },
+      ],
+    },
+    l2hot2Oops: {
+      say: ["Hmm, 20 is already more than 12. Going higher would take me further away! 🙈"],
+      replies: [{ label: "Try again", to: "l2hot2" }],
+    },
+    l2hot3: {
+      say: ["Closer! My guess: **13**. I'm only 1 away now. How big a nudge?"],
+      replies: [
+        { label: "Way, way lower!", to: "l2hot3Oops" },
+        { label: "A teeny bit lower", to: "l2hotWin" },
+      ],
+    },
+    l2hot3Oops: {
+      say: ["Careful! I'm only 1 away. A giant jump would zoom right past 12. Near the answer, **small nudges** work best."],
+      replies: [{ label: "Try again", to: "l2hot3" }],
+    },
+    l2hotWin: {
+      say: [
+        "**12!** 🎉 Guess, check, nudge… you just trained me!",
+        "Real AI does this with millions of numbers called **weights**. The score for \"how wrong was I?\" is called the **loss**.",
+        "Training means nudging the weights again and again until the loss is tiny. And near the answer, small nudges work best, just like you saw.",
+      ],
+      replies: [{ label: "Memorise or understand?", to: "l2exam" }, L2MENU, MENU],
+    },
+
+    /* ---------- L2: memorise or understand (overfitting) ---------- */
+
+    l2exam: {
+      who: "pongal",
+      say: [
+        "Story time! 📚 Two students get the same practice test before a big exam.",
+        {
+          list: [
+            "🦜 **Parrot** memorises every answer: \"Q1 is B, Q2 is C…\"",
+            "🦉 **Owl** learns *why* each answer is right.",
+          ],
+        },
+        "On exam day, all the questions are **new**. Who does better?",
+      ],
+      replies: [
+        { label: "Parrot!", to: "l2examParrot" },
+        { label: "Owl!", to: "l2examOwl" },
+      ],
+    },
+    l2examOwl: {
+      who: "pongal",
+      say: ["Correct! ✅ Owl understood the pattern, so new questions are no problem. 🦉"],
+      replies: [{ label: "How is AI like that?", to: "l2overfit" }],
+    },
+    l2examParrot: {
+      who: "pongal",
+      say: ["Not quite! Parrot only knows the old questions. New ones? Total panic. 🦜💦 Owl understood the pattern, so Owl wins."],
+      replies: [{ label: "How is AI like that?", to: "l2overfit" }],
+    },
+    l2overfit: {
+      say: [
+        "AI can be a parrot too! When it memorises its examples instead of learning the pattern, that's called **overfitting**.",
+        "That's why AI is always tested on examples it has **never seen**, like the lion in my teaching game. 🦁",
+        "More examples, and more *different* examples, help an AI become an owl. 🦉",
+      ],
+      replies: [{ label: "How chatbots read words", to: "l2tokens" }, L2MENU, MENU],
+    },
+
+    /* ---------- L2: tokens and the context window ---------- */
+
+    l2tokens: {
+      who: "dosa",
+      say: [
+        "Dosa again! 🥞 In Level 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.",
+        "A token is a chunk of text. Common words are one token. Long or rare words get chopped into pieces, a bit like this:",
+        {
+          list: [
+            "🍰 **cake** → cake",
+            "🤯 **unbelievable** → un · believ · able",
+            "🦖 **dinosaurs** → din · osaurs",
+          ],
+        },
+        "Each token becomes a **number**, because computers only do maths. Then the chatbot guesses the next token, again and again.",
+      ],
+      replies: [{ label: "Do chatbots remember?", to: "l2context" }, L2MENU],
+    },
+    l2context: {
+      who: "dosa",
+      say: [
+        "Only a bit! A chatbot can look back at a limited number of tokens. That's its **context window**, like a short-term memory. 🧠",
+        "In a very long chat, it can forget what you said at the start. And a brand-new chat usually starts with a blank memory.",
+        { who: "idly", text: "So if a chatbot \"forgets\" something, it isn't being rude. It's just a full plate! 🍽️" },
+      ],
+      replies: [{ label: "Ask AI better questions", to: "l2prompt1" }, L2MENU, MENU],
+    },
+
+    /* ---------- L2: better prompts ---------- */
+
+    l2prompt1: {
+      say: [
+        "What you type into an AI is called a **prompt**. Better prompts get better answers! Let's practise. ✍️",
+        "**Round 1:** you want help with a science project on volcanoes. 🌋",
+        { list: ["🅰️ \"volcano\"", "🅱️ \"Explain how volcanoes erupt, in 3 simple steps for a kid.\""] },
+      ],
+      replies: [
+        { label: "Prompt A", to: "l2prompt1No" },
+        { label: "Prompt B", to: "l2prompt1Yes" },
+      ],
+    },
+    l2prompt1Yes: {
+      say: ["Correct! ✅ B says **what** you want, **how** you want it, and **who** it's for. \"volcano\" could mean anything!"],
+      replies: [{ label: "Round 2", to: "l2prompt2" }],
+    },
+    l2prompt1No: {
+      say: ["Not quite! \"volcano\" is so short, the AI has to guess what you want. B says **what** you want, **how**, and **who** it's for."],
+      replies: [{ label: "Round 2", to: "l2prompt2" }],
+    },
+    l2prompt2: {
+      say: [
+        "**Round 2:** you're stuck on a maths problem. 🧮",
+        { list: ["🅰️ \"Just give me the answer.\"", "🅱️ \"Give me a hint, but let me solve it myself.\""] },
+      ],
+      replies: [
+        { label: "Prompt A", to: "l2prompt2No" },
+        { label: "Prompt B", to: "l2prompt2Yes" },
+      ],
+    },
+    l2prompt2Yes: {
+      say: ["Correct! ✅ A hint makes your brain do the workout. That's using AI to **learn**, not to copy. 💪"],
+      replies: [{ label: "Prompt tips, please", to: "l2promptTips" }],
+    },
+    l2prompt2No: {
+      say: ["Not quite! Copying the answer means your brain skips its workout. Asking for a hint keeps **you** in charge. 💪"],
+      replies: [{ label: "Prompt tips, please", to: "l2promptTips" }],
+    },
+    l2promptTips: {
+      say: [
+        "My prompt recipe: 🍳",
+        {
+          list: [
+            "🎯 **Be clear:** say exactly what you want.",
+            "🧒 **Say who it's for:** \"explain it for a kid\".",
+            "📋 **Ask for a shape:** \"in 3 steps\" or \"as a list\".",
+            "🔒 **No secrets:** never put your name, address or school in a prompt.",
+          ],
+        },
+        { who: "poori", text: "And even a perfect prompt can get a puffed-up wrong answer. Always double-check! 🎈" },
+      ],
+      replies: [{ label: "Where do my words go?", to: "l2privacy" }, L2MENU, MENU],
+    },
+
+    /* ---------- L2: where your words go ---------- */
+
+    l2privacy: {
+      who: "vada",
+      say: [
+        "Good question, detective! 🕵️ When you type into a real AI app, your words travel to a big computer far away, called a **server**, to get the answer. 📡",
+        "Some apps **keep** what you type, and might use it to train their next AI. So a secret typed once might not stay secret.",
+        "That's why rule number one is **keep secrets secret**. Use AI apps with a grown-up who has checked the settings.",
+        "Psst… this site isn't a real AI. Nothing you tap here goes anywhere. 🔍",
+      ],
+      replies: [{ label: "Level 2 quiz", to: "l2quiz1" }, L2MENU, MENU],
+    },
+
+    /* ---------- L2: quiz ---------- */
+
+    l2quiz1: {
+      who: "pongal",
+      say: ["Level 2 quiz! 🥣 Four questions, no rush.", "Question 1 of 4: an AI made a wrong guess while training. **What does it do next?**"],
+      replies: [
+        { label: "Gives up and cries", to: "l2quiz1No" },
+        { label: "Nudges its weights", to: "l2quiz1Yes" },
+      ],
+    },
+    l2quiz1Yes: {
+      who: "pongal",
+      say: ["Correct! ✅ Guess, check, nudge, repeat. That's training."],
+      replies: [{ label: "Next question", to: "l2quiz2" }],
+    },
+    l2quiz1No: {
+      who: "pongal",
+      say: ["Not quite! AI has no feelings to cry with. 😄 It nudges its weights so the next guess is a little better."],
+      replies: [{ label: "Next question", to: "l2quiz2" }],
+    },
+    l2quiz2: {
+      who: "pongal",
+      say: ["Question 2 of 4: **An AI that memorised its examples will be great at brand-new ones.** True or false?"],
+      replies: [
+        { label: "True", to: "l2quiz2No" },
+        { label: "False", to: "l2quiz2Yes" },
+      ],
+    },
+    l2quiz2Yes: {
+      who: "pongal",
+      say: ["Correct! ✅ Memorising is the parrot problem, called **overfitting**. 🦜 Understanding the pattern is what works on new things."],
+      replies: [{ label: "Next question", to: "l2quiz3" }],
+    },
+    l2quiz2No: {
+      who: "pongal",
+      say: ["Not quite! That's the parrot problem, called **overfitting**. 🦜 Memorising doesn't help with new questions."],
+      replies: [{ label: "Next question", to: "l2quiz3" }],
+    },
+    l2quiz3: {
+      who: "pongal",
+      say: ["Question 3 of 4: chatbots read text in small chunks. **What are they called?**"],
+      replies: [
+        { label: "Crumbs", to: "l2quiz3No" },
+        { label: "Tokens", to: "l2quiz3Yes" },
+      ],
+    },
+    l2quiz3Yes: {
+      who: "pongal",
+      say: ["Correct! ✅ Tokens. Each one becomes a number, and the chatbot guesses the next one.", { who: "dosa", text: "Unrolled perfectly! 🥞" }],
+      replies: [{ label: "Last question", to: "l2quiz4" }],
+    },
+    l2quiz3No: {
+      who: "pongal",
+      say: ["Not quite! Crumbs are for snacks like us. 😄 Chatbots read **tokens**."],
+      replies: [{ label: "Last question", to: "l2quiz4" }],
+    },
+    l2quiz4: {
+      who: "pongal",
+      say: ["Last one! An AI app asks which school you go to, *very* nicely. **Should you tell it?**"],
+      replies: [
+        { label: "It asked nicely…", to: "l2quiz4No" },
+        { label: "Nope, that's a secret", to: "l2quiz4Yes" },
+      ],
+    },
+    l2quiz4Yes: {
+      who: "pongal",
+      say: [
+        "Correct! ✅ Asking nicely doesn't make it safe. Your words may be kept on a server.",
+        { who: "vada", text: "Case closed! 🕵️" },
+        "You finished **Level 2**! 🏅🏅 Level 3 is still cooking in the kitchen. 🍳",
+      ],
+      replies: [L2MENU, MENU],
+    },
+    l2quiz4No: {
+      who: "pongal",
+      say: [
+        "Not quite! Asking nicely doesn't make it safe. Your words may be kept on a server, so keep secrets secret.",
+        { who: "vada", text: "Tell a grown-up if an app asks for personal stuff. 🕵️" },
+        "Still, you finished **Level 2**! 🏅🏅 Level 3 is still cooking in the kitchen. 🍳",
+      ],
+      replies: [L2MENU, MENU],
     },
 
     grownups: {
