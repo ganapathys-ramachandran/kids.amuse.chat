@@ -17,12 +17,16 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   I: what is AI, where it's used, mistakes jar. D: teach the robot, fair or unfair (bias),
   how Idly sees pictures (pixel grid). L: talk like a chatbot, can AI be wrong, mistakes jar.
   Y: be AI-smart, spot the fake, quiz.
-- **Levels** (added 2026-12-05, user: "let's slowly increase levels"): Level 1 = the IDLY letters
-  above. Level 2 (`level2` hub, node ids `l2*`, "a bit harder"): guess-check-nudge + hot-and-cold game
-  (weights, loss, small nudges), parrot vs owl (overfitting), tokens + context window, better prompts
-  (2 rounds + recipe), where your words go (server, apps may keep text), 4-question quiz. Reached from
-  the greeting ("I've done Level 1!"), the menu, and the end of the Level 1 quiz. Level 3 is "still
-  cooking"; add it as `level3`/`l3*` the same way, one level at a time. Tests keep each level self-contained.
+- **Levels** (user, 2026-12-05: "slowly increase levels", then "all the way to level 12"). Level 1 =
+  the IDLY letters. Level 2 (`level2`, `l2*`) is in `flow.js`. Levels 3 to 12 are data in
+  `site/js/levels.js` (loaded before `flow.js`, merged into `FLOW`; it throws on duplicate ids):
+  3 everyday jobs, 4 seeing & hearing, 5 making things, 6 number brains (neural nets), 7 data
+  detectives, 8 inside a chatbot, 9 AI that acts (agents, robots), 10 AI and our world, 11 tricky
+  questions (ethics, incl. one no-right-answer debate), 12 be a builder (ends at `l12grad`, "AI Master Chef").
+  Each level: hub `level<n>` (4 lessons, quiz, All levels, menu), lessons `l<n>*`, `ask()` questions
+  (`<id>Yes` starts "Correct!", `<id>No`), 3-question quiz `l<n>q1..3` ending at the next level, and a
+  `words` list the tests require in **bold**. Pickers: `levels` -> `levelsA` (2-6) / `levelsB` (7-12),
+  from the greeting and the menu. No progress is saved (privacy), so kids pick their level.
 - The tiffin gang (`CHARACTERS` in flow.js, CSS-drawn faces `.face-<id>`): Idly (guide),
   Dosa (word game), Poori (AI can be confidently wrong), Vada (safety detective, spot the fake),
   Pongal (quizmaster, grown-ups corner). Nodes set `who`; items can override with `{ who, text }`.
