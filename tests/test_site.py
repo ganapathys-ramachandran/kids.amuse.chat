@@ -206,7 +206,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/logic.js", "../js/levels.js", "../js/flow.js", "../js/games.js", "../js/counter.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/logic.js", "../js/levels.js", "../js/flow.js", "../js/games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
 
     def test_every_script_file_is_loaded_somewhere(self):
         loaded = set()
@@ -244,7 +244,7 @@ class CodingPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/coding-logic.js", "../js/coding-flow.js", "../js/coding-games.js", "../js/counter.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/coding-logic.js", "../js/coding-flow.js", "../js/coding-games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
         for s in self.page.scripts:
             self.assertIn("defer", s, s["src"])
             self.assertTrue(local_target(CODING, s["src"]).is_file(), s["src"])
@@ -302,14 +302,15 @@ class PrivacyTests(unittest.TestCase):
         self.assertEqual(re.findall(r"https?://[^\s\"'`]+", code), [LEVEL_COUNT_BASE], "one fixed URL")
         self.assertEqual(re.findall(r"\.src\s*=\s*([^;]+);", code), ["url"], "img.src only from urlFor")
         self.assertIn("const urlFor = (path) => `${COUNT_URL}?p=${path}`;", code)
-        self.assertIn('paths[`level${n}`] = `/study/ai/level${n}`;', code)
-        self.assertIn('paths[`code${n}`] = `/study/coding/level${n}`;', code)
-        self.assertIn('paths.l12grad = "/study/ai/graduated";', code)
+        # Paths come from each lesson's flow, but must match this pattern both when built and when sent.
+        self.assertEqual(code.count("PATH_RX.test(path)"), 2, "checked when the table is built and again when sending")
         self.assertLess(code.index('img.referrerPolicy = "no-referrer"'), code.index("img.src = url"), "no referrer, set before src")
         self.assertEqual(len(re.findall(r"\bImage\b", js_code_only(code))), 1, "one image, nowhere else")
         self.assertNotRegex(code, r"fetch|XMLHttpRequest|sendBeacon|innerHTML", "nothing else")
         chat = read(SITE / "js" / "chat.js")
         self.assertIn("root.IdlyCount.seen(id)", chat, "chat passes only the node id")
+        self.assertIn("root.IdlyCount.seen(`${nodeId}:solved`)", chat, "puzzles report only which node was solved")
+        self.assertIn(r"const PATH_RX = /^\/study\/[a-z]{2,20}\/(level[1-9][0-9]?(\/(done|solved|secret))?|graduated)$/;", code)
 
     def test_visit_total_is_one_fixed_cookieless_read(self):
         code = strip_js_comments(self.js[VISITS_JS])

@@ -801,7 +801,7 @@
       say: [
         "Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids (about 8 to 13) understand AI.",
         "The chat is **scripted**, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
-        "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened (like \"Chapter 3\"). No names, answers or locations.",
+        "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened and finished (like \"Chapter 3\"). No names, answers or locations.",
         "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit and a link back. The code is MIT.",
         "If it helped, you can buy us a coffee (or an idly). It keeps the lessons coming.",
         { kofi: true },
@@ -831,7 +831,17 @@
   const LEVELS = (loaded && Array.isArray(loaded.LEVELS) && loaded.LEVELS) || [];
   mergeLevels(FLOW, LEVELS);
 
-  const api = { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, mergeLevels };
+  // What counter.js counts: "chapter opened" (hub), "chapter finished" (either last quiz answer) and
+  // "puzzle solved". Chapter 1's hub is the letters menu. New chapters in levels.js are picked up here.
+  const COUNT_BASE = "/study/ai";
+  const CHAPTERS = [
+    { n: 1, hub: "menu", ends: ["quiz3Yes", "quiz3No"] },
+    { n: 2, hub: "level2", ends: ["l2quiz4Yes", "l2quiz4No"], solved: ["l2hotWin"] },
+    ...LEVELS.map((l) => ({ n: l.n, hub: `level${l.n}`, ends: [`l${l.n}q3Yes`, `l${l.n}q3No`] })),
+  ];
+  const COUNT_EXTRA = { l12grad: "graduated" };
+
+  const api = { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, mergeLevels, COUNT_BASE, CHAPTERS, COUNT_EXTRA };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.IdlyFlow = api;
 })(this);

@@ -461,15 +461,15 @@
     eq($("#log").getAttribute("role"), "log");
   });
 
-  test("level counter: after visiting every screen, each level and graduation was counted exactly once", async () => {
+  test("chapter counter: after visiting every screen, every chapter opened and finished was counted exactly once", async () => {
     const C = window.IdlyCount;
-    const expected = Object.values(C.PATHS).filter((path) => path.startsWith("/study/ai/")).map(C.urlFor).sort();
-    eq(expected.length, 12, "levels 2 to 12 plus graduation");
-    eq(window.__countSent.slice().sort(), expected, "level pings");
+    const expected = [...new Set(Object.values(C.table))].map(C.urlFor).sort();
+    eq(expected.length, 12 * 2 + 2, "12 opened + 12 finished + hot-and-cold solved + graduated");
+    eq(window.__countSent.slice().sort(), expected, "chapter pings");
     for (const url of window.__countSent) assert(url.startsWith("https://amusechat.goatcounter.com/count?p=/study/ai/"), url);
   });
 
-  test("level counter: opening a level again, or starting over, sends nothing new", async () => {
+  test("chapter counter: opening a chapter again, or starting over, sends nothing new", async () => {
     const before = window.__countSent.length;
     await goTo("level3");
     await goTo("level3");

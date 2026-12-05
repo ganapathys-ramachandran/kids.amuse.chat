@@ -80,10 +80,113 @@
   // "⬇️ down ×4" style label for a block.
   const blockLabel = (b) => `${ARROWS[b.dir]} ${b.dir}` + (b.times > 1 ? ` ×${b.times}` : "");
 
+  /* ---------- Fresh mazes every time ---------- */
+
+  const inside = (p, x, y) => x >= 0 && y >= 0 && x < p.size && y < p.size;
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+
+  // The program with the fewest blocks that reaches the goal, or null if there's none. Each block is
+  // one direction, repeated 1 to MAX_TIMES times (1 time only without loops). Breadth-first search
+  // over squares, so the first program found is a shortest one.
+  function solve(puzzle) {
+    const maxTimes = puzzle.loops ? MAX_TIMES : 1;
+    const key = ([x, y]) => x * 100 + y;
+    const prev = new Map([[key(puzzle.start), null]]);
+    const queue = [puzzle.start];
+    while (queue.length) {
+      const at = queue.shift();
+      if (same(at, puzzle.goal)) {
+        const program = [];
+        for (let k = key(at); prev.get(k); k = prev.get(k).from) program.unshift(prev.get(k).block);
+        return program;
+      }
+      for (const dir of Object.keys(DIRS)) {
+        const [dx, dy] = DIRS[dir];
+        for (let t = 1; t <= maxTimes; t++) {
+          const next = [at[0] + dx * t, at[1] + dy * t];
+          if (!inside(puzzle, ...next) || isWall(puzzle, ...next)) break;
+          if (prev.has(key(next))) continue;
+          prev.set(key(next), { from: key(at), block: { dir, times: t } });
+          queue.push(next);
+          if (same(next, puzzle.goal)) break; // the robot stops on the goal
+        }
+      }
+    }
+    return null;
+  }
+
+  // Seeded random numbers (mulberry32), so a maze can be replayed in tests.
+  function seeded(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const pickInt = (rand, n) => Math.min(n - 1, Math.floor(rand() * n));
+
+  // Turn and/or flip a puzzle, so the same idea looks different.
+  function transform(p, turns, flip) {
+    const n = p.size - 1;
+    const one = ([x, y]) => {
+      let [a, b] = flip ? [n - x, y] : [x, y];
+      for (let i = 0; i < turns; i++) [a, b] = [n - b, a];
+      return [a, b];
+    };
+    return { ...p, start: one(p.start), goal: one(p.goal), walls: p.walls.map(one) };
+  }
+
+  // Maze recipes: how big, how many walls, how long the shortest route must be.
+  const KINDS = Object.freeze({
+    first: Object.freeze({ size: 5, walls: [3, 5], loops: false, moves: [5, 7] }), // Chapter 2
+    loops: Object.freeze({ size: 5, loops: true }), // Chapter 3: the long corridor, turned or flipped
+    secret: Object.freeze({ size: 6, walls: [8, 11], loops: true, moves: [9, 13], blocks: [4, 7] }), // the secret tunnel
+  });
+
+  function movesOf(puzzle) {
+    const program = solve({ ...puzzle, loops: false });
+    return program ? program.length : null;
+  }
+
+  // A fresh, solvable maze. `best` is the fewest steps (blocks) a program needs.
+  function makeMaze(kind, rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const recipe = KINDS[kind] || KINDS.first;
+    if (recipe === KINDS.loops) {
+      const p = transform(PUZZLES.loops, pickInt(r, 4), r() < 0.5);
+      return freezeAll({ ...p, best: solve(p).length });
+    }
+    for (let attempt = 0; attempt < 400; attempt++) {
+      const size = recipe.size;
+      const corners = [[0, 0], [size - 1, 0], [0, size - 1], [size - 1, size - 1]];
+      const start = corners[pickInt(r, 4)];
+      const goal = [pickInt(r, size), pickInt(r, size)];
+      if (Math.abs(goal[0] - start[0]) + Math.abs(goal[1] - start[1]) < 3) continue;
+      const count = recipe.walls[0] + pickInt(r, recipe.walls[1] - recipe.walls[0] + 1);
+      const walls = [];
+      while (walls.length < count) {
+        const w = [pickInt(r, size), pickInt(r, size)];
+        if (!same(w, start) && !same(w, goal) && !walls.some((x) => same(x, w))) walls.push(w);
+      }
+      const p = { size, start, goal, walls, loops: recipe.loops };
+      const moves = movesOf(p);
+      if (moves === null || moves < recipe.moves[0] || moves > recipe.moves[1]) continue;
+      const best = solve(p).length;
+      if (recipe.blocks && (best < recipe.blocks[0] || best > recipe.blocks[1])) continue;
+      return freezeAll({ ...p, best });
+    }
+    // Practically never reached; the hand-made puzzles are always a safe fallback.
+    return kind === "secret" ? PUZZLES.loops : PUZZLES.first;
+  }
+
   const api = {
     RECIPE, RECIPE_JUMBLED, isNextStep,
     DIRS, ARROWS, MAX_BLOCKS, MAX_TIMES, PUZZLES,
     isBlock, isWall, moveCount, run, addStep, setRepeat, undo, blockLabel,
+    KINDS, solve, seeded, transform, makeMaze,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CodingLogic = api;

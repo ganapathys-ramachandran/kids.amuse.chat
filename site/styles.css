@@ -263,6 +263,8 @@ a.lesson:hover { border-color: var(--accent); }
   background: var(--bg); border: 2px solid var(--rule); border-radius: 10px; transition: background-color 0.15s;
 }
 .robot-grid .cell.wall { background: var(--rule); }
+.robot-grid.big { grid-template-columns: repeat(6, 1fr); max-width: 19rem; }
+.robot-grid.big .cell { font-size: 1.25rem; }
 .robot-grid .cell.trail { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); border-color: var(--accent); }
 .robot-grid .cell.bot { border-color: var(--accent); }
 .robot-grid .cell.goal .face { width: 2.1rem; height: 1.5rem; }
@@ -283,3 +285,6 @@ a.lesson:hover { border-color: var(--accent); }
 
 /* Copyright line at the bottom of the lessons page */
 .copyright { margin: 1rem 0 0; text-align: center; font-size: 0.8rem; color: var(--muted); }
+
+/* Secret replies (only some plays): a little sparkle so they feel found */
+.chip.secret { border-style: dashed; }

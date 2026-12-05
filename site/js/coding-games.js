@@ -27,7 +27,10 @@
 
   /* ---------- Level 1: make a dosa, step by step ---------- */
 
-  function recipe() {
+  const noop = () => {};
+
+  function recipe(opts) {
+    const solved = (opts && opts.solved) || noop;
     let done = 0;
     const steps = el("ol", { className: "recipe-done", "aria-label": "Your program" });
     const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the first step." });
@@ -55,6 +58,7 @@
             if (done === L.RECIPE.length) {
               say(line, "Perfect dosa! 🥞 Five steps in the right order. That's a program!");
               again.hidden = false;
+              solved();
             } else {
               say(line, `Yes! Step ${done} done. What's next?`);
             }
@@ -78,25 +82,24 @@
     );
   }
 
-  /* ---------- Levels 2 and 3: program Botty the robot ---------- */
+  /* ---------- Chapters 2 and 3: program Botty the robot ---------- */
 
-  function robotGame(puzzleName) {
-    const puzzle = L.PUZZLES[puzzleName];
+  // Story details (who Botty visits, what's in the way) come from the chat's story for this play.
+  const DEFAULT_LOOK = Object.freeze({ friend: "Idly", face: "idly", obstacle: "tiffin tower", obstacles: "tiffin towers", wall: "🍱" });
+  const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️" });
+
+  function robotGame(kind, opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    const vars = (opts && opts.story && opts.story.vars) || {};
+    const look = {};
+    for (const k of Object.keys(DEFAULT_LOOK)) look[k] = typeof vars[k] === "string" && vars[k] ? vars[k] : DEFAULT_LOOK[k];
+    let puzzle = L.makeMaze(kind, rand);
     let program = [];
     let running = false;
+    let cells = [];
 
-    const cells = [];
     const board = el("div", { className: "robot-grid", role: "img" });
-    board.setAttribute("aria-label", describe());
-    for (let y = 0; y < puzzle.size; y++) {
-      for (let x = 0; x < puzzle.size; x++) {
-        const cell = el("span", { className: "cell" });
-        if (L.isWall(puzzle, x, y)) cell.classList.add("wall");
-        cells.push(cell);
-        board.append(cell);
-      }
-    }
-
     const list = el("ol", { className: "robot-program", "aria-label": "Your program" });
     const line = el("p", { className: "bot-line", "aria-live": "polite" });
     const arrows = Object.keys(L.DIRS).map((dir) => {
@@ -114,13 +117,38 @@
     const runBtn = el("button", { type: "button", className: "btn small", textContent: "▶ Run" });
     const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
     const clearBtn = el("button", { type: "button", className: "btn ghost small", textContent: "Clear" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New maze" });
     runBtn.addEventListener("click", go);
     undoBtn.addEventListener("click", () => change(L.undo(program)));
     clearBtn.addEventListener("click", () => change([]));
+    newBtn.addEventListener("click", () => {
+      if (running) return;
+      puzzle = L.makeMaze(kind, rand);
+      build();
+      change([]);
+    });
 
     function describe() {
       const where = ([x, y]) => `row ${y + 1}, column ${x + 1}`;
-      return `${puzzle.size} by ${puzzle.size} grid. Botty the robot is at ${where(puzzle.start)}. Idly is at ${where(puzzle.goal)}. Tiffin towers at ${puzzle.walls.map(where).join("; ")}.`;
+      const plural = look.obstacles.charAt(0).toUpperCase() + look.obstacles.slice(1);
+      return `${puzzle.size} by ${puzzle.size} grid. Botty the robot is at ${where(puzzle.start)}. ${look.friend} is at ${where(puzzle.goal)}. ${plural} at ${puzzle.walls.map(where).join("; ")}.`;
+    }
+
+    // (Re)build the grid for the current maze.
+    function build() {
+      board.replaceChildren();
+      board.classList.toggle("big", puzzle.size > 5);
+      board.setAttribute("aria-label", describe());
+      cells = [];
+      for (let y = 0; y < puzzle.size; y++) {
+        for (let x = 0; x < puzzle.size; x++) {
+          const cell = el("span", { className: "cell" });
+          if (L.isWall(puzzle, x, y)) cell.classList.add("wall");
+          cells.push(cell);
+          board.append(cell);
+        }
+      }
+      card.puzzle = puzzle; // read-only hook for the browser tests
     }
 
     function draw(at, trail) {
@@ -133,8 +161,8 @@
         cell.classList.toggle("goal", goal);
         cell.classList.toggle("trail", trail.some(([tx, ty]) => tx === x && ty === y) && !here);
         if (here) cell.textContent = "🤖";
-        else if (goal) cell.replaceChildren(el("span", { className: "face face-idly", "aria-hidden": "true" }, el("span"), el("span")));
-        else cell.textContent = L.isWall(puzzle, x, y) ? "🍱" : "";
+        else if (goal) cell.replaceChildren(el("span", { className: `face face-${look.face}`, "aria-hidden": "true" }, el("span"), el("span")));
+        else cell.textContent = L.isWall(puzzle, x, y) ? look.wall : "";
       });
     }
 
@@ -145,6 +173,7 @@
       for (const b of arrows) b.disabled = running || full;
       for (const b of repeats) b.disabled = running || !program.length;
       runBtn.disabled = running;
+      newBtn.disabled = running;
       undoBtn.disabled = running || !program.length;
       clearBtn.disabled = running || !program.length;
       return full;
@@ -170,6 +199,7 @@
       running = false;
       sync();
       say(line, message(result));
+      if (result.outcome === "goal") solved();
     }
 
     function message(r) {
@@ -177,35 +207,37 @@
       const steps = `${n} step${n === 1 ? "" : "s"}`;
       if (r.outcome === "goal") {
         const moves = L.moveCount(program);
-        let text = `Yay! 🎉 Botty reached Idly in ${steps}.`;
+        let text = `Yay! 🎉 Botty reached ${look.friend} in ${steps}.`;
         if (puzzle.loops && moves > n) text += ` Without loops that would be ${moves} steps!`;
         if (n > puzzle.best) text += ` Can you do it in ${puzzle.best}?`;
         return text;
       }
-      if (r.outcome === "wall") return `Bonk! 🍱 Botty bumped a tiffin tower on move ${r.move}. That's a bug. Can you fix it?`;
+      if (r.outcome === "wall") return `Bonk! ${look.wall} Botty bumped into a ${look.obstacle} on move ${r.move}. That's a bug. Can you fix it?`;
       if (r.outcome === "edge") return `Whoa! 🙀 Botty nearly fell off the edge on move ${r.move}. That's a bug. Can you fix it?`;
-      if (r.outcome === "short") return "Botty stopped, but Idly is still over there. Add more steps!";
+      if (r.outcome === "short") return `Botty stopped, but ${look.friend} is still over there. Add more steps!`;
       return "Botty needs instructions first! Tap the arrows.";
     }
 
-    draw(puzzle.start, []);
-    change([]);
-    return el(
+    const card = el(
       "div",
       { className: "widget robot" },
-      el("h3", { textContent: puzzle.loops ? "Botty and the long garden 🌳" : "Botty's big delivery 🤖" }),
+      el("h3", { textContent: TITLES[kind] || TITLES.first }),
       el("p", { className: "hint", textContent: puzzle.loops ? "Tap an arrow, then a × button to repeat it." : "Tap the arrows to add steps, then press Run." }),
       board,
       el("div", { className: "row-buttons" }, ...arrows),
       repeats.length ? el("div", { className: "row-buttons" }, ...repeats) : null,
       list,
-      el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn),
+      el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn),
       line
     );
+    build();
+    change([]);
+    return card;
   }
 
-  const robot = () => robotGame("first");
-  const robotLoop = () => robotGame("loops");
+  const robot = (opts) => robotGame("first", opts);
+  const robotLoop = (opts) => robotGame("loops", opts);
+  const robotSecret = (opts) => robotGame("secret", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, el };
 })(typeof window !== "undefined" ? window : undefined);
