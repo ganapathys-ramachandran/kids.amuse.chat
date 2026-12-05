@@ -5,6 +5,11 @@ and coding with Dosa and Botty the robot. No sign-up, no ads, nothing about a ch
 
 Live: https://study.amuse.chat
 
+## Contributing
+
+Ideas and fixes are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Everyone who helps is thanked in
+[CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## License
 
 - **Code:** [MIT](LICENSE).

@@ -106,7 +106,7 @@
         "It teaches the ideas behind coding (instructions, sequences, loops) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
         "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
         "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
-        "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit and a link back. The code is MIT.",
+        "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
         "If it helped, you can buy us a coffee (or a dosa). It keeps the story going.",
         { kofi: true },
       ],
