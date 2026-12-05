@@ -23,7 +23,9 @@ TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
 AUTHOR = "Ganapathy Subramanian Ramachandran"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 MIT_URL = "https://github.com/ganapathys-ramachandran/music.amuse.chat/blob/main/LICENSE"
-ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL, CC_BY, MIT_URL}
+REPO_URL = "https://github.com/ganapathys-ramachandran/music.amuse.chat"
+CONTRIBUTORS_URL = "https://github.com/ganapathys-ramachandran/music.amuse.chat/blob/main/CONTRIBUTORS.md"
+ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL}
 # The one file allowed to make a request: it reads the public visit total for the footer.
 VISITS_JS = "visits.js"
 
@@ -315,6 +317,19 @@ class LicenseTests(unittest.TestCase):
         self.assertIn(f'href="{MIT_URL}"', line)
         self.assertIn(f'href="{CC_BY}"', line)
         self.assertIn("credit", line)
+        self.assertIn(f'href="{REPO_URL}"', line, "invites changes on GitHub")
+        self.assertIn(f'href="{CONTRIBUTORS_URL}"', line, "says contributors are thanked")
+
+    def test_contributing_files_exist_and_link_up(self):
+        contributors = read(ROOT / "CONTRIBUTORS.md")
+        self.assertIn(AUTHOR, contributors)
+        self.assertIn("Add yourself below", contributors)
+        contributing = read(ROOT / "CONTRIBUTING.md")
+        for needed in ("CONTRIBUTORS.md", "python3 -m unittest discover tests", "node --test tests/", "(LICENSE)", "(LICENSE-CONTENT.md)"):
+            self.assertIn(needed, contributing)
+        template = read(ROOT / ".github" / "pull_request_template.md")
+        self.assertIn("I added myself to `CONTRIBUTORS.md`", template)
+        self.assertIn("[CONTRIBUTING.md](CONTRIBUTING.md)", read(ROOT / "README.md"))
 
 
 if __name__ == "__main__":
