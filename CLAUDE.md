@@ -4,16 +4,40 @@ Part of the Amuse family of playful learning sites for kids (about 8 to 13), nex
 `study.amuse.chat`. A piano/synth keyboard, four drum pads with volume faders, four sound knobs and
 a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Started 2026-12-02.
 
-## What's on the page
-- **Keys** (made bigger 2026-12-04: page max width 60rem, keyboard `clamp(13rem, 30vh, 17rem)` tall, 14rem on phones): 17 keys, C4 to E5 (phones show one octave, C to C). Computer keys: home row `A S D F G
-  H J K L ;` are the white keys, `W E T Y U O P` the black keys, `Z`/`X` change octave
-  (deep, low, middle, high). Piano/Synth switch. Multitouch and sliding across keys (glissando).
-- **Drums**: Kick, Snare, Hi-hat, Clap on keys `1 2 3 4`, each with a volume fader.
-- **Knobs**: Brightness (low-pass), Echo (dotted-eighth delay), Wobble (vibrato), Fade out (release).
-- **Loop**: 2 bars at 96 bpm (5 s). Record (overdubs, metronome clicks while recording), Play,
-  Stop, Clear, and a "Tidy timing" toggle (snap to 16th notes). In memory only; gone on reload.
-- **Tiny tips**: `<details>` blocks on notes, beats, loops, knobs, and "no sound?" (iPhone silent switch).
-- Copy style: quirky, humble, kid-friendly.
+## What's on the page (v2, 2026-12-05)
+- **Layouts** (`#layout-standard` / `#layout-advanced`, top of the page, in memory only): Standard is
+  the kid-sized set. Advanced unhides every `.adv-only` element (they start `hidden` in the HTML, so
+  no-JS shows Standard): 4 more knobs, grown-up names under each knob ("filter cutoff", "release"…),
+  the Beat maker panel, the step-sequencer tip, all 17 keys on phones, and a readout with octave and Hz.
+  Switching layout keeps everything you made (knobs, loop, lesson).
+- **Keys** (bigger since 2026-12-04): 17 keys, C4 to E5 (phones show one octave in Standard). Home row
+  `A S D F G H J K L ;` white keys, `W E T Y U O P` black keys, `Z`/`X` octave (deep, low, middle,
+  high). Multitouch and glissando. **Instruments** (user asked, 2026-12-05): Piano, Flute, Veena,
+  Harmonium, Synth, each with a one-line "about". **Note names**: `C D E` or Carnatic sargam
+  `Sa Ri Ga` with C as Sa (black keys Ri₁, Ga₁, Ma₂, Da₁, Ni₁).
+- **Learn a song** (both layouts): pick a song, the next key glows (`.key.guide`), the lesson waits for
+  the right key (gentle "a little higher/lower" hint, no timer or score), note strip shows progress,
+  Listen plays it on the current instrument (Done cancels), From the top restarts. Songs are only
+  traditional or public domain: Sarali varisai 1 and 2, Twinkle, Ode to Joy, Mary Had a Little Lamb,
+  Jingle Bells chorus. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
+  `|` phrase); tests check every song fits the phone keyboard.
+- **Drums**: kit switch Drums (Kick, Snare, Hi-hat, Clap) or **Mridangam** (Thom bass head, Tha slap,
+  Dhi short ring, Nam bell ring; right head tuned to Sa), keys `1 2 3 4`, a volume fader each.
+- **Knobs**: Brightness, Echo, Wobble, Fade out; Advanced adds Fade in (attack), Squelch (resonance),
+  Thickness (detune), Keys volume.
+- **Beat maker** (Advanced): tempo 60–160 bpm, loop length 1/2/4 bars (both locked while the loop
+  plays, with a note why), metronome, and a 16-step grid per drum of the current kit. Grid hits are
+  loop events with `grid: true` and play in every bar; the playhead lights the current column.
+- **Loop**: Record (overdubs, clicks while recording or with the metronome on), Play, Stop, Clear
+  (also clears the grid), "Tidy timing". In memory only; gone on reload.
+- **Tiny tips**: notes, beats (shows the current bpm), loops, knobs, Sa Ri Ga, the Indian
+  instruments, step sequencer (Advanced), "no sound?".
+- Copy style: quirky, humble, kid-friendly. Instruments are described as "friendly cousins" of the
+  real ones, since they are synthesized.
+
+## Ideas not built yet
+- A mridangam lesson (learn a rhythm the way the songs teach notes), more songs and varisais, and
+  instrument-specific playing (veena slides between notes, flute breath pressure).
 
 ## Privacy promise (tested, keep it true)
 - Nothing about a child is stored, recorded or sent. No inputs, forms or uploads: knobs and faders are
@@ -33,11 +57,15 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 
 ## Stack
 - Plain HTML + CSS + first-party scripts, no build step, no dependencies.
-- `site/js/logic.js`: pure logic, exported for Node: key map, note maths, knob/fader curves, loop
-  timing (quantize, `recordEvent`, `eventsBetween`, `beatsBetween`). Each recorded event has
+- `site/js/logic.js`: pure logic, exported for Node: key map, note maths, instruments, kits, knob/fader
+  curves, loop timing (quantize, `recordEvent`, `eventsBetween`, `beatsBetween`), tempo and bars
+  (`setTempo` stretches sounds with the beat; `setBars` repeats or trims), the step grid
+  (`toggleStep`), sargam names, songs (`parseSong`) and lessons (`createLesson`, `lessonPress`). Each recorded event has
   `bornPass` so it isn't replayed in the same pass it was played live; it's reset when the loop restarts.
 - `site/js/sound.js`: `AmuseSound.createEngine(ctx)` builds the audio graph on any (Offline)AudioContext.
-  Chain: keys -> brightness filter (+ echo loop) -> master -> compressor -> soft-clip curve (never
+  Instruments in `startVoice` (piano, flute with breath noise, veena pluck with a small slide into
+  the note, harmonium reeds, synth); mridangam strokes in `DRUM_SOUNDS`. `setTempo` keeps the echo
+  on a dotted eighth. Chain: keys -> brightness filter (+ echo loop) -> master -> compressor -> soft-clip curve (never
   above 0.95) -> speakers. Max 12 held notes (oldest is let go). `AmuseSound.start()` makes the one
   real AudioContext on the first tap or key press.
 - `site/js/app.js`: builds the DOM with `createElement`/`textContent`, wires pointer + keyboard events,
@@ -55,6 +83,13 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   would play and when. The real engine is rendered with OfflineAudioContext (drums audible then quiet,
   release fades, echo dies away, everything at once never clips, fader 0 is silent). Offline renders
   wait in 1 ms steps because they run outside Chrome's virtual clock.
+- `tests/browser/index.html` is the real page's body (minus the counter pixel); `test_site.py` fails if
+  an id on the page is missing there, so regenerate it after changing `site/index.html`.
+- The virtual-time budget is 5,000,000 ms: the offline renders poll in 1 ms steps and use it up.
+- On 2026-12-05, 11 more injected bugs in the v2 features (lesson accepts any key, grid can't turn off,
+  tempo doesn't move sounds, sargam off by one, Advanced visible at start, keys ignore the kit, Done
+  doesn't stop Listen, tempo unlocked while playing, innerHTML, veena slide, harmonium never stops)
+  were all caught.
 - On 2026-12-02, 12 injected bugs (storage write, fetch, tracking image, getUserMedia, HTML injection,
   double replay, no quantize, echo feedback runaway, stuck note on blur, URL change, no clip guard,
   key-repeat retrigger) were each caught. Repeat after big test changes.
@@ -74,4 +109,6 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 
 ## Preview
 - `music-amuse` in `ai-lab/.claude/launch.json` (port 8020).
-- Phone screenshots: headless Chrome can't go narrower than ~500 px, so use Playwright at 390x844.
+- Phone screenshots: headless Chrome's window can't go narrower than ~500 px. Use Playwright at 390x844,
+  or (if Playwright is busy) Chrome's DevTools protocol with `Emulation.setDeviceMetricsOverride`
+  from a small Node script (Node's built-in WebSocket; no installs).

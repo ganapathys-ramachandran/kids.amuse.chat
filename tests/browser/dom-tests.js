@@ -57,12 +57,16 @@
 
   /* ---------- Building the instrument ---------- */
 
-  test("builds 17 keys, 4 pads with faders, 4 knobs and 8 beat dots", () => {
+  const visible = (sel) => $$(sel).filter((n) => n.offsetParent !== null);
+
+  test("builds 17 keys, 2 kits of pads with faders, 8 knobs and 8 beat dots; standard shows 4 of each", () => {
     eq(keys().length, 17);
     eq($$("#keyboard .key.black").length, 7);
-    eq($$("#drums .pad").length, 4);
-    eq($$("#drums .fader").length, 4);
-    eq($$("#knobs .knob").length, 4);
+    eq($$("#drums .pad").length, 8);
+    eq($$("#drums .fader").length, 8);
+    eq(visible("#drums .pad").length, 4);
+    eq($$("#knobs .knob").length, 8);
+    eq(visible("#knobs .knob").length, 4);
     eq($$("#loop-beats .beat").length, 8);
     eq($$("#loop-beats .beat.bar").length, 2);
   });
@@ -108,7 +112,8 @@
   });
 
   test("first tap sends every knob and fader setting to the engine", () => {
-    const first = fake.calls.slice(0, 8).map((c) => c.fn + ":" + c.id);
+    const first = fake.calls.slice(0, 20).map((c) => c.fn + ":" + c.id);
+    assert(fake.calls.slice(0, 20).some((c) => c.fn === "setTempo" && c.bpm === 96), "tempo too");
     for (const kn of L.KNOBS) assert(first.includes("setKnob:" + kn.id), kn.id);
     for (const d of L.DRUMS) assert(first.includes("setDrumVolume:" + d.id), d.id);
   });
@@ -508,10 +513,10 @@
 
   for (const d of L.DRUMS) {
     test(`real engine: the ${d.name.toLowerCase()} makes a short sound`, async () => {
-      const r = await render(1, (e) => e.drum(d.id, 0));
+      const r = await render(2, (e) => e.drum(d.id, 0));
       assert(r.finite, "no NaN");
       assert(r.peak(r.slice(0, 0.3)) > 0.05, "audible");
-      assert(r.peak(r.slice(0.6, 1)) < 0.002, "and then quiet");
+      assert(r.peak(r.slice(1.3, 2)) < 0.002, "and then quiet");
     });
   }
 
@@ -590,6 +595,340 @@
       e.playNote(60, "kazoo", 0, 0.1); // unknown voice falls back to piano
     });
     assert(r.finite);
+  });
+
+  /* ---------- v2: layouts ---------- */
+
+  test("the page starts in the standard layout, with advanced parts hidden", () => {
+    fresh();
+    eq($("#layout-standard").getAttribute("aria-pressed"), "true");
+    assert($(".groove").hidden, "beat maker hidden");
+    for (const n of $$(".adv-only")) assert(n.hidden, "adv-only shown: " + n.className);
+    assert(!document.body.classList.contains("advanced"));
+  });
+
+  test("advanced shows the beat maker, all 8 knobs with grown-up names, and an extra tip", () => {
+    fresh();
+    $("#layout-advanced").click();
+    eq($("#layout-advanced").getAttribute("aria-pressed"), "true");
+    eq($("#layout-standard").getAttribute("aria-pressed"), "false");
+    assert(!$(".groove").hidden);
+    eq(visible("#knobs .knob").length, 8);
+    eq(visible(".knob-tech").map((n) => n.textContent).slice(0, 2), ["filter cutoff", "delay"]);
+    assert(visible("#grid .cell").length >= 64, "a 4 x 16 grid");
+    assert(visible(".tips details").length === $$(".tips details").length, "every tip shown");
+    $("#layout-standard").click();
+    assert($(".groove").hidden, "and back again");
+    eq(visible("#knobs .knob").length, 4);
+  });
+
+  test("switching layout keeps what you've made: knobs, loop and lesson stay", () => {
+    fresh();
+    $("#layout-advanced").click();
+    key("keydown", "", { key: "End", target: $("#knob-squelch") });
+    $("#step-kick-0").click();
+    $("#song-twinkle").click();
+    $("#layout-standard").click();
+    eq(app.state.knobs.squelch, 100);
+    eq(app.loop.events.length, 2);
+    assert(app.lesson, "lesson still going");
+  });
+
+  test("advanced readout shows the full note name and its frequency", () => {
+    fresh();
+    $("#layout-advanced").click();
+    key("keydown", "KeyH");
+    key("keyup", "KeyH");
+    eq($("#now-playing").textContent, "A  ·  A4  ·  440.0 Hz");
+  });
+
+  /* ---------- v2: instruments and note names ---------- */
+
+  test("five instruments to pick from; the choice plays and explains itself", () => {
+    fresh();
+    eq($$("#instruments .seg-btn").map((b) => b.textContent), ["Piano", "Flute", "Veena", "Harmonium", "Synth"]);
+    for (const id of ["flute", "veena", "harmonium"]) {
+      $("#voice-" + id).click();
+      eq($("#voice-" + id).getAttribute("aria-pressed"), "true");
+      eq($$("#instruments [aria-pressed=true]").length, 1);
+      assert($("#instrument-about").textContent.length > 20);
+      key("keydown", "KeyA");
+      key("keyup", "KeyA");
+      eq(callsOf("noteOn").pop(), { fn: "noteOn", midi: 60, voice: id });
+    }
+  });
+
+  test("Sa Ri Ga names the keys in sargam, and says the letter too", () => {
+    fresh();
+    $("#names-sargam").click();
+    eq($$("#keyboard .key-note").slice(0, 8).map((n) => n.textContent), ["Sa", "Ri", "Ga", "Ma", "Pa", "Da", "Ni", "Sa"]);
+    eq(keys()[4].getAttribute("aria-label"), "Ga, computer key D");
+    key("keydown", "KeyD");
+    key("keyup", "KeyD");
+    assert($("#now-playing").textContent.startsWith("Ga (E)"), $("#now-playing").textContent);
+    $("#names-letters").click();
+    eq($(".key-note", keys()[4]).textContent, "E");
+  });
+
+  /* ---------- v2: mridangam ---------- */
+
+  test("the mridangam kit swaps the pads, and keys 1 to 4 play its strokes", () => {
+    fresh();
+    $("#kit-mridangam").click();
+    eq($("#kit-mridangam").getAttribute("aria-pressed"), "true");
+    eq(visible("#drums .pad-name").map((n) => n.textContent), ["bass head", "slap", "short ring", "bell ring"]);
+    for (const c of ["Digit1", "Digit2", "Digit3", "Digit4"]) key("keydown", c);
+    eq(callsOf("drum").map((c) => c.id), ["thom", "tha", "dhi", "nam"]);
+    $("#kit-drums").click();
+    key("keydown", "Digit1");
+    eq(callsOf("drum").pop().id, "kick");
+  });
+
+  test("mridangam hits are recorded into the loop like any drum", async () => {
+    fresh();
+    $("#kit-mridangam").click();
+    $("#loop-record").click();
+    await sleep(300);
+    key("keydown", "Digit4");
+    $("#loop-record").click();
+    eq(app.loop.events.map((e) => e.drum), ["nam"]);
+    $("#loop-clear").click();
+  });
+
+  /* ---------- v2: learn a song ---------- */
+
+  test("choosing a song shows its notes and makes the first key glow", () => {
+    fresh();
+    key("keydown", "KeyX"); // a different octave: the lesson moves back to fit the song
+    $("#song-sarali1").click();
+    eq(app.state.octave, 0);
+    assert(!$("#lesson").hidden);
+    eq($("#lesson-title").textContent, "Sarali varisai 1");
+    eq($$("#lesson-notes .lesson-note").length, 16);
+    eq($$("#keyboard .key.guide").length, 1);
+    eq($("#keyboard .key.guide"), keys()[0]);
+    eq($("#lesson-status").textContent, "Note 1 of 16: C (computer key A)");
+    eq($("#song-sarali1").getAttribute("aria-pressed"), "true");
+  });
+
+  test("a wrong key gets a gentle hint; the right key moves the glow on", () => {
+    fresh();
+    $("#song-sarali1").click();
+    key("keydown", "KeyG");
+    key("keyup", "KeyG");
+    eq($("#lesson-status").textContent, "Almost! The glowing key is a little lower. Try again.");
+    eq($("#keyboard .key.guide"), keys()[0], "still waiting for C");
+    pointer("pointerdown", kb(), center(keys()[0]));
+    pointer("pointerup", kb(), center(keys()[0]));
+    eq($("#keyboard .key.guide"), keys()[2], "now D");
+    eq($$("#lesson-notes .done").length, 1);
+    assert($$("#lesson-notes .lesson-note")[1].classList.contains("now"));
+  });
+
+  test("play a whole song by following the glow, in sargam, on the veena", () => {
+    fresh();
+    $("#voice-veena").click();
+    $("#names-sargam").click();
+    $("#song-sarali1").click();
+    for (let i = 0; i < 16; i++) {
+      const g = $("#keyboard .key.guide");
+      assert(g, "a key glows at note " + (i + 1));
+      g.click(); // Enter on the focused key
+    }
+    assert(app.lesson.done);
+    eq($$("#keyboard .key.guide").length, 0);
+    assert($("#lesson-status").textContent.startsWith("You played all 16 notes of Sarali varisai 1!"), $("#lesson-status").textContent);
+    eq($$("#lesson-notes .lesson-note").slice(0, 3).map((n) => n.textContent), ["Sa", "Ri", "Ga"]);
+    assert(callsOf("noteOn").every((c) => c.voice === "veena"));
+  });
+
+  test("long notes show dashes in the lesson strip", () => {
+    fresh();
+    $("#song-twinkle").click();
+    eq($$("#lesson-notes .lesson-note")[6].textContent, "G –");
+  });
+
+  test("Listen plays the song with the keys lighting up, and Done stops it", async () => {
+    fresh();
+    $("#voice-flute").click();
+    $("#song-mary").click();
+    $("#lesson-listen").click();
+    eq($("#lesson-listen").getAttribute("aria-pressed"), "true");
+    await sleep(2500);
+    const early = callsOf("playNote");
+    assert(early.length >= 3 && early.length < 26, "a few notes so far: " + early.length);
+    eq(early.slice(0, 3).map((c) => [c.midi, c.voice]), [[64, "flute"], [62, "flute"], [60, "flute"]]);
+    assert(early[1].when > early[0].when, "in order");
+    $("#lesson-stop").click();
+    const n = callsOf("playNote").length;
+    await sleep(3000);
+    eq(callsOf("playNote").length, n, "nothing more after Done");
+    assert($("#lesson").hidden);
+    eq($$("#keyboard .key.guide").length, 0);
+  });
+
+  test("Listen plays every note of the song once, then lets go of the button", async () => {
+    fresh();
+    $("#song-sarali1").click();
+    $("#lesson-listen").click();
+    await sleep(14000);
+    eq(callsOf("playNote").map((c) => c.midi), L.parseSong(L.songById("sarali1").notes).map((n) => n.midi));
+    eq($("#lesson-listen").getAttribute("aria-pressed"), "false");
+  });
+
+  test("From the top restarts the lesson", () => {
+    fresh();
+    $("#song-ode").click();
+    keys()[4].click();
+    keys()[4].click();
+    eq(app.lesson.index, 2);
+    $("#lesson-restart").click();
+    eq(app.lesson.index, 0);
+  });
+
+  /* ---------- v2: beat maker ---------- */
+
+  test("beat grid: tap a square to add a hit to every bar; it previews the sound", () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-snare-4").click();
+    eq($("#step-snare-4").getAttribute("aria-pressed"), "true");
+    eq(callsOf("drum").map((c) => c.id), ["snare"], "preview");
+    eq(app.loop.events.length, 2);
+    assert(!$("#loop-play").disabled, "something to play now");
+    $("#step-snare-4").click();
+    eq($("#step-snare-4").getAttribute("aria-pressed"), "false");
+    eq(app.loop.events.length, 0);
+  });
+
+  test("beat grid plays on time, and the playhead walks the steps", async () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-kick-0").click();
+    $("#step-hat-2").click();
+    mark = fake.calls.length;
+    $("#loop-play").click();
+    const start = app.loop.startedAt;
+    await sleep(app.loop.len * 1000 + 50);
+    const step = L.stepSeconds();
+    const hits = callsOf("drum").map((c) => [c.id, Math.round((c.when - start) / step)]);
+    eq(hits.slice(0, 4), [["kick", 0], ["hat", 2], ["kick", 16], ["hat", 18]]);
+    eq($$("#grid .cell.now").length, L.DRUMS.length, "one column lit");
+    $("#loop-stop").click();
+    eq($$("#grid .cell.now").length, 0);
+    $("#loop-clear").click();
+    eq($$("#grid .cell[aria-pressed=true]").length, 0, "Clear empties the grid too");
+  });
+
+  test("tempo slider: 60 to 160, updates the loop, the label, the tips and the engine", () => {
+    fresh();
+    $("#layout-advanced").click();
+    const t = $("#tempo");
+    eq(t.getAttribute("aria-valuenow"), "96");
+    key("keydown", "", { key: "End", target: t });
+    eq(t.getAttribute("aria-valuenow"), "160");
+    eq($("#tempo-value").textContent, "160");
+    eq($(".bpm-now").textContent, "160");
+    near(app.loop.len, 3, 1e-9);
+    eq(callsOf("setTempo").pop().bpm, 160);
+    key("keydown", "", { key: "Home", target: t });
+    eq(t.getAttribute("aria-valuetext"), "60 beats a minute");
+  });
+
+  test("tempo and loop length are locked while the loop plays, with a note why", () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-kick-0").click();
+    $("#loop-play").click();
+    key("keydown", "", { key: "End", target: $("#tempo") });
+    eq($("#tempo").getAttribute("aria-valuenow"), "96");
+    eq($("#groove-status").textContent, "Stop the loop to change the tempo.");
+    $("#bars-4").click();
+    eq(app.loop.cfg.bars, 2);
+    eq($("#groove-status").textContent, "Stop the loop to change its length.");
+    $("#loop-stop").click();
+  });
+
+  test("loop length: 1, 2 or 4 bars, with the right number of beat dots", () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-kick-0").click();
+    $("#bars-4").click();
+    eq($("#bars-4").getAttribute("aria-pressed"), "true");
+    eq($$("#loop-beats .beat").length, 16);
+    eq(app.loop.events.length, 4, "grid hit in all 4 bars");
+    $("#bars-1").click();
+    eq($$("#loop-beats .beat").length, 4);
+    eq(app.loop.events.length, 1);
+  });
+
+  test("metronome ticks while the loop plays, even when not recording", async () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-hat-0").click();
+    $("#metronome").click();
+    eq($("#metronome").getAttribute("aria-pressed"), "true");
+    $("#loop-play").click();
+    await sleep(1400);
+    assert(callsOf("click").length >= 2, "ticks: " + callsOf("click").length);
+    $("#loop-stop").click();
+  });
+
+  test("reset puts everything back to the standard start", () => {
+    app.reset();
+    eq(app.state.layout, "standard");
+    eq(app.loop.cfg.bpm, 96);
+    eq(app.loop.cfg.bars, 2);
+    eq($("#tempo").getAttribute("aria-valuenow"), "96");
+    eq(app.state.kit, "drums");
+    eq(app.lesson, null);
+  });
+
+  /* ---------- v2: the real engine's new instruments ---------- */
+
+  for (const inst of ["flute", "veena", "harmonium", "synth", "piano"]) {
+    test(`real engine: the ${inst} sounds, then goes quiet after release`, async () => {
+      const r = await render(2.5, (e) => {
+        e.setKnob("fade", 0);
+        e.playNote(67, inst, 0, 0.6);
+      });
+      assert(r.finite, "no NaN");
+      assert(r.peak(r.slice(0.1, 0.5)) > 0.03, "audible: " + r.peak(r.slice(0.1, 0.5)));
+      assert(r.peak(r.slice(1.6, 2.5)) < 0.003, "quiet after: " + r.peak(r.slice(1.6, 2.5)));
+    });
+  }
+
+  test("real engine: flute and harmonium hold a long note; veena and piano fade by themselves", async () => {
+    const level = async (inst) => {
+      const r = await render(3, (e) => e.playNote(62, inst, 0, 2.8));
+      return r.peak(r.slice(2.2, 2.6)) / r.peak(r.slice(0.1, 0.5));
+    };
+    assert((await level("flute")) > 0.6, "flute holds");
+    assert((await level("harmonium")) > 0.6, "harmonium holds");
+    assert((await level("veena")) < 0.35, "veena fades");
+    assert((await level("piano")) < 0.35, "piano fades");
+  });
+
+  test("real engine: Fade in makes the start quieter than the middle", async () => {
+    const r = await render(2, (e) => {
+      e.setKnob("attack", 100);
+      e.playNote(60, "harmonium", 0, 1.8);
+    });
+    assert(r.peak(r.slice(0, 0.1)) < r.peak(r.slice(1.2, 1.5)) * 0.3);
+  });
+
+  test("real engine: every instrument with all advanced knobs up never clips", async () => {
+    const r = await render(3, (e) => {
+      for (const k of L.KNOBS) e.setKnob(k.id, 100);
+      for (const d of L.DRUMS) e.setDrumVolume(d.id, 100);
+      L.VOICES.forEach((v, i) => {
+        for (let n = 0; n < 4; n++) e.playNote(48 + i * 5 + n * 4, v, 0.02 * n, 1.5);
+      });
+      for (let t = 0; t < 2; t += 0.125) for (const d of L.DRUMS) e.drum(d.id, t);
+      e.setTempo(160);
+    });
+    assert(r.finite);
+    assert(r.peak(r.data) <= 0.95, "peak " + r.peak(r.data));
   });
 
   /* ---------- Privacy: run last, after everything has been played ---------- */

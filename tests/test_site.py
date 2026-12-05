@@ -94,10 +94,26 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(read(SITE / "CNAME").strip(), DOMAIN)
 
     def test_ids_used_by_scripts_exist(self):
-        for needed in ("keyboard", "drums", "knobs", "now-playing", "octave-down", "octave-up", "octave-label",
-                       "voice-piano", "voice-synth", "loop-beats", "loop-status", "loop-tidy",
-                       "loop-record", "loop-play", "loop-stop", "loop-clear"):
+        app = read(SITE / "js" / "app.js")
+        made_by_js = set(re.findall(r'\.id\s*=\s*"([\w-]+)"', app))
+        used = set(re.findall(r"""\$\(\s*"([\w-]+)"\s*\)""", app)) - made_by_js
+        self.assertGreater(len(used), 30)
+        for needed in used:
+            self.assertIn(needed, self.page.ids, f"app.js looks up #{needed}")
+        for needed in ("layout-standard", "layout-advanced", "instruments", "kits", "songs", "lesson", "grid", "tempo-box"):
             self.assertIn(needed, self.page.ids)
+
+    def test_browser_harness_has_the_real_pages_elements(self):
+        harness = Collector()
+        harness.feed(read(SITE.parent / "tests" / "browser" / "index.html"))
+        missing = self.page.ids - harness.ids
+        self.assertEqual(missing, set(), "regenerate tests/browser/index.html from site/index.html")
+
+    def test_advanced_only_parts_start_hidden(self):
+        # Without JavaScript (or before it runs) the page shows the standard layout.
+        for tag, a in self.page.tags:
+            if "adv-only" in a.get("class", "").split():
+                self.assertIn("hidden", a, f"<{tag} class=adv-only> should start hidden")
 
     def test_ids_are_unique(self):
         ids = [a["id"] for _, a in self.page.tags if "id" in a]

@@ -58,6 +58,7 @@ a { color: var(--accent); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
 button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
 .noscript { background: var(--card); border: 2px solid var(--rule); border-radius: 1rem; padding: 1rem; }
 
 /* Header */
@@ -98,6 +99,15 @@ button { font: inherit; color: inherit; }
   font-weight: 800; font-size: 1.1rem; line-height: 1; cursor: pointer;
 }
 .round:disabled { opacity: 0.35; cursor: default; }
+/* Instrument picker: wraps onto two lines on phones, so each choice is its own pill */
+.seg-wrap { flex-wrap: wrap; border: 0; gap: 0.35rem; overflow: visible; border-radius: 0; }
+.seg-wrap .seg-btn { border: 2px solid var(--accent); border-radius: 999px; }
+.seg-small .seg-btn { font-size: 0.85rem; min-height: 32px; padding: 0.15em 0.75em; }
+.about { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+/* Standard / Advanced */
+.mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.mode-bar .hint { flex: 1; min-width: 12rem; }
 
 /* The keyboard: 4 grid columns per white key, black keys sit across the line between two whites. */
 .keyboard {
@@ -123,6 +133,11 @@ button { font: inherit; color: inherit; }
 .key.white.down { background: var(--white-key-down); transform: translateY(2px); box-shadow: none; }
 .key.black.down { background: var(--black-key-down); transform: translateY(2px); }
 .key.loop-lit:not(.down) { background: var(--lit); color: #2b2622; }
+/* The key a lesson is waiting for */
+.key.guide:not(.down) { box-shadow: inset 0 0 0 4px var(--lit), 0 0 14px var(--lit); animation: glow 1.2s ease-in-out infinite; }
+.key.white.guide:not(.down) { background: #fff3bf; }
+.key.black.guide:not(.down) { background: #5c4a00; }
+@keyframes glow { 50% { box-shadow: inset 0 0 0 4px var(--lit), 0 0 2px var(--lit); } }
 .now-playing { margin: 0.5rem 0 0; min-height: 1.5em; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
 /* Drums */
@@ -139,6 +154,11 @@ button { font: inherit; color: inherit; }
 .pad-snare { background: var(--snare); }
 .pad-hat { background: var(--hat); }
 .pad-clap { background: var(--clap); }
+/* Mridangam: wood and leather colours */
+.pad-thom { background: #7a4a2a; }
+.pad-tha { background: #a5521b; }
+.pad-dhi { background: #2f6f73; }
+.pad-nam { background: #8a5a8c; }
 .pad-says { font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
 .pad-name { font-size: 0.8rem; font-weight: 700; opacity: 0.92; }
 .pad .key-code { opacity: 0.75; }
@@ -180,6 +200,48 @@ button { font: inherit; color: inherit; }
 }
 .knob-name { margin-top: 0.3rem; font-weight: 800; font-size: 0.88rem; line-height: 1.2; }
 .knob-word { color: var(--muted); font-size: 0.8rem; }
+
+/* Learn a song */
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  border: 2px solid var(--rule); background: transparent; border-radius: 999px; padding: 0.2em 0.85em;
+  min-height: 36px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
+}
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.lesson { margin-top: 0.7rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.lesson-title { margin: 0; font-size: 1rem; }
+.lesson-from { margin: 0.1rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; }
+.lesson-notes { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.lesson-note {
+  min-width: 2.2em; text-align: center; padding: 0.1em 0.4em; border-radius: 0.5rem;
+  background: var(--bg); border: 1.5px solid var(--rule); font-weight: 700; font-size: 0.9rem;
+}
+.lesson-note.done { color: var(--muted); border-color: transparent; text-decoration: line-through; text-decoration-color: var(--accent); }
+.lesson-note.now { background: var(--lit); border-color: var(--lit); color: #2b2622; transform: scale(1.12); }
+.phrase-break { flex-basis: 100%; height: 0; }
+.lesson-status { margin: 0.5rem 0; font-weight: 700; }
+.lesson-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.small-btn {
+  min-height: 38px; border-radius: 0.8rem; border: 2px solid var(--accent); background: var(--card);
+  font-weight: 700; padding: 0 0.8rem; cursor: pointer;
+}
+.small-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* Beat maker (advanced) */
+.groove-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.tempo-wrap { flex: 1; min-width: 12rem; display: flex; flex-direction: column; gap: 0.1rem; }
+.ctl-label { font-size: 0.85rem; color: var(--muted); }
+.ctl-label strong { color: var(--fg); }
+.grid { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.4rem; }
+.grid-row { display: grid; grid-template-columns: 4.2rem repeat(16, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.grid-name { font-size: 0.8rem; font-weight: 700; }
+.cell {
+  height: 30px; border: 0; border-radius: 6px; background: var(--rule); cursor: pointer; padding: 0;
+}
+.cell.beat-start { box-shadow: inset 2px 0 0 var(--muted); }
+.cell[aria-pressed="true"] { background: var(--accent); }
+.cell.now { outline: 2px solid var(--lit); outline-offset: -2px; }
+.knob-tech { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
 
 /* Tips */
 .tips h2 { margin-bottom: 0.4rem; }
@@ -232,10 +294,14 @@ button { font: inherit; color: inherit; }
   .drums, .knobs { gap: 0.45rem; }
   .octave { margin-left: 0; }
   .panel-head .hint { width: 100%; }
+  .advanced .key.extra { display: flex; }
+  .advanced .key-note { font-size: 0.95rem; }
+  .grid-row { grid-template-columns: 3rem repeat(16, minmax(0, 1fr)); gap: 2px; }
+  .cell { height: 26px; border-radius: 4px; }
   .loop-btn { font-size: 0.92rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .key.down, .pad.hit { transform: none; }
+  .key.down, .pad.hit, .lesson-note.now { transform: none; }
 }
