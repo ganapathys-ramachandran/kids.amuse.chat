@@ -3,7 +3,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../site/js/logic.js");
-const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS } = require("../site/js/flow.js");
+const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, STORY } = require("../site/js/flow.js");
+const S = require("../site/js/story.js");
+const STORIES = S.allStories(STORY); // every combination of story details, all secrets on
 const { CLUES, TRAINING, TESTING, learn, guess, STORYBOOK, buildBigrams, nextWords } = L;
 
 const byId = (list, id) => list.find((a) => a.id === id);
@@ -399,7 +401,7 @@ test("it reads like a story: title cards, narration, and a cliffhanger at the en
   for (let n = 1; n < LAST; n++) {
     for (const end of ends[n]) assert.match(textsOf(FLOW[end]).join(" "), /To be continued/, `${end}: cliffhanger`);
   }
-  assert.match(textsOf(FLOW.l12grad).join(" "), /\*\*The end\.\*\*/);
+  for (const e of ["l12endSchool", "l12endStars", "l12endCafe"]) assert.match(textsOf(FLOW[e]).join(" "), /\*\*The end\.\*\*/, e);
   // The chapter pickers use the same titles as the title cards.
   for (const p of ["levelsA", "levelsB"]) {
     for (const r of FLOW[p].replies.filter((x) => /^level\d+$/.test(x.to))) {
@@ -503,10 +505,12 @@ test("friends' names are unique and short", () => {
   for (const n of names) assert.ok(n.length <= 10, n);
 });
 
-test("bot messages are bubble-sized and their **bold** markers are balanced", () => {
+test("bot messages are bubble-sized in every story, and their **bold** markers are balanced", () => {
   for (const [id, node] of nodes) {
-    for (const t of textsOf(node)) {
-      assert.ok(t.trim().length > 0 && t.length <= 240, `${id}: message too long or empty (${t.length})`);
+    for (const raw of textsOf(node)) {
+      const longest = Math.max(...STORIES.map((st) => S.fill(raw, st.vars).length));
+      assert.ok(raw.trim().length > 0 && longest <= 240, `${id}: message too long or empty (${longest} in the longest story)`);
+      const t = S.fill(raw, STORIES[0].vars);
       assert.equal((t.match(/\*\*/g) || []).length % 2, 0, `${id}: unbalanced ** in "${t}"`);
       assert.ok(!/<[a-z]/i.test(t), `${id}: raw HTML in copy`);
     }
@@ -540,4 +544,61 @@ test("the grown-ups note credits the author and says how the lessons may be reus
   assert.match(all, /Made by Ganapathy Subramanian Ramachandran\./);
   assert.match(all, /\*\*CC BY 4\.0\*\*/);
   assert.match(all, /credit/);
+});
+
+/* ---------- Mix-and-match story ---------- */
+
+test("story details: every placeholder is a known detail, every detail is used, every combination fills in", () => {
+  const known = new Set(STORIES.flatMap((st) => Object.keys(st.vars)));
+  const used = new Set();
+  for (const [id, node] of nodes) {
+    for (const t of [...textsOf(node), ...node.replies.map((r) => r.label)]) {
+      for (const k of S.placeholders(t)) {
+        assert.ok(known.has(k), `${id}: unknown {${k}}`);
+        used.add(k);
+      }
+    }
+  }
+  assert.deepEqual([...used].sort(), [...known].sort(), "unused story details");
+  assert.equal(STORIES.length, 81, "3 × 3 × 3 × 3 combinations");
+  for (const st of STORIES) for (const [, node] of nodes) for (const t of textsOf(node)) assert.deepEqual(S.placeholders(S.fill(t, st.vars)), [], t);
+  for (const group of Object.values(STORY.pick)) {
+    const keys = (o) => Object.keys(o).sort().join(",");
+    for (const o of group) assert.equal(keys(o), keys(group[0]), "every option fills the same details");
+  }
+});
+
+test("secrets: three hidden replies, one per flag, each the only way into its secret scene", () => {
+  const hidden = nodes.flatMap(([id, node]) => node.replies.filter((r) => r.when).map((r) => ({ from: id, ...r })));
+  assert.deepEqual(hidden.map((r) => r.when).sort(), Object.keys(STORY.chance).sort());
+  assert.deepEqual(hidden.map((r) => r.to).sort(), ["l12secret", "l1secret", "l6secret"]);
+  for (const r of hidden) {
+    const open = nodes.flatMap(([, n]) => n.replies).filter((x) => x.to === r.to && !x.when);
+    assert.deepEqual(open, [], `${r.to} can only be found through its hidden reply`);
+    assert.ok(S.visibleReplies(FLOW[r.from].replies, { [r.when]: false }).every((x) => x.to !== r.to), `${r.from}: hidden when off`);
+    assert.ok(S.visibleReplies(FLOW[r.from].replies, { [r.when]: true }).some((x) => x.to === r.to), `${r.from}: shown when on`);
+    assert.match(textsOf(FLOW[r.to]).join(" "), /Secret \d of 3 found/, `${r.to} says which secret it is`);
+    assert.ok(distances(r.to).get("menu") <= 2, `${r.to} leads back`);
+  }
+  for (const [id, node] of nodes) assert.ok(node.replies.some((r) => !r.when), `${id}: never only secret replies`);
+});
+
+test("three endings after graduation, each different, each can try another", () => {
+  const endings = FLOW.l12grad.replies.map((r) => r.to);
+  assert.deepEqual(endings, ["l12endSchool", "l12endStars", "l12endCafe"]);
+  assert.equal(new Set(endings.map((e) => textsOf(FLOW[e])[0])).size, 3);
+  for (const e of endings) assert.ok(FLOW[e].replies.some((r) => r.to === "l12grad"), `${e}: try another ending`);
+});
+
+test("pickStory gives every detail a chance, and secrets are sometimes hidden", () => {
+  let seed = 1;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const seen = {};
+  for (let i = 0; i < 300; i++) {
+    const st = S.pickStory(STORY, rand);
+    for (const [k, v] of Object.entries(st.vars)) (seen[k] = seen[k] || new Set()).add(v);
+    for (const [k, v] of Object.entries(st.flags)) (seen[k] = seen[k] || new Set()).add(v);
+  }
+  for (const k of ["weather", "sender", "cousin", "trip"]) assert.equal(seen[k].size, 3, k);
+  for (const k of ["secret1", "secret2", "secret3"]) assert.equal(seen[k].size, 2, k);
 });

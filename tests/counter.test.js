@@ -10,10 +10,11 @@ const LESSONS = { ai: AI, coding: CODING };
 const paths = (flow) => [...new Set(Object.values(C.buildTable(flow)))].sort();
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
-test("AI lesson: every chapter opened and finished, the hot-and-cold win, and graduation", () => {
+test("AI lesson: every chapter opened and finished, the hot-and-cold win, three secrets, and graduation", () => {
   const expected = [
     ...range(1, 12).flatMap((n) => [`/study/ai/level${n}`, `/study/ai/level${n}/done`]),
     "/study/ai/level2/solved",
+    "/study/ai/level1/secret", "/study/ai/level6/secret", "/study/ai/level12/secret",
     "/study/ai/graduated",
   ].sort();
   assert.deepEqual(paths(AI), expected);
