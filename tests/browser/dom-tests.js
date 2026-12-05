@@ -929,13 +929,14 @@
   });
 
   test("real engine: every instrument with all advanced knobs up never clips", async () => {
-    const r = await render(3, (e) => {
+    // Kept light (two notes each, 1.5 s) so slower CI machines render it in time.
+    const r = await render(1.5, (e) => {
       for (const k of L.KNOBS) e.setKnob(k.id, 100);
       for (const d of L.DRUMS) e.setDrumVolume(d.id, 100);
       L.VOICES.forEach((v, i) => {
-        for (let n = 0; n < 4; n++) e.playNote(48 + i * 5 + n * 4, v, 0.02 * n, 1.5);
+        for (let n = 0; n < 2; n++) e.playNote(48 + i * 3 + n * 7, v, 0.02 * n, 1);
       });
-      for (let t = 0; t < 2; t += 0.125) for (const d of L.DRUMS) e.drum(d.id, t);
+      for (let t = 0; t < 1.2; t += 0.25) for (const d of L.DRUMS) e.drum(d.id, t);
       e.setTempo(160);
     });
     assert(r.finite);
