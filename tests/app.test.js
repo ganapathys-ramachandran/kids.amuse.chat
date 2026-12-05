@@ -3,7 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../site/js/logic.js");
-const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS } = require("../site/js/flow.js");
+const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS } = require("../site/js/flow.js");
 const { CLUES, TRAINING, TESTING, learn, guess, STORYBOOK, buildBigrams, nextWords } = L;
 
 const byId = (list, id) => list.find((a) => a.id === id);
@@ -274,51 +274,138 @@ test("every node is reachable from the start", () => {
   assert.deepEqual(Object.keys(FLOW).filter((id) => !seen.has(id)), []);
 });
 
-test("no kid gets stuck: the menu is 2 taps away, or at the end of a quiz", () => {
+// Which level a node belongs to: "level7" and "l7sample" are Level 7. Level 1 nodes have no prefix.
+const levelOf = (id) => {
+  const m = /^level(\d+)$/.exec(id) || /^l(\d+)[a-zA-Z]/.exec(id);
+  return m ? Number(m[1]) : 1;
+};
+const PICKERS = ["levels", "levelsA", "levelsB"];
+const levelIds = (n) => nodes.map(([id]) => id).filter((id) => !PICKERS.includes(id) && levelOf(id) === n);
+
+test("no kid gets stuck: the menu is 2 taps away, or at the end of a quiz or level game", () => {
   // The header's "Start over" button is always there too; this checks the chat itself.
   for (const [id] of nodes) {
     const taps = distances(id).get("menu");
-    // Question chains (quizzes, spot the fake, Level 2 games) may be longer; they end near the menu.
-    const inQuiz = /^(quiz|fake)\d|^l2(quiz|hot|exam|prompt)\d?/.test(id);
-    assert.ok(taps !== undefined && taps <= (inQuiz ? 8 : 2), `${id} is ${taps} taps from the menu`);
+    // Question chains (Level 1 quiz and spot the fake, and every level's games and quiz) may be longer.
+    const inChain = /^(quiz|fake)\d/.test(id) || levelOf(id) > 1;
+    assert.ok(taps !== undefined && taps <= (inChain ? 8 : 2), `${id} is ${taps} taps from the menu`);
   }
 });
 
-test("the menu is the four IDLY letters, then Level 2, friends and grown-ups", () => {
+test("the menu is the four IDLY letters, then all levels, friends and grown-ups", () => {
   const labels = FLOW.menu.replies.map((r) => r.label);
   assert.deepEqual(labels.slice(0, 4), ["I · Intelligence", "D · Data", "L · Learning", "Y · You"]);
   const targets = FLOW.menu.replies.map((r) => r.to);
-  for (const t of ["level2", "friends", "grownups"]) assert.ok(targets.includes(t), t);
+  for (const t of ["levels", "friends", "grownups"]) assert.ok(targets.includes(t), t);
 });
 
 /* ---------- Levels ---------- */
 
-const level2Ids = nodes.map(([id]) => id).filter((id) => id === "level2" || id.startsWith("l2"));
+const LAST = 12;
 
-test("Level 2 is reachable from the greeting, the menu and the end of the Level 1 quiz", () => {
-  assert.ok(FLOW.start.replies.some((r) => r.to === "level2"));
-  assert.ok(FLOW.menu.replies.some((r) => r.to === "level2"));
+test("if levels.js is missing, the chat still works: no reply points at a missing level", () => {
+  const { mergeLevels } = require("../site/js/flow.js");
+  // A fresh copy of the core flow, without levels 3 to 12.
+  const core = JSON.parse(JSON.stringify(Object.fromEntries(nodes.filter(([id]) => levelOf(id) < 3))));
+  const flow = mergeLevels(core, []);
+  for (const [id, node] of Object.entries(flow)) {
+    assert.ok(node.replies.length > 0, `${id} would be a dead end`);
+    for (const r of node.replies) assert.ok(flow[r.to], `${id} -> missing ${r.to}`);
+  }
+  assert.ok(flow.levelsA.replies.some((r) => r.to === "level2"), "Level 2 is still there");
+  assert.ok(!flow.levelsA.replies.some((r) => r.to === "level3"));
+});
+
+test("levels.js can't overwrite an existing node", () => {
+  const { mergeLevels } = require("../site/js/flow.js");
+  assert.throws(() => mergeLevels({ menu: { say: ["x"], replies: [] } }, [{ n: 3, nodes: { menu: { say: ["y"], replies: [] } } }]), /already exists/);
+});
+
+test("there are 12 levels: Level 1 here, Level 2 in flow.js, Levels 3 to 12 in levels.js", () => {
+  assert.deepEqual(LEVELS.map((l) => l.n), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  for (let n = 2; n <= LAST; n++) assert.ok(FLOW[`level${n}`], `level${n} hub`);
+  assert.equal(FLOW[`level${LAST + 1}`], undefined);
+});
+
+test("the level pickers list every level 2 to 12 exactly once, in order", () => {
+  const listed = ["levelsA", "levelsB"].flatMap((p) => FLOW[p].replies.map((r) => r.to)).filter((t) => /^level\d+$/.test(t));
+  assert.deepEqual(listed, Array.from({ length: LAST - 1 }, (_, i) => `level${i + 2}`));
+  for (const p of ["levelsA", "levelsB"]) {
+    for (const r of FLOW[p].replies.filter((x) => /^level\d+$/.test(x.to))) assert.ok(r.label.startsWith(`Level ${levelOf(r.to)} · `), r.label);
+  }
+});
+
+test("levels are reachable from the greeting, the menu and the end of the Level 1 quiz", () => {
+  assert.ok(FLOW.start.replies.some((r) => r.to === "levels"));
+  assert.ok(FLOW.menu.replies.some((r) => r.to === "levels"));
   for (const end of ["quiz3Yes", "quiz3No"]) assert.ok(FLOW[end].replies.some((r) => r.to === "level2"), end);
+  const dist = distances("menu");
+  for (let n = 2; n <= LAST; n++) assert.ok(dist.get(`level${n}`) <= 3, `level${n} is ${dist.get(`level${n}`)} taps from the menu`);
 });
 
-test("every Level 2 lesson is one tap from the Level 2 menu, and the menu is one tap further", () => {
-  const dist = distances("level2");
-  for (const id of ["l2loss", "l2hot1", "l2exam", "l2tokens", "l2context", "l2prompt1", "l2privacy", "l2quiz1"]) {
-    assert.ok(dist.get(id) <= 2, `${id} is ${dist.get(id)} taps from the Level 2 menu`);
+test("every level hub offers its lessons and quiz, and the main menu is one tap away", () => {
+  for (let n = 2; n <= LAST; n++) {
+    const hub = FLOW[`level${n}`];
+    assert.ok(hub.replies.some((r) => r.to === "menu"), `level${n}: main menu`);
+    assert.ok(hub.replies.some((r) => r.to === `l${n}q1` || r.to === `l${n}quiz1`), `level${n}: quiz`);
+    assert.ok(textsOf(hub)[0].includes(`**Level ${n}`), `level${n} says which level it is`);
+    const dist = distances(`level${n}`);
+    for (const id of levelIds(n)) assert.ok(dist.has(id), `${id} can't be reached from its hub`);
   }
-  assert.ok(FLOW.level2.replies.some((r) => r.to === "menu"));
 });
 
-test("Level 2 stays inside Level 2 (plus the main menu), so the levels don't tangle", () => {
-  for (const id of level2Ids) {
-    for (const r of FLOW[id].replies) assert.ok(r.to === "menu" || level2Ids.includes(r.to), `${id} -> ${r.to}`);
+test("each level stays inside itself, except menus and the next level", () => {
+  const allowed = new Set(["menu", ...PICKERS]);
+  for (let n = 2; n <= LAST; n++) {
+    const own = new Set(levelIds(n));
+    for (const id of own) {
+      for (const r of FLOW[id].replies) {
+        assert.ok(allowed.has(r.to) || own.has(r.to) || r.to === `level${n + 1}`, `${id} -> ${r.to}`);
+      }
+    }
   }
 });
 
-test("Level 2 introduces its new words in bold", () => {
-  const all = level2Ids.flatMap((id) => textsOf(FLOW[id])).join(" ");
-  for (const w of ["weights", "loss", "overfitting", "tokens", "context window", "prompt", "server"]) {
-    assert.ok(all.includes(`**${w}**`), `${w} should be introduced in bold`);
+test("finishing each level's quiz leads to the next level, and Level 12 to graduation", () => {
+  for (let n = 3; n < LAST; n++) {
+    for (const end of [`l${n}q3Yes`, `l${n}q3No`]) {
+      assert.ok(FLOW[end].replies.some((r) => r.to === `level${n + 1}`), `${end} -> level${n + 1}`);
+      assert.match(textsOf(FLOW[end]).join(" "), new RegExp(`You finished \\*\\*Level ${n}\\*\\*`), end);
+    }
+  }
+  for (const end of ["l2quiz4Yes", "l2quiz4No"]) assert.ok(FLOW[end].replies.some((r) => r.to === "level3"), end);
+  for (const end of ["l12q3Yes", "l12q3No"]) assert.deepEqual(FLOW[end].replies.map((r) => r.to), ["l12grad"]);
+  const grad = FLOW.l12grad;
+  assert.deepEqual([...new Set(grad.say.map((i) => speakerOf(i, grad)))].sort(), Object.keys(CHARACTERS).sort(), "the whole gang cheers");
+});
+
+test("each level introduces its new words in bold", () => {
+  const words = { 2: ["weights", "loss", "overfitting", "tokens", "context window", "prompt", "server"] };
+  for (const l of LEVELS) words[l.n] = l.words;
+  for (let n = 2; n <= LAST; n++) {
+    assert.ok(words[n].length >= 3, `level ${n} teaches at least 3 new words`);
+    const all = levelIds(n).flatMap((id) => textsOf(FLOW[id])).join(" ").toLowerCase();
+    for (const w of words[n]) assert.ok(all.includes(`**${w.toLowerCase()}**`), `level ${n}: ${w} should be introduced in bold`);
+  }
+});
+
+test("every Yes/No answer pair belongs to one question, with exactly one right answer", () => {
+  const rightStart = /^(Correct|Exactly|Right|Great detective work)!/;
+  for (const [id] of nodes) {
+    if (!/Yes$/.test(id) || levelOf(id) < 3) continue;
+    const q = id.slice(0, -3);
+    assert.ok(FLOW[q] && FLOW[`${q}No`], `${id}: needs ${q} and ${q}No`);
+    assert.deepEqual(FLOW[q].replies.map((r) => r.to).sort(), [`${q}No`, `${q}Yes`].sort(), `${q}: two answers`);
+    assert.ok(rightStart.test(textsOf(FLOW[id])[0]), `${id} should start with Correct!`);
+    assert.ok(!rightStart.test(textsOf(FLOW[`${q}No`])[0]), `${q}No should not say Correct`);
+    assert.deepEqual(FLOW[id].replies, FLOW[`${q}No`].replies, `${q}: both answers continue the same way`);
+  }
+});
+
+test("right answers aren't always on the same side", () => {
+  for (const l of LEVELS) {
+    const sides = Object.keys(l.nodes).filter((id) => FLOW[`${id}Yes`]).map((id) => FLOW[id].replies[0].to.endsWith("Yes"));
+    assert.ok(sides.includes(true) && sides.includes(false), `level ${l.n}: mix up where the right answer is`);
   }
 });
 

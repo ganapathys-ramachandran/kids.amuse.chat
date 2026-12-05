@@ -9,6 +9,9 @@
 //   { list: [string...] }   a bullet list in one bubble
 //   { widget: "teach" | "words" }  an interactive game card
 //   { kofi: true }          the Ko-fi support link
+//
+// Level 1 (the IDLY letters) and Level 2 live here. Levels 3 to 12 live in levels.js (loaded first)
+// and are merged into FLOW below.
 (function (root) {
   "use strict";
 
@@ -41,7 +44,7 @@
         { label: "Meet your friends!", to: "friends" },
         { label: "Let's play a game!", to: "games" },
         { label: "Show me all the lessons", to: "menu" },
-        { label: "I've done Level 1!", to: "level2" },
+        { label: "I've done Level 1!", to: "levels" },
         { label: "I'm a grown-up", to: "grownups" },
       ],
     },
@@ -106,13 +109,13 @@
     },
 
     menu: {
-      say: ["**Level 1:** pick a letter of my name. Each one is a set of lessons! Done them all? Try **Level 2**."],
+      say: ["**Level 1:** pick a letter of my name. Each one is a set of lessons! Done them all? There are **12 levels**, each a little spicier. 🌶️"],
       replies: [
         { label: "I · Intelligence", to: "letterI" },
         { label: "D · Data", to: "letterD" },
         { label: "L · Learning", to: "letterL" },
         { label: "Y · You", to: "letterY" },
-        { label: "Level 2 · a bit harder", to: "level2" },
+        { label: "All 12 levels", to: "levels" },
         { label: "Meet the gang", to: "friends" },
         { label: "I'm a grown-up", to: "grownups" },
       ],
@@ -447,6 +450,45 @@
       replies: [{ label: "Try Level 2!", to: "level2" }, MENU],
     },
 
+    /* ======================= Picking a level ======================= */
+    // No progress is saved anywhere (privacy promise), so kids pick their level themselves.
+
+    levels: {
+      say: [
+        "There are **12 levels**. Each one is a little spicier than the last. 🌶️",
+        "Level 1 is the menu of my letters. Where would you like to go?",
+      ],
+      replies: [
+        { label: "Levels 2 to 6", to: "levelsA" },
+        { label: "Levels 7 to 12", to: "levelsB" },
+        { label: "Level 1 (the basics)", to: "menu" },
+      ],
+    },
+    levelsA: {
+      say: ["Levels 2 to 6: how AI learns, what it does, and how it sees, makes and thinks. 🍽️"],
+      replies: [
+        { label: "Level 2 · Second helping", to: "level2" },
+        { label: "Level 3 · Everyday jobs", to: "level3" },
+        { label: "Level 4 · Seeing & hearing", to: "level4" },
+        { label: "Level 5 · Making things", to: "level5" },
+        { label: "Level 6 · Number brains", to: "level6" },
+        { label: "Levels 7 to 12", to: "levelsB" },
+        MENU,
+      ],
+    },
+    levelsB: {
+      say: ["Levels 7 to 12: data, chatbots, robots, our world, tricky questions, and building your own AI. 🛠️"],
+      replies: [
+        { label: "Level 7 · Data detectives", to: "level7" },
+        { label: "Level 8 · Inside a chatbot", to: "level8" },
+        { label: "Level 9 · AI that acts", to: "level9" },
+        { label: "Level 10 · AI and our world", to: "level10" },
+        { label: "Level 11 · Tricky questions", to: "level11" },
+        { label: "Level 12 · Be a builder", to: "level12" },
+        MENU,
+      ],
+    },
+
     /* ======================= Level 2: a bit harder ======================= */
     // Builds on Level 1. New words are in **bold**: weights, loss, overfitting, tokens,
     // context window, prompt, server. Level 3 is "still cooking".
@@ -732,18 +774,18 @@
       say: [
         "Correct! ✅ Asking nicely doesn't make it safe. Your words may be kept on a server.",
         { who: "vada", text: "Case closed! 🕵️" },
-        "You finished **Level 2**! 🏅🏅 Level 3 is still cooking in the kitchen. 🍳",
+        "You finished **Level 2**! 🏅 Next up: AI's everyday jobs.",
       ],
-      replies: [L2MENU, MENU],
+      replies: [{ label: "Try Level 3!", to: "level3" }, L2MENU, MENU],
     },
     l2quiz4No: {
       who: "pongal",
       say: [
         "Not quite! Asking nicely doesn't make it safe. Your words may be kept on a server, so keep secrets secret.",
         { who: "vada", text: "Tell a grown-up if an app asks for personal stuff. 🕵️" },
-        "Still, you finished **Level 2**! 🏅🏅 Level 3 is still cooking in the kitchen. 🍳",
+        "Still, you finished **Level 2**! 🏅 Next up: AI's everyday jobs.",
       ],
-      replies: [L2MENU, MENU],
+      replies: [{ label: "Try Level 3!", to: "level3" }, L2MENU, MENU],
     },
 
     grownups: {
@@ -762,7 +804,25 @@
     },
   };
 
-  const api = { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS };
+  // Levels 3 to 12 (levels.js) are merged in, never overwriting a node. If levels.js didn't load
+  // (say a cached old page right after a deploy), replies to the missing levels are dropped, so the
+  // chat still works with Levels 1 and 2 instead of breaking.
+  function mergeLevels(flow, levels) {
+    for (const level of levels) {
+      for (const [id, node] of Object.entries(level.nodes)) {
+        if (flow[id]) throw new Error(`levels.js: node ${id} already exists`);
+        flow[id] = node;
+      }
+    }
+    for (const node of Object.values(flow)) node.replies = node.replies.filter((r) => flow[r.to]);
+    return flow;
+  }
+
+  const loaded = typeof module !== "undefined" && module.exports ? require("./levels.js") : root.IdlyLevels;
+  const LEVELS = (loaded && Array.isArray(loaded.LEVELS) && loaded.LEVELS) || [];
+  mergeLevels(FLOW, LEVELS);
+
+  const api = { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, mergeLevels };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.IdlyFlow = api;
 })(this);
