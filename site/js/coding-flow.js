@@ -78,6 +78,7 @@
         "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids (about 8 to 13).",
         "It teaches the ideas behind coding (instructions, sequences, loops) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
         "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened. No names, answers or locations.",
+        "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit and a link back. The code is MIT.",
         "If it helped, you can buy us a coffee (or a dosa). It keeps the story going.",
         { kofi: true },
       ],

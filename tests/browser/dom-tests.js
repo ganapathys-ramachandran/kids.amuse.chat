@@ -109,10 +109,10 @@
 
   test("the child's reply appears as their own bubble", async () => {
     await fresh();
-    await tap("What is AI?");
+    await tap("Start the story ▶");
     const mine = $$("#log .msg.me");
     eq(mine.length, 1);
-    eq(mine[0].textContent, "What is AI?");
+    eq(mine[0].textContent, "Start the story ▶");
   });
 
   test("a fast double tap only answers once", async () => {
@@ -137,14 +137,14 @@
 
   test("start over while the bot is typing cancels the old conversation", async () => {
     await fresh();
-    chips().find((c) => c.textContent === "What is AI?").click();
+    chips().find((c) => c.textContent === "Start the story ▶").click();
     await sleep(100);
     chat.startOver();
     await waitChips();
     await sleep(3000); // give any leftover typing time to (wrongly) appear
     eq($$("#log .msg.me").length, 0, "child bubbles after start over");
     eq($$("#log .msg.bot").length, FLOW[START].say.length, "only the greeting");
-    assert(!$("#log").textContent.includes("artificial intelligence"), "old conversation leaked in");
+    assert(!$("#log").textContent.includes("Idly wakes up"), "old conversation leaked in");
     eq(labels(), FLOW[START].replies.map((r) => r.label));
   });
 

@@ -270,3 +270,10 @@ test("conversation is plain JSON, and counted level hubs exist", () => {
   const counter = require("../site/js/counter.js");
   for (let n = 1; n <= LAST_LEVEL; n++) assert.equal(counter.pathFor(`code${n}`), `/study/coding/level${n}`);
 });
+
+test("the grown-ups note credits the author and says how the lessons may be reused", () => {
+  const all = textsOf(FLOW.grownups).join(" ");
+  assert.match(all, /Made by Ganapathy Subramanian Ramachandran\./);
+  assert.match(all, /\*\*CC BY 4\.0\*\*/);
+  assert.match(all, /credit/);
+});

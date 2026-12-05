@@ -1,4 +1,5 @@
-// Levels 3 to 12 of the AI lesson. Pure data, merged into IdlyFlow.FLOW by flow.js.
+// Chapters 3 to 12 of the AI lesson, "Idly's Big Brain Adventure" (node ids still say level<n>).
+// Pure data, merged into IdlyFlow.FLOW by flow.js.
 // Load this BEFORE flow.js in the browser. Each level is a little harder than the one before.
 //
 // Every level has:
@@ -12,13 +13,13 @@
   "use strict";
 
   const MENU = { label: "Show me the menu", to: "menu" };
-  const ALL = { label: "All levels", to: "levels" };
+  const ALL = { label: "All chapters", to: "levels" };
   const LEVELS = [];
 
   function level(n, title, who, words, build) {
     const nodes = {};
-    const hub = { label: `Level ${n} menu`, to: `level${n}` };
-    const quizStart = { label: `Level ${n} quiz`, to: `l${n}q1` };
+    const hub = { label: `Chapter ${n} start`, to: `level${n}` };
+    const quizStart = { label: `Chapter ${n} quiz`, to: `l${n}q1` };
 
     const add = (id, speaker, say, replies) => {
       if (nodes[id]) throw new Error(`duplicate node ${id}`);
@@ -46,9 +47,10 @@
       });
     };
 
-    const nextLevel = (title2) => ({
-      say: [`You finished **Level ${n}**! 🏅 Next up: ${title2}.`],
-      replies: [{ label: `Try Level ${n + 1}!`, to: `level${n + 1}` }, ALL, MENU],
+    // End of the chapter: a cliffhanger, then on to the next one.
+    const nextLevel = (cliffhanger) => ({
+      say: [`You finished **Chapter ${n}**! 🏅`, cliffhanger],
+      replies: [{ label: `Go to Chapter ${n + 1} ▶`, to: `level${n + 1}` }, ALL, MENU],
     });
 
     build({ add, ask, quiz, hub, quizStart, nextLevel });
@@ -58,9 +60,10 @@
 
   /* ======================= Level 3: AI's everyday jobs ======================= */
 
-  level(3, "Everyday jobs", "idly", ["classification", "prediction", "recommendation", "generative", "filter bubble", "labels"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(3, "Idly gets a job", "idly", ["classification", "prediction", "recommendation", "generative", "filter bubble", "labels"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level3", "idly", [
-      "**Level 3: AI's everyday jobs.** 🧰",
+      "📖 **Chapter 3: Idly gets a job**",
+      "*A letter arrived: \"Dear Idly, Tiffin Town needs your help!\"* 📬 Sorting the post, guessing the weather, picking songs… four jobs at once!",
       "AI does a few kinds of jobs, again and again. Let's meet them, and see how they choose what you watch.",
     ], [
       { label: "AI's four jobs", to: "l3jobs" },
@@ -113,7 +116,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 3 quiz! 🥣 Question 1 of 3: an app decides if an email is **spam or not spam**. Which job is that?"],
+      { say: ["Chapter 3 quiz! 🥣 Question 1 of 3: an app decides if an email is **spam or not spam**. Which job is that?"],
         right: ["Sorting", "Correct! ✅ Putting things into groups is sorting, also called classification."],
         wrong: ["Making new stuff", "Not quite! It isn't making anything new. Putting emails into groups is **sorting**."], rightFirst: false },
       { say: ["Question 2 of 3: only ever seeing what you already like is called a…"],
@@ -122,14 +125,15 @@
       { say: ["Last one! **Recommendation AI always picks what's best for you.** True or false?"],
         right: ["False", "Correct! ✅ It often picks what keeps you watching."],
         wrong: ["True", "Not quite! It often picks what keeps you **watching**, not what's best for you."], rightFirst: false },
-    ], nextLevel("how AI sees and hears"));
+    ], nextLevel("*That night, Idly wondered: \"How do AIs see pictures and hear voices?\"* 👀 To be continued…"));
   });
 
   /* ======================= Level 4: how AI sees and hears ======================= */
 
-  level(4, "Seeing & hearing", "idly", ["computer vision", "edges", "sound wave", "speech recognition", "wake word", "face detection", "face recognition", "consent"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(4, "Eyes and ears", "idly", ["computer vision", "edges", "sound wave", "speech recognition", "wake word", "face detection", "face recognition", "consent"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level4", "idly", [
-      "**Level 4: how AI sees and hears.** 👀👂",
+      "📖 **Chapter 4: Eyes and ears**",
+      "*Pongal gave Idly a pair of tiny glasses and a seashell to listen with.* 👓🐚 \"Time to learn how AI sees and hears!\"",
       "You know pictures are just numbers to me. Now let's see how I find a cat in all those numbers, and how voice assistants hear you.",
     ], [
       { label: "From pixels to cats", to: "l4edges" },
@@ -172,7 +176,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 4 quiz! 🥣 Question 1 of 3: the first thing vision AI looks for is…"],
+      { say: ["Chapter 4 quiz! 🥣 Question 1 of 3: the first thing vision AI looks for is…"],
         right: ["Edges", "Correct! ✅ Edges, then shapes, then parts, then the whole thing."],
         wrong: ["Feelings", "Not quite! AI has no feelings to look for. 😄 It starts with **edges**."], rightFirst: false },
       { say: ["Question 2 of 3: speech recognition turns your voice into…"],
@@ -181,14 +185,15 @@
       { say: ["Last one! **It's fine to upload a photo of your friend to an AI app without asking.** True or false?"],
         right: ["False", "Correct! ✅ Always ask first. That's consent."],
         wrong: ["True", "Not quite! Always ask first. That's called **consent**."], rightFirst: false },
-    ], nextLevel("AI that makes pictures and music"));
+    ], nextLevel("*The next day, a big poster went up in Tiffin Town…* 🎨 To be continued…"));
   });
 
   /* ======================= Level 5: AI that makes things ======================= */
 
-  level(5, "Making things", "poori", ["noise", "diffusion", "style", "deepfake"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(5, "The art contest", "poori", ["noise", "diffusion", "style", "deepfake"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level5", "poori", [
-      "**Level 5: AI that makes things!** 🎨",
+      "📖 **Chapter 5: The art contest**",
+      "*A poster went up in Tiffin Town: GRAND ART CONTEST, AI WELCOME!* 🎨 Everyone grabbed a brush.",
       "*Puff!* I get SO excited about this one. Pictures, music, stories… let's see how AI creates, and when it shouldn't. 🎈",
     ], [
       { label: "How does AI draw?", to: "l5noise" },
@@ -226,7 +231,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 5 quiz! 🥣 Question 1 of 3: many picture AIs start from…"],
+      { say: ["Chapter 5 quiz! 🥣 Question 1 of 3: many picture AIs start from…"],
         right: ["Random noise", "Correct! ✅ Then they clean the noise away, step by step. That's diffusion."],
         wrong: ["A photo of a cat", "Not quite! They start from **random noise**, like TV static, and clean it up step by step."], rightFirst: false },
       { say: ["Question 2 of 3: a fake video made by AI to look like a real person is a…"],
@@ -235,14 +240,15 @@
       { say: ["Last one! **If AI helped with your homework picture, it's fine to keep that secret.** True or false?"],
         right: ["False", "Correct! ✅ Say when AI helped. Honesty first."],
         wrong: ["True", "Not quite! Always say when AI helped. **Honesty** first."], rightFirst: false },
-    ], nextLevel("brains made of numbers"));
+    ], nextLevel("*After the contest, Idly lay awake: \"What's actually going on inside my head?\"* 🧠 To be continued…"));
   });
 
   /* ======================= Level 6: brains made of numbers ======================= */
 
-  level(6, "Number brains", "idly", ["neural network", "neuron", "layers", "deep learning", "billions"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(6, "Idly's brain", "idly", ["neural network", "neuron", "layers", "deep learning", "billions"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level6", "idly", [
-      "**Level 6: brains made of numbers.** 🧠",
+      "📖 **Chapter 6: Idly's brain**",
+      "*Idly closed both eyes and peeked inside: millions of tiny lights, flickering yes and no.* ✨",
       "Real AI doesn't just count clues like my teaching game. It uses a **neural network**. Let's build a tiny piece of one!",
     ], [
       { label: "Meet a neuron", to: "l6neuron" },
@@ -275,7 +281,7 @@
     ], [{ label: "Who sets the weights?", to: "l6training" }, hub]);
 
     add("l6training", "pongal", [
-      "Nobody types the weights in! Training sets them: guess, check, nudge. Remember hot and cold in Level 2? 🔥🧊",
+      "Nobody types the weights in! Training sets them: guess, check, nudge. Remember hot and cold in Chapter 2? 🔥🧊",
       "Big AIs have **billions** of weights. Not even their makers can say exactly what each one does. That's why AI can surprise everyone.",
     ], [{ label: "Is it like my brain?", to: "l6brain" }, hub]);
 
@@ -286,7 +292,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 6 quiz! 🥣 Question 1 of 3: a computer neuron says YES when…"],
+      { say: ["Chapter 6 quiz! 🥣 Question 1 of 3: a computer neuron says YES when…"],
         right: ["Its total is big enough", "Correct! ✅ Clues × weights, add them up, check the total."],
         wrong: ["It feels like it", "Not quite! Neurons don't have moods. 😄 It says YES when its **total** is big enough."], rightFirst: false },
       { say: ["Question 2 of 3: \"deep\" learning means…"],
@@ -295,14 +301,15 @@
       { say: ["Last one! **Engineers type in all the weights by hand.** True or false?"],
         right: ["False", "Correct! ✅ Training sets them, with billions of tiny nudges."],
         wrong: ["True", "Not quite! There are **billions**. Training sets them with tiny nudges."], rightFirst: false },
-    ], nextLevel("data detectives"));
+    ], nextLevel("*Next morning, Vada burst in: \"Idly! Something strange is going on with the data!\"* 🔍 To be continued…"));
   });
 
   /* ======================= Level 7: data detectives ======================= */
 
-  level(7, "Data detectives", "vada", ["dataset", "garbage in, garbage out", "correlated", "cause", "sample"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(7, "The data mystery", "vada", ["dataset", "garbage in, garbage out", "correlated", "cause", "sample"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level7", "vada", [
-      "**Level 7: data detectives.** 🕵️",
+      "📖 **Chapter 7: The data mystery**",
+      "*Vada pinned clues to the wall with string, like a real detective.* 🧵 \"Something fishy is hiding in the data…\"",
       "AI is only as good as its data. Let's investigate where data comes from, and the traps hiding inside it. 🔍",
     ], [
       { label: "Where does data come from?", to: "l7dataset" },
@@ -351,7 +358,7 @@
       [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 7 quiz! 🥣 Question 1 of 3: \"garbage in, garbage out\" means…"],
+      { say: ["Chapter 7 quiz! 🥣 Question 1 of 3: \"garbage in, garbage out\" means…"],
         right: ["Bad data makes bad AI", "Correct! ✅ Clean, fair, up-to-date data matters."],
         wrong: ["AI eats rubbish", "Not quite! 🗑️ It means bad **data** makes a bad AI."], rightFirst: false },
       { say: ["Question 2 of 3: ice cream sales and sunburns go up together. That means they're…"],
@@ -360,14 +367,15 @@
       { say: ["Last one! **Asking only your best friends gives a fair sample of all kids.** True or false?"],
         right: ["False", "Correct! ✅ A fair sample needs lots of different kids."],
         wrong: ["True", "Not quite! A fair **sample** needs lots of different kids."], rightFirst: false },
-    ], nextLevel("inside a chatbot"));
+    ], nextLevel("*Case closed! Then Dosa's phone buzzed: \"Hi cousin! Guess what? I'm a chatbot now!\"* 📱 To be continued…"));
   });
 
   /* ======================= Level 8: inside a chatbot ======================= */
 
-  level(8, "Inside a chatbot", "dosa", ["pretraining", "fine-tuning", "feedback", "temperature", "hallucination", "guardrails"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(8, "The chatty cousin", "dosa", ["pretraining", "fine-tuning", "feedback", "temperature", "hallucination", "guardrails"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level8", "dosa", [
-      "**Level 8: inside a chatbot.** 🥞",
+      "📖 **Chapter 8: The chatty cousin**",
+      "*Dosa's little cousin bot had grown up into a big, chatty chatbot!* 📱 \"How did that happen?\" Dosa wondered.",
       "You know chatbots guess tokens. But how does a token-guesser become a helpful assistant? Let's unroll it!",
     ], [
       { label: "Step 1: read everything", to: "l8pre" },
@@ -407,7 +415,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 8 quiz! 🥣 Question 1 of 3: reading a giant pile of text to practise guessing tokens is called…"],
+      { say: ["Chapter 8 quiz! 🥣 Question 1 of 3: reading a giant pile of text to practise guessing tokens is called…"],
         right: ["Pretraining", "Correct! ✅ Then fine-tuning and feedback make it helpful."],
         wrong: ["Pre-snacking", "Not quite! 😋 It's **pretraining**."], rightFirst: false },
       { say: ["Question 2 of 3: for a creative story, the temperature should go…"],
@@ -416,14 +424,15 @@
       { say: ["Last one! A chatbot invents a fact that isn't true. That's a…"],
         right: ["Hallucination", "Correct! ✅ So always double-check."],
         wrong: ["Celebration", "Not quite! 🎉 It's a **hallucination**. Always double-check."], rightFirst: false },
-    ], nextLevel("AI that does things"));
+    ], nextLevel("*Just then, something went beep-beep-beep outside. A robot was coming down the street…* 🤖 To be continued…"));
   });
 
   /* ======================= Level 9: AI that does things ======================= */
 
-  level(9, "AI that acts", "idly", ["agent", "tools", "human in the loop", "sensors", "lidar"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(9, "Robot helpers", "idly", ["agent", "tools", "human in the loop", "sensors", "lidar"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level9", "idly", [
-      "**Level 9: AI that does things.** 🤖",
+      "📖 **Chapter 9: Robot helpers**",
+      "*A delivery robot rolled into Tiffin Town, carrying 100 mangoes nobody had ordered.* 🥭🤖",
       "So far AI has talked and drawn. Now let's meet AI that takes actions: using tools, driving cars and moving robots.",
     ], [
       { label: "What's an AI agent?", to: "l9agent" },
@@ -461,7 +470,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 9 quiz! 🥣 Question 1 of 3: an AI that takes steps on its own to reach a goal is an…"],
+      { say: ["Chapter 9 quiz! 🥣 Question 1 of 3: an AI that takes steps on its own to reach a goal is an…"],
         right: ["Agent", "Correct! ✅ And it uses tools to get things done."],
         wrong: ["Alien", "Not quite! 👽 It's an **agent**."], rightFirst: false },
       { say: ["Question 2 of 3: a person checking an AI's important actions is called a…"],
@@ -470,14 +479,15 @@
       { say: ["Last one! **Robots find folding laundry super easy.** True or false?"],
         right: ["False", "Correct! ✅ Floppy, crumpled things are very hard for robots."],
         wrong: ["True", "Not quite! Floppy, crumpled things are very **hard** for robots."], rightFirst: false },
-    ], nextLevel("AI and our world"));
+    ], nextLevel("*Idly looked out at the big wide world: \"What does AI do out there?\"* 🌍 To be continued…"));
   });
 
   /* ======================= Level 10: AI and our world ======================= */
 
-  level(10, "AI and our world", "pongal", ["accessibility", "data centres", "energy", "laws"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(10, "Out in the world", "pongal", ["accessibility", "data centres", "energy", "laws"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level10", "pongal", [
-      "**Level 10: AI and our world.** 🌍",
+      "📖 **Chapter 10: Out in the world**",
+      "*Pongal packed a tiffin and took Idly on a trip, far beyond Tiffin Town.* 🎒",
       "AI isn't only on screens. It helps people, changes jobs and uses energy. Let's take a look.",
     ], [
       { label: "How AI helps people", to: "l10help" },
@@ -520,7 +530,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 10 quiz! 🥣 Question 1 of 3: making technology work for everyone is called…"],
+      { say: ["Chapter 10 quiz! 🥣 Question 1 of 3: making technology work for everyone is called…"],
         right: ["Accessibility", "Correct! ✅ Like captions and read-aloud photos."],
         wrong: ["Snackability", "Not quite! 😋 It's **accessibility**."], rightFirst: false },
       { say: ["Question 2 of 3: big AIs run in buildings called…"],
@@ -529,14 +539,15 @@
       { say: ["Last one! **Using AI costs no energy at all.** True or false?"],
         right: ["False", "Correct! ✅ It uses lots of energy, so use it wisely."],
         wrong: ["True", "Not quite! It uses lots of **energy**, so use it wisely."], rightFirst: false },
-    ], nextLevel("tricky questions"));
+    ], nextLevel("*Back home, the gang was arguing so loudly that the plates rattled.* 🍽️ To be continued…"));
   });
 
   /* ======================= Level 11: tricky questions ======================= */
 
-  level(11, "Tricky questions", "pongal", ["responsible", "explainable", "transparency", "privacy", "both sides"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
+  level(11, "The big debate", "pongal", ["responsible", "explainable", "transparency", "privacy", "both sides"], ({ add, ask, quiz, hub, quizStart, nextLevel }) => {
     add("level11", "pongal", [
-      "**Level 11: tricky questions.** 🤔",
+      "📖 **Chapter 11: The big debate**",
+      "*\"A robot vacuum ate my homework!\" shouted Poori. And so began the biggest debate Tiffin Town had ever seen.*",
       "Some questions about AI have no single right answer. Grown-ups argue about them too! Let's think them through together.",
     ], [
       { label: "Who's to blame?", to: "l11blame" },
@@ -581,7 +592,7 @@
     ], [quizStart, hub, MENU]);
 
     quiz("pongal", [
-      { say: ["Level 11 quiz! 🥣 Question 1 of 3: who is responsible for what an AI does?"],
+      { say: ["Chapter 11 quiz! 🥣 Question 1 of 3: who is responsible for what an AI does?"],
         right: ["Its makers and users", "Correct! ✅ Machines can't be blamed. People are responsible."],
         wrong: ["Nobody, it's a robot", "Not quite! The people who build and use AI are **responsible**."], rightFirst: false },
       { say: ["Question 2 of 3: being open about how AI is used is called…"],
@@ -590,14 +601,15 @@
       { say: ["Last one! **Every tricky question about AI has one right answer.** True or false?"],
         right: ["False", "Correct! ✅ Look at both sides and listen to everyone."],
         wrong: ["True", "Not quite! Many don't. Look at **both sides** and listen to everyone."], rightFirst: false },
-    ], nextLevel("the final level: be an AI builder"));
+    ], nextLevel("*Idly smiled. \"I think I'm ready to build something of my own.\"* 🛠️ To be continued… in the final chapter!"));
   });
 
   /* ======================= Level 12: be an AI builder ======================= */
 
-  level(12, "Be a builder", "idly", ["Pick a problem", "Test", "accuracy", "AI Master Chef"], ({ add, ask, quiz, hub, quizStart }) => {
+  level(12, "The grand finale", "idly", ["Pick a problem", "Test", "accuracy", "AI Master Chef"], ({ add, ask, quiz, hub, quizStart }) => {
     add("level12", "idly", [
-      "**Level 12: be an AI builder!** 🛠️ The final level!",
+      "📖 **Chapter 12: The grand finale**",
+      "*The last chapter! Idly rolled up both sleeves (rice cakes have sleeves, sort of).* 🛠️",
       "Let's put everything together and plan a real AI project, step by step, like a pro.",
     ], [
       { label: "The builder's recipe", to: "l12steps" },
@@ -673,7 +685,7 @@
       { who: "poori", text: "You never fall for puffed-up answers! 🎈" },
       { who: "vada", text: "You keep secrets secret, and spot fakes! 🕵️" },
       { who: "pongal", text: "And you think about both sides. So proud! 🥣" },
-      "Keep being curious, kind and in charge of AI. 💛",
+      "*And that's how a rice cake who knew nothing became an AI Master Chef.* Keep being curious, kind and in charge of AI. 💛 **The end.**",
     ], [ALL, MENU]);
   });
 

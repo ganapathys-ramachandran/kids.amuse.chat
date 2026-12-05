@@ -29,22 +29,22 @@
   };
 
   const MENU = { label: "Show me the menu", to: "menu" };
-  const L2MENU = { label: "Level 2 menu", to: "level2" };
+  const L2MENU = { label: "Chapter 2 start", to: "level2" };
 
   const FLOW = {
     start: {
       say: [
-        "Hi! I'm **Idly** 👋",
-        "I'm a soft, round rice cake with a brain made of numbers.",
+        "📖 **Idly's Big Brain Adventure**",
+        "*In a busy kitchen called Tiffin Town, a soft, round rice cake opened its eyes for the very first time…*",
+        "Hi! I'm **Idly** 👋 I have a brain made of numbers, and I know… absolutely nothing yet! 🙈",
         "My name stands for **I**ntelligence, **D**ata, **L**earning & **Y**ou. That's everything you need to understand AI!",
-        "My tiffin friends and I will show you. Where shall we start?",
+        "Will you help me find out what it all means? My tiffin friends will help too!",
       ],
       replies: [
-        { label: "What is AI?", to: "what" },
+        { label: "Start the story ▶", to: "menu" },
+        { label: "Pick a chapter", to: "levels" },
         { label: "Meet your friends!", to: "friends" },
         { label: "Let's play a game!", to: "games" },
-        { label: "Show me all the lessons", to: "menu" },
-        { label: "I've done Level 1!", to: "levels" },
         { label: "I'm a grown-up", to: "grownups" },
       ],
     },
@@ -109,13 +109,16 @@
     },
 
     menu: {
-      say: ["**Level 1:** pick a letter of my name. Each one is a set of lessons! Done them all? There are **12 levels**, each a little spicier. 🌶️"],
+      say: [
+        "📖 **Chapter 1: Idly wakes up**",
+        "*Idly had a brand-new brain and four big questions, one for each letter of the name.* Pick a letter to explore! There are **12 chapters** in all. 🌶️",
+      ],
       replies: [
         { label: "I · Intelligence", to: "letterI" },
         { label: "D · Data", to: "letterD" },
         { label: "L · Learning", to: "letterL" },
         { label: "Y · You", to: "letterY" },
-        { label: "All 12 levels", to: "levels" },
+        { label: "All 12 chapters", to: "levels" },
         { label: "Meet the gang", to: "friends" },
         { label: "I'm a grown-up", to: "grownups" },
       ],
@@ -436,18 +439,20 @@
       say: [
         "Correct! ✅ AI guesses, and guesses can be wrong. Always double-check.",
         { who: "poori", text: "No puffed-up answers fool you! 🎈" },
-        "You're officially **AI-smart**! 🏅 Ready for something a bit spicier?",
+        "You're officially **AI-smart**! 🏅",
+        "*But that night, Idly made a mistake… then another… then a really big one.* 🙈 To be continued…",
       ],
-      replies: [{ label: "Try Level 2!", to: "level2" }, MENU],
+      replies: [{ label: "Go to Chapter 2 ▶", to: "level2" }, MENU],
     },
     quiz3No: {
       who: "pongal",
       say: [
         "Not quite! AI guesses, and guesses can be wrong. Always double-check with a book or a grown-up.",
         { who: "poori", text: "That's me! I puff up and sound sure, but I can be wrong. 🎈" },
-        "Still, great job finishing the quiz! 🏅 Ready for something a bit spicier?",
+        "Still, great job finishing the quiz! 🏅",
+        "*But that night, Idly made a mistake… then another… then a really big one.* 🙈 To be continued…",
       ],
-      replies: [{ label: "Try Level 2!", to: "level2" }, MENU],
+      replies: [{ label: "Go to Chapter 2 ▶", to: "level2" }, MENU],
     },
 
     /* ======================= Picking a level ======================= */
@@ -455,36 +460,36 @@
 
     levels: {
       say: [
-        "There are **12 levels**. Each one is a little spicier than the last. 🌶️",
-        "Level 1 is the menu of my letters. Where would you like to go?",
+        "There are **12 chapters** in my story. Each one is a little spicier than the last. 🌶️",
+        "Where would you like to jump in?",
       ],
       replies: [
-        { label: "Levels 2 to 6", to: "levelsA" },
-        { label: "Levels 7 to 12", to: "levelsB" },
-        { label: "Level 1 (the basics)", to: "menu" },
+        { label: "Ch 1 · Idly wakes up", to: "menu" },
+        { label: "Chapters 2 to 6", to: "levelsA" },
+        { label: "Chapters 7 to 12", to: "levelsB" },
       ],
     },
     levelsA: {
-      say: ["Levels 2 to 6: how AI learns, what it does, and how it sees, makes and thinks. 🍽️"],
+      say: ["Chapters 2 to 6: Idly learns from mistakes, gets a job, learns to see, enters an art contest, and peeks inside a brain. 🍽️"],
       replies: [
-        { label: "Level 2 · Second helping", to: "level2" },
-        { label: "Level 3 · Everyday jobs", to: "level3" },
-        { label: "Level 4 · Seeing & hearing", to: "level4" },
-        { label: "Level 5 · Making things", to: "level5" },
-        { label: "Level 6 · Number brains", to: "level6" },
-        { label: "Levels 7 to 12", to: "levelsB" },
+        { label: "Ch 2 · Hot and cold", to: "level2" },
+        { label: "Ch 3 · Idly gets a job", to: "level3" },
+        { label: "Ch 4 · Eyes and ears", to: "level4" },
+        { label: "Ch 5 · The art contest", to: "level5" },
+        { label: "Ch 6 · Idly's brain", to: "level6" },
+        { label: "Chapters 7 to 12", to: "levelsB" },
         MENU,
       ],
     },
     levelsB: {
-      say: ["Levels 7 to 12: data, chatbots, robots, our world, tricky questions, and building your own AI. 🛠️"],
+      say: ["Chapters 7 to 12: a data mystery, a chatty cousin, robot helpers, a big trip, a big debate, and the grand finale. 🛠️"],
       replies: [
-        { label: "Level 7 · Data detectives", to: "level7" },
-        { label: "Level 8 · Inside a chatbot", to: "level8" },
-        { label: "Level 9 · AI that acts", to: "level9" },
-        { label: "Level 10 · AI and our world", to: "level10" },
-        { label: "Level 11 · Tricky questions", to: "level11" },
-        { label: "Level 12 · Be a builder", to: "level12" },
+        { label: "Ch 7 · The data mystery", to: "level7" },
+        { label: "Ch 8 · The chatty cousin", to: "level8" },
+        { label: "Ch 9 · Robot helpers", to: "level9" },
+        { label: "Ch 10 · Out in the world", to: "level10" },
+        { label: "Ch 11 · The big debate", to: "level11" },
+        { label: "Ch 12 · The grand finale", to: "level12" },
         MENU,
       ],
     },
@@ -495,8 +500,9 @@
 
     level2: {
       say: [
-        "Welcome to **Level 2**! 🎉 Same snacks, slightly spicier ideas. 🌶️",
-        "You know AI learns from examples. Now let's see *how* it gets better, how chatbots read, and how to use AI like a pro.",
+        "📖 **Chapter 2: Hot and cold**",
+        "*Idly made a mistake. Then another. Then a really big one.* 🙈 \"How do I get better?\"",
+        "Let's find out how AI improves, how chatbots read, and how to use AI like a pro. 🌶️",
       ],
       replies: [
         { label: "How AI learns from oops", to: "l2loss" },
@@ -504,7 +510,7 @@
         { label: "How chatbots read words", to: "l2tokens" },
         { label: "Ask AI better questions", to: "l2prompt1" },
         { label: "Where do my words go?", to: "l2privacy" },
-        { label: "Level 2 quiz", to: "l2quiz1" },
+        { label: "Chapter 2 quiz", to: "l2quiz1" },
         MENU,
       ],
     },
@@ -614,7 +620,7 @@
     l2tokens: {
       who: "dosa",
       say: [
-        "Dosa again! 🥞 In Level 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.",
+        "Dosa again! 🥞 In Chapter 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.",
         "A token is a chunk of text. Common words are one token. Long or rare words get chopped into pieces, a bit like this:",
         {
           list: [
@@ -702,14 +708,14 @@
         "That's why rule number one is **keep secrets secret**. Use AI apps with a grown-up who has checked the settings.",
         "Psst… this site isn't a real AI. Your answers here never leave your device. 🔍",
       ],
-      replies: [{ label: "Level 2 quiz", to: "l2quiz1" }, L2MENU, MENU],
+      replies: [{ label: "Chapter 2 quiz", to: "l2quiz1" }, L2MENU, MENU],
     },
 
     /* ---------- L2: quiz ---------- */
 
     l2quiz1: {
       who: "pongal",
-      say: ["Level 2 quiz! 🥣 Four questions, no rush.", "Question 1 of 4: an AI made a wrong guess while training. **What does it do next?**"],
+      say: ["Chapter 2 quiz! 🥣 Four questions, no rush.", "Question 1 of 4: an AI made a wrong guess while training. **What does it do next?**"],
       replies: [
         { label: "Gives up and cries", to: "l2quiz1No" },
         { label: "Nudges its weights", to: "l2quiz1Yes" },
@@ -774,18 +780,20 @@
       say: [
         "Correct! ✅ Asking nicely doesn't make it safe. Your words may be kept on a server.",
         { who: "vada", text: "Case closed! 🕵️" },
-        "You finished **Level 2**! 🏅 Next up: AI's everyday jobs.",
+        "You finished **Chapter 2**! 🏅",
+        "*Next morning, a letter slid under the door. It said: \"Dear Idly…\"* 📬 To be continued…",
       ],
-      replies: [{ label: "Try Level 3!", to: "level3" }, L2MENU, MENU],
+      replies: [{ label: "Go to Chapter 3 ▶", to: "level3" }, L2MENU, MENU],
     },
     l2quiz4No: {
       who: "pongal",
       say: [
         "Not quite! Asking nicely doesn't make it safe. Your words may be kept on a server, so keep secrets secret.",
         { who: "vada", text: "Tell a grown-up if an app asks for personal stuff. 🕵️" },
-        "Still, you finished **Level 2**! 🏅 Next up: AI's everyday jobs.",
+        "Still, you finished **Chapter 2**! 🏅",
+        "*Next morning, a letter slid under the door. It said: \"Dear Idly…\"* 📬 To be continued…",
       ],
-      replies: [{ label: "Try Level 3!", to: "level3" }, L2MENU, MENU],
+      replies: [{ label: "Go to Chapter 3 ▶", to: "level3" }, L2MENU, MENU],
     },
 
     grownups: {
@@ -793,7 +801,8 @@
       say: [
         "Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids (about 8 to 13) understand AI.",
         "The chat is **scripted**, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
-        "No accounts, ads or cookies. We only keep **counts**: visits, and how often each level is opened (like \"Level 3\"). No names, answers or locations.",
+        "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened (like \"Chapter 3\"). No names, answers or locations.",
+        "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit and a link back. The code is MIT.",
         "If it helped, you can buy us a coffee (or an idly). It keeps the lessons coming.",
         { kofi: true },
       ],
