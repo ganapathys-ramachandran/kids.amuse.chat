@@ -13,13 +13,17 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
-SITE = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
 KOFI = "https://ko-fi.com/ganapathy"
 DOMAIN = "music.amuse.chat"
 COUNTER_HOST = "amusechat.goatcounter.com"
 COUNTER_URL = f"https://{COUNTER_HOST}/count?p=/music"
 TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
-ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL}
+AUTHOR = "Ganapathy Subramanian Ramachandran"
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+MIT_URL = "https://github.com/ganapathys-ramachandran/music.amuse.chat/blob/main/LICENSE"
+ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL, CC_BY, MIT_URL}
 # The one file allowed to make a request: it reads the public visit total for the footer.
 VISITS_JS = "visits.js"
 
@@ -278,6 +282,39 @@ class PrivacyTests(unittest.TestCase):
         app = read(SITE / "js" / "app.js")
         self.assertIn('setAttribute("role", "slider")', app)
         self.assertNotRegex(app, r"""el\(\s*["']input""")
+
+
+class LicenseTests(unittest.TestCase):
+    """Code is MIT; the page text and design are CC BY 4.0, so anyone reusing them must credit the author."""
+
+    def test_license_files_name_the_author(self):
+        mit = read(ROOT / "LICENSE")
+        self.assertTrue(mit.startswith("MIT License"))
+        self.assertIn(f"Copyright (c) 2026 {AUTHOR}", mit)
+        content = read(ROOT / "LICENSE-CONTENT.md")
+        self.assertIn(CC_BY, content)
+        self.assertIn(AUTHOR, content)
+        self.assertIn("give credit", content)
+        readme = read(ROOT / "README.md")
+        self.assertIn("(LICENSE)", readme)
+        self.assertIn("(LICENSE-CONTENT.md)", readme)
+
+    def test_every_page_names_the_author_and_license(self):
+        for rel in ["index.html"]:
+            page = parse_page(rel) if False else parse_page()
+            metas = {m.get("name"): m.get("content") for m in page.metas}
+            self.assertEqual(metas.get("author"), AUTHOR, rel)
+            self.assertIn(("link", CC_BY), [(t, a.get("href")) for t, a in page.tags if t == "link" and a.get("rel") == "license"], rel)
+
+    def test_copyright_line_links_both_licenses(self):
+        html = read(SITE / "index.html")
+        m = re.search(r'<p class="copyright">(.*?)</p>', html, re.S)
+        self.assertIsNotNone(m, "copyright line")
+        line = m.group(1)
+        self.assertIn(f"© 2026 {AUTHOR}", line)
+        self.assertIn(f'href="{MIT_URL}"', line)
+        self.assertIn(f'href="{CC_BY}"', line)
+        self.assertIn("credit", line)
 
 
 if __name__ == "__main__":

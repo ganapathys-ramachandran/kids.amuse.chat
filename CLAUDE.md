@@ -59,6 +59,12 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   double replay, no quantize, echo feedback runaway, stuck note on blur, URL change, no clip guard,
   key-repeat retrigger) were each caught. Repeat after big test changes.
 
+## License (user decided 2026-12-05)
+- Code: MIT (`LICENSE`). Page text and design: CC BY 4.0 (`LICENSE-CONTENT.md`), so reuse needs credit and a link.
+- Author name everywhere: **Ganapathy Subramanian Ramachandran** (full name, user's choice). It's in the
+  copyright line (page footer), `<meta name="author">` and `<link rel="license">` on every page, and README.
+  Tests (`LicenseTests`) keep these in place.
+
 ## Hosting
 - GitHub Pages via `.github/workflows/pages.yml` (all tests, then publishes `site/`). `site/CNAME`.
 - Repo: `ganapathys-ramachandran/music.amuse.chat` (public). Commit with the GitHub no-reply email.
