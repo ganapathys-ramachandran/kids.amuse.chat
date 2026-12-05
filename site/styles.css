@@ -280,3 +280,6 @@ a.lesson:hover { border-color: var(--accent); }
   border: 2px dashed var(--idly-edge); border-radius: 16px;
 }
 .msg.chapter .bubble strong { display: block; }
+
+/* Copyright line at the bottom of the lessons page */
+.copyright { margin: 1rem 0 0; text-align: center; font-size: 0.8rem; color: var(--muted); }

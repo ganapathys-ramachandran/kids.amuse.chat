@@ -331,7 +331,7 @@ test("the level pickers list every level 2 to 12 exactly once, in order", () => 
   const listed = ["levelsA", "levelsB"].flatMap((p) => FLOW[p].replies.map((r) => r.to)).filter((t) => /^level\d+$/.test(t));
   assert.deepEqual(listed, Array.from({ length: LAST - 1 }, (_, i) => `level${i + 2}`));
   for (const p of ["levelsA", "levelsB"]) {
-    for (const r of FLOW[p].replies.filter((x) => /^level\d+$/.test(x.to))) assert.ok(r.label.startsWith(`Level ${levelOf(r.to)} · `), r.label);
+    for (const r of FLOW[p].replies.filter((x) => /^level\d+$/.test(x.to))) assert.ok(r.label.startsWith(`Ch ${levelOf(r.to)} · `), r.label);
   }
 });
 
@@ -348,7 +348,7 @@ test("every level hub offers its lessons and quiz, and the main menu is one tap 
     const hub = FLOW[`level${n}`];
     assert.ok(hub.replies.some((r) => r.to === "menu"), `level${n}: main menu`);
     assert.ok(hub.replies.some((r) => r.to === `l${n}q1` || r.to === `l${n}quiz1`), `level${n}: quiz`);
-    assert.ok(textsOf(hub)[0].includes(`**Level ${n}`), `level${n} says which level it is`);
+    assert.ok(textsOf(hub)[0].startsWith(`📖 **Chapter ${n}: `), `level${n} opens with its chapter title card`);
     const dist = distances(`level${n}`);
     for (const id of levelIds(n)) assert.ok(dist.has(id), `${id} can't be reached from its hub`);
   }
@@ -370,13 +370,42 @@ test("finishing each level's quiz leads to the next level, and Level 12 to gradu
   for (let n = 3; n < LAST; n++) {
     for (const end of [`l${n}q3Yes`, `l${n}q3No`]) {
       assert.ok(FLOW[end].replies.some((r) => r.to === `level${n + 1}`), `${end} -> level${n + 1}`);
-      assert.match(textsOf(FLOW[end]).join(" "), new RegExp(`You finished \\*\\*Level ${n}\\*\\*`), end);
+      assert.match(textsOf(FLOW[end]).join(" "), new RegExp(`You finished \\*\\*Chapter ${n}\\*\\*`), end);
     }
   }
   for (const end of ["l2quiz4Yes", "l2quiz4No"]) assert.ok(FLOW[end].replies.some((r) => r.to === "level3"), end);
   for (const end of ["l12q3Yes", "l12q3No"]) assert.deepEqual(FLOW[end].replies.map((r) => r.to), ["l12grad"]);
   const grad = FLOW.l12grad;
   assert.deepEqual([...new Set(grad.say.map((i) => speakerOf(i, grad)))].sort(), Object.keys(CHARACTERS).sort(), "the whole gang cheers");
+});
+
+test("it reads like a story: title cards, narration, and a cliffhanger at the end of every chapter", () => {
+  assert.ok(textsOf(FLOW.start)[0].startsWith("📖 **Idly's Big Brain Adventure**"), "the story has a title");
+  assert.ok(textsOf(FLOW.menu)[0].startsWith("📖 **Chapter 1: "), "Chapter 1 title card");
+  const hubs = ["menu", ...Array.from({ length: LAST - 1 }, (_, i) => `level${i + 2}`)];
+  const titles = new Set();
+  hubs.forEach((hub, i) => {
+    const texts = textsOf(FLOW[hub]);
+    const m = /^📖 \*\*Chapter (\d+): ([^*]+)\*\*$/.exec(texts[0]);
+    assert.ok(m && Number(m[1]) === i + 1, `${hub}: title card for chapter ${i + 1}`);
+    titles.add(m[2]);
+    assert.ok(texts.slice(1).some((t) => /^\*[^*]+\*/.test(t)), `${hub}: opens with *italic* narration`);
+    assert.equal(texts.filter((t) => t.startsWith("📖")).length, 1, `${hub}: one title card`);
+  });
+  assert.equal(titles.size, LAST, "every chapter has its own title");
+  // Each chapter's quiz ends on a cliffhanger, except the last one, which ends the story.
+  const ends = { 1: ["quiz3Yes", "quiz3No"], 2: ["l2quiz4Yes", "l2quiz4No"] };
+  for (let n = 3; n <= LAST; n++) ends[n] = [`l${n}q3Yes`, `l${n}q3No`];
+  for (let n = 1; n < LAST; n++) {
+    for (const end of ends[n]) assert.match(textsOf(FLOW[end]).join(" "), /To be continued/, `${end}: cliffhanger`);
+  }
+  assert.match(textsOf(FLOW.l12grad).join(" "), /\*\*The end\.\*\*/);
+  // The chapter pickers use the same titles as the title cards.
+  for (const p of ["levelsA", "levelsB"]) {
+    for (const r of FLOW[p].replies.filter((x) => /^level\d+$/.test(x.to))) {
+      assert.ok(textsOf(FLOW[r.to])[0].includes(r.label.replace(/^Ch \d+ · /, "")), `${r.label} matches its title card`);
+    }
+  }
 });
 
 test("each level introduces its new words in bold", () => {
@@ -504,4 +533,11 @@ test("the chat never asks a child for personal information", () => {
 test("conversation data is plain JSON: no functions or hidden behaviour", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(FLOW)), FLOW);
   assert.deepEqual(JSON.parse(JSON.stringify(CHARACTERS)), CHARACTERS);
+});
+
+test("the grown-ups note credits the author and says how the lessons may be reused", () => {
+  const all = textsOf(FLOW.grownups).join(" ");
+  assert.match(all, /Made by Ganapathy Subramanian Ramachandran\./);
+  assert.match(all, /\*\*CC BY 4\.0\*\*/);
+  assert.match(all, /credit/);
 });

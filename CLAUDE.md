@@ -29,6 +29,11 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   I: what is AI, where it's used, mistakes jar. D: teach the robot, fair or unfair (bias),
   how Idly sees pictures (pixel grid). L: talk like a chatbot, can AI be wrong, mistakes jar.
   Y: be AI-smart, spot the fake, quiz.
+- **Story** (user, 2026-12-05: "make the AI lesson a story too"): "Idly's Big Brain Adventure". Idly wakes
+  up knowing nothing and learns chapter by chapter. Each level is a chapter: hub opens with a
+  `📖 **Chapter n: Title**` card (chat.js styles lines starting with 📖) and *italic* narration; each
+  quiz ends with a *To be continued…* cliffhanger; `l12grad` ends with **The end.** Copy says
+  "chapter", node ids and counter paths still say `level<n>`. Picker labels: `Ch n · Title`.
 - **Levels** (user, 2026-12-05: "slowly increase levels", then "all the way to level 12"). Level 1 =
   the IDLY letters. Level 2 (`level2`, `l2*`) is in `flow.js`. Levels 3 to 12 are data in
   `site/js/levels.js` (loaded before `flow.js`, merged into `FLOW`; it throws on duplicate ids):
@@ -90,6 +95,12 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - On 2026-12-03, 10 deliberately injected bugs (storage write, fetch, tracking image, double tap,
   start-over race, broken link, leaky pixel, asking for a name, NaN maths, HTML injection) were each
   caught by the suites. Repeat that check after big test changes.
+
+## License (user decided 2026-12-05)
+- Code: MIT (`LICENSE`). Lessons, stories and characters (Idly, Dosa, Poori, Vada, Pongal, Botty): CC BY 4.0 (`LICENSE-CONTENT.md`), so reuse needs credit and a link.
+- Author name everywhere: **Ganapathy Subramanian Ramachandran** (full name, user's choice). It's in the
+  copyright line (lessons page footer; the grown-ups note in both chats), `<meta name="author">` and `<link rel="license">` on every page, and README.
+  Tests (`LicenseTests`) keep these in place.
 
 ## Hosting
 - GitHub Pages via `.github/workflows/pages.yml` (all tests, then publishes `site/`). `site/CNAME`.
