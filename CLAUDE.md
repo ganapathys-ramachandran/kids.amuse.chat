@@ -12,8 +12,11 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   Switching layout keeps everything you made (knobs, loop, lesson).
 - **Keys** (bigger since 2026-12-04): 17 keys, C4 to E5 (phones show one octave in Standard). Home row
   `A S D F G H J K L ;` white keys, `W E T Y U O P` black keys, `Z`/`X` octave (deep, low, middle,
-  high). Multitouch and glissando. **Instruments** (user asked, 2026-12-05): Piano, Flute, Veena,
-  Harmonium, Synth, each with a one-line "about". **Note names**: `C D E` or Carnatic sargam
+  high). Multitouch and glissando. **Instruments** (user asked, 2026-12-05), grouped by family:
+  Classic (Piano, Synth), From India (Flute, Veena, Harmonium) and **Amuse originals** (user asked for
+  "our own AI instruments with unique sounds"): Glass Garden (FM bell, inharmonic 3.5 ratio), Robo
+  Choir (saws through an "aah" formant bank), Bubble Bass (pitch drops an octave into each note). Each
+  has a one-line "about"; originals say they were made up with help from an AI. **Note names**: `C D E` or Carnatic sargam
   `Sa Ri Ga` with C as Sa (black keys Ri₁, Ga₁, Ma₂, Da₁, Ni₁).
 - **Learn a song** (both layouts): pick a song, the next key glows (`.key.guide`), the lesson waits for
   the right key (gentle "a little higher/lower" hint, no timer or score), note strip shows progress,
@@ -62,9 +65,13 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   (`setTempo` stretches sounds with the beat; `setBars` repeats or trims), the step grid
   (`toggleStep`), sargam names, songs (`parseSong`) and lessons (`createLesson`, `lessonPress`). Each recorded event has
   `bornPass` so it isn't replayed in the same pass it was played live; it's reset when the loop restarts.
-- `site/js/sound.js`: `AmuseSound.createEngine(ctx)` builds the audio graph on any (Offline)AudioContext.
-  Instruments in `startVoice` (piano, flute with breath noise, veena pluck with a small slide into
-  the note, harmonium reeds, synth); mridangam strokes in `DRUM_SOUNDS`. `setTempo` keeps the echo
+- `site/js/instruments.js` (loaded first): the **registry** of every instrument, family, kit and drum.
+  Each is a recipe (`voice(v)` / `hit(h)`) using a small toolkit (`tone`, `fm`, `noise`, `filter`,
+  filter bank, `envelope`; drums `ring`, `burst`), never Web Audio directly. `problems()` validates
+  entries. Adding an instrument = one entry here (guide in `CONTRIBUTING.md`). `logic.js` re-exports it.
+- `site/js/sound.js`: `AmuseSound.createEngine(ctx)` builds the audio graph on any (Offline)AudioContext
+  and implements the toolkit: `startVoice` runs the recipe (unknown ids play as piano; clamps
+  frequencies; Thickness adds a detuned twin to every tone), `drumKit` does the same for drums. `setTempo` keeps the echo
   on a dotted eighth. Chain: keys -> brightness filter (+ echo loop) -> master -> compressor -> soft-clip curve (never
   above 0.95) -> speakers. Max 12 held notes (oldest is let go). `AmuseSound.start()` makes the one
   real AudioContext on the first tap or key press.
@@ -77,7 +84,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   `test_browser.py`, which runs `tests/browser/index.html` in headless Chrome (no deps,
   `--virtual-time-budget` fast-forwards the loop). Skipped locally without Chrome, required in CI.
   `VERBOSE_BROWSER_TESTS=1` lists each in-browser test.
-- `node --test tests/`: logic and timing corner cases (`logic.test.js`) and the visit total (`visits.test.js`).
+- `node --test tests/`: logic and timing corner cases (`logic.test.js`), the visit total
+  (`visits.test.js`), and the registry (`instruments.test.js`: `problems()`, every recipe run against a
+  pretend toolkit on low/middle/high notes). CI lists each Node test file in `pages.yml`; add new ones there.
 - Browser harness: `spy.js` wraps storage, network, history, microphone/MIDI and audio-loading APIs
   before the site loads; `fake-engine.js` swaps in a recording engine so UI tests check exactly what
   would play and when. The real engine is rendered with OfflineAudioContext (drums audible then quiet,
@@ -90,6 +99,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   tempo doesn't move sounds, sargam off by one, Advanced visible at start, keys ignore the kit, Done
   doesn't stop Listen, tempo unlocked while playing, innerHTML, veena slide, harmonium never stops)
   were all caught.
+- On 2026-12-05 (registry refactor), 10 injected bugs (slide never settles, notes never stop, unknown
+  instrument crashes, decay ignored, formant bank unwired, FM carrier silent, fader 0 leaks, family
+  check off, picker drops originals, lesson accepts any key) were all caught.
 - On 2026-12-02, 12 injected bugs (storage write, fetch, tracking image, getUserMedia, HTML injection,
   double replay, no quantize, echo feedback runaway, stuck note on blur, URL change, no clip guard,
   key-repeat retrigger) were each caught. Repeat after big test changes.

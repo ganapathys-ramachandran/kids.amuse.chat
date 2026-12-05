@@ -55,22 +55,10 @@
 
   /* ---------- Drums ---------- */
 
-  // Two kits share the pads and keys 1 to 4. The mridangam is the double-headed drum of Carnatic
-  // music: thom is the left (bass) head, tha / dhi / nam are strokes on the right (tuned) head.
-  const KITS = [
-    { id: "drums", name: "Drums" },
-    { id: "mridangam", name: "Mridangam" },
-  ];
-  const DRUMS = [
-    { id: "kick", kit: "drums", name: "Kick", says: "boom", code: "Digit1" },
-    { id: "snare", kit: "drums", name: "Snare", says: "tak", code: "Digit2" },
-    { id: "hat", kit: "drums", name: "Hi-hat", says: "tss", code: "Digit3" },
-    { id: "clap", kit: "drums", name: "Clap", says: "clap", code: "Digit4" },
-    { id: "thom", kit: "mridangam", name: "Thom", says: "thom", hint: "bass head", code: "Digit1" },
-    { id: "tha", kit: "mridangam", name: "Tha", says: "tha", hint: "slap", code: "Digit2" },
-    { id: "dhi", kit: "mridangam", name: "Dhi", says: "dhi", hint: "short ring", code: "Digit3" },
-    { id: "nam", kit: "mridangam", name: "Nam", says: "nam", hint: "bell ring", code: "Digit4" },
-  ];
+  // Instruments, kits and drums live in instruments.js (one entry each); logic only reads them.
+  const REG = typeof module !== "undefined" && module.exports ? require("./instruments.js") : root.AmuseInstruments;
+  const KITS = REG.KITS;
+  const DRUMS = REG.DRUMS;
   const drumsOf = (kit) => DRUMS.filter((d) => d.kit === kit);
   const drumForCode = (code, kit = "drums") => DRUMS.find((d) => d.code === code && d.kit === kit) || null;
 
@@ -89,15 +77,8 @@
   ];
   const FADER_START = 80;
 
-  // Instruments for the keys. Flute, veena and harmonium are the ones heard in Carnatic and
-  // Hindustani music; all are synthesized, so they are friendly cousins rather than recordings.
-  const INSTRUMENTS = [
-    { id: "piano", name: "Piano", about: "Hammers hit strings, so each note starts strong and slowly fades." },
-    { id: "flute", name: "Flute", about: "A bamboo flute (venu or bansuri): you blow across a hole, so it sounds soft and breathy and holds as long as your breath." },
-    { id: "veena", name: "Veena", about: "The veena is a big Carnatic string instrument. Strings are plucked and slide into the note, so it twangs and then rings." },
-    { id: "harmonium", name: "Harmonium", about: "Air pumped by hand flows past metal reeds. It holds a note for as long as you press, a bit like a reedy organ." },
-    { id: "synth", name: "Synth", about: "An electronic sound made from buzzy waves. Try it with Squelch and Thickness in the advanced layout." },
-  ];
+  const INSTRUMENTS = REG.INSTRUMENTS;
+  const FAMILIES = REG.FAMILIES;
   const VOICES = INSTRUMENTS.map((i) => i.id);
 
   /** Any value to a whole number 0..100; junk (NaN, undefined, text) becomes `fallback`. */
@@ -391,7 +372,7 @@
   const api = {
     NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
     codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
-    KITS, DRUMS, drumsOf, drumForCode, KNOBS, FADER_START, INSTRUMENTS, VOICES, pct, knobParams, faderGain, knobWord,
+    KITS, DRUMS, drumsOf, drumForCode, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, pct, knobParams, faderGain, knobWord,
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,

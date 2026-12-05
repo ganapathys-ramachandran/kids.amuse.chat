@@ -292,7 +292,7 @@ test("recorded events are copies: changing the input later doesn't change the lo
 /* ---------- v2: instruments, advanced knobs, tempo, bars, step grid, sargam, lessons ---------- */
 
 test("instruments: piano first, the Indian instruments included, each with a kid-readable blurb", () => {
-  assert.deepEqual(L.VOICES, ["piano", "flute", "veena", "harmonium", "synth"]);
+  assert.deepEqual(L.VOICES.slice(0, 5), ["piano", "flute", "veena", "harmonium", "synth"]);
   for (const i of L.INSTRUMENTS) {
     assert.ok(i.about.length > 20 && i.about.length < 200, i.id);
     assert.doesNotMatch(i.about, /<|>/, "plain text only");

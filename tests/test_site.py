@@ -157,7 +157,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["js/logic.js", "js/sound.js", "js/app.js", "js/visits.js"])
+        self.assertEqual(order, ["js/instruments.js", "js/logic.js", "js/sound.js", "js/app.js", "js/visits.js"])
 
     def test_every_script_file_is_loaded(self):
         loaded = {s.get("src") for s in self.page.scripts}

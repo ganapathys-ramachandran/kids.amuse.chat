@@ -102,6 +102,9 @@ button { font: inherit; color: inherit; }
 /* Instrument picker: wraps onto two lines on phones, so each choice is its own pill */
 .seg-wrap { flex-wrap: wrap; border: 0; gap: 0.35rem; overflow: visible; border-radius: 0; }
 .seg-wrap .seg-btn { border: 2px solid var(--accent); border-radius: 999px; }
+.families { display: grid; gap: 0.4rem; }
+.family { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; }
+.family-name { flex-basis: 100%; font-size: 0.8rem; font-weight: 700; opacity: 0.75; }
 .seg-small .seg-btn { font-size: 0.85rem; min-height: 32px; padding: 0.15em 0.75em; }
 .about { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
 
