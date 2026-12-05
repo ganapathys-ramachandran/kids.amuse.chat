@@ -17,6 +17,12 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   I: what is AI, where it's used, mistakes jar. D: teach the robot, fair or unfair (bias),
   how Idly sees pictures (pixel grid). L: talk like a chatbot, can AI be wrong, mistakes jar.
   Y: be AI-smart, spot the fake, quiz.
+- **Levels** (added 2026-12-05, user: "let's slowly increase levels"): Level 1 = the IDLY letters
+  above. Level 2 (`level2` hub, node ids `l2*`, "a bit harder"): guess-check-nudge + hot-and-cold game
+  (weights, loss, small nudges), parrot vs owl (overfitting), tokens + context window, better prompts
+  (2 rounds + recipe), where your words go (server, apps may keep text), 4-question quiz. Reached from
+  the greeting ("I've done Level 1!"), the menu, and the end of the Level 1 quiz. Level 3 is "still
+  cooking"; add it as `level3`/`l3*` the same way, one level at a time. Tests keep each level self-contained.
 - The tiffin gang (`CHARACTERS` in flow.js, CSS-drawn faces `.face-<id>`): Idly (guide),
   Dosa (word game), Poori (AI can be confidently wrong), Vada (safety detective, spot the fake),
   Pongal (quizmaster, grown-ups corner). Nodes set `who`; items can override with `{ who, text }`.
