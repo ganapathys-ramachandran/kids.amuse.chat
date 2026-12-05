@@ -7,11 +7,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>Amuse: Make Music in Your Browser</title>
-  <meta name="description" content="Play piano, flute, veena, harmonium and synth, tap drums or a mridangam, learn songs key by key, and record a loop, right in your browser. For curious kids, free, no sign-up.">
+  <meta name="description" content="Play piano, flute, veena, harmonium, synth or invented instruments, tap drums or a mridangam, learn songs key by key, and record a loop, right in your browser. For curious kids, free, no sign-up.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='14' width='88' height='72' rx='14' fill='%23fffaf0' stroke='%236741d9' stroke-width='6'/%3E%3Crect x='30' y='17' width='10' height='40' fill='%232b2622'/%3E%3Crect x='60' y='17' width='10' height='40' fill='%232b2622'/%3E%3C/svg%3E">
   <meta name="author" content="Ganapathy Subramanian Ramachandran">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <link rel="stylesheet" href="styles.css">
+  <script src="js/instruments.js" defer></script>
   <script src="js/logic.js" defer></script>
   <script src="js/sound.js" defer></script>
   <script src="js/app.js" defer></script>
@@ -43,7 +44,7 @@
     <section class="panel" aria-labelledby="keys-title">
       <div class="panel-head">
         <h2 id="keys-title">Keys</h2>
-        <div class="seg seg-wrap" id="instruments" role="group" aria-label="Instrument"></div>
+        <div class="families" id="instruments" role="group" aria-label="Instrument"></div>
       </div>
       <div class="panel-head">
         <div class="seg seg-small" role="group" aria-label="Note names">

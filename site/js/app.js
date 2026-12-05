@@ -218,12 +218,24 @@
   }
 
   function buildInstruments() {
+    // One row per family (Classic, From India, Amuse originals); new instruments join their family.
     const box = $("instruments");
-    for (const inst of L.INSTRUMENTS) {
-      const b = button("seg-btn", inst.name, "voice-" + inst.id);
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", () => setVoice(inst.id));
-      box.append(b);
+    for (const fam of L.FAMILIES) {
+      const members = L.INSTRUMENTS.filter((i) => i.family === fam.id);
+      if (!members.length) continue;
+      const row = el("div", "family");
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", fam.name);
+      row.append(el("span", "family-name", fam.name));
+      const btns = el("div", "seg seg-wrap");
+      for (const inst of members) {
+        const b = button("seg-btn", inst.name, "voice-" + inst.id);
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", () => setVoice(inst.id));
+        btns.append(b);
+      }
+      row.append(btns);
+      box.append(row);
     }
   }
 

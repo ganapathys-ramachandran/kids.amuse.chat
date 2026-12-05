@@ -4,6 +4,7 @@
 (function (root) {
   "use strict";
   const L = root.AmuseLogic;
+  const I = root.AmuseInstruments;
 
   const MAX_VOICES = 12;
 
@@ -105,84 +106,109 @@
       return src;
     }
 
+    const hzSafe = (hz) => Math.min(18000, Math.max(20, Number.isFinite(hz) ? hz : 440));
+    const num = (x, fallback) => (Number.isFinite(x) ? x : fallback);
+
+    /**
+     * One note of any instrument. The instrument's recipe (instruments.js) describes the sound with
+     * the toolkit `v`; this turns it into Web Audio nodes. Unknown instruments play as piano.
+     */
     function startVoice(midi, kind, when) {
-      const f = L.midiToFreq(midi);
+      const inst = I.instrument(kind) || I.instrument("piano");
       const out = ctx.createGain();
       const g = out.gain;
       g.setValueAtTime(0, when);
-      const oscs = [];
-      const extras = []; // other sources (breath noise) that also need stopping
+      const oscs = []; // wired to the wobble LFO, disconnected when the note ends
+      const extras = []; // other sources (noise, FM modulators) that also need stopping
       let dest = out;
-      // Every oscillator goes through here, so Thickness can add a detuned twin to any instrument.
-      const add = (type, freq, detune, level) => {
-        const o = osc(type, freq, detune, level, dest, when);
-        oscs.push(o);
-        if (spreadCents > 1) oscs.push(osc(type, freq, detune + spreadCents, level * 0.6, dest, when));
-        return o;
-      };
-      const peakAt = (base) => when + Math.max(base, attackSec);
-      const lowpass = (from, to, tau, q) => {
-        const lp = ctx.createBiquadFilter();
-        lp.type = "lowpass";
-        lp.Q.value = q;
-        lp.frequency.setValueAtTime(Math.min(from, 18000), when);
-        if (to) lp.frequency.setTargetAtTime(Math.min(to, 18000), when, tau);
-        lp.connect(out);
-        dest = lp;
-      };
+      let shaped = false;
 
-      if (kind === "synth") {
-        // Two slightly detuned bright waves: buzzy and wide. Holds while the key is down.
-        add("sawtooth", f, -6, 0.32);
-        add("square", f, 6, 0.18);
-        g.linearRampToValueAtTime(1, peakAt(0.015));
-        g.setTargetAtTime(0.7, peakAt(0.015), 0.12);
-      } else if (kind === "flute") {
-        // Nearly pure tone with a whisper of breath on top; swells in gently and holds.
-        add("sine", f, 0, 0.55);
-        add("sine", 2 * f, 0, 0.06);
-        const bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = Math.min(3 * f, 12000);
-        bp.Q.value = 1.2;
-        const breath = ctx.createGain();
-        breath.gain.value = 0.05;
-        const n = noiseSource(when);
-        n.connect(bp);
-        bp.connect(breath);
-        breath.connect(out);
-        extras.push(n);
-        g.linearRampToValueAtTime(1, peakAt(0.07));
-        g.setTargetAtTime(0.85, peakAt(0.07), 0.25);
-      } else if (kind === "veena") {
-        // Plucked: bright at first, then the filter closes; the pitch slides up into the note (a tiny
-        // gamaka), then the string rings and fades.
-        lowpass(8 * f, 2 * f, 0.25, 2);
-        const a = add("sawtooth", f, 0, 0.32);
-        const b = add("triangle", f, 0, 0.35);
-        for (const o of [a, b]) {
-          o.detune.setValueAtTime(-60, when);
-          o.detune.linearRampToValueAtTime(0, when + 0.07);
-        }
-        g.linearRampToValueAtTime(1, peakAt(0.005));
-        g.setTargetAtTime(0, peakAt(0.005), 1.1);
-      } else if (kind === "harmonium") {
-        // Reeds: a square and a slightly sharp sawtooth beat against each other, plus a soft reed an
-        // octave down, through a fixed tone filter. Holds while the key is down.
-        lowpass(Math.min(4000, f * 10), 0, 0, 0.7);
-        add("square", f, 0, 0.2);
-        add("sawtooth", f, 5, 0.16);
-        add("sawtooth", f / 2, 0, 0.06);
-        g.linearRampToValueAtTime(1, peakAt(0.04));
-        g.setTargetAtTime(0.85, peakAt(0.04), 0.2);
-      } else {
-        // Piano: soft triangle plus a couple of quieter overtones, struck and then slowly dying.
-        add("triangle", f, 0, 0.6);
-        add("sine", 2 * f, 0, 0.22);
-        add("sine", 3 * f, 0, 0.06);
-        g.linearRampToValueAtTime(1, peakAt(0.004));
-        g.setTargetAtTime(0, peakAt(0.004), 0.7);
-      }
+      const v = {
+        f: L.midiToFreq(midi),
+        midi,
+        tone(type, hz, opts = {}) {
+          const level = num(opts.level, 0.5);
+          const detune = num(opts.detune, 0);
+          const make = (cents, lvl) => {
+            const o = osc(type, hz, cents, lvl, dest, when);
+            if (opts.slide) {
+              o.detune.setValueAtTime(cents + num(opts.slide.cents, 0), when);
+              o.detune.linearRampToValueAtTime(cents, when + Math.max(0.001, num(opts.slide.time, 0.05)));
+            }
+            oscs.push(o);
+          };
+          make(detune, level);
+          // Thickness adds a detuned twin to every tone of every instrument.
+          if (spreadCents > 1) make(detune + spreadCents, level * 0.6);
+        },
+        fm(hz, opts = {}) {
+          const ratio = num(opts.ratio, 2);
+          const carrier = osc("sine", hz, 0, num(opts.level, 0.5), dest, when);
+          const mod = ctx.createOscillator();
+          mod.frequency.value = hz * ratio;
+          const depth = ctx.createGain();
+          const index = Math.min(12, Math.max(0, num(opts.index, 2)));
+          depth.gain.setValueAtTime(index * hz * ratio, when);
+          if (opts.indexTo != null) {
+            depth.gain.setTargetAtTime(Math.min(12, Math.max(0, num(opts.indexTo, index))) * hz * ratio, when, Math.max(0.01, num(opts.time, 0.3)) / 3);
+          }
+          mod.connect(depth);
+          depth.connect(carrier.frequency);
+          mod.start(when);
+          oscs.push(carrier);
+          extras.push(mod);
+        },
+        noise(opts = {}) {
+          const f = ctx.createBiquadFilter();
+          f.type = opts.filter || "bandpass";
+          f.frequency.value = hzSafe(num(opts.hz, 2000));
+          f.Q.value = num(opts.q, 1);
+          const level = ctx.createGain();
+          level.gain.value = num(opts.level, 0.05);
+          const n = noiseSource(when);
+          n.connect(f);
+          f.connect(level);
+          level.connect(dest);
+          extras.push(n);
+        },
+        filter(spec) {
+          if (Array.isArray(spec)) {
+            // Band-pass filters side by side, mixed back together.
+            const input = ctx.createGain();
+            for (const band of spec) {
+              const bp = ctx.createBiquadFilter();
+              bp.type = "bandpass";
+              bp.frequency.value = hzSafe(band.hz);
+              bp.Q.value = num(band.q, 5);
+              const lvl = ctx.createGain();
+              lvl.gain.value = num(band.level, 1);
+              input.connect(bp);
+              bp.connect(lvl);
+              lvl.connect(dest);
+            }
+            dest = input;
+            return;
+          }
+          const f = ctx.createBiquadFilter();
+          f.type = spec.type || "lowpass";
+          f.Q.value = num(spec.q, 0.7);
+          f.frequency.setValueAtTime(hzSafe(spec.hz), when);
+          if (spec.to) f.frequency.setTargetAtTime(hzSafe(spec.to), when, Math.max(0.01, num(spec.time, 0.2)));
+          f.connect(dest);
+          dest = f;
+        },
+        envelope(spec = {}) {
+          shaped = true;
+          const peakAt = when + Math.max(num(spec.attack, 0.005), attackSec);
+          g.linearRampToValueAtTime(num(spec.peak, 1), peakAt);
+          if (spec.decay) g.setTargetAtTime(0, peakAt, Math.max(0.01, spec.decay));
+          else g.setTargetAtTime(num(spec.sustain, 0.8), peakAt, 0.2);
+        },
+      };
+      inst.voice(v);
+      if (!oscs.length) v.tone("sine", v.f); // a recipe that forgot to make a sound still makes one
+      if (!shaped) v.envelope({});
+
       out.connect(keysBus);
       const voice = { out, oscs, extras, ended: false };
       oscs[0].onended = () => {
@@ -238,110 +264,61 @@
       return g;
     }
 
-    function noiseBurst(when, dur, filterType, freq, q, out) {
-      const src = ctx.createBufferSource();
-      src.buffer = noise;
-      const f = ctx.createBiquadFilter();
-      f.type = filterType;
-      f.frequency.value = freq;
-      f.Q.value = q;
-      src.connect(f);
-      f.connect(out);
-      src.start(when);
-      src.stop(when + dur);
-      src.onended = () => out.disconnect();
-    }
-
-    const DRUM_SOUNDS = {
-      kick(when, out) {
-        const o = ctx.createOscillator();
-        o.frequency.setValueAtTime(150, when);
-        o.frequency.exponentialRampToValueAtTime(45, when + 0.12);
-        const g = envelope(1, when, 0.45);
-        o.connect(g);
-        g.connect(out);
-        o.start(when);
-        o.stop(when + 0.5);
-        o.onended = () => g.disconnect();
-      },
-      snare(when, out) {
-        noiseBurst(when, 0.22, "highpass", 1200, 0.7, connectTo(envelope(0.7, when, 0.2), out));
-        const o = ctx.createOscillator();
-        o.type = "triangle";
-        o.frequency.value = 190;
-        const g = envelope(0.45, when, 0.1);
-        o.connect(g);
-        g.connect(out);
-        o.start(when);
-        o.stop(when + 0.12);
-        o.onended = () => g.disconnect();
-      },
-      hat(when, out) {
-        noiseBurst(when, 0.08, "highpass", 6000, 0.7, connectTo(envelope(0.7, when, 0.07), out));
-      },
-      clap(when, out) {
-        // A few hands that don't quite clap together, then a short room tail.
-        const g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, when);
-        for (const t of [0, 0.011, 0.023]) {
-          g.gain.setValueAtTime(0.8, when + t);
-          g.gain.exponentialRampToValueAtTime(0.1, when + t + 0.01);
-        }
-        g.gain.setValueAtTime(0.5, when + 0.034);
-        g.gain.exponentialRampToValueAtTime(0.0001, when + 0.2);
-        noiseBurst(when, 0.22, "bandpass", 1500, 1.2, connectTo(g, out));
-      },
-    };
-
-    /** A decaying tone, the building block of the mridangam's tuned strokes. */
-    function ring(freq, peak, when, decay, out, type = "sine") {
-      const o = ctx.createOscillator();
-      o.type = type;
-      o.frequency.value = freq;
-      const g = envelope(peak, when, decay);
-      o.connect(g);
-      g.connect(out);
-      o.start(when);
-      o.stop(when + decay + 0.05);
-      o.onended = () => g.disconnect();
-      return o;
-    }
-
-    // Mridangam: the right head is tuned to Sa (here C); the left head is the big bass.
-    const SA = L.midiToFreq(L.BASE_MIDI);
-    Object.assign(DRUM_SOUNDS, {
-      thom(when, out) { // open bass stroke on the left head
-        const o = ring(120, 1, when, 0.55, out);
-        o.frequency.setValueAtTime(120, when);
-        o.frequency.exponentialRampToValueAtTime(72, when + 0.18);
-        noiseBurst(when, 0.06, "lowpass", 400, 0.7, connectTo(envelope(0.3, when, 0.05), out));
-      },
-      tha(when, out) { // damped slap on the right head: all click, no ring
-        noiseBurst(when, 0.07, "bandpass", 2500, 1, connectTo(envelope(0.6, when, 0.05), out));
-        ring(330, 0.35, when, 0.05, out, "triangle");
-      },
-      dhi(when, out) { // centre stroke on the right head: a short, round ring at Sa
-        ring(SA, 0.5, when, 0.25, out);
-        ring(2 * SA, 0.15, when, 0.12, out);
-        noiseBurst(when, 0.03, "highpass", 3000, 0.7, connectTo(envelope(0.2, when, 0.02), out));
-      },
-      nam(when, out) { // edge stroke on the right head: bright and ringing, like a little bell at Sa
-        ring(SA, 0.35, when, 0.9, out);
-        ring(2 * SA, 0.25, when, 0.7, out);
-        ring(3.01 * SA, 0.12, when, 0.5, out);
-        noiseBurst(when, 0.03, "highpass", 3000, 0.7, connectTo(envelope(0.25, when, 0.02), out));
-      },
-    });
-
-    function connectTo(node, out) {
-      node.connect(out);
-      return node;
+    /** The drum toolkit `h` for one hit at `when`, going into that drum's fader `out`. */
+    function drumKit(when, out) {
+      return {
+        hz: L.midiToFreq,
+        ring(hz, opts = {}) {
+          const decay = Math.max(0.01, num(opts.decay, 0.3));
+          const o = ctx.createOscillator();
+          o.type = opts.type || "sine";
+          o.frequency.setValueAtTime(hzSafe(hz), when);
+          if (opts.glideTo) o.frequency.exponentialRampToValueAtTime(hzSafe(opts.glideTo), when + Math.max(0.005, num(opts.glideTime, 0.1)));
+          const g = envelope(Math.max(0.001, num(opts.level, 0.5)), when, decay);
+          o.connect(g);
+          g.connect(out);
+          o.start(when);
+          o.stop(when + decay + 0.05);
+          o.onended = () => g.disconnect();
+        },
+        burst(opts = {}) {
+          const decay = Math.max(0.01, num(opts.decay, 0.1));
+          const level = Math.max(0.001, num(opts.level, 0.5));
+          let g;
+          if (Array.isArray(opts.claps) && opts.claps.length) {
+            g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, when);
+            let last = 0;
+            for (const t of opts.claps) {
+              g.gain.setValueAtTime(level, when + t);
+              g.gain.exponentialRampToValueAtTime(level / 8, when + t + 0.01);
+              last = Math.max(last, t);
+            }
+            g.gain.setValueAtTime(level * 0.6, when + last + 0.011);
+            g.gain.exponentialRampToValueAtTime(0.0001, when + decay);
+          } else {
+            g = envelope(level, when, decay);
+          }
+          g.connect(out);
+          const src = ctx.createBufferSource();
+          src.buffer = noise;
+          const f = ctx.createBiquadFilter();
+          f.type = opts.filter || "highpass";
+          f.frequency.value = hzSafe(num(opts.hz, 1000));
+          f.Q.value = num(opts.q, 0.7);
+          src.connect(f);
+          f.connect(g);
+          src.start(when);
+          src.stop(when + decay + 0.02);
+          src.onended = () => g.disconnect();
+        },
+      };
     }
 
     function drum(id, when) {
-      const make = DRUM_SOUNDS[id];
-      if (!make || !drumFaders[id] || drumLevels[id] === 0) return; // a fader at 0 means silent
-      make(Math.max(when == null ? now() : when, now()), drumFaders[id]);
+      const d = I.drum(id);
+      if (!d || !drumFaders[id] || drumLevels[id] === 0) return; // a fader at 0 means silent
+      d.hit(drumKit(Math.max(when == null ? now() : when, now()), drumFaders[id]));
     }
 
     /** Metronome tick while recording; the first beat of each bar is higher. */

@@ -644,10 +644,13 @@
 
   /* ---------- v2: instruments and note names ---------- */
 
-  test("five instruments to pick from; the choice plays and explains itself", () => {
+  test("instruments come in families; the choice plays and explains itself", () => {
     fresh();
-    eq($$("#instruments .seg-btn").map((b) => b.textContent), ["Piano", "Flute", "Veena", "Harmonium", "Synth"]);
-    for (const id of ["flute", "veena", "harmonium"]) {
+    eq($$("#instruments .family").map((f) => f.getAttribute("aria-label")), ["Classic", "From India", "Amuse originals"]);
+    eq($$("#instruments .seg-btn").length, L.INSTRUMENTS.length);
+    eq($$('#instruments [aria-label="From India"] .seg-btn').map((b) => b.textContent), ["Flute", "Veena", "Harmonium"]);
+    eq($$('#instruments [aria-label="Amuse originals"] .seg-btn').map((b) => b.textContent), ["Glass Garden", "Robo Choir", "Bubble Bass"]);
+    for (const id of ["flute", "veena", "harmonium", "glass", "choir", "bubble"]) {
       $("#voice-" + id).click();
       eq($("#voice-" + id).getAttribute("aria-pressed"), "true");
       eq($$("#instruments [aria-pressed=true]").length, 1);
@@ -886,7 +889,7 @@
 
   /* ---------- v2: the real engine's new instruments ---------- */
 
-  for (const inst of ["flute", "veena", "harmonium", "synth", "piano"]) {
+  for (const inst of L.VOICES) {
     test(`real engine: the ${inst} sounds, then goes quiet after release`, async () => {
       const r = await render(2.5, (e) => {
         e.setKnob("fade", 0);
@@ -907,6 +910,14 @@
     assert((await level("harmonium")) > 0.6, "harmonium holds");
     assert((await level("veena")) < 0.35, "veena fades");
     assert((await level("piano")) < 0.35, "piano fades");
+    assert((await level("choir")) > 0.6, "robo choir holds");
+    assert((await level("glass")) < 0.35, "glass garden rings out");
+    assert((await level("bubble")) < 0.2, "bubble bass bloops and stops");
+  });
+
+  test("real engine: an unknown instrument plays as piano instead of breaking", async () => {
+    const r = await render(1, (e) => e.playNote(60, "kazoo", 0, 0.5));
+    assert(r.finite && r.peak(r.slice(0.05, 0.3)) > 0.03);
   });
 
   test("real engine: Fade in makes the start quieter than the middle", async () => {
