@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>Amuse: Make Music in Your Browser</title>
@@ -13,6 +13,7 @@
   <script src="js/logic.js" defer></script>
   <script src="js/sound.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/visits.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -89,6 +90,7 @@
     <footer class="site-footer">
       <p>Nothing you play is saved or sent anywhere. Close the page and your loop melts away, like a sandcastle at high tide.</p>
       <p>Made with curiosity by Ganu. If it made you smile, <a class="kofi" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> buy me a coffee</a></p>
+      <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
     </footer>
   </main>
 

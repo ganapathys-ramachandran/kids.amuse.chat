@@ -3,8 +3,8 @@
 Two groups:
 - SiteTests: structure, links, CSP, script loading.
 - PrivacyTests: nothing about a child can be typed, recorded, stored or sent. No microphone, no
-  audio files: every sound is synthesized. The only request that leaves
-  the site is one fixed visit-counter pixel (plus the Ko-fi link a grown-up may click).
+  audio files: every sound is synthesized. The only requests that leave the site are one fixed
+  visit-counter pixel and one read of the public visit total (plus the Ko-fi link a grown-up may click).
 """
 
 import re
@@ -18,7 +18,10 @@ KOFI = "https://ko-fi.com/ganapathy"
 DOMAIN = "music.amuse.chat"
 COUNTER_HOST = "amusechat.goatcounter.com"
 COUNTER_URL = f"https://{COUNTER_HOST}/count?p=/music"
-ALLOWED_EXTERNAL = {KOFI, COUNTER_URL}
+TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
+ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL}
+# The one file allowed to make a request: it reads the public visit total for the footer.
+VISITS_JS = "visits.js"
 
 
 class Collector(HTMLParser):
@@ -132,7 +135,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["js/logic.js", "js/sound.js", "js/app.js"])
+        self.assertEqual(order, ["js/logic.js", "js/sound.js", "js/app.js", "js/visits.js"])
 
     def test_every_script_file_is_loaded(self):
         loaded = {s.get("src") for s in self.page.scripts}
@@ -177,7 +180,20 @@ class PrivacyTests(unittest.TestCase):
         for name, src in self.js.items():
             code = js_code_only(src)
             for b in banned:
+                if b == "fetch" and name == VISITS_JS:
+                    continue  # checked by test_visit_total_is_one_fixed_cookieless_read
                 self.assertIsNone(re.search(rf"\b{b}\b", code), f"{b} used in {name}")
+
+    def test_visit_total_is_one_fixed_cookieless_read(self):
+        code = strip_js_comments(self.js[VISITS_JS])
+        self.assertEqual(re.findall(r"https?://[^\s\"'`]+", code), [TOTAL_URL], "one fixed URL")
+        self.assertEqual(len(re.findall(r"\bfetch\b", js_code_only(code))), 2, "fetch only in the one guarded call")
+        self.assertIn("get(TOTAL_URL, OPTIONS)", code)
+        self.assertIn('credentials: "omit"', code)
+        self.assertIn('referrerPolicy: "no-referrer"', code)
+        self.assertNotRegex(code, r"TOTAL_URL\s*[+`]|\$\{", "nothing appended to the URL")
+        self.assertNotRegex(code, r"innerHTML|insertAdjacentHTML|outerHTML", "number is shown as text only")
+        self.assertIn('class="visits" hidden', self.html, "hidden until the total arrives")
 
     def test_api_ban_catches_real_use_but_not_copy(self):
         self.assertIsNone(re.search(r"\blocation\b", js_code_only('say("no locations here");')))
@@ -225,8 +241,8 @@ class PrivacyTests(unittest.TestCase):
 
     def test_csp_blocks_every_other_connection(self):
         d = csp_directives(self.page)
-        # No connect-src: falls back to default-src 'none', so fetch/XHR/WebSocket/beacon are blocked.
-        self.assertNotIn("connect-src", d)
+        # connect-src allows exactly one URL, the public visit total. Every other fetch/XHR/WebSocket/beacon is blocked.
+        self.assertEqual(d.get("connect-src"), [TOTAL_URL])
         self.assertNotIn("frame-src", d)
         self.assertNotIn("media-src", d)
         self.assertEqual(sorted(d.get("img-src")), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]))
