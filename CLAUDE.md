@@ -11,6 +11,18 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study` for the lessons page, `/study/ai` for the AI chat).
 
+## Lesson 2: Coding (`site/coding/`, added 2026-12-05; user approved a 10-level plan, Levels 1-3 built)
+- Same chat engine (`chat.js`) with its own files: `coding-logic.js` (pure: recipe order, robot grid
+  `run`/`addStep`/`setRepeat`, puzzles `first` and `loops`), `coding-flow.js` (sets `IdlyFlow`; Dosa
+  leads; hubs `code1..3`, lessons `c<n>*`, quizzes `c<n>q1..3`, `WORDS` per level), `coding-games.js`
+  (sets `IdlyGames`: `recipe`, `robot`, `robotLoop`). The coding page never loads the AI files.
+- Levels: 1 instructions (silly literal robot, dosa recipe), 2 sequences (Botty the robot on a 5x5
+  grid, bugs/debugging, shortest path = 5), 3 loops (×2/×3/×4 repeat, best = 2 blocks).
+  Planned next: 4 if/else, 5 debugging, 6 variables, 7 functions, 8 events, 9 algorithms, 10 build it.
+  Add a level: nodes in `coding-flow.js`, bump `LAST_LEVEL`, add it to `menu`, bump `CODING_LEVELS`
+  in `counter.js` (paths `/study/coding/level<n>`).
+- Tests: `tests/coding.test.js` (Node) and `tests/browser/coding.html` + `coding-tests.js` (Chrome).
+
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.
 - IDLY = **Intelligence, Data, Learning & You**. The menu is those four letters, 3 lessons each:

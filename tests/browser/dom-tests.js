@@ -463,7 +463,7 @@
 
   test("level counter: after visiting every screen, each level and graduation was counted exactly once", async () => {
     const C = window.IdlyCount;
-    const expected = Object.values(C.PATHS).map(C.urlFor).sort();
+    const expected = Object.values(C.PATHS).filter((path) => path.startsWith("/study/ai/")).map(C.urlFor).sort();
     eq(expected.length, 12, "levels 2 to 12 plus graduation");
     eq(window.__countSent.slice().sort(), expected, "level pings");
     for (const url of window.__countSent) assert(url.startsWith("https://amusechat.goatcounter.com/count?p=/study/ai/"), url);

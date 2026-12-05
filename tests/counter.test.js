@@ -3,19 +3,27 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const C = require("../site/js/counter.js");
-const { FLOW } = require("../site/js/flow.js");
+const { FLOW: AI } = require("../site/js/flow.js");
+const { FLOW: CODING } = require("../site/js/coding-flow.js");
+const FLOW = { ...AI, ...CODING };
 
 const EXPECTED = [
   ...Array.from({ length: 11 }, (_, i) => [`level${i + 2}`, `/study/ai/level${i + 2}`]),
   ["l12grad", "/study/ai/graduated"],
+  ...Array.from({ length: 3 }, (_, i) => [`code${i + 1}`, `/study/coding/level${i + 1}`]),
 ];
+
+test("node ids that are counted don't clash between lessons", () => {
+  for (const id of Object.keys(C.PATHS)) assert.ok(!(id in AI && id in CODING), id);
+});
 
 test("only the level hubs and graduation are counted, each with a fixed path", () => {
   assert.deepEqual(Object.entries(C.PATHS), EXPECTED);
   assert.ok(Object.isFrozen(C.PATHS));
   for (const [id, path] of EXPECTED) {
     assert.ok(FLOW[id], `${id} is a real chat node`);
-    assert.match(path, /^\/study\/ai\/(level([2-9]|1[0-2])|graduated)$/);
+    assert.match(path, /^\/study\/(ai\/(level([2-9]|1[0-2])|graduated)|coding\/level\d+)$/);
+    assert.ok(id in (path.startsWith("/study/ai/") ? AI : CODING), `${id} belongs to the lesson its path names`);
   }
 });
 

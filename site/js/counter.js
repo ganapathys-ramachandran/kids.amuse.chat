@@ -1,5 +1,5 @@
 // Level counter: tells GoatCounter "someone opened Level 3" (or "someone graduated"), so we can see
-// which levels kids use. Decided with the site owner on 2026-12-05.
+// which levels kids use, in the AI and Coding lessons. Decided with the site owner on 2026-12-05.
 //
 // What is sent: one fixed path from the list below, as the same kind of no-cookie image request as the
 // page's visit-counter pixel, with no referrer. Never answers, never anything a child chose inside a
@@ -8,14 +8,15 @@
   "use strict";
 
   const COUNT_URL = "https://amusechat.goatcounter.com/count";
-  const FIRST = 2;
-  const LAST = 12;
+  const AI_LEVELS = 12; // AI lesson: level hubs "level2".."level12" (Level 1 is the page itself)
+  const CODING_LEVELS = 3; // Coding lesson: level hubs "code1".."code3"
 
-  // Chat node id -> fixed counter path.
+  // Chat node id -> fixed counter path. Node ids are unique across lessons.
   const PATHS = (() => {
     const paths = Object.create(null);
-    for (let n = FIRST; n <= LAST; n++) paths[`level${n}`] = `/study/ai/level${n}`;
+    for (let n = 2; n <= AI_LEVELS; n++) paths[`level${n}`] = `/study/ai/level${n}`;
     paths.l12grad = "/study/ai/graduated";
+    for (let n = 1; n <= CODING_LEVELS; n++) paths[`code${n}`] = `/study/coding/level${n}`;
     return Object.freeze(paths);
   })();
 
