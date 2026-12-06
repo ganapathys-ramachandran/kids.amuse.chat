@@ -469,3 +469,53 @@ test("song timeline: notes back to back, long notes last longer, a small gap bet
   assert.ok(t[0].dur < 0.5, "a little gap so repeated notes are heard twice");
   assert.ok(L.songTimeline(L.parseSong("C"), "junk")[0].dur > 0);
 });
+
+/* ---------- v3: mridangam rhythms ---------- */
+
+test("every rhythm parses, uses only mridangam strokes, and fills whole bars of 4 beats", () => {
+  const mridangam = L.drumsOf("mridangam").map((d) => d.id);
+  assert.deepEqual([...L.STROKES].sort(), [...mridangam].sort());
+  const ids = new Set();
+  for (const r of L.RHYTHMS) {
+    assert.ok(!ids.has(r.id), "unique id " + r.id);
+    ids.add(r.id);
+    const strokes = L.parseRhythm(r.strokes);
+    assert.ok(strokes.length >= 8, r.id);
+    for (const s of strokes) assert.ok(mridangam.includes(s.drum), s.drum);
+    const beats = strokes.reduce((n, s) => n + s.steps, 0) / r.perBeat;
+    assert.equal(beats % 4, 0, `${r.id} lasts ${beats} beats`);
+    assert.ok(r.bpm >= L.TEMPO_MIN && r.bpm <= L.TEMPO_MAX && [1, 2].includes(r.perBeat));
+    assert.ok(r.title && r.from && !/[<>]/.test(r.title + r.from));
+  }
+});
+
+test("parseRhythm reads holds and phrases, and refuses strokes it doesn't know", () => {
+  assert.deepEqual(L.parseRhythm("thom-- tha | nam"), [
+    { drum: "thom", steps: 3, phrase: 0 }, { drum: "tha", steps: 1, phrase: 0 }, { drum: "nam", steps: 1, phrase: 1 },
+  ]);
+  for (const bad of ["kick", "Thom", "thum", "tha+", "dhi -"]) assert.throws(() => L.parseRhythm(bad), bad);
+});
+
+test("a rhythm lesson waits for the right stroke and counts tries, never a score", () => {
+  const lesson = L.createRhythmLesson(L.rhythmById("tdtn1"));
+  assert.equal(lesson.kind, "rhythm");
+  assert.deepEqual(L.rhythmPress(lesson, "nam"), { ok: false, done: false, played: "nam" });
+  assert.equal(lesson.index, 0);
+  assert.equal(lesson.mistakes, 1);
+  for (let i = 0; i < 16; i++) assert.equal(L.rhythmPress(lesson, L.lessonTarget(lesson).drum).ok, true);
+  assert.equal(lesson.done, true);
+  assert.deepEqual(L.rhythmPress(lesson, "tha"), { ok: false, done: true });
+});
+
+test("rhythm presses don't move a song lesson", () => {
+  const song = L.createLesson(L.songById("sarali1"));
+  assert.equal(L.rhythmPress(song, "thom").ok, false);
+  assert.equal(song.index, 0);
+});
+
+test("rhythmTimeline spaces strokes by the beat, faster in second speed, holds take longer", () => {
+  const strokes = L.parseRhythm("thom- tha dhi");
+  assert.deepEqual(L.rhythmTimeline(strokes, 60, 1).map((n) => [n.at, n.dur]), [[0, 2], [2, 1], [3, 1]]);
+  assert.deepEqual(L.rhythmTimeline(strokes, 60, 2).map((n) => [n.at, n.dur]), [[0, 1], [1, 0.5], [1.5, 0.5]]);
+  assert.equal(L.rhythmTimeline(strokes, 9999, 1)[1].at, (60 / L.TEMPO_MAX) * 2, "tempo is clamped");
+});

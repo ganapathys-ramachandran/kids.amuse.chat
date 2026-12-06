@@ -66,8 +66,8 @@
     for (const name of ["standard", "advanced"]) $("layout-" + name).setAttribute("aria-pressed", String(name === layout));
     for (const node of doc.querySelectorAll(".adv-only")) node.hidden = !adv;
     $("layout-note").textContent = adv
-      ? "Advanced: more knobs, tempo, loop length and a beat grid. Real names are under each knob."
-      : "Standard: the friendly set. Switch to Advanced when you want more buttons to play with.";
+      ? "Advanced is on. Everything marked ADV is new: grown-up names under the knobs, 4 more knobs, a beat maker, and note + Hz when you play."
+      : "Standard: the friendly set. Advanced adds 4 more knobs, a beat maker with tempo and a step grid, and grown-up names.";
   }
 
   /* ---------- Playing notes (from any source) ---------- */
@@ -101,7 +101,7 @@
     keyEls[index].classList.add("down");
     showNote(midi);
     if (entry.ev) updateLoopUi();
-    if (lesson) lessonKey(midi);
+    if (lesson && lesson.kind === "song") lessonKey(midi);
   }
 
   function release(source) {
@@ -131,6 +131,7 @@
     e.drum(id, e.now());
     flash($("pad-" + id), "hit", 120);
     if (state.recording && L.recordEvent(loop, { type: "drum", drum: id }, e.now(), state.tidy)) updateLoopUi();
+    if (lesson && lesson.kind === "rhythm") rhythmHit(id);
   }
 
   /* ---------- Keyboard (the on-screen piano) ---------- */
@@ -380,6 +381,7 @@
     for (const k of L.KITS) $("kit-" + k.id).setAttribute("aria-pressed", String(k.id === kit));
     for (const cell of doc.querySelectorAll("#drums .drum")) cell.hidden = cell.dataset.kit !== kit;
     for (const row of doc.querySelectorAll("#grid .grid-row")) row.hidden = row.dataset.kit !== kit;
+    renderLesson();
   }
 
   /* ---------- Learn a song ---------- */
@@ -395,9 +397,24 @@
       b.addEventListener("click", () => startLesson(song.id));
       box.append(b);
     }
+    const rhythms = $("rhythms");
+    for (const r of L.RHYTHMS) {
+      const b = button("chip chip-rhythm", r.title, "rhythm-" + r.id);
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => startRhythm(r.id));
+      rhythms.append(b);
+    }
     $("lesson-listen").addEventListener("click", listen);
-    $("lesson-restart").addEventListener("click", () => lesson && startLesson(lesson.song.id));
+    $("lesson-restart").addEventListener("click", () => {
+      if (lesson && lesson.kind === "song") startLesson(lesson.song.id);
+      else if (lesson) startRhythm(lesson.rhythm.id);
+    });
     $("lesson-stop").addEventListener("click", stopLesson);
+  }
+
+  function markPicked(id) {
+    for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String("song-" + s.id === id));
+    for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
 
   function startLesson(id) {
@@ -405,16 +422,31 @@
     if (!song) return;
     stopListening();
     lesson = L.createLesson(song);
-    for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String(s.id === id));
+    markPicked("song-" + id);
     setOctave(L.octaveForSong(lesson.notes));
+    openLesson(`From ${song.from}. Play the glowing key; take your time, it waits for you.`);
+  }
+
+  /** A mridangam rhythm: same lesson box, but the pads glow instead of the keys. */
+  function startRhythm(id) {
+    const rhythm = L.rhythmById(id);
+    if (!rhythm) return;
+    stopListening();
+    lesson = L.createRhythmLesson(rhythm);
+    markPicked("rhythm-" + id);
+    openLesson(`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad (or keys 1 to 4); it waits for you. Listen first to hear the beat.`);
+    setKit("mridangam"); // after the strip exists: switching kits redraws the lesson
+  }
+
+  function openLesson(from) {
     $("lesson").hidden = false;
-    $("lesson-title").textContent = song.title;
-    $("lesson-from").textContent = `From ${song.from}. Play the glowing key; take your time, it waits for you.`;
+    $("lesson-title").textContent = lesson.piece.title;
+    $("lesson-from").textContent = from;
     const strip = $("lesson-notes");
     strip.replaceChildren();
     lessonNotes = lesson.notes.map((n, i) => {
       if (i > 0 && n.phrase !== lesson.notes[i - 1].phrase) strip.append(el("span", "phrase-break"));
-      const chip = el("span", "lesson-note");
+      const chip = el("span", n.drum ? "lesson-note stroke stroke-" + n.drum : "lesson-note");
       strip.append(chip);
       return chip;
     });
@@ -424,7 +456,9 @@
   function stopLesson() {
     stopListening();
     lesson = null;
-    for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", "false");
+    lessonNotes = [];
+    $("lesson-notes").replaceChildren();
+    markPicked(null);
     $("lesson").hidden = true;
     showGuide();
   }
@@ -438,10 +472,20 @@
     renderLesson();
   }
 
+  function rhythmHit(drum) {
+    const res = L.rhythmPress(lesson, drum);
+    if (!res.ok && !res.done) {
+      const want = L.drumById(L.lessonTarget(lesson).drum);
+      $("lesson-status").textContent = `Almost! That was ${L.drumById(res.played).name}; the glowing pad is ${want.name}. Try again.`;
+      return;
+    }
+    renderLesson();
+  }
+
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
     const target = L.lessonTarget(lesson);
-    if (!target) return null;
+    if (!target || lesson.kind !== "song") return null;
     const index = target.midi - L.BASE_MIDI - 12 * state.octave;
     return index >= 0 && index < keyEls.length ? index : null;
   }
@@ -449,10 +493,16 @@
   function showGuide() {
     const g = guideIndex();
     keyEls.forEach((k, i) => k.classList.toggle("guide", i === g));
+    const t = lesson && lesson.kind === "rhythm" ? L.lessonTarget(lesson) : null;
+    for (const d of L.DRUMS) {
+      const p = $("pad-" + d.id);
+      if (p) p.classList.toggle("guide", Boolean(t) && t.drum === d.id); // pads may not be built yet
+    }
   }
 
   function renderLesson() {
     if (!lesson) return;
+    if (lesson.kind === "rhythm") return renderRhythm();
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
       chip.textContent = L.nameOf(n.midi, state.naming) + (n.beats > 1 ? " " + "–".repeat(n.beats - 1) : "");
@@ -461,7 +511,7 @@
     });
     const target = L.lessonTarget(lesson);
     if (lesson.done) {
-      $("lesson-status").textContent = `You played all ${lesson.notes.length} notes of ${lesson.song.title}! Play it again, or try it on another instrument.`;
+      $("lesson-status").textContent = `You played all ${lesson.notes.length} notes of ${lesson.piece.title}! Play it again, or try it on another instrument.`;
     } else {
       const i = guideIndex();
       const key = i == null ? "" : ` (computer key ${L.codeLabel(L.PIANO_CODES[i])})`;
@@ -470,12 +520,31 @@
     showGuide();
   }
 
-  /** Play the song once so you can hear how it goes; the keys light up as it plays. */
+  function renderRhythm() {
+    lesson.notes.forEach((n, i) => {
+      const chip = lessonNotes[i];
+      chip.textContent = L.drumById(n.drum).name + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
+      chip.classList.toggle("done", i < lesson.index);
+      chip.classList.toggle("now", i === lesson.index && !lesson.done);
+    });
+    const target = L.lessonTarget(lesson);
+    if (lesson.done) {
+      $("lesson-status").textContent = `You played all ${lesson.notes.length} strokes of ${lesson.piece.title}! Play it again, try it with Listen, or record it into the loop.`;
+    } else {
+      const d = L.drumById(target.drum);
+      const away = state.kit === d.kit ? "" : " Switch the drums to Mridangam to play along.";
+      $("lesson-status").textContent = `Stroke ${lesson.index + 1} of ${lesson.notes.length}: ${d.name} (${d.hint}, computer key ${L.codeLabel(d.code)}).${away}`;
+    }
+    showGuide();
+  }
+
+  /** Play the song or rhythm once so you can hear how it goes; keys or pads light up as it plays. */
   function listen() {
     const e = sound();
     if (!e || !lesson) return;
     stopListening();
     const start = e.now() + 0.15;
+    if (lesson.kind === "rhythm") return listenRhythm(e, start);
     for (const n of L.songTimeline(lesson.notes, lesson.song.bpm)) {
       // Hand each note to the engine just before it's due, so Stop can cancel the rest.
       listenTimers.push(root.setTimeout(() => {
@@ -485,6 +554,19 @@
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
     const total = L.songTimeline(lesson.notes, lesson.song.bpm).reduce((m, n) => Math.max(m, n.at + n.dur), 0);
+    listenTimers.push(root.setTimeout(stopListening, total * 1000 + 300));
+  }
+
+  function listenRhythm(e, start) {
+    const timeline = L.rhythmTimeline(lesson.notes, lesson.rhythm.bpm, lesson.rhythm.perBeat);
+    for (const n of timeline) {
+      listenTimers.push(root.setTimeout(() => {
+        e.drum(n.drum, start + n.at);
+        light($("pad-" + n.drum), "loop-lit", start + n.at - e.now(), Math.min(0.2, n.dur));
+      }, Math.max(0, n.at * 1000 - 100)));
+    }
+    $("lesson-listen").setAttribute("aria-pressed", "true");
+    const total = timeline.reduce((m, n) => Math.max(m, n.at + n.dur), 0);
     listenTimers.push(root.setTimeout(stopListening, total * 1000 + 300));
   }
 
@@ -762,6 +844,10 @@
     setNaming("letters");
     setLayout("standard");
     for (const name of ["standard", "advanced"]) $("layout-" + name).addEventListener("click", () => setLayout(name));
+    // Jump to what Advanced added. Scrolling only: no #anchors, so the address never changes.
+    const jump = (node) => node.scrollIntoView({ behavior: root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    $("jump-knobs").addEventListener("click", () => jump($("knobs-title")));
+    $("jump-groove").addEventListener("click", () => jump($("groove-title")));
     for (const name of L.NAMINGS) $("names-" + name).addEventListener("click", () => setNaming(name));
     $("octave-down").addEventListener("click", () => setOctave(state.octave - 1));
     $("octave-up").addEventListener("click", () => setOctave(state.octave + 1));

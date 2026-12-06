@@ -60,6 +60,7 @@
   const KITS = REG.KITS;
   const DRUMS = REG.DRUMS;
   const drumsOf = (kit) => DRUMS.filter((d) => d.kit === kit);
+  const drumById = (id) => DRUMS.find((d) => d.id === id) || null;
   const drumForCode = (code, kit = "drums") => DRUMS.find((d) => d.code === code && d.kit === kit) || null;
 
   /* ---------- Knobs and faders: 0..100 in, sound settings out ---------- */
@@ -334,7 +335,7 @@
 
   /** A lesson waits for the right key each time: no timer, no score to lose, only progress. */
   function createLesson(song) {
-    return { song, notes: parseSong(song.notes), index: 0, mistakes: 0, done: false };
+    return { kind: "song", song, piece: song, notes: parseSong(song.notes), index: 0, mistakes: 0, done: false };
   }
 
   const lessonTarget = (lesson) => (lesson && !lesson.done ? lesson.notes[lesson.index] : null);
@@ -363,6 +364,70 @@
     });
   }
 
+  /* ---------- Learn a mridangam rhythm ---------- */
+
+  // Rhythms are mridangam strokes (thom, tha, dhi, nam), one per step, with one "-" per extra step and
+  // "|" between phrases. `perBeat` is how many strokes fit in one beat: Carnatic students play the same
+  // pattern in first speed (1 per beat), then second speed (2 per beat), and so on.
+  const RHYTHMS = [
+    { id: "thomnam", title: "Thom and Nam", from: "a warm-up: the big bass head, then the ringing one", bpm: 76, perBeat: 1,
+      strokes: "thom- nam- | thom- nam- | thom nam thom nam | thom nam nam-" },
+    { id: "tdtn1", title: "Tha Dhi Thom Nam", from: "one of the first mridangam exercises, in first speed", bpm: 72, perBeat: 1,
+      strokes: "tha dhi thom nam | tha dhi thom nam | tha dhi thom nam | tha dhi thom nam" },
+    { id: "tdtn2", title: "Tha Dhi Thom Nam, faster", from: "the same exercise in second speed: two strokes in every beat", bpm: 66, perBeat: 2,
+      strokes: "tha dhi thom nam tha dhi thom nam | tha dhi thom nam tha dhi thom nam" },
+    { id: "adi", title: "An 8-beat groove", from: "a little pattern that fills Adi talam, the 8-beat cycle", bpm: 80, perBeat: 1,
+      strokes: "thom- tha dhi nam- dhi nam | thom tha thom tha dhi- nam-" },
+  ];
+  const STROKES = ["thom", "tha", "dhi", "nam"];
+
+  /** "thom- tha | nam" -> [{ drum, steps, phrase }]. Throws on anything it doesn't understand. */
+  function parseRhythm(text) {
+    const out = [];
+    let phrase = 0;
+    for (const tok of String(text).trim().split(/\s+/)) {
+      if (tok === "|") {
+        phrase++;
+        continue;
+      }
+      const m = /^([a-z]+)(-*)$/.exec(tok);
+      if (!m || !STROKES.includes(m[1])) throw new Error("bad stroke " + tok);
+      out.push({ drum: m[1], steps: 1 + m[2].length, phrase });
+    }
+    return out;
+  }
+
+  const rhythmById = (id) => RHYTHMS.find((r) => r.id === id) || null;
+
+  /** Same idea as a song lesson: it waits for the right pad, with no timer and no score. */
+  function createRhythmLesson(rhythm) {
+    return { kind: "rhythm", rhythm, piece: rhythm, notes: parseRhythm(rhythm.strokes), index: 0, mistakes: 0, done: false };
+  }
+
+  /** Hitting a pad during a rhythm lesson: the right stroke moves on; a wrong one says which it was. */
+  function rhythmPress(lesson, drum) {
+    const target = lessonTarget(lesson);
+    if (!target || lesson.kind !== "rhythm") return { ok: false, done: Boolean(lesson && lesson.done) };
+    if (drum !== target.drum) {
+      lesson.mistakes++;
+      return { ok: false, done: false, played: drum };
+    }
+    lesson.index++;
+    lesson.done = lesson.index >= lesson.notes.length;
+    return { ok: true, done: lesson.done };
+  }
+
+  /** When each stroke lands, in seconds, for Listen. */
+  function rhythmTimeline(strokes, bpm, perBeat = 1) {
+    const step = 60 / clampTempo(bpm) / Math.max(1, perBeat);
+    let t = 0;
+    return strokes.map((s) => {
+      const item = { drum: s.drum, at: t, dur: s.steps * step };
+      t += s.steps * step;
+      return item;
+    });
+  }
+
   /** The octave shift that puts a song's notes on the keys (the 17 keys span C to the E above). */
   function octaveForSong(notes) {
     const lo = Math.min(...notes.map((n) => n.midi));
@@ -372,12 +437,13 @@
   const api = {
     NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
     codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
-    KITS, DRUMS, drumsOf, drumForCode, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, pct, knobParams, faderGain, knobWord,
+    KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, pct, knobParams, faderGain, knobWord,
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONGS, parseSong, songById, createLesson, lessonTarget,
-    lessonPress, songTimeline, octaveForSong,
+    lessonPress, songTimeline, octaveForSong, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
+    rhythmPress, rhythmTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AmuseLogic = api;

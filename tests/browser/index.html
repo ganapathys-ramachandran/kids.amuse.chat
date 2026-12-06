@@ -30,6 +30,10 @@
         <button type="button" class="seg-btn" id="layout-advanced" aria-pressed="false">Advanced</button>
       </div>
       <p class="hint" id="layout-note">Standard: the friendly set.</p>
+      <div class="adv-jumps adv-only" id="adv-jumps" role="group" aria-label="New in Advanced" hidden>
+        <button type="button" class="chip chip-adv" id="jump-knobs">4 more knobs ↓</button>
+        <button type="button" class="chip chip-adv" id="jump-groove">Beat maker ↓</button>
+      </div>
     </div>
 
     <section class="panel" aria-labelledby="keys-title">
@@ -55,10 +59,13 @@
 
     <section class="panel learn" aria-labelledby="learn-title">
       <div class="panel-head">
-        <h2 id="learn-title">Learn a song</h2>
-        <p class="hint">pick one, then follow the glowing key</p>
+        <h2 id="learn-title">Learn a song or a rhythm</h2>
+        <p class="hint">pick one, then follow the glow</p>
       </div>
-      <div class="chips" id="songs" role="group" aria-label="Songs"></div>
+      <p class="chips-label" id="songs-label">Songs, on the keys</p>
+      <div class="chips" id="songs" role="group" aria-labelledby="songs-label"></div>
+      <p class="chips-label" id="rhythms-label">Mridangam rhythms, on the drum pads</p>
+      <div class="chips" id="rhythms" role="group" aria-labelledby="rhythms-label"></div>
       <div class="lesson" id="lesson" hidden>
         <h3 class="lesson-title" id="lesson-title"></h3>
         <p class="lesson-from" id="lesson-from"></p>
