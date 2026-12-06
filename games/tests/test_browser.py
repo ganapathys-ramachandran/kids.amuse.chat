@@ -118,6 +118,9 @@ class BrowserTests(unittest.TestCase):
     def test_quilt(self):
         self.check("quilt", 6)
 
+    def test_bike(self):
+        self.check("bike", 6)
+
 
 if __name__ == "__main__":
     unittest.main()

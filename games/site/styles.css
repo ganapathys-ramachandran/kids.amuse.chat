@@ -309,3 +309,13 @@ a.corner:hover { border-color: var(--accent); }
 .qc.bad.e-t, .qc.bad.e-b, .qc.bad.e-l, .qc.bad.e-r { border-color: #e03131; }
 .qc.anchor { outline: 3px solid var(--accent); outline-offset: -4px; }
 .qc.preview { box-shadow: inset 0 0 0 100px rgba(0, 0, 0, 0.12); }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }
+
+/* Dosa Dash */
+.bike-road { display: block; margin: 0.4rem auto; border-radius: 14px; max-width: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.bike-hud { font-weight: 800; text-align: center; margin: 0.3rem 0 0; }
+.bike-ask { font-weight: 800; font-size: 1.2rem; text-align: center; min-height: 1.6em; margin: 0.2rem 0 0; color: var(--accent); }
+.bike-controls { justify-content: center; }
+.bike-steer { font-size: 1.6rem; min-width: 4.2rem; min-height: 3.2rem; }

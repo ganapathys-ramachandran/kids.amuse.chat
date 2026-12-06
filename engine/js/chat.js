@@ -83,7 +83,7 @@
     }
     if (item.kofi) {
       return botMessage(
-        el("a", { className: "kofi", href: KOFI_URL, target: "_blank", rel: "noopener noreferrer" }, el("span", { textContent: "☕", "aria-hidden": "true" }), " Support on Ko-fi"),
+        el("a", { className: "kofi", href: KOFI_URL, target: "_blank", rel: "noopener noreferrer" }, el("span", { textContent: "☕", "aria-hidden": "true" }), " Buy me a coffee"),
         who
       );
     }

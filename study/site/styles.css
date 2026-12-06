@@ -299,3 +299,10 @@ a.lesson:hover { border-color: var(--accent); }
 .rule-days { margin: 0.4rem 0; padding-left: 1.4rem; }
 .rule-days li { margin: 0.2rem 0; }
 .rule-days li.bad { color: var(--muted); }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }
+/* Lesson headers also hold "Start over": on small phones the coffee button is just ☕ (still read out in full). */
+@media (max-width: 430px) {
+  .header-actions .kofi-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}

@@ -17,6 +17,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/rangoli/` | Rangoli maker (5-10): 11x11 dots, every tap mirrored 2/4/8 ways, 7 colours, 🎲 Surprise me; nothing saved | `js/rangoli.js`, `js/rangoli-logic.js` |
 | `site/trail/` | Snail trail (all ages; 4x4/5x5/6x6): one path through every square, numbers in order, end on the last; drag or tap, tap the trail to rub back | `js/trail.js`, `js/trail-logic.js` |
 | `site/quilt/` | Paati's quilt (all ages; 4x4/5x5/6x6): cut into rectangles, each holds one number = its size; one answer (solver-checked); tap two corners or drag | `js/quilt.js`, `js/quilt-logic.js` |
+| `site/bike/` | Dosa Dash motorbike racer (all ages: Easy/Fast/Turbo): 3 lanes, dodge cars and cones, coins, 3 hearts; ➕ Maths race gates (+ to 10; ± to 20; ×); canvas; best score only while the page is open | `js/bike.js`, `js/bike-logic.js` |
 
 - The index groups games by age (Ages 5–7, 8–10, 11–13); a game can sit in more than one group.
 - Ideas the user liked for later batches: falling blocks, snack ninja

@@ -329,3 +329,6 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .key.down, .pad.hit, .lesson-note.now { transform: none; }
 }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }

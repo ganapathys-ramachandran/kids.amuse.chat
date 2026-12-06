@@ -53,3 +53,6 @@ a.corner:hover { border-color: var(--accent); }
 
 .site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
 .copyright { font-size: 0.8rem; }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }
