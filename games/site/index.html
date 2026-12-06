@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>Amuse Games: Play and Learn</title>
-  <meta name="description" content="Free little games for curious kids, grouped by age: Dosa Dash motorbike racer, Tiffin Tumble blocks, Snack Slice, snakes and ladders, ABC train, rangoli maker, snail trail, Paati's quilt, memory match, rhythm copycat, letter snake, word puzzles, robot mazes, Sudoku and spot the AI. No sign-up, no ads, nothing stored.">
+  <meta name="description" content="Free little games for curious kids: Dosa Dash motorbike racer, Tiffin Tumble blocks, Snack Slice, snakes and ladders, ABC train, rangoli maker, snail trail, Paati's quilt, memory match, rhythm copycat, letter snake, word puzzles, robot mazes, Sudoku and spot the AI. No sign-up, no ads, nothing stored.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='58' rx='44' ry='30' fill='%23fff7e6' stroke='%23e0a43a' stroke-width='6'/%3E%3Ccircle cx='36' cy='54' r='5' fill='%23333'/%3E%3Ccircle cx='64' cy='54' r='5' fill='%23333'/%3E%3C/svg%3E">
   <meta name="author" content="Ganapathy Subramanian Ramachandran">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <link rel="stylesheet" href="styles.css">
+  <script src="js/shared/visits.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,40 +24,16 @@
 
   <main class="wrap games" id="main">
     <h1>Pick a game! 🎮</h1>
-    <p class="lead">Little games that are fun and teach a thing or two, grouped by age (but play any you like!). No sign-up, no ads, and scores stay on your screen.</p>
-    <section class="age-group" aria-labelledby="age-5">
-      <h2 id="age-5">Ages 5–7</h2>
+    <p class="lead">Little games that are fun and teach a thing or two. Many have a Beginner, Intermediate and Advanced level, so pick what feels right. No sign-up, no ads, and scores stay on your screen.</p>
+    <section class="game-group" aria-labelledby="cat-puzzles">
+      <h2 id="cat-puzzles">🧩 Puzzles</h2>
       <ul class="corners">
       <li>
-        <a class="corner" href="abc/">
-          <span class="corner-icon" aria-hidden="true">🚂</span>
-          <span class="corner-name">ABC train</span>
-          <span class="corner-desc">Put the letter carriages in order, or spell little words, and send the train off.</span>
-          <span class="corner-go">All aboard →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="memory/">
-          <span class="corner-icon" aria-hidden="true">🃏</span>
-          <span class="corner-name">Tiffin gang memory match</span>
-          <span class="corner-desc">Flip the cards and find the pairs: Idly, Dosa, Poori, Vada, Pongal and Botty.</span>
-          <span class="corner-go">Play memory →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="rhythm/">
-          <span class="corner-icon" aria-hidden="true">🥁</span>
-          <span class="corner-name">Rhythm copycat</span>
-          <span class="corner-desc">Botty plays a beat on the drums. Can you copy it? Every round adds one more beat.</span>
-          <span class="corner-go">Play the drums →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="rangoli/">
-          <span class="corner-icon" aria-hidden="true">🌸</span>
-          <span class="corner-name">Rangoli maker</span>
-          <span class="corner-desc">Tap the dots and your pattern mirrors itself, 2, 4 or 8 ways, like a real rangoli.</span>
-          <span class="corner-go">Make a rangoli →</span>
+        <a class="corner" href="sudoku/">
+          <span class="corner-icon" aria-hidden="true">🔢</span>
+          <span class="corner-name">Sudoku</span>
+          <span class="corner-desc">4×4 for little ones, 6×6 and 9×9 for bigger brains, with hints when you're stuck.</span>
+          <span class="corner-go">Play Sudoku →</span>
         </a>
       </li>
       <li>
@@ -73,59 +50,6 @@
           <span class="corner-name">Paati's quilt</span>
           <span class="corner-desc">Cut the quilt into rectangles. Each patch's number says how many squares it covers.</span>
           <span class="corner-go">Stitch a quilt →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="bike/">
-          <span class="corner-icon" aria-hidden="true">🏍️</span>
-          <span class="corner-name">Dosa Dash</span>
-          <span class="corner-desc">Race a motorbike: dodge cars and cones, grab coins, or ride through the right answers.</span>
-          <span class="corner-go">Ride →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="tumble/">
-          <span class="corner-icon" aria-hidden="true">🍱</span>
-          <span class="corner-name">Tiffin Tumble</span>
-          <span class="corner-desc">Stack the falling blocks; fill a whole row to clear it. Small pieces for little ones.</span>
-          <span class="corner-go">Stack blocks →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="slice/">
-          <span class="corner-icon" aria-hidden="true">🥭</span>
-          <span class="corner-name">Snack Slice</span>
-          <span class="corner-desc">Snacks fly up! Tap or swipe the ones that match the rule: even, multiples, primes…</span>
-          <span class="corner-go">Slice snacks →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="ladders/">
-          <span class="corner-icon" aria-hidden="true">🐍</span>
-          <span class="corner-name">Snakes &amp; Ladders vs Botty</span>
-          <span class="corner-desc">Race Botty to the top: kind deeds are ladders, oopsies are snakes. Short or full board.</span>
-          <span class="corner-go">Roll the die →</span>
-        </a>
-      </li>
-      </ul>
-    </section>
-    <section class="age-group" aria-labelledby="age-8">
-      <h2 id="age-8">Ages 8–10</h2>
-      <ul class="corners">
-      <li>
-        <a class="corner" href="snake/">
-          <span class="corner-icon" aria-hidden="true">🐍</span>
-          <span class="corner-name">Letter snake</span>
-          <span class="corner-desc">Steer the snake to eat the letters of a word, in the right order.</span>
-          <span class="corner-go">Slither →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="words/">
-          <span class="corner-icon" aria-hidden="true">🔤</span>
-          <span class="corner-name">Word puzzles</span>
-          <span class="corner-desc">Word search and jumbled words: animals, food, space and coding.</span>
-          <span class="corner-go">Find words →</span>
         </a>
       </li>
       <li>
@@ -137,37 +61,47 @@
         </a>
       </li>
       <li>
-        <a class="corner" href="sudoku/">
-          <span class="corner-icon" aria-hidden="true">🔢</span>
-          <span class="corner-name">Sudoku</span>
-          <span class="corner-desc">4×4 for little ones, 6×6 and 9×9 for bigger brains, with hints when you're stuck.</span>
-          <span class="corner-go">Play Sudoku →</span>
+        <a class="corner" href="memory/">
+          <span class="corner-icon" aria-hidden="true">🃏</span>
+          <span class="corner-name">Tiffin gang memory match</span>
+          <span class="corner-desc">Flip the cards and find the pairs: Idly, Dosa, Poori, Vada, Pongal and Botty.</span>
+          <span class="corner-go">Play memory →</span>
+        </a>
+      </li>
+      </ul>
+    </section>
+    <section class="game-group" aria-labelledby="cat-words">
+      <h2 id="cat-words">🔤 Words and letters</h2>
+      <ul class="corners">
+      <li>
+        <a class="corner" href="abc/">
+          <span class="corner-icon" aria-hidden="true">🚂</span>
+          <span class="corner-name">ABC train</span>
+          <span class="corner-desc">Put the letter carriages in order, or spell little words, and send the train off.</span>
+          <span class="corner-go">All aboard →</span>
         </a>
       </li>
       <li>
-        <a class="corner" href="rangoli/">
-          <span class="corner-icon" aria-hidden="true">🌸</span>
-          <span class="corner-name">Rangoli maker</span>
-          <span class="corner-desc">Tap the dots and your pattern mirrors itself, 2, 4 or 8 ways, like a real rangoli.</span>
-          <span class="corner-go">Make a rangoli →</span>
+        <a class="corner" href="words/">
+          <span class="corner-icon" aria-hidden="true">🔤</span>
+          <span class="corner-name">Word puzzles</span>
+          <span class="corner-desc">Word search and jumbled words: animals, food, space and coding.</span>
+          <span class="corner-go">Find words →</span>
         </a>
       </li>
       <li>
-        <a class="corner" href="trail/">
-          <span class="corner-icon" aria-hidden="true">🐌</span>
-          <span class="corner-name">Snail trail</span>
-          <span class="corner-desc">Draw one trail through every square, passing 1, 2, 3… in order. Drag or tap.</span>
-          <span class="corner-go">Make a trail →</span>
+        <a class="corner" href="snake/">
+          <span class="corner-icon" aria-hidden="true">🐍</span>
+          <span class="corner-name">Letter snake</span>
+          <span class="corner-desc">Steer the snake to eat the letters of a word, in the right order.</span>
+          <span class="corner-go">Slither →</span>
         </a>
       </li>
-      <li>
-        <a class="corner" href="quilt/">
-          <span class="corner-icon" aria-hidden="true">🧵</span>
-          <span class="corner-name">Paati's quilt</span>
-          <span class="corner-desc">Cut the quilt into rectangles. Each patch's number says how many squares it covers.</span>
-          <span class="corner-go">Stitch a quilt →</span>
-        </a>
-      </li>
+      </ul>
+    </section>
+    <section class="game-group" aria-labelledby="cat-arcade">
+      <h2 id="cat-arcade">🏁 Arcade</h2>
+      <ul class="corners">
       <li>
         <a class="corner" href="bike/">
           <span class="corner-icon" aria-hidden="true">🏍️</span>
@@ -202,9 +136,25 @@
       </li>
       </ul>
     </section>
-    <section class="age-group" aria-labelledby="age-11">
-      <h2 id="age-11">Ages 11–13</h2>
+    <section class="game-group" aria-labelledby="cat-make">
+      <h2 id="cat-make">🎨 Make and explore</h2>
       <ul class="corners">
+      <li>
+        <a class="corner" href="rangoli/">
+          <span class="corner-icon" aria-hidden="true">🌸</span>
+          <span class="corner-name">Rangoli maker</span>
+          <span class="corner-desc">Tap the dots and your pattern mirrors itself, 2, 4 or 8 ways, like a real rangoli.</span>
+          <span class="corner-go">Make a rangoli →</span>
+        </a>
+      </li>
+      <li>
+        <a class="corner" href="rhythm/">
+          <span class="corner-icon" aria-hidden="true">🥁</span>
+          <span class="corner-name">Rhythm copycat</span>
+          <span class="corner-desc">Botty plays a beat on the drums. Can you copy it? Every round adds one more beat.</span>
+          <span class="corner-go">Play the drums →</span>
+        </a>
+      </li>
       <li>
         <a class="corner" href="spot/">
           <span class="corner-icon" aria-hidden="true">🕵️</span>
@@ -213,60 +163,13 @@
           <span class="corner-go">Start spotting →</span>
         </a>
       </li>
-      <li>
-        <a class="corner" href="sudoku/">
-          <span class="corner-icon" aria-hidden="true">🔢</span>
-          <span class="corner-name">Sudoku</span>
-          <span class="corner-desc">4×4 for little ones, 6×6 and 9×9 for bigger brains, with hints when you're stuck.</span>
-          <span class="corner-go">Play Sudoku →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="trail/">
-          <span class="corner-icon" aria-hidden="true">🐌</span>
-          <span class="corner-name">Snail trail</span>
-          <span class="corner-desc">Draw one trail through every square, passing 1, 2, 3… in order. Drag or tap.</span>
-          <span class="corner-go">Make a trail →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="quilt/">
-          <span class="corner-icon" aria-hidden="true">🧵</span>
-          <span class="corner-name">Paati's quilt</span>
-          <span class="corner-desc">Cut the quilt into rectangles. Each patch's number says how many squares it covers.</span>
-          <span class="corner-go">Stitch a quilt →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="bike/">
-          <span class="corner-icon" aria-hidden="true">🏍️</span>
-          <span class="corner-name">Dosa Dash</span>
-          <span class="corner-desc">Race a motorbike: dodge cars and cones, grab coins, or ride through the right answers.</span>
-          <span class="corner-go">Ride →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="tumble/">
-          <span class="corner-icon" aria-hidden="true">🍱</span>
-          <span class="corner-name">Tiffin Tumble</span>
-          <span class="corner-desc">Stack the falling blocks; fill a whole row to clear it. Small pieces for little ones.</span>
-          <span class="corner-go">Stack blocks →</span>
-        </a>
-      </li>
-      <li>
-        <a class="corner" href="slice/">
-          <span class="corner-icon" aria-hidden="true">🥭</span>
-          <span class="corner-name">Snack Slice</span>
-          <span class="corner-desc">Snacks fly up! Tap or swipe the ones that match the rule: even, multiples, primes…</span>
-          <span class="corner-go">Slice snacks →</span>
-        </a>
-      </li>
       </ul>
     </section>
     <p class="back"><a href="../">← Back to Amuse</a></p>
   </main>
 
   <footer class="wrap site-footer">
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
     <p>For grown-ups: free, no ads, no sign-up. Scores aren't saved, and nothing about your child is stored or sent. We only count visits.</p>
     <p class="copyright">© 2026 Ganapathy Subramanian Ramachandran. Code: <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Games and characters: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, so you're welcome to reuse them, with credit and a link back. Want to make it better? <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat" target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>. Everyone who helps is thanked in <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">CONTRIBUTORS</a>.</p>
   </footer>

@@ -65,16 +65,24 @@ class HomeTests(unittest.TestCase):
         html = (HOME / "index.html").read_text(encoding="utf-8")
         self.assertRegex(html, r'<div class="corner soon">[\s\S]*Stories[\s\S]*Coming soon')
 
-    def test_no_scripts_nothing_to_type_strict_csp(self):
+    def test_only_the_visit_total_script_nothing_to_type_strict_csp(self):
         tags = {t for t, _ in self.page.tags}
-        for banned in ("script", "input", "textarea", "select", "form", "iframe", "object", "embed"):
+        for banned in ("input", "textarea", "select", "form", "iframe", "object", "embed"):
             self.assertNotIn(banned, tags)
+        self.assertEqual([a for t, a in self.page.tags if t == "script"], [{"src": "js/visits.js", "defer": None}])
         d = csp(self.page)
         self.assertEqual(d["default-src"], ["'none'"])
-        self.assertNotIn("script-src", d)
-        self.assertNotIn("connect-src", d)
+        self.assertEqual(d["script-src"], ["'self'"])
+        self.assertEqual(d["connect-src"], [f"https://{COUNTER_HOST}/counter/TOTAL.json"], "only the public visit total")
+        self.assertIn('<p class="visits" hidden>', (HOME / "index.html").read_text(encoding="utf-8"))
         self.assertEqual(sorted(d["img-src"]), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]))
         self.assertNotRegex((HOME / "index.html").read_text(encoding="utf-8"), r"\sstyle=|\son[a-z]+=")
+
+    def test_every_visits_js_is_the_shared_one(self):
+        shared = (ROOT / "shared" / "js" / "visits.js").read_text(encoding="utf-8")
+        for copy in (HOME / "js" / "visits.js", ROOT / "study" / "site" / "js" / "visits.js", ROOT / "music" / "site" / "js" / "visits.js",
+                     ROOT / "games" / "site" / "js" / "shared" / "visits.js"):
+            self.assertEqual(copy.read_text(encoding="utf-8"), shared, copy)
 
     def test_one_fixed_counter_pixel_and_only_known_links(self):
         remote = [a for a in self.page.all("img") if a.get("src", "").startswith("http")]

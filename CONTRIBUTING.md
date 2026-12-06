@@ -23,7 +23,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 
 ## The rules this site keeps (please keep them too)
 
-This site is for kids (about 8 to 13), so a few promises are tested and must stay true:
+This site is for kids, so a few promises are tested and must stay true:
 
 - **Nothing about a child is stored or sent.** No inputs or forms, no cookies or storage, no new
   network requests. The only requests are the visit counters (and Study's fixed chapter counts in

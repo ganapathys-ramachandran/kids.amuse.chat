@@ -17,6 +17,7 @@ COUNTER_HOST = "amusechat.goatcounter.com"
 AUTHOR = "Ganapathy Subramanian Ramachandran"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
+TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
 PAGES = {
     "index.html": "/games",
     "maze/index.html": "/games/maze",
@@ -74,12 +75,14 @@ class GamesSiteTests(unittest.TestCase):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))
 
-    def test_index_links_every_game_grouped_by_age(self):
+    def test_index_lists_every_game_once_by_category(self):
         links = [a["href"] for a in self.pages["index.html"].all("a") if "corner" in a.get("class", "")]
         games = sorted(rel.split("/")[0] + "/" for rel in PAGES if rel != "index.html")
-        self.assertEqual(sorted(set(links)), games, "every game is on the index")
+        self.assertEqual(sorted(links), games, "every game is on the index exactly once")
         html = self.pages["index.html"].html
-        self.assertEqual(re.findall(r'<h2 id="age-\d+">([^<]+)</h2>', html), ["Ages 5–7", "Ages 8–10", "Ages 11–13"])
+        self.assertEqual(re.findall(r'<h2 id="cat-[a-z]+">([^<]+)</h2>', html),
+                         ["🧩 Puzzles", "🔤 Words and letters", "🏁 Arcade", "🎨 Make and explore"])
+        self.assertNotRegex(html, r"(?i)\bages?\s*\d", "no ages: levels are Beginner, Intermediate and Advanced")
         for game in set(links):
             self.assertIn("../", [a.get("href") for a in self.pages[f"{game}index.html"].all("a")], f"{game} links back")
 
@@ -88,7 +91,7 @@ class GamesSiteTests(unittest.TestCase):
             d = csp(page)
             self.assertEqual(d["default-src"], ["'none'"], rel)
             self.assertEqual(d["style-src"], ["'self'"], rel)
-            self.assertNotIn("connect-src", d, f"{rel}: games never fetch")
+            self.assertEqual(d.get("connect-src"), [TOTAL_URL], f"{rel}: only the public visit total")
             self.assertEqual(sorted(d["img-src"]), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]), rel)
             if page.all("script"):
                 self.assertEqual(d.get("script-src"), ["'self'"], rel)
@@ -142,6 +145,8 @@ class GamesSiteTests(unittest.TestCase):
         for f in files:
             code = js_code_only(f.read_text(encoding="utf-8"))
             for b in banned:
+                if b == "fetch" and f.relative_to(SITE).as_posix() == "js/shared/visits.js":
+                    continue  # the one read of the public visit total: checked in test_visit_total_on_every_page
                 self.assertIsNone(re.search(rf"\b{b}\b", code), f"{b} used in {f.name}")
             self.assertNotRegex(code, r"\.(src|href|action)\s*=", f.name)
 
@@ -152,11 +157,22 @@ class GamesSiteTests(unittest.TestCase):
             self.assertIn(CC_BY, [a.get("href") for a in page.all("link") if a.get("rel") == "license"], rel)
         self.assertIn(f"© 2026 {AUTHOR}", self.pages["index.html"].html)
 
+    def test_visit_total_on_every_page(self):
+        code = js_code_only((SITE / "js" / "shared" / "visits.js").read_text(encoding="utf-8"))
+        self.assertEqual(len(re.findall(r"\bfetch\b", code)), 2, "fetch only in the one guarded call")
+        raw = (SITE / "js" / "shared" / "visits.js").read_text(encoding="utf-8")
+        self.assertIn(f'const TOTAL_URL = "{TOTAL_URL}";', raw)
+        self.assertIn('credentials: "omit"', raw)
+        self.assertIn('referrerPolicy: "no-referrer"', raw)
+        for rel, page in self.pages.items():
+            self.assertEqual(page.html.count('<p class="visits" hidden>'), 1, f"{rel}: hidden until the total arrives")
+            self.assertIn("js/shared/visits.js", [s.get("src", "").replace("../", "") for s in page.all("script")], rel)
+
     def test_hidden_really_hides(self):
         self.assertIn("[hidden] { display: none !important; }", (SITE / "styles.css").read_text(encoding="utf-8"))
 
     def test_shared_code_matches_shared(self):
-        for name in ("coding-logic.js", "coding-games.js"):
+        for name in ("coding-logic.js", "coding-games.js", "visits.js"):
             self.assertEqual((SITE / "js" / "shared" / name).read_text(encoding="utf-8"),
                              (REPO / "shared" / "js" / name).read_text(encoding="utf-8"), name)
 

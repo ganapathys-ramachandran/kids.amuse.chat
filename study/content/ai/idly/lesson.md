@@ -158,7 +158,7 @@ Chapters 7 to 12: a data mystery, a chatty cousin, robot helpers, a big trip, a 
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids (about 8 to 13) understand AI.
+Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids understand AI.
 
 The chat is **scripted**, not a real AI, so it can't say anything unexpected. It's mixed and matched from pieces we wrote, so it changes a little each play. Nothing to type, and answers never leave the device.
 

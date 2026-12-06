@@ -10,9 +10,9 @@
   const LIVES = 3;
   const SAFE_TIME = 1.2; // seconds of blinking after a bump, when nothing can hurt you
   const LEVELS = Object.freeze({
-    easy: { speed: 28, gap: 34, maxSpeed: 40, label: "🐢 Easy · ages 5–7" },
-    fast: { speed: 38, gap: 28, maxSpeed: 58, label: "🏍️ Fast · ages 8–10" },
-    turbo: { speed: 48, gap: 24, maxSpeed: 75, label: "🚀 Turbo · ages 11–13" },
+    easy: { speed: 28, gap: 34, maxSpeed: 40, label: "🌱 Beginner" },
+    fast: { speed: 38, gap: 28, maxSpeed: 58, label: "🏍️ Intermediate" },
+    turbo: { speed: 48, gap: 24, maxSpeed: 75, label: "🚀 Advanced" },
   });
   const GATE_EVERY = 6; // in maths mode, every 6th row is an answer gate
   const pick = (rand, n) => Math.min(n - 1, Math.floor(rand() * n));

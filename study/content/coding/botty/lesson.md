@@ -118,7 +118,7 @@ Here's my tiffin gang! 🍽️ We all live in a busy kitchen called **Tiffin Tow
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids (about 8 to 13).
+Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.
 
 It teaches the ideas behind coding (instructions, sequences, loops, if/else) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.
 

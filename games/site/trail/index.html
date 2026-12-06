@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>Snail trail · Amuse Games</title>
-  <meta name="description" content="Draw one snail trail through every square, passing the numbers in order. Three sizes, from age 5 to 13. Free for curious kids, no sign-up.">
+  <meta name="description" content="Draw one snail trail through every square, passing the numbers in order. Three sizes, from beginner to advanced. Free for curious kids, no sign-up.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='58' rx='44' ry='30' fill='%23fff7e6' stroke='%23e0a43a' stroke-width='6'/%3E%3Ccircle cx='36' cy='54' r='5' fill='%23333'/%3E%3Ccircle cx='64' cy='54' r='5' fill='%23333'/%3E%3C/svg%3E">
   <meta name="author" content="Ganapathy Subramanian Ramachandran">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
@@ -16,6 +16,7 @@
   <script src="../js/games-ui.js" defer></script>
   <script src="../js/trail-logic.js" defer></script>
   <script src="../js/trail.js" defer></script>
+  <script src="../js/shared/visits.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,6 +32,7 @@
     <noscript><p class="noscript">This game needs JavaScript turned on. Ask a grown-up to help!</p></noscript>
     <p class="back"><a href="../">← All games</a></p>
     <p class="small-print">Scores aren't saved. Nothing about you is stored or sent.</p>
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
   </main>
 
   <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the

@@ -1,5 +1,5 @@
 // Pure logic for Tiffin Tumble: blocks fall into an 8-wide box; fill a whole row to clear it.
-// Easy mode uses small 2-4 square pieces; Normal and Fast use the usual 4-square pieces. No DOM.
+// Beginner uses small 2-4 square pieces; Intermediate and Advanced use the usual 4-square pieces. No DOM.
 (function (root) {
   "use strict";
 
@@ -22,9 +22,9 @@
   });
   const COLOURS = Object.freeze({ two: "pink", three: "blue", bend: "green", box: "yellow", long: "blue", tee: "purple", zig: "green", zag: "red", hook: "orange", crook: "pink" });
   const LEVELS = Object.freeze({
-    easy: { pieces: SMALL, ms: 900, label: "🐢 Easy · ages 5–7" },
-    normal: { pieces: FOUR, ms: 700, label: "🍱 Normal · ages 8–10" },
-    fast: { pieces: FOUR, ms: 480, label: "🚀 Fast · ages 11–13" },
+    easy: { pieces: SMALL, ms: 900, label: "🌱 Beginner" },
+    normal: { pieces: FOUR, ms: 700, label: "🍱 Intermediate" },
+    fast: { pieces: FOUR, ms: 480, label: "🚀 Advanced" },
   });
   const POINTS = [0, 10, 30, 60, 100];
   const pick = (rand, n) => Math.min(n - 1, Math.floor(rand() * n));

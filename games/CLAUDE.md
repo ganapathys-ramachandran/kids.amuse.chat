@@ -22,7 +22,8 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/slice/` | Snack Slice (all ages): numbered snacks fly up; tap/swipe those matching the rule (even/odd/bigger than; multiples; primes, squares); 3 hearts, 45 s | `js/slice.js`, `js/slice-logic.js` |
 | `site/ladders/` | Snakes & Ladders vs Botty (5-10): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |
 
-- The index groups games by age (Ages 5–7, 8–10, 11–13); a game can sit in more than one group.
+- The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore
+  (user, 2026-12-06). No ages anywhere: levels are named Beginner / Intermediate / Advanced (tested).
 - Ideas the user liked for later batches: chess (pieces → mate-in-one → vs Botty).
   Use our own names and look, never copies of branded games. (User asked for "Zip and Patches" style
   puzzles on 2026-12-05: built as Snail trail and Paati's quilt, our own names and look.)
@@ -37,7 +38,8 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - `styles.css` copies Study's tokens, faces, buttons and robot grid (keep in step); `[hidden]` always hides.
 
 ## Privacy (tested)
-- No scores saved (no storage at all), no fetch, no inputs, no microphone. Sound starts on a tap.
+- No scores saved (no storage at all), no inputs, no microphone. Sound starts on a tap. The only fetch is
+  `js/shared/visits.js` (one cookieless read of the public visit total, shown on every page; CSP allows only that URL).
 - One fixed counter pixel per page: `/games`, `/games/maze`, `/games/memory`, `/games/spot`, `/games/rhythm`, ... one per game (`/games/rangoli` etc.).
 
 ## Tests

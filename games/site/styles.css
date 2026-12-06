@@ -185,8 +185,8 @@ a.corner:hover { border-color: var(--accent); }
 }
 
 /* Age groups on the Games index */
-.age-group { margin: 0 0 1.4rem; }
-.age-group h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+.game-group { margin: 0 0 1.4rem; }
+.game-group h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
 
 /* ABC train */
 .abc-picture { font-size: 3rem; text-align: center; margin: 0.2rem 0; min-height: 1em; }
@@ -375,3 +375,7 @@ a.corner:hover { border-color: var(--accent); }
 .ladders-art .snake circle { fill: #2b8a3e; }
 .ladders-controls { justify-content: center; align-items: center; }
 .die { font-size: 2.4rem; line-height: 1; }
+
+/* "👀 N visits and counting" (hidden until the total arrives) */
+.visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.visits[hidden] { display: none; }

@@ -358,7 +358,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids (about 8 to 13).",
+    "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
     "It teaches the ideas behind coding (instructions, sequences, loops, if/else) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",

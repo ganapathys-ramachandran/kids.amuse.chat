@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>Amuse: Learn, Play and Listen</title>
@@ -12,6 +12,7 @@
   <meta name="author" content="Ganapathy Subramanian Ramachandran">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <link rel="stylesheet" href="/styles.css">
+  <script src="js/visits.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,7 +24,7 @@
 
   <main class="wrap home" id="main">
     <h1>What shall we do today?</h1>
-    <p class="lead">Little things to learn, play and listen to, made with care for kids about 8 to 13.</p>
+    <p class="lead">Little things to learn, play and listen to, made with care for kids.</p>
 
     <ul class="corners">
       <li>
@@ -46,7 +47,7 @@
         <a class="corner" href="games/">
           <span class="corner-icon" aria-hidden="true">🎮</span>
           <span class="corner-name">Games</span>
-          <span class="corner-desc">Games for ages 5 to 13: ABC train, letter snake, word puzzles, Sudoku, robot mazes, memory match and more.</span>
+          <span class="corner-desc">Little games: ABC train, letter snake, word puzzles, Sudoku, robot mazes, memory match and more.</span>
           <span class="corner-go">Play games →</span>
         </a>
       </li>
@@ -62,6 +63,7 @@
   </main>
 
   <footer class="wrap site-footer">
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
     <p>For grown-ups: free, no ads, no sign-up, and nothing about your child is stored or sent. The only things we keep are counts of visits.</p>
     <p class="copyright">© 2026 Ganapathy Subramanian Ramachandran. Code: <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Lessons, stories and characters: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, so you're welcome to reuse them, with credit and a link back. Want to make it better? <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat" target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>. Everyone who helps is thanked in <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">CONTRIBUTORS</a>.</p>
   </footer>
