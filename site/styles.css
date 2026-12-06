@@ -295,7 +295,7 @@ button { font: inherit; color: inherit; }
 .tidy[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); }
 .tidy[aria-pressed="true"]::before { content: "✓ "; color: var(--accent); }
 .loop-status { margin: 0.25rem 0 0.35rem; font-size: 0.85rem; color: var(--muted); min-height: 1.3em; }
-.loop-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+.loop-buttons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; }
 .loop-btn {
   min-height: 46px; border-radius: 0.9rem; border: 2px solid var(--accent); background: var(--card);
   font-weight: 800; cursor: pointer; padding: 0 0.2rem; white-space: nowrap;
@@ -319,7 +319,10 @@ button { font: inherit; color: inherit; }
   .advanced .key-note { font-size: 0.95rem; }
   .grid-row { grid-template-columns: 3rem repeat(16, minmax(0, 1fr)); gap: 2px; }
   .cell { height: 26px; border-radius: 4px; }
-  .loop-btn { font-size: 0.92rem; }
+  .loop-buttons { gap: 0.25rem; }
+  .loop-btn { font-size: 0.8rem; padding: 0 0.1rem; border-radius: 0.75rem; }
+  .loop-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; min-height: 50px; }
+  .loop-btn span { font-size: 0.95rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

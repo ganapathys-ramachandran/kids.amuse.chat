@@ -1076,12 +1076,104 @@
     assert(r.peak(r.data) <= 0.95, "peak " + r.peak(r.data));
   });
 
+  /* ---------- v4: Save my song ---------- */
+
+  /** Press Save and catch the file instead of downloading it: its name, bytes and the status line. */
+  async function saveAndCatch() {
+    let blob = null;
+    let link = null;
+    const wrapped = URL.createObjectURL;
+    URL.createObjectURL = function (obj) {
+      blob = obj;
+      return wrapped.apply(this, arguments);
+    };
+    const stop = (e) => {
+      if (e.target.tagName === "A") {
+        link = { download: e.target.download, href: e.target.href, inPage: document.contains(e.target) };
+        e.preventDefault(); // the test keeps the file; a real tap hands it to the browser's downloads
+      }
+    };
+    document.addEventListener("click", stop, true);
+    try {
+      $("#loop-save").click();
+      eq($("#loop-save").disabled, true, "one save at a time");
+      for (let i = 0; i < 20000 && $("#loop-save").disabled; i++) await sleep(1);
+    } finally {
+      URL.createObjectURL = wrapped;
+      document.removeEventListener("click", stop, true);
+    }
+    const bytes = blob ? new Uint8Array(await blob.arrayBuffer()) : null;
+    return { blob, link, bytes, status: $("#loop-status").textContent };
+  }
+
+  function readWav(bytes) {
+    const v = new DataView(bytes.buffer);
+    const tag = (at) => String.fromCharCode(...bytes.slice(at, at + 4));
+    const samples = new Int16Array(bytes.buffer.slice(44));
+    const peakOf = (from, to) => samples.slice(from, to).reduce((m, x) => Math.max(m, Math.abs(x)), 0) / 32768;
+    return {
+      riff: tag(0), wave: tag(8), data: tag(36), format: v.getUint16(20, true), channels: v.getUint16(22, true),
+      rate: v.getUint32(24, true), bits: v.getUint16(34, true), dataBytes: v.getUint32(40, true), samples, peakOf,
+    };
+  }
+
+  test("Save waits for something to save", () => {
+    fresh();
+    assert($("#loop-save").disabled, "empty loop: nothing to save");
+    $("#layout-advanced").click();
+    $("#step-kick-0").click();
+    assert(!$("#loop-save").disabled);
+    $("#loop-clear").click();
+    assert($("#loop-save").disabled);
+  });
+
+  test("Save makes a real WAV of the loop, twice round plus a tail, right here on the page", async () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-kick-0").click();
+    $("#step-snare-4").click();
+    app.loop.events.push({ type: "note", midi: 67, voice: "glass", dur: 0.4, at: 1 });
+    const plan = L.exportPlan(app.loop);
+    eq(plan.passes, 2);
+    const r = await saveAndCatch();
+    assert(r.blob, "a file was made");
+    eq(r.blob.type, "audio/wav");
+    eq(r.link.download, "amuse-loop.wav");
+    assert(r.link.href.startsWith("blob:" + location.origin) || r.link.href.startsWith("blob:"), r.link.href);
+    assert(r.link.inPage, "the link is in the page while it's clicked (Safari needs that)");
+    eq($$("a[download]").length, 0, "and gone afterwards");
+    const w = readWav(r.bytes);
+    eq([w.riff, w.wave, w.data, w.format, w.channels, w.rate, w.bits], ["RIFF", "WAVE", "data", 1, 1, 44100, 16]);
+    eq(w.dataBytes, Math.ceil(plan.seconds * 44100) * 2);
+    eq(w.samples.length, w.dataBytes / 2);
+    const sec = (t) => Math.round(t * 44100);
+    assert(w.peakOf(0, sec(0.3)) > 0.05, "the kick on beat 1");
+    assert(w.peakOf(sec(app.loop.len), sec(app.loop.len + 0.3)) > 0.05, "and again on the second time round");
+    assert(w.peakOf(0, w.samples.length) <= 0.951, "never clips");
+    assert(w.peakOf(sec(plan.seconds - 0.3), w.samples.length) < 0.01, "fades out at the end");
+    eq(r.status, `Saved amuse-loop.wav (${Math.round(plan.seconds)} seconds) to your downloads. It never left this device.`);
+    eq(callsOf("playNote").length + callsOf("drum").length, 2, "saving plays nothing out loud (just the grid previews)");
+  });
+
+  test("the saved file uses your faders: a silent kick stays silent", async () => {
+    fresh();
+    $("#layout-advanced").click();
+    $("#step-kick-0").click();
+    key("keydown", "", { key: "Home", target: $("#fader-kick") });
+    eq(app.state.faders.kick, 0);
+    const w = readWav((await saveAndCatch()).bytes);
+    assert(w.peakOf(0, w.samples.length) < 0.001, "silent: " + w.peakOf(0, w.samples.length));
+  });
+
   /* ---------- Privacy: run last, after everything has been played ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded, recorded or put in the address bar", async () => {
     app.reset();
     const spy = window.__spy;
-    eq(spy.calls.slice(), [], "storage, network or microphone APIs were used");
+    // The only thing allowed: Save my song made WAV files and clicked their download links.
+    const saved = (c) => (c.what === "createObjectURL" && c.detail === "audio/wav") || (c.what === "a.click" && c.detail === "");
+    assert(spy.calls.some(saved), "the save test ran");
+    eq(spy.calls.filter((c) => !saved(c)), [], "storage, network or microphone APIs were used");
     eq(spy.errors, [], "page errors");
     eq(location.href, spy.start.href, "URL changed");
     eq(history.length, spy.start.historyLength, "history changed");

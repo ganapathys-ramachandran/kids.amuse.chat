@@ -74,6 +74,16 @@
   wrapMethod(window, "open", "window.open");
   wrapMethod(window, "postMessage", "postMessage");
 
+  // Files the page makes (only "Save my song" may, and only a WAV of the loop) and links it clicks
+  if (window.URL && URL.createObjectURL) {
+    const original = URL.createObjectURL;
+    URL.createObjectURL = function (obj) {
+      record("createObjectURL", obj && obj.type);
+      return original.apply(this, arguments);
+    };
+  }
+  wrapMethod(HTMLAnchorElement.prototype, "click", "a.click");
+
   // URL and history: data must never end up in the address bar
   wrapMethod(history, "pushState", "history.pushState");
   wrapMethod(history, "replaceState", "history.replaceState");

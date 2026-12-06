@@ -42,6 +42,11 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   loop events with `grid: true` and play in every bar; the playhead lights the current column.
 - **Loop**: Record (overdubs, clicks while recording or with the metronome on), Play, Stop, Clear
   (also clears the grid), "Tidy timing". In memory only; gone on reload.
+- **Save my song** (v4, 2026-12-06, user asked for a way to download what they played): `#loop-save`
+  in the loop bar. `logic.js` `exportPlan` (the loop twice round plus a 2 s tail for echoes, fewer
+  passes if it would pass 60 s), `AmuseSound.renderLoop` (OfflineAudioContext with the live knobs,
+  faders and tempo), `logic.js` `encodeWav` (16-bit mono 44.1 kHz), then `save.js` downloads
+  `amuse-loop.wav`. All on the device; status says so.
 - **Tiny tips**: notes, beats (shows the current bpm), loops, knobs, Sa Ri Ga, the Indian
   instruments, step sequencer (Advanced), "no sound?".
 - Copy style: quirky, humble, kid-friendly. Instruments are described as "friendly cousins" of the
@@ -63,6 +68,11 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   to call `fetch` (tests enforce it); CSP `connect-src` allows exactly that one URL. Same GoatCounter
   site as study (`amusechat`, "allow visitor counts" on); keep its optional data fields turned off.
 - The Ko-fi link (`https://ko-fi.com/ganapathy`) is the only other external URL, opened only on a tap.
+- Save my song is the one file the page makes: `site/js/save.js` is the only file allowed a link (`href`)
+  or `createObjectURL`/`Blob`, and only a local `blob:` URL of an `audio/wav` made from the loop, as a
+  `download`, removed from the page after the click and revoked after 30 s (`test_site.py`
+  `test_save_only_downloads_a_local_file`). `spy.js` records `createObjectURL` and anchor clicks; the
+  browser privacy test allows only WAV files and their download clicks.
 - CSP: `default-src 'none'`, first-party scripts and styles only, `img-src` self, data: and the counter.
   Web Audio needs no CSP permission. JS sets layout through CSSOM (`el.style.gridColumn`,
   `style.setProperty("--v")`), which CSP allows; never `style=` attributes in HTML.
@@ -114,6 +124,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - On 2026-12-06 (rhythm lessons), 8 injected bugs (any pad accepted, second speed same as first, holds
   ignored, piano keys count as strokes, kit not switched, pads never glow, Done doesn't stop Listen,
   kit switch doesn't refresh the lesson) were all caught.
+- On 2026-12-06 (Save my song), 11 injected bugs (plays once, no tail, WAV says stereo, no clamp, faders
+  ignored, URL sent to a server, link left in the page, URL never revoked, Save on an empty loop,
+  double save, storage write) were all caught.
 - On 2026-12-02, 12 injected bugs (storage write, fetch, tracking image, getUserMedia, HTML injection,
   double replay, no quantize, echo feedback runaway, stuck note on blur, URL change, no clip guard,
   key-repeat retrigger) were each caught. Repeat after big test changes.

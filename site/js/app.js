@@ -787,6 +787,7 @@
     $("loop-play").disabled = running || n === 0;
     $("loop-stop").disabled = !running;
     $("loop-clear").disabled = n === 0 && !running;
+    $("loop-save").disabled = n === 0 || saving;
     $("loop-tidy").setAttribute("aria-pressed", String(state.tidy));
     const sounds = n === 1 ? "1 sound" : `${n} sounds`;
     if (n >= loop.cfg.maxEvents) setStatus(`Loop is full (${sounds})! Clear it to start fresh.`);
@@ -796,12 +797,43 @@
     else setStatus("Empty loop. Tap Record, then play something!");
   }
 
+  /* ---------- Save my song ---------- */
+
+  const SAVE_NAME = "amuse-loop.wav";
+  let saving = false;
+
+  /**
+   * Render the loop (twice round, plus a tail for echoes) with the current knobs, faders and tempo,
+   * then let the browser download it as a WAV file. Made on this device; nothing is sent anywhere.
+   */
+  async function saveSong() {
+    const plan = L.exportPlan(loop);
+    if (!plan || saving) return;
+    saving = true;
+    updateLoopUi();
+    setStatus("Making your song file…");
+    let message;
+    try {
+      const samples = await root.AmuseSound.renderLoop(plan, { knobs: state.knobs, faders: state.faders, bpm: loop.cfg.bpm });
+      const ok = samples && root.AmuseSave.saveFile(L.encodeWav(samples, L.EXPORT.sampleRate), SAVE_NAME);
+      message = ok
+        ? `Saved ${SAVE_NAME} (${Math.round(plan.seconds)} seconds) to your downloads. It never left this device.`
+        : "Sorry, this browser can't save sound files.";
+    } catch (err) {
+      message = "Oops, the file didn't work this time. Try Save again?";
+    }
+    saving = false;
+    updateLoopUi();
+    setStatus(message);
+  }
+
   function buildLooper() {
     buildBeatDots();
     $("loop-record").addEventListener("click", toggleRecord);
     $("loop-play").addEventListener("click", play);
     $("loop-stop").addEventListener("click", stop);
     $("loop-clear").addEventListener("click", clear);
+    $("loop-save").addEventListener("click", saveSong);
     $("loop-tidy").addEventListener("click", () => {
       state.tidy = !state.tidy;
       updateLoopUi();

@@ -270,6 +270,52 @@
     return out.sort((a, b) => a.when - b.when);
   }
 
+  /* ---------- Save my song: the loop as a sound file, made on this device ---------- */
+
+  const EXPORT = { passes: 2, tailSeconds: 2, maxSeconds: 60, sampleRate: 44100 };
+
+  /**
+   * What a saved file contains: the loop played `passes` times (so it sounds like a loop), then a
+   * short tail for echoes and fades. Every event plays in every pass; nothing is "born" in a file.
+   * Returns null for an empty loop. Long loops play fewer times so the file stays small.
+   */
+  function exportPlan(loop, opts = EXPORT) {
+    if (!loop.events.length) return null;
+    const room = Math.max(1, Math.floor((opts.maxSeconds - opts.tailSeconds) / loop.len));
+    const passes = Math.max(1, Math.min(opts.passes, room));
+    const events = [];
+    for (let p = 0; p < passes; p++) {
+      for (const ev of loop.events) events.push({ ev, when: p * loop.len + ev.at });
+    }
+    events.sort((a, b) => a.when - b.when);
+    return { passes, seconds: passes * loop.len + opts.tailSeconds, events };
+  }
+
+  /** Mono samples (-1..1) -> the bytes of a 16-bit PCM WAV file. Out-of-range samples are clamped. */
+  function encodeWav(samples, sampleRate) {
+    const bytes = new Uint8Array(44 + samples.length * 2);
+    const view = new DataView(bytes.buffer);
+    const text = (at, s) => { for (let i = 0; i < s.length; i++) bytes[at + i] = s.charCodeAt(i); };
+    text(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    text(8, "WAVE");
+    text(12, "fmt ");
+    view.setUint32(16, 16, true); // fmt chunk size
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true); // bytes per second
+    view.setUint16(32, 2, true); // bytes per sample frame
+    view.setUint16(34, 16, true); // bits per sample
+    text(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const x = Number.isFinite(samples[i]) ? Math.max(-1, Math.min(1, samples[i])) : 0;
+      view.setInt16(44 + i * 2, x < 0 ? Math.round(x * 0x8000) : Math.round(x * 0x7fff), true);
+    }
+    return bytes;
+  }
+
   /** Every beat in [from, to): its time, its number in the loop (0..7), and whether it starts a bar. */
   function beatsBetween(loop, from, to) {
     if (!isRunning(loop) || !(to > from)) return [];
@@ -442,7 +488,7 @@
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONGS, parseSong, songById, createLesson, lessonTarget,
-    lessonPress, songTimeline, octaveForSong, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
+    lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
