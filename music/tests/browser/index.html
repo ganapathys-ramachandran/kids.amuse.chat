@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>music.amuse.chat browser tests</title>
+  <link rel="stylesheet" href="../../site/styles.css">
+</head>
+<body>
+  <!-- The real page's markup (minus the visit counter), so the scripts see exactly what they see on
+       the site. tests/test_site.py checks every id on the page is here too. -->
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="brand">
+        <span class="logo" aria-hidden="true"><span></span><span></span></span>
+        <span>Amuse <small>make music</small></span>
+      </p>
+      <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Ko-fi</a>
+    </div>
+  </header>
+
+  <main class="wrap studio" id="main">
+    <h1 class="visually-hidden">Amuse: play keys and drums, and record a loop</h1>
+    <noscript><p class="noscript">The instrument needs JavaScript turned on to make sounds. Ask a grown-up to help!</p></noscript>
+
+    <div class="mode-bar">
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" class="seg-btn" id="layout-standard" aria-pressed="true">Standard</button>
+        <button type="button" class="seg-btn" id="layout-advanced" aria-pressed="false">Advanced</button>
+      </div>
+      <p class="hint" id="layout-note">Standard: the friendly set.</p>
+      <div class="adv-jumps adv-only" id="adv-jumps" role="group" aria-label="New in Advanced" hidden>
+        <button type="button" class="chip chip-adv" id="jump-knobs">4 more knobs ↓</button>
+        <button type="button" class="chip chip-adv" id="jump-groove">Beat maker ↓</button>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="keys-title">
+      <div class="panel-head">
+        <h2 id="keys-title">Keys</h2>
+        <div class="families" id="instruments" role="group" aria-label="Instrument"></div>
+      </div>
+      <div class="panel-head">
+        <div class="seg seg-small" role="group" aria-label="Note names">
+          <button type="button" class="seg-btn" id="names-letters" aria-pressed="true">C D E</button>
+          <button type="button" class="seg-btn" id="names-sargam" aria-pressed="false">Sa Ri Ga</button>
+        </div>
+        <div class="octave" role="group" aria-label="Octave">
+          <button type="button" class="round" id="octave-down" aria-label="Lower octave (computer key Z)">−</button>
+          <span class="octave-label" id="octave-label">middle</span>
+          <button type="button" class="round" id="octave-up" aria-label="Higher octave (computer key X)">+</button>
+        </div>
+      </div>
+      <div class="keyboard" id="keyboard" role="group" aria-label="Piano keys"></div>
+      <p class="now-playing" id="now-playing">Tap a key, or type A S D F G H J K on a computer.</p>
+      <p class="about" id="instrument-about"></p>
+    </section>
+
+    <section class="panel learn" aria-labelledby="learn-title">
+      <div class="panel-head">
+        <h2 id="learn-title">Learn a song or a rhythm</h2>
+        <p class="hint">pick one, then follow the glow</p>
+      </div>
+      <p class="chips-label" id="songs-label">Songs, on the keys</p>
+      <div class="chips" id="songs" role="group" aria-labelledby="songs-label"></div>
+      <p class="chips-label" id="rhythms-label">Mridangam rhythms, on the drum pads</p>
+      <div class="chips" id="rhythms" role="group" aria-labelledby="rhythms-label"></div>
+      <div class="lesson" id="lesson" hidden>
+        <h3 class="lesson-title" id="lesson-title"></h3>
+        <p class="lesson-from" id="lesson-from"></p>
+        <div class="lesson-notes" id="lesson-notes" aria-hidden="true"></div>
+        <p class="lesson-status" id="lesson-status" role="status"></p>
+        <div class="lesson-buttons">
+          <button type="button" class="small-btn" id="lesson-listen" aria-pressed="false"><span aria-hidden="true">♪</span> Listen</button>
+          <button type="button" class="small-btn" id="lesson-restart"><span aria-hidden="true">↺</span> From the top</button>
+          <button type="button" class="small-btn" id="lesson-stop"><span aria-hidden="true">✕</span> Done</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="drums-title">
+      <div class="panel-head">
+        <h2 id="drums-title">Drums</h2>
+        <div class="seg" id="kits" role="group" aria-label="Drum kit"></div>
+        <p class="hint">keys 1 2 3 4 · slide to change volume</p>
+      </div>
+      <div class="drums" id="drums"></div>
+    </section>
+
+    <section class="panel groove adv-only" aria-labelledby="groove-title" hidden>
+      <div class="panel-head">
+        <h2 id="groove-title">Beat maker</h2>
+        <p class="hint">tap squares to place hits; they play every bar of the loop</p>
+      </div>
+      <div class="groove-controls">
+        <div class="tempo-wrap">
+          <span class="ctl-label">Tempo <strong id="tempo-value">96</strong> bpm</span>
+          <div id="tempo-box"></div>
+        </div>
+        <div class="seg seg-small" id="bars" role="group" aria-label="Loop length"></div>
+        <button type="button" class="tidy" id="metronome" aria-pressed="false">Metronome</button>
+      </div>
+      <p class="hint" id="groove-status" role="status"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="knobs-title">
+      <div class="panel-head">
+        <h2 id="knobs-title">Sound knobs</h2>
+        <p class="hint">drag up or down, or use arrow keys</p>
+      </div>
+      <div class="knobs" id="knobs"></div>
+    </section>
+
+    <section class="panel tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">Tiny tips <small>(open one if you're curious)</small></h2>
+      <details>
+        <summary>What's a note?</summary>
+        <p>A note is one sound with a <strong>pitch</strong>: how high or low it is. Keys further right are higher. Notes are named with letters, C D E F G A B, and then the names start again one <strong>octave</strong> up. Try C, then the next C: same name, sounds like a higher twin.</p>
+      </details>
+      <details>
+        <summary>What's a beat?</summary>
+        <p>The beat is the steady pulse you tap your foot to. Here it goes <span class="bpm-now">96</span> times a minute. Four beats make a <strong>bar</strong>. Watch the dots at the bottom light up on each beat while the loop plays.</p>
+      </details>
+      <details>
+        <summary>What's a loop?</summary>
+        <p>A loop is a short bit of music that repeats round and round. This one is 2 bars long (8 beats). Record a drum beat, then record again to add a tune on top. Lots of songs are built this way!</p>
+      </details>
+      <details>
+        <summary>What do the knobs do?</summary>
+        <p>Knobs change how a note sounds, not which note it is. <strong>Brightness</strong> lets the fizzy high bits through. <strong>Echo</strong> repeats the sound like a canyon. <strong>Wobble</strong> makes the pitch wave up and down. <strong>Fade out</strong> sets how long a note rings after you let go.</p>
+      </details>
+      <details>
+        <summary>What are Sa Ri Ga Ma?</summary>
+        <p>In Indian music the seven notes are called <strong>swaras</strong>: Sa Ri Ga Ma Pa Da Ni (that's Carnatic; Hindustani says Re and Dha). Here C is Sa, so the white keys go Sa Ri Ga Ma Pa Da Ni Sa. Tap <strong>Sa Ri Ga</strong> above the keys to see them, then try Sarali varisai, the very first exercise Carnatic students learn.</p>
+      </details>
+      <details>
+        <summary>Flute, veena, harmonium, mridangam?</summary>
+        <p>The <strong>flute</strong> (venu or bansuri) is bamboo with finger holes. The <strong>veena</strong> has frets and plucked strings, and slides between notes. The <strong>harmonium</strong> pushes air past metal reeds. The <strong>mridangam</strong> is a drum with two heads: <em>thom</em> on the big bass side, <em>tha</em>, <em>dhi</em> and <em>nam</em> on the tuned side. Every sound here is made by maths, so they're friendly cousins of the real thing. Hearing one played live is even better!</p>
+      </details>
+      <details class="adv-only" hidden>
+        <summary>What's a step sequencer?</summary>
+        <p>The beat maker splits each bar into 16 <strong>steps</strong> (four for every beat). Light a square and that drum plays on that step, every bar, while the loop runs. Kick on steps 1 and 9, snare on 5 and 13, hi-hat on every odd step: that's a classic beat to start with.</p>
+      </details>
+      <details>
+        <summary>No sound?</summary>
+        <p>Turn the volume up. On an iPhone or iPad, flip the silent switch off too. Sound starts after your first tap, because browsers wait for you to say hello first.</p>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <p>Nothing you play is saved or sent anywhere. Close the page and your loop melts away, like a sandcastle at high tide.</p>
+      <p>Made with curiosity by Ganu. If it made you smile, <a class="kofi" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> buy me a coffee</a></p>
+      <p class="copyright">© 2026 Ganapathy Subramanian Ramachandran. Code: <a href="https://github.com/ganapathys-ramachandran/music.amuse.chat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Page text and design: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, so you're welcome to reuse them, with credit and a link back. Want to make it better? <a href="https://github.com/ganapathys-ramachandran/music.amuse.chat" target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>. Everyone who helps is thanked in <a href="https://github.com/ganapathys-ramachandran/music.amuse.chat/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">CONTRIBUTORS</a>.</p>
+      <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
+    </footer>
+  </main>
+
+  <nav class="loop-bar" aria-label="Loop recorder">
+    <div class="wrap">
+      <div class="loop-top">
+        <div class="beats" id="loop-beats" aria-hidden="true"></div>
+        <button type="button" class="tidy" id="loop-tidy" aria-pressed="true">Tidy timing</button>
+      </div>
+      <p class="loop-status" id="loop-status" role="status">Empty loop. Tap Record, then play something!</p>
+      <div class="loop-buttons">
+        <button type="button" class="loop-btn rec" id="loop-record" aria-pressed="false"><span aria-hidden="true">●</span> Record</button>
+        <button type="button" class="loop-btn" id="loop-play" disabled><span aria-hidden="true">▶</span> Play</button>
+        <button type="button" class="loop-btn" id="loop-stop" disabled><span aria-hidden="true">■</span> Stop</button>
+        <button type="button" class="loop-btn" id="loop-clear" disabled><span aria-hidden="true">✕</span> Clear</button>
+        <button type="button" class="loop-btn" id="loop-save" disabled><span aria-hidden="true">⬇</span> Save</button>
+      </div>
+    </div>
+  </nav>
+
+  <pre id="results" data-status="running">[]</pre>
+
+  <script src="spy.js"></script>
+  <script src="../../site/js/instruments.js"></script>
+  <script src="../../site/js/logic.js"></script>
+  <script src="../../site/js/sound.js"></script>
+  <script src="../../site/js/save.js"></script>
+  <script src="fake-engine.js"></script>
+  <script src="../../site/js/app.js"></script>
+  <script src="dom-tests.js"></script>
+</body>
+</html>

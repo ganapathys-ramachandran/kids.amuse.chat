@@ -1,0 +1,496 @@
+// Pure music logic: no DOM, no audio, no network, no storage. Loaded in the browser and by Node tests.
+(function (root) {
+  "use strict";
+
+  /* ---------- Notes and keys ---------- */
+
+  const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+  const BLACK = new Set([1, 3, 6, 8, 10]);
+  const BASE_MIDI = 60; // middle C
+  const OCTAVE_MIN = -2;
+  const OCTAVE_MAX = 1;
+  const OCTAVE_WORDS = { "-2": "deep", "-1": "low", "0": "middle", "1": "high" };
+
+  // Physical keys (KeyboardEvent.code), in piano order: the home row plays the white keys and the
+  // row above it plays the black keys, so the computer keyboard looks like a little piano.
+  const PIANO_CODES = [
+    "KeyA", "KeyW", "KeyS", "KeyE", "KeyD", "KeyF", "KeyT", "KeyG", "KeyY",
+    "KeyH", "KeyU", "KeyJ", "KeyK", "KeyO", "KeyL", "KeyP", "Semicolon",
+  ];
+  const OCTAVE_DOWN = "KeyZ";
+  const OCTAVE_UP = "KeyX";
+
+  const codeLabel = (code) => (code === "Semicolon" ? ";" : code.replace(/^(Key|Digit)/, ""));
+  const isBlack = (midi) => BLACK.has(((midi % 12) + 12) % 12);
+  const noteName = (midi) => NOTE_NAMES[((midi % 12) + 12) % 12];
+  const midiToFreq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+
+  /** The 17 on-screen keys, C to the E an octave up. `whitesBefore` places black keys between whites. */
+  function pianoKeys() {
+    let whites = 0;
+    return PIANO_CODES.map((code, index) => {
+      const black = isBlack(BASE_MIDI + index);
+      const key = { index, code, label: codeLabel(code), black, whitesBefore: whites, name: noteName(BASE_MIDI + index) };
+      if (!black) whites += 1;
+      return key;
+    });
+  }
+
+  function clampOctave(o) {
+    const n = Math.round(Number(o));
+    if (!Number.isFinite(n)) return 0;
+    return Math.min(OCTAVE_MAX, Math.max(OCTAVE_MIN, n));
+  }
+
+  /** MIDI note for on-screen key `index` (0..16) in octave shift `octave`, or null. */
+  function noteForIndex(index, octave) {
+    if (!Number.isInteger(index) || index < 0 || index >= PIANO_CODES.length) return null;
+    return BASE_MIDI + 12 * clampOctave(octave) + index;
+  }
+
+  /** MIDI note for a KeyboardEvent.code, or null when the key isn't part of the piano. */
+  function noteForCode(code, octave) {
+    return noteForIndex(PIANO_CODES.indexOf(code), octave);
+  }
+
+  /* ---------- Drums ---------- */
+
+  // Instruments, kits and drums live in instruments.js (one entry each); logic only reads them.
+  const REG = typeof module !== "undefined" && module.exports ? require("./instruments.js") : root.AmuseInstruments;
+  const KITS = REG.KITS;
+  const DRUMS = REG.DRUMS;
+  const drumsOf = (kit) => DRUMS.filter((d) => d.kit === kit);
+  const drumById = (id) => DRUMS.find((d) => d.id === id) || null;
+  const drumForCode = (code, kit = "drums") => DRUMS.find((d) => d.code === code && d.kit === kit) || null;
+
+  /* ---------- Knobs and faders: 0..100 in, sound settings out ---------- */
+
+  // `tech` is the grown-up name, shown under the knob in the advanced layout.
+  const KNOBS = [
+    { id: "brightness", name: "Brightness", tech: "filter cutoff", words: ["muffled", "mellow", "sparkly"], start: 70 },
+    { id: "echo", name: "Echo", tech: "delay", words: ["none", "roomy", "canyon"], start: 15 },
+    { id: "wobble", name: "Wobble", tech: "vibrato", words: ["steady", "wavy", "wibbly"], start: 0 },
+    { id: "fade", name: "Fade out", tech: "release", words: ["short", "medium", "long"], start: 25 },
+    { id: "attack", name: "Fade in", tech: "attack", words: ["instant", "soft", "slow swell"], start: 0, advanced: true },
+    { id: "squelch", name: "Squelch", tech: "resonance", words: ["smooth", "wah", "squelchy"], start: 10, advanced: true },
+    { id: "thickness", name: "Thickness", tech: "detune", words: ["thin", "chorus", "huge"], start: 0, advanced: true },
+    { id: "volume", name: "Keys volume", tech: "gain", words: ["quiet", "medium", "loud"], start: 75, advanced: true },
+  ];
+  const FADER_START = 80;
+
+  const INSTRUMENTS = REG.INSTRUMENTS;
+  const FAMILIES = REG.FAMILIES;
+  const VOICES = INSTRUMENTS.map((i) => i.id);
+
+  /** Any value to a whole number 0..100; junk (NaN, undefined, text) becomes `fallback`. */
+  function pct(v, fallback = 0) {
+    const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+    if (!Number.isFinite(n)) return fallback;
+    return Math.round(Math.min(100, Math.max(0, n)));
+  }
+
+  /** Knob position to the numbers the sound engine uses. Curves are exponential where ears are. */
+  function knobParams(id, value) {
+    const knob = KNOBS.find((k) => k.id === id);
+    if (!knob) throw new Error("unknown knob " + id);
+    const p = pct(value, knob.start) / 100;
+    switch (id) {
+      case "brightness": // low-pass cutoff: 200 Hz (muffled) .. 18 kHz (everything through)
+        return { cutoffHz: 200 * Math.pow(90, p) };
+      case "echo": // feedback stays well below 1, so echoes always die away
+        return { mix: 0.5 * p, feedback: 0.55 * p };
+      case "wobble": // vibrato: depth grows slowly at first so small turns stay musical
+        return { depthCents: 50 * p * p, rateHz: 3 + 4 * p };
+      case "fade": // release time after letting go of a key: 0.04 s .. 3 s
+        return { releaseSec: 0.04 * Math.pow(75, p) };
+      case "attack": // fade-in time: 2 ms (instant) .. 1.5 s (slow swell)
+        return { attackSec: 0.002 * Math.pow(750, p) };
+      case "squelch": // filter resonance (Q): 0.7 (flat) .. 14 (wah); the safety curve keeps peaks in check
+        return { q: 0.7 * Math.pow(20, p) };
+      case "thickness": // a second copy of each note, detuned up to 30 cents, for a chorus
+        return { spreadCents: 30 * p };
+      case "volume": // keys loudness; squared like the faders, 75 gives the original level
+        return { gain: 0.8 * p * p };
+    }
+  }
+
+  /** Fader position to a gain; squared, because loudness feels closer to that than to a straight line. */
+  const faderGain = (value) => Math.pow(pct(value, FADER_START) / 100, 2);
+
+  /** A word for a knob position, for the label and for screen readers. */
+  function knobWord(id, value) {
+    const knob = KNOBS.find((k) => k.id === id);
+    const v = pct(value, knob.start);
+    return knob.words[v < 34 ? 0 : v < 67 ? 1 : 2];
+  }
+
+  /* ---------- Loop recorder ---------- */
+
+  const LOOP = { bpm: 96, beatsPerBar: 4, bars: 2, stepsPerBeat: 4, maxEvents: 300 };
+  const TEMPO_MIN = 60;
+  const TEMPO_MAX = 160;
+  const BAR_CHOICES = [1, 2, 4];
+  const EPS = 1e-6;
+
+  const beatSeconds = (cfg = LOOP) => 60 / cfg.bpm;
+  const loopBeats = (cfg = LOOP) => cfg.beatsPerBar * cfg.bars;
+  const loopSeconds = (cfg = LOOP) => loopBeats(cfg) * beatSeconds(cfg);
+  const stepSeconds = (cfg = LOOP) => beatSeconds(cfg) / cfg.stepsPerBeat;
+
+  /** Snap a position in the loop to the nearest step; the very end wraps round to 0. */
+  function quantize(pos, step, len) {
+    const q = Math.round(pos / step) * step;
+    return q >= len - EPS ? 0 : q;
+  }
+
+  /** A loop with its own copy of the settings, so tempo and length can change per loop. */
+  function createLoop(cfg = LOOP) {
+    const own = Object.assign({}, cfg);
+    return { cfg: own, len: loopSeconds(own), events: [], startedAt: null };
+  }
+
+  const clampTempo = (bpm) => {
+    const n = Math.round(Number(bpm));
+    return Number.isFinite(n) ? Math.min(TEMPO_MAX, Math.max(TEMPO_MIN, n)) : LOOP.bpm;
+  };
+
+  /**
+   * Change the tempo of a stopped loop. Every sound keeps its place in the music (same beat), so
+   * times and note lengths stretch or shrink with the beat. Returns false (and changes nothing) while
+   * the loop is running.
+   */
+  function setTempo(loop, bpm) {
+    if (isRunning(loop)) return false;
+    const next = clampTempo(bpm);
+    const ratio = loop.cfg.bpm / next;
+    loop.cfg.bpm = next;
+    loop.len = loopSeconds(loop.cfg);
+    for (const ev of loop.events) {
+      ev.at *= ratio;
+      if (ev.dur) ev.dur *= ratio;
+    }
+    return true;
+  }
+
+  /**
+   * Change a stopped loop's length to 1, 2 or 4 bars. Growing repeats what's there so it sounds the
+   * same; shrinking keeps only the bars that fit. Step-grid hits are rebuilt for every bar.
+   */
+  function setBars(loop, bars) {
+    if (isRunning(loop) || !BAR_CHOICES.includes(bars) || bars === loop.cfg.bars) return false;
+    const oldBars = loop.cfg.bars;
+    const oldLen = loop.len;
+    const steps = gridSteps(loop);
+    loop.cfg.bars = bars;
+    loop.len = loopSeconds(loop.cfg);
+    let played = loop.events.filter((ev) => !ev.grid);
+    if (bars > oldBars) {
+      const copies = [];
+      for (let k = 1; k < bars / oldBars; k++) for (const ev of played) copies.push(Object.assign({}, ev, { at: ev.at + k * oldLen }));
+      played = played.concat(copies);
+    } else {
+      played = played.filter((ev) => ev.at < loop.len - EPS);
+    }
+    loop.events = played.slice(0, loop.cfg.maxEvents);
+    for (const [drum, step] of steps) addGridHits(loop, drum, step);
+    return true;
+  }
+
+  /* ---------- Step grid: 16 steps per bar, the same pattern every bar ---------- */
+
+  const STEPS_PER_BAR = 16;
+  const isGridHit = (ev, drum, step) => ev.grid === true && ev.drum === drum && ev.step === step;
+
+  /** [drum, step] pairs that are switched on in the grid. */
+  function gridSteps(loop) {
+    const seen = new Map();
+    for (const ev of loop.events) if (ev.grid) seen.set(ev.drum + "@" + ev.step, [ev.drum, ev.step]);
+    return [...seen.values()];
+  }
+
+  const stepIsOn = (loop, drum, step) => loop.events.some((ev) => isGridHit(ev, drum, step));
+
+  function addGridHits(loop, drum, step) {
+    const s = stepSeconds(loop.cfg);
+    for (let bar = 0; bar < loop.cfg.bars && loop.events.length < loop.cfg.maxEvents; bar++) {
+      loop.events.push({ type: "drum", drum, grid: true, step, at: (bar * STEPS_PER_BAR + step) * s, bornPass: -1 });
+    }
+  }
+
+  /** Switch a grid step on or off for a drum. Returns the new state, or null for a bad step. */
+  function toggleStep(loop, drum, step) {
+    if (!Number.isInteger(step) || step < 0 || step >= STEPS_PER_BAR || !DRUMS.some((d) => d.id === drum)) return null;
+    if (stepIsOn(loop, drum, step)) {
+      loop.events = loop.events.filter((ev) => !isGridHit(ev, drum, step));
+      return false;
+    }
+    addGridHits(loop, drum, step);
+    return stepIsOn(loop, drum, step);
+  }
+
+  const stepAt = (loop, t) => Math.floor((positionAt(loop, t) + EPS) / stepSeconds(loop.cfg)) % STEPS_PER_BAR;
+
+  const isRunning = (loop) => loop.startedAt !== null;
+  const passAt = (loop, t) => Math.floor((t - loop.startedAt + EPS) / loop.len);
+  const positionAt = (loop, t) => {
+    const p = (t - loop.startedAt) % loop.len;
+    return p < 0 ? p + loop.len : p;
+  };
+  const beatAt = (loop, t) => Math.floor((positionAt(loop, t) + EPS) / beatSeconds(loop.cfg)) % loopBeats(loop.cfg);
+
+  /**
+   * Record a sound heard live at time t. It's placed in the loop (snapped to the nearest 16th note
+   * if `tidy`), and marked so it doesn't replay in the pass where it was just played by hand.
+   * Returns the stored event, or null if the loop isn't running or is full.
+   */
+  function recordEvent(loop, sound, t, tidy) {
+    if (!isRunning(loop) || loop.events.length >= loop.cfg.maxEvents) return null;
+    const pos = positionAt(loop, t);
+    const at = tidy ? quantize(pos, stepSeconds(loop.cfg), loop.len) : pos;
+    let pass = passAt(loop, t);
+    if (at + loop.len / 2 < pos) pass += 1; // snapped forward past the end: its next play is next pass
+    const ev = Object.assign({}, sound, { at, bornPass: pass });
+    loop.events.push(ev);
+    return ev;
+  }
+
+  /** How long a recorded note lasts, from key down to key up, kept between a blip and the whole loop. */
+  const noteLength = (loop, seconds) => Math.min(loop.len, Math.max(0.08, Number.isFinite(seconds) ? seconds : 0.3));
+
+  /** Every event that should sound in [from, to), with its start time, earliest first. */
+  function eventsBetween(loop, from, to) {
+    if (!isRunning(loop) || !(to > from)) return [];
+    const out = [];
+    for (const ev of loop.events) {
+      let k = Math.max(0, Math.ceil((from - loop.startedAt - ev.at - EPS) / loop.len));
+      for (let when = loop.startedAt + k * loop.len + ev.at; when < to - EPS; k++, when += loop.len) {
+        if (when >= from - EPS && k !== ev.bornPass) out.push({ ev, when });
+      }
+    }
+    return out.sort((a, b) => a.when - b.when);
+  }
+
+  /* ---------- Save my song: the loop as a sound file, made on this device ---------- */
+
+  const EXPORT = { passes: 2, tailSeconds: 2, maxSeconds: 60, sampleRate: 44100 };
+
+  /**
+   * What a saved file contains: the loop played `passes` times (so it sounds like a loop), then a
+   * short tail for echoes and fades. Every event plays in every pass; nothing is "born" in a file.
+   * Returns null for an empty loop. Long loops play fewer times so the file stays small.
+   */
+  function exportPlan(loop, opts = EXPORT) {
+    if (!loop.events.length) return null;
+    const room = Math.max(1, Math.floor((opts.maxSeconds - opts.tailSeconds) / loop.len));
+    const passes = Math.max(1, Math.min(opts.passes, room));
+    const events = [];
+    for (let p = 0; p < passes; p++) {
+      for (const ev of loop.events) events.push({ ev, when: p * loop.len + ev.at });
+    }
+    events.sort((a, b) => a.when - b.when);
+    return { passes, seconds: passes * loop.len + opts.tailSeconds, events };
+  }
+
+  /** Mono samples (-1..1) -> the bytes of a 16-bit PCM WAV file. Out-of-range samples are clamped. */
+  function encodeWav(samples, sampleRate) {
+    const bytes = new Uint8Array(44 + samples.length * 2);
+    const view = new DataView(bytes.buffer);
+    const text = (at, s) => { for (let i = 0; i < s.length; i++) bytes[at + i] = s.charCodeAt(i); };
+    text(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    text(8, "WAVE");
+    text(12, "fmt ");
+    view.setUint32(16, 16, true); // fmt chunk size
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true); // bytes per second
+    view.setUint16(32, 2, true); // bytes per sample frame
+    view.setUint16(34, 16, true); // bits per sample
+    text(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    for (let i = 0; i < samples.length; i++) {
+      const x = Number.isFinite(samples[i]) ? Math.max(-1, Math.min(1, samples[i])) : 0;
+      view.setInt16(44 + i * 2, x < 0 ? Math.round(x * 0x8000) : Math.round(x * 0x7fff), true);
+    }
+    return bytes;
+  }
+
+  /** Every beat in [from, to): its time, its number in the loop (0..7), and whether it starts a bar. */
+  function beatsBetween(loop, from, to) {
+    if (!isRunning(loop) || !(to > from)) return [];
+    const b = beatSeconds(loop.cfg);
+    const out = [];
+    let n = Math.max(0, Math.ceil((from - loop.startedAt - EPS) / b));
+    for (let when = loop.startedAt + n * b; when < to - EPS; n++, when = loop.startedAt + n * b) {
+      const beat = n % loopBeats(loop.cfg);
+      out.push({ when, beat, accent: beat % loop.cfg.beatsPerBar === 0 });
+    }
+    return out;
+  }
+
+  /* ---------- Note names: letters, or Carnatic sargam with C as Sa ---------- */
+
+  const SARGAM = ["Sa", "Ri₁", "Ri", "Ga₁", "Ga", "Ma", "Ma₂", "Pa", "Da₁", "Da", "Ni₁", "Ni"];
+  const sargamName = (midi) => SARGAM[((midi % 12) + 12) % 12];
+  const NAMINGS = ["letters", "sargam"];
+  const nameOf = (midi, naming) => (naming === "sargam" ? sargamName(midi) : noteName(midi));
+  /** Scientific name with octave number, e.g. A4, for the advanced readout. */
+  const fullName = (midi) => noteName(midi) + (Math.floor(midi / 12) - 1);
+
+  /* ---------- Learn a song ---------- */
+
+  // Songs are written as notes from middle C: C D E F G A B, "#" for sharp, "'" for the next octave
+  // up, "," for one down, and one "-" per extra beat. "|" separates phrases. Only traditional and
+  // public-domain tunes.
+  const SONGS = [
+    { id: "sarali1", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,
+      notes: "C D E F G A B C' | C' B A G F E D C" },
+    { id: "sarali2", title: "Sarali varisai 2", from: "the second Carnatic practice exercise", bpm: 80,
+      notes: "C D C D C D E F | C D E F G A B C' | C' B C' B C' B A G | C' B A G F E D C" },
+    { id: "twinkle", title: "Twinkle, Twinkle, Little Star", from: "an old French tune", bpm: 96,
+      notes: "C C G G A A G- | F F E E D D C- | G G F F E E D- | G G F F E E D- | C C G G A A G- | F F E E D D C-" },
+    { id: "ode", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 100,
+      notes: "E E F G G F E D | C C D E E- D D- | E E F G G F E D | C C D E D- C C-" },
+    { id: "mary", title: "Mary Had a Little Lamb", from: "an American nursery rhyme, 1830", bpm: 100,
+      notes: "E D C D E E E- | D D D- E G G- | E D C D E E E E | D D E D C---" },
+    { id: "jingle", title: "Jingle Bells (chorus)", from: "James Lord Pierpont, 1857", bpm: 110,
+      notes: "E E E- E E E- | E G C D E--- | F F F F F E E E | E D D E D- G-" },
+  ];
+
+  const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  /** "C D# G'-" -> [{ midi, beats, phrase }]. Throws on anything it doesn't understand. */
+  function parseSong(text) {
+    const out = [];
+    let phrase = 0;
+    for (const tok of String(text).trim().split(/\s+/)) {
+      if (tok === "|") {
+        phrase++;
+        continue;
+      }
+      const m = /^([A-G])(#?)([',]*)(-*)$/.exec(tok);
+      if (!m) throw new Error("bad note " + tok);
+      const shift = [...m[3]].reduce((n, c) => n + (c === "'" ? 12 : -12), 0);
+      out.push({ midi: BASE_MIDI + LETTER[m[1]] + (m[2] ? 1 : 0) + shift, beats: 1 + m[4].length, phrase });
+    }
+    return out;
+  }
+
+  const songById = (id) => SONGS.find((s) => s.id === id) || null;
+
+  /** A lesson waits for the right key each time: no timer, no score to lose, only progress. */
+  function createLesson(song) {
+    return { kind: "song", song, piece: song, notes: parseSong(song.notes), index: 0, mistakes: 0, done: false };
+  }
+
+  const lessonTarget = (lesson) => (lesson && !lesson.done ? lesson.notes[lesson.index] : null);
+
+  /** Pressing a note during a lesson: the right one moves on, a wrong one just counts as a try. */
+  function lessonPress(lesson, midi) {
+    const target = lessonTarget(lesson);
+    if (!target) return { ok: false, done: Boolean(lesson && lesson.done) };
+    if (midi !== target.midi) {
+      lesson.mistakes++;
+      return { ok: false, done: false, hint: midi < target.midi ? "higher" : "lower" };
+    }
+    lesson.index++;
+    lesson.done = lesson.index >= lesson.notes.length;
+    return { ok: true, done: lesson.done };
+  }
+
+  /** When each note of a song starts and how long it lasts, in seconds, for the Listen button. */
+  function songTimeline(notes, bpm) {
+    const beat = 60 / clampTempo(bpm);
+    let t = 0;
+    return notes.map((n) => {
+      const item = { midi: n.midi, at: t, dur: n.beats * beat * 0.9 };
+      t += n.beats * beat;
+      return item;
+    });
+  }
+
+  /* ---------- Learn a mridangam rhythm ---------- */
+
+  // Rhythms are mridangam strokes (thom, tha, dhi, nam), one per step, with one "-" per extra step and
+  // "|" between phrases. `perBeat` is how many strokes fit in one beat: Carnatic students play the same
+  // pattern in first speed (1 per beat), then second speed (2 per beat), and so on.
+  const RHYTHMS = [
+    { id: "thomnam", title: "Thom and Nam", from: "a warm-up: the big bass head, then the ringing one", bpm: 76, perBeat: 1,
+      strokes: "thom- nam- | thom- nam- | thom nam thom nam | thom nam nam-" },
+    { id: "tdtn1", title: "Tha Dhi Thom Nam", from: "one of the first mridangam exercises, in first speed", bpm: 72, perBeat: 1,
+      strokes: "tha dhi thom nam | tha dhi thom nam | tha dhi thom nam | tha dhi thom nam" },
+    { id: "tdtn2", title: "Tha Dhi Thom Nam, faster", from: "the same exercise in second speed: two strokes in every beat", bpm: 66, perBeat: 2,
+      strokes: "tha dhi thom nam tha dhi thom nam | tha dhi thom nam tha dhi thom nam" },
+    { id: "adi", title: "An 8-beat groove", from: "a little pattern that fills Adi talam, the 8-beat cycle", bpm: 80, perBeat: 1,
+      strokes: "thom- tha dhi nam- dhi nam | thom tha thom tha dhi- nam-" },
+  ];
+  const STROKES = ["thom", "tha", "dhi", "nam"];
+
+  /** "thom- tha | nam" -> [{ drum, steps, phrase }]. Throws on anything it doesn't understand. */
+  function parseRhythm(text) {
+    const out = [];
+    let phrase = 0;
+    for (const tok of String(text).trim().split(/\s+/)) {
+      if (tok === "|") {
+        phrase++;
+        continue;
+      }
+      const m = /^([a-z]+)(-*)$/.exec(tok);
+      if (!m || !STROKES.includes(m[1])) throw new Error("bad stroke " + tok);
+      out.push({ drum: m[1], steps: 1 + m[2].length, phrase });
+    }
+    return out;
+  }
+
+  const rhythmById = (id) => RHYTHMS.find((r) => r.id === id) || null;
+
+  /** Same idea as a song lesson: it waits for the right pad, with no timer and no score. */
+  function createRhythmLesson(rhythm) {
+    return { kind: "rhythm", rhythm, piece: rhythm, notes: parseRhythm(rhythm.strokes), index: 0, mistakes: 0, done: false };
+  }
+
+  /** Hitting a pad during a rhythm lesson: the right stroke moves on; a wrong one says which it was. */
+  function rhythmPress(lesson, drum) {
+    const target = lessonTarget(lesson);
+    if (!target || lesson.kind !== "rhythm") return { ok: false, done: Boolean(lesson && lesson.done) };
+    if (drum !== target.drum) {
+      lesson.mistakes++;
+      return { ok: false, done: false, played: drum };
+    }
+    lesson.index++;
+    lesson.done = lesson.index >= lesson.notes.length;
+    return { ok: true, done: lesson.done };
+  }
+
+  /** When each stroke lands, in seconds, for Listen. */
+  function rhythmTimeline(strokes, bpm, perBeat = 1) {
+    const step = 60 / clampTempo(bpm) / Math.max(1, perBeat);
+    let t = 0;
+    return strokes.map((s) => {
+      const item = { drum: s.drum, at: t, dur: s.steps * step };
+      t += s.steps * step;
+      return item;
+    });
+  }
+
+  /** The octave shift that puts a song's notes on the keys (the 17 keys span C to the E above). */
+  function octaveForSong(notes) {
+    const lo = Math.min(...notes.map((n) => n.midi));
+    return clampOctave(Math.floor((lo - BASE_MIDI) / 12));
+  }
+
+  const api = {
+    NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
+    codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
+    KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, pct, knobParams, faderGain, knobWord,
+    LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
+    createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
+    clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,
+    SARGAM, sargamName, NAMINGS, nameOf, fullName, SONGS, parseSong, songById, createLesson, lessonTarget,
+    lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
+    rhythmPress, rhythmTimeline,
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.AmuseLogic = api;
+})(this);
