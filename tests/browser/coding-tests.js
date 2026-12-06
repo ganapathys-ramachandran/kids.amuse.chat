@@ -342,6 +342,67 @@
     eq($$(".robot-program li", b).map((li) => li.textContent), ["No steps yet"]);
   });
 
+  /* ---------- Chapter 4: Botty's weather rule ---------- */
+
+  // Tap a part of the rule until it shows `want`.
+  function setPart(w, labelStart, want) {
+    for (let i = 0; i < 4; i++) {
+      const b = $$("button", w).find((x) => (x.getAttribute("aria-label") || "").startsWith(labelStart));
+      assert(b, `no part "${labelStart}"`);
+      if (b.textContent.endsWith(` ${want}`)) return;
+      b.click();
+    }
+    throw new Error(`couldn't set ${labelStart} to ${want}`);
+  }
+  async function testRule(w) {
+    click(w, "▶ Test the rule");
+    await waitFor(() => !button(w, "▶ Test the rule").disabled && /Perfect|wrong/.test($(".bot-line", w).textContent), "rule test");
+    return $(".bot-line", w).textContent;
+  }
+
+  test("weather rule: the starting rule is wrong, with funny reasons, and nothing counts as solved", async () => {
+    await goTo("c4rule");
+    const w = lastWidget();
+    eq($$(".rule-line", w).map((l) => $(".kw", l).textContent), ["IF", "ELSE"]);
+    assert(/wrong/.test(await testRule(w)), "fails");
+    eq($$(".rule-days li", w).length, 4, "four days");
+    assert($$(".rule-days li.bad", w).length >= 1, "some bad days");
+    assert($$(".rule-days li.bad", w).every((li) => /❌ .+/.test(li.textContent)), "every bad day says why");
+  });
+
+  test("weather rule: IF rainy → umbrella, ELSE → sunglasses is perfect", async () => {
+    await goTo("c4rule");
+    const w = lastWidget();
+    setPart(w, "Line 1 weather", "rainy");
+    setPart(w, "Line 1 Botty takes", "umbrella");
+    setPart(w, "Else Botty takes", "sunglasses");
+    eq(w.rule, { branches: [{ when: "rainy", take: "umbrella" }], otherwise: "sunglasses" });
+    assert(/^Perfect rule!/.test(await testRule(w)), "passes");
+    eq($$(".rule-days li.ok", w).length, 4);
+  });
+
+  test("weather rule: changing the rule clears the old results, and parts lock while testing", async () => {
+    await goTo("c4rule");
+    const w = lastWidget();
+    click(w, "▶ Test the rule");
+    assert($$(".rule-part", w).every((b) => b.disabled), "locked while testing");
+    await waitFor(() => !button(w, "▶ Test the rule").disabled, "done");
+    setPart(w, "Line 1 weather", "rainy");
+    eq($$(".rule-days li", w).length, 0, "old results cleared");
+  });
+
+  test("secret else-if rule: three weathers, solved with rainy → umbrella, windy → kite, else sunglasses", async () => {
+    await goTo("c4secret");
+    const w = lastWidget();
+    eq($$(".rule-line", w).map((l) => $(".kw", l).textContent), ["IF", "ELSE IF", "ELSE"]);
+    setPart(w, "Line 1 weather", "rainy");
+    setPart(w, "Line 1 Botty takes", "umbrella");
+    setPart(w, "Line 2 weather", "windy");
+    setPart(w, "Line 2 Botty takes", "kite");
+    setPart(w, "Else Botty takes", "sunglasses");
+    assert(/^Perfect rule!/.test(await testRule(w)), "passes");
+  });
+
   /* ---------- Counting and privacy (run last) ---------- */
 
   test("chapter counter: each chapter opened, finished, puzzle solved and secret found, once each, nothing else", async () => {

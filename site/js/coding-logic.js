@@ -182,11 +182,75 @@
     return kind === "secret" ? PUZZLES.loops : PUZZLES.first;
   }
 
+  /* ---------- Chapter 4: if / else rules ---------- */
+
+  const WEATHER = Object.freeze({ rainy: "🌧️", sunny: "☀️", windy: "🌬️" });
+  const ITEMS = Object.freeze({ umbrella: "☂️", sunglasses: "🕶️", kite: "🪁" });
+  // What Botty should take in each weather.
+  const GOOD = Object.freeze({ rainy: "umbrella", sunny: "sunglasses", windy: "kite" });
+  // What happens when Botty takes the wrong thing (keyed "weather:item").
+  const OOPS = Object.freeze({
+    "rainy:sunglasses": "Wet sunglasses! 💦",
+    "rainy:kite": "Soggy kite! 💦",
+    "sunny:umbrella": "Hot and silly! 🥵",
+    "sunny:kite": "No wind, the kite just flops. 😐",
+    "windy:umbrella": "Whoosh! The umbrella flew away! 🌪️",
+    "windy:sunglasses": "Dust in Botty's eyes! 😵",
+  });
+
+  // A rule: { branches: [{ when: weather, take: item }], otherwise: item }.
+  //   one branch = if/else (Chapter 4), two = if/else if/else (the secret puzzle).
+  // Each kind starts with a wrong rule, so kids have something to fix.
+  const freezeRule = (r) => Object.freeze({ branches: Object.freeze(r.branches.map((b) => Object.freeze({ ...b }))), otherwise: r.otherwise });
+  const RULE_KINDS = Object.freeze({
+    ifElse: Object.freeze({ weathers: Object.freeze(["rainy", "sunny"]), start: freezeRule({ branches: [{ when: "sunny", take: "umbrella" }], otherwise: "kite" }) }),
+    ifElseIf: Object.freeze({ weathers: Object.freeze(["rainy", "sunny", "windy"]), start: freezeRule({ branches: [{ when: "rainy", take: "kite" }, { when: "windy", take: "umbrella" }], otherwise: "umbrella" }) }),
+  });
+
+  const isRule = (rule) =>
+    !!rule && Array.isArray(rule.branches) && rule.branches.length >= 1 && rule.branches.length <= 3 &&
+    rule.branches.every((b) => b && has(WEATHER, b.when) && has(ITEMS, b.take)) && has(ITEMS, rule.otherwise);
+
+  // What Botty takes: the first branch whose weather matches, else `otherwise`.
+  function decide(rule, weather) {
+    if (!isRule(rule) || !has(WEATHER, weather)) return null;
+    for (const b of rule.branches) if (b.when === weather) return b.take;
+    return rule.otherwise;
+  }
+
+  // Test a rule on some days: what Botty takes each day, whether it was right, and what went wrong.
+  function checkRule(rule, days) {
+    const results = (Array.isArray(days) ? days : []).map((weather) => {
+      const take = decide(rule, weather);
+      const ok = take !== null && GOOD[weather] === take;
+      return { weather, take, ok, oops: ok ? "" : OOPS[`${weather}:${take}`] || "That doesn't work! 🙃" };
+    });
+    return { results, ok: results.length > 0 && results.every((r) => r.ok) };
+  }
+
+  // Random test days for a kind: every weather it uses appears at least once, so only a fully
+  // right rule can pass.
+  function makeDays(kind, rand, count) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const weathers = (RULE_KINDS[kind] || RULE_KINDS.ifElse).weathers;
+    const days = weathers.slice();
+    while (days.length < Math.max(count || 4, weathers.length)) days.push(weathers[pickInt(r, weathers.length)]);
+    for (let i = days.length - 1; i > 0; i--) {
+      const j = pickInt(r, i + 1);
+      [days[i], days[j]] = [days[j], days[i]];
+    }
+    return days;
+  }
+
+  // The next option after `value` (wrapping round): how tapping a part of the rule changes it.
+  const cycle = (list, value) => list[(list.indexOf(value) + 1) % list.length];
+
   const api = {
     RECIPE, RECIPE_JUMBLED, isNextStep,
     DIRS, ARROWS, MAX_BLOCKS, MAX_TIMES, PUZZLES,
     isBlock, isWall, moveCount, run, addStep, setRepeat, undo, blockLabel,
     KINDS, solve, seeded, transform, makeMaze,
+    WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CodingLogic = api;

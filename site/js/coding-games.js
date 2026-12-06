@@ -239,5 +239,92 @@
   const robotLoop = (opts) => robotGame("loops", opts);
   const robotSecret = (opts) => robotGame("secret", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, el };
+  /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
+
+  function ruleGame(kind, opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    const spec = L.RULE_KINDS[kind];
+    let rule = { branches: spec.start.branches.map((b) => ({ ...b })), otherwise: spec.start.otherwise };
+    let running = false;
+
+    const weatherText = (w) => `${L.WEATHER[w]} ${w}`;
+    const itemText = (t) => `${L.ITEMS[t]} ${t}`;
+    const items = Object.keys(L.ITEMS);
+    const parts = []; // every tappable part, so they can be locked while testing
+
+    function part(text, label, onTap) {
+      const b = el("button", { type: "button", className: "btn ghost small rule-part", textContent: text, "aria-label": label });
+      b.addEventListener("click", () => {
+        if (running) return;
+        onTap(b);
+        results.replaceChildren();
+        line.textContent = "Rule changed. Press ▶ Test the rule!";
+      });
+      parts.push(b);
+      return b;
+    }
+
+    const lines = rule.branches.map((branch, i) => {
+      const n = i + 1;
+      const cond = part(weatherText(branch.when), `Line ${n} weather: ${branch.when}. Tap to change.`, (b) => {
+        branch.when = L.cycle(spec.weathers, branch.when);
+        b.textContent = weatherText(branch.when);
+        b.setAttribute("aria-label", `Line ${n} weather: ${branch.when}. Tap to change.`);
+      });
+      const take = part(itemText(branch.take), `Line ${n} Botty takes: ${branch.take}. Tap to change.`, (b) => {
+        branch.take = L.cycle(items, branch.take);
+        b.textContent = itemText(branch.take);
+        b.setAttribute("aria-label", `Line ${n} Botty takes: ${branch.take}. Tap to change.`);
+      });
+      return el("p", { className: "rule-line" }, el("strong", { className: "kw", textContent: i === 0 ? "IF" : "ELSE IF" }), " it's ", cond, " → take ", take);
+    });
+    const otherwise = part(itemText(rule.otherwise), `Else Botty takes: ${rule.otherwise}. Tap to change.`, (b) => {
+      rule.otherwise = L.cycle(items, rule.otherwise);
+      b.textContent = itemText(rule.otherwise);
+      b.setAttribute("aria-label", `Else Botty takes: ${rule.otherwise}. Tap to change.`);
+    });
+    lines.push(el("p", { className: "rule-line" }, el("strong", { className: "kw", textContent: "ELSE" }), " → take ", otherwise));
+
+    const results = el("ol", { className: "rule-days", "aria-label": "Test days" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the parts of the rule to change them." });
+    const test = el("button", { type: "button", className: "btn small", textContent: "▶ Test the rule" });
+    test.addEventListener("click", go);
+
+    async function go() {
+      if (running) return;
+      running = true;
+      for (const b of parts.concat(test)) b.disabled = true;
+      const { results: days, ok } = L.checkRule(rule, L.makeDays(kind, rand));
+      results.replaceChildren();
+      for (let i = 0; i < days.length; i++) {
+        const d = days[i];
+        results.append(el("li", { className: d.ok ? "ok" : "bad", textContent: `Day ${i + 1}: ${weatherText(d.weather)} → Botty takes ${itemText(d.take)} ${d.ok ? "✅" : "❌ " + d.oops}` }));
+        await sleep(350);
+      }
+      running = false;
+      for (const b of parts.concat(test)) b.disabled = false;
+      const bad = days.filter((d) => !d.ok).length;
+      say(line, ok ? "Perfect rule! 🎉 Botty brought the right thing every single day." : `Botty got ${bad} day${bad === 1 ? "" : "s"} wrong. Fix the rule and test again!`);
+      if (ok) solved();
+    }
+
+    const card = el(
+      "div",
+      { className: "widget rule" },
+      el("h3", { textContent: kind === "ifElseIf" ? "Botty's windy-day rule 🌬️" : "Botty's weather rule 🌦️" }),
+      el("p", { className: "hint", textContent: "Tap a part to change it. Then test the rule on four random days." }),
+      ...lines,
+      el("div", { className: "row-buttons" }, test),
+      results,
+      line
+    );
+    card.rule = rule; // read-only hook for the browser tests
+    return card;
+  }
+
+  const ifElse = (opts) => ruleGame("ifElse", opts);
+  const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
+
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

@@ -208,7 +208,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/logic.js", "../js/levels.js", "../js/flow.js", "../js/games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/logic.js", "../js/content-ai.js", "../js/lesson.js", "../js/games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
 
     def test_every_script_file_is_loaded_somewhere(self):
         loaded = set()
@@ -246,14 +246,14 @@ class CodingPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/coding-logic.js", "../js/coding-flow.js", "../js/coding-games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/coding-logic.js", "../js/content-coding.js", "../js/lesson.js", "../js/coding-games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
         for s in self.page.scripts:
             self.assertIn("defer", s, s["src"])
             self.assertTrue(local_target(CODING, s["src"]).is_file(), s["src"])
 
     def test_loads_only_its_own_lesson(self):
         srcs = " ".join(s.get("src") for s in self.page.scripts)
-        for other in ("/flow.js", "/levels.js", "/games.js", "/logic.js"):
+        for other in ("/content-ai.js", "/games.js", "/logic.js"):
             self.assertNotIn(other, srcs.replace("coding-", "x"))
 
     def test_strict_csp(self):
