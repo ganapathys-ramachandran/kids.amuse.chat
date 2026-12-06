@@ -31,5 +31,54 @@
     line.classList.add("pop");
   }
 
-  root.GamesUI = { el, rand, sleep, starsText, say };
+  // A little party when a game is won: balloons float up, confetti falls and a prize sticker pops up.
+  // Small wins get confetti only. Gone by itself in a few seconds; never blocks a tap. With "reduce
+  // motion" turned on, just the sticker shows, without animation. Stickers last only this visit.
+  const STICKERS = ["🦚", "🐘", "🦄", "🌟", "🏆", "🍬", "🪁", "🌈", "🦋", "🐯", "🥭", "🎖️", "🪔", "🐢"];
+  const PARTY = ["#e03131", "#f76707", "#fcc419", "#2f9e44", "#1c7ed6", "#7048e8", "#e64980"];
+  const won = [];
+  let party = null;
+  let parties = 0;
+  function celebrate(opts) {
+    const small = !!(opts && opts.small);
+    if (party) party.remove();
+    const box = el("div", { className: "celebrate" + (reduceMotion ? " still" : "") });
+    // Decoration only, so it has its own randomness and never changes what happens in a game.
+    const fun = Math.random;
+    const pick = (list) => list[Math.min(list.length - 1, Math.floor(fun() * list.length))];
+    if (!reduceMotion) {
+      for (let i = 0; i < (small ? 0 : 9); i++) {
+        const b = el("span", { className: "balloon", "aria-hidden": "true" });
+        b.style.left = `${4 + fun() * 88}%`;
+        b.style.animationDelay = `${(fun() * 0.7).toFixed(2)}s`;
+        b.style.setProperty("--c", pick(PARTY));
+        b.style.setProperty("--sway", `${Math.round(fun() * 80 - 40)}px`);
+        box.append(b);
+      }
+      for (let i = 0; i < (small ? 18 : 30); i++) {
+        const c = el("span", { className: "confetti", "aria-hidden": "true" });
+        c.style.left = `${fun() * 100}%`;
+        c.style.animationDelay = `${(fun() * 0.5).toFixed(2)}s`;
+        c.style.setProperty("--c", pick(PARTY));
+        box.append(c);
+      }
+    }
+    let sticker = "";
+    if (!small) {
+      sticker = pick(STICKERS);
+      won.push(sticker);
+      box.append(el("p", { className: "prize", role: "status", textContent: `🎁 You won a ${sticker} sticker!${won.length > 1 ? ` (${won.length} this visit: ${won.join(" ")})` : ""}` }));
+    }
+    document.body.append(box);
+    party = box;
+    parties += 1;
+    setTimeout(() => {
+      if (party === box) party = null;
+      box.remove();
+    }, small ? 1800 : 3400);
+    return sticker;
+  }
+  const celebrations = () => ({ parties, stickers: won.slice() }); // for tests
+
+  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations };
 })(typeof window !== "undefined" ? window : undefined);

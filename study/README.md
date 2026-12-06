@@ -1,7 +1,7 @@
 # Amuse Study
 
 Free, tap-only chat lessons for curious kids (about 8 to 13), told as stories: how AI works with Idly,
-and coding with Dosa and Botty the robot. No sign-up, no ads, nothing about a child is stored.
+and coding with Dosai and Botty the robot. No sign-up, no ads, nothing about a child is stored.
 
 Live: https://kids.amuse.chat/study/
 

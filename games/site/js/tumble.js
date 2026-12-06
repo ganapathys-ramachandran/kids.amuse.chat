@@ -68,11 +68,13 @@
   }
 
   function after() {
+    if (state.last >= 2) root.GamesUI.celebrate({ small: true });
     if (state.last > 0) say(line, state.last >= 2 ? `${state.last} rows at once! 🎉 Super stacking!` : "A row cleared! ✨");
     if (state.over) {
       stop();
       const isBest = state.score > best;
       best = Math.max(best, state.score);
+      if (isBest && state.score > 0) root.GamesUI.celebrate();
       say(line, `The tiffin box is full! Score ${state.score}, rows ${state.lines}.${isBest ? " Your best this visit! 🏆" : ""} Play again?`);
       go.textContent = "▶ Play again";
     }

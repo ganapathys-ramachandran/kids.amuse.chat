@@ -81,10 +81,10 @@
 
   /* ---------- Conversation ---------- */
 
-  test("Dosa starts the story and offers the start replies", async () => {
+  test("Dosai starts the story and offers the start replies", async () => {
     await fresh();
     eq($$("#log .msg.bot").length, FLOW[START].say.length, "greeting messages");
-    eq($("#log .msg.bot").dataset.who, "dosa", "Dosa speaks first");
+    eq($("#log .msg.bot").dataset.who, "dosa", "Dosai speaks first");
     eq(labels(), FLOW[START].replies.map((r) => r.label));
   });
 

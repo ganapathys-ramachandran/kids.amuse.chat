@@ -30,6 +30,7 @@
         const stars = G.mazeStars(info && info.steps, info && info.best);
         best[level - 1] = Math.max(best[level - 1] || 0, stars);
         showTally();
+        root.GamesUI.celebrate();
         say(result, stars === 3 ? `${starsText(3)} Perfect! The fewest steps possible.` : `${starsText(stars)} Solved! Can you do it in ${info.best}?`);
         next.hidden = false;
       },

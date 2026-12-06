@@ -20,7 +20,7 @@
    "role": "your guide"
   },
   "dosa": {
-   "name": "Dosa",
+   "name": "Dosai",
    "role": "the word unroller"
   },
   "poori": {
@@ -28,7 +28,7 @@
    "role": "the puffer-upper"
   },
   "vada": {
-   "name": "Vada",
+   "name": "Vadai",
    "role": "the safety detective"
   },
   "pongal": {
@@ -636,7 +636,7 @@
     "Here's my tiffin gang! 🍽️",
     {
      "who": "dosa",
-     "text": "Hi, I'm **Dosa**! I'm long and thin, and I unroll one bit at a time. Just like chatbots write!"
+     "text": "Hi, I'm **Dosai**! I'm long and thin, and I unroll one bit at a time. Just like chatbots write!"
     },
     {
      "who": "poori",
@@ -644,7 +644,7 @@
     },
     {
      "who": "vada",
-     "text": "**Vada** here. 🕵️ I've got a hole in the middle, so I'm great at spotting what's missing. I keep you safe."
+     "text": "**Vadai** here. 🕵️ I've got a hole in the middle, so I'm great at spotting what's missing. I keep you safe."
     },
     {
      "who": "pongal",
@@ -657,7 +657,7 @@
      "to": "teach"
     },
     {
-     "label": "Play with Dosa",
+     "label": "Play with Dosai",
      "to": "words"
     },
     {
@@ -665,7 +665,7 @@
      "to": "poori"
     },
     {
-     "label": "Detective Vada",
+     "label": "Detective Vadai",
      "to": "safety"
     },
     {
@@ -977,7 +977,7 @@
      "to": "teach"
     },
     {
-     "label": "Dosa's word game",
+     "label": "Dosai's word game",
      "to": "words"
     },
     {
@@ -1292,7 +1292,7 @@
    "say": [
     {
      "who": "idly",
-     "text": "That's Dosa's favourite topic. Over to you, Dosa! 🥞"
+     "text": "That's Dosai's favourite topic. Over to you, Dosai! 🥞"
     },
     "Thanks, Idly! Here's a secret: chatbots write **one word at a time**. For each word, they guess what's most likely to come next.",
     "My little cousin bot has only read one tiny storybook. Build a sentence with him!",
@@ -1343,9 +1343,9 @@
    "say": [
     {
      "who": "idly",
-     "text": "This is a job for Detective Vada! 🕵️"
+     "text": "This is a job for Detective Vadai! 🕵️"
     },
-    "**Vada** here. AI can be a great helper. Here are my five rules for staying safe and in charge:",
+    "**Vadai** here. AI can be a great helper. Here are my five rules for staying safe and in charge:",
     {
      "list": [
       "🔒 **Keep secrets secret.** Never type your full name, address, school, passwords or photos into an AI.",
@@ -1431,7 +1431,7 @@
     "Exactly! ✅ Keep secrets secret.",
     {
      "who": "vada",
-     "text": "Detective Vada approves! 🕵️ If anything asks for personal info, tell a grown-up."
+     "text": "Detective Vadai approves! 🕵️ If anything asks for personal info, tell a grown-up."
     }
    ],
    "replies": [
@@ -1749,7 +1749,7 @@
   "l2tokens": {
    "who": "dosa",
    "say": [
-    "Dosa again! 🥞 In Chapter 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.",
+    "Dosai again! 🥞 In Chapter 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.",
     "A token is a chunk of text. Common words are one token. Long or rare words get chopped into pieces, a bit like this:",
     {
      "list": [
@@ -3030,7 +3030,7 @@
   "l5q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! 🥞 Pancakes are Dosa's cousins. It's a **deepfake**."
+    "Not quite! 🥞 Pancakes are Dosai's cousins. It's a **deepfake**."
    ],
    "replies": [
     {
@@ -3391,7 +3391,7 @@
    "say": [
     "Correct! ✅ Training sets them, with billions of tiny nudges.",
     "You finished **Chapter 6**! 🏅",
-    "*Next morning, Vada burst in: \"Idly! Something strange is going on with the data!\"* 🔍 To be continued…"
+    "*Next morning, Vadai burst in: \"Idly! Something strange is going on with the data!\"* 🔍 To be continued…"
    ],
    "replies": [
     {
@@ -3413,7 +3413,7 @@
    "say": [
     "Not quite! There are **billions**. Training sets them with tiny nudges.",
     "You finished **Chapter 6**! 🏅",
-    "*Next morning, Vada burst in: \"Idly! Something strange is going on with the data!\"* 🔍 To be continued…"
+    "*Next morning, Vadai burst in: \"Idly! Something strange is going on with the data!\"* 🔍 To be continued…"
    ],
    "replies": [
     {
@@ -3434,7 +3434,7 @@
    "who": "vada",
    "say": [
     "📖 **Chapter 7: The data mystery**",
-    "*Vada pinned clues to the wall with string, like a real detective.* 🧵 \"Something fishy is hiding in the data…\"",
+    "*Vadai pinned clues to the wall with string, like a real detective.* 🧵 \"Something fishy is hiding in the data…\"",
     "AI is only as good as its data. Let's investigate where data comes from, and the traps hiding inside it. 🔍"
    ],
    "replies": [
@@ -3764,7 +3764,7 @@
    "say": [
     "Correct! ✅ A fair sample needs lots of different kids.",
     "You finished **Chapter 7**! 🏅",
-    "*Case closed! Then Dosa's phone buzzed: \"Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!\"* 📱 To be continued…"
+    "*Case closed! Then Dosai's phone buzzed: \"Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!\"* 📱 To be continued…"
    ],
    "replies": [
     {
@@ -3786,7 +3786,7 @@
    "say": [
     "Not quite! A fair **sample** needs lots of different kids.",
     "You finished **Chapter 7**! 🏅",
-    "*Case closed! Then Dosa's phone buzzed: \"Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!\"* 📱 To be continued…"
+    "*Case closed! Then Dosai's phone buzzed: \"Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!\"* 📱 To be continued…"
    ],
    "replies": [
     {
@@ -3807,7 +3807,7 @@
    "who": "dosa",
    "say": [
     "📖 **Chapter 8: The chatty cousin**",
-    "*Dosa's little cousin bot, {cousin}, had grown up into a big, chatty chatbot!* 📱 \"How did that happen?\" Dosa wondered.",
+    "*Dosai's little cousin bot, {cousin}, had grown up into a big, chatty chatbot!* 📱 \"How did that happen?\" Dosai wondered.",
     "You know chatbots guess tokens. But how does a token-guesser become a helpful assistant? Let's unroll it!"
    ],
    "replies": [

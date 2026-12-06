@@ -32,7 +32,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
   pages, data and the lessons-page cards are generated; game scripts are plug-ins listed per lesson.
 - `study/tests/every-lesson.test.js` checks every lesson automatically (graph, lengths in every story
   combination, speakers, widgets, questions, secrets, chapter words, counter).
-- Games corner built 2026-12-05 (15 games incl. the arcade batch: Dosa Dash, Tiffin Tumble, Snack Slice, Snakes & Ladders). Stories built 2026-12-06 (user: "audio book sort of thing starting from panchatantra"). Chess added 2026-12-06 (16 games).
+- Games corner built 2026-12-05 (15 games incl. the arcade batch: Dosai Dash, Tiffin Tumble, Snack Slice, Snakes & Ladders). Stories built 2026-12-06 (user: "audio book sort of thing starting from panchatantra"). Chess added 2026-12-06 (16 games).
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
   `test` and `secrets` checks; the owner can still push directly; no force-push or deletion).
 

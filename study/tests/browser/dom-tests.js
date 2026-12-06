@@ -344,7 +344,7 @@
   /* ---------- Friends ---------- */
 
   test("friends: one face and name tag per run, a new one whenever the speaker changes", async () => {
-    // "start": one friend speaks several times in a row. "words": Idly, then Dosa. "friends": all five.
+    // "start": one friend speaks several times in a row. "words": Idly, then Dosai. "friends": all five.
     for (const id of ["start", "words", "friends"]) {
       await goTo(id);
       const shown = latestBotMessages();

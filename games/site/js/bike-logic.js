@@ -1,4 +1,4 @@
-// Pure logic for Dosa Dash: a motorbike on a 3-lane road. Dodge cars and cones, grab coins, and in
+// Pure logic for Dosai Dash: a motorbike on a 3-lane road. Dodge cars and cones, grab coins, and in
 // maths mode ride through the gate with the right answer. No DOM, no storage. Positions are in
 // "road units": y = 0 at the top of the screen, 100 at the bottom; the bike rides at BIKE_Y.
 (function (root) {

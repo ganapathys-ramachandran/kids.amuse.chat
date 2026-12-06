@@ -10,7 +10,7 @@ words: dataset | garbage in, garbage out | correlated | cause | sample
 
 📖 **Chapter 7: The data mystery**
 
-*Vada pinned clues to the wall with string, like a real detective.* 🧵 "Something fishy is hiding in the data…"
+*Vadai pinned clues to the wall with string, like a real detective.* 🧵 "Something fishy is hiding in the data…"
 
 AI is only as good as its data. Let's investigate where data comes from, and the traps hiding inside it. 🔍
 
@@ -163,7 +163,7 @@ Correct! ✅ A fair sample needs lots of different kids.
 
 You finished **Chapter 7**! 🏅
 
-*Case closed! Then Dosa's phone buzzed: "Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!"* 📱 To be continued…
+*Case closed! Then Dosai's phone buzzed: "Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!"* 📱 To be continued…
 
 → [Go to Chapter 8 ▶](#level8)
 → [All chapters](#levels)
@@ -175,7 +175,7 @@ Not quite! A fair **sample** needs lots of different kids.
 
 You finished **Chapter 7**! 🏅
 
-*Case closed! Then Dosa's phone buzzed: "Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!"* 📱 To be continued…
+*Case closed! Then Dosai's phone buzzed: "Hi cousin! It's {cousin}. Guess what? I'm a chatbot now!"* 📱 To be continued…
 
 → [Go to Chapter 8 ▶](#level8)
 → [All chapters](#levels)

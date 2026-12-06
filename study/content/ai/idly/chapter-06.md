@@ -152,7 +152,7 @@ Correct! ✅ Training sets them, with billions of tiny nudges.
 
 You finished **Chapter 6**! 🏅
 
-*Next morning, Vada burst in: "Idly! Something strange is going on with the data!"* 🔍 To be continued…
+*Next morning, Vadai burst in: "Idly! Something strange is going on with the data!"* 🔍 To be continued…
 
 → [Go to Chapter 7 ▶](#level7)
 → [All chapters](#levels)
@@ -164,7 +164,7 @@ Not quite! There are **billions**. Training sets them with tiny nudges.
 
 You finished **Chapter 6**! 🏅
 
-*Next morning, Vada burst in: "Idly! Something strange is going on with the data!"* 🔍 To be continued…
+*Next morning, Vadai burst in: "Idly! Something strange is going on with the data!"* 🔍 To be continued…
 
 → [Go to Chapter 7 ▶](#level7)
 → [All chapters](#levels)

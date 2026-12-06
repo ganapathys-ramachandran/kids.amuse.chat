@@ -1,4 +1,4 @@
-// Spot the AI: read a picture description, guess "real photo" or "AI-made", then hear Vada's clue.
+// Spot the AI: read a picture description, guess "real photo" or "AI-made", then hear Vadai's clue.
 // The rounds are data, written in games/content/data/spot-the-ai.md.
 (function (root) {
   "use strict";
@@ -41,6 +41,7 @@
   }
 
   function finish() {
+    if (score * 2 >= rounds.length) root.GamesUI.celebrate();
     const msg = score === rounds.length ? "Detective of the year! 🏆" : score >= rounds.length - 2 ? "Super sleuthing! 🕵️" : "Good try! The clues get easier with practice.";
     count.textContent = `Done: ${score} of ${rounds.length} right. ${msg}`;
     again.hidden = false;

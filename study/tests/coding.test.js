@@ -144,7 +144,7 @@ function distances(from) {
   return dist;
 }
 
-test("Dosa greets first, and the gang is the same as in the AI lesson", () => {
+test("Dosai greets first, and the gang is the same as in the AI lesson", () => {
   assert.equal(speakerOf(FLOW[START].say[0], FLOW[START]), "dosa");
   assert.deepEqual(CHARACTERS, AI.CHARACTERS);
   assert.equal(KOFI_URL, AI.KOFI_URL);

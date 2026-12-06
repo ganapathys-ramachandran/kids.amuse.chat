@@ -70,6 +70,7 @@
     if (placed.length === target.length) {
       sent += 1;
       tally.textContent = `Trains sent: ${sent}`;
+      root.GamesUI.celebrate();
       say(line, mode === "order" ? "Choo choo! 🚂💨 All in order!" : `Choo choo! 🚂💨 You spelled ${target.join("")}!`);
       train.classList.add("leaving");
       next.hidden = false;

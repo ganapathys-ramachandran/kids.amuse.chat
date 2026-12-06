@@ -90,6 +90,7 @@
     go.textContent = "▶ Play again";
     const stars = starsText(S.stars(state));
     const why = state.last === "hearts" ? "Out of hearts!" : "Time's up!";
+    if (S.stars(state) > 0) root.GamesUI.celebrate();
     say(line, `${why} ${stars} ${state.right} right, ${state.wrong} wrong, ${state.missed} got away.`);
   }
 

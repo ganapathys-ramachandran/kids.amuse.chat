@@ -8,7 +8,7 @@ That covers:
 
 - **Study** (`study/`): the lessons, stories and conversations in `study/content/`, including
   "Idly's Big Brain Adventure" and "Botty's Big Day"; the characters, their names and their look
-  (Idly, Dosa, Poori, Vada, Pongal and Botty); the quizzes, puzzles' wording and the page text.
+  (Idly, Dosai, Poori, Vadai, Pongal and Botty); the quizzes, puzzles' wording and the page text.
 - **Games** (`games/`): the games' text, the Spot the AI rounds, and their design.
 - **Stories** (`stories/`): our retellings of old tales (such as the Panchatantra) and their page pictures. The
   original tales are ancient and belong to everyone; these particular words are ours, shared under CC BY 4.0.

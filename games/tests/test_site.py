@@ -169,6 +169,18 @@ class GamesSiteTests(unittest.TestCase):
             self.assertEqual(page.html.count('<p class="visits" hidden>'), 1, f"{rel}: hidden until the total arrives")
             self.assertIn("js/shared/visits.js", [s.get("src", "").replace("../", "") for s in page.all("script")], rel)
 
+    def test_every_game_you_can_win_celebrates(self):
+        js = SITE / "js"
+        self.assertIn("function celebrate(", (js / "games-ui.js").read_text(encoding="utf-8"))
+        for rel in PAGES:
+            if rel in ("index.html", "rangoli/index.html"):  # the index, and the rangoli maker (nothing to win)
+                continue
+            own = [s["src"].split("/")[-1] for s in self.pages[rel].all("script")]
+            game = [f for f in own if f not in ("games-logic.js", "games-ui.js", "visits.js")
+                    and not f.endswith("-logic.js") and not f.startswith("data-")]
+            self.assertTrue(any("GamesUI.celebrate(" in (js / f).read_text(encoding="utf-8") for f in game if (js / f).exists()),
+                            f"{rel}: celebrate a win")
+
     def test_hidden_really_hides(self):
         self.assertIn("[hidden] { display: none !important; }", (SITE / "styles.css").read_text(encoding="utf-8"))
 

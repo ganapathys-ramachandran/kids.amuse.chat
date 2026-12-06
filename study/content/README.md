@@ -34,7 +34,7 @@ A scene is one step of the chat: some messages, then the buttons a child can tap
 
 Coders have a trick for choices. It's called **if**. 🤔
 
-@vada: Detective Vada here. Clue: it's raining! 🕵️
+@vada: Detective Vadai here. Clue: it's raining! 🕵️
 
 - 🚦 If the light is green, go. Else, wait.
 - 🎮 If you press jump, the character jumps.

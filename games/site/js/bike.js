@@ -1,4 +1,4 @@
-// Dosa Dash: ride a motorbike down a 3-lane road. Dodge cars and cones, grab coins; in maths mode ride
+// Dosai Dash: ride a motorbike down a 3-lane road. Dodge cars and cones, grab coins; in maths mode ride
 // through the gate with the right answer. Steer with ⬅️ ➡️, the arrow keys, or tap either side of the
 // road. Drawn on a canvas; nothing is saved (the best score lasts only while the page is open).
 (function (root) {
@@ -218,13 +218,17 @@
   function react() {
     const s = state;
     if (s.last === "crash") say(line, `Bump! 💥 ${s.lives} heart${s.lives === 1 ? "" : "s"} left.`);
-    else if (s.last === "right") say(line, `✅ ${s.gate.q.text} = ${s.gate.q.answer}! +10`);
+    else if (s.last === "right") {
+      root.GamesUI.celebrate({ small: true });
+      say(line, `✅ ${s.gate.q.text} = ${s.gate.q.answer}! +10`);
+    }
     else if (s.last === "wrong") say(line, `Oops, ${s.gate.q.text} = ${s.gate.q.answer}. Next gate!`);
     else if (s.last === "over") {
       stop();
       const sc = B.score(s);
       const isBest = sc > best;
       best = Math.max(best, sc);
+      if (isBest && sc > 0) root.GamesUI.celebrate();
       say(line, `🏁 Race over! Score ${sc}${isBest ? " (your best this visit!)" : `. Best this visit: ${best}`}. Ride again?`);
       go.textContent = "▶ Ride again";
     }

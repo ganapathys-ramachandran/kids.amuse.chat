@@ -84,7 +84,7 @@ But AI isn't magic, and it isn't alive. It's only as good as the examples it lea
 Yay, games! 🎮 Pick one.
 
 → [Teach the robot](#teach)
-→ [Dosa's word game](#words)
+→ [Dosai's word game](#words)
 → [Fair or unfair?](#bias)
 → [Draw for Idly](#pixels)
 → [Spot the fake!](#fake1)
@@ -244,7 +244,7 @@ Now try teaching me something silly, like "the fish is a cat". Watch my guesses 
 
 ## words @dosa
 
-@idly: That's Dosa's favourite topic. Over to you, Dosa! 🥞
+@idly: That's Dosai's favourite topic. Over to you, Dosai! 🥞
 
 Thanks, Idly! Here's a secret: chatbots write **one word at a time**. For each word, they guess what's most likely to come next.
 
@@ -272,9 +272,9 @@ So always double-check what AI says, with a book or a grown-up.
 
 ## safety @vada
 
-@idly: This is a job for Detective Vada! 🕵️
+@idly: This is a job for Detective Vadai! 🕵️
 
-**Vada** here. AI can be a great helper. Here are my five rules for staying safe and in charge:
+**Vadai** here. AI can be a great helper. Here are my five rules for staying safe and in charge:
 
 - 🔒 **Keep secrets secret.** Never type your full name, address, school, passwords or photos into an AI.
 - 🤔 **Double-check facts.** AI can sound sure and still be wrong.
@@ -319,7 +319,7 @@ Question 2 of 3: A chatbot asks for your home address. **Should you tell it?**
 
 Exactly! ✅ Keep secrets secret.
 
-@vada: Detective Vada approves! 🕵️ If anything asks for personal info, tell a grown-up.
+@vada: Detective Vadai approves! 🕵️ If anything asks for personal info, tell a grown-up.
 
 → [Last question](#quiz3)
 

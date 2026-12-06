@@ -47,6 +47,7 @@
       draw();
     } else if (event === "done") {
       const pairs = state.deck.length / 2;
+      root.GamesUI.celebrate();
       say(line, `${starsText(G.memoryStars(state.moves, pairs))} All ${pairs} pairs in ${state.moves} moves!`);
       again.hidden = false;
     }

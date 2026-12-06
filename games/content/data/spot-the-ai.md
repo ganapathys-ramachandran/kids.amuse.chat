@@ -4,7 +4,7 @@ name: spot-the-ai
 
 # Spot the AI: picture descriptions
 
-Each round describes a picture. Kids decide: a real photo, or made by AI? Then Vada shares the clue.
+Each round describes a picture. Kids decide: a real photo, or made by AI? Then Vadai shares the clue.
 `answer` is `real` or `ai`. Keep each `picture` under 180 characters and each `clue` under 160.
 Every play picks 8 rounds (half real, half AI-made) in a random order.
 

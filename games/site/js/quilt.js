@@ -109,6 +109,7 @@
 
   function check() {
     if (Q.isSolved(puzzle, patches)) {
+      root.GamesUI.celebrate();
       say(line, `${starsText(Q.stars(hints))} Paati's quilt is finished! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
       hint.disabled = true;
       anchor = -1;

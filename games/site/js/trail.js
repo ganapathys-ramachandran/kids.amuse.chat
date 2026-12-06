@@ -87,6 +87,7 @@
   function check() {
     const total = puzzle.size * puzzle.size;
     if (T.isSolved(puzzle, path)) {
+      root.GamesUI.celebrate();
       say(line, `${starsText(T.stars(hints))} The snail visited every square! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
       hint.disabled = true;
       draw();

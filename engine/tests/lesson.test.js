@@ -6,7 +6,7 @@ const { buildLesson, KOFI_URL } = require("../js/lesson.js");
 
 const demo = () => ({
   lesson: "demo", start: "start", narrator: "dosa", countBase: "/study/demo", graduated: "end",
-  widgets: ["robot"], characters: { dosa: { name: "Dosa", role: "narrator" } }, story: null,
+  widgets: ["robot"], characters: { dosa: { name: "Dosai", role: "narrator" } }, story: null,
   chapters: [
     { n: 2, title: "Two", hub: "b", ends: ["end"], solved: [], secrets: [], words: [], scenes: ["b", "end"] },
     { n: 1, title: "One", hub: "a", ends: ["b"], solved: ["puzzle", "a"], secrets: ["s"], words: ["x"], scenes: ["a", "puzzle", "s"] },
@@ -45,7 +45,7 @@ test("the flow is a copy: changing it can't change the loaded content", () => {
   F.FLOW.start.say.push("hacked");
   F.CHARACTERS.dosa.name = "X";
   assert.deepEqual(content.scenes.start.say, ["hi"]);
-  assert.equal(content.characters.dosa.name, "Dosa");
+  assert.equal(content.characters.dosa.name, "Dosai");
 });
 
 test("missing content fails loudly instead of showing an empty chat", () => {

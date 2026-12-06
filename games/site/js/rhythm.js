@@ -65,6 +65,7 @@
     } else if (r === "done") {
       best = Math.max(best, level);
       phase = "ready";
+      root.GamesUI.celebrate({ small: true });
       say(line, `🎉 Perfect copy! Now ${G.beatsFor(level + 1)} beats…`);
       level += 1;
       pattern = G.rhythmPattern(level, rand);
