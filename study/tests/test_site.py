@@ -1,4 +1,4 @@
-"""Static checks for study.amuse.chat. Stdlib only: python3 -m unittest discover tests
+"""Static checks for kids.amuse.chat/study. Stdlib only: python3 -m unittest discover tests
 
 The site is a lessons page (site/index.html, whose only script is the visit total) plus one folder per lesson.
 Lesson 1 is the AI chat (site/ai/index.html). Groups:
@@ -17,8 +17,9 @@ from urllib.parse import parse_qsl, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
+REPO = ROOT.parent  # the kids.amuse.chat repo: licenses, contributing and the home page live here
 KOFI = "https://ko-fi.com/ganapathy"
-DOMAIN = "study.amuse.chat"
+DOMAIN = "kids.amuse.chat"  # this part is published at https://kids.amuse.chat/study/
 COUNTER_HOST = "amusechat.goatcounter.com"
 # Every page and the fixed path its counter pixel reports. Add new lessons here.
 PAGES = {"index.html": "/study", "ai/index.html": "/study/ai", "coding/index.html": "/study/coding"}
@@ -29,9 +30,9 @@ TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
 LEVEL_COUNT_BASE = f"https://{COUNTER_HOST}/count"
 AUTHOR = "Ganapathy Subramanian Ramachandran"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
-MIT_URL = "https://github.com/ganapathys-ramachandran/study.amuse.chat/blob/main/LICENSE"
-REPO_URL = "https://github.com/ganapathys-ramachandran/study.amuse.chat"
-CONTRIBUTORS_URL = "https://github.com/ganapathys-ramachandran/study.amuse.chat/blob/main/CONTRIBUTORS.md"
+MIT_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/LICENSE"
+REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
+CONTRIBUTORS_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/CONTRIBUTORS.md"
 ALLOWED_EXTERNAL = {KOFI, TOTAL_URL, LEVEL_COUNT_BASE, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL} | COUNTER_URLS
 # The one file allowed to count level opens (an image request, like the pixel, with fixed paths).
 COUNTER_JS = "counter.js"
@@ -148,7 +149,9 @@ class SiteTests(unittest.TestCase):
         self.page = parse_page()
 
     def test_cname_is_the_domain(self):
-        self.assertEqual(read(SITE / "CNAME").strip(), DOMAIN)
+        # One domain for the whole repo, set on the home page; this folder is served under it.
+        self.assertEqual(read(REPO / "home" / "CNAME").strip(), DOMAIN)
+        self.assertFalse((SITE / "CNAME").exists(), "only the home page sets the domain")
 
     def test_ids_used_by_scripts_exist(self):
         for needed in ("log", "replies", "start-over"):
@@ -405,14 +408,14 @@ class LicenseTests(unittest.TestCase):
     """Code is MIT; lessons, stories and characters are CC BY 4.0, so anyone reusing them must credit the author."""
 
     def test_license_files_name_the_author(self):
-        mit = read(ROOT / "LICENSE")
+        mit = read(REPO / "LICENSE")
         self.assertTrue(mit.startswith("MIT License"))
         self.assertIn(f"Copyright (c) 2026 {AUTHOR}", mit)
-        content = read(ROOT / "LICENSE-CONTENT.md")
+        content = read(REPO / "LICENSE-CONTENT.md")
         self.assertIn(CC_BY, content)
         self.assertIn(AUTHOR, content)
         self.assertIn("give credit", content)
-        readme = read(ROOT / "README.md")
+        readme = read(REPO / "README.md")
         self.assertIn("(LICENSE)", readme)
         self.assertIn("(LICENSE-CONTENT.md)", readme)
 
@@ -436,15 +439,15 @@ class LicenseTests(unittest.TestCase):
         self.assertIn(f'href="{CONTRIBUTORS_URL}"', line, "says contributors are thanked")
 
     def test_contributing_files_exist_and_link_up(self):
-        contributors = read(ROOT / "CONTRIBUTORS.md")
+        contributors = read(REPO / "CONTRIBUTORS.md")
         self.assertIn(AUTHOR, contributors)
         self.assertIn("Add yourself below", contributors)
-        contributing = read(ROOT / "CONTRIBUTING.md")
+        contributing = read(REPO / "CONTRIBUTING.md")
         for needed in ("CONTRIBUTORS.md", "python3 -m unittest discover tests", "node --test tests/", "(LICENSE)", "(LICENSE-CONTENT.md)"):
             self.assertIn(needed, contributing)
-        template = read(ROOT / ".github" / "pull_request_template.md")
+        template = read(REPO / ".github" / "pull_request_template.md")
         self.assertIn("I added myself to `CONTRIBUTORS.md`", template)
-        self.assertIn("[CONTRIBUTING.md](CONTRIBUTING.md)", read(ROOT / "README.md"))
+        self.assertIn("[CONTRIBUTING.md](CONTRIBUTING.md)", read(REPO / "README.md"))
 
 
 if __name__ == "__main__":

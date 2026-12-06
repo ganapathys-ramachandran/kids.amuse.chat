@@ -1,4 +1,4 @@
-# music.amuse.chat: a little instrument in the browser
+# kids.amuse.chat/music: a little instrument in the browser
 
 Part of the Amuse family of playful learning sites for kids (about 8 to 13), next to
 `study.amuse.chat`. A piano/synth keyboard, four drum pads with volume faders, four sound knobs and
@@ -138,11 +138,12 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   Tests (`LicenseTests`) keep these in place.
 
 ## Hosting
-- GitHub Pages via `.github/workflows/pages.yml` (all tests, then publishes `site/`). `site/CNAME`.
-- Repo: `ganapathys-ramachandran/music.amuse.chat` (public). Commit with the GitHub no-reply email.
-- DNS: `amuse.chat` is a Route 53 hosted zone (`Z008145038PYZ8CH2EH8V`) in the user's AWS account.
-  `music` should be a CNAME to `ganapathys-ramachandran.github.io`. Change DNS only after the user
-  approves the exact record.
+- Part of the **kids.amuse.chat** monorepo (merged 2026-12-05 from `music.amuse.chat`, history kept): served at
+  https://kids.amuse.chat/music/. Read the root `CLAUDE.md` first. The root workflow runs this folder's tests,
+  then `tools/assemble_site.py` puts `music/site/` at `/music/`. Only `home/CNAME` sets the domain (no CNAME here).
+- Licenses, CONTRIBUTING, CONTRIBUTORS and the PR template live at the repo root (tests read them via `REPO`).
+- Keep links inside `site/` relative (no leading `/`), so it works under `/music/` (root tests enforce this).
+- GoatCounter paths are unchanged (`/music...`), so counts carried over from music.amuse.chat.
 
 ## Preview
 - `music-amuse` in `ai-lab/.claude/launch.json` (port 8020).

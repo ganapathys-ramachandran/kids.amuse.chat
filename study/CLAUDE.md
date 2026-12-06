@@ -1,4 +1,4 @@
-# study.amuse.chat: learn AI by chatting with Idly
+# kids.amuse.chat/study: learn AI by chatting with Idly
 
 Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
@@ -138,10 +138,12 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   Tests (`LicenseTests`) keep these in place.
 
 ## Hosting
-- GitHub Pages via `.github/workflows/pages.yml` (all tests, then publishes `site/`). `site/CNAME`.
-- DNS: `amuse.chat` is a Route 53 hosted zone (`Z008145038PYZ8CH2EH8V`) in the user's AWS account.
-  `study` should be a CNAME to `ganapathys-ramachandran.github.io`. Change DNS only after the user
-  approves the exact record.
+- Part of the **kids.amuse.chat** monorepo (merged 2026-12-05 from `study.amuse.chat`, history kept): served at
+  https://kids.amuse.chat/study/. Read the root `CLAUDE.md` first. The root workflow runs this folder's tests,
+  then `tools/assemble_site.py` puts `study/site/` at `/study/`. Only `home/CNAME` sets the domain (no CNAME here).
+- Licenses, CONTRIBUTING, CONTRIBUTORS and the PR template live at the repo root (tests read them via `REPO`).
+- Keep links inside `site/` relative (no leading `/`), so it works under `/study/` (root tests enforce this).
+- GoatCounter paths are unchanged (`/study...`), so counts carried over from study.amuse.chat.
 
 ## Preview
 - `study-amuse` in `ai-lab/.claude/launch.json` (port 8010).

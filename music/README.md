@@ -6,17 +6,8 @@ C D E or Sa Ri Ga). A **Standard** layout keeps it simple; **Advanced** adds mor
 length and a 16-step beat maker. Every sound is made with the Web Audio API. Nothing is recorded,
 stored or sent.
 
-Live: https://music.amuse.chat
+Live: https://kids.amuse.chat/music/
 
-## Contributing
-
-Ideas and fixes are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Everyone who helps is thanked in
-[CONTRIBUTORS.md](CONTRIBUTORS.md).
-
-## License
-
-- **Code:** [MIT](LICENSE).
-- **Page text and design:** [CC BY 4.0](LICENSE-CONTENT.md). You're welcome to reuse them, with credit and a
-  link back.
-
-Copyright (c) 2026 Ganapathy Subramanian Ramachandran.
+Part of [Amuse for kids](../README.md): see the root [CONTRIBUTING.md](../CONTRIBUTING.md),
+[CONTRIBUTORS.md](../CONTRIBUTORS.md) and licenses ([MIT](../LICENSE) code,
+[CC BY 4.0](../LICENSE-CONTENT.md) content).
