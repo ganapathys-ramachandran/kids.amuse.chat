@@ -1,0 +1,107 @@
+// Letter snake: steer with the arrows to eat the letters of a word, in order. Wrong letters hop away.
+// Words come from games/content/data/abc-words.md. Arrow keys work too; no typing.
+(function (root) {
+  "use strict";
+  const N = root.SnakeLogic;
+  const { el, rand, say } = root.GamesUI;
+  const WORDS = ((root.AmuseData && root.AmuseData["abc-words"]) || []).filter((r) => /^[A-Z]{3,5}$/.test(r.word));
+  const ARROWS = { up: "⬆️", left: "⬅️", right: "➡️", down: "⬇️" };
+
+  const stage = document.getElementById("game");
+  const target = el("p", { className: "snake-word", "aria-live": "polite" });
+  const board = el("div", { className: "snake-board", role: "img" });
+  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const go = el("button", { type: "button", className: "btn", textContent: "▶ Start" });
+  const pads = Object.keys(ARROWS).map((d) => {
+    const b = el("button", { type: "button", className: `btn small dpad dpad-${d}`, textContent: ARROWS[d], "aria-label": `Turn ${d}` });
+    b.addEventListener("click", () => steer(d));
+    return b;
+  });
+  const cells = [];
+  for (let i = 0; i < N.SIZE * N.SIZE; i++) {
+    const c = el("span", { className: "sc" });
+    cells.push(c);
+    board.append(c);
+  }
+  let state = null;
+  let row = null;
+  let timer = 0;
+  let words = 0;
+  let speed = 520;
+
+  function draw() {
+    const at = (x, y) => cells[y * N.SIZE + x];
+    for (const c of cells) {
+      c.className = "sc";
+      c.textContent = "";
+    }
+    for (const l of state.letters) {
+      const c = at(...l.at);
+      c.classList.add("food");
+      c.textContent = l.letter;
+    }
+    state.body.forEach(([x, y], i) => {
+      const c = at(x, y);
+      c.className = "sc snake" + (i === 0 ? " head" : "");
+      c.textContent = i === 0 ? "🐍" : "";
+    });
+    const word = state.word.split("").map((ch, i) => (i < state.got ? ch : "_")).join(" ");
+    target.textContent = `${row.picture} ${state.word} → ${word}`;
+    board.setAttribute("aria-label", `Snake game. Next letter needed: ${state.word[state.got] || "none"}.`);
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = 0;
+    go.disabled = false;
+  }
+
+  function tick() {
+    state = N.step(state, rand);
+    draw();
+    if (state.last === "letter") line.textContent = `Yum, ${state.word[state.got - 1]}! Now find ${state.word[state.got]}.`;
+    else if (state.last === "wrong") say(line, `Oops, wrong letter! We need ${state.word[state.got]}. It hopped away. 🐸`);
+    else if (state.last === "won") {
+      stop();
+      words += 1;
+      speed = Math.max(300, speed - 40);
+      say(line, `🎉 You spelled ${state.word}! Words: ${words}. Ready for the next one?`);
+      go.textContent = "▶ Next word";
+    } else if (!state.alive) {
+      stop();
+      say(line, state.last === "wall" ? "Bonk! 🧱 The snake hit the wall. Try again!" : "Ouch! The snake bumped into its own tail. Try again!");
+      go.textContent = "▶ Try again";
+    }
+  }
+
+  function newRound(sameWord) {
+    if (!sameWord || !row) row = WORDS[Math.floor(rand() * WORDS.length)];
+    state = N.newSnake(row.word, rand);
+    draw();
+  }
+
+  function start() {
+    if (timer) return;
+    if (!state || state.won || !state.alive) newRound(state && !state.alive && !state.won);
+    go.disabled = true;
+    line.textContent = `Eat the letters of ${row.picture} in order. First: ${state.word[0]}!`;
+    timer = setInterval(tick, speed);
+  }
+
+  function steer(d) {
+    if (state) state = N.turn(state, d);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const d = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" }[e.key];
+    if (d && timer) {
+      e.preventDefault();
+      steer(d);
+    }
+  });
+  go.addEventListener("click", start);
+  newRound(false);
+  line.textContent = "Press ▶ Start, then steer with the arrows. Eat the letters in order!";
+  stage.replaceChildren(target, board, el("div", { className: "dpad-grid" }, ...pads), el("div", { className: "row-buttons" }, go), line);
+  root.SnakeGame = { state: () => state, tick, stop, steer, running: () => !!timer, words: () => words }; // read-only hooks for tests
+})(typeof window !== "undefined" ? window : undefined);

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Sudoku · Amuse Games</title>
+  <meta name="description" content="Sudoku for every age: 4 by 4, 6 by 6 and 9 by 9, with hints. Tap a square, then a number. Free for curious kids, no sign-up.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='58' rx='44' ry='30' fill='%23fff7e6' stroke='%23e0a43a' stroke-width='6'/%3E%3Ccircle cx='36' cy='54' r='5' fill='%23333'/%3E%3Ccircle cx='64' cy='54' r='5' fill='%23333'/%3E%3C/svg%3E">
+  <meta name="author" content="Ganapathy Subramanian Ramachandran">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../js/games-logic.js" defer></script>
+  <script src="../js/games-ui.js" defer></script>
+  <script src="../js/sudoku-logic.js" defer></script>
+  <script src="../js/sudoku.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><span class="logo" aria-hidden="true">🎮</span> <span>Amuse <small><span>Sudoku</span></small></span></a>
+      <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Ko-fi</a>
+    </div>
+  </header>
+
+  <main class="wrap game-page" id="main">
+    <h1>🔢 Sudoku</h1>
+    <section id="game" class="widget game" aria-live="polite"></section>
+    <noscript><p class="noscript">This game needs JavaScript turned on. Ask a grown-up to help!</p></noscript>
+    <p class="back"><a href="../">← All games</a></p>
+    <p class="small-print">Scores aren't saved. Nothing about you is stored or sent.</p>
+  </main>
+
+  <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the
+       visitor is put in the URL, and no referrer is sent. Only a total is kept. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p=/games/sudoku" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>

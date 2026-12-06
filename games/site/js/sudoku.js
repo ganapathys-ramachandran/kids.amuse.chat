@@ -1,0 +1,119 @@
+// Sudoku: 4x4 (ages 5-7), 6x6 (8-10) and 9x9 (11-13). Tap a square, then a number. No typing.
+(function (root) {
+  "use strict";
+  const S = root.SudokuLogic;
+  const { el, rand, starsText, say } = root.GamesUI;
+  const LABELS = { 4: "4×4 · ages 5–7", 6: "6×6 · ages 8–10", 9: "9×9 · ages 11–13" };
+
+  const stage = document.getElementById("game");
+  const sizes = {};
+  for (const n of S.SIZES) {
+    const b = el("button", { type: "button", className: "btn ghost small", textContent: LABELS[n] });
+    b.addEventListener("click", () => start(n));
+    sizes[n] = b;
+  }
+  const board = el("div", { className: "sudoku", role: "group", "aria-label": "Sudoku grid" });
+  const pad = el("div", { className: "numpad", role: "group", "aria-label": "Numbers" });
+  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
+  const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "New puzzle 🔄" });
+  let game = null;
+  let grid = [];
+  let selected = -1;
+  let hints = 0;
+  let cells = [];
+
+  function start(size) {
+    game = S.makePuzzle(size, rand);
+    grid = game.puzzle.slice();
+    selected = -1;
+    hints = 0;
+    for (const n of S.SIZES) {
+      sizes[n].className = "btn small" + (n === size ? "" : " ghost");
+      sizes[n].setAttribute("aria-pressed", String(n === size));
+    }
+    board.className = `sudoku size-${size}`;
+    const [bh, bw] = S.BOX[size];
+    cells = grid.map((_, i) => {
+      const r = Math.floor(i / size);
+      const c = i % size;
+      const given = game.puzzle[i] !== 0;
+      const b = el("button", { type: "button", className: "sq" + (given ? " given" : "") });
+      if ((c + 1) % bw === 0 && c + 1 < size) b.classList.add("box-right");
+      if ((r + 1) % bh === 0 && r + 1 < size) b.classList.add("box-bottom");
+      if (given) b.disabled = true;
+      else b.addEventListener("click", () => select(i));
+      return b;
+    });
+    board.replaceChildren(...cells);
+    pad.replaceChildren(...Array.from({ length: size }, (_, k) => {
+      const b = el("button", { type: "button", className: "btn small num", textContent: String(k + 1), "aria-label": `Put ${k + 1}` });
+      b.addEventListener("click", () => put(k + 1));
+      return b;
+    }), (() => {
+      const b = el("button", { type: "button", className: "btn ghost small num", textContent: "⌫", "aria-label": "Clear the square" });
+      b.addEventListener("click", () => put(0));
+      return b;
+    })());
+    line.textContent = `Fill every row, column and box with 1 to ${size}, once each. Tap a square, then a number.`;
+    hint.disabled = false;
+    draw();
+  }
+
+  function draw() {
+    const clash = new Set(S.conflicts(grid, game.size));
+    cells.forEach((b, i) => {
+      const r = Math.floor(i / game.size);
+      const c = i % game.size;
+      b.textContent = grid[i] ? String(grid[i]) : "";
+      b.classList.toggle("sel", i === selected);
+      b.classList.toggle("clash", clash.has(i));
+      b.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${grid[i] || "empty"}${game.puzzle[i] ? " (given)" : ""}${clash.has(i) ? ", clashes" : ""}`);
+    });
+  }
+
+  function select(i) {
+    selected = i;
+    draw();
+  }
+
+  function put(n) {
+    if (selected < 0 || game.puzzle[selected] || S.isSolved(grid, game.size)) {
+      if (selected < 0) say(line, "Tap an empty square first. 👆");
+      return;
+    }
+    grid[selected] = n;
+    draw();
+    check();
+  }
+
+  function check() {
+    if (S.isSolved(grid, game.size)) {
+      say(line, `${starsText(S.sudokuStars(hints))} Solved! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      hint.disabled = true;
+      selected = -1;
+      draw();
+    } else if (S.conflicts(grid, game.size).length) {
+      line.textContent = "Some numbers clash (shown in red). A number can only be once in each row, column and box.";
+    } else {
+      line.textContent = `${grid.filter((x) => !x).length} squares to go.`;
+    }
+  }
+
+  hint.addEventListener("click", () => {
+    if (!game) return;
+    // Fix a clash first, else fill the selected (or first) empty square.
+    const bad = S.conflicts(grid, game.size).find((i) => !game.puzzle[i]);
+    const i = bad != null ? bad : selected >= 0 && !grid[selected] ? selected : grid.findIndex((x) => !x);
+    if (i < 0) return;
+    grid[i] = game.solution[i];
+    hints += 1;
+    selected = i;
+    draw();
+    check();
+  });
+  fresh.addEventListener("click", () => start(game ? game.size : 6));
+  stage.replaceChildren(el("div", { className: "row-buttons" }, ...S.SIZES.map((n) => sizes[n])), board, pad, el("div", { className: "row-buttons" }, hint, fresh), line);
+  start(6);
+  root.SudokuGame = { game: () => game, grid: () => grid.slice(), hints: () => hints }; // read-only hooks for tests
+})(typeof window !== "undefined" ? window : undefined);

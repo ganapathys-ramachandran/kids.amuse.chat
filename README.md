@@ -8,7 +8,7 @@ Live: https://kids.amuse.chat
 | | |
 |---|---|
 | [**Study**](https://kids.amuse.chat/study/) (`study/`) | Story lessons told as tap-only chats: how AI works with Idly, and coding with Dosa and Botty the robot. |
-| [**Games**](https://kids.amuse.chat/games/) (`games/`) | Botty's maze runs, tiffin gang memory match, spot the AI, rhythm copycat. |
+| [**Games**](https://kids.amuse.chat/games/) (`games/`) | Grouped by age: ABC train, memory match, rhythm copycat, letter snake, word puzzles, Sudoku, robot mazes, spot the AI. |
 | [**Music**](https://kids.amuse.chat/music/) (`music/`) | A little instrument: piano and synth keys, drums, sound knobs and a loop recorder. |
 | **Stories** (coming soon) | Listen-along stories, including Hindu mythology and other tales. |
 

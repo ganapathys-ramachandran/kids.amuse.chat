@@ -23,6 +23,10 @@ PAGES = {
     "memory/index.html": "/games/memory",
     "spot/index.html": "/games/spot",
     "rhythm/index.html": "/games/rhythm",
+    "abc/index.html": "/games/abc",
+    "words/index.html": "/games/words",
+    "sudoku/index.html": "/games/sudoku",
+    "snake/index.html": "/games/snake",
 }
 ALLOWED_EXTERNAL = {
     "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
@@ -63,10 +67,13 @@ class GamesSiteTests(unittest.TestCase):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))
 
-    def test_index_links_every_game(self):
+    def test_index_links_every_game_grouped_by_age(self):
         links = [a["href"] for a in self.pages["index.html"].all("a") if "corner" in a.get("class", "")]
-        self.assertEqual(links, ["maze/", "memory/", "spot/", "rhythm/"])
-        for game in links:
+        games = sorted(rel.split("/")[0] + "/" for rel in PAGES if rel != "index.html")
+        self.assertEqual(sorted(set(links)), games, "every game is on the index")
+        html = self.pages["index.html"].html
+        self.assertEqual(re.findall(r'<h2 id="age-\d+">([^<]+)</h2>', html), ["Ages 5–7", "Ages 8–10", "Ages 11–13"])
+        for game in set(links):
             self.assertIn("../", [a.get("href") for a in self.pages[f"{game}index.html"].all("a")], f"{game} links back")
 
     def test_strict_csp_and_no_inline_code(self):
