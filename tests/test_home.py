@@ -57,13 +57,11 @@ class HomeTests(unittest.TestCase):
     def test_domain(self):
         self.assertEqual((HOME / "CNAME").read_text().strip(), DOMAIN)
 
-    def test_links_to_study_and_music_and_stories_is_coming_soon(self):
+    def test_links_to_every_part(self):
         corners = [a["href"] for a in self.page.all("a") if "corner" in a.get("class", "").split()]
-        self.assertEqual(corners, ["study/", "music/", "games/"])
-        for part in ("study", "music", "games"):
+        self.assertEqual(corners, ["study/", "music/", "games/", "stories/"])
+        for part in ("study", "music", "games", "stories"):
             self.assertTrue((ROOT / part / "site" / "index.html").is_file(), part)
-        html = (HOME / "index.html").read_text(encoding="utf-8")
-        self.assertRegex(html, r'<div class="corner soon">[\s\S]*Stories[\s\S]*Coming soon')
 
     def test_only_the_visit_total_script_nothing_to_type_strict_csp(self):
         tags = {t for t, _ in self.page.tags}
@@ -81,7 +79,7 @@ class HomeTests(unittest.TestCase):
     def test_every_visits_js_is_the_shared_one(self):
         shared = (ROOT / "shared" / "js" / "visits.js").read_text(encoding="utf-8")
         for copy in (HOME / "js" / "visits.js", ROOT / "study" / "site" / "js" / "visits.js", ROOT / "music" / "site" / "js" / "visits.js",
-                     ROOT / "games" / "site" / "js" / "shared" / "visits.js"):
+                     ROOT / "games" / "site" / "js" / "shared" / "visits.js", ROOT / "stories" / "site" / "js" / "shared" / "visits.js"):
             self.assertEqual(copy.read_text(encoding="utf-8"), shared, copy)
 
     def test_one_fixed_counter_pixel_and_only_known_links(self):
@@ -108,7 +106,7 @@ class HomeTests(unittest.TestCase):
 
     def test_not_found_page_links_home(self):
         nf = Page(HOME / "404.html")
-        self.assertEqual([a["href"] for a in nf.all("a")], ["/", "/study/", "/games/", "/music/"])
+        self.assertEqual([a["href"] for a in nf.all("a")], ["/", "/study/", "/games/", "/music/", "/stories/"])
         self.assertEqual([t for t, _ in nf.tags if t == "script"], [])
 
 
@@ -119,13 +117,14 @@ class AssembleTests(unittest.TestCase):
             files = assemble_site.assemble(out)
             for needed in ("index.html", "404.html", "CNAME", "styles.css",
                            "study/index.html", "study/ai/index.html", "study/coding/index.html", "study/styles.css",
-                           "music/index.html", "music/styles.css", "games/index.html", "games/maze/index.html", "games/js/shared/coding-logic.js"):
+                           "music/index.html", "music/styles.css", "games/index.html", "games/maze/index.html", "games/js/shared/coding-logic.js",
+                           "stories/index.html", "stories/panchatantra/monkey-and-crocodile/index.html", "stories/js/reader.js"):
                 self.assertIn(needed, files)
             self.assertEqual([f for f in files if f.endswith("CNAME")], ["CNAME"])
             self.assertEqual((out / "CNAME").read_text().strip(), DOMAIN)
             self.assertFalse(any(".DS_Store" in f or "__pycache__" in f for f in files))
             # Study and Music keep only relative links between their own pages, so they work under a path.
-            for part in ("study", "music", "games"):
+            for part in ("study", "music", "games", "stories"):
                 for html in (out / part).rglob("*.html"):
                     for m in re.finditer(r'(?:href|src)="(/[^"]*)"', html.read_text(encoding="utf-8")):
                         self.fail(f"{html.relative_to(out)} uses a root-absolute link {m.group(1)}")

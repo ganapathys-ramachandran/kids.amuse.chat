@@ -10,6 +10,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 | `home/` | [kids.amuse.chat](https://kids.amuse.chat) | The home page: pick Study, Music or Stories |
 | `study/` | [kids.amuse.chat/study](https://kids.amuse.chat/study/) | Story lessons (AI, Coding). Stories are Markdown in `study/content/` |
 | `games/` | [kids.amuse.chat/games](https://kids.amuse.chat/games/) | Little games. Spot the AI rounds are Markdown in `games/content/data/` |
+| `stories/` | [kids.amuse.chat/stories](https://kids.amuse.chat/stories/) | Stories to read or hear. Each story is one Markdown file in `stories/content/stories/<book>/`: retell it in your own words (see `shelf.md`) |
 | `music/` | [kids.amuse.chat/music](https://kids.amuse.chat/music/) | A little instrument in the browser |
 
 ## Ideas
@@ -39,6 +40,7 @@ This site is for kids, so a few promises are tested and must stay true:
    python3 -m unittest discover tests                         # home page and the published site
    (cd study && python3 -m unittest discover tests && node --test tests/)
    (cd games && python3 -m unittest discover tests && node --test tests/)
+   (cd stories && python3 -m unittest discover tests && node --test tests/reader.test.js)
    (cd music && python3 -m unittest discover tests && node --test tests/)
    ```
    The browser tests need Chrome; they're skipped locally without it and always run in CI.

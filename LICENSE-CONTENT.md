@@ -10,6 +10,8 @@ That covers:
   "Idly's Big Brain Adventure" and "Botty's Big Day"; the characters, their names and their look
   (Idly, Dosa, Poori, Vada, Pongal and Botty); the quizzes, puzzles' wording and the page text.
 - **Games** (`games/`): the games' text, the Spot the AI rounds, and their design.
+- **Stories** (`stories/`): our retellings of old tales (such as the Panchatantra) and their page pictures. The
+  original tales are ancient and belong to everyone; these particular words are ours, shared under CC BY 4.0.
 - **Music** (`music/`): the page text, the tiny tips, and the design of the instrument page.
 - **Home page** (`home/`): its text and design.
 

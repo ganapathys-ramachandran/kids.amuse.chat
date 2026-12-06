@@ -71,6 +71,13 @@ jobs:
           node --test tests/logic.test.js tests/puzzles.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
+      - name: Stories
+        working-directory: stories
+        run: |
+          python -m unittest discover tests -v
+          node --test tests/reader.test.js
+        env:
+          VERBOSE_BROWSER_TESTS: "1"
       - name: Music
         working-directory: music
         run: |
