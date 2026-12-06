@@ -1,6 +1,6 @@
 # kids.amuse.chat
 
-Free, playful learning for kids (about 8 to 13): no sign-up, no ads, nothing about a child stored or
+Free, playful learning for kids (no ages shown on the site; user, 2026-12-06: "just say kids"): no sign-up, no ads, nothing about a child stored or
 sent. One repo, one GitHub Pages site, one domain. Created 2026-12-05 by merging the `study.amuse.chat`
 and `music.amuse.chat` repos (full history kept) at the user's request.
 
@@ -10,7 +10,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 | `home/` | `/` | Home page (no JS), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
-| `games/` | `/games/` | 15 games grouped by age (5-7, 8-10, 11-13); read `games/CLAUDE.md` |
+| `games/` | `/games/` | 15 games, each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Planned: listen-along stories (Hindu mythology and others), no ads. Not built yet |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
@@ -21,8 +21,9 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
   CONTRIBUTING, CONTRIBUTORS, PR template and the secrets scan (`.github/scripts/secrets_audit.py`) are at the root.
 - CI (`.github/workflows/pages.yml`): secrets scan, then root + study + music tests (incl. headless Chrome),
   then assemble and deploy. Pushing to `main` deploys.
-- Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has no scripts and
-  one counter pixel (`p=/`). GoatCounter site `amusechat`; paths `/`, `/study...`, `/music` unchanged.
+- Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has one script (`js/visits.js`, the
+  visit total) and one counter pixel (`p=/`). Every page except the two chat pages shows "👀 N visits and counting"
+  from `shared/js/visits.js` (identical copies in home, study, music and games; tests check). GoatCounter site `amusechat`; paths `/`, `/study...`, `/music` unchanged.
 
 ## Modular layout (user, 2026-12-05: "make kids.amuse.chat modular before games")
 - Engine code lives once in `engine/js/` and is copied into each part's `site/js/engine/` by

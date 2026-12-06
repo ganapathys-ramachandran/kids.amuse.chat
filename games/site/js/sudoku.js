@@ -1,9 +1,9 @@
-// Sudoku: 4x4 (ages 5-7), 6x6 (8-10) and 9x9 (11-13). Tap a square, then a number. No typing.
+// Sudoku: 4x4 (beginner), 6x6 (intermediate) and 9x9 (advanced). Tap a square, then a number. No typing.
 (function (root) {
   "use strict";
   const S = root.SudokuLogic;
   const { el, rand, starsText, say } = root.GamesUI;
-  const LABELS = { 4: "4×4 · ages 5–7", 6: "6×6 · ages 8–10", 9: "9×9 · ages 11–13" };
+  const LABELS = { 4: "4×4 · Beginner", 6: "6×6 · Intermediate", 9: "9×9 · Advanced" };
 
   const stage = document.getElementById("game");
   const sizes = {};

@@ -9,9 +9,9 @@
   const GRAVITY = 70;
   const SNACKS = Object.freeze(["🥭", "🍌", "🍊", "🍎", "🍩", "🥥", "🍉", "🧁"]);
   const LEVELS = Object.freeze({
-    easy: { max: 10, every: 1.25, label: "🐢 Easy · ages 5–7" },
-    medium: { max: 20, every: 1.0, label: "🥭 Medium · ages 8–10" },
-    hard: { max: 50, every: 0.8, label: "🚀 Hard · ages 11–13" },
+    easy: { max: 10, every: 1.25, label: "🌱 Beginner" },
+    medium: { max: 20, every: 1.0, label: "🥭 Intermediate" },
+    hard: { max: 50, every: 0.8, label: "🚀 Advanced" },
   });
   const pick = (rand, n) => Math.min(n - 1, Math.floor(rand() * n));
   const isPrime = (n) => n > 1 && [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).every((d) => n % d);

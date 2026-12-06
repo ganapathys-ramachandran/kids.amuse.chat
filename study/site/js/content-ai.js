@@ -771,7 +771,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids (about 8 to 13) understand AI.",
+    "Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids understand AI.",
     "The chat is **scripted**, not a real AI, so it can't say anything unexpected. It's mixed and matched from pieces we wrote, so it changes a little each play. Nothing to type, and answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened and finished, and secrets found (like \"Chapter 3\"). No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",

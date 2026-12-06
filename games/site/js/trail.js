@@ -4,7 +4,7 @@
   "use strict";
   const T = root.TrailLogic;
   const { el, rand, starsText, say } = root.GamesUI;
-  const LABELS = { 4: "4×4 · ages 5–7", 5: "5×5 · ages 8–10", 6: "6×6 · ages 11–13" };
+  const LABELS = { 4: "4×4 · Beginner", 5: "5×5 · Intermediate", 6: "6×6 · Advanced" };
 
   const stage = document.getElementById("game");
   const sizes = {};

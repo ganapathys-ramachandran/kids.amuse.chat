@@ -319,15 +319,15 @@
       assert($(".bot-line").textContent.startsWith("⭐⭐⭐ Solved!"), $(".bot-line").textContent);
     });
     test("hints fill a square and cost a star; every size works", async () => {
-      button("6×6 · ages 8–10").click();
+      button("6×6 · Intermediate").click();
       button("💡 Hint").click();
       eq(S.hints(), 1);
       const g = S.game();
       g.puzzle.forEach((v, i) => { if (!v && !S.grid()[i]) put(i, g.solution[i]); });
       assert($(".bot-line").textContent.startsWith("⭐⭐☆ Solved! (1 hint)"), $(".bot-line").textContent);
-      button("4×4 · ages 5–7").click();
+      button("4×4 · Beginner").click();
       eq(sq().length, 16);
-      button("9×9 · ages 11–13").click();
+      button("9×9 · Advanced").click();
       eq(sq().length, 81);
       eq(L.countSolutions(S.game().puzzle, 9, 2), 1);
     });
@@ -410,7 +410,7 @@
     test("a 5x5 grid with numbers 1 to 6; three sizes", async () => {
       eq(sq().length, 25);
       eq(sq().filter((b) => b.textContent).map((b) => Number(b.textContent)).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6]);
-      eq(button("5×5 · ages 8–10").getAttribute("aria-pressed"), "true");
+      eq(button("5×5 · Intermediate").getAttribute("aria-pressed"), "true");
       noNull();
     });
     test("the trail must start on 1; taps grow it and tapping the trail rubs it back", async () => {
@@ -435,12 +435,12 @@
       assert(button("💡 Hint").disabled);
     });
     test("hints finish a 4x4 puzzle with fewer stars", async () => {
-      button("4×4 · ages 5–7").click();
+      button("4×4 · Beginner").click();
       eq(sq().length, 16);
       for (let k = 0; k < 16; k++) button("💡 Hint").click();
       assert(TL.isSolved(TG.puzzle(), TG.path()), "solved by hints");
       assert(/⭐☆☆/.test($(".bot-line").textContent), $(".bot-line").textContent);
-      button("6×6 · ages 11–13").click();
+      button("6×6 · Advanced").click();
       eq(sq().length, 36);
       noNull();
     });
@@ -456,7 +456,7 @@
     test("a 5x5 quilt whose numbers add up to 25; three sizes", async () => {
       eq(sq().length, 25);
       eq(sq().reduce((n, b) => n + Number(b.textContent || 0), 0), 25);
-      eq(button("5×5 · ages 8–10").getAttribute("aria-pressed"), "true");
+      eq(button("5×5 · Intermediate").getAttribute("aria-pressed"), "true");
       noNull();
     });
     test("two taps make a patch; a wrong patch is marked; tapping it twice lifts it", async () => {
@@ -484,7 +484,7 @@
       assert(button("💡 Hint").disabled);
     });
     test("hints finish a 6x6 quilt", async () => {
-      button("6×6 · ages 11–13").click();
+      button("6×6 · Advanced").click();
       eq(sq().length, 36);
       for (let k = 0; k < 40 && !button("💡 Hint").disabled; k++) button("💡 Hint").click();
       assert(QL.isSolved(QG.puzzle(), QG.patches()), "solved by hints");
@@ -500,7 +500,7 @@
     test("a road, three hearts, three levels and two modes", async () => {
       assert($("canvas.bike-road", stage), "road");
       assert($(".bike-hud").textContent.startsWith("❤️❤️❤️"), $(".bike-hud").textContent);
-      eq(button("🏍️ Fast · ages 8–10").getAttribute("aria-pressed"), "true");
+      eq(button("🏍️ Intermediate").getAttribute("aria-pressed"), "true");
       eq(button("🏁 Just race").getAttribute("aria-pressed"), "true");
       noNull();
     });
@@ -515,9 +515,9 @@
     test("riding: the road moves, then bumps end the race and offer another ride", async () => {
       button("▶ Ride!").click();
       assert(BG.running(), "running");
-      assert(button("🐢 Easy · ages 5–7").disabled, "levels locked while riding");
+      assert(button("🌱 Beginner").disabled, "levels locked while riding");
       BG.stop(); // headless test pages don't paint frames, so drive the race by hand
-      assert(!button("🐢 Easy · ages 5–7").disabled, "levels unlocked when stopped");
+      assert(!button("🌱 Beginner").disabled, "levels unlocked when stopped");
       BG.advance(1);
       assert(BG.state().dist > 5, "the road moves");
       BG.advance(120); // never steering: the cars win
@@ -529,7 +529,7 @@
     });
     test("maths race: gates ask a question and a right answer scores", async () => {
       button("➕ Maths race").click();
-      button("🐢 Easy · ages 5–7").click();
+      button("🌱 Beginner").click();
       eq(BG.state().maths, true);
       for (let k = 0; k < 30 * 90 && !BG.state().right; k++) {
         const s = BG.state();
@@ -555,7 +555,7 @@
     test("an 8x14 box, a next piece, and three levels", async () => {
       eq($$(".tumble .tb", stage).length, 8 * 14);
       assert($$(".tumble-next .tb.on", stage).length >= 2, "next piece shown");
-      eq(button("🍱 Normal · ages 8–10").getAttribute("aria-pressed"), "true");
+      eq(button("🍱 Intermediate").getAttribute("aria-pressed"), "true");
       eq(shownBlocks(), 4, "the first piece waits at the top");
       noNull();
     });
@@ -580,7 +580,7 @@
       assert(!TG.running() && TG.state().over, "game over");
       assert(/tiffin box is full! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
       assert(button("▶ Play again"), "play again");
-      button("🐢 Easy · ages 5–7").click();
+      button("🌱 Beginner").click();
       eq(TG.state().level, "easy");
       noNull();
     });
@@ -658,7 +658,7 @@
       assert(LG.state().winner, "someone won");
       assert(/You win!|Botty wins/.test($(".bot-line").textContent), $(".bot-line").textContent);
       assert(button("🎲 Roll").disabled);
-      button("Full board · ages 8+").click();
+      button("🌳 Full board · Advanced").click();
       eq($$(".sqr", stage).length, 100);
       noNull();
     });

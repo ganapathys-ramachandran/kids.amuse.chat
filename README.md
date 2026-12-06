@@ -1,6 +1,6 @@
 # Amuse for kids
 
-Free, playful learning for curious kids (about 8 to 13). No sign-up, no ads, and nothing about a
+Free, playful learning for curious kids. No sign-up, no ads, and nothing about a
 child is stored or sent.
 
 Live: https://kids.amuse.chat

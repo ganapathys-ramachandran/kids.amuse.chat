@@ -8,9 +8,9 @@
   const OOPS = Object.freeze(["You skipped brushing", "You grabbed a toy", "You told a fib", "You pushed in the line",
     "You dropped litter", "You were grumpy", "You forgot your homework", "You teased someone"]);
   const BOARDS = Object.freeze({
-    short: { size: 30, cols: 6, label: "Short board · ages 5–7", ladders: { 3: 10, 7: 19, 15: 26 }, snakes: { 13: 5, 21: 12, 28: 17 } },
+    short: { size: 30, cols: 6, label: "🌱 Short board · Beginner", ladders: { 3: 10, 7: 19, 15: 26 }, snakes: { 13: 5, 21: 12, 28: 17 } },
     full: {
-      size: 100, cols: 10, label: "Full board · ages 8+",
+      size: 100, cols: 10, label: "🌳 Full board · Advanced",
       ladders: { 5: 27, 12: 33, 26: 46, 39: 58, 44: 75, 61: 82, 69: 88, 78: 96 },
       snakes: { 31: 9, 37: 18, 52: 29, 66: 45, 74: 53, 85: 63, 92: 71, 99: 80 },
     },

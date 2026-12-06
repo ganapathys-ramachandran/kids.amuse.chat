@@ -56,3 +56,7 @@ a.corner:hover { border-color: var(--accent); }
 
 /* "Buy me a coffee" stays on one line */
 .kofi { white-space: nowrap; }
+
+/* "👀 N visits and counting" (hidden until the total arrives) */
+.visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.visits[hidden] { display: none; }
