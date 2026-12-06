@@ -789,6 +789,139 @@
     eq(app.lesson.index, 0);
   });
 
+  test("Advanced is easy to spot: ADV tags on what it adds, and jump buttons that keep the address", () => {
+    fresh();
+    eq(visible("#adv-jumps .chip").length, 0, "no jump buttons in Standard");
+    const before = location.href;
+    $("#layout-advanced").click();
+    eq(visible("#adv-jumps .chip").map((b) => b.textContent), ["4 more knobs ↓", "Beat maker ↓"]);
+    const tagged = $$(".panel.adv-only, .knob-wrap.adv-only").filter((n) => n.offsetParent !== null);
+    assert(tagged.length >= 5, "beat maker + 4 knobs tagged: " + tagged.length);
+    eq(getComputedStyle(tagged[0], "::after").content, '"ADV"');
+    assert($("#layout-note").textContent.includes("ADV"));
+    $("#jump-groove").click();
+    $("#jump-knobs").click();
+    eq(location.href, before, "jumping never changes the address");
+  });
+
+  /* ---------- v3: learn a mridangam rhythm ---------- */
+
+  const pad = (id) => $("#pad-" + id);
+  const glowingPads = () => $$("#drums .pad.guide").map((p) => p.id);
+
+  test("choosing a rhythm switches to the mridangam and makes the first pad glow", () => {
+    fresh();
+    eq($$("#rhythms .chip").map((b) => b.textContent), L.RHYTHMS.map((r) => r.title));
+    $("#rhythm-tdtn1").click();
+    eq(app.state.kit, "mridangam");
+    assert(!$("#lesson").hidden);
+    eq($("#lesson-title").textContent, "Tha Dhi Thom Nam");
+    eq($$("#lesson-notes .lesson-note").length, 16);
+    eq($$("#lesson-notes .lesson-note").slice(0, 4).map((n) => n.textContent), ["Tha", "Dhi", "Thom", "Nam"]);
+    eq(glowingPads(), ["pad-tha"]);
+    eq($$("#keyboard .key.guide").length, 0, "no key glows in a rhythm lesson");
+    eq($("#lesson-status").textContent, "Stroke 1 of 16: Tha (slap, computer key 2).");
+    eq($("#rhythm-tdtn1").getAttribute("aria-pressed"), "true");
+    eq($$("#songs [aria-pressed=true]").length, 0);
+  });
+
+  test("a wrong pad says which stroke it was; the right one moves the glow on", () => {
+    fresh();
+    $("#rhythm-tdtn1").click();
+    key("keydown", "Digit1");
+    key("keyup", "Digit1");
+    eq($("#lesson-status").textContent, "Almost! That was Thom; the glowing pad is Tha. Try again.");
+    eq(glowingPads(), ["pad-tha"]);
+    key("keydown", "Digit2");
+    key("keyup", "Digit2");
+    eq(glowingPads(), ["pad-dhi"]);
+    eq($$("#lesson-notes .done").length, 1);
+    eq(callsOf("drum").map((c) => c.id), ["thom", "tha"], "every hit still sounds");
+  });
+
+  test("play a whole rhythm by tapping the glowing pads", () => {
+    fresh();
+    $("#rhythm-adi").click();
+    const n = L.parseRhythm(L.rhythmById("adi").strokes).length;
+    for (let i = 0; i < n; i++) {
+      const g = $("#drums .pad.guide");
+      assert(g, "a pad glows at stroke " + (i + 1));
+      pointer("pointerdown", g, center(g));
+    }
+    assert(app.lesson.done);
+    eq(glowingPads(), []);
+    assert($("#lesson-status").textContent.startsWith(`You played all ${n} strokes of An 8-beat groove!`), $("#lesson-status").textContent);
+    eq($$("#lesson-notes .lesson-note")[0].textContent, "Thom –");
+  });
+
+  test("piano keys don't count as strokes, and a song lesson ignores the pads", () => {
+    fresh();
+    $("#rhythm-thomnam").click();
+    key("keydown", "KeyA");
+    key("keyup", "KeyA");
+    eq(app.lesson.index, 0);
+    eq(app.lesson.mistakes, 0);
+    $("#song-sarali1").click();
+    eq($$("#rhythms [aria-pressed=true]").length, 0);
+    eq(glowingPads(), []);
+    key("keydown", "Digit1");
+    key("keyup", "Digit1");
+    eq(app.lesson.index, 0);
+    eq(app.lesson.mistakes, 0);
+  });
+
+  test("switching to the drum kit says how to play along; the glow comes back on Mridangam", () => {
+    fresh();
+    $("#rhythm-tdtn1").click();
+    $("#kit-drums").click();
+    assert($("#lesson-status").textContent.endsWith("Switch the drums to Mridangam to play along."), $("#lesson-status").textContent);
+    key("keydown", "Digit2"); // the snare now, not tha
+    key("keyup", "Digit2");
+    eq(app.lesson.index, 0);
+    $("#kit-mridangam").click();
+    eq(glowingPads(), ["pad-tha"]);
+  });
+
+  test("Listen plays the rhythm on the mridangam at its own speed, and Done stops it", async () => {
+    fresh();
+    const r = L.rhythmById("tdtn2");
+    $("#rhythm-tdtn2").click();
+    $("#lesson-listen").click();
+    await sleep(1500);
+    const early = callsOf("drum");
+    assert(early.length >= 3, "some strokes so far: " + early.length);
+    eq(early.slice(0, 4).map((c) => c.id), ["tha", "dhi", "thom", "nam"].slice(0, Math.min(4, early.length)));
+    const gap = early[1].when - early[0].when;
+    assert(Math.abs(gap - 60 / r.bpm / 2) < 0.001, "second speed: two strokes a beat, gap " + gap);
+    $("#lesson-stop").click();
+    const n = callsOf("drum").length;
+    await sleep(3000);
+    eq(callsOf("drum").length, n, "nothing more after Done");
+    eq(glowingPads(), []);
+  });
+
+  test("From the top restarts; Listen plays every stroke once, then lets go of the button", async () => {
+    fresh();
+    $("#rhythm-thomnam").click();
+    pointer("pointerdown", pad("thom"), center(pad("thom")));
+    eq(app.lesson.index, 1);
+    $("#lesson-restart").click();
+    eq(app.lesson.index, 0);
+    $("#lesson-listen").click();
+    await sleep(14000);
+    eq(callsOf("drum").map((c) => c.id).slice(1), L.parseRhythm(L.rhythmById("thomnam").strokes).map((s) => s.drum));
+    eq($("#lesson-listen").getAttribute("aria-pressed"), "false");
+  });
+
+  test("real engine: a fast mridangam rhythm renders cleanly", async () => {
+    const r = await render(2, (e) => {
+      for (const n of L.rhythmTimeline(L.parseRhythm(L.rhythmById("tdtn2").strokes), 140, 2)) if (n.at < 1.5) e.drum(n.drum, n.at);
+    });
+    assert(r.finite);
+    assert(r.peak(r.slice(0, 1.5)) > 0.05);
+    assert(r.peak(r.data) <= 0.95);
+  });
+
   /* ---------- v2: beat maker ---------- */
 
   test("beat grid: tap a square to add a hit to every bar; it previews the sound", () => {

@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>Amuse: Make Music in Your Browser</title>
-  <meta name="description" content="Play piano, flute, veena, harmonium, synth or invented instruments, tap drums or a mridangam, learn songs key by key, and record a loop, right in your browser. For curious kids, free, no sign-up.">
+  <meta name="description" content="Play piano, flute, veena, harmonium, synth or invented instruments, tap drums or a mridangam, learn songs and mridangam rhythms, and record a loop, right in your browser. For curious kids, free, no sign-up.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='14' width='88' height='72' rx='14' fill='%23fffaf0' stroke='%236741d9' stroke-width='6'/%3E%3Crect x='30' y='17' width='10' height='40' fill='%232b2622'/%3E%3Crect x='60' y='17' width='10' height='40' fill='%232b2622'/%3E%3C/svg%3E">
   <meta name="author" content="Ganapathy Subramanian Ramachandran">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
@@ -39,6 +39,10 @@
         <button type="button" class="seg-btn" id="layout-advanced" aria-pressed="false">Advanced</button>
       </div>
       <p class="hint" id="layout-note">Standard: the friendly set.</p>
+      <div class="adv-jumps adv-only" id="adv-jumps" role="group" aria-label="New in Advanced" hidden>
+        <button type="button" class="chip chip-adv" id="jump-knobs">4 more knobs ↓</button>
+        <button type="button" class="chip chip-adv" id="jump-groove">Beat maker ↓</button>
+      </div>
     </div>
 
     <section class="panel" aria-labelledby="keys-title">
@@ -64,10 +68,13 @@
 
     <section class="panel learn" aria-labelledby="learn-title">
       <div class="panel-head">
-        <h2 id="learn-title">Learn a song</h2>
-        <p class="hint">pick one, then follow the glowing key</p>
+        <h2 id="learn-title">Learn a song or a rhythm</h2>
+        <p class="hint">pick one, then follow the glow</p>
       </div>
-      <div class="chips" id="songs" role="group" aria-label="Songs"></div>
+      <p class="chips-label" id="songs-label">Songs, on the keys</p>
+      <div class="chips" id="songs" role="group" aria-labelledby="songs-label"></div>
+      <p class="chips-label" id="rhythms-label">Mridangam rhythms, on the drum pads</p>
+      <div class="chips" id="rhythms" role="group" aria-labelledby="rhythms-label"></div>
       <div class="lesson" id="lesson" hidden>
         <h3 class="lesson-title" id="lesson-title"></h3>
         <p class="lesson-from" id="lesson-from"></p>

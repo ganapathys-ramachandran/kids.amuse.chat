@@ -9,7 +9,10 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   the kid-sized set. Advanced unhides every `.adv-only` element (they start `hidden` in the HTML, so
   no-JS shows Standard): 4 more knobs, grown-up names under each knob ("filter cutoff", "release"…),
   the Beat maker panel, the step-sequencer tip, all 17 keys on phones, and a readout with octave and Hz.
-  Switching layout keeps everything you made (knobs, loop, lesson).
+  Switching layout keeps everything you made (knobs, loop, lesson). Since 2026-12-06 (user said the
+  difference wasn't clear) everything Advanced adds wears a dashed outline and an "ADV" tag, and the
+  mode bar shows jump buttons ("4 more knobs", "Beat maker") that scroll there without changing the URL.
+  The user floated email login for Advanced; not done: it would break the no-data promise for kids.
 - **Keys** (bigger since 2026-12-04): 17 keys, C4 to E5 (phones show one octave in Standard). Home row
   `A S D F G H J K L ;` white keys, `W E T Y U O P` black keys, `Z`/`X` octave (deep, low, middle,
   high). Multitouch and glissando. **Instruments** (user asked, 2026-12-05), grouped by family:
@@ -24,6 +27,12 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   traditional or public domain: Sarali varisai 1 and 2, Twinkle, Ode to Joy, Mary Had a Little Lamb,
   Jingle Bells chorus. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
   `|` phrase); tests check every song fits the phone keyboard.
+- **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
+  the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
+  Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes
+  `thom tha dhi nam`, `-` per extra step, `|` phrase, `perBeat` 1 or 2 for first/second speed): Thom and
+  Nam, Tha Dhi Thom Nam (first and second speed), an 8-beat Adi talam groove. Tests check each fills
+  whole 4-beat bars. Piano keys never count as strokes; pads never count in a song lesson.
 - **Drums**: kit switch Drums (Kick, Snare, Hi-hat, Clap) or **Mridangam** (Thom bass head, Tha slap,
   Dhi short ring, Nam bell ring; right head tuned to Sa), keys `1 2 3 4`, a volume fader each.
 - **Knobs**: Brightness, Echo, Wobble, Fade out; Advanced adds Fade in (attack), Squelch (resonance),
@@ -39,7 +48,7 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   real ones, since they are synthesized.
 
 ## Ideas not built yet
-- A mridangam lesson (learn a rhythm the way the songs teach notes), more songs and varisais, and
+- More rhythms (third speed, korvais), more songs and varisais, and
   instrument-specific playing (veena slides between notes, flute breath pressure).
 
 ## Privacy promise (tested, keep it true)
@@ -102,6 +111,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - On 2026-12-05 (registry refactor), 10 injected bugs (slide never settles, notes never stop, unknown
   instrument crashes, decay ignored, formant bank unwired, FM carrier silent, fader 0 leaks, family
   check off, picker drops originals, lesson accepts any key) were all caught.
+- On 2026-12-06 (rhythm lessons), 8 injected bugs (any pad accepted, second speed same as first, holds
+  ignored, piano keys count as strokes, kit not switched, pads never glow, Done doesn't stop Listen,
+  kit switch doesn't refresh the lesson) were all caught.
 - On 2026-12-02, 12 injected bugs (storage write, fetch, tracking image, getUserMedia, HTML injection,
   double replay, no quantize, echo feedback runaway, stuck note on blur, URL change, no clip guard,
   key-repeat retrigger) were each caught. Repeat after big test changes.
