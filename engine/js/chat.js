@@ -1,9 +1,22 @@
-// Renders the guided conversation in FLOW as a chat with tap-to-reply buttons.
+// Engine: renders a lesson's conversation (IdlyFlow, built by lesson.js) as a chat with tap-to-reply
+// buttons. Shared by every part of kids.amuse.chat; lives in engine/js/ and is copied into each site.
 (function (root) {
   "use strict";
   const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, STORY } = root.IdlyFlow;
-  const games = root.IdlyGames;
-  const el = games.el;
+  // Game cards are optional: a story-only lesson loads no games at all.
+  const games = root.IdlyGames || {};
+
+  function el(tag, props, ...children) {
+    const node = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (k.startsWith("aria-") || k.startsWith("data-") || k === "role") node.setAttribute(k, v);
+        else node[k] = v;
+      }
+    }
+    for (const c of children) if (c != null) node.append(c);
+    return node;
+  }
   // Mix-and-match stories (story.js): a new cast, setting and set of secrets every play. A lesson
   // without a STORY spec (or a page without story.js) just plays as written.
   const S = root.IdlyStory || { pickStory: () => ({ vars: {}, flags: {} }), fill: (t) => t, visibleReplies: (r) => r };
@@ -65,6 +78,7 @@
     if (item.widget) {
       // A puzzle calls solved() when it's won; counter.js decides whether that's counted.
       const solved = () => root.IdlyCount && root.IdlyCount.seen(`${nodeId}:solved`);
+      if (typeof games[item.widget] !== "function") throw new Error(`This lesson needs the ${item.widget} game, but it isn't loaded`);
       return botMessage(games[item.widget]({ solved, story, rand }), who, "wide");
     }
     if (item.kofi) {

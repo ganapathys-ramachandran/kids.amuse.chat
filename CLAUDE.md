@@ -11,6 +11,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
 | `stories/` | `/stories/` | Planned: listen-along stories (Hindu mythology and others), no ads. Not built yet |
+| `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |
 | `tests/` | | Home page + assembled-site checks (`python3 -m unittest discover tests` from the root) |
 
@@ -21,12 +22,21 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 - Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has no scripts and
   one counter pixel (`p=/`). GoatCounter site `amusechat`; paths `/`, `/study...`, `/music` unchanged.
 
+## Modular layout (user, 2026-12-05: "make kids.amuse.chat modular before games")
+- Engine code lives once in `engine/js/` and is copied into each part's `site/js/engine/` by
+  `python3 engine/build.py` (checked by `--check` in CI). Parts with lessons have `content/site.md`.
+- Study is organised by subject: `study/content/<subject>/subject.md` + `<subject>/<lesson>/`. Lesson
+  pages, data and the lessons-page cards are generated; game scripts are plug-ins listed per lesson.
+- `study/tests/every-lesson.test.js` checks every lesson automatically (graph, lengths in every story
+  combination, speakers, widgets, questions, secrets, chapter words, counter).
+- Next: Games corner (`games/`), then Stories (`stories/`), both on the same engine.
+
 ## Domains and DNS
 - `amuse.chat` is a Route 53 hosted zone (`Z008145038PYZ8CH2EH8V`) in the user's AWS account.
   `kids` should be a CNAME to `ganapathys-ramachandran.github.io`. Change DNS only after the user approves
   the exact record.
-- Old addresses `study.amuse.chat` and `music.amuse.chat`: the user chose "we've moved" pages, and later
-  asked to delete the old repos; deleting them takes those pages down. Confirm before deleting.
+- Old addresses `study.amuse.chat` and `music.amuse.chat`: repos and DNS records deleted on 2026-12-05
+  at the user's request (DNS removed first, to prevent subdomain takeover). `kids` CNAME is the only record.
 
 ## How the user works
 - Often on a phone: phone-sized screenshots, skimmable messages. Ask before committing, pushing,

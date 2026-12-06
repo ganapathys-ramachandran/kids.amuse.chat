@@ -4,6 +4,19 @@ start: start
 narrator: dosa
 count: /study/coding
 widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf
+order: 1
+page: coding
+pageTitle: Lesson 2: Coding
+description: A coding story on Amuse: help Botty the robot make a birthday breakfast with exact instructions, sequences, loops and if/else. Tap-only puzzles for curious kids, free, no sign-up.
+face: dosa
+subtitle: Lesson 2 · coding with Dosa
+subtitleShort: Lesson 2 · Coding
+heading: Amuse: learn to code with Dosa
+chatWith: Dosa
+games: coding-logic.js | coding-games.js
+cardName: Coding
+card: A story that's different every time: help Botty the robot with a big day in Tiffin Town with exact instructions, steps in order, loops and if/else. Fresh mazes, secrets and 3 endings.
+cardGo: Start the story →
 ---
 
 # Botty's Big Day (Lesson 2: Coding)

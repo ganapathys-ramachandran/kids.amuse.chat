@@ -1,8 +1,8 @@
-// Lesson engine tests (site/js/lesson.js). Node built-ins only: node --test tests/lesson.test.js
+// Lesson engine tests (engine/js/lesson.js). Node built-ins only: node --test engine/tests/
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildLesson, KOFI_URL } = require("../site/js/lesson.js");
+const { buildLesson, KOFI_URL } = require("../js/lesson.js");
 
 const demo = () => ({
   lesson: "demo", start: "start", narrator: "dosa", countBase: "/study/demo", graduated: "end",

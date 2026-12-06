@@ -7,7 +7,7 @@ const LESSON = require("./lessons.js").AI; // built from content/ai/*.md, like t
 const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, STORY } = LESSON;
 // Chapters 3 to 12 with their scenes.
 const LEVELS = LESSON.CHAPTER_INFO.filter((c) => c.n >= 3).map((c) => ({ n: c.n, words: c.words, nodes: Object.fromEntries(c.scenes.map((id) => [id, FLOW[id]])) }));
-const S = require("../site/js/story.js");
+const S = require("../../engine/js/story.js");
 const STORIES = S.allStories(STORY); // every combination of story details, all secrets on
 const { CLUES, TRAINING, TESTING, learn, guess, STORYBOOK, buildBigrams, nextWords } = L;
 

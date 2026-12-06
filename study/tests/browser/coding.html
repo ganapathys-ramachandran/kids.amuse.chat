@@ -16,17 +16,17 @@
   <script src="spy.js"></script>
   <script src="../../site/js/coding-logic.js"></script>
   <script src="../../site/js/content-coding.js"></script>
-  <script src="../../site/js/lesson.js"></script>
+  <script src="../../site/js/engine/lesson.js"></script>
   <script src="../../site/js/coding-games.js"></script>
-  <script src="../../site/js/counter.js"></script>
+  <script src="../../site/js/engine/counter.js"></script>
   <script>
     // Record level pings instead of sending them, so tests never add fake visits to the dashboard.
     window.IdlyRandom = window.CodingLogic.seeded(20261205); // real mazes, same every run
     window.__countSent = [];
     window.IdlyCount = Object.assign({}, window.IdlyCount, window.IdlyCount.createCounter((url) => window.__countSent.push(url), window.IdlyCount.table));
   </script>
-  <script src="../../site/js/story.js"></script>
-  <script src="../../site/js/chat.js"></script>
+  <script src="../../site/js/engine/story.js"></script>
+  <script src="../../site/js/engine/chat.js"></script>
   <script src="coding-tests.js"></script>
 </body>
 </html>

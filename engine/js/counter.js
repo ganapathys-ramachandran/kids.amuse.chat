@@ -14,9 +14,9 @@
   "use strict";
 
   const COUNT_URL = "https://amusechat.goatcounter.com/count";
-  // /study/<lesson>/level<1-99>, optionally /done, /solved or /secret; or /study/<lesson>/graduated.
-  const PATH_RX = /^\/study\/[a-z]{2,20}\/(level[1-9][0-9]?(\/(done|solved|secret))?|graduated)$/;
-  const BASE_RX = /^\/study\/[a-z]{2,20}$/;
+  // /<part>/<lesson>/level<1-99>, optionally /done, /solved or /secret; or /<part>/<lesson>/graduated.
+  const PATH_RX = /^\/[a-z]{2,20}\/[a-z][a-z0-9-]{1,30}\/(level[1-9][0-9]?(\/(done|solved|secret))?|graduated)$/;
+  const BASE_RX = /^\/[a-z]{2,20}\/[a-z][a-z0-9-]{1,30}$/;
   const EXTRA_RX = /^graduated$/;
   // A chat node id, or "<node id>:solved" for a puzzle widget shown on that node.
   const EVENT_RX = /^[A-Za-z][A-Za-z0-9]{0,40}(:solved)?$/;
