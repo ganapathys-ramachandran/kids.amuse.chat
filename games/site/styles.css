@@ -1,0 +1,185 @@
+/* Amuse Games. The colour tokens, tiffin-gang faces, buttons and Botty's robot grid are the same as
+   Study's (study/site/styles.css): keep them in step if you change them there. */
+:root {
+  --bg: #fffaf0;
+  --card: #ffffff;
+  --fg: #2b2622;
+  --muted: #6b6159;
+  --accent: #d9480f;
+  --accent-ink: #ffffff;
+  --me: #d9480f;
+  --me-ink: #ffffff;
+  --good: #2b8a3e;
+  --bad: #c92a2a;
+  --rule: #efdcbc;
+  --idly: #fffdf7;
+  --idly-edge: #e0a43a;
+  --kofi: #ff5e5b;
+  --max: 44rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --card: #2c2722;
+    --fg: #f3ede4;
+    --muted: #bdb2a6;
+    --accent: #ff8a4c;
+    --accent-ink: #1b1916;
+    --me: #ff8a4c;
+    --me-ink: #1b1916;
+    --good: #69db7c;
+    --bad: #ff8787;
+    --rule: #3d362e;
+    --idly: #f6efe2;
+  }
+}
+
+
+* { box-sizing: border-box; }
+/* The hidden attribute always wins, even over classes like .btn that set display. */
+[hidden] { display: none !important; }
+
+html, body { min-height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 1.0625rem;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.gc-pixel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.noscript { padding: 1rem; background: var(--card); border: 2px solid var(--rule); border-radius: 12px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.brand { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--fg); text-decoration: none; }
+.brand small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+.logo { font-size: 1.6rem; }
+
+/* The tiffin gang: pure-CSS faces (no images). Each sets its body, edge and accent colour. */
+.face {
+  --body: #fffdf7; --edge: #e0a43a;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em;
+  width: 2em; height: 1.4em; border-radius: 50%;
+  background: var(--body); border: 0.13em solid var(--edge);
+  font-size: 1rem; flex: none;
+}
+.face span { width: 0.22em; height: 0.22em; border-radius: 50%; background: #2b2622; }
+/* Idly: soft, round rice cake */
+.face-idly { --body: #fffdf7; --edge: #e0a43a; }
+/* Dosa: long, thin, golden crepe */
+.face-dosa { --body: #f4c66d; --edge: #b7791f; width: 2.6em; height: 1.05em; border-radius: 999px; transform: rotate(-6deg); }
+/* Poori: puffed-up golden ball */
+.face-poori { --body: #f7c35f; --edge: #c06a12; width: 1.75em; height: 1.75em; box-shadow: inset 0 -0.22em 0 rgba(0, 0, 0, 0.1); }
+/* Vada: a doughnut with a hole, eyes above it */
+.face-vada {
+  --body: #c98a3d; --edge: #8a5a1f; width: 1.8em; height: 1.8em; align-items: flex-start; padding-top: 0.32em;
+  background: radial-gradient(circle at 50% 66%, var(--bg) 0 0.2em, var(--body) 0.23em);
+}
+/* Pongal: a cosy bowl */
+.face-pongal { --body: #fff1b8; --edge: #d4a017; width: 2em; height: 1.3em; border-radius: 0.3em 0.3em 1.1em 1.1em; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
+  font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink);
+  padding: 0.6em 1.2em; border-radius: 999px; min-height: 44px; text-decoration: none;
+}
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn.small { font-size: 0.9rem; padding: 0.3em 0.9em; min-height: 36px; }
+
+.kofi {
+  display: inline-flex; align-items: center; gap: 0.35em; background: var(--kofi); color: #fff;
+  font-weight: 700; text-decoration: none; padding: 0.55em 1.1em; border-radius: 999px; min-height: 44px;
+}
+.kofi-small { font-size: 0.9rem; padding: 0.3em 0.85em; min-height: 36px; }
+
+/* Game cards and lines */
+.widget h3 { font-size: 1.05rem; margin: 0.2rem 0 0.5rem; }
+.hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.6rem; }
+.bot-line { margin: 0.8rem 0; padding: 0.6rem 0.8rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; font-weight: 700; }
+.bot-line.pop { animation: pop 0.35s ease-out; }
+@keyframes pop { 40% { transform: scale(1.05); } }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* Botty's robot grid (same as Study's Coding lesson) */
+.robot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; max-width: 17rem; margin: 0.4rem 0 0.6rem; }
+.robot-grid .cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; line-height: 1;
+  background: var(--bg); border: 2px solid var(--rule); border-radius: 10px; transition: background-color 0.15s;
+}
+.robot-grid .cell.wall { background: var(--rule); }
+.robot-grid.big { grid-template-columns: repeat(6, 1fr); max-width: 19rem; }
+.robot-grid.big .cell { font-size: 1.25rem; }
+.robot-grid .cell.trail { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); border-color: var(--accent); }
+.robot-grid .cell.bot { border-color: var(--accent); }
+.robot-grid .cell.goal .face { width: 2.1rem; height: 1.5rem; }
+.btn.arrow { min-width: 3rem; font-size: 1.15rem; }
+.robot-program { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.3rem 0; padding: 0; counter-reset: step; }
+.robot-program li { counter-increment: step; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--rule); font-weight: 700; font-size: 0.9rem; }
+.robot-program li::before { content: counter(step) ". "; color: var(--muted); font-weight: 400; }
+.robot-program li.empty { color: var(--muted); font-weight: 400; }
+.robot-program li.empty::before { content: none; }
+
+/* Games index */
+.games, .game-page { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+.games h1, .game-page h1 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+.lead { margin: 0 0 1.25rem; color: var(--muted); }
+.corners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.85rem; }
+.corners > li { display: flex; }
+.corner {
+  flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--idly-edge); color: var(--fg); text-decoration: none;
+}
+a.corner:hover { border-color: var(--accent); }
+.corner-icon { font-size: 2rem; line-height: 1; }
+.corner-name { font-size: 1.3rem; font-weight: 800; }
+.corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+.corner-go { font-weight: 700; color: var(--accent); }
+.back { margin: 1rem 0 0; }
+.small-print { color: var(--muted); font-size: 0.85rem; }
+.site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.copyright { font-size: 0.8rem; }
+
+/* A game */
+.game { background: var(--card); border: 2px solid var(--rule); border-radius: 16px; padding: 0.9rem 1rem; }
+.tally { font-weight: 700; color: var(--muted); margin: 0 0 0.5rem; }
+
+/* Memory match */
+.memory { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; max-width: 24rem; }
+.card {
+  aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem;
+  border-radius: 12px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  font: inherit; font-weight: 800; cursor: pointer; transition: transform 0.15s, background-color 0.15s;
+}
+.card .back { font-size: 1.6rem; margin: 0; }
+.card.up { background: var(--bg); color: var(--fg); transform: rotateY(0); }
+.card.matched { border-color: var(--good); opacity: 0.85; }
+.card .name { font-size: 0.8rem; }
+.card .face { font-size: 1.25rem; }
+.botty { font-size: 1.8rem; line-height: 1; }
+
+/* Spot the AI */
+.picture { font-size: 1.1rem; padding: 0.9rem 1rem; background: var(--bg); border: 2px dashed var(--idly-edge); border-radius: 12px; margin: 0.4rem 0; }
+
+/* Rhythm copycat */
+.pads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; max-width: 22rem; margin: 0.6rem 0; }
+.pad {
+  min-height: 84px; border-radius: 16px; border: 0; font: inherit; font-size: 1.15rem; font-weight: 800; color: #fff; cursor: pointer;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.2);
+}
+.pad-kick { background: #d9480f; }
+.pad-snare { background: #1971c2; }
+.pad-hat { background: #2b8a3e; }
+.pad-clap { background: #c2255c; }
+.pad.lit { animation: lit 0.35s ease-out; }
+@keyframes lit { 30% { transform: scale(1.06); filter: brightness(1.35); } }
+.pad:disabled { opacity: 0.6; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

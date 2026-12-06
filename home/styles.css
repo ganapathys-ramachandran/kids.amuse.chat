@@ -15,6 +15,9 @@
   :root { --bg: #1b1916; --card: #2c2722; --fg: #f3ede4; --muted: #bdb2a6; --accent: #ff8a4c; --rule: #3d362e; }
 }
 * { box-sizing: border-box; }
+/* The hidden attribute always wins, even over classes like .btn that set display. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 1.0625rem;
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;

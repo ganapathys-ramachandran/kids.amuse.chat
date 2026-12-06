@@ -13,7 +13,7 @@ subtitle: Lesson 2 · coding with Dosa
 subtitleShort: Lesson 2 · Coding
 heading: Amuse: learn to code with Dosa
 chatWith: Dosa
-games: coding-logic.js | coding-games.js
+games: shared/coding-logic.js | shared/coding-games.js
 cardName: Coding
 card: A story that's different every time: help Botty the robot with a big day in Tiffin Town with exact instructions, steps in order, loops and if/else. Fresh mazes, secrets and 3 endings.
 cardGo: Start the story →

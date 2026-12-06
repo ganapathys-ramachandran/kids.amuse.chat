@@ -10,6 +10,8 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 | `home/` | `/` | Home page (no JS), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
+| `games/` | `/games/` | Maze runs, memory match, spot the AI, rhythm copycat; read `games/CLAUDE.md` |
+| `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Planned: listen-along stories (Hindu mythology and others), no ads. Not built yet |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |
@@ -29,7 +31,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
   pages, data and the lessons-page cards are generated; game scripts are plug-ins listed per lesson.
 - `study/tests/every-lesson.test.js` checks every lesson automatically (graph, lengths in every story
   combination, speakers, widgets, questions, secrets, chapter words, counter).
-- Next: Games corner (`games/`), then Stories (`stories/`), both on the same engine.
+- Games corner built 2026-12-05. Next: Stories (`stories/`) on the same engine.
 
 ## Domains and DNS
 - `amuse.chat` is a Route 53 hosted zone (`Z008145038PYZ8CH2EH8V`) in the user's AWS account.

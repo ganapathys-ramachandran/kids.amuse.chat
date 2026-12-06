@@ -9,6 +9,7 @@ That covers:
 - **Study** (`study/`): the lessons, stories and conversations in `study/content/`, including
   "Idly's Big Brain Adventure" and "Botty's Big Day"; the characters, their names and their look
   (Idly, Dosa, Poori, Vada, Pongal and Botty); the quizzes, puzzles' wording and the page text.
+- **Games** (`games/`): the games' text, the Spot the AI rounds, and their design.
 - **Music** (`music/`): the page text, the tiny tips, and the design of the instrument page.
 - **Home page** (`home/`): its text and design.
 

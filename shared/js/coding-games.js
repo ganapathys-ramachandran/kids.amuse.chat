@@ -1,4 +1,5 @@
-// Game cards for the Coding lesson: the dosa recipe and Botty the robot.
+// Shared game cards (shared/js/, copied into each part that lists it in shared.txt): the dosa recipe,
+// Botty the robot, and Botty's weather rule. Used by Study's Coding lesson and the Games corner.
 // Builds the DOM with createElement/textContent only. Exposes root.IdlyGames for chat.js.
 (function (root) {
   "use strict";
@@ -199,7 +200,7 @@
       running = false;
       sync();
       say(line, message(result));
-      if (result.outcome === "goal") solved();
+      if (result.outcome === "goal") solved({ steps: program.length, best: puzzle.best, moves: L.moveCount(program) });
     }
 
     function message(r) {

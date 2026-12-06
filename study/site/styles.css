@@ -35,6 +35,9 @@
 }
 
 * { box-sizing: border-box; }
+/* The hidden attribute always wins, even over classes like .btn that set display. */
+[hidden] { display: none !important; }
+
 
 html, body { min-height: 100%; }
 body {

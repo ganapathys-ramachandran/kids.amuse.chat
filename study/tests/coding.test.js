@@ -3,7 +3,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const L = require("../site/js/coding-logic.js");
+const L = require("../../shared/js/coding-logic.js");
 const { CODING: C, AI } = require("./lessons.js"); // built from content/*/*.md, like the pages do
 const S = require("../../engine/js/story.js");
 const { FLOW, START, DEFAULT_WHO, CHARACTERS, WIDGETS, WORDS, LAST_LEVEL, KOFI_URL, STORY } = C;
@@ -318,7 +318,7 @@ test("story pieces: the friend in the story is a real member of the gang, with a
 });
 
 test("pickStory: one of each, seeded randomness repeats, and every option can come up", () => {
-  const L2 = require("../site/js/coding-logic.js");
+  const L2 = require("../../shared/js/coding-logic.js");
   const a = S.pickStory(STORY, L2.seeded(1));
   const b = S.pickStory(STORY, L2.seeded(1));
   assert.deepEqual(a, b);

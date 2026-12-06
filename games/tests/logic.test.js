@@ -1,0 +1,136 @@
+// Games corner logic and data. Node built-ins only: node --test tests/
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const G = require("../site/js/games-logic.js");
+const SPOT = require("../site/js/data-spot-the-ai.js");
+const MAZE = require("../../shared/js/coding-logic.js");
+
+/* ---------- Helpers ---------- */
+
+test("seeded randomness repeats, and shuffle keeps every item without changing the input", () => {
+  assert.deepEqual([G.seeded(5)(), G.seeded(5)()], [G.seeded(5)(), G.seeded(5)()]);
+  const list = Object.freeze([1, 2, 3, 4, 5, 6]);
+  const out = G.shuffle(list, G.seeded(1));
+  assert.deepEqual([...out].sort(), [...list]);
+  assert.notDeepEqual(out, [...list]);
+});
+
+/* ---------- Maze runs ---------- */
+
+test("maze levels get harder, and every level's maze is solvable", () => {
+  assert.deepEqual([1, 2, 3, 4, 6, 7, 20].map(G.mazeKind), ["first", "first", "first", "loops", "loops", "secret", "secret"]);
+  const r = G.seeded(9);
+  for (let level = 1; level <= 12; level++) {
+    const p = MAZE.makeMaze(G.mazeKind(level), r);
+    const prog = MAZE.solve(p);
+    assert.equal(MAZE.run(p, prog).outcome, "goal", `level ${level}`);
+    assert.equal(G.mazeStars(prog.length, p.best), 3, "the best program earns 3 stars");
+  }
+});
+
+test("maze stars: 3 for the best, 2 when close, 1 for any win, 0 for nonsense", () => {
+  assert.equal(G.mazeStars(5, 5), 3);
+  assert.equal(G.mazeStars(7, 5), 2);
+  assert.equal(G.mazeStars(8, 5), 1);
+  for (const bad of [[0, 5], [5, 0], [NaN, 5], [5.5, 5], [null, 5]]) assert.equal(G.mazeStars(...bad), 0);
+});
+
+/* ---------- Memory match ---------- */
+
+test("memory deck: every face twice, shuffled, nothing face up or matched", () => {
+  const s = G.newMemory(G.seeded(3));
+  assert.equal(s.deck.length, G.MEMORY_FACES.length * 2);
+  for (const f of G.MEMORY_FACES) assert.equal(s.deck.filter((x) => x === f).length, 2, f);
+  assert.deepEqual([s.up, s.matched, s.moves], [[], [], 0]);
+  for (const f of G.MEMORY_FACES) assert.ok(G.MEMORY_NAMES[f], f);
+});
+
+test("memory: flip, miss, close, match, done; illegal flips are ignored", () => {
+  let s = G.newMemory(G.seeded(3), ["a", "b"]);
+  const pos = (id) => s.deck.map((x, i) => (x === id ? i : -1)).filter((i) => i >= 0);
+  const [a1, a2] = pos("a");
+  const [b1, b2] = pos("b");
+  let r = G.flip(s, a1);
+  assert.equal(r.event, "flip");
+  s = r.state;
+  assert.equal(G.flip(s, a1).event, "ignored", "same card twice");
+  r = G.flip(s, b1);
+  assert.equal(r.event, "miss");
+  s = r.state;
+  assert.equal(s.moves, 1);
+  assert.equal(G.flip(s, a2).event, "ignored", "two cards already face up");
+  s = G.closeMiss(s);
+  s = G.flip(s, a1).state;
+  r = G.flip(s, a2);
+  assert.equal(r.event, "match");
+  s = r.state;
+  assert.equal(G.flip(s, a1).event, "ignored", "matched cards stay put");
+  s = G.flip(s, b1).state;
+  r = G.flip(s, b2);
+  assert.equal(r.event, "done");
+  assert.equal(r.state.moves, 3);
+  for (const bad of [-1, 4, 1.5, "0", null]) assert.equal(G.flip(G.newMemory(G.seeded(1), ["a", "b"]), bad).event, "ignored", String(bad));
+  assert.ok(Object.isFrozen(r.state) && Object.isFrozen(r.state.matched));
+});
+
+test("memory stars", () => {
+  assert.equal(G.memoryStars(6, 6), 3);
+  assert.equal(G.memoryStars(8, 6), 3);
+  assert.equal(G.memoryStars(12, 6), 2);
+  assert.equal(G.memoryStars(13, 6), 1);
+  assert.equal(G.memoryStars(5, 6), 0, "can't finish in fewer moves than pairs");
+});
+
+/* ---------- Spot the AI ---------- */
+
+test("spot data: real or ai answers, short clear text, plenty of both kinds, no duplicates", () => {
+  assert.ok(SPOT.length >= 12);
+  const real = SPOT.filter((r) => r.answer === "real").length;
+  const ai = SPOT.filter((r) => r.answer === "ai").length;
+  assert.equal(real + ai, SPOT.length, "every answer is real or ai");
+  assert.ok(real >= 4 && ai >= 4);
+  assert.equal(new Set(SPOT.map((r) => r.picture)).size, SPOT.length);
+  const asks = /\b(what('?s| is) your|how old are you|where do you live|tell me your|send (me )?a (photo|picture))\b/i;
+  for (const r of SPOT) {
+    assert.ok(r.picture.length <= 180 && r.clue.length <= 160, r.picture);
+    assert.ok(!/<[a-z]/i.test(r.picture + r.clue), "no HTML");
+    assert.ok(!asks.test(r.picture + r.clue), "never asks for personal info");
+  }
+});
+
+test("spot rounds: 8 per game, half and half, all different, and answers are checked exactly", () => {
+  for (let seed = 1; seed < 30; seed++) {
+    const rounds = G.spotRounds(SPOT, 8, G.seeded(seed));
+    assert.equal(rounds.length, 8);
+    assert.equal(rounds.filter((r) => r.answer === "ai").length, 4);
+    assert.equal(new Set(rounds.map((r) => r.picture)).size, 8);
+  }
+  const r = SPOT.find((x) => x.answer === "ai");
+  assert.equal(G.spotRight(r, "ai"), true);
+  assert.equal(G.spotRight(r, "real"), false);
+  assert.equal(G.spotRight(r, "AI"), false);
+  assert.equal(G.spotRight(null, "ai"), false);
+  assert.deepEqual(G.spotRounds([{ picture: "x", answer: "maybe", clue: "y" }], 8, G.seeded(1)), [], "bad rows are skipped");
+});
+
+/* ---------- Rhythm copycat ---------- */
+
+test("rhythm: patterns grow one beat a level up to 8, using only the four pads", () => {
+  assert.deepEqual([1, 2, 3, 6, 10].map(G.beatsFor), [3, 4, 5, 8, 8]);
+  const r = G.seeded(2);
+  for (let level = 1; level <= 10; level++) {
+    const p = G.rhythmPattern(level, r);
+    assert.equal(p.length, G.beatsFor(level));
+    for (const pad of p) assert.ok(G.PADS.includes(pad));
+  }
+});
+
+test("rhythm: taps are right so far, wrong at the first mistake, or done", () => {
+  const p = ["kick", "hat", "clap"];
+  assert.equal(G.checkTaps(p, []), "going");
+  assert.equal(G.checkTaps(p, ["kick"]), "going");
+  assert.equal(G.checkTaps(p, ["kick", "snare"]), "wrong");
+  assert.equal(G.checkTaps(p, ["kick", "hat", "clap"]), "done");
+  assert.equal(G.checkTaps(p, ["kick", "hat", "clap", "kick"]), "wrong", "an extra tap is a mistake");
+});

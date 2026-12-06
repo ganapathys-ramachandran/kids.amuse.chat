@@ -250,7 +250,7 @@ class CodingPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/coding-logic.js", "../js/coding-games.js", "../js/content-coding.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js"])
+        self.assertEqual(order, ["../js/shared/coding-logic.js", "../js/shared/coding-games.js", "../js/content-coding.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js"])
         for s in self.page.scripts:
             self.assertIn("defer", s, s["src"])
             self.assertTrue(local_target(CODING, s["src"]).is_file(), s["src"])
