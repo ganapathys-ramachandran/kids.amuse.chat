@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Games browser tests: trail</title>
+  <link rel="stylesheet" href="../../site/styles.css">
+</head>
+<body data-game="trail">
+  <!-- Same element the real page gives the game. -->
+  <section id="game" class="widget game"></section>
+
+  <pre id="results" data-status="running">[]</pre>
+
+  <script src="spy.js"></script>
+  <script src="../../site/js/games-logic.js"></script>
+  <script src="../../site/js/games-ui.js"></script>
+  <script>
+    // Repeatable randomness for the tests (the real page uses Math.random).
+    window.IdlyRandom = window.GamesLogic.seeded(20261205);
+  </script>
+  <script src="../../site/js/trail-logic.js"></script>
+  <script src="../../site/js/trail.js"></script>
+  <script src="game-tests.js"></script>
+</body>
+</html>

@@ -355,6 +355,143 @@
     });
   }
 
+  /* ---------- Rangoli maker ---------- */
+
+  if (GAME === "rangoli") {
+    const RG = window.RangoliGame;
+    const R = window.RangoliLogic;
+    const dots = () => $$(".dot", stage);
+    const lit = () => $$(".dot.on", stage).length;
+    test("an empty 11x11 floor, 7 colours, 4-way mirror picked", async () => {
+      eq(dots().length, 121);
+      eq(lit(), 0);
+      eq($$(".swatch", stage).length, 7);
+      eq(RG.mode(), "four");
+      eq(button("✚ 4-way").getAttribute("aria-pressed"), "true");
+      noNull();
+    });
+    test("one tap makes 4 mirrored dots; the same tap again clears them", async () => {
+      button("Blue colour").click();
+      eq(RG.colour(), "blue");
+      dots()[12].click();
+      eq(lit(), 4);
+      eq($$(".dot.c-blue", stage).length, 4);
+      assert(dots()[12].getAttribute("aria-label").endsWith("Blue"), dots()[12].getAttribute("aria-label"));
+      dots()[12].click();
+      eq(lit(), 0);
+    });
+    test("8-way makes 8 dots; 2-way makes 2", async () => {
+      button("✳️ 8-way").click();
+      dots()[1].click();
+      eq(lit(), 8);
+      button("🧹 Clear").click();
+      eq(lit(), 0);
+      button("↔️ 2-way").click();
+      dots()[1].click();
+      eq(lit(), 2);
+    });
+    test("surprise me draws a symmetric pattern; clear wipes it", async () => {
+      button("✳️ 8-way").click();
+      button("🎲 Surprise me").click();
+      assert(lit() >= 5, `${lit()} dots`);
+      assert(R.isSymmetric(RG.grid(), R.SIZE, "eight"), "symmetric");
+      button("🧹 Clear").click();
+      eq(lit(), 0);
+      noNull();
+    });
+  }
+
+  /* ---------- Snail trail ---------- */
+
+  if (GAME === "trail") {
+    const TG = window.TrailGame;
+    const TL = window.TrailLogic;
+    const sq = () => $$(".tc", stage);
+    test("a 5x5 grid with numbers 1 to 6; three sizes", async () => {
+      eq(sq().length, 25);
+      eq(sq().filter((b) => b.textContent).map((b) => Number(b.textContent)).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6]);
+      eq(button("5×5 · ages 8–10").getAttribute("aria-pressed"), "true");
+      noNull();
+    });
+    test("the trail must start on 1; taps grow it and tapping the trail rubs it back", async () => {
+      const sol = TG.puzzle().solution;
+      sq()[sol[1]].click();
+      eq(TG.path(), []);
+      assert(/starts on 1/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      for (const i of sol.slice(0, 5)) sq()[i].click();
+      eq(TG.path(), sol.slice(0, 5));
+      eq($$(".tc.on", stage).length, 5);
+      assert(sq()[sol[4]].classList.contains("head"), "the end of the trail is marked");
+      sq()[sol[1]].click();
+      eq(TG.path(), sol.slice(0, 2));
+      button("↩️ Back").click();
+      eq(TG.path(), sol.slice(0, 1));
+    });
+    test("drawing the whole answer wins with three stars", async () => {
+      button("🧹 Clear").click();
+      for (const i of TG.puzzle().solution) sq()[i].click();
+      assert(TL.isSolved(TG.puzzle(), TG.path()), "solved");
+      assert(/⭐⭐⭐/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(button("💡 Hint").disabled);
+    });
+    test("hints finish a 4x4 puzzle with fewer stars", async () => {
+      button("4×4 · ages 5–7").click();
+      eq(sq().length, 16);
+      for (let k = 0; k < 16; k++) button("💡 Hint").click();
+      assert(TL.isSolved(TG.puzzle(), TG.path()), "solved by hints");
+      assert(/⭐☆☆/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      button("6×6 · ages 11–13").click();
+      eq(sq().length, 36);
+      noNull();
+    });
+  }
+
+  /* ---------- Paati's quilt ---------- */
+
+  if (GAME === "quilt") {
+    const QG = window.QuiltGame;
+    const QL = window.QuiltLogic;
+    const sq = () => $$(".qc", stage);
+    const corners = (size, r) => [r.r * size + r.c, (r.r + r.h - 1) * size + (r.c + r.w - 1)];
+    test("a 5x5 quilt whose numbers add up to 25; three sizes", async () => {
+      eq(sq().length, 25);
+      eq(sq().reduce((n, b) => n + Number(b.textContent || 0), 0), 25);
+      eq(button("5×5 · ages 8–10").getAttribute("aria-pressed"), "true");
+      noNull();
+    });
+    test("two taps make a patch; a wrong patch is marked; tapping it twice lifts it", async () => {
+      const [a, b] = [0, 24];
+      sq()[a].click();
+      assert(sq()[a].classList.contains("anchor"), "first corner shown");
+      sq()[b].click();
+      eq(QG.patches().length, 1);
+      eq($$(".qc.bad", stage).length, 25, "the whole quilt in one patch is wrong");
+      assert(/Two numbers|no number|covers/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      sq()[7].click();
+      sq()[7].click();
+      eq(QG.patches().length, 0);
+    });
+    test("laying the answer patches wins with three stars", async () => {
+      const pz = QG.puzzle();
+      for (const rect of pz.solution) {
+        const [a, b] = corners(pz.size, rect);
+        sq()[a].click();
+        sq()[b].click();
+      }
+      eq($$(".qc.ok", stage).length, 25);
+      assert(QL.isSolved(pz, QG.patches()), "solved");
+      assert(/⭐⭐⭐/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(button("💡 Hint").disabled);
+    });
+    test("hints finish a 6x6 quilt", async () => {
+      button("6×6 · ages 11–13").click();
+      eq(sq().length, 36);
+      for (let k = 0; k < 40 && !button("💡 Hint").disabled; k++) button("💡 Hint").click();
+      assert(QL.isSolved(QG.puzzle(), QG.patches()), "solved by hints");
+      noNull();
+    });
+  }
+
   /* ---------- Privacy (every game, last) ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {

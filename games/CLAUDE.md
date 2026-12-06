@@ -14,11 +14,15 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/words/` | Word puzzles (8-10): 8x8 word search by theme + jumbled words, from `content/data/word-lists.md` | `js/words.js`, `js/words-logic.js` |
 | `site/sudoku/` | Sudoku: 4x4 (5-7), 6x6 (8-10), 9x9 (11-13); unique solutions, clashes in red, hints cost stars | `js/sudoku.js`, `js/sudoku-logic.js` |
 | `site/snake/` | Letter snake (8-10): eat a word's letters in order; wrong letters hop away; arrows or d-pad | `js/snake.js`, `js/snake-logic.js` |
+| `site/rangoli/` | Rangoli maker (5-10): 11x11 dots, every tap mirrored 2/4/8 ways, 7 colours, 🎲 Surprise me; nothing saved | `js/rangoli.js`, `js/rangoli-logic.js` |
+| `site/trail/` | Snail trail (all ages; 4x4/5x5/6x6): one path through every square, numbers in order, end on the last; drag or tap, tap the trail to rub back | `js/trail.js`, `js/trail-logic.js` |
+| `site/quilt/` | Paati's quilt (all ages; 4x4/5x5/6x6): cut into rectangles, each holds one number = its size; one answer (solver-checked); tap two corners or drag | `js/quilt.js`, `js/quilt-logic.js` |
 
 - The index groups games by age (Ages 5–7, 8–10, 11–13); a game can sit in more than one group.
-- Ideas the user liked for later batches: Rangoli maker (creative); falling blocks, snack ninja
+- Ideas the user liked for later batches: falling blocks, snack ninja
   (swipe right answers), Snakes & Ladders vs Botty (arcade); chess (pieces → mate-in-one → vs Botty).
-  Use our own names and look, never copies of branded games.
+  Use our own names and look, never copies of branded games. (User asked for "Zip and Patches" style
+  puzzles on 2026-12-05: built as Snail trail and Paati's quilt, our own names and look.)
 
 - `js/games-logic.js`: pure logic for all four (stars, memory moves, spot rounds, rhythm patterns). Node-tested.
 - `js/games-ui.js`: tiny DOM helpers. `window.IdlyRandom` makes randomness repeatable in tests.
@@ -31,7 +35,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 
 ## Privacy (tested)
 - No scores saved (no storage at all), no fetch, no inputs, no microphone. Sound starts on a tap.
-- One fixed counter pixel per page: `/games`, `/games/maze`, `/games/memory`, `/games/spot`, `/games/rhythm`.
+- One fixed counter pixel per page: `/games`, `/games/maze`, `/games/memory`, `/games/spot`, `/games/rhythm`, ... one per game (`/games/rangoli` etc.).
 
 ## Tests
 - `python3 -m unittest discover tests`: static + privacy checks for every page, plus `test_browser.py`,
