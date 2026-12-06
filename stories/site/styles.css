@@ -1,0 +1,137 @@
+/* Amuse Stories (base copied from Games: tokens, header, buttons, cards). The colour tokens, tiffin-gang faces, buttons and Botty's robot grid are the same as
+   Study's (study/site/styles.css): keep them in step if you change them there. */
+:root {
+  --bg: #fffaf0;
+  --card: #ffffff;
+  --fg: #2b2622;
+  --muted: #6b6159;
+  --accent: #d9480f;
+  --accent-ink: #ffffff;
+  --me: #d9480f;
+  --me-ink: #ffffff;
+  --good: #2b8a3e;
+  --bad: #c92a2a;
+  --rule: #efdcbc;
+  --idly: #fffdf7;
+  --idly-edge: #e0a43a;
+  --kofi: #ff5e5b;
+  --max: 44rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --card: #2c2722;
+    --fg: #f3ede4;
+    --muted: #bdb2a6;
+    --accent: #ff8a4c;
+    --accent-ink: #1b1916;
+    --me: #ff8a4c;
+    --me-ink: #1b1916;
+    --good: #69db7c;
+    --bad: #ff8787;
+    --rule: #3d362e;
+    --idly: #f6efe2;
+  }
+}
+
+
+* { box-sizing: border-box; }
+/* The hidden attribute always wins, even over classes like .btn that set display. */
+[hidden] { display: none !important; }
+
+html, body { min-height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 1.0625rem;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.gc-pixel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.noscript { padding: 1rem; background: var(--card); border: 2px solid var(--rule); border-radius: 12px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.brand { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--fg); text-decoration: none; }
+.brand small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+.logo { font-size: 1.6rem; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
+  font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink);
+  padding: 0.6em 1.2em; border-radius: 999px; min-height: 44px; text-decoration: none;
+}
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn.small { font-size: 0.9rem; padding: 0.3em 0.9em; min-height: 36px; }
+
+.kofi {
+  display: inline-flex; align-items: center; gap: 0.35em; background: var(--kofi); color: #fff;
+  font-weight: 700; text-decoration: none; padding: 0.55em 1.1em; border-radius: 999px; min-height: 44px;
+}
+.kofi-small { font-size: 0.9rem; padding: 0.3em 0.85em; min-height: 36px; }
+
+/* Game cards and lines */
+.widget h3 { font-size: 1.05rem; margin: 0.2rem 0 0.5rem; }
+.hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.6rem; }
+.bot-line { margin: 0.8rem 0; padding: 0.6rem 0.8rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; font-weight: 700; }
+.bot-line.pop { animation: pop 0.35s ease-out; }
+@keyframes pop { 40% { transform: scale(1.05); } }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* Games index */
+.games, .game-page { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+.games h1, .game-page h1 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+.lead { margin: 0 0 1.25rem; color: var(--muted); }
+.corners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.85rem; }
+.corners > li { display: flex; }
+.corner {
+  flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--idly-edge); color: var(--fg); text-decoration: none;
+}
+a.corner:hover { border-color: var(--accent); }
+.corner-icon { font-size: 2rem; line-height: 1; }
+.corner-name { font-size: 1.3rem; font-weight: 800; }
+.corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+.corner-go { font-weight: 700; color: var(--accent); }
+.back { margin: 1rem 0 0; }
+.small-print { color: var(--muted); font-size: 0.85rem; }
+.site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.copyright { font-size: 0.8rem; }
+
+/* A game */
+.game { background: var(--card); border: 2px solid var(--rule); border-radius: 16px; padding: 0.9rem 1rem; }
+.tally { font-weight: 700; color: var(--muted); margin: 0 0 0.5rem; }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }
+
+/* "👀 N visits and counting" (hidden until the total arrives) */
+.visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.visits[hidden] { display: none; }
+
+/* Stories index */
+.shelf { margin: 0 0 1.6rem; }
+.shelf h2 { font-size: 1.25rem; margin: 0 0 0.3rem; }
+.shelf-blurb { color: var(--muted); margin: 0 0 0.8rem; }
+
+/* A story: without JavaScript every page shows in order; reader.js shows one page at a time. */
+.story h1 { margin-bottom: 0.4rem; }
+.book { display: grid; gap: 1rem; margin: 0.6rem 0 1rem; }
+.page { background: var(--card); border: 2px solid var(--rule); border-radius: 18px; padding: 1rem 1.1rem 1.2rem; }
+.page .art { font-size: clamp(3rem, 16vw, 5.5rem); line-height: 1.15; text-align: center; letter-spacing: 0.08em; margin: 0.2rem 0 0.6rem; }
+.page p { font-size: 1.22rem; line-height: 1.65; margin: 0 0 0.7rem; }
+.page.moral { background: #fff9db; border-color: #fcc419; text-align: center; }
+.page.moral h2 { margin: 0 0 0.4rem; }
+.reading .book { display: block; }
+.reading .page { min-height: 20rem; }
+.said { background: #ffec99; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0.4rem 0 0.8rem; }
+.page-count { font-weight: 800; min-width: 4.5rem; text-align: center; }
+.reader-bar .btn { min-height: 3rem; }
+.voice-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+.next-story { font-weight: 700; font-size: 1.1rem; }
