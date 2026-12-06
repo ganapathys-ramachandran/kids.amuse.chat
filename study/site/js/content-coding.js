@@ -22,7 +22,7 @@
    "role": "your guide"
   },
   "dosa": {
-   "name": "Dosa",
+   "name": "Dosai",
    "role": "the word unroller"
   },
   "poori": {
@@ -30,7 +30,7 @@
    "role": "the puffer-upper"
   },
   "vada": {
-   "name": "Vada",
+   "name": "Vadai",
    "role": "the safety detective"
   },
   "pongal": {
@@ -48,7 +48,7 @@
      "party": "birthday party"
     },
     {
-     "friend": "Vada",
+     "friend": "Vadai",
      "face": "vada",
      "occasion": "detective day",
      "party": "detective-day party"
@@ -270,7 +270,7 @@
  "scenes": {
   "start": {
    "say": [
-    "Hi! I'm **Dosa** 🥞 and this is a story about coding. 📖",
+    "Hi! I'm **Dosai** 🥞 and this is a story about coding. 📖",
     "It's about a tiny robot called **Botty**, a big day for {friend}, and *you*: the only one who can tell Botty what to do. 🤖",
     "*Psst: the story changes a little every time you play, and there are secrets hiding in it. Keep your eyes open!* 🔍"
    ],
@@ -337,7 +337,7 @@
     },
     {
      "who": "vada",
-     "text": "**Vada**, detective. I spot clues, and secrets. 🕵️"
+     "text": "**Vadai**, detective. I spot clues, and secrets. 🕵️"
     },
     {
      "who": "pongal",
@@ -703,7 +703,7 @@
    "who": "vada",
    "say": [
     "Botty put on its shoes… *then* its socks. 👟🧦 Everyone giggled. Botty looked very confused.",
-    "Vada here. 🕵️ Clue: the order of instructions is called a **sequence**. Same steps in the wrong order give a silly result!"
+    "Vadai here. 🕵️ Clue: the order of instructions is called a **sequence**. Same steps in the wrong order give a silly result!"
    ],
    "replies": [
     {

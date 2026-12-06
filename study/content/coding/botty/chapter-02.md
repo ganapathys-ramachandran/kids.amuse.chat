@@ -24,7 +24,7 @@ But first, Botty wants to look smart for the {party}. It finds some socks and so
 
 Botty put on its shoes… *then* its socks. 👟🧦 Everyone giggled. Botty looked very confused.
 
-Vada here. 🕵️ Clue: the order of instructions is called a **sequence**. Same steps in the wrong order give a silly result!
+Vadai here. 🕵️ Clue: the order of instructions is called a **sequence**. Same steps in the wrong order give a silly result!
 
 → [Help Botty get ready](#c2orderQ)
 → [Chapter 2 start](#code2)

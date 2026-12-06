@@ -129,6 +129,7 @@
     const text = describe(m);
     say(line, text);
     if (state.winner) {
+      if (who === "kid") root.GamesUI.celebrate();
       say(line, `${text} ${who === "kid" ? "🎉 You win! Well played!" : "🤖 Botty wins this time! Rematch?"}`);
       roll.disabled = true;
     }

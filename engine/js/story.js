@@ -32,7 +32,7 @@
     return Object.freeze({ vars: Object.freeze(vars), flags: Object.freeze(flags) });
   }
 
-  // "{friend}'s party" -> "Vada's party". Unknown placeholders are left as they are (tests forbid them).
+  // "{friend}'s party" -> "Vadai's party". Unknown placeholders are left as they are (tests forbid them).
   const fill = (text, vars) => (typeof text === "string" ? text.replace(PLACEHOLDER_RX, (m, k) => (has(vars, k) ? vars[k] : m)) : text);
 
   const placeholders = (text) => (typeof text === "string" ? [...text.matchAll(PLACEHOLDER_RX)].map((m) => m[1]) : []);

@@ -54,6 +54,7 @@
         found.add(word);
         for (const c of ws.placed.find((p) => p.word === word).cells) cell(c).classList.add("found");
         drawList();
+        if (found.size === ws.placed.length) root.GamesUI.celebrate();
         say(line, found.size === ws.placed.length ? `You found all ${found.size} ${theme.toLowerCase()} words! 🎉` : `Found ${word}! ✅ ${ws.placed.length - found.size} to go.`);
       } else {
         say(line, word ? `You already found ${word}. 😊` : "No word there. Try a different first or last letter.");

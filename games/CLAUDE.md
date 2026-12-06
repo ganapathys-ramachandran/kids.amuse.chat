@@ -7,7 +7,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | Page | Game | Code |
 |---|---|---|
 | `site/maze/` | Botty's maze runs: endless mazes (levels 1-3 plain, 4-6 loops, 7+ 6x6 tunnels), ⭐ for fewest steps | `js/maze.js` + shared robot game |
-| `site/memory/` | Tiffin gang memory match: 6 pairs (Idly, Dosa, Poori, Vada, Pongal, Botty) | `js/memory.js` |
+| `site/memory/` | Tiffin gang memory match: 6 pairs (Idly, Dosai, Poori, Vadai, Pongal, Botty) | `js/memory.js` |
 | `site/spot/` | Spot the AI: 8 rounds (4 real, 4 AI) from `content/data/spot-the-ai.md` | `js/spot.js` |
 | `site/rhythm/` | Rhythm copycat: Botty plays a beat, kids copy it; +1 beat per round (3 to 8) | `js/rhythm.js`, `js/drums.js` |
 | `site/abc/` | ABC train (5-7): letters in order, or spell a word from `content/data/abc-words.md` | `js/abc.js`, `js/words-logic.js` |
@@ -17,7 +17,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/rangoli/` | Rangoli maker (5-10): 11x11 dots, every tap mirrored 2/4/8 ways, 7 colours, 🎲 Surprise me; nothing saved | `js/rangoli.js`, `js/rangoli-logic.js` |
 | `site/trail/` | Snail trail (all ages; 4x4/5x5/6x6): one path through every square, numbers in order, end on the last; drag or tap, tap the trail to rub back | `js/trail.js`, `js/trail-logic.js` |
 | `site/quilt/` | Paati's quilt (all ages; 4x4/5x5/6x6): cut into rectangles, each holds one number = its size; one answer (solver-checked); tap two corners or drag | `js/quilt.js`, `js/quilt-logic.js` |
-| `site/bike/` | Dosa Dash motorbike racer (all ages: Easy/Fast/Turbo): 3 lanes, dodge cars and cones, coins, 3 hearts; ➕ Maths race gates (+ to 10; ± to 20; ×); canvas; best score only while the page is open | `js/bike.js`, `js/bike-logic.js` |
+| `site/bike/` | Dosai Dash motorbike racer (all ages: Easy/Fast/Turbo): 3 lanes, dodge cars and cones, coins, 3 hearts; ➕ Maths race gates (+ to 10; ± to 20; ×); canvas; best score only while the page is open | `js/bike.js`, `js/bike-logic.js` |
 | `site/tumble/` | Tiffin Tumble falling blocks (all ages): 8x14 box; Easy = 2-4 square pieces, Normal/Fast = 4-square; tap left/middle/right of the box too | `js/tumble.js`, `js/tumble-logic.js` |
 | `site/slice/` | Snack Slice (all ages): numbered snacks fly up; tap/swipe those matching the rule (even/odd/bigger than; multiples; primes, squares); 3 hearts, 45 s | `js/slice.js`, `js/slice-logic.js` |
 | `site/ladders/` | Snakes & Ladders vs Botty (5-10): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |

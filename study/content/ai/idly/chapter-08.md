@@ -10,7 +10,7 @@ words: pretraining | fine-tuning | feedback | temperature | hallucination | guar
 
 📖 **Chapter 8: The chatty cousin**
 
-*Dosa's little cousin bot, {cousin}, had grown up into a big, chatty chatbot!* 📱 "How did that happen?" Dosa wondered.
+*Dosai's little cousin bot, {cousin}, had grown up into a big, chatty chatbot!* 📱 "How did that happen?" Dosai wondered.
 
 You know chatbots guess tokens. But how does a token-guesser become a helpful assistant? Let's unroll it!
 

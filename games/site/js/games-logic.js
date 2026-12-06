@@ -42,7 +42,7 @@
   /* ---------- Tiffin gang memory match ---------- */
 
   const MEMORY_FACES = Object.freeze(["idly", "dosa", "poori", "vada", "pongal", "botty"]);
-  const MEMORY_NAMES = Object.freeze({ idly: "Idly", dosa: "Dosa", poori: "Poori", vada: "Vada", pongal: "Pongal", botty: "Botty" });
+  const MEMORY_NAMES = Object.freeze({ idly: "Idly", dosa: "Dosai", poori: "Poori", vada: "Vadai", pongal: "Pongal", botty: "Botty" });
 
   // `up` = the cards face up right now (0, 1 or 2 of them); `matched` = cards in found pairs.
   function newMemory(rand, faces = MEMORY_FACES) {

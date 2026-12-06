@@ -37,7 +37,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.
 - **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we
   write over a real AI, to keep the scripted/safe and on-device promises): `engine/js/story.js` picks a
-  cast (Idly/Vada/Pongal + occasion), obstacles (tiffin towers/sleeping cats/pickle jars) and place
+  cast (Idly/Vadai/Pongal + occasion), obstacles (tiffin towers/sleeping cats/pickle jars) and place
   (garden/rooftop/market street) per play from the `# Story pieces` tables in `content/coding/lesson.md`, and fills `{placeholders}`
   (also in labels and `who: "{face}"`). `# Secrets` hides each of 4 secrets in ~half of plays;
   replies with `when: "secretN"` show only then (dashed chip). Forks: `c2fork` (stove/shelf), endings
@@ -59,7 +59,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   quiz ends with a *To be continued…* cliffhanger; `l12grad` ends with **The end.** Copy says
   "chapter", node ids and counter paths still say `level<n>`. Picker labels: `Ch n · Title`.
 - **Mix-and-match** (user, 2026-12-05, same engine as Coding: `story.js`): `content/ai/lesson.md` picks the
-  weather Idly wakes up to, who sends the Ch 3 letter, the name of Dosa's chatbot cousin (Ch 7-8) and
+  weather Idly wakes up to, who sends the Ch 3 letter, the name of Dosai's chatbot cousin (Ch 7-8) and
   Pongal's trip (Ch 10); 81 combinations. Secrets (each ~half of plays, `when: "secretN"`): `l1secret`
   (mistakes jar), `l6secret` (brightest light), `l12secret` (old tiffin), counted as `/level<n>/secret`.
   Graduation `l12grad` offers 3 endings: `l12endSchool`, `l12endStars`, `l12endCafe` (Botty cameo).
@@ -73,7 +73,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   `words` list the tests require in **bold**. Pickers: `levels` -> `levelsA` (2-6) / `levelsB` (7-12),
   from the greeting and the menu. No progress is saved (privacy), so kids pick their level.
 - The tiffin gang (`# Characters` in each `lesson.md`, CSS-drawn faces `.face-<id>`): Idly (guide),
-  Dosa (word game), Poori (AI can be confidently wrong), Vada (safety detective, spot the fake),
+  Dosai (word game), Poori (AI can be confidently wrong), Vadai (safety detective, spot the fake),
   Pongal (quizmaster, grown-ups corner). Nodes set `who`; items can override with `{ who, text }`.
 - Copy style: quirky, humble, kid-friendly.
 
@@ -132,7 +132,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   caught by the suites. Repeat that check after big test changes.
 
 ## License (user decided 2026-12-05)
-- Code: MIT (`LICENSE`). Lessons, stories and characters (Idly, Dosa, Poori, Vada, Pongal, Botty): CC BY 4.0 (`LICENSE-CONTENT.md`), so reuse needs credit and a link.
+- Code: MIT (`LICENSE`). Lessons, stories and characters (Idly, Dosai, Poori, Vadai, Pongal, Botty): CC BY 4.0 (`LICENSE-CONTENT.md`), so reuse needs credit and a link.
 - Author name everywhere: **Ganapathy Subramanian Ramachandran** (full name, user's choice). It's in the
   copyright line (lessons page footer; the grown-ups note in both chats), `<meta name="author">` and `<link rel="license">` on every page, and README.
   Tests (`LicenseTests`) keep these in place.

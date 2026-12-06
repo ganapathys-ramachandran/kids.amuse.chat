@@ -65,6 +65,7 @@
       stop();
       words += 1;
       speed = Math.max(300, speed - 40);
+      root.GamesUI.celebrate();
       say(line, `🎉 You spelled ${state.word}! Words: ${words}. Ready for the next one?`);
       go.textContent = "▶ Next word";
     } else if (!state.alive) {

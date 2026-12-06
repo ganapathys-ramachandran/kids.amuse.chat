@@ -35,7 +35,7 @@ widgets: robot
 
 | id | name | role |
 |---|---|---|
-| dosa | Dosa | narrator |
+| dosa | Dosai | narrator |
 | idly | Idly | guide |
 
 # Story pieces
@@ -58,7 +58,7 @@ Notes for people editing the file are fine here.
 
 ## start
 
-Hi! I'm **Dosa**.
+Hi! I'm **Dosai**.
 
 → [Go ▶](#code1)
 """

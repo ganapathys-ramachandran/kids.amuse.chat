@@ -118,7 +118,7 @@ Correct! ✅ And we never make them about real people.
 
 ## l5q2No @pongal
 
-Not quite! 🥞 Pancakes are Dosa's cousins. It's a **deepfake**.
+Not quite! 🥞 Pancakes are Dosai's cousins. It's a **deepfake**.
 
 → [Last question](#l5q3)
 

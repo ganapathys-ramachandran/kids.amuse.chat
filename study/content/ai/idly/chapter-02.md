@@ -128,7 +128,7 @@ More examples, and more *different* examples, help an AI become an owl. 🦉
 
 ## l2tokens @dosa
 
-Dosa again! 🥞 In Chapter 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.
+Dosai again! 🥞 In Chapter 1 I said chatbots write one word at a time. Tiny fib: they use **tokens**.
 
 A token is a chunk of text. Common words are one token. Long or rare words get chopped into pieces, a bit like this:
 

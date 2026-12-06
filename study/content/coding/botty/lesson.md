@@ -9,10 +9,10 @@ page: coding
 pageTitle: Lesson 2: Coding
 description: A coding story on Amuse: help Botty the robot make a birthday breakfast with exact instructions, sequences, loops and if/else. Tap-only puzzles for curious kids, free, no sign-up.
 face: dosa
-subtitle: Lesson 2 · coding with Dosa
+subtitle: Lesson 2 · coding with Dosai
 subtitleShort: Lesson 2 · Coding
-heading: Amuse: learn to code with Dosa
-chatWith: Dosa
+heading: Amuse: learn to code with Dosai
+chatWith: Dosai
 games: shared/coding-logic.js | shared/coding-games.js
 cardName: Coding
 card: A story that's different every time: help Botty the robot with a big day in Tiffin Town with exact instructions, steps in order, loops and if/else. Fresh mazes, secrets and 3 endings.
@@ -29,9 +29,9 @@ shares. Each chapter is in its own `chapter-NN.md`. How to write scenes: see `co
 | id | name | role |
 |---|---|---|
 | idly | Idly | your guide |
-| dosa | Dosa | the word unroller |
+| dosa | Dosai | the word unroller |
 | poori | Poori | the puffer-upper |
-| vada | Vada | the safety detective |
+| vada | Vadai | the safety detective |
 | pongal | Pongal | quizmaster and grown-ups' friend |
 
 # Story pieces
@@ -43,7 +43,7 @@ Every play picks one row from each table below. Use a column in the story as `{c
 | friend | face | occasion | party |
 |---|---|---|---|
 | Idly | idly | birthday | birthday party |
-| Vada | vada | detective day | detective-day party |
+| Vadai | vada | detective day | detective-day party |
 | Pongal | pongal | harvest festival | harvest festival |
 
 ## obstacles
@@ -79,7 +79,7 @@ Scenes used by every chapter: the greeting, menus and the grown-ups note.
 
 ## start
 
-Hi! I'm **Dosa** 🥞 and this is a story about coding. 📖
+Hi! I'm **Dosai** 🥞 and this is a story about coding. 📖
 
 It's about a tiny robot called **Botty**, a big day for {friend}, and *you*: the only one who can tell Botty what to do. 🤖
 
@@ -109,7 +109,7 @@ Here's my tiffin gang! 🍽️ We all live in a busy kitchen called **Tiffin Tow
 
 @poori: **Poori** here! I'm great at finding bugs… mostly by making them. 🐛🎈
 
-@vada: **Vada**, detective. I spot clues, and secrets. 🕵️
+@vada: **Vadai**, detective. I spot clues, and secrets. 🕵️
 
 @pongal: And I'm **Pongal**. I run the quizzes, nice and calm. 🥣
 

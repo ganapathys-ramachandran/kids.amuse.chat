@@ -293,7 +293,7 @@ test("quilt: placing replaces overlaps; lifting, checking patches and hints", ()
   assert.ok(Q.isSolved(pz, hinted), "hints finish the quilt, lifting wrong patches");
 });
 
-/* ---------- Dosa Dash (motorbike) ---------- */
+/* ---------- Dosai Dash (motorbike) ---------- */
 
 const B = require("../site/js/bike-logic.js");
 

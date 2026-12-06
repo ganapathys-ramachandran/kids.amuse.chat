@@ -492,7 +492,7 @@
     });
   }
 
-  /* ---------- Dosa Dash (motorbike) ---------- */
+  /* ---------- Dosai Dash (motorbike) ---------- */
 
   if (GAME === "bike") {
     const BG = window.BikeGame;
@@ -744,6 +744,31 @@
       noNull();
     });
   }
+
+  /* ---------- A little party on every win (every game) ---------- */
+
+  const WINS_IN_TESTS = { maze: 1, memory: 1, sudoku: 1, trail: 1, quilt: 1, chess: 2 };
+  test("winning: the games above celebrated each win they reached", async () => {
+    const c = window.GamesUI.celebrations();
+    assert(c.parties >= (WINS_IN_TESTS[GAME] || 0), `${GAME}: ${c.parties} parties`);
+  });
+
+  test("the party: balloons, confetti and a prize sticker, gone by itself, never in the way", async () => {
+    const before = window.GamesUI.celebrations().stickers.length;
+    const sticker = window.GamesUI.celebrate();
+    const box = $(".celebrate");
+    assert(box, "party shown");
+    eq(getComputedStyle(box).pointerEvents, "none", "taps go straight through");
+    assert($$(".balloon", box).length > 0 && $$(".confetti", box).length > 0, "balloons and confetti");
+    assert($(".prize", box).textContent.includes(sticker), $(".prize", box).textContent);
+    eq($(".prize", box).getAttribute("role"), "status");
+    eq(window.GamesUI.celebrations().stickers.length, before + 1);
+    window.GamesUI.celebrate({ small: true });
+    eq($$(".celebrate").length, 1, "one party at a time");
+    eq($$(".celebrate .prize").length, 0, "small wins: confetti only");
+    await waitFor(() => !$(".celebrate"), "the party to clear away", 10000);
+    noNull();
+  });
 
   /* ---------- Privacy (every game, last) ---------- */
 

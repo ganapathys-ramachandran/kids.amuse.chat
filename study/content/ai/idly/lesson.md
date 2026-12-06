@@ -30,9 +30,9 @@ Each chapter is in its own `chapter-NN.md`. How to write scenes: see `content/RE
 | id | name | role |
 |---|---|---|
 | idly | Idly | your guide |
-| dosa | Dosa | the word unroller |
+| dosa | Dosai | the word unroller |
 | poori | Poori | the puffer-upper |
-| vada | Vada | the safety detective |
+| vada | Vadai | the safety detective |
 | pongal | Pongal | quizmaster and grown-ups' friend |
 
 # Story pieces
@@ -107,18 +107,18 @@ Will you help me find out what it all means? My tiffin friends will help too!
 
 Here's my tiffin gang! 🍽️
 
-@dosa: Hi, I'm **Dosa**! I'm long and thin, and I unroll one bit at a time. Just like chatbots write!
+@dosa: Hi, I'm **Dosai**! I'm long and thin, and I unroll one bit at a time. Just like chatbots write!
 
 @poori: I'm **Poori**! I puff up when I'm excited… sometimes a bit *too* much. Like AI when it's sure but wrong! 🎈
 
-@vada: **Vada** here. 🕵️ I've got a hole in the middle, so I'm great at spotting what's missing. I keep you safe.
+@vada: **Vadai** here. 🕵️ I've got a hole in the middle, so I'm great at spotting what's missing. I keep you safe.
 
 @pongal: And I'm **Pongal**. Warm and calm. I run the quiz, and I chat with the grown-ups. 🥣
 
 → [Teach Idly](#teach)
-→ [Play with Dosa](#words)
+→ [Play with Dosai](#words)
 → [Why is Poori puffy?](#poori)
-→ [Detective Vada](#safety)
+→ [Detective Vadai](#safety)
 → [Pongal's quiz](#quiz1)
 → [Show me the menu](#menu)
 
