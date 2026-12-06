@@ -557,3 +557,98 @@ test("ladders: games take turns and always end with a winner", () => {
     assert.ok(winners.kid > 50 && winners.botty > 50, `${name}: ${JSON.stringify(winners)}`);
   }
 });
+
+/* ---------- Chess ---------- */
+
+const CH = require("../site/js/chess-logic.js");
+const perft = (s, d) => (d ? CH.legalMoves(s).reduce((n, m) => n + perft(CH.makeMove(s, m), d - 1), 0) : 1);
+
+test("chess: legal move counts match the standard reference positions (perft)", () => {
+  assert.deepEqual([1, 2, 3].map((d) => perft(CH.fromFEN(CH.START), d)), [20, 400, 8902]);
+  // "Kiwipete": castling, en passant, promotions and pins all at once.
+  assert.deepEqual([1, 2].map((d) => perft(CH.fromFEN("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"), d)), [48, 2039]);
+  assert.deepEqual([1, 2, 3].map((d) => perft(CH.fromFEN("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1"), d)), [14, 191, 2812]);
+});
+
+test("chess: castling, en passant and promotion move the right pieces", () => {
+  let s = CH.fromFEN("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1");
+  const castle = CH.legalMoves(s).find((m) => m.castle === "king");
+  s = CH.makeMove(s, castle);
+  assert.equal(s.board[CH.sqIndex("g1")], "K");
+  assert.equal(s.board[CH.sqIndex("f1")], "R");
+  assert.ok(!s.castle.K && !s.castle.Q, "no more castling for White");
+  s = CH.fromFEN("4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1");
+  const ep = CH.legalMoves(s).find((m) => m.ep);
+  s = CH.makeMove(s, ep);
+  assert.equal(s.board[CH.sqIndex("d6")], "P");
+  assert.equal(s.board[CH.sqIndex("d5")], "", "the passed pawn is captured");
+  s = CH.fromFEN("4k3/1P6/8/8/8/8/8/4K3 w - - 0 1");
+  s = CH.makeMove(s, CH.legalMoves(s).find((m) => m.promo));
+  assert.equal(s.board[CH.sqIndex("b8")], "Q");
+  assert.equal(CH.status(CH.fromFEN("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")), "stalemate");
+  assert.equal(CH.status(CH.fromFEN("7k/8/6K1/8/8/8/8/6N1 w - - 0 1")), "draw", "a king and knight can't checkmate");
+  assert.equal(CH.status(CH.fromFEN("6k1/5ppp/8/8/8/8/8/R5K1 w - - 99 80")), "play");
+  assert.equal(CH.status(CH.fromFEN("6k1/5ppp/8/8/8/8/8/R5K1 w - - 100 80")), "draw", "50-move rule");
+});
+
+test("chess: every puzzle is a real mate in one, from a legal position", () => {
+  assert.equal(CH.PUZZLES.length, 10);
+  for (const p of CH.PUZZLES) {
+    const s = CH.fromFEN(p.fen);
+    assert.equal(s.turn, "w");
+    assert.ok(!CH.inCheck(s, "b"), `${p.fen}: Black isn't already in check`);
+    assert.ok(CH.matingMoves(s).length >= 1, p.fen);
+    assert.ok(CH.legalMoves(s).some((m) => CH.status(CH.makeMove(s, m)) !== "checkmate"), "there are wrong answers too");
+    assert.ok(p.tip.length > 10);
+  }
+});
+
+test("chess: star hunts can always be finished, by every piece", () => {
+  const r = seeded(12);
+  for (const kind of "RBQNKP") {
+    for (let k = 0; k < 40; k++) {
+      const h = CH.starHunt(kind, r);
+      assert.equal(h.stars.length, 3);
+      assert.ok(!h.stars.includes(h.start));
+      const seen = new Set([h.start]);
+      let frontier = [h.start];
+      for (let d = 0; d < 12 && frontier.length; d++) {
+        const nextF = [];
+        for (const at of frontier) {
+          const board = Array(64).fill("");
+          board[at] = kind;
+          for (const m of CH.pieceMoves({ board, turn: "w", castle: null, ep: -1, half: 0, full: 1 }, at)) {
+            if (!seen.has(m.to)) {
+              seen.add(m.to);
+              nextF.push(m.to);
+            }
+          }
+        }
+        frontier = nextF;
+      }
+      for (const star of h.stars) assert.ok(seen.has(star), `${kind}: star ${CH.sqName(star)} reachable`);
+    }
+  }
+});
+
+test("chess: Botty always takes a mate in one, plays only legal moves, and Clever Botty grabs a free queen", () => {
+  const r = seeded(3);
+  const swap = (q) => (q ? (q === q.toUpperCase() ? q.toLowerCase() : q.toUpperCase()) : "");
+  for (const p of CH.PUZZLES) {
+    // Flip the puzzle so Botty (Black) has the mate.
+    const s = CH.fromFEN(p.fen);
+    const flipped = { ...s, board: s.board.map((_, i) => swap(s.board[63 - i])), turn: "b", castle: { K: false, Q: false, k: false, q: false } };
+    for (const level of ["gentle", "clever"]) {
+      const m = CH.bottyMove(flipped, level, r);
+      assert.equal(CH.status(CH.makeMove(flipped, m)), "checkmate", `${level}: ${p.fen}`);
+    }
+  }
+  const free = CH.fromFEN("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1");
+  assert.equal(CH.sqName(CH.bottyMove(free, "clever", r).to), "d5");
+  let s = CH.fromFEN(CH.START);
+  for (let ply = 0; ply < 40 && CH.status(s) === "play"; ply++) {
+    const m = CH.bottyMove(s, "gentle", r);
+    assert.ok(CH.legalMoves(s).some((x) => x.from === m.from && x.to === m.to), "legal");
+    s = CH.makeMove(s, m);
+  }
+});

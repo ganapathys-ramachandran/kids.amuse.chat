@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,31 +11,32 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='58' rx='44' ry='30' fill='%23fff7e6' stroke='%23e0a43a' stroke-width='6'/%3E%3Ccircle cx='36' cy='54' r='5' fill='%23333'/%3E%3Ccircle cx='64' cy='54' r='5' fill='%23333'/%3E%3C/svg%3E">
   <meta name="author" content="{{author}}">
   <link rel="license" href="{{license}}">
-  <link rel="stylesheet" href="../../styles.css">
-  <script src="../../js/reader.js" defer></script>
-  <script src="../../js/shared/visits.js" defer></script>
+  <link rel="stylesheet" href="{{root}}styles.css">
+  <script src="{{root}}js/reader.js" defer></script>
+  <script src="{{root}}js/shared/visits.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="../../"><span class="logo" aria-hidden="true">📖</span> <span>{{brand}} <small><span>{{bookTitle}}</span></small></span></a>
+      <a class="brand" href="{{root}}"><span class="logo" aria-hidden="true">📖</span> <span>{{brand}} <small><span>{{bookTitle}}</span></small></span></a>
       <a class="kofi kofi-small" href="{{kofi}}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a>
     </div>
   </header>
 
-  <main class="wrap story" id="main">
+  <main class="wrap story" id="main" data-voices="{{voices}}" data-ui="{{ui}}">
+{{langs}}
     <h1><span aria-hidden="true">{{emoji}}</span> {{title}}</h1>
     <section class="book" aria-label="The story">
 {{pages}}
       <article class="page moral">
         <div class="art" aria-hidden="true">🌟</div>
-        <h2>The lesson</h2>
+        <h2>{{lessonWord}}</h2>
         <p>{{moral}}</p>
       </article>
     </section>
 {{next}}
-    <p class="back"><a href="../../">← All stories</a></p>
-    <p class="small-print">Retold in our own words from the {{bookTitle}}. Reading aloud uses your device's own voice: nothing is sent anywhere.</p>
+    <p class="back"><a href="{{root}}">{{allStories}}</a></p>
+    <p class="small-print">{{retold}} {{bookTitle}}. {{private}}</p>
     <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
   </main>
 

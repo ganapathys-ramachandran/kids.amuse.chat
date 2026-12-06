@@ -5,6 +5,8 @@ sent, first-party scripts only, one fixed visit-counter pixel per page, and read
 voice that runs on the device. Story pages are generated from content/stories/ by engine/build.py.
 """
 
+import html as html_lib
+import json
 import re
 import shutil
 import subprocess
@@ -27,16 +29,24 @@ REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
 
 
 def story_files():
-    return sorted(p for p in CONTENT.glob("*/*.md") if p.name != "book.md")
+    return sorted(p for p in CONTENT.glob("*/*.md") if not p.name.startswith("book."))
+
+
+def lang_of(md: Path) -> str:
+    parts = md.name.split(".")
+    return parts[1] if len(parts) == 3 else "en"
 
 
 def page_path(md: Path) -> str:
-    return f"{md.parent.name}/{md.stem.split('-', 1)[1]}/index.html"
+    slug = md.name.split(".")[0].split("-", 1)[1]
+    lang = lang_of(md)
+    return f"{md.parent.name}/{slug}/" + ("" if lang == "en" else f"{lang}/") + "index.html"
 
 
 PAGES = {"index.html": "/stories"} | {page_path(md): "/stories/" + page_path(md).rsplit("/", 1)[0] for md in story_files()}
+LANG = {page_path(md): lang_of(md) for md in story_files()}
 ALLOWED_EXTERNAL = {
-    "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
+    "https://www.ganapathy.xyz", "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
 } | {f"https://{COUNTER_HOST}/count?p={p}" for p in PAGES.values()}
 
 
@@ -72,11 +82,13 @@ class StoriesSiteTests(unittest.TestCase):
     def test_every_page_is_known(self):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))
-        self.assertGreaterEqual(len(PAGES), 6, "the index and at least five stories")
+        self.assertGreaterEqual(len(PAGES), 11, "the index and at least five stories, in English and Tamil")
 
     def test_index_lists_every_story_once(self):
         links = [a["href"] for a in self.pages["index.html"].all("a") if "corner" in a.get("class", "").split()]
-        self.assertEqual(sorted(links), sorted(rel.removesuffix("index.html") for rel in PAGES if rel != "index.html"))
+        self.assertEqual(sorted(links), sorted(rel.removesuffix("index.html") for rel in PAGES if LANG.get(rel) == "en"))
+        tamil = [a["href"] for a in self.pages["index.html"].all("a") if a.get("lang") == "ta"]
+        self.assertEqual(sorted(tamil), sorted(rel.removesuffix("index.html") for rel in PAGES if LANG.get(rel) == "ta"))
         self.assertIn('<h2 id="book-panchatantra">', self.pages["index.html"].html)
 
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
@@ -87,9 +99,15 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertGreaterEqual(html.count('<article class="page">'), 4, rel)
             self.assertEqual(html.count('<article class="page moral">'), 1, rel)
             self.assertLess(html.rindex('<article class="page">'), html.index('<article class="page moral">'), rel)
-            self.assertIn("../../", [a.get("href") for a in page.all("a")], f"{rel} links back to all stories")
-            self.assertRegex(html, r'<p class="next-story"><a href="\.\./(\.\./|[a-z-]+/)">', rel)
-            self.assertIn("device's own voice: nothing is sent anywhere", html, rel)
+            root = "../" * (rel.count("/"))
+            self.assertIn(root, [a.get("href") for a in page.all("a")], f"{rel} links back to all stories")
+            self.assertRegex(html, r'<p class="next-story"><a href="(\.\./)+([a-z-]+/)*">', rel)
+            self.assertIn(f'<html lang="{LANG[rel]}">', html, rel)
+            private = {"en": "device's own voice: nothing is sent anywhere", "ta": "சாதனத்தின் சொந்தக் குரலில்"}[LANG[rel]]
+            self.assertIn(private, html, rel)
+            self.assertIn('<p class="langs">', html, f"{rel}: a link to the other language")
+            ui = json.loads(html_lib.unescape(re.search(r'data-ui="([^"]*)"', html).group(1)))
+            self.assertEqual(set(ui), {"back", "next", "read", "pause", "slower", "normal", "theEnd", "noVoice", "tip"}, rel)
 
     def test_strict_csp_and_no_inline_code(self):
         for rel, page in self.pages.items():
@@ -166,7 +184,7 @@ class StoriesSiteTests(unittest.TestCase):
             metas = {m.get("name"): m.get("content") for m in page.all("meta")}
             self.assertEqual(metas.get("author"), AUTHOR, rel)
             self.assertIn(CC_BY, [a.get("href") for a in page.all("link") if a.get("rel") == "license"], rel)
-        self.assertIn(f"© 2026 {AUTHOR}", self.pages["index.html"].html)
+        self.assertIn('© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>', self.pages["index.html"].html, "the name links to www.ganapathy.xyz")
 
     def test_shared_visits_matches_shared(self):
         self.assertEqual((SITE / "js" / "shared" / "visits.js").read_text(encoding="utf-8"),
@@ -176,11 +194,19 @@ class StoriesSiteTests(unittest.TestCase):
 class StoryContentTests(unittest.TestCase):
     """The Markdown itself, and that broken Markdown stops the build."""
 
+    def test_translations_have_the_same_pictures_as_the_english(self):
+        for md in story_files():
+            if lang_of(md) == "en":
+                continue
+            english = md.with_name(md.name.split(".")[0] + ".md")
+            arts = lambda f: re.findall(r"(?m)^## (.+)$", f.read_text(encoding="utf-8"))
+            self.assertEqual(arts(md), arts(english), md.name)
+
     def test_stories_are_kind_short_and_plain(self):
         for md in story_files():
             text = md.read_text(encoding="utf-8")
             body = text.split("\n---\n", 1)[1]
-            words = len(re.findall(r"[A-Za-z']+", body))
+            words = len(re.findall(r"[^\s#]+", re.sub(r"(?m)^## .*$", "", body)))
             self.assertLess(words, 700, f"{md.name}: keep stories short enough to listen to in one go")
             self.assertNotRegex(body, r"(?i)\b(kill|killed|blood|die|died|dead|stupid|hate)\b", f"{md.name}: gentle words only")
             for para in re.split(r"\n\s*\n", body):
@@ -208,6 +234,10 @@ class StoryContentTests(unittest.TestCase):
             "06-html.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n<b>Bold</b> text.\n\n" + good_pages,
             "06-link.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nSee https://example.com now.\n\n" + good_pages,
             "06-empty-page.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n\n" + good_pages,
+            "06-bad-voices.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nvoices: lion=roaring\nmoral: M\n---\n\n" + good_pages,
+            "01-monkey-and-crocodile.xx.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
+            "09-no-english.ta.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
+            "01-monkey-and-crocodile.ta.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
             "bad name.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
         }
         for name, text in cases.items():

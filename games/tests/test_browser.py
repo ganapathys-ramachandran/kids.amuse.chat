@@ -130,6 +130,9 @@ class BrowserTests(unittest.TestCase):
     def test_ladders(self):
         self.check("ladders", 5)
 
+    def test_chess(self):
+        self.check("chess", 6)
+
 
 if __name__ == "__main__":
     unittest.main()

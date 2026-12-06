@@ -2,6 +2,7 @@
 title: The Monkey and the Crocodile
 emoji: 🐒🐊
 summary: A crocodile carries his friend across the river, but halfway he has a sneaky plan. Can quick thinking save the monkey?
+voices: monkey=squeaky | crocodile=low | wife=high
 moral: Stay calm and think fast in trouble. And a true friend never tricks you.
 ---
 

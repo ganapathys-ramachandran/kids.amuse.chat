@@ -33,7 +33,7 @@ CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 MIT_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/LICENSE"
 REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
 CONTRIBUTORS_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/CONTRIBUTORS.md"
-ALLOWED_EXTERNAL = {KOFI, TOTAL_URL, LEVEL_COUNT_BASE, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL} | COUNTER_URLS
+ALLOWED_EXTERNAL = {"https://www.ganapathy.xyz", KOFI, TOTAL_URL, LEVEL_COUNT_BASE, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL} | COUNTER_URLS
 # The one file allowed to count level opens (an image request, like the pixel, with fixed paths).
 COUNTER_JS = "counter.js"
 # The one file allowed to make a request: it reads the public visit total for the lessons page footer.
@@ -432,7 +432,7 @@ class LicenseTests(unittest.TestCase):
         m = re.search(r'<p class="copyright">(.*?)</p>', html, re.S)
         self.assertIsNotNone(m, "copyright line")
         line = m.group(1)
-        self.assertIn(f"© 2026 {AUTHOR}", line)
+        self.assertIn(f'© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">{AUTHOR}</a>', line, "the name links to www.ganapathy.xyz")
         self.assertIn(f'href="{MIT_URL}"', line)
         self.assertIn(f'href="{CC_BY}"', line)
         self.assertIn("credit", line)

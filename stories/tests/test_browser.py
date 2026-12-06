@@ -70,6 +70,7 @@ def run_harness(chrome, harness=HARNESS):
 
 
 STORY = SITE / "panchatantra" / "monkey-and-crocodile" / "index.html"
+TAMIL = SITE / "panchatantra" / "monkey-and-crocodile" / "ta" / "index.html"
 
 
 def make_harness(story: Path, out: Path, voices: str) -> Path:
@@ -78,9 +79,10 @@ def make_harness(story: Path, out: Path, voices: str) -> Path:
     page = story.read_text(encoding="utf-8")
     page = re.sub(r'  <meta http-equiv="Content-Security-Policy"[^>]*>\n', "", page)
     page = re.sub(r'  <img class="gc-pixel"[^>]*>\n', "", page)
-    page = page.replace('  <script src="../../js/shared/visits.js" defer></script>\n', "")  # the visit total has its own tests
-    page = page.replace('href="../../styles.css"', 'href="../../site/styles.css"')
-    page = page.replace('<script src="../../js/reader.js" defer></script>',
+    root = "../../../" if story.parent.name == "ta" else "../../"
+    page = page.replace(f'  <script src="{root}js/shared/visits.js" defer></script>\n', "")  # the visit total has its own tests
+    page = page.replace(f'href="{root}styles.css"', 'href="../../site/styles.css"')
+    page = page.replace(f'<script src="{root}js/reader.js" defer></script>',
                         f'<script>window.__voices = {voices};</script>\n  <script src="spy.js"></script>\n  <script src="fake-speech.js"></script>\n'
                         '  <script src="../../site/js/reader.js" defer></script>\n  <script src="story-tests.js" defer></script>')
     page = page.replace("</body>", '  <pre id="results" data-status="running">[]</pre>\n</body>')
@@ -91,13 +93,13 @@ def make_harness(story: Path, out: Path, voices: str) -> Path:
 class BrowserTests(unittest.TestCase):
     """A real story page in headless Chrome: page turning, reading aloud (fake voice), privacy."""
 
-    def check(self, voices, minimum):
+    def check(self, voices, minimum, story=STORY):
         chrome = find_chrome()
         if not chrome:
             if os.environ.get("CI"):
                 self.fail("Chrome not found in CI")
             self.skipTest("Chrome not found; set CHROME=/path/to/chrome")
-        harness = make_harness(STORY, BROWSER / "_story.html", voices)
+        harness = make_harness(story, BROWSER / "_story.html", voices)
         try:
             status, results = run_harness(chrome, harness)
         finally:
@@ -112,6 +114,9 @@ class BrowserTests(unittest.TestCase):
 
     def test_story_with_a_voice(self):
         self.check('[{"name": "Cloud", "lang": "en-US", "localService": false}, {"name": "Local", "lang": "en-GB", "localService": true}]', 6)
+
+    def test_tamil_story_with_a_tamil_voice(self):
+        self.check('[{"name": "Local", "lang": "en-IN", "localService": true}, {"name": "Vani", "lang": "ta-IN", "localService": true}]', 5, TAMIL)
 
     def test_story_without_an_on_device_voice(self):
         self.check('[{"name": "Cloud", "lang": "en-US", "localService": false}]', 3)

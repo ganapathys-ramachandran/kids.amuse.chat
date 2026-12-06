@@ -23,6 +23,7 @@ DOMAIN = "kids.amuse.chat"
 COUNTER_HOST = "amusechat.goatcounter.com"
 REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
 ALLOWED_EXTERNAL = {
+    "https://www.ganapathy.xyz",
     "https://ko-fi.com/ganapathy",
     "https://creativecommons.org/licenses/by/4.0/",
     f"{REPO_URL}",
@@ -100,7 +101,7 @@ class HomeTests(unittest.TestCase):
 
     def test_footer_credits_and_licenses(self):
         html = (HOME / "index.html").read_text(encoding="utf-8")
-        self.assertIn("© 2026 Ganapathy Subramanian Ramachandran", html)
+        self.assertIn('© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>', html, "the name links to www.ganapathy.xyz")
         self.assertIn("CC BY 4.0", html)
         self.assertIn("Suggest a change on GitHub", html)
 

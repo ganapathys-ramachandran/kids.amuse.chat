@@ -26,7 +26,7 @@ CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 MIT_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/LICENSE"
 REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
 CONTRIBUTORS_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/CONTRIBUTORS.md"
-ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL}
+ALLOWED_EXTERNAL = {"https://www.ganapathy.xyz", KOFI, COUNTER_URL, TOTAL_URL, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL}
 # The one file allowed to make a request: it reads the public visit total for the footer.
 VISITS_JS = "visits.js"
 # The one file allowed to make a link: a local blob: URL for "Save my song", made from the loop.
@@ -350,7 +350,7 @@ class LicenseTests(unittest.TestCase):
         m = re.search(r'<p class="copyright">(.*?)</p>', html, re.S)
         self.assertIsNotNone(m, "copyright line")
         line = m.group(1)
-        self.assertIn(f"© 2026 {AUTHOR}", line)
+        self.assertIn(f'© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">{AUTHOR}</a>', line, "the name links to www.ganapathy.xyz")
         self.assertIn(f'href="{MIT_URL}"', line)
         self.assertIn(f'href="{CC_BY}"', line)
         self.assertIn("credit", line)
