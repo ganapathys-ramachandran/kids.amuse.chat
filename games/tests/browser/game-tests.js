@@ -547,6 +547,123 @@
     });
   }
 
+  /* ---------- Tiffin Tumble ---------- */
+
+  if (GAME === "tumble") {
+    const TG = window.TumbleGame;
+    const shownBlocks = () => $$(".tumble .tb.on", stage).length;
+    test("an 8x14 box, a next piece, and three levels", async () => {
+      eq($$(".tumble .tb", stage).length, 8 * 14);
+      assert($$(".tumble-next .tb.on", stage).length >= 2, "next piece shown");
+      eq(button("🍱 Normal · ages 8–10").getAttribute("aria-pressed"), "true");
+      eq(shownBlocks(), 4, "the first piece waits at the top");
+      noNull();
+    });
+    test("start: blocks fall by themselves; buttons move, turn and drop", async () => {
+      button("▶ Start").click();
+      assert(TG.running());
+      const r0 = TG.state().pos.r;
+      await waitFor(() => TG.state().pos.r > r0, "the piece to fall");
+      const c0 = TG.state().pos.c;
+      button("Move left").click();
+      eq(TG.state().pos.c, c0 - 1);
+      button("Move right").click();
+      eq(TG.state().pos.c, c0);
+      const before = JSON.stringify(TG.state().piece.cells);
+      button("Turn").click();
+      assert(TG.state().piece.kind === "box" || JSON.stringify(TG.state().piece.cells) !== before, "turned");
+      button("Drop").click();
+      assert(TG.state().board.filter(Boolean).length >= 4, "landed");
+    });
+    test("filling the box ends the game and offers another", async () => {
+      for (let k = 0; k < 200 && TG.running(); k++) button("Drop").click();
+      assert(!TG.running() && TG.state().over, "game over");
+      assert(/tiffin box is full! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(button("▶ Play again"), "play again");
+      button("🐢 Easy · ages 5–7").click();
+      eq(TG.state().level, "easy");
+      noNull();
+    });
+  }
+
+  /* ---------- Snack Slice ---------- */
+
+  if (GAME === "slice") {
+    const SG = window.SliceGame;
+    test("shows a rule, three hearts and a play area", async () => {
+      assert(/^Slice the .+!$/.test($(".slice-rule").textContent), $(".slice-rule").textContent);
+      assert($(".slice-hud").textContent.startsWith("❤️❤️❤️"), $(".slice-hud").textContent);
+      assert($(".slice-area", stage), "area");
+      noNull();
+    });
+    test("snacks fly in once started; a right slice scores", async () => {
+      button("▶ Start").click();
+      assert(SG.running());
+      SG.advance(1.5);
+      assert($$(".snack", stage).length >= 1, "snacks on screen");
+      let good = null;
+      for (let k = 0; k < 100 && !good; k++) {
+        good = SG.state().snacks.find((x) => x.good && !x.sliced);
+        if (!good) SG.advance(0.2);
+      }
+      $(`.snack[data-id="${good.id}"]`, stage).click();
+      eq(SG.state().right, 1);
+      assert(/^Yum!/.test($(".bot-line").textContent), $(".bot-line").textContent);
+    });
+    test("a wrong slice costs a heart and explains why", async () => {
+      let bad = null;
+      for (let k = 0; k < 100 && !bad; k++) {
+        bad = SG.state().snacks.find((x) => !x.good && !x.sliced);
+        if (!bad) SG.advance(0.2);
+      }
+      $(`.snack[data-id="${bad.id}"]`, stage).click();
+      eq(SG.state().hearts, 2);
+      assert(/^Yuck! \d+ isn't one of the/.test($(".bot-line").textContent), $(".bot-line").textContent);
+    });
+    test("the round ends when time runs out, with a summary", async () => {
+      SG.advance(60);
+      assert(SG.state().over && !SG.running(), "over");
+      assert(/Time's up!.*\d+ right, \d+ wrong, \d+ got away/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq($$(".snack", stage).length, 0);
+      noNull();
+    });
+  }
+
+  /* ---------- Snakes & Ladders vs Botty ---------- */
+
+  if (GAME === "ladders") {
+    const LG = window.LaddersGame;
+    test("a 30-square board with ladders and snakes drawn", async () => {
+      eq($$(".sqr", stage).length, 30);
+      eq($$(".ladders-art .ladder", stage).length, 3);
+      eq($$(".ladders-art .snake", stage).length, 3);
+      eq($('[data-n="1"]', stage).getAttribute("aria-label"), "Square 1");
+      eq($('[data-n="3"]', stage).getAttribute("aria-label"), "Square 3: ladder to 10");
+      noNull();
+    });
+    test("rolling moves you, then Botty, and tells the story", async () => {
+      button("🎲 Roll").click();
+      await waitFor(() => !LG.busy(), "both turns");
+      eq(LG.state().turns, 2);
+      assert(/Botty rolled \d/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      const p = LG.state().pos;
+      eq(LG.shown(), p);
+      assert($$(".tokens", stage).some((x) => x.textContent.includes("🤖")), "Botty's token is on the board");
+    });
+    test("the game ends with a winner", async () => {
+      for (let k = 0; k < 200 && !LG.state().winner; k++) {
+        button("🎲 Roll").click();
+        await waitFor(() => !LG.busy(), "turns");
+      }
+      assert(LG.state().winner, "someone won");
+      assert(/You win!|Botty wins/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(button("🎲 Roll").disabled);
+      button("Full board · ages 8+").click();
+      eq($$(".sqr", stage).length, 100);
+      noNull();
+    });
+  }
+
   /* ---------- Privacy (every game, last) ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {

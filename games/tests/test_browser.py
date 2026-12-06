@@ -121,6 +121,15 @@ class BrowserTests(unittest.TestCase):
     def test_bike(self):
         self.check("bike", 6)
 
+    def test_tumble(self):
+        self.check("tumble", 5)
+
+    def test_slice(self):
+        self.check("slice", 6)
+
+    def test_ladders(self):
+        self.check("ladders", 5)
+
 
 if __name__ == "__main__":
     unittest.main()

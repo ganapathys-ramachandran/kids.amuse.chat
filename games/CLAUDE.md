@@ -18,10 +18,12 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/trail/` | Snail trail (all ages; 4x4/5x5/6x6): one path through every square, numbers in order, end on the last; drag or tap, tap the trail to rub back | `js/trail.js`, `js/trail-logic.js` |
 | `site/quilt/` | Paati's quilt (all ages; 4x4/5x5/6x6): cut into rectangles, each holds one number = its size; one answer (solver-checked); tap two corners or drag | `js/quilt.js`, `js/quilt-logic.js` |
 | `site/bike/` | Dosa Dash motorbike racer (all ages: Easy/Fast/Turbo): 3 lanes, dodge cars and cones, coins, 3 hearts; ➕ Maths race gates (+ to 10; ± to 20; ×); canvas; best score only while the page is open | `js/bike.js`, `js/bike-logic.js` |
+| `site/tumble/` | Tiffin Tumble falling blocks (all ages): 8x14 box; Easy = 2-4 square pieces, Normal/Fast = 4-square; tap left/middle/right of the box too | `js/tumble.js`, `js/tumble-logic.js` |
+| `site/slice/` | Snack Slice (all ages): numbered snacks fly up; tap/swipe those matching the rule (even/odd/bigger than; multiples; primes, squares); 3 hearts, 45 s | `js/slice.js`, `js/slice-logic.js` |
+| `site/ladders/` | Snakes & Ladders vs Botty (5-10): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |
 
 - The index groups games by age (Ages 5–7, 8–10, 11–13); a game can sit in more than one group.
-- Ideas the user liked for later batches: falling blocks, snack ninja
-  (swipe right answers), Snakes & Ladders vs Botty (arcade); chess (pieces → mate-in-one → vs Botty).
+- Ideas the user liked for later batches: chess (pieces → mate-in-one → vs Botty).
   Use our own names and look, never copies of branded games. (User asked for "Zip and Patches" style
   puzzles on 2026-12-05: built as Snail trail and Paati's quilt, our own names and look.)
 

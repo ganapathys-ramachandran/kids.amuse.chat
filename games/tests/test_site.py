@@ -31,6 +31,9 @@ PAGES = {
     "trail/index.html": "/games/trail",
     "quilt/index.html": "/games/quilt",
     "bike/index.html": "/games/bike",
+    "tumble/index.html": "/games/tumble",
+    "slice/index.html": "/games/slice",
+    "ladders/index.html": "/games/ladders",
 }
 ALLOWED_EXTERNAL = {
     "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",

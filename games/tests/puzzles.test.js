@@ -373,3 +373,187 @@ test("bike: a careful rider survives two minutes on every level and gets every m
     assert.ok(s.speed <= B.LEVELS[level].maxSpeed);
   }
 });
+
+/* ---------- Tiffin Tumble (falling blocks) ---------- */
+
+const TT = require("../site/js/tumble-logic.js");
+
+test("tumble: pieces turn back to themselves after four quarter turns; easy uses small pieces", () => {
+  for (const set of [TT.SMALL, TT.FOUR]) {
+    for (const cells of Object.values(set)) {
+      let c = TT.normalise(cells);
+      const start = JSON.stringify(c);
+      for (let k = 0; k < 4; k++) c = TT.turn(c);
+      assert.equal(JSON.stringify(c), start);
+    }
+  }
+  const r = seeded(3);
+  for (let k = 0; k < 50; k++) {
+    assert.ok(TT.randomPiece("easy", r).cells.length <= 4);
+    assert.equal(TT.randomPiece("fast", r).cells.length, 4);
+  }
+});
+
+test("tumble: pieces stay inside the box, fall, land and stack", () => {
+  const r = seeded(4);
+  let s = TT.newGame("normal", r);
+  for (let k = 0; k < 12; k++) s = TT.shift(s, -1);
+  assert.ok(s.pos.c >= 0 && TT.fits(s.board, s.piece.cells, s.pos.r, s.pos.c));
+  for (let k = 0; k < 12; k++) s = TT.shift(s, 1);
+  assert.ok(Math.max(...s.piece.cells.map((x) => x[1])) + s.pos.c < TT.W);
+  const r0 = s.pos.r;
+  s = TT.step(s, r);
+  assert.equal(s.pos.r, r0 + 1);
+  s = TT.drop(s, r);
+  assert.equal(s.board.filter(Boolean).length, 4, "landed piece is on the board");
+  assert.ok(s.board.slice(-TT.W).some(Boolean), "it landed on the floor");
+});
+
+test("tumble: a full row clears and scores; a full box ends the game", () => {
+  const r = seeded(6);
+  let s = TT.newGame("normal", r);
+  const board = Array(TT.W * TT.H).fill("");
+  for (let c = 0; c < TT.W - 1; c++) board[(TT.H - 1) * TT.W + c] = "red";
+  board[(TT.H - 2) * TT.W] = "blue";
+  s = { ...s, board, piece: { kind: "long", colour: "blue", cells: [[0, 0], [1, 0], [2, 0], [3, 0]] }, pos: { r: 0, c: TT.W - 1 } };
+  s = TT.drop(s, r);
+  assert.equal(s.last, 1);
+  assert.equal(s.lines, 1);
+  assert.ok(s.score >= TT.POINTS[1]);
+  assert.equal(s.board[(TT.H - 1) * TT.W], "blue", "rows above fall down");
+  let g = TT.newGame("fast", seeded(1));
+  for (let k = 0; k < 200 && !g.over; k++) g = TT.drop(g, r);
+  assert.ok(g.over, "dropping everything in the middle fills the box");
+  assert.equal(TT.drop(g, r), g);
+  assert.ok(TT.speed({ level: "fast", lines: 100 }) >= 160 && TT.speed({ level: "easy", lines: 0 }) === 900);
+});
+
+/* ---------- Snack Slice ---------- */
+
+const SL = require("../site/js/slice-logic.js");
+
+test("slice: rules are right, and every level has snacks to slice and to leave", () => {
+  assert.deepEqual([2, 3, 4, 9, 11, 25, 49].map(SL.isPrime), [true, true, false, false, true, false, false]);
+  assert.ok(SL.matches({ kind: "times", k: 4 }, 12) && !SL.matches({ kind: "times", k: 4 }, 10));
+  assert.ok(SL.matches({ kind: "square" }, 36) && !SL.matches({ kind: "square" }, 35));
+  assert.ok(SL.matches({ kind: "bigger", k: 5 }, 6) && !SL.matches({ kind: "bigger", k: 5 }, 5));
+  const r = seeded(7);
+  for (const level of Object.keys(SL.LEVELS)) {
+    for (let k = 0; k < 60; k++) {
+      const rule = SL.makeRule(level, r);
+      const all = Array.from({ length: SL.LEVELS[level].max }, (_, i) => i + 1);
+      assert.ok(all.some((n) => SL.matches(rule, n)) && all.some((n) => !SL.matches(rule, n)), rule.text);
+      assert.ok(rule.text.length > 3);
+    }
+  }
+});
+
+test("slice: snacks fly up and fall; right slices score, wrong ones cost hearts", () => {
+  const r = seeded(8);
+  let s = SL.newRound("medium", r);
+  s = SL.step(s, 0.5, r);
+  assert.ok(s.snacks.length >= 1);
+  const first = s.snacks[0];
+  assert.ok(first.y < 108, "thrown upwards");
+  const good = () => s.snacks.find((x) => x.good && !x.sliced);
+  const bad = () => s.snacks.find((x) => !x.good && !x.sliced);
+  for (let k = 0; k < 200 && (!good() || !bad()); k++) s = SL.step(s, 0.1, r);
+  s = SL.slice(s, good().id);
+  assert.equal(s.right, 1);
+  assert.equal(SL.slice(s, s.snacks.find((x) => x.sliced).id), s, "can't slice twice");
+  for (let h = SL.HEARTS; h > 0; h--) {
+    for (let k = 0; k < 200 && !bad(); k++) s = SL.step(s, 0.1, r);
+    s = SL.slice(s, bad().id);
+  }
+  assert.ok(s.over);
+  assert.equal(s.last, "hearts");
+  assert.equal(s.hearts, 0);
+});
+
+test("slice: a careful slicer gets three stars; rounds end after the time", () => {
+  for (const level of Object.keys(SL.LEVELS)) {
+    const r = seeded(level.length);
+    let s = SL.newRound(level, r);
+    while (!s.over) {
+      s = SL.step(s, 1 / 30, r);
+      for (const x of s.snacks) if (x.good && !x.sliced && x.y < 90) s = SL.slice(s, x.id);
+    }
+    assert.equal(s.last, "time");
+    assert.equal(s.wrong, 0);
+    assert.equal(s.missed, 0);
+    assert.ok(s.t >= SL.SECONDS);
+    assert.equal(SL.stars(s), 3, `${level}: ${s.right} right`);
+  }
+});
+
+/* ---------- Snakes & Ladders vs Botty ---------- */
+
+const LD = require("../site/js/ladders-logic.js");
+
+test("ladders: boards are fair: ladders go up, snakes go down, no chains, nothing on the first or last square", () => {
+  for (const [name, b] of Object.entries(LD.BOARDS)) {
+    const starts = [...Object.keys(b.ladders), ...Object.keys(b.snakes)].map(Number);
+    const ends = [...Object.values(b.ladders), ...Object.values(b.snakes)];
+    assert.equal(new Set(starts).size, starts.length, name);
+    for (const [a, z] of Object.entries(b.ladders)) assert.ok(z > Number(a), `${name} ladder ${a}`);
+    for (const [a, z] of Object.entries(b.snakes)) assert.ok(z < Number(a), `${name} snake ${a}`);
+    for (const e of ends) assert.ok(!starts.includes(e), `${name}: ${e} would chain`);
+    assert.ok(!starts.includes(1) && !starts.includes(b.size));
+    assert.ok(Object.keys(b.ladders).length <= LD.GOOD.length && Object.keys(b.snakes).length <= LD.OOPS.length);
+    assert.equal(b.size % b.cols, 0);
+    const seen = new Set();
+    for (let n = 1; n <= b.size; n++) {
+      const { row, col } = LD.coords(b, n);
+      seen.add(`${row},${col}`);
+      if (n > 1) {
+        const p = LD.coords(b, n - 1);
+        assert.equal(Math.abs(p.row - row) + Math.abs(p.col - col), 1, `${name}: ${n - 1} → ${n} are neighbours`);
+      }
+    }
+    assert.equal(seen.size, b.size);
+    assert.deepEqual(LD.coords(b, 1), { row: b.size / b.cols - 1, col: 0 });
+  }
+});
+
+test("ladders: moves climb ladders, slide down snakes and bounce off the end", () => {
+  const b = LD.BOARDS.short;
+  assert.deepEqual(LD.move(b, 0, 3), { from: 0, roll: 3, landed: 3, to: 10, via: "ladder", bounced: false, path: [1, 2, 3], note: LD.GOOD[0], won: false });
+  const snake = LD.move(b, 10, 3);
+  assert.equal(snake.to, 5);
+  assert.equal(snake.via, "snake");
+  assert.equal(snake.note, LD.OOPS[0]);
+  const bounce = LD.move(b, 27, 5);
+  assert.ok(bounce.bounced);
+  assert.equal(bounce.landed, 28);
+  assert.deepEqual(bounce.path, [28, 29, 30, 29, 28]);
+  assert.equal(bounce.to, 17, "and the snake on 28 still bites");
+  assert.ok(LD.move(b, 26, 4).won);
+  const r = seeded(5);
+  for (let k = 0; k < 600; k++) {
+    const n = LD.rollDie(r);
+    assert.ok(n >= 1 && n <= 6);
+  }
+});
+
+test("ladders: games take turns and always end with a winner", () => {
+  for (const name of Object.keys(LD.BOARDS)) {
+    const r = seeded(name.length * 3);
+    const winners = { kid: 0, botty: 0 };
+    for (let g = 0; g < 200; g++) {
+      let s = LD.newGame(name);
+      let who = "kid";
+      while (!s.winner) {
+        assert.equal(s.turn, who);
+        const res = LD.play(s, LD.rollDie(r));
+        assert.equal(res.move.who, who);
+        s = res.state;
+        who = who === "kid" ? "botty" : "kid";
+        assert.ok(s.turns < 2000);
+      }
+      winners[s.winner] += 1;
+      assert.equal(s.pos[s.winner], LD.BOARDS[name].size);
+      assert.equal(LD.play(s, 3).state, s, "nothing after a win");
+    }
+    assert.ok(winners.kid > 50 && winners.botty > 50, `${name}: ${JSON.stringify(winners)}`);
+  }
+});
