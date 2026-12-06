@@ -171,13 +171,16 @@
     assert(/not yet/.test($(".bot-line", w).textContent), "hint after a wrong first tap");
     eq($$(".recipe-done li", w).length, 0, "nothing added");
     assert(button(w, "Make another dosa").hidden, "no 'make another' yet");
+    eq(getComputedStyle(button(w, "Make another dosa")).display, "none", "hidden buttons are really not shown");
   });
 
   test("recipe: the right order makes a perfect dosa, and 'make another' starts again", async () => {
     await goTo("c1recipe");
     const w = lastWidget();
     for (let i = 0; i < L.RECIPE.length; i++) {
+      const b = button(w, L.RECIPE[i]);
       click(w, L.RECIPE[i]);
+      eq(getComputedStyle(b).display, "none", "a used step disappears");
       eq($$(".recipe-done li", w).length, i + 1, `step ${i + 1} added`);
     }
     eq($$(".recipe-done li", w).map((li) => li.textContent), [...L.RECIPE], "program in order");

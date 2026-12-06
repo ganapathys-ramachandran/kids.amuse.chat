@@ -6,6 +6,7 @@
     home/        ->  /            (the home page, its 404 page and the CNAME for the whole site)
     study/site/  ->  /study/
     music/site/  ->  /music/
+    games/site/  ->  /games/
 
 Each part keeps its own folder, tests and relative links, so it works the same under its path.
 Standard library only. The output folder is created fresh (it must not exist yet, or be named _site).
@@ -18,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PARTS = {"": ROOT / "home", "study": ROOT / "study" / "site", "music": ROOT / "music" / "site"}
+PARTS = {"": ROOT / "home", "study": ROOT / "study" / "site", "music": ROOT / "music" / "site", "games": ROOT / "games" / "site"}
 SKIP = {".DS_Store"}
 
 

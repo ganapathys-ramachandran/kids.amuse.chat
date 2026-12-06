@@ -1,0 +1,331 @@
+// Shared game cards (shared/js/, copied into each part that lists it in shared.txt): the dosa recipe,
+// Botty the robot, and Botty's weather rule. Used by Study's Coding lesson and the Games corner.
+// Builds the DOM with createElement/textContent only. Exposes root.IdlyGames for chat.js.
+(function (root) {
+  "use strict";
+  const L = root.CodingLogic;
+  const reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion ? 0 : ms));
+
+  function el(tag, props, ...children) {
+    const node = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (k.startsWith("aria-") || k.startsWith("data-") || k === "role") node.setAttribute(k, v);
+        else node[k] = v;
+      }
+    }
+    for (const c of children) if (c != null) node.append(c);
+    return node;
+  }
+
+  function say(line, text) {
+    line.textContent = text;
+    line.classList.remove("pop");
+    void line.offsetWidth; // restart the animation
+    line.classList.add("pop");
+  }
+
+  /* ---------- Level 1: make a dosa, step by step ---------- */
+
+  const noop = () => {};
+
+  function recipe(opts) {
+    const solved = (opts && opts.solved) || noop;
+    let done = 0;
+    const steps = el("ol", { className: "recipe-done", "aria-label": "Your program" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the first step." });
+    const pile = el("div", { className: "row-buttons recipe-pile" });
+    const again = el("button", { type: "button", className: "btn small", textContent: "Make another dosa", hidden: true });
+
+    function build() {
+      done = 0;
+      steps.replaceChildren();
+      again.hidden = true;
+      line.textContent = "Tap the first step.";
+      pile.replaceChildren(
+        ...L.RECIPE_JUMBLED.map((i) => {
+          const b = el("button", { type: "button", className: "btn ghost small", textContent: L.RECIPE[i], "data-step": String(i) });
+          b.addEventListener("click", () => {
+            if (b.disabled) return;
+            if (!L.isNextStep(done, i)) {
+              say(line, done === 0 ? "Hmm, not yet! What has to happen first? 🤔" : "Hmm, not yet! What has to happen before that? 🤔");
+              return;
+            }
+            done++;
+            b.disabled = true;
+            b.hidden = true;
+            steps.append(el("li", { textContent: L.RECIPE[i] }));
+            if (done === L.RECIPE.length) {
+              say(line, "Perfect dosa! 🥞 Five steps in the right order. That's a program!");
+              again.hidden = false;
+              solved();
+            } else {
+              say(line, `Yes! Step ${done} done. What's next?`);
+            }
+          });
+          return b;
+        })
+      );
+    }
+
+    again.addEventListener("click", build);
+    build();
+    return el(
+      "div",
+      { className: "widget recipe" },
+      el("h3", { textContent: "Make a dosa 🥞" }),
+      el("p", { className: "hint", textContent: "Tap the steps in the right order." }),
+      pile,
+      steps,
+      line,
+      el("div", { className: "row-buttons" }, again)
+    );
+  }
+
+  /* ---------- Chapters 2 and 3: program Botty the robot ---------- */
+
+  // Story details (who Botty visits, what's in the way) come from the chat's story for this play.
+  const DEFAULT_LOOK = Object.freeze({ friend: "Idly", face: "idly", obstacle: "tiffin tower", obstacles: "tiffin towers", wall: "🍱" });
+  const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️" });
+
+  function robotGame(kind, opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    const vars = (opts && opts.story && opts.story.vars) || {};
+    const look = {};
+    for (const k of Object.keys(DEFAULT_LOOK)) look[k] = typeof vars[k] === "string" && vars[k] ? vars[k] : DEFAULT_LOOK[k];
+    let puzzle = L.makeMaze(kind, rand);
+    let program = [];
+    let running = false;
+    let cells = [];
+
+    const board = el("div", { className: "robot-grid", role: "img" });
+    const list = el("ol", { className: "robot-program", "aria-label": "Your program" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const arrows = Object.keys(L.DIRS).map((dir) => {
+      const b = el("button", { type: "button", className: "btn small arrow", textContent: L.ARROWS[dir], "aria-label": `Add step: ${dir}` });
+      b.addEventListener("click", () => change(L.addStep(program, dir)));
+      return b;
+    });
+    const repeats = puzzle.loops
+      ? [2, 3, 4].map((t) => {
+          const b = el("button", { type: "button", className: "btn ghost small", textContent: `×${t}`, "aria-label": `Repeat the last step ${t} times` });
+          b.addEventListener("click", () => change(L.setRepeat(program, t)));
+          return b;
+        })
+      : [];
+    const runBtn = el("button", { type: "button", className: "btn small", textContent: "▶ Run" });
+    const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
+    const clearBtn = el("button", { type: "button", className: "btn ghost small", textContent: "Clear" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New maze" });
+    runBtn.addEventListener("click", go);
+    undoBtn.addEventListener("click", () => change(L.undo(program)));
+    clearBtn.addEventListener("click", () => change([]));
+    newBtn.addEventListener("click", () => {
+      if (running) return;
+      puzzle = L.makeMaze(kind, rand);
+      build();
+      change([]);
+    });
+
+    function describe() {
+      const where = ([x, y]) => `row ${y + 1}, column ${x + 1}`;
+      const plural = look.obstacles.charAt(0).toUpperCase() + look.obstacles.slice(1);
+      return `${puzzle.size} by ${puzzle.size} grid. Botty the robot is at ${where(puzzle.start)}. ${look.friend} is at ${where(puzzle.goal)}. ${plural} at ${puzzle.walls.map(where).join("; ")}.`;
+    }
+
+    // (Re)build the grid for the current maze.
+    function build() {
+      board.replaceChildren();
+      board.classList.toggle("big", puzzle.size > 5);
+      board.setAttribute("aria-label", describe());
+      cells = [];
+      for (let y = 0; y < puzzle.size; y++) {
+        for (let x = 0; x < puzzle.size; x++) {
+          const cell = el("span", { className: "cell" });
+          if (L.isWall(puzzle, x, y)) cell.classList.add("wall");
+          cells.push(cell);
+          board.append(cell);
+        }
+      }
+      card.puzzle = puzzle; // read-only hook for the browser tests
+    }
+
+    function draw(at, trail) {
+      cells.forEach((cell, i) => {
+        const x = i % puzzle.size;
+        const y = Math.floor(i / puzzle.size);
+        const here = at[0] === x && at[1] === y;
+        const goal = puzzle.goal[0] === x && puzzle.goal[1] === y;
+        cell.classList.toggle("bot", here);
+        cell.classList.toggle("goal", goal);
+        cell.classList.toggle("trail", trail.some(([tx, ty]) => tx === x && ty === y) && !here);
+        if (here) cell.textContent = "🤖";
+        else if (goal) cell.replaceChildren(el("span", { className: `face face-${look.face}`, "aria-hidden": "true" }, el("span"), el("span")));
+        else cell.textContent = L.isWall(puzzle, x, y) ? look.wall : "";
+      });
+    }
+
+    function sync() {
+      list.replaceChildren(...program.map((b) => el("li", { textContent: L.blockLabel(b) })));
+      if (!program.length) list.append(el("li", { className: "empty", textContent: "No steps yet" }));
+      const full = program.length >= L.MAX_BLOCKS;
+      for (const b of arrows) b.disabled = running || full;
+      for (const b of repeats) b.disabled = running || !program.length;
+      runBtn.disabled = running;
+      newBtn.disabled = running;
+      undoBtn.disabled = running || !program.length;
+      clearBtn.disabled = running || !program.length;
+      return full;
+    }
+
+    function change(next) {
+      if (running) return;
+      program = next;
+      draw(puzzle.start, []);
+      if (sync()) say(line, "That's all the steps Botty can remember! Try a shorter program.");
+      else line.textContent = program.length ? `${program.length} step${program.length === 1 ? "" : "s"}. Press ▶ Run when you're ready.` : "Tap the arrows to build a program.";
+    }
+
+    async function go() {
+      if (running) return;
+      const result = L.run(puzzle, program);
+      running = true;
+      sync();
+      for (let i = 0; i < result.path.length; i++) {
+        draw(result.path[i], result.path.slice(0, i));
+        await sleep(i === 0 ? 120 : 260);
+      }
+      running = false;
+      sync();
+      say(line, message(result));
+      if (result.outcome === "goal") solved({ steps: program.length, best: puzzle.best, moves: L.moveCount(program) });
+    }
+
+    function message(r) {
+      const n = program.length;
+      const steps = `${n} step${n === 1 ? "" : "s"}`;
+      if (r.outcome === "goal") {
+        const moves = L.moveCount(program);
+        let text = `Yay! 🎉 Botty reached ${look.friend} in ${steps}.`;
+        if (puzzle.loops && moves > n) text += ` Without loops that would be ${moves} steps!`;
+        if (n > puzzle.best) text += ` Can you do it in ${puzzle.best}?`;
+        return text;
+      }
+      if (r.outcome === "wall") return `Bonk! ${look.wall} Botty bumped into a ${look.obstacle} on move ${r.move}. That's a bug. Can you fix it?`;
+      if (r.outcome === "edge") return `Whoa! 🙀 Botty nearly fell off the edge on move ${r.move}. That's a bug. Can you fix it?`;
+      if (r.outcome === "short") return `Botty stopped, but ${look.friend} is still over there. Add more steps!`;
+      return "Botty needs instructions first! Tap the arrows.";
+    }
+
+    const card = el(
+      "div",
+      { className: "widget robot" },
+      el("h3", { textContent: TITLES[kind] || TITLES.first }),
+      el("p", { className: "hint", textContent: puzzle.loops ? "Tap an arrow, then a × button to repeat it." : "Tap the arrows to add steps, then press Run." }),
+      board,
+      el("div", { className: "row-buttons" }, ...arrows),
+      repeats.length ? el("div", { className: "row-buttons" }, ...repeats) : null,
+      list,
+      el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn),
+      line
+    );
+    build();
+    change([]);
+    return card;
+  }
+
+  const robot = (opts) => robotGame("first", opts);
+  const robotLoop = (opts) => robotGame("loops", opts);
+  const robotSecret = (opts) => robotGame("secret", opts);
+
+  /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
+
+  function ruleGame(kind, opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    const spec = L.RULE_KINDS[kind];
+    let rule = { branches: spec.start.branches.map((b) => ({ ...b })), otherwise: spec.start.otherwise };
+    let running = false;
+
+    const weatherText = (w) => `${L.WEATHER[w]} ${w}`;
+    const itemText = (t) => `${L.ITEMS[t]} ${t}`;
+    const items = Object.keys(L.ITEMS);
+    const parts = []; // every tappable part, so they can be locked while testing
+
+    function part(text, label, onTap) {
+      const b = el("button", { type: "button", className: "btn ghost small rule-part", textContent: text, "aria-label": label });
+      b.addEventListener("click", () => {
+        if (running) return;
+        onTap(b);
+        results.replaceChildren();
+        line.textContent = "Rule changed. Press ▶ Test the rule!";
+      });
+      parts.push(b);
+      return b;
+    }
+
+    const lines = rule.branches.map((branch, i) => {
+      const n = i + 1;
+      const cond = part(weatherText(branch.when), `Line ${n} weather: ${branch.when}. Tap to change.`, (b) => {
+        branch.when = L.cycle(spec.weathers, branch.when);
+        b.textContent = weatherText(branch.when);
+        b.setAttribute("aria-label", `Line ${n} weather: ${branch.when}. Tap to change.`);
+      });
+      const take = part(itemText(branch.take), `Line ${n} Botty takes: ${branch.take}. Tap to change.`, (b) => {
+        branch.take = L.cycle(items, branch.take);
+        b.textContent = itemText(branch.take);
+        b.setAttribute("aria-label", `Line ${n} Botty takes: ${branch.take}. Tap to change.`);
+      });
+      return el("p", { className: "rule-line" }, el("strong", { className: "kw", textContent: i === 0 ? "IF" : "ELSE IF" }), " it's ", cond, " → take ", take);
+    });
+    const otherwise = part(itemText(rule.otherwise), `Else Botty takes: ${rule.otherwise}. Tap to change.`, (b) => {
+      rule.otherwise = L.cycle(items, rule.otherwise);
+      b.textContent = itemText(rule.otherwise);
+      b.setAttribute("aria-label", `Else Botty takes: ${rule.otherwise}. Tap to change.`);
+    });
+    lines.push(el("p", { className: "rule-line" }, el("strong", { className: "kw", textContent: "ELSE" }), " → take ", otherwise));
+
+    const results = el("ol", { className: "rule-days", "aria-label": "Test days" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the parts of the rule to change them." });
+    const test = el("button", { type: "button", className: "btn small", textContent: "▶ Test the rule" });
+    test.addEventListener("click", go);
+
+    async function go() {
+      if (running) return;
+      running = true;
+      for (const b of parts.concat(test)) b.disabled = true;
+      const { results: days, ok } = L.checkRule(rule, L.makeDays(kind, rand));
+      results.replaceChildren();
+      for (let i = 0; i < days.length; i++) {
+        const d = days[i];
+        results.append(el("li", { className: d.ok ? "ok" : "bad", textContent: `Day ${i + 1}: ${weatherText(d.weather)} → Botty takes ${itemText(d.take)} ${d.ok ? "✅" : "❌ " + d.oops}` }));
+        await sleep(350);
+      }
+      running = false;
+      for (const b of parts.concat(test)) b.disabled = false;
+      const bad = days.filter((d) => !d.ok).length;
+      say(line, ok ? "Perfect rule! 🎉 Botty brought the right thing every single day." : `Botty got ${bad} day${bad === 1 ? "" : "s"} wrong. Fix the rule and test again!`);
+      if (ok) solved();
+    }
+
+    const card = el(
+      "div",
+      { className: "widget rule" },
+      el("h3", { textContent: kind === "ifElseIf" ? "Botty's windy-day rule 🌬️" : "Botty's weather rule 🌦️" }),
+      el("p", { className: "hint", textContent: "Tap a part to change it. Then test the rule on four random days." }),
+      ...lines,
+      el("div", { className: "row-buttons" }, test),
+      results,
+      line
+    );
+    card.rule = rule; // read-only hook for the browser tests
+    return card;
+  }
+
+  const ifElse = (opts) => ruleGame("ifElse", opts);
+  const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
+
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, ifElse, ifElseIf, el };
+})(typeof window !== "undefined" ? window : undefined);
