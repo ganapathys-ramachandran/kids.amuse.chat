@@ -16,7 +16,7 @@ content/
 After editing, rebuild and test (no installs needed):
 
 ```bash
-python3 tools/build_content.py        # writes site/js/content-<lesson>.js (don't edit those by hand)
+python3 engine/build.py              # from the repo root: lesson data, lesson pages and cards (don't edit those by hand)
 python3 -m unittest discover tests
 node --test tests/
 ```

@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] If I changed `study/content/`, I ran `python3 study/tools/build_content.py`.
+- [ ] If I changed `study/content/`, I ran `python3 engine/build.py`.
 - [ ] Tests pass for what I changed (see CONTRIBUTING.md: root, `study/`, `music/`).
 - [ ] The site still stores and sends nothing about a child (no new inputs, storage or network requests).
 - [ ] New copy is kind, kid-friendly, and never asks for personal information.

@@ -67,7 +67,8 @@ def read(path):
 
 
 def js_files():
-    return sorted((SITE / "js").glob("*.js"))
+    # Includes the engine copies in js/engine/ (built from engine/js/ by engine/build.py).
+    return sorted((SITE / "js").rglob("*.js"))
 
 
 def strip_js_comments(src):
@@ -211,7 +212,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/logic.js", "../js/content-ai.js", "../js/lesson.js", "../js/games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/logic.js", "../js/games.js", "../js/content-ai.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js"])
 
     def test_every_script_file_is_loaded_somewhere(self):
         loaded = set()
@@ -249,7 +250,7 @@ class CodingPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/coding-logic.js", "../js/content-coding.js", "../js/lesson.js", "../js/coding-games.js", "../js/counter.js", "../js/story.js", "../js/chat.js"])
+        self.assertEqual(order, ["../js/coding-logic.js", "../js/coding-games.js", "../js/content-coding.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js"])
         for s in self.page.scripts:
             self.assertIn("defer", s, s["src"])
             self.assertTrue(local_target(CODING, s["src"]).is_file(), s["src"])
@@ -312,10 +313,10 @@ class PrivacyTests(unittest.TestCase):
         self.assertLess(code.index('img.referrerPolicy = "no-referrer"'), code.index("img.src = url"), "no referrer, set before src")
         self.assertEqual(len(re.findall(r"\bImage\b", js_code_only(code))), 1, "one image, nowhere else")
         self.assertNotRegex(code, r"fetch|XMLHttpRequest|sendBeacon|innerHTML", "nothing else")
-        chat = read(SITE / "js" / "chat.js")
+        chat = read(SITE / "js" / "engine" / "chat.js")
         self.assertIn("root.IdlyCount.seen(id)", chat, "chat passes only the node id")
         self.assertIn("root.IdlyCount.seen(`${nodeId}:solved`)", chat, "puzzles report only which node was solved")
-        self.assertIn(r"const PATH_RX = /^\/study\/[a-z]{2,20}\/(level[1-9][0-9]?(\/(done|solved|secret))?|graduated)$/;", code)
+        self.assertIn(r"const PATH_RX = /^\/[a-z]{2,20}\/[a-z][a-z0-9-]{1,30}\/(level[1-9][0-9]?(\/(done|solved|secret))?|graduated)$/;", code)
 
     def test_visit_total_is_one_fixed_cookieless_read(self):
         code = strip_js_comments(self.js[VISITS_JS])

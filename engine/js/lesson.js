@@ -1,5 +1,5 @@
 // The lesson engine: turns a lesson's content (data built from content/<lesson>/*.md by
-// tools/build_content.py, loaded as root.IdlyContent) into the conversation chat.js plays
+// engine/build.py, loaded as root.IdlyContent) into the conversation chat.js plays
 // (root.IdlyFlow). Code only: every word kids see lives in the Markdown files.
 (function (root) {
   "use strict";

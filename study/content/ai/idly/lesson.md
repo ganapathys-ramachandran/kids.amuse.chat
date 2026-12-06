@@ -5,6 +5,19 @@ narrator: idly
 count: /study/ai
 graduated: l12grad
 widgets: teach | words | bias | pixels
+order: 1
+page: ai
+pageTitle: Lesson 1: AI
+description: Chat with Idly on Amuse and learn how AI really works. Teach a robot, build sentences like a chatbot, and learn to use AI safely. For curious kids, free, no sign-up.
+face: idly
+subtitle: Lesson 1 · learn AI by chatting
+subtitleShort: Lesson 1 · AI
+heading: Amuse: chat with Idly and learn how AI works
+chatWith: Idly
+games: logic.js | games.js
+cardName: AI
+card: A story that changes a little every play: Idly, a rice cake with a brain made of numbers, wakes up knowing nothing and learns how AI works: **I**ntelligence, **D**ata, **L**earning & **Y**ou. 12 chapters, hidden secrets and 3 endings.
+cardGo: Start the story →
 ---
 
 # Idly's Big Brain Adventure (Lesson 1: AI)

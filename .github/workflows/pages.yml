@@ -53,11 +53,15 @@ jobs:
           python-version: "3.12"
       - name: Home page and the assembled site
         run: python -m unittest discover tests -v
+      - name: Engine (and every generated file is up to date)
+        run: |
+          python engine/build.py --check
+          node --test engine/tests/lesson.test.js
       - name: Study
         working-directory: study
         run: |
           python -m unittest discover tests -v
-          node --test tests/app.test.js tests/visits.test.js tests/counter.test.js tests/coding.test.js tests/lesson.test.js
+          node --test tests/app.test.js tests/visits.test.js tests/counter.test.js tests/coding.test.js tests/every-lesson.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
       - name: Music

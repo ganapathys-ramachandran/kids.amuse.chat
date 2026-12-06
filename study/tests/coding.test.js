@@ -5,7 +5,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../site/js/coding-logic.js");
 const { CODING: C, AI } = require("./lessons.js"); // built from content/*/*.md, like the pages do
-const S = require("../site/js/story.js");
+const S = require("../../engine/js/story.js");
 const { FLOW, START, DEFAULT_WHO, CHARACTERS, WIDGETS, WORDS, LAST_LEVEL, KOFI_URL, STORY } = C;
 const STORIES = S.allStories(STORY); // every cast × obstacle × place combination, all secrets on
 
@@ -275,7 +275,7 @@ test("copy is bubble-sized in every story, bold is balanced, no HTML, and it nev
 
 test("conversation is plain JSON, and counted level hubs exist", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(FLOW)), FLOW);
-  const counter = require("../site/js/counter.js");
+  const counter = require("../../engine/js/counter.js");
   const table = counter.buildTable(C);
   for (let n = 1; n <= LAST_LEVEL; n++) assert.equal(table[`code${n}`], `/study/coding/level${n}`);
   for (let n = 1; n <= LAST_LEVEL; n++) assert.ok(C.CHAPTERS[n - 1].solved.length === 1, `chapter ${n} has one puzzle`);

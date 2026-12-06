@@ -26,13 +26,13 @@ This site is for kids (about 8 to 13), so a few promises are tested and must sta
 
 - **Nothing about a child is stored or sent.** No inputs or forms, no cookies or storage, no new
   network requests. The only requests are the visit counters (and Study's fixed chapter counts in
-  `study/site/js/counter.js`); don't add others. Music never uses the microphone or audio files.
+  `engine/js/counter.js`); don't add others. Music never uses the microphone or audio files.
 - **Scripted, not a real AI.** Every line a child sees is written and reviewed.
 - **Never ask a child for personal information**, and keep the copy quirky, humble and kind.
 
 ## Before you send a pull request
 
-1. If you changed `study/content/`, rebuild the lesson data: `python3 study/tools/build_content.py`.
+1. If you changed `study/content/`, rebuild the lesson data: `python3 engine/build.py`.
 2. Run the tests for what you changed (no installs needed):
    ```bash
    python3 -m unittest discover tests                         # home page and the published site
