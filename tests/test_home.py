@@ -1,0 +1,132 @@
+"""Checks for the kids.amuse.chat home page and the assembled site.
+Stdlib only: python3 -m unittest discover tests   (from the repo root)
+
+The home page keeps the same promises as Study and Music: no scripts, nothing to type, no cookies,
+and the only request is one fixed visit-counter pixel. The assembled site must put each part at its
+path with exactly one CNAME.
+"""
+
+import re
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+HOME = ROOT / "home"
+sys.path.insert(0, str(ROOT / "tools"))
+import assemble_site  # noqa: E402
+
+DOMAIN = "kids.amuse.chat"
+COUNTER_HOST = "amusechat.goatcounter.com"
+REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
+ALLOWED_EXTERNAL = {
+    "https://ko-fi.com/ganapathy",
+    "https://creativecommons.org/licenses/by/4.0/",
+    f"{REPO_URL}",
+    f"{REPO_URL}/blob/main/LICENSE",
+    f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
+    f"https://{COUNTER_HOST}/count?p=/",
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def all(self, tag):
+        return [a for t, a in self.tags if t == tag]
+
+
+def csp(page):
+    meta = next(a for a in page.all("meta") if a.get("http-equiv") == "Content-Security-Policy")
+    return {p.split()[0]: p.split()[1:] for p in meta["content"].split(";") if p.strip()}
+
+
+class HomeTests(unittest.TestCase):
+    def setUp(self):
+        self.page = Page(HOME / "index.html")
+
+    def test_domain(self):
+        self.assertEqual((HOME / "CNAME").read_text().strip(), DOMAIN)
+
+    def test_links_to_study_and_music_and_stories_is_coming_soon(self):
+        corners = [a["href"] for a in self.page.all("a") if "corner" in a.get("class", "").split()]
+        self.assertEqual(corners, ["study/", "music/"])
+        for part in ("study", "music"):
+            self.assertTrue((ROOT / part / "site" / "index.html").is_file(), part)
+        html = (HOME / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(html, r'<div class="corner soon">[\s\S]*Stories[\s\S]*Coming soon')
+
+    def test_no_scripts_nothing_to_type_strict_csp(self):
+        tags = {t for t, _ in self.page.tags}
+        for banned in ("script", "input", "textarea", "select", "form", "iframe", "object", "embed"):
+            self.assertNotIn(banned, tags)
+        d = csp(self.page)
+        self.assertEqual(d["default-src"], ["'none'"])
+        self.assertNotIn("script-src", d)
+        self.assertNotIn("connect-src", d)
+        self.assertEqual(sorted(d["img-src"]), sorted(["'self'", "data:", f"https://{COUNTER_HOST}"]))
+        self.assertNotRegex((HOME / "index.html").read_text(encoding="utf-8"), r"\sstyle=|\son[a-z]+=")
+
+    def test_one_fixed_counter_pixel_and_only_known_links(self):
+        remote = [a for a in self.page.all("img") if a.get("src", "").startswith("http")]
+        self.assertEqual(len(remote), 1)
+        url = urlsplit(remote[0]["src"])
+        self.assertEqual((url.netloc, url.path, parse_qsl(url.query)), (COUNTER_HOST, "/count", [("p", "/")]))
+        self.assertEqual(remote[0].get("referrerpolicy"), "no-referrer")
+        found = set()
+        for t, a in self.page.tags:
+            for attr in ("href", "src"):
+                v = a.get(attr, "")
+                if re.match(r"^(https?:)?//", v):
+                    found.add(v)
+                    if t == "a":
+                        self.assertEqual((a.get("target"), a.get("rel")), ("_blank", "noopener noreferrer"), v)
+        self.assertEqual(found, ALLOWED_EXTERNAL)
+
+    def test_footer_credits_and_licenses(self):
+        html = (HOME / "index.html").read_text(encoding="utf-8")
+        self.assertIn("© 2026 Ganapathy Subramanian Ramachandran", html)
+        self.assertIn("CC BY 4.0", html)
+        self.assertIn("Suggest a change on GitHub", html)
+
+    def test_not_found_page_links_home(self):
+        nf = Page(HOME / "404.html")
+        self.assertEqual([a["href"] for a in nf.all("a")], ["/", "/study/", "/music/"])
+        self.assertEqual([t for t, _ in nf.tags if t == "script"], [])
+
+
+class AssembleTests(unittest.TestCase):
+    def test_each_part_at_its_path_with_one_cname(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "_site"
+            files = assemble_site.assemble(out)
+            for needed in ("index.html", "404.html", "CNAME", "styles.css",
+                           "study/index.html", "study/ai/index.html", "study/coding/index.html", "study/styles.css",
+                           "music/index.html", "music/styles.css"):
+                self.assertIn(needed, files)
+            self.assertEqual([f for f in files if f.endswith("CNAME")], ["CNAME"])
+            self.assertEqual((out / "CNAME").read_text().strip(), DOMAIN)
+            self.assertFalse(any(".DS_Store" in f or "__pycache__" in f for f in files))
+            # Study and Music keep only relative links between their own pages, so they work under a path.
+            for part in ("study", "music"):
+                for html in (out / part).rglob("*.html"):
+                    for m in re.finditer(r'(?:href|src)="(/[^"]*)"', html.read_text(encoding="utf-8")):
+                        self.fail(f"{html.relative_to(out)} uses a root-absolute link {m.group(1)}")
+
+    def test_refuses_to_replace_an_unexpected_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                assemble_site.assemble(Path(tmp))
+
+
+if __name__ == "__main__":
+    unittest.main()

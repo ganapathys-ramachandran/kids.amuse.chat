@@ -1,6 +1,6 @@
 # Contributors
 
-Thank you to everyone who has helped make Amuse Study better! 💛
+Thank you to everyone who has helped make Amuse better! 💛
 
 ## Creator
 

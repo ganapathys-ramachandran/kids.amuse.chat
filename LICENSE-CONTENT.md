@@ -1,0 +1,26 @@
+# Content license: CC BY 4.0
+
+Copyright (c) 2026 Ganapathy Subramanian Ramachandran.
+
+The **content** of kids.amuse.chat is licensed under the
+[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+That covers:
+
+- **Study** (`study/`): the lessons, stories and conversations in `study/content/`, including
+  "Idly's Big Brain Adventure" and "Botty's Big Day"; the characters, their names and their look
+  (Idly, Dosa, Poori, Vada, Pongal and Botty); the quizzes, puzzles' wording and the page text.
+- **Music** (`music/`): the page text, the tiny tips, and the design of the instrument page.
+- **Home page** (`home/`): its text and design.
+
+The **code** (everything else) is under the [MIT License](LICENSE).
+
+## You may
+
+Share and adapt the content for any purpose, including in classrooms and commercially.
+
+## You must give credit
+
+Credit the author, link to the source and the license, and say if you changed anything. For example:
+
+> Based on [Amuse](https://kids.amuse.chat) by Ganapathy Subramanian Ramachandran,
+> licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes were made.
