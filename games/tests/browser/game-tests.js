@@ -492,6 +492,61 @@
     });
   }
 
+  /* ---------- Dosa Dash (motorbike) ---------- */
+
+  if (GAME === "bike") {
+    const BG = window.BikeGame;
+    const BL = window.BikeLogic;
+    test("a road, three hearts, three levels and two modes", async () => {
+      assert($("canvas.bike-road", stage), "road");
+      assert($(".bike-hud").textContent.startsWith("❤️❤️❤️"), $(".bike-hud").textContent);
+      eq(button("🏍️ Fast · ages 8–10").getAttribute("aria-pressed"), "true");
+      eq(button("🏁 Just race").getAttribute("aria-pressed"), "true");
+      noNull();
+    });
+    test("steering buttons move the bike between lanes, never off the road", async () => {
+      eq(BG.state().lane, 1);
+      button("Steer left").click();
+      button("Steer left").click();
+      eq(BG.state().lane, 0);
+      button("Steer right").click();
+      eq(BG.state().lane, 1);
+    });
+    test("riding: the road moves, then bumps end the race and offer another ride", async () => {
+      button("▶ Ride!").click();
+      assert(BG.running(), "running");
+      assert(button("🐢 Easy · ages 5–7").disabled, "levels locked while riding");
+      BG.stop(); // headless test pages don't paint frames, so drive the race by hand
+      assert(!button("🐢 Easy · ages 5–7").disabled, "levels unlocked when stopped");
+      BG.advance(1);
+      assert(BG.state().dist > 5, "the road moves");
+      BG.advance(120); // never steering: the cars win
+      assert(BG.state().over, "race over");
+      assert(/Race over! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(button("▶ Ride again"), "ride again");
+      assert(BG.best() > 0);
+      noNull();
+    });
+    test("maths race: gates ask a question and a right answer scores", async () => {
+      button("➕ Maths race").click();
+      button("🐢 Easy · ages 5–7").click();
+      eq(BG.state().maths, true);
+      for (let k = 0; k < 30 * 90 && !BG.state().right; k++) {
+        const s = BG.state();
+        if (s.gate && !s.gate.done) {
+          assert(/Ride through: \d+ \+ \d+ = \?/.test($(".bike-ask").textContent), $(".bike-ask").textContent);
+          const want = s.gate.q.choices.indexOf(s.gate.q.answer);
+          while (BG.state().lane !== want) BG.steer(want < BG.state().lane ? "left" : "right");
+        }
+        if (BG.state().over) break;
+        BG.advance(1 / 30);
+      }
+      assert(BG.state().right >= 1, "answered a gate");
+      assert(/✅/.test($(".bike-hud").textContent), $(".bike-hud").textContent);
+      eq(BL.score(BG.state()) >= 10, true);
+    });
+  }
+
   /* ---------- Privacy (every game, last) ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {

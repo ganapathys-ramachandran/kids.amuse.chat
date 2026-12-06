@@ -292,3 +292,84 @@ test("quilt: placing replaces overlaps; lifting, checking patches and hints", ()
   for (let k = 0; k < pz.solution.length; k++) hinted = Q.hint(pz, hinted);
   assert.ok(Q.isSolved(pz, hinted), "hints finish the quilt, lifting wrong patches");
 });
+
+/* ---------- Dosa Dash (motorbike) ---------- */
+
+const B = require("../site/js/bike-logic.js");
+
+// A careful rider: heads for the right answer when a gate is coming, else the clearest lane.
+function autopilot(s) {
+  if (s.gate && !s.gate.done && s.gate.y > B.BIKE_Y - 30) {
+    const want = s.gate.q.choices.indexOf(s.gate.q.answer);
+    const danger = s.things.some((t) => t.kind !== "coin" && t.lane === want && Math.abs(t.y - B.BIKE_Y) < B.HIT + 2);
+    if (!danger) return want;
+  }
+  const risk = (l) => s.things.filter((t) => t.kind !== "coin" && t.lane === l && t.y > B.BIKE_Y - 30 && t.y < B.BIKE_Y + B.HIT).length;
+  return [s.lane, 0, 1, 2].sort((a, b) => risk(a) - risk(b))[0];
+}
+
+test("bike: questions have three different choices including the answer, right for each level", () => {
+  const r = seeded(4);
+  for (const level of Object.keys(B.LEVELS)) {
+    for (let k = 0; k < 200; k++) {
+      const q = B.question(level, r);
+      assert.equal(new Set(q.choices).size, 3);
+      assert.ok(q.choices.includes(q.answer));
+      assert.ok(q.choices.every((n) => Number.isInteger(n) && n >= 0));
+      const [a, op, b] = q.text.split(" ");
+      assert.equal({ "+": +a + +b, "−": a - b, "×": a * b }[op], q.answer, q.text);
+      if (level === "easy") assert.equal(op, "+");
+      if (level === "turbo") assert.equal(op, "×");
+    }
+  }
+});
+
+test("bike: steering stays on the road; rows never block all three lanes", () => {
+  let s = B.newRace("fast", false);
+  s = B.steer(B.steer(B.steer(s, "left"), "left"), "left");
+  assert.equal(s.lane, 0);
+  s = B.steer(B.steer(B.steer(s, "right"), "right"), "right");
+  assert.equal(s.lane, 2);
+  const r = seeded(9);
+  s = { ...B.newRace("turbo", false), lives: 1e9 };
+  for (let k = 0; k < 3000; k++) {
+    s = B.step(s, 1 / 30, r);
+    const rows = new Map();
+    for (const t of s.things) if (t.kind !== "coin") rows.set(t.y, (rows.get(t.y) || 0) + 1);
+    for (const n of rows.values()) assert.ok(n < 3, "a free lane every row");
+  }
+});
+
+test("bike: a bump costs a heart (with a safe moment after); three bumps end the race", () => {
+  const r = seeded(2);
+  let s = B.newRace("easy", false);
+  let bumps = 0;
+  for (let k = 0; k < 30 * 120 && !s.over; k++) {
+    s = B.step(s, 1 / 30, r);
+    if (s.last === "crash") {
+      bumps += 1;
+      assert.equal(s.lives, B.LIVES - bumps);
+      assert.ok(s.safe > 0);
+    }
+  }
+  assert.ok(s.over);
+  assert.equal(s.lives, 0);
+  assert.equal(B.step(s, 1, r), s, "nothing moves after the race");
+});
+
+test("bike: a careful rider survives two minutes on every level and gets every maths gate right", () => {
+  for (const level of Object.keys(B.LEVELS)) {
+    const r = seeded(level.length * 7);
+    let s = B.newRace(level, true);
+    for (let k = 0; k < 30 * 120; k++) {
+      const want = autopilot(s);
+      for (let n = 0; n < 2 && s.lane !== want; n++) s = B.steer(s, want < s.lane ? "left" : "right");
+      s = B.step(s, 1 / 30, r);
+    }
+    assert.equal(s.lives, B.LIVES, `${level}: no bumps`);
+    assert.ok(s.right >= 5, `${level}: ${s.right} gates`);
+    assert.equal(s.wrong, 0, level);
+    assert.ok(s.coins > 0 && B.score(s) > 0);
+    assert.ok(s.speed <= B.LEVELS[level].maxSpeed);
+  }
+});
