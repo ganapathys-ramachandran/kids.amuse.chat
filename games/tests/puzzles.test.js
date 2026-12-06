@@ -143,3 +143,152 @@ test("snake: right letters grow it and spell the word; wrong ones hop away; wall
   assert.equal(w.last, "wall");
   assert.equal(N.step(w, r), w, "a finished game doesn't move");
 });
+
+/* ---------- Rangoli maker ---------- */
+
+const R = require("../site/js/rangoli-logic.js");
+
+test("rangoli: mirrors are 2, 4 or 8 cells (fewer on the middle lines) and always include the cell", () => {
+  for (const mode of Object.keys(R.MODES)) {
+    for (let i = 0; i < R.SIZE * R.SIZE; i++) {
+      const m = R.mirrors(R.SIZE, i, mode);
+      assert.ok(m.includes(i));
+      assert.ok(m.length >= 1 && m.length <= R.MODES[mode], `${mode} ${i}`);
+      for (const j of m) assert.deepEqual(R.mirrors(R.SIZE, j, mode), m, "mirroring is a closed group");
+    }
+  }
+  assert.equal(R.mirrors(R.SIZE, 0, "eight").length, 4, "a corner has 4 copies in 8-way");
+  assert.equal(R.mirrors(R.SIZE, 1, "eight").length, 8);
+  assert.deepEqual(R.mirrors(R.SIZE, 60, "eight"), [60], "the centre is its own mirror");
+});
+
+test("rangoli: painting keeps the pattern symmetric; the same colour again clears; junk is ignored", () => {
+  const r = seeded(5);
+  for (const mode of Object.keys(R.MODES)) {
+    let g = R.empty();
+    for (let k = 0; k < 60; k++) {
+      g = R.paint(g, R.SIZE, Math.floor(r() * 121), R.COLOURS[Math.floor(r() * R.COLOURS.length)], mode);
+      assert.ok(R.isSymmetric(g, R.SIZE, mode), mode);
+    }
+  }
+  let g = R.paint(R.empty(), R.SIZE, 12, "red", "four");
+  assert.equal(g.filter(Boolean).length, 4);
+  g = R.paint(g, R.SIZE, 12, "red", "four");
+  assert.equal(g.filter(Boolean).length, 0, "tap again to clear");
+  const before = R.empty();
+  for (const bad of [[-1, "red"], [121, "red"], [1.5, "red"], [3, "purple"]]) assert.equal(R.paint(before, R.SIZE, bad[0], bad[1], "four"), before);
+  assert.equal(R.paint(before, R.SIZE, 3, "red", "sideways"), before);
+});
+
+test("rangoli: surprise patterns are symmetric, colourful but not full", () => {
+  for (const mode of Object.keys(R.MODES)) {
+    for (let seed = 1; seed < 20; seed++) {
+      const g = R.surprise(R.SIZE, mode, seeded(seed));
+      assert.ok(R.isSymmetric(g, R.SIZE, mode), mode);
+      const n = g.filter(Boolean).length;
+      assert.ok(n >= 5 && n < 121, `${mode}: ${n} dots`);
+      for (const c of g) assert.ok(c === "" || R.COLOURS.includes(c));
+    }
+  }
+});
+
+/* ---------- Snail trail ---------- */
+
+const T = require("../site/js/trail-logic.js");
+
+test("trail: random paths visit every square once, one step at a time", () => {
+  for (const size of [...T.SIZES, 7]) {
+    for (let seed = 1; seed < 30; seed++) {
+      const p = T.randomPath(size, seeded(seed));
+      assert.equal(new Set(p).size, size * size);
+      for (let k = 1; k < p.length; k++) assert.ok(T.adjacent(size, p[k - 1], p[k]), `${size}/${seed} step ${k}`);
+    }
+  }
+});
+
+test("trail: puzzles number the answer in order, starting at its first square and ending at its last", () => {
+  for (const size of T.SIZES) {
+    for (let seed = 1; seed < 30; seed++) {
+      const pz = T.makePuzzle(size, seeded(seed));
+      const nums = pz.solution.filter((i) => pz.marks[i]).map((i) => pz.marks[i]);
+      assert.deepEqual(nums, Array.from({ length: T.MARKS[size] }, (_, k) => k + 1));
+      assert.equal(pz.marks[pz.solution[0]], 1);
+      assert.equal(pz.marks[pz.solution.at(-1)], pz.last);
+      let path = [];
+      for (const i of pz.solution) path = T.move(pz, path, i);
+      assert.ok(T.isSolved(pz, path), "the answer can be drawn");
+    }
+  }
+});
+
+test("trail: moves follow the rules; tapping the trail rubs it back; hints follow the answer", () => {
+  const pz = T.makePuzzle(5, seeded(3));
+  const sol = pz.solution;
+  const not1 = sol.find((i) => pz.marks[i] !== 1);
+  assert.deepEqual(T.move(pz, [], not1), [], "must start on 1");
+  let path = T.move(pz, [], sol[0]);
+  assert.deepEqual(path, [sol[0]]);
+  const far = [...Array(25).keys()].find((i) => i !== sol[0] && !T.adjacent(5, sol[0], i));
+  assert.equal(T.move(pz, path, far), path, "no jumping");
+  assert.equal(T.move(pz, path, -1), path);
+  for (const i of sol.slice(1, 6)) path = T.move(pz, path, i);
+  assert.equal(path.length, 6);
+  assert.deepEqual(T.move(pz, path, sol[2]), sol.slice(0, 3), "tap the trail to go back");
+  // A number out of order is refused.
+  const three = sol.find((i) => pz.marks[i] === 3);
+  const before = sol.slice(0, sol.indexOf(three) - 1);
+  const skip = before.length && T.adjacent(5, before.at(-1), three) ? before : null;
+  if (skip && T.reached(pz, skip) < 2) assert.equal(T.move(pz, skip, three), skip);
+  // Nothing goes past the last number.
+  let full = [];
+  for (const i of sol) full = T.move(pz, full, i);
+  assert.ok(T.isSolved(pz, full));
+  // Hints: keep the matching start and add one square of the answer.
+  assert.deepEqual(T.hint(pz, []), [sol[0]]);
+  assert.deepEqual(T.hint(pz, sol.slice(0, 4)), sol.slice(0, 5));
+  assert.deepEqual(T.hint(pz, [sol[0], 99]), sol.slice(0, 2));
+  assert.deepEqual([T.stars(0), T.stars(2), T.stars(5)], [3, 2, 1]);
+});
+
+/* ---------- Paati's quilt ---------- */
+
+const Q = require("../site/js/quilt-logic.js");
+
+test("quilt: cuts tile the whole quilt with rectangles no bigger than the limit", () => {
+  for (const size of Q.SIZES) {
+    for (let seed = 1; seed < 30; seed++) {
+      const rects = Q.randomCut(size, seeded(seed));
+      const seen = rects.flatMap((r) => Q.cellsOf(size, r));
+      assert.equal(seen.length, size * size);
+      assert.equal(new Set(seen).size, size * size);
+      for (const r of rects) assert.ok(r.h * r.w <= Q.MAX_AREA[size]);
+    }
+  }
+});
+
+test("quilt: every puzzle has exactly one answer, and its answer is solved", () => {
+  for (const size of Q.SIZES) {
+    for (let seed = 1; seed < 40; seed++) {
+      const pz = Q.makePuzzle(size, seeded(seed));
+      assert.equal(Q.countSolutions(size, pz.clues, 2), 1, `${size}/${seed}`);
+      assert.equal(pz.clues.length, pz.solution.length);
+      assert.ok(Q.isSolved(pz, pz.solution));
+    }
+  }
+});
+
+test("quilt: placing replaces overlaps; lifting, checking patches and hints", () => {
+  const pz = Q.makePuzzle(5, seeded(8));
+  assert.deepEqual(Q.rectBetween(5, 18, 6), { r: 1, c: 1, h: 3, w: 3 });
+  let ps = Q.place(5, [], { r: 0, c: 0, h: 2, w: 2 });
+  ps = Q.place(5, ps, { r: 1, c: 1, h: 1, w: 3 });
+  assert.deepEqual(ps, [{ r: 1, c: 1, h: 1, w: 3 }], "overlapping patch lifted");
+  assert.equal(Q.place(5, ps, { r: 4, c: 4, h: 2, w: 1 }), ps, "off the quilt is ignored");
+  assert.deepEqual(Q.lift(5, ps, 7), []);
+  assert.ok(!Q.isSolved(pz, []));
+  for (const rect of pz.solution) assert.ok(Q.patchOk(5, pz.clues, rect));
+  assert.ok(!Q.patchOk(5, pz.clues, { r: 0, c: 0, h: 5, w: 5 }), "many numbers in one patch");
+  let hinted = [{ r: 0, c: 0, h: 5, w: 5 }];
+  for (let k = 0; k < pz.solution.length; k++) hinted = Q.hint(pz, hinted);
+  assert.ok(Q.isSolved(pz, hinted), "hints finish the quilt, lifting wrong patches");
+});

@@ -109,6 +109,15 @@ class BrowserTests(unittest.TestCase):
     def test_snake(self):
         self.check("snake", 4)
 
+    def test_rangoli(self):
+        self.check("rangoli", 6)
+
+    def test_trail(self):
+        self.check("trail", 6)
+
+    def test_quilt(self):
+        self.check("quilt", 6)
+
 
 if __name__ == "__main__":
     unittest.main()

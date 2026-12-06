@@ -1,0 +1,147 @@
+// Snail trail: drag (or tap square by square) from 1 to draw one trail through every square, passing
+// the numbers in order. Tap a square on the trail to rub back to it. No typing, nothing saved.
+(function (root) {
+  "use strict";
+  const T = root.TrailLogic;
+  const { el, rand, starsText, say } = root.GamesUI;
+  const LABELS = { 4: "4×4 · ages 5–7", 5: "5×5 · ages 8–10", 6: "6×6 · ages 11–13" };
+
+  const stage = document.getElementById("game");
+  const sizes = {};
+  for (const n of T.SIZES) {
+    const b = el("button", { type: "button", className: "btn ghost small", textContent: LABELS[n] });
+    b.addEventListener("click", () => start(n));
+    sizes[n] = b;
+  }
+  const board = el("div", { className: "trail", role: "group", "aria-label": "Snail trail grid" });
+  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
+  const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Back" });
+  const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
+  const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "New puzzle 🔄" });
+  let puzzle = null;
+  let path = [];
+  let hints = 0;
+  let cells = [];
+  let dragging = false;
+
+  function start(size) {
+    puzzle = T.makePuzzle(size, rand);
+    path = [];
+    hints = 0;
+    for (const n of T.SIZES) {
+      sizes[n].className = "btn small" + (n === size ? "" : " ghost");
+      sizes[n].setAttribute("aria-pressed", String(n === size));
+    }
+    board.className = `trail size-${size}`;
+    cells = Array.from({ length: size * size }, (_, i) => {
+      const b = el("button", { type: "button", className: "tc", "data-i": String(i) });
+      b.addEventListener("click", () => tap(i, true));
+      return b;
+    });
+    board.replaceChildren(...cells);
+    hint.disabled = false;
+    line.textContent = `Start on 1 and drag through every square. Pass the numbers in order and finish on ${puzzle.last}. 🐌`;
+    draw();
+  }
+
+  function draw() {
+    const { size, marks } = puzzle;
+    const order = new Map(path.map((j, k) => [j, k]));
+    const done = T.isSolved(puzzle, path);
+    cells.forEach((b, i) => {
+      const k = order.get(i);
+      const dirs = [];
+      if (k !== undefined) {
+        for (const j of [path[k - 1], path[k + 1]]) {
+          if (j === undefined) continue;
+          dirs.push(j === i - size ? "to-u" : j === i + size ? "to-d" : j === i - 1 ? "to-l" : "to-r");
+        }
+      }
+      b.className = ["tc", k !== undefined ? "on" : "", marks[i] ? "mark" : "", k === path.length - 1 && !done ? "head" : "", done ? "won" : "", ...dirs]
+        .filter(Boolean).join(" ");
+      b.textContent = marks[i] ? String(marks[i]) : "";
+      const r = Math.floor(i / size) + 1;
+      const c = (i % size) + 1;
+      b.setAttribute("aria-label", `Row ${r}, column ${c}${marks[i] ? `, number ${marks[i]}` : ""}${k !== undefined ? `, trail step ${k + 1}` : ""}`);
+    });
+  }
+
+  function tap(i, explain) {
+    if (!puzzle || T.isSolved(puzzle, path)) return;
+    const next = T.move(puzzle, path, i);
+    if (next === path) {
+      if (!explain) return;
+      const want = T.reached(puzzle, path) + 1;
+      if (!path.length) say(line, "Every trail starts on 1. Find the 1! 🐌");
+      else if (puzzle.marks[path[path.length - 1]] === puzzle.last) say(line, `The trail ends on ${puzzle.last}. Tap an earlier square to go back.`);
+      else if (puzzle.marks[i] && puzzle.marks[i] !== want) say(line, `Numbers go in order: visit ${want} first!`);
+      else say(line, "The snail can only slide to a square right next to the end of the trail (no diagonals).");
+      return;
+    }
+    path = next;
+    draw();
+    check();
+  }
+
+  function check() {
+    const total = puzzle.size * puzzle.size;
+    if (T.isSolved(puzzle, path)) {
+      say(line, `${starsText(T.stars(hints))} The snail visited every square! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      hint.disabled = true;
+      draw();
+    } else if (path.length === total) {
+      line.textContent = `Every square is covered, but the trail must end on ${puzzle.last}. Tap a square to go back.`;
+    } else if (path.length) {
+      line.textContent = `${total - path.length} squares to go. Next number: ${T.reached(puzzle, path) + 1}.`;
+    }
+  }
+
+  // Dragging: follow the finger (or mouse) across the squares.
+  const cellAt = (e) => {
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const b = hit && hit.closest ? hit.closest(".tc") : null;
+    return b && board.contains(b) ? Number(b.dataset.i) : -1;
+  };
+  board.addEventListener("pointerdown", (e) => {
+    const i = cellAt(e);
+    if (i < 0) return;
+    dragging = true;
+    e.preventDefault();
+    tap(i, true);
+  });
+  board.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const i = cellAt(e);
+    if (i >= 0) tap(i, false);
+  });
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) board.addEventListener(ev, () => (dragging = false));
+
+  hint.addEventListener("click", () => {
+    if (!puzzle || T.isSolved(puzzle, path)) return;
+    path = T.hint(puzzle, path);
+    hints += 1;
+    draw();
+    check();
+  });
+  undo.addEventListener("click", () => {
+    if (!puzzle || T.isSolved(puzzle, path) || !path.length) return;
+    path = path.slice(0, -1);
+    draw();
+  });
+  clear.addEventListener("click", () => {
+    if (!puzzle || T.isSolved(puzzle, path)) return;
+    path = [];
+    draw();
+    line.textContent = "Fresh start! Begin on 1. 🐌";
+  });
+  fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 5));
+  stage.replaceChildren(
+    el("div", { className: "row-buttons" }, ...T.SIZES.map((n) => sizes[n])),
+    board,
+    el("div", { className: "row-buttons" }, undo, clear, hint, fresh),
+    line
+  );
+  start(5);
+  root.TrailGame = { puzzle: () => puzzle, path: () => path.slice(), hints: () => hints, tap: (i) => tap(i, true) }; // hooks for tests
+})(typeof window !== "undefined" ? window : undefined);
