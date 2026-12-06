@@ -4,8 +4,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../site/js/coding-logic.js");
-const C = require("../site/js/coding-flow.js");
-const AI = require("../site/js/flow.js");
+const { CODING: C, AI } = require("./lessons.js"); // built from content/*/*.md, like the pages do
 const S = require("../site/js/story.js");
 const { FLOW, START, DEFAULT_WHO, CHARACTERS, WIDGETS, WORDS, LAST_LEVEL, KOFI_URL, STORY } = C;
 const STORIES = S.allStories(STORY); // every cast × obstacle × place combination, all secrets on
@@ -206,7 +205,8 @@ test("it reads like a story: chapters open with narration, end on a cliffhanger,
       assert.ok(own.some(([, node]) => node.replies.some((r) => r.to === `code${n + 1}`)), `chapter ${n} links to chapter ${n + 1}`);
     }
   }
-  for (const end of ["c3endDance", "c3endSong", "c3endFire"]) assert.ok(textsOf(FLOW[end]).join(" ").includes("The end… for now!"), end);
+  for (const end of ["c3endDance", "c3endSong", "c3endFire"]) assert.ok(textsOf(FLOW[end]).join(" ").includes("To be continued"), end);
+  assert.ok(textsOf(FLOW[`c${LAST_LEVEL}picnic`] || { say: [] }).join(" ").includes("The end… for now!"), "the last chapter ends the story (for now)");
 });
 
 test("each level introduces its new words in bold", () => {
@@ -348,7 +348,7 @@ test("pickStory and fill can't be tricked by odd specs or text", () => {
 
 test("secrets: each is behind one hidden reply, only shows when its flag is on, and leads back to the story", () => {
   const flags = Object.keys(STORY.chance);
-  assert.deepEqual(flags, ["secret1", "secret2", "secret3"]);
+  assert.deepEqual(flags, ["secret1", "secret2", "secret3", "secret4"]);
   const secretReplies = nodes.flatMap(([id, node]) => node.replies.filter((r) => r.when).map((r) => ({ from: id, ...r })));
   assert.deepEqual(secretReplies.map((r) => r.when).sort(), flags, "one hidden reply per secret");
   for (const r of secretReplies) {
@@ -426,4 +426,50 @@ test("mazes: turning and flipping keeps the loops corridor a 2-step puzzle", () 
       assert.equal(L.solve(p).length, 2, `turns ${turns} flip ${flip}`);
     }
   }
+});
+
+/* ---------- Chapter 4: if / else ---------- */
+
+test("rules: decide follows the first matching branch, else the otherwise", () => {
+  const r = { branches: [{ when: "rainy", take: "umbrella" }, { when: "windy", take: "kite" }], otherwise: "sunglasses" };
+  assert.equal(L.decide(r, "rainy"), "umbrella");
+  assert.equal(L.decide(r, "windy"), "kite");
+  assert.equal(L.decide(r, "sunny"), "sunglasses");
+  const first = { branches: [{ when: "rainy", take: "kite" }, { when: "rainy", take: "umbrella" }], otherwise: "sunglasses" };
+  assert.equal(L.decide(first, "rainy"), "kite", "first match wins, like real code");
+  for (const junk of [null, {}, { branches: [], otherwise: "kite" }, { branches: [{ when: "snowy", take: "kite" }], otherwise: "kite" }, { branches: [{ when: "rainy", take: "pizza" }], otherwise: "kite" }]) {
+    assert.equal(L.decide(junk, "rainy"), null, JSON.stringify(junk));
+  }
+  assert.equal(L.decide(r, "__proto__"), null);
+});
+
+test("rules: only a fully right rule passes, and every right way of writing it passes", () => {
+  const W = L.RULE_KINDS.ifElse.weathers;
+  const items = Object.keys(L.ITEMS);
+  let passing = [];
+  for (const when of W) for (const take of items) for (const otherwise of items) {
+    const rule = { branches: [{ when, take }], otherwise };
+    if (L.checkRule(rule, W).ok) passing.push(`${when}:${take}/${otherwise}`);
+  }
+  assert.deepEqual(passing.sort(), ["rainy:umbrella/sunglasses", "sunny:sunglasses/umbrella"]);
+  assert.equal(L.checkRule(L.RULE_KINDS.ifElse.start, W).ok, false, "starts wrong");
+  assert.equal(L.checkRule(L.RULE_KINDS.ifElseIf.start, L.RULE_KINDS.ifElseIf.weathers).ok, false, "starts wrong");
+  const elseIf = { branches: [{ when: "rainy", take: "umbrella" }, { when: "windy", take: "kite" }], otherwise: "sunglasses" };
+  assert.equal(L.checkRule(elseIf, L.RULE_KINDS.ifElseIf.weathers).ok, true);
+  assert.equal(L.checkRule(elseIf, []).ok, false, "no days, no pass");
+});
+
+test("rules: every wrong choice has a funny reason, and test days always include every weather", () => {
+  for (const w of Object.keys(L.WEATHER)) for (const t of Object.keys(L.ITEMS)) {
+    if (L.GOOD[w] !== t) assert.ok(L.OOPS[`${w}:${t}`], `${w}:${t}`);
+  }
+  const r = L.seeded(4);
+  for (const kind of Object.keys(L.RULE_KINDS)) {
+    for (let i = 0; i < 100; i++) {
+      const days = L.makeDays(kind, r);
+      assert.equal(days.length, 4);
+      for (const w of L.RULE_KINDS[kind].weathers) assert.ok(days.includes(w), `${kind}: ${w} missing`);
+    }
+  }
+  assert.equal(L.cycle(["a", "b", "c"], "c"), "a");
 });

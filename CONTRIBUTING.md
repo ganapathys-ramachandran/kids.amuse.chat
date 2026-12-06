@@ -6,7 +6,8 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 ## Ideas
 
 - Fix a typo, a confusing sentence, or a fact that's wrong.
-- Suggest or write a new chapter, puzzle, secret or ending (see `CLAUDE.md` for how chapters fit together).
+- Suggest or write a new chapter, puzzle, secret or ending. Stories are Markdown files in `content/`:
+  see [content/README.md](content/README.md) for the format. No coding needed for story changes.
 - Make it easier to use: screen readers, small phones, keyboard users.
 - Report a bug: what you tapped, what you expected, and what happened.
 
@@ -23,14 +24,15 @@ This site is for kids (about 8 to 13), so a few promises are tested and must sta
 
 ## Before you send a pull request
 
-1. Run all the tests (no installs needed):
+1. If you changed anything in `content/`, rebuild the lesson data: `python3 tools/build_content.py`.
+2. Run all the tests (no installs needed):
    ```bash
    python3 -m unittest discover tests
    node --test tests/
    ```
    The browser tests need Chrome; they're skipped locally without it and always run in CI.
-2. Add yourself to [`CONTRIBUTORS.md`](CONTRIBUTORS.md), in the same pull request.
-3. Fill in the short checklist in the pull request template.
+3. Add yourself to [`CONTRIBUTORS.md`](CONTRIBUTORS.md), in the same pull request.
+4. Fill in the short checklist in the pull request template.
 
 ## License of your contribution
 

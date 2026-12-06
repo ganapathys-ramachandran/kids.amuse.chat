@@ -3,29 +3,43 @@
 Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
 
+## Stories are Markdown, code is code (user, 2026-12-05: "story as configuration MD files, don't mix code and data")
+- **All lesson copy lives in `content/<lesson>/`**: `lesson.md` (front matter settings, `# Characters`,
+  `# Story pieces`, `# Secrets` tables, shared `# Scenes`) and `chapter-NN.md` (front matter: chapter,
+  title, hub, ends, solved, secrets, words; then `## scene @speaker` blocks). Format: `content/README.md`.
+- `tools/build_content.py` (stdlib) validates and writes `site/js/content-<lesson>.js` (generated, data
+  only: JSON in a fixed loader that sets `IdlyContent`). Never edit those by hand. `--check` fails when
+  stale; `tests/test_content.py` runs it, so CI catches a forgotten rebuild.
+- `site/js/lesson.js` (engine, code only) builds `IdlyFlow` from `IdlyContent`: FLOW, CHARACTERS,
+  STORY, counting CHAPTERS (a solved scene with a widget counts as `<scene>:solved`), WORDS, LAST_LEVEL,
+  CHAPTER_INFO. Pages load: lesson logic, `content-<lesson>.js`, `lesson.js`, games, counter, story, chat.
+- Migrated 2026-12-05 from `flow.js`/`levels.js`/`coding-flow.js` (deleted) by exporting and rebuilding;
+  verified identical (all 262 AI and 81 Coding scenes, chapters and counter events) before deleting.
+- Tests: `tests/lessons.js` builds both lessons for Node tests; `tests/test_content.py` covers the
+  builder (19 broken-Markdown cases) and checks no story line is copied into code.
+
 ## Site layout (decided 2026-12-03: room for future subjects)
-- `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total). Lesson 1 = AI (live); Maths, Science,
-  Coding are "coming soon" cards (not links). Each lesson gets its own folder, e.g. `site/maths/`.
-- `site/ai/index.html`: the AI chat (Lesson 1). Shared `styles.css` and `js/` stay at the site root;
-  when a second lesson arrives, give it its own flow file rather than growing `flow.js`.
+- `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
+  Lesson 1 = AI, Lesson 2 = Coding (live); Maths and Science are "coming soon" cards (not links).
+- Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
-  (`/study` for the lessons page, `/study/ai` for the AI chat).
+  (`/study`, `/study/ai`, `/study/coding`).
 
 ## Lesson 2: Coding (`site/coding/`, added 2026-12-05; user approved a 10-level plan, Levels 1-3 built)
-- Same chat engine (`chat.js`) with its own files: `coding-logic.js` (pure: recipe order, robot grid
-  `run`/`addStep`/`setRepeat`, puzzles `first` and `loops`), `coding-flow.js` (sets `IdlyFlow`; Dosa
-  leads; hubs `code1..3`, lessons `c<n>*`, quizzes `c<n>q1..3`, `WORDS` per level), `coding-games.js`
-  (sets `IdlyGames`: `recipe`, `robot`, `robotLoop`). The coding page never loads the AI files.
-- Levels: 1 instructions (silly literal robot, dosa recipe), 2 sequences (Botty the robot on a 5x5
-  grid, bugs/debugging, shortest path = 5), 3 loops (×2/×3/×4 repeat, best = 2 blocks).
-  Planned next: 4 if/else, 5 debugging, 6 variables, 7 functions, 8 events, 9 algorithms, 10 build it.
-  Add a chapter: nodes in `coding-flow.js`, bump `LAST_LEVEL`, add it to `menu` (counting follows
-  automatically from `CHAPTERS`; a puzzle widget should call `opts.solved()` on a win).
+- Same chat engine (`chat.js`, `lesson.js`) with its own files: `coding-logic.js` (pure: recipe order,
+  robot grid `run`/`solve`/`makeMaze`, if/else rules `decide`/`checkRule`/`makeDays`), story in
+  `content/coding/`, `coding-games.js` (sets `IdlyGames`: `recipe`, `robot`, `robotLoop`,
+  `robotSecret`, `ifElse`, `ifElseIf`). The coding page never loads the AI files.
+- Chapters: 1 instructions (silly literal robot, dosa recipe), 2 sequences (Botty's maze, bugs),
+  3 loops (×2/×3/×4), 4 if/else (weather rule builder, tested on 4 random days; secret 4 = else-if).
+  Planned next: 5 debugging, 6 variables, 7 functions, 8 events, 9 algorithms, 10 build it.
+  Add a chapter: new `content/coding/chapter-NN.md`, add it to `menu` in `lesson.md`, point the last
+  chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.
 - **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we
   write over a real AI, to keep the scripted/safe and on-device promises): `site/js/story.js` picks a
   cast (Idly/Vada/Pongal + occasion), obstacles (tiffin towers/sleeping cats/pickle jars) and place
-  (garden/rooftop/market street) per play from `STORY` in `coding-flow.js`, and fills `{placeholders}`
-  (also in labels and `who: "{face}"`). `STORY.chance` hides each of 3 secrets in ~half of plays;
+  (garden/rooftop/market street) per play from the `# Story pieces` tables in `content/coding/lesson.md`, and fills `{placeholders}`
+  (also in labels and `who: "{face}"`). `# Secrets` hides each of 4 secrets in ~half of plays;
   replies with `when: "secretN"` show only then (dashed chip). Forks: `c2fork` (stove/shelf), endings
   `c3endDance/Song/Fire`. Mazes are generated per card (`makeMaze`, `solve`, 🔀 New maze); the secret
   tunnel is a 6x6 loops maze. Secrets found are counted as `/study/coding/level<n>/secret`.
@@ -44,14 +58,13 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   `📖 **Chapter n: Title**` card (chat.js styles lines starting with 📖) and *italic* narration; each
   quiz ends with a *To be continued…* cliffhanger; `l12grad` ends with **The end.** Copy says
   "chapter", node ids and counter paths still say `level<n>`. Picker labels: `Ch n · Title`.
-- **Mix-and-match** (user, 2026-12-05, same engine as Coding: `story.js`): `STORY` in `flow.js` picks the
+- **Mix-and-match** (user, 2026-12-05, same engine as Coding: `story.js`): `content/ai/lesson.md` picks the
   weather Idly wakes up to, who sends the Ch 3 letter, the name of Dosa's chatbot cousin (Ch 7-8) and
   Pongal's trip (Ch 10); 81 combinations. Secrets (each ~half of plays, `when: "secretN"`): `l1secret`
   (mistakes jar), `l6secret` (brightest light), `l12secret` (old tiffin), counted as `/level<n>/secret`.
   Graduation `l12grad` offers 3 endings: `l12endSchool`, `l12endStars`, `l12endCafe` (Botty cameo).
 - **Levels** (user, 2026-12-05: "slowly increase levels", then "all the way to level 12"). Level 1 =
-  the IDLY letters. Level 2 (`level2`, `l2*`) is in `flow.js`. Levels 3 to 12 are data in
-  `site/js/levels.js` (loaded before `flow.js`, merged into `FLOW`; it throws on duplicate ids):
+  the IDLY letters. Each chapter is `content/ai/chapter-NN.md`:
   3 everyday jobs, 4 seeing & hearing, 5 making things, 6 number brains (neural nets), 7 data
   detectives, 8 inside a chatbot, 9 AI that acts (agents, robots), 10 AI and our world, 11 tricky
   questions (ethics, incl. one no-right-answer debate), 12 be a builder (ends at `l12grad`, "AI Master Chef").
@@ -59,7 +72,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   (`<id>Yes` starts "Correct!", `<id>No`), 3-question quiz `l<n>q1..3` ending at the next level, and a
   `words` list the tests require in **bold**. Pickers: `levels` -> `levelsA` (2-6) / `levelsB` (7-12),
   from the greeting and the menu. No progress is saved (privacy), so kids pick their level.
-- The tiffin gang (`CHARACTERS` in flow.js, CSS-drawn faces `.face-<id>`): Idly (guide),
+- The tiffin gang (`# Characters` in each `lesson.md`, CSS-drawn faces `.face-<id>`): Idly (guide),
   Dosa (word game), Poori (AI can be confidently wrong), Vada (safety detective, spot the fake),
   Pongal (quizmaster, grown-ups corner). Nodes set `who`; items can override with `{ who, text }`.
 - Copy style: quirky, humble, kid-friendly.
@@ -96,11 +109,12 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - The CSP enforces this: `default-src 'none'`, `img-src` allows only self, data: and the counter host.
 
 ## Stack
-- Plain HTML + CSS + first-party scripts, no build step, no dependencies.
+- Plain HTML + CSS + first-party scripts, no dependencies. One build step for content only
+  (`python3 tools/build_content.py`, stdlib); its output is committed, so the site stays static.
 - `site/js/logic.js`: pure game logic (counting classifier, bias demo data, pixel pictures, bigram
   next word). Exported for Node.
-- `site/js/flow.js`: the whole conversation as data. Edit copy here. Reply labels <= 28 chars,
-  messages <= 240 chars, balanced `**bold**`, no raw HTML, never ask a child for personal info.
+- Copy lives in `content/` (see above). Reply labels <= 28 chars, messages <= 240 chars (in every
+  story combination), balanced `**bold**`, no raw HTML, never ask a child for personal info.
 - `site/js/games.js`: the four game widgets (teach, words, bias, pixels). `site/js/chat.js`: renders the chat; exposes
   `window.IdlyChat` (`rich`, `startOver`) for the browser tests only.
 - DOM is built with `textContent`/`createElement` only, never HTML strings.
@@ -110,7 +124,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   runs `tests/browser/index.html` in headless Chrome (no deps; `--virtual-time-budget`
   fast-forwards typing delays). Skipped locally without Chrome, required in CI. `CHROME=` overrides;
   `VERBOSE_BROWSER_TESTS=1` lists each in-browser test.
-- `node --test tests/app.test.js tests/visits.test.js`: game logic, conversation-graph corner cases, visit total.
+- `node --test tests/`: game logic, both conversations, counter, story picks, mazes, rules, lesson engine.
 - `tests/browser/spy.js` wraps every storage/network/history API before the site loads; the last
   browser tests assert it recorded nothing after visiting every node and playing both games.
 - On 2026-12-03, 10 deliberately injected bugs (storage write, fetch, tracking image, double tap,

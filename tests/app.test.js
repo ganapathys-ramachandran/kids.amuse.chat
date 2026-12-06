@@ -3,7 +3,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../site/js/logic.js");
-const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, LEVELS, STORY } = require("../site/js/flow.js");
+const LESSON = require("./lessons.js").AI; // built from content/ai/*.md, like the page does
+const { START, DEFAULT_WHO, CHARACTERS, FLOW, KOFI_URL, WIDGETS, STORY } = LESSON;
+// Chapters 3 to 12 with their scenes.
+const LEVELS = LESSON.CHAPTER_INFO.filter((c) => c.n >= 3).map((c) => ({ n: c.n, words: c.words, nodes: Object.fromEntries(c.scenes.map((id) => [id, FLOW[id]])) }));
 const S = require("../site/js/story.js");
 const STORIES = S.allStories(STORY); // every combination of story details, all secrets on
 const { CLUES, TRAINING, TESTING, learn, guess, STORYBOOK, buildBigrams, nextWords } = L;
@@ -305,25 +308,7 @@ test("the menu is the four IDLY letters, then all levels, friends and grown-ups"
 
 const LAST = 12;
 
-test("if levels.js is missing, the chat still works: no reply points at a missing level", () => {
-  const { mergeLevels } = require("../site/js/flow.js");
-  // A fresh copy of the core flow, without levels 3 to 12.
-  const core = JSON.parse(JSON.stringify(Object.fromEntries(nodes.filter(([id]) => levelOf(id) < 3))));
-  const flow = mergeLevels(core, []);
-  for (const [id, node] of Object.entries(flow)) {
-    assert.ok(node.replies.length > 0, `${id} would be a dead end`);
-    for (const r of node.replies) assert.ok(flow[r.to], `${id} -> missing ${r.to}`);
-  }
-  assert.ok(flow.levelsA.replies.some((r) => r.to === "level2"), "Level 2 is still there");
-  assert.ok(!flow.levelsA.replies.some((r) => r.to === "level3"));
-});
-
-test("levels.js can't overwrite an existing node", () => {
-  const { mergeLevels } = require("../site/js/flow.js");
-  assert.throws(() => mergeLevels({ menu: { say: ["x"], replies: [] } }, [{ n: 3, nodes: { menu: { say: ["y"], replies: [] } } }]), /already exists/);
-});
-
-test("there are 12 levels: Level 1 here, Level 2 in flow.js, Levels 3 to 12 in levels.js", () => {
+test("there are 12 chapters, each in its own content/ai/chapter-NN.md", () => {
   assert.deepEqual(LEVELS.map((l) => l.n), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   for (let n = 2; n <= LAST; n++) assert.ok(FLOW[`level${n}`], `level${n} hub`);
   assert.equal(FLOW[`level${LAST + 1}`], undefined);

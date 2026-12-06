@@ -3,8 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const C = require("../site/js/counter.js");
-const AI = require("../site/js/flow.js");
-const CODING = require("../site/js/coding-flow.js");
+const { AI, CODING } = require("./lessons.js"); // built from content/*/*.md, like the pages do
 
 const LESSONS = { ai: AI, coding: CODING };
 const paths = (flow) => [...new Set(Object.values(C.buildTable(flow)))].sort();

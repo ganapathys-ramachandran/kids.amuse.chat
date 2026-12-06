@@ -288,3 +288,11 @@ a.lesson:hover { border-color: var(--accent); }
 
 /* Secret replies (only some plays): a little sparkle so they feel found */
 .chip.secret { border-style: dashed; }
+
+/* Chapter 4: Botty's weather rule */
+.rule-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.45rem 0; }
+.rule-line .kw { font-family: ui-monospace, Menlo, monospace; color: var(--accent); min-width: 3.2em; }
+.rule-part { min-height: 40px; }
+.rule-days { margin: 0.4rem 0; padding-left: 1.4rem; }
+.rule-days li { margin: 0.2rem 0; }
+.rule-days li.bad { color: var(--muted); }
