@@ -14,6 +14,25 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   🔊 Read to me: the Web Speech API reads sentence by sentence, lighting each one up, and turns pages by itself.
   🐢 Slower. Pause stops at once. The moral is the last page.
 
+## Reading aloud like a storyteller (user, 2026-12-06: "not human touch… ups and downs and be slow")
+- Slow narrator (rate 0.85, 🐢 0.68), pauses (part 220 ms, sentence 650, page 1500), questions rise,
+  exclamations lift, whispers ("whispered", கிசுகிசு) go soft and slow; gentle pitch ups and downs.
+- Character voices: story front matter `voices: monkey=squeaky | crocodile=low` (squeaky/high/low/deep).
+  `script()` works out who says each quote per paragraph: the name right after the quote ("said the
+  monkey", "என்றது குரங்கு"), else the character most recently mentioned ("they"/அவை/அவர்கள் = a group;
+  he/she/அது = one); a quote split by "she said," keeps its speaker. Checked line by line for all stories.
+- Prefers "Enhanced/Premium/Natural" on-device voices; a tip tells grown-ups how to add one.
+- A truly human voice would mean recorded narration (offered to the user as a next step).
+
+## Languages (user, 2026-12-06: "tamil, english, for other languages ppl can write a github MR")
+- English is the original (`NN-story.md`); a translation is `NN-story.<code>.md` with the same pages
+  (tested: same pictures), plus `book.<code>.md`. UI words: `content/stories/languages.md` (one column per
+  language). Pages: `/stories/<book>/<story>/<code>/` (counter path the same), `<html lang>` set, 🌐 links
+  between languages, and the index shows "தமிழில் படிக்க" links. Reading aloud picks an on-device voice
+  for the page's language only (never an English voice for Tamil text).
+- Tamil retellings were written by Claude: ask a fluent reader to check them. How to add a language:
+  CONTRIBUTING.md.
+
 ## Privacy (tested)
 - Reading aloud uses only voices with `localService` (on the device), so the story text never goes to a
   speech server. No on-device English voice: the button hides and a note says "let's read it together".

@@ -2,6 +2,7 @@
 title: The Crows and the Snake
 emoji: 🐦🐍
 summary: A snake keeps stealing a crow family's eggs. The crows are small, but they have a sparkly plan.
+voices: jackal=low | guards=deep | crow=high
 moral: When you can't win by strength, win with a smart plan.
 ---
 

@@ -35,9 +35,10 @@ PAGES = {
     "tumble/index.html": "/games/tumble",
     "slice/index.html": "/games/slice",
     "ladders/index.html": "/games/ladders",
+    "chess/index.html": "/games/chess",
 }
 ALLOWED_EXTERNAL = {
-    "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
+    "https://www.ganapathy.xyz", "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
 } | {f"https://{COUNTER_HOST}/count?p={p}" for p in PAGES.values()}
 
 
@@ -155,7 +156,7 @@ class GamesSiteTests(unittest.TestCase):
             metas = {m.get("name"): m.get("content") for m in page.all("meta")}
             self.assertEqual(metas.get("author"), AUTHOR, rel)
             self.assertIn(CC_BY, [a.get("href") for a in page.all("link") if a.get("rel") == "license"], rel)
-        self.assertIn(f"© 2026 {AUTHOR}", self.pages["index.html"].html)
+        self.assertIn('© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>', self.pages["index.html"].html, "the name links to www.ganapathy.xyz")
 
     def test_visit_total_on_every_page(self):
         code = js_code_only((SITE / "js" / "shared" / "visits.js").read_text(encoding="utf-8"))

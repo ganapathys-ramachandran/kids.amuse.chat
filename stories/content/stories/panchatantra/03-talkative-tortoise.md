@@ -2,6 +2,7 @@
 title: The Talkative Tortoise
 emoji: 🐢🦢
 summary: Two geese can fly their tortoise friend to a new lake, as long as she keeps her mouth shut. Can she?
+voices: tortoise=high | geese=low | children=squeaky
 moral: Think before you speak. Sometimes it is wise to stay quiet.
 ---
 

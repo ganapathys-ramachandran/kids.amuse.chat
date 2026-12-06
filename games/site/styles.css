@@ -379,3 +379,20 @@ a.corner:hover { border-color: var(--accent); }
 /* "👀 N visits and counting" (hidden until the total arrives) */
 .visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
 .visits[hidden] { display: none; }
+
+/* Chess */
+.chess { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; max-width: 26rem; margin: 0.5rem auto; border: 4px solid #5c3d2e; border-radius: 8px; overflow: hidden; }
+.cb { aspect-ratio: 1; border: 0; padding: 0; font: inherit; font-size: clamp(1.5rem, 8.5vw, 2.4rem); line-height: 1; cursor: pointer; position: relative; display: grid; place-items: center; }
+.cb.light { background: #f3e2c7; }
+.cb.dark { background: #b58863; }
+.cb.pw { color: #fff; text-shadow: 0 0 2px #222, 0 0 2px #222, 0 1px 2px #222; }
+.cb.pb { color: #222; text-shadow: 0 0 1px #fff; }
+.cb.sel { box-shadow: inset 0 0 0 4px var(--accent); }
+.cb.last { background-image: linear-gradient(rgba(255, 212, 59, 0.45), rgba(255, 212, 59, 0.45)); }
+.cb.dot::after { content: ""; width: 30%; height: 30%; border-radius: 50%; background: rgba(0, 0, 0, 0.28); position: absolute; }
+.cb.hit { box-shadow: inset 0 0 0 4px rgba(224, 49, 49, 0.75); }
+.cb.check { background: radial-gradient(circle, #ff6b6b 0 45%, transparent 70%), #b58863; }
+.cb.star { font-size: clamp(1.1rem, 6vw, 1.7rem); }
+.cb.hint { animation: glow 0.8s ease-in-out infinite alternate; }
+@keyframes glow { to { box-shadow: inset 0 0 0 5px #fab005; } }
+.puzzle-count { font-weight: 800; }

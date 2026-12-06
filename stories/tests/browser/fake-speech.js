@@ -2,12 +2,13 @@
 // Voices come from window.__voices. Each sentence "finishes" 40 ms after it is spoken.
 (function () {
   "use strict";
-  const log = { spoken: [], cancels: 0, voices: [] };
+  const log = { spoken: [], cancels: 0, voices: [], utts: [] };
   const fake = {
     getVoices: () => (window.__voices || []).map((v) => ({ default: false, ...v })),
     speak(u) {
       log.spoken.push(u.text);
       log.voices.push(u.voice && u.voice.name);
+      log.utts.push({ text: u.text, pitch: u.pitch, rate: u.rate, volume: u.volume });
       setTimeout(() => u.onend && u.onend(), 40);
     },
     cancel() {

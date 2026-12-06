@@ -22,6 +22,24 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 - Make it easier to use: screen readers, small phones, keyboard users.
 - Report a bug: what you tapped or played, what you expected, and what happened.
 
+## Add a story, or a whole language
+
+Stories are plain Markdown in `stories/content/stories/<book>/`. English is the original; Tamil sits next
+to it (`01-monkey-and-crocodile.ta.md`). To bring the stories to **your language** (Hindi, Telugu,
+Kannada, Malayalam, Bengali, …), one pull request is enough:
+
+1. In `stories/content/stories/languages.md`, add a column with your language code (like `hi`) and
+   translate each row (the buttons and little phrases on a story page).
+2. Add `book.<code>.md` (the book's title and blurb) and one `NN-story.<code>.md` per story you translate:
+   the same pages (the `## 🌳🐒` picture lines) as the English story, in your own words.
+3. Optional: `voices: monkey=squeaky | lion=deep` in the front matter, using the characters' names in
+   your language, so each character sounds different when the story is read aloud.
+4. Run `python3 engine/build.py`, then the stories tests (below). Your pages appear at
+   `/stories/<book>/<story>/<code>/`, with a link to switch languages.
+
+Reading aloud uses the device's own voice for that language, if it has one; otherwise the page simply
+asks to read it together. Please keep stories gentle and sentences short.
+
 ## The rules this site keeps (please keep them too)
 
 This site is for kids, so a few promises are tested and must stay true:

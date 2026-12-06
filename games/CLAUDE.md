@@ -21,10 +21,11 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/tumble/` | Tiffin Tumble falling blocks (all ages): 8x14 box; Easy = 2-4 square pieces, Normal/Fast = 4-square; tap left/middle/right of the box too | `js/tumble.js`, `js/tumble-logic.js` |
 | `site/slice/` | Snack Slice (all ages): numbered snacks fly up; tap/swipe those matching the rule (even/odd/bigger than; multiples; primes, squares); 3 hearts, 45 s | `js/slice.js`, `js/slice-logic.js` |
 | `site/ladders/` | Snakes & Ladders vs Botty (5-10): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |
+| `site/chess/` | Chess (in 🧩 Puzzles): ♞ Meet the pieces (collect 3 reachable stars per piece), 🧩 Mate in one (10 hand-made, test-verified), 🤖 Play Botty (full rules; Gentle = 1-ply with slack, Clever = 3-ply alpha-beta; take back) | `js/chess.js`, `js/chess-logic.js` (perft-tested) |
 
 - The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore
   (user, 2026-12-06). No ages anywhere: levels are named Beginner / Intermediate / Advanced (tested).
-- Ideas the user liked for later batches: chess (pieces → mate-in-one → vs Botty).
+- Next (user said Go, 2026-12-06): Art studio corner, then Puzzle of the day.
   Use our own names and look, never copies of branded games. (User asked for "Zip and Patches" style
   puzzles on 2026-12-05: built as Snail trail and Paati's quilt, our own names and look.)
 

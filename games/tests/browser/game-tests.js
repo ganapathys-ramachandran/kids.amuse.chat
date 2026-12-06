@@ -664,6 +664,87 @@
     });
   }
 
+  /* ---------- Chess ---------- */
+
+  if (GAME === "chess") {
+    const CG = window.ChessGame;
+    const CL = window.ChessLogic;
+    const sq = (i) => $$(".cb", stage)[i];
+    // Shortest path for a lone piece from `from` to `to` (moves on an empty board).
+    function route(kind, from, to) {
+      const prev = new Map([[from, -1]]);
+      let frontier = [from];
+      while (frontier.length && !prev.has(to)) {
+        const next = [];
+        for (const at of frontier) {
+          const board = Array(64).fill("");
+          board[at] = kind;
+          for (const m of CL.pieceMoves({ board, turn: "w", castle: null, ep: -1, half: 0, full: 1 }, at)) {
+            if (!prev.has(m.to)) {
+              prev.set(m.to, at);
+              next.push(m.to);
+            }
+          }
+        }
+        frontier = next;
+      }
+      const path = [];
+      for (let at = to; at !== from; at = prev.get(at)) path.unshift(at);
+      return path;
+    }
+    test("an 8x8 board; meet the pieces starts with a rook and three stars", async () => {
+      eq($$(".cb", stage).length, 64);
+      eq(CG.mode(), "meet");
+      eq(CG.stars().length, 3);
+      eq($$(".cb.star", stage).length, 3);
+      assert($$(".cb.dot", stage).length >= 7, "the rook's moves are shown");
+      assert(/slides in straight lines/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      noNull();
+    });
+    test("collecting every star with the knight", async () => {
+      button("♞ Knight").click();
+      for (let k = 0; k < 3 && CG.stars().length; k++) {
+        const at = CG.state().board.indexOf("N");
+        for (const to of route("N", at, CG.stars()[0])) sq(to).click();
+      }
+      eq(CG.stars().length, 0);
+      assert(/All the stars in \d+ moves/.test($(".bot-line").textContent), $(".bot-line").textContent);
+    });
+    test("mate in one: a wrong move is undone, the right one is checkmate", async () => {
+      button("🧩 Mate in one · Intermediate").click();
+      eq(CG.puzzle(), 0);
+      const s = CG.state();
+      const wrong = CL.legalMoves(s).find((m) => CL.status(CL.makeMove(s, m)) !== "checkmate");
+      sq(wrong.from).click();
+      sq(wrong.to).click();
+      assert(/not checkmate|Not checkmate/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      await waitFor(() => !CG.busy(), "the board to reset");
+      eq(CG.state().board, s.board, "back to the puzzle");
+      button("💡 Hint").click();
+      eq($$(".cb.hint", stage).length, 1);
+      const m = CL.matingMoves(CG.state())[0];
+      sq(m.from).click();
+      sq(m.to).click();
+      assert(/Checkmate!/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq(CG.solved(), 1);
+      button("Next puzzle").click();
+      eq(CG.puzzle(), 1);
+    });
+    test("play Botty: you move, Botty answers, take back undoes it", async () => {
+      button("🤖 Play Botty · Advanced").click();
+      const start = CG.state().board.slice();
+      sq(CL.sqIndex("e2")).click();
+      eq($$(".cb.dot", stage).length, 2, "the e2 pawn has two moves");
+      sq(CL.sqIndex("e4")).click();
+      await waitFor(() => !CG.busy() && CG.state().turn === "w", "Botty's reply");
+      assert(/^Botty: /.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq(CG.state().board.filter(Boolean).length, 32);
+      button("↩️ Take back").click();
+      eq(CG.state().board, start);
+      noNull();
+    });
+  }
+
   /* ---------- Privacy (every game, last) ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {
