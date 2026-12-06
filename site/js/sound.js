@@ -388,6 +388,27 @@
     return curve;
   }
 
+  /**
+   * Play a whole export plan (logic.js exportPlan) into an OfflineAudioContext, with the same knobs,
+   * faders and tempo as the live instrument, and hand back the mono samples. Faster than real time,
+   * silent, and nothing leaves the page.
+   */
+  function renderLoop(plan, settings = {}) {
+    const Offline = root.OfflineAudioContext || root.webkitOfflineAudioContext;
+    if (!Offline || !plan) return Promise.resolve(null);
+    const sr = L.EXPORT.sampleRate;
+    const ctx = new Offline(1, Math.ceil(plan.seconds * sr), sr);
+    const e = createEngine(ctx);
+    for (const [id, v] of Object.entries(settings.knobs || {})) e.setKnob(id, v);
+    for (const [id, v] of Object.entries(settings.faders || {})) e.setDrumVolume(id, v);
+    if (settings.bpm) e.setTempo(settings.bpm);
+    for (const { ev, when } of plan.events) {
+      if (ev.type === "drum") e.drum(ev.drum, when);
+      else e.playNote(ev.midi, ev.voice, when, ev.dur);
+    }
+    return ctx.startRendering().then((buf) => buf.getChannelData(0));
+  }
+
   let engine = null;
 
   /** The page's one engine, made on the first tap or key press (browsers only allow sound after one). */
@@ -399,5 +420,5 @@
     return engine;
   }
 
-  root.AmuseSound = { createEngine, start, softClipCurve, MAX_VOICES };
+  root.AmuseSound = { createEngine, start, softClipCurve, renderLoop, MAX_VOICES };
 })(this);

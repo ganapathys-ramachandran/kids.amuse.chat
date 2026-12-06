@@ -519,3 +519,37 @@ test("rhythmTimeline spaces strokes by the beat, faster in second speed, holds t
   assert.deepEqual(L.rhythmTimeline(strokes, 60, 2).map((n) => [n.at, n.dur]), [[0, 1], [1, 0.5], [1.5, 0.5]]);
   assert.equal(L.rhythmTimeline(strokes, 9999, 1)[1].at, (60 / L.TEMPO_MAX) * 2, "tempo is clamped");
 });
+
+/* ---------- v4: Save my song ---------- */
+
+test("exportPlan: nothing for an empty loop; otherwise every sound twice, plus a tail", () => {
+  const loop = L.createLoop();
+  assert.equal(L.exportPlan(loop), null);
+  loop.events.push({ type: "drum", drum: "kick", at: 2 }, { type: "note", midi: 60, voice: "piano", dur: 0.3, at: 0.5, bornPass: 7 });
+  const plan = L.exportPlan(loop);
+  assert.equal(plan.passes, 2);
+  assert.equal(plan.seconds, 2 * loop.len + L.EXPORT.tailSeconds);
+  assert.deepEqual(plan.events.map((e) => e.when), [0.5, 2, loop.len + 0.5, loop.len + 2], "sorted; bornPass doesn't skip any");
+});
+
+test("exportPlan keeps long loops under the time limit by playing them fewer times", () => {
+  const loop = L.createLoop({ ...L.LOOP, bpm: 60, bars: 4 }); // 16 s
+  loop.events.push({ type: "drum", drum: "kick", at: 0 });
+  assert.equal(L.exportPlan(loop).passes, 2);
+  const tiny = { ...L.EXPORT, maxSeconds: 20 };
+  const plan = L.exportPlan(loop, tiny);
+  assert.equal(plan.passes, 1);
+  assert.ok(plan.seconds <= 20);
+  assert.equal(L.exportPlan(loop, { ...L.EXPORT, maxSeconds: 5 }).passes, 1, "always at least once");
+});
+
+test("encodeWav writes a standard 16-bit mono PCM header and clamps samples", () => {
+  const w = L.encodeWav(new Float32Array([0, 0.5, -0.5, 1, -1, 3, -3, NaN]), 22050);
+  const v = new DataView(w.buffer);
+  const tag = (at) => String.fromCharCode(...w.slice(at, at + 4));
+  assert.deepEqual([tag(0), tag(8), tag(12), tag(36)], ["RIFF", "WAVE", "fmt ", "data"]);
+  assert.equal(v.getUint32(4, true), w.length - 8);
+  assert.deepEqual([v.getUint16(20, true), v.getUint16(22, true), v.getUint32(24, true), v.getUint32(28, true), v.getUint16(32, true), v.getUint16(34, true)], [1, 1, 22050, 44100, 2, 16]);
+  assert.equal(v.getUint32(40, true), 16);
+  assert.deepEqual([...new Int16Array(w.buffer.slice(44))], [0, 16384, -16384, 32767, -32768, 32767, -32768, 0]);
+});

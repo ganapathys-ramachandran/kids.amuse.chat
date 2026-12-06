@@ -28,6 +28,8 @@ CONTRIBUTORS_URL = "https://github.com/ganapathys-ramachandran/music.amuse.chat/
 ALLOWED_EXTERNAL = {KOFI, COUNTER_URL, TOTAL_URL, CC_BY, MIT_URL, REPO_URL, CONTRIBUTORS_URL}
 # The one file allowed to make a request: it reads the public visit total for the footer.
 VISITS_JS = "visits.js"
+# The one file allowed to make a link: a local blob: URL for "Save my song", made from the loop.
+SAVE_JS = "save.js"
 
 
 class Collector(HTMLParser):
@@ -157,7 +159,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["js/instruments.js", "js/logic.js", "js/sound.js", "js/app.js", "js/visits.js"])
+        self.assertEqual(order, ["js/instruments.js", "js/logic.js", "js/sound.js", "js/save.js", "js/app.js", "js/visits.js"])
 
     def test_every_script_file_is_loaded(self):
         loaded = {s.get("src") for s in self.page.scripts}
@@ -226,10 +228,26 @@ class PrivacyTests(unittest.TestCase):
         # The only URL JS ever creates is the Ko-fi constant: no src= or href= built from anything else.
         for name, src in self.js.items():
             code = strip_js_comments(src)
+            if name == SAVE_JS:
+                continue  # checked by test_save_only_downloads_a_local_file
             self.assertNotRegex(code, r"\.(src|href|action|formAction)\s*=", name)
             self.assertNotRegex(code, r"""setAttribute\(\s*["'](src|href|action)""", name)
             for m in re.finditer(r"href:\s*([^,}]+)", code):
                 self.assertEqual(m.group(1).strip(), "KOFI_URL", f"{name}: href from {m.group(1)}")
+
+    def test_save_only_downloads_a_local_file(self):
+        # save.js may point one link at a blob: URL made from the song's bytes, as a download, and
+        # nothing else: no other URL, no network, no storage, and the URL is let go of afterwards.
+        code = strip_js_comments(self.js[SAVE_JS])
+        self.assertEqual(re.findall(r"\.(src|href|action|formAction)\s*=\s*([^;]+);", code), [("href", "url")])
+        self.assertIn("const url = URLs.createObjectURL(blob);", code)
+        self.assertIn('new root.Blob([bytes], { type: "audio/wav" })', code)
+        self.assertIn("a.download = name;", code)
+        self.assertIn("URLs.revokeObjectURL(url)", code)
+        self.assertNotRegex(code, r"https?:|data:|setAttribute", "no other URLs or attributes")
+        for name, src in self.js.items():
+            if name != SAVE_JS:
+                self.assertNotRegex(js_code_only(src), r"\b(createObjectURL|Blob|download)\b", f"{name} makes files")
 
     def test_only_allowed_external_urls_anywhere(self):
         found = set()
