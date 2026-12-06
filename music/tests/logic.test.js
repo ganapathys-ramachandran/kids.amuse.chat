@@ -1,0 +1,555 @@
+// Pure logic tests, including corner cases. Node built-ins only: node --test tests/
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const L = require("../site/js/logic.js");
+
+const close = (a, b, eps = 1e-6, msg) => assert.ok(Math.abs(a - b) < eps, `${msg || ""} ${a} != ${b}`);
+
+/* ---------- Notes and the key map ---------- */
+
+test("A4 is 440 Hz and octaves double", () => {
+  close(L.midiToFreq(69), 440);
+  close(L.midiToFreq(81), 880);
+  close(L.midiToFreq(60), 261.6255653, 1e-6, "middle C");
+});
+
+test("17 keys, C to E, in piano order with the right black keys", () => {
+  const keys = L.pianoKeys();
+  assert.equal(keys.length, 17);
+  assert.deepEqual(keys.map((k) => k.name), ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B", "C", "C♯", "D", "D♯", "E"]);
+  assert.equal(keys.filter((k) => k.black).length, 7);
+  assert.equal(keys.filter((k) => !k.black).length, 10);
+  for (const k of keys) assert.equal(k.black, k.name.includes("♯"), k.name);
+});
+
+test("computer keys: home row is white keys, row above is black keys, all different", () => {
+  const keys = L.pianoKeys();
+  assert.equal(new Set(L.PIANO_CODES).size, L.PIANO_CODES.length);
+  const whites = keys.filter((k) => !k.black).map((k) => k.label).join("");
+  const blacks = keys.filter((k) => k.black).map((k) => k.label).join("");
+  assert.equal(whites, "ASDFGHJKL;");
+  assert.equal(blacks, "WETYUOP");
+  for (const d of L.DRUMS) assert.ok(!L.PIANO_CODES.includes(d.code), d.id);
+  assert.ok(!L.PIANO_CODES.includes(L.OCTAVE_DOWN) && !L.PIANO_CODES.includes(L.OCTAVE_UP));
+});
+
+test("black keys sit between the right white keys", () => {
+  const keys = L.pianoKeys();
+  const at = (name, nth = 0) => keys.filter((k) => k.name === name)[nth];
+  assert.equal(at("C♯").whitesBefore, 1); // between C and D
+  assert.equal(at("F♯").whitesBefore, 4); // between F and G
+  assert.equal(at("A♯").whitesBefore, 6);
+  assert.equal(at("D♯", 1).whitesBefore, 9);
+});
+
+test("noteForCode follows the octave and ignores other keys", () => {
+  assert.equal(L.noteForCode("KeyA", 0), 60);
+  assert.equal(L.noteForCode("KeyW", 0), 61);
+  assert.equal(L.noteForCode("Semicolon", 0), 76);
+  assert.equal(L.noteForCode("KeyA", -2), 36);
+  assert.equal(L.noteForCode("KeyK", 1), 84);
+  for (const junk of ["KeyQ", "KeyR", "Space", "Digit1", "", undefined, "keya"]) assert.equal(L.noteForCode(junk, 0), null, String(junk));
+});
+
+test("octave is clamped and never NaN", () => {
+  assert.equal(L.clampOctave(5), L.OCTAVE_MAX);
+  assert.equal(L.clampOctave(-9), L.OCTAVE_MIN);
+  assert.equal(L.clampOctave("x"), 0);
+  assert.equal(L.clampOctave(NaN), 0);
+  assert.equal(L.clampOctave(0.6), 1);
+  for (let o = L.OCTAVE_MIN; o <= L.OCTAVE_MAX; o++) assert.ok(L.OCTAVE_WORDS[o], "word for octave " + o);
+  assert.equal(L.noteForIndex(17, 0), null);
+  assert.equal(L.noteForIndex(-1, 0), null);
+  assert.equal(L.noteForIndex(1.5, 0), null);
+});
+
+test("every playable note is in a comfy hearing range", () => {
+  for (let o = L.OCTAVE_MIN; o <= L.OCTAVE_MAX; o++) {
+    for (let i = 0; i < 17; i++) {
+      const f = L.midiToFreq(L.noteForIndex(i, o));
+      assert.ok(f > 60 && f < 1400, `${f} Hz`);
+    }
+  }
+});
+
+test("note names wrap for any MIDI number, even negative", () => {
+  assert.equal(L.noteName(72), "C");
+  assert.equal(L.noteName(-1), "B");
+  assert.ok(L.isBlack(61) && !L.isBlack(64) && L.isBlack(-2));
+});
+
+test("each kit has four drums on keys 1 to 4", () => {
+  for (const kit of L.KITS) {
+    assert.deepEqual(L.drumsOf(kit.id).map((d) => L.codeLabel(d.code)), ["1", "2", "3", "4"], kit.id);
+  }
+  assert.equal(new Set(L.DRUMS.map((d) => d.id)).size, L.DRUMS.length, "drum ids are unique across kits");
+  assert.equal(L.drumForCode("Digit3").id, "hat");
+  assert.equal(L.drumForCode("Digit3", "mridangam").id, "dhi");
+  assert.equal(L.drumForCode("Digit1", "mridangam").id, "thom");
+  assert.equal(L.drumForCode("Digit5"), null);
+  assert.equal(L.drumForCode("Digit1", "tabla"), null);
+});
+
+/* ---------- Knobs and faders ---------- */
+
+test("pct clamps, rounds and rejects junk", () => {
+  assert.equal(L.pct(50.4), 50);
+  assert.equal(L.pct(-3), 0);
+  assert.equal(L.pct(1e9), 100);
+  assert.equal(L.pct("70"), 70);
+  for (const junk of [NaN, undefined, null, "", "loud", {}, [], Infinity]) assert.equal(L.pct(junk, 42), 42, String(junk));
+});
+
+test("brightness: 200 Hz to 18 kHz, always rising", () => {
+  close(L.knobParams("brightness", 0).cutoffHz, 200);
+  close(L.knobParams("brightness", 100).cutoffHz, 18000, 1e-6);
+  let last = 0;
+  for (let v = 0; v <= 100; v++) {
+    const c = L.knobParams("brightness", v).cutoffHz;
+    assert.ok(c > last, `not rising at ${v}`);
+    last = c;
+  }
+});
+
+test("echo: off at 0, and feedback can never run away", () => {
+  assert.deepEqual(L.knobParams("echo", 0), { mix: 0, feedback: 0 });
+  for (let v = 0; v <= 100; v++) assert.ok(L.knobParams("echo", v).feedback < 0.6);
+  assert.ok(L.knobParams("echo", 1e6).feedback < 0.6, "even with silly input");
+});
+
+test("wobble: none at 0, gentle in the middle, up to half a semitone", () => {
+  assert.equal(L.knobParams("wobble", 0).depthCents, 0);
+  assert.ok(L.knobParams("wobble", 50).depthCents < 15);
+  close(L.knobParams("wobble", 100).depthCents, 50);
+  const r = L.knobParams("wobble", 100).rateHz;
+  assert.ok(r >= 3 && r <= 7);
+});
+
+test("fade out: 0.04 s to 3 s", () => {
+  close(L.knobParams("fade", 0).releaseSec, 0.04);
+  close(L.knobParams("fade", 100).releaseSec, 3, 1e-9);
+});
+
+test("knobs fall back to their start value on junk, and unknown knobs throw", () => {
+  for (const k of L.KNOBS) {
+    assert.deepEqual(L.knobParams(k.id, NaN), L.knobParams(k.id, k.start), k.id);
+    for (const value of Object.values(L.knobParams(k.id, "nope"))) assert.ok(Number.isFinite(value), k.id);
+  }
+  assert.throws(() => L.knobParams("volume11", 50), /unknown knob/);
+});
+
+test("knob words: one per third, kid-readable", () => {
+  assert.equal(L.knobWord("brightness", 0), "muffled");
+  assert.equal(L.knobWord("brightness", 50), "mellow");
+  assert.equal(L.knobWord("brightness", 100), "sparkly");
+  assert.equal(L.knobWord("wobble", 0), "steady");
+  for (const k of L.KNOBS) {
+    assert.equal(k.words.length, 3);
+    assert.ok(k.start >= 0 && k.start <= 100);
+  }
+});
+
+test("fader gain: silent at 0, full at 100, squared in between", () => {
+  assert.equal(L.faderGain(0), 0);
+  assert.equal(L.faderGain(100), 1);
+  close(L.faderGain(50), 0.25);
+  close(L.faderGain("junk"), Math.pow(L.FADER_START / 100, 2));
+});
+
+/* ---------- Loop timing ---------- */
+
+const T0 = 10; // the loop starts 10 s into the audio clock
+function running(extra = {}) {
+  const loop = L.createLoop(Object.assign({}, L.LOOP, extra));
+  loop.startedAt = T0;
+  return loop;
+}
+
+test("2 bars at 96 bpm is 8 beats, 5 seconds, 32 steps", () => {
+  assert.equal(L.loopBeats(), 8);
+  close(L.loopSeconds(), 5);
+  close(L.beatSeconds(), 0.625);
+  close(L.loopSeconds() / L.stepSeconds(), 32);
+});
+
+test("quantize snaps to the nearest 16th and wraps the very end to 0", () => {
+  const s = L.stepSeconds();
+  const len = L.loopSeconds();
+  close(L.quantize(0.07, s, len), 0);
+  close(L.quantize(0.09, s, len), s);
+  close(L.quantize(s * 7.4, s, len), s * 7);
+  close(L.quantize(len - 0.01, s, len), 0);
+  for (let i = 0; i < 500; i++) {
+    const q = L.quantize(Math.random() * len, s, len);
+    assert.ok(q >= 0 && q < len);
+    close(q / s, Math.round(q / s), 1e-6, "on a step");
+  }
+});
+
+test("position and pass wrap every loop length", () => {
+  const loop = running();
+  close(L.positionAt(loop, T0 + 1.25), 1.25);
+  close(L.positionAt(loop, T0 + 6.25), 1.25);
+  assert.equal(L.passAt(loop, T0 + 4.99), 0);
+  assert.equal(L.passAt(loop, T0 + 5), 1);
+  assert.equal(L.beatAt(loop, T0), 0);
+  assert.equal(L.beatAt(loop, T0 + 0.63), 1);
+  assert.equal(L.beatAt(loop, T0 + 4.99), 7);
+  assert.equal(L.beatAt(loop, T0 + 5.01), 0);
+});
+
+test("nothing records unless the loop is running", () => {
+  const loop = L.createLoop();
+  assert.equal(L.recordEvent(loop, { type: "drum", drum: "kick" }, 3, true), null);
+  assert.equal(loop.events.length, 0);
+  assert.deepEqual(L.eventsBetween(loop, 0, 100), []);
+  assert.deepEqual(L.beatsBetween(loop, 0, 100), []);
+});
+
+test("a recorded sound replays once per pass, but not in the pass it was played live", () => {
+  const loop = running();
+  const ev = L.recordEvent(loop, { type: "drum", drum: "kick" }, T0 + 1.26, true);
+  close(ev.at, 1.25);
+  assert.equal(ev.bornPass, 0);
+  assert.equal(L.eventsBetween(loop, T0, T0 + 5).length, 0, "already heard live");
+  const later = L.eventsBetween(loop, T0 + 5, T0 + 20).map((x) => x.when);
+  assert.equal(later.length, 3);
+  later.forEach((w, i) => close(w, T0 + 1.25 + 5 * (i + 1)));
+});
+
+test("a sound snapped forward past the end plays at the start of the next-but-one pass", () => {
+  const loop = running();
+  const ev = L.recordEvent(loop, { type: "drum", drum: "hat" }, T0 + 4.99, true);
+  close(ev.at, 0);
+  assert.equal(ev.bornPass, 1, "skip the start of pass 1: it was just heard");
+  assert.deepEqual(L.eventsBetween(loop, T0 + 4.9, T0 + 5.1), []);
+  close(L.eventsBetween(loop, T0 + 9.9, T0 + 10.1)[0].when, T0 + 10);
+});
+
+test("untidy timing keeps the exact moment", () => {
+  const loop = running();
+  close(L.recordEvent(loop, { type: "drum", drum: "clap" }, T0 + 7.33, false).at, 2.33);
+});
+
+test("windows are half-open, so back-to-back windows never play a sound twice", () => {
+  const loop = running();
+  for (let i = 0; i < 32; i++) loop.events.push({ type: "drum", drum: "hat", at: i * L.stepSeconds(), bornPass: -1 });
+  let count = 0;
+  for (let t = T0; t < T0 + 15 - 1e-9; t += 0.12) count += L.eventsBetween(loop, t, t + 0.12).length;
+  assert.equal(count, 32 * 3);
+  const all = L.eventsBetween(loop, T0, T0 + 15).map((x) => x.when);
+  assert.deepEqual(all, [...all].sort((a, b) => a - b), "earliest first");
+});
+
+test("events before the loop started never play", () => {
+  const loop = running();
+  loop.events.push({ type: "drum", drum: "kick", at: 0, bornPass: -1 });
+  assert.deepEqual(L.eventsBetween(loop, 0, T0), []);
+  assert.equal(L.eventsBetween(loop, 0, T0 + 0.01).length, 1);
+});
+
+test("empty or backwards windows give nothing", () => {
+  const loop = running();
+  loop.events.push({ type: "drum", drum: "kick", at: 0, bornPass: -1 });
+  assert.deepEqual(L.eventsBetween(loop, T0 + 1, T0 + 1), []);
+  assert.deepEqual(L.eventsBetween(loop, T0 + 2, T0 + 1), []);
+  assert.deepEqual(L.eventsBetween(loop, NaN, T0 + 1), []);
+});
+
+test("beats: 8 per loop, accents on the first beat of each bar", () => {
+  const loop = running();
+  const beats = L.beatsBetween(loop, T0, T0 + 10);
+  assert.equal(beats.length, 16);
+  assert.deepEqual(beats.slice(0, 8).map((b) => b.beat), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(beats.filter((b) => b.accent).map((b) => b.beat), [0, 4, 0, 4]);
+  close(beats[9].when, T0 + 9 * 0.625);
+});
+
+test("the loop has a size limit", () => {
+  const loop = running({ maxEvents: 3 });
+  for (let i = 0; i < 3; i++) assert.ok(L.recordEvent(loop, { type: "drum", drum: "kick" }, T0 + i, true));
+  assert.equal(L.recordEvent(loop, { type: "drum", drum: "kick" }, T0 + 3.5, true), null);
+  assert.equal(loop.events.length, 3);
+});
+
+test("note length stays between a blip and the whole loop", () => {
+  const loop = running();
+  close(L.noteLength(loop, 0.5), 0.5);
+  close(L.noteLength(loop, 0), 0.08);
+  close(L.noteLength(loop, 99), loop.len);
+  close(L.noteLength(loop, NaN), 0.3);
+});
+
+test("recorded events are copies: changing the input later doesn't change the loop", () => {
+  const loop = running();
+  const sound = { type: "note", midi: 60, voice: "piano", dur: 0.3 };
+  L.recordEvent(loop, sound, T0 + 1, true);
+  sound.midi = 99;
+  assert.equal(loop.events[0].midi, 60);
+});
+
+/* ---------- v2: instruments, advanced knobs, tempo, bars, step grid, sargam, lessons ---------- */
+
+test("instruments: piano first, the Indian instruments included, each with a kid-readable blurb", () => {
+  assert.deepEqual(L.VOICES.slice(0, 5), ["piano", "flute", "veena", "harmonium", "synth"]);
+  for (const i of L.INSTRUMENTS) {
+    assert.ok(i.about.length > 20 && i.about.length < 200, i.id);
+    assert.doesNotMatch(i.about, /<|>/, "plain text only");
+  }
+});
+
+test("knobs: four standard, four advanced, every one with a grown-up name", () => {
+  assert.equal(L.KNOBS.filter((k) => !k.advanced).length, 4);
+  assert.equal(L.KNOBS.filter((k) => k.advanced).length, 4);
+  assert.equal(new Set(L.KNOBS.map((k) => k.id)).size, L.KNOBS.length);
+  for (const k of L.KNOBS) assert.ok(k.tech, k.id);
+});
+
+test("advanced knobs: fade in, squelch, thickness and volume stay in safe ranges", () => {
+  close(L.knobParams("attack", 0).attackSec, 0.002);
+  close(L.knobParams("attack", 100).attackSec, 1.5, 1e-9);
+  close(L.knobParams("squelch", 0).q, 0.7);
+  close(L.knobParams("squelch", 100).q, 14, 1e-9);
+  assert.equal(L.knobParams("thickness", 0).spreadCents, 0);
+  close(L.knobParams("thickness", 100).spreadCents, 30);
+  close(L.knobParams("volume", 75).gain, 0.45, 1e-9, "75 keeps the original loudness");
+  assert.ok(L.knobParams("volume", 100).gain <= 0.8);
+  for (const id of ["attack", "squelch", "thickness", "volume"]) {
+    for (const v of [0, 33, 50, 100, NaN, "x"]) for (const n of Object.values(L.knobParams(id, v))) assert.ok(Number.isFinite(n) && n >= 0, id);
+  }
+});
+
+test("each loop gets its own settings, so changing one never changes the defaults", () => {
+  const a = L.createLoop();
+  L.setTempo(a, 120);
+  assert.equal(L.LOOP.bpm, 96);
+  assert.equal(L.createLoop().cfg.bpm, 96);
+});
+
+test("tempo: clamped to 60..160, and sounds keep their place in the beat", () => {
+  const loop = L.createLoop();
+  loop.events.push({ type: "drum", drum: "kick", at: 0.625, bornPass: -1 }); // beat 2 at 96 bpm
+  loop.events.push({ type: "note", midi: 60, at: 1.25, dur: 0.625, bornPass: -1 });
+  assert.ok(L.setTempo(loop, 120));
+  close(loop.len, 4);
+  close(loop.events[0].at, 0.5, 1e-9, "still beat 2");
+  close(loop.events[1].dur, 0.5, 1e-9, "a one-beat note is still one beat");
+  L.setTempo(loop, 999);
+  assert.equal(loop.cfg.bpm, L.TEMPO_MAX);
+  L.setTempo(loop, -5);
+  assert.equal(loop.cfg.bpm, L.TEMPO_MIN);
+  L.setTempo(loop, "fast");
+  assert.equal(loop.cfg.bpm, 96);
+});
+
+test("tempo and length can't change while the loop is playing", () => {
+  const loop = running();
+  assert.equal(L.setTempo(loop, 120), false);
+  assert.equal(L.setBars(loop, 4), false);
+  assert.equal(loop.cfg.bpm, 96);
+  assert.equal(loop.cfg.bars, 2);
+});
+
+test("bars: growing repeats what you played, shrinking keeps what fits", () => {
+  const loop = L.createLoop();
+  loop.events.push({ type: "drum", drum: "kick", at: 1, bornPass: -1 });
+  loop.events.push({ type: "drum", drum: "snare", at: 3, bornPass: -1 }); // in bar 2
+  assert.ok(L.setBars(loop, 4));
+  close(loop.len, 10);
+  assert.deepEqual(loop.events.map((e) => e.at).sort((a, b) => a - b), [1, 3, 6, 8]);
+  assert.ok(L.setBars(loop, 1));
+  close(loop.len, 2.5);
+  assert.deepEqual(loop.events.map((e) => e.at), [1]);
+  assert.equal(L.setBars(loop, 3), false, "only 1, 2 or 4");
+  assert.equal(L.setBars(loop, 1), false, "already 1");
+});
+
+test("step grid: a step plays in every bar and toggles off again", () => {
+  const loop = L.createLoop();
+  assert.equal(L.toggleStep(loop, "kick", 4), true);
+  assert.ok(L.stepIsOn(loop, "kick", 4));
+  assert.equal(loop.events.length, 2, "one hit per bar");
+  close(loop.events[1].at - loop.events[0].at, L.loopSeconds() / 2);
+  close(loop.events[0].at, 4 * L.stepSeconds());
+  assert.equal(L.toggleStep(loop, "kick", 4), false);
+  assert.equal(loop.events.length, 0);
+  for (const bad of [-1, 16, 2.5, NaN]) assert.equal(L.toggleStep(loop, "kick", bad), null, String(bad));
+  assert.equal(L.toggleStep(loop, "cowbell", 0), null);
+});
+
+test("step grid survives tempo and length changes, and leaves played sounds alone", () => {
+  const loop = L.createLoop();
+  L.toggleStep(loop, "thom", 0);
+  L.toggleStep(loop, "nam", 6);
+  loop.events.push({ type: "note", midi: 64, at: 0.3, dur: 0.2, bornPass: -1 });
+  L.setBars(loop, 4);
+  assert.equal(loop.events.filter((e) => e.grid).length, 8, "2 steps x 4 bars");
+  assert.equal(loop.events.filter((e) => !e.grid).length, 2, "2 bars to 4 doubles the played note");
+  L.setTempo(loop, 120);
+  close(loop.events.find((e) => e.drum === "nam").at, 6 * L.stepSeconds(loop.cfg), 1e-9);
+  assert.deepEqual(L.gridSteps(loop).sort(), [["nam", 6], ["thom", 0]]);
+  L.setBars(loop, 1);
+  assert.equal(loop.events.filter((e) => e.grid).length, 2);
+});
+
+test("step grid respects the loop's size limit", () => {
+  const loop = L.createLoop(Object.assign({}, L.LOOP, { maxEvents: 5 }));
+  for (let s = 0; s < 16; s++) L.toggleStep(loop, "hat", s);
+  assert.ok(loop.events.length <= 5);
+});
+
+test("the playhead's step runs 0..15 within each bar", () => {
+  const loop = running();
+  assert.equal(L.stepAt(loop, T0), 0);
+  assert.equal(L.stepAt(loop, T0 + L.stepSeconds() * 5 + 0.01), 5);
+  assert.equal(L.stepAt(loop, T0 + L.loopSeconds() / 2 + 0.01), 0, "bar 2 starts over");
+});
+
+test("sargam: C is Sa, white keys go Sa Ri Ga Ma Pa Da Ni", () => {
+  const whites = [0, 2, 4, 5, 7, 9, 11].map((n) => L.sargamName(60 + n));
+  assert.deepEqual(whites, ["Sa", "Ri", "Ga", "Ma", "Pa", "Da", "Ni"]);
+  assert.equal(L.sargamName(72), "Sa");
+  assert.equal(L.sargamName(66), "Ma₂");
+  assert.equal(L.nameOf(64, "sargam"), "Ga");
+  assert.equal(L.nameOf(64, "letters"), "E");
+  assert.equal(L.nameOf(64, "anything else"), "E");
+  assert.equal(L.fullName(69), "A4");
+  assert.equal(L.fullName(60), "C4");
+});
+
+test("parseSong understands sharps, octaves, long notes and phrases, and rejects junk", () => {
+  assert.deepEqual(L.parseSong("C D#- | G' A,"), [
+    { midi: 60, beats: 1, phrase: 0 },
+    { midi: 63, beats: 2, phrase: 0 },
+    { midi: 79, beats: 1, phrase: 1 },
+    { midi: 57, beats: 1, phrase: 1 },
+  ]);
+  for (const bad of ["H", "c", "C#b", "C<b>", "Cx"]) assert.throws(() => L.parseSong(bad), /bad note/, bad);
+});
+
+test("every song parses, fits on the keys at its octave, and has a credit", () => {
+  assert.equal(new Set(L.SONGS.map((s) => s.id)).size, L.SONGS.length);
+  for (const song of L.SONGS) {
+    const notes = L.parseSong(song.notes);
+    assert.ok(notes.length >= 8, song.id);
+    assert.ok(song.from && song.title, song.id);
+    const o = L.octaveForSong(notes);
+    for (const n of notes) {
+      const index = n.midi - L.BASE_MIDI - 12 * o;
+      assert.ok(index >= 0 && index <= 12, `${song.id}: ${n.midi} is on the phone-sized keyboard`);
+    }
+  }
+});
+
+test("Sarali varisai 1 goes up the scale and back down", () => {
+  const names = L.parseSong(L.songById("sarali1").notes).map((n) => L.sargamName(n.midi));
+  assert.deepEqual(names, ["Sa", "Ri", "Ga", "Ma", "Pa", "Da", "Ni", "Sa", "Sa", "Ni", "Da", "Pa", "Ma", "Ga", "Ri", "Sa"]);
+});
+
+test("a lesson waits for the right note, counts tries, and finishes", () => {
+  const lesson = L.createLesson({ id: "t", title: "T", from: "a test", bpm: 90, notes: "C E G" });
+  assert.equal(L.lessonTarget(lesson).midi, 60);
+  assert.deepEqual(L.lessonPress(lesson, 62), { ok: false, done: false, hint: "lower" });
+  assert.deepEqual(L.lessonPress(lesson, 59), { ok: false, done: false, hint: "higher" });
+  assert.equal(lesson.index, 0, "wrong notes don't move on");
+  assert.deepEqual(L.lessonPress(lesson, 60), { ok: true, done: false });
+  L.lessonPress(lesson, 64);
+  assert.deepEqual(L.lessonPress(lesson, 67), { ok: true, done: true });
+  assert.equal(L.lessonTarget(lesson), null);
+  assert.equal(lesson.mistakes, 2);
+  assert.deepEqual(L.lessonPress(lesson, 60), { ok: false, done: true }, "nothing after the end");
+  assert.equal(L.lessonTarget(null), null);
+});
+
+test("song timeline: notes back to back, long notes last longer, a small gap between", () => {
+  const t = L.songTimeline(L.parseSong("C D- E"), 120);
+  assert.deepEqual(t.map((n) => n.at), [0, 0.5, 1.5]);
+  close(t[1].dur, 0.9);
+  assert.ok(t[0].dur < 0.5, "a little gap so repeated notes are heard twice");
+  assert.ok(L.songTimeline(L.parseSong("C"), "junk")[0].dur > 0);
+});
+
+/* ---------- v3: mridangam rhythms ---------- */
+
+test("every rhythm parses, uses only mridangam strokes, and fills whole bars of 4 beats", () => {
+  const mridangam = L.drumsOf("mridangam").map((d) => d.id);
+  assert.deepEqual([...L.STROKES].sort(), [...mridangam].sort());
+  const ids = new Set();
+  for (const r of L.RHYTHMS) {
+    assert.ok(!ids.has(r.id), "unique id " + r.id);
+    ids.add(r.id);
+    const strokes = L.parseRhythm(r.strokes);
+    assert.ok(strokes.length >= 8, r.id);
+    for (const s of strokes) assert.ok(mridangam.includes(s.drum), s.drum);
+    const beats = strokes.reduce((n, s) => n + s.steps, 0) / r.perBeat;
+    assert.equal(beats % 4, 0, `${r.id} lasts ${beats} beats`);
+    assert.ok(r.bpm >= L.TEMPO_MIN && r.bpm <= L.TEMPO_MAX && [1, 2].includes(r.perBeat));
+    assert.ok(r.title && r.from && !/[<>]/.test(r.title + r.from));
+  }
+});
+
+test("parseRhythm reads holds and phrases, and refuses strokes it doesn't know", () => {
+  assert.deepEqual(L.parseRhythm("thom-- tha | nam"), [
+    { drum: "thom", steps: 3, phrase: 0 }, { drum: "tha", steps: 1, phrase: 0 }, { drum: "nam", steps: 1, phrase: 1 },
+  ]);
+  for (const bad of ["kick", "Thom", "thum", "tha+", "dhi -"]) assert.throws(() => L.parseRhythm(bad), bad);
+});
+
+test("a rhythm lesson waits for the right stroke and counts tries, never a score", () => {
+  const lesson = L.createRhythmLesson(L.rhythmById("tdtn1"));
+  assert.equal(lesson.kind, "rhythm");
+  assert.deepEqual(L.rhythmPress(lesson, "nam"), { ok: false, done: false, played: "nam" });
+  assert.equal(lesson.index, 0);
+  assert.equal(lesson.mistakes, 1);
+  for (let i = 0; i < 16; i++) assert.equal(L.rhythmPress(lesson, L.lessonTarget(lesson).drum).ok, true);
+  assert.equal(lesson.done, true);
+  assert.deepEqual(L.rhythmPress(lesson, "tha"), { ok: false, done: true });
+});
+
+test("rhythm presses don't move a song lesson", () => {
+  const song = L.createLesson(L.songById("sarali1"));
+  assert.equal(L.rhythmPress(song, "thom").ok, false);
+  assert.equal(song.index, 0);
+});
+
+test("rhythmTimeline spaces strokes by the beat, faster in second speed, holds take longer", () => {
+  const strokes = L.parseRhythm("thom- tha dhi");
+  assert.deepEqual(L.rhythmTimeline(strokes, 60, 1).map((n) => [n.at, n.dur]), [[0, 2], [2, 1], [3, 1]]);
+  assert.deepEqual(L.rhythmTimeline(strokes, 60, 2).map((n) => [n.at, n.dur]), [[0, 1], [1, 0.5], [1.5, 0.5]]);
+  assert.equal(L.rhythmTimeline(strokes, 9999, 1)[1].at, (60 / L.TEMPO_MAX) * 2, "tempo is clamped");
+});
+
+/* ---------- v4: Save my song ---------- */
+
+test("exportPlan: nothing for an empty loop; otherwise every sound twice, plus a tail", () => {
+  const loop = L.createLoop();
+  assert.equal(L.exportPlan(loop), null);
+  loop.events.push({ type: "drum", drum: "kick", at: 2 }, { type: "note", midi: 60, voice: "piano", dur: 0.3, at: 0.5, bornPass: 7 });
+  const plan = L.exportPlan(loop);
+  assert.equal(plan.passes, 2);
+  assert.equal(plan.seconds, 2 * loop.len + L.EXPORT.tailSeconds);
+  assert.deepEqual(plan.events.map((e) => e.when), [0.5, 2, loop.len + 0.5, loop.len + 2], "sorted; bornPass doesn't skip any");
+});
+
+test("exportPlan keeps long loops under the time limit by playing them fewer times", () => {
+  const loop = L.createLoop({ ...L.LOOP, bpm: 60, bars: 4 }); // 16 s
+  loop.events.push({ type: "drum", drum: "kick", at: 0 });
+  assert.equal(L.exportPlan(loop).passes, 2);
+  const tiny = { ...L.EXPORT, maxSeconds: 20 };
+  const plan = L.exportPlan(loop, tiny);
+  assert.equal(plan.passes, 1);
+  assert.ok(plan.seconds <= 20);
+  assert.equal(L.exportPlan(loop, { ...L.EXPORT, maxSeconds: 5 }).passes, 1, "always at least once");
+});
+
+test("encodeWav writes a standard 16-bit mono PCM header and clamps samples", () => {
+  const w = L.encodeWav(new Float32Array([0, 0.5, -0.5, 1, -1, 3, -3, NaN]), 22050);
+  const v = new DataView(w.buffer);
+  const tag = (at) => String.fromCharCode(...w.slice(at, at + 4));
+  assert.deepEqual([tag(0), tag(8), tag(12), tag(36)], ["RIFF", "WAVE", "fmt ", "data"]);
+  assert.equal(v.getUint32(4, true), w.length - 8);
+  assert.deepEqual([v.getUint16(20, true), v.getUint16(22, true), v.getUint32(24, true), v.getUint32(28, true), v.getUint16(32, true), v.getUint16(34, true)], [1, 1, 22050, 44100, 2, 16]);
+  assert.equal(v.getUint32(40, true), 16);
+  assert.deepEqual([...new Int16Array(w.buffer.slice(44))], [0, 16384, -16384, 32767, -32768, 32767, -32768, 0]);
+});

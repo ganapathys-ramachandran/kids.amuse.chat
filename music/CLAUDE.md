@@ -1,0 +1,151 @@
+# music.amuse.chat: a little instrument in the browser
+
+Part of the Amuse family of playful learning sites for kids (about 8 to 13), next to
+`study.amuse.chat`. A piano/synth keyboard, four drum pads with volume faders, four sound knobs and
+a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Started 2026-12-02.
+
+## What's on the page (v2, 2026-12-05)
+- **Layouts** (`#layout-standard` / `#layout-advanced`, top of the page, in memory only): Standard is
+  the kid-sized set. Advanced unhides every `.adv-only` element (they start `hidden` in the HTML, so
+  no-JS shows Standard): 4 more knobs, grown-up names under each knob ("filter cutoff", "release"…),
+  the Beat maker panel, the step-sequencer tip, all 17 keys on phones, and a readout with octave and Hz.
+  Switching layout keeps everything you made (knobs, loop, lesson). Since 2026-12-06 (user said the
+  difference wasn't clear) everything Advanced adds wears a dashed outline and an "ADV" tag, and the
+  mode bar shows jump buttons ("4 more knobs", "Beat maker") that scroll there without changing the URL.
+  The user floated email login for Advanced; not done: it would break the no-data promise for kids.
+- **Keys** (bigger since 2026-12-04): 17 keys, C4 to E5 (phones show one octave in Standard). Home row
+  `A S D F G H J K L ;` white keys, `W E T Y U O P` black keys, `Z`/`X` octave (deep, low, middle,
+  high). Multitouch and glissando. **Instruments** (user asked, 2026-12-05), grouped by family:
+  Classic (Piano, Synth), From India (Flute, Veena, Harmonium) and **Amuse originals** (user asked for
+  "our own AI instruments with unique sounds"): Glass Garden (FM bell, inharmonic 3.5 ratio), Robo
+  Choir (saws through an "aah" formant bank), Bubble Bass (pitch drops an octave into each note). Each
+  has a one-line "about"; originals say they were made up with help from an AI. **Note names**: `C D E` or Carnatic sargam
+  `Sa Ri Ga` with C as Sa (black keys Ri₁, Ga₁, Ma₂, Da₁, Ni₁).
+- **Learn a song** (both layouts): pick a song, the next key glows (`.key.guide`), the lesson waits for
+  the right key (gentle "a little higher/lower" hint, no timer or score), note strip shows progress,
+  Listen plays it on the current instrument (Done cancels), From the top restarts. Songs are only
+  traditional or public domain: Sarali varisai 1 and 2, Twinkle, Ode to Joy, Mary Had a Little Lamb,
+  Jingle Bells chorus. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
+  `|` phrase); tests check every song fits the phone keyboard.
+- **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
+  the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
+  Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes
+  `thom tha dhi nam`, `-` per extra step, `|` phrase, `perBeat` 1 or 2 for first/second speed): Thom and
+  Nam, Tha Dhi Thom Nam (first and second speed), an 8-beat Adi talam groove. Tests check each fills
+  whole 4-beat bars. Piano keys never count as strokes; pads never count in a song lesson.
+- **Drums**: kit switch Drums (Kick, Snare, Hi-hat, Clap) or **Mridangam** (Thom bass head, Tha slap,
+  Dhi short ring, Nam bell ring; right head tuned to Sa), keys `1 2 3 4`, a volume fader each.
+- **Knobs**: Brightness, Echo, Wobble, Fade out; Advanced adds Fade in (attack), Squelch (resonance),
+  Thickness (detune), Keys volume.
+- **Beat maker** (Advanced): tempo 60–160 bpm, loop length 1/2/4 bars (both locked while the loop
+  plays, with a note why), metronome, and a 16-step grid per drum of the current kit. Grid hits are
+  loop events with `grid: true` and play in every bar; the playhead lights the current column.
+- **Loop**: Record (overdubs, clicks while recording or with the metronome on), Play, Stop, Clear
+  (also clears the grid), "Tidy timing". In memory only; gone on reload.
+- **Save my song** (v4, 2026-12-06, user asked for a way to download what they played): `#loop-save`
+  in the loop bar. `logic.js` `exportPlan` (the loop twice round plus a 2 s tail for echoes, fewer
+  passes if it would pass 60 s), `AmuseSound.renderLoop` (OfflineAudioContext with the live knobs,
+  faders and tempo), `logic.js` `encodeWav` (16-bit mono 44.1 kHz), then `save.js` downloads
+  `amuse-loop.wav`. All on the device; status says so.
+- **Tiny tips**: notes, beats (shows the current bpm), loops, knobs, Sa Ri Ga, the Indian
+  instruments, step sequencer (Advanced), "no sound?".
+- Copy style: quirky, humble, kid-friendly. Instruments are described as "friendly cousins" of the
+  real ones, since they are synthesized.
+
+## Ideas not built yet
+- More rhythms (third speed, korvais), more songs and varisais, and
+  instrument-specific playing (veena slides between notes, flute breath pressure).
+
+## Privacy promise (tested, keep it true)
+- Nothing about a child is stored, recorded or sent. No inputs, forms or uploads: knobs and faders are
+  `role="slider"` divs, not `<input>`. No microphone, camera, MIDI, audio files or media elements.
+- No cookies, localStorage, sessionStorage, IndexedDB, XHR/beacons, or URL/history changes.
+- Outbound requests: the no-JS visit-counter pixel `https://amusechat.goatcounter.com/count?p=/music`
+  (`referrerpolicy="no-referrer"`), and (added 2026-12-04, user asked for a blog-style counter) one
+  read of the public total `https://amusechat.goatcounter.com/counter/TOTAL.json` by `site/js/visits.js`
+  (`credentials: "omit"`, `referrerPolicy: "no-referrer"`). It fills the footer line "👀 N visits and
+  counting", which stays `hidden` if JS is off or the read fails. `visits.js` is the only file allowed
+  to call `fetch` (tests enforce it); CSP `connect-src` allows exactly that one URL. Same GoatCounter
+  site as study (`amusechat`, "allow visitor counts" on); keep its optional data fields turned off.
+- The Ko-fi link (`https://ko-fi.com/ganapathy`) is the only other external URL, opened only on a tap.
+- Save my song is the one file the page makes: `site/js/save.js` is the only file allowed a link (`href`)
+  or `createObjectURL`/`Blob`, and only a local `blob:` URL of an `audio/wav` made from the loop, as a
+  `download`, removed from the page after the click and revoked after 30 s (`test_site.py`
+  `test_save_only_downloads_a_local_file`). `spy.js` records `createObjectURL` and anchor clicks; the
+  browser privacy test allows only WAV files and their download clicks.
+- CSP: `default-src 'none'`, first-party scripts and styles only, `img-src` self, data: and the counter.
+  Web Audio needs no CSP permission. JS sets layout through CSSOM (`el.style.gridColumn`,
+  `style.setProperty("--v")`), which CSP allows; never `style=` attributes in HTML.
+
+## Stack
+- Plain HTML + CSS + first-party scripts, no build step, no dependencies.
+- `site/js/logic.js`: pure logic, exported for Node: key map, note maths, instruments, kits, knob/fader
+  curves, loop timing (quantize, `recordEvent`, `eventsBetween`, `beatsBetween`), tempo and bars
+  (`setTempo` stretches sounds with the beat; `setBars` repeats or trims), the step grid
+  (`toggleStep`), sargam names, songs (`parseSong`) and lessons (`createLesson`, `lessonPress`). Each recorded event has
+  `bornPass` so it isn't replayed in the same pass it was played live; it's reset when the loop restarts.
+- `site/js/instruments.js` (loaded first): the **registry** of every instrument, family, kit and drum.
+  Each is a recipe (`voice(v)` / `hit(h)`) using a small toolkit (`tone`, `fm`, `noise`, `filter`,
+  filter bank, `envelope`; drums `ring`, `burst`), never Web Audio directly. `problems()` validates
+  entries. Adding an instrument = one entry here (guide in `CONTRIBUTING.md`). `logic.js` re-exports it.
+- `site/js/sound.js`: `AmuseSound.createEngine(ctx)` builds the audio graph on any (Offline)AudioContext
+  and implements the toolkit: `startVoice` runs the recipe (unknown ids play as piano; clamps
+  frequencies; Thickness adds a detuned twin to every tone), `drumKit` does the same for drums. `setTempo` keeps the echo
+  on a dotted eighth. Chain: keys -> brightness filter (+ echo loop) -> master -> compressor -> soft-clip curve (never
+  above 0.95) -> speakers. Max 12 held notes (oldest is let go). `AmuseSound.start()` makes the one
+  real AudioContext on the first tap or key press.
+- `site/js/app.js`: builds the DOM with `createElement`/`textContent`, wires pointer + keyboard events,
+  runs the loop scheduler (25 ms timer, 120 ms lookahead on the audio clock; skips ahead rather than
+  bursting after the tab sleeps). Exposes `window.AmuseMusic` for the browser tests only.
+
+## Tests (run all before pushing)
+- `python3 -m unittest discover tests`: static site + privacy checks (`test_site.py`), plus
+  `test_browser.py`, which runs `tests/browser/index.html` in headless Chrome (no deps,
+  `--virtual-time-budget` fast-forwards the loop). Skipped locally without Chrome, required in CI.
+  `VERBOSE_BROWSER_TESTS=1` lists each in-browser test.
+- `node --test tests/`: logic and timing corner cases (`logic.test.js`), the visit total
+  (`visits.test.js`), and the registry (`instruments.test.js`: `problems()`, every recipe run against a
+  pretend toolkit on low/middle/high notes). CI lists each Node test file in `pages.yml`; add new ones there.
+- Browser harness: `spy.js` wraps storage, network, history, microphone/MIDI and audio-loading APIs
+  before the site loads; `fake-engine.js` swaps in a recording engine so UI tests check exactly what
+  would play and when. The real engine is rendered with OfflineAudioContext (drums audible then quiet,
+  release fades, echo dies away, everything at once never clips, fader 0 is silent). Offline renders
+  wait in 1 ms steps because they run outside Chrome's virtual clock.
+- `tests/browser/index.html` is the real page's body (minus the counter pixel); `test_site.py` fails if
+  an id on the page is missing there, so regenerate it after changing `site/index.html`.
+- The virtual-time budget is 5,000,000 ms: the offline renders poll in 1 ms steps and use it up.
+- On 2026-12-05, 11 more injected bugs in the v2 features (lesson accepts any key, grid can't turn off,
+  tempo doesn't move sounds, sargam off by one, Advanced visible at start, keys ignore the kit, Done
+  doesn't stop Listen, tempo unlocked while playing, innerHTML, veena slide, harmonium never stops)
+  were all caught.
+- On 2026-12-05 (registry refactor), 10 injected bugs (slide never settles, notes never stop, unknown
+  instrument crashes, decay ignored, formant bank unwired, FM carrier silent, fader 0 leaks, family
+  check off, picker drops originals, lesson accepts any key) were all caught.
+- On 2026-12-06 (rhythm lessons), 8 injected bugs (any pad accepted, second speed same as first, holds
+  ignored, piano keys count as strokes, kit not switched, pads never glow, Done doesn't stop Listen,
+  kit switch doesn't refresh the lesson) were all caught.
+- On 2026-12-06 (Save my song), 11 injected bugs (plays once, no tail, WAV says stereo, no clamp, faders
+  ignored, URL sent to a server, link left in the page, URL never revoked, Save on an empty loop,
+  double save, storage write) were all caught.
+- On 2026-12-02, 12 injected bugs (storage write, fetch, tracking image, getUserMedia, HTML injection,
+  double replay, no quantize, echo feedback runaway, stuck note on blur, URL change, no clip guard,
+  key-repeat retrigger) were each caught. Repeat after big test changes.
+
+## License (user decided 2026-12-05)
+- Code: MIT (`LICENSE`). Page text and design: CC BY 4.0 (`LICENSE-CONTENT.md`), so reuse needs credit and a link.
+- Author name everywhere: **Ganapathy Subramanian Ramachandran** (full name, user's choice). It's in the
+  copyright line (page footer), `<meta name="author">` and `<link rel="license">` on every page, and README.
+  Tests (`LicenseTests`) keep these in place.
+
+## Hosting
+- GitHub Pages via `.github/workflows/pages.yml` (all tests, then publishes `site/`). `site/CNAME`.
+- Repo: `ganapathys-ramachandran/music.amuse.chat` (public). Commit with the GitHub no-reply email.
+- DNS: `amuse.chat` is a Route 53 hosted zone (`Z008145038PYZ8CH2EH8V`) in the user's AWS account.
+  `music` should be a CNAME to `ganapathys-ramachandran.github.io`. Change DNS only after the user
+  approves the exact record.
+
+## Preview
+- `music-amuse` in `ai-lab/.claude/launch.json` (port 8020).
+- Phone screenshots: headless Chrome's window can't go narrower than ~500 px. Use Playwright at 390x844,
+  or (if Playwright is busy) Chrome's DevTools protocol with `Emulation.setDeviceMetricsOverride`
+  from a small Node script (Node's built-in WebSocket; no installs).
