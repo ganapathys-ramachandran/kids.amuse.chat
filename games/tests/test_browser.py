@@ -97,6 +97,18 @@ class BrowserTests(unittest.TestCase):
     def test_rhythm(self):
         self.check("rhythm", 5)
 
+    def test_abc(self):
+        self.check("abc", 4)
+
+    def test_words(self):
+        self.check("words", 4)
+
+    def test_sudoku(self):
+        self.check("sudoku", 5)
+
+    def test_snake(self):
+        self.check("snake", 4)
+
 
 if __name__ == "__main__":
     unittest.main()

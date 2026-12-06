@@ -1,0 +1,134 @@
+// Word puzzles: Word search (tap the first and last letter of a hidden word) and Jumbled words.
+// Words and clues come from games/content/data/word-lists.md.
+(function (root) {
+  "use strict";
+  const W = root.WordsLogic;
+  const { el, rand, say } = root.GamesUI;
+  const THEMES = W.byTheme((root.AmuseData && root.AmuseData["word-lists"]) || []);
+  const NAMES = Object.keys(THEMES);
+  const SIZE = 8;
+
+  const stage = document.getElementById("game");
+  const searchBtn = el("button", { type: "button", className: "btn small", textContent: "🔍 Word search" });
+  const jumbleBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 Jumbled words" });
+  const area = el("div", { className: "word-area" });
+  let themeAt = Math.floor(rand() * NAMES.length);
+  let solvedJumbles = 0;
+
+  /* ---------- Word search ---------- */
+
+  function search() {
+    const theme = NAMES[themeAt % NAMES.length];
+    const words = THEMES[theme].map((w) => w.word).filter((w) => w.length <= SIZE).slice(0, 6);
+    const ws = W.makeWordSearch(words, SIZE, rand);
+    const found = new Set();
+    let first = null;
+    const list = el("ul", { className: "word-list", "aria-label": "Words to find" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the first letter of a word, then its last letter." });
+    const next = el("button", { type: "button", className: "btn", textContent: "New grid 🔄" });
+    const grid = el("div", { className: "word-grid", role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` });
+    const cells = [];
+    for (let y = 0; y < SIZE; y++) {
+      for (let x = 0; x < SIZE; x++) {
+        const b = el("button", { type: "button", className: "letter", textContent: ws.grid[y][x], "aria-label": `Row ${y + 1}, column ${x + 1}: ${ws.grid[y][x]}` });
+        b.addEventListener("click", () => pick([x, y]));
+        cells.push(b);
+        grid.append(b);
+      }
+    }
+    const cell = ([x, y]) => cells[y * SIZE + x];
+    function drawList() {
+      list.replaceChildren(...ws.placed.map((p) => el("li", { className: found.has(p.word) ? "found" : "", textContent: (found.has(p.word) ? "✓ " : "") + p.word })));
+    }
+    function pick(at) {
+      if (!first) {
+        first = at;
+        cell(at).classList.add("picked");
+        line.textContent = `Now tap the last letter of the word. (${ws.grid[at[1]][at[0]]}…)`;
+        return;
+      }
+      cell(first).classList.remove("picked");
+      const word = W.wordAt(ws.placed, first, at);
+      first = null;
+      if (word && !found.has(word)) {
+        found.add(word);
+        for (const c of ws.placed.find((p) => p.word === word).cells) cell(c).classList.add("found");
+        drawList();
+        say(line, found.size === ws.placed.length ? `You found all ${found.size} ${theme.toLowerCase()} words! 🎉` : `Found ${word}! ✅ ${ws.placed.length - found.size} to go.`);
+      } else {
+        say(line, word ? `You already found ${word}. 😊` : "No word there. Try a different first or last letter.");
+      }
+    }
+    next.addEventListener("click", () => {
+      themeAt += 1;
+      search();
+    });
+    drawList();
+    area.replaceChildren(el("p", { className: "tally", textContent: `Theme: ${theme}` }), grid, list, line, el("div", { className: "row-buttons" }, next));
+    root.WordsGame = { mode: "search", placed: ws.placed, found: () => [...found] }; // read-only hook for tests
+  }
+
+  /* ---------- Jumbled words ---------- */
+
+  function jumbled() {
+    const all = NAMES.flatMap((t) => THEMES[t]);
+    const row = all[Math.floor(rand() * all.length)];
+    const letters = W.jumble(row.word, rand);
+    let typed = [];
+    const slots = el("div", { className: "slots", "aria-live": "polite" });
+    const tiles = el("div", { className: "tiles", role: "group", "aria-label": "Letters" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the letters to unscramble the word." });
+    const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
+    const next = el("button", { type: "button", className: "btn", textContent: "Next word ▶", hidden: true });
+    const buttons = letters.map((letter, i) => {
+      const b = el("button", { type: "button", className: "tile", textContent: letter, "aria-label": `Letter ${letter}` });
+      b.addEventListener("click", () => tap(i));
+      return b;
+    });
+    function draw() {
+      slots.replaceChildren(...row.word.split("").map((_, i) => el("span", { className: "slot" + (typed[i] != null ? " full" : ""), textContent: typed[i] != null ? letters[typed[i]] : "" })));
+      buttons.forEach((b, i) => (b.hidden = typed.includes(i)));
+      undo.disabled = typed.length === 0 || !next.hidden;
+    }
+    function tap(i) {
+      if (typed.includes(i) || !next.hidden) return;
+      typed.push(i);
+      draw();
+      if (typed.length === row.word.length) {
+        const guess = typed.map((t) => letters[t]).join("");
+        if (guess === row.word) {
+          solvedJumbles += 1;
+          say(line, `✅ ${row.word}! Words solved: ${solvedJumbles}`);
+          next.hidden = false;
+          draw();
+        } else {
+          say(line, `Not quite: ${guess}. Try again! 💪`);
+          typed = [];
+          draw();
+        }
+      }
+    }
+    undo.addEventListener("click", () => {
+      typed.pop();
+      draw();
+    });
+    next.addEventListener("click", jumbled);
+    tiles.replaceChildren(...buttons);
+    draw();
+    area.replaceChildren(el("p", { className: "clue", textContent: `Clue: ${row.clue}` }), slots, tiles, el("div", { className: "row-buttons" }, undo), line, el("div", { className: "row-buttons" }, next));
+    root.WordsGame = { mode: "jumble", word: row.word, letters: letters.slice(), solved: () => solvedJumbles }; // read-only hook for tests
+  }
+
+  function setMode(m) {
+    searchBtn.className = "btn small" + (m === "search" ? "" : " ghost");
+    jumbleBtn.className = "btn small" + (m === "jumble" ? "" : " ghost");
+    searchBtn.setAttribute("aria-pressed", String(m === "search"));
+    jumbleBtn.setAttribute("aria-pressed", String(m === "jumble"));
+    if (m === "search") search();
+    else jumbled();
+  }
+  searchBtn.addEventListener("click", () => setMode("search"));
+  jumbleBtn.addEventListener("click", () => setMode("jumble"));
+  stage.replaceChildren(el("div", { className: "row-buttons" }, searchBtn, jumbleBtn), area);
+  setMode("search");
+})(typeof window !== "undefined" ? window : undefined);

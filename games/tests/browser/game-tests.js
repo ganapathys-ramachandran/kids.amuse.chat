@@ -214,6 +214,147 @@
     });
   }
 
+  /* ---------- ABC train ---------- */
+
+  if (GAME === "abc") {
+    const A = window.AbcGame;
+    const tile = (l) => $$(".tile", stage).find((b) => b.textContent === l && !b.hidden);
+    test("letter order: a wrong letter gets a hint, the right ones fill the train and send it off", async () => {
+      eq(A.mode(), "order");
+      const t = A.target();
+      const wrong = $$(".tile", stage).find((b) => b.textContent !== t[0]);
+      wrong.click();
+      assert(/comes first/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq(A.placed(), []);
+      for (const l of t) tile(l).click();
+      eq(A.placed(), t);
+      eq(A.sent(), 1);
+      assert(/Choo choo/.test($(".bot-line").textContent));
+      assert(shown(button("Next train ▶")));
+      eq($$(".car.full", stage).map((c) => c.textContent), t);
+      noNull();
+    });
+    test("spell a word: shows the picture and spells the word on the train", async () => {
+      button("🖼️ Spell a word").click();
+      eq(A.mode(), "spell");
+      assert($(".abc-picture").textContent.length > 0, "picture");
+      const t = A.target();
+      eq($$(".tile", stage).length, t.length + 2, "the word's letters plus 2 extras");
+      for (const l of t) tile(l).click();
+      assert($(".bot-line").textContent.includes(`You spelled ${t.join("")}!`));
+      button("Next train ▶").click();
+      eq(A.placed(), []);
+      assert(!shown(button("Next train ▶")));
+    });
+  }
+
+  /* ---------- Word puzzles ---------- */
+
+  if (GAME === "words") {
+    const cell = ([x, y]) => $$(".letter", stage)[y * 8 + x];
+    test("word search: tapping first and last letters finds words; a miss says so", async () => {
+      const g = window.WordsGame;
+      eq(g.mode, "search");
+      eq($$(".letter", stage).length, 64);
+      const p0 = g.placed[0];
+      cell(p0.cells[0]).click();
+      cell([(p0.cells[0][0] + 7) % 8, (p0.cells[0][1] + 7) % 8]).click();
+      assert(/No word there|already/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      for (const p of g.placed) {
+        cell(p.cells.at(-1)).click(); // last letter first works too
+        cell(p.cells[0]).click();
+      }
+      eq(window.WordsGame.found().length, g.placed.length);
+      assert(/You found all/.test($(".bot-line").textContent));
+      eq($$(".word-list li.found", stage).length, g.placed.length);
+      noNull();
+    });
+    test("jumbled words: a wrong order says try again; the right order is solved", async () => {
+      button("🔀 Jumbled words").click();
+      const g = window.WordsGame;
+      eq(g.mode, "jumble");
+      const tiles = $$(".tile", stage);
+      const order = [];
+      const used = new Set();
+      for (const ch of g.word) {
+        const i = g.letters.findIndex((l, k) => l === ch && !used.has(k));
+        used.add(i);
+        order.push(i);
+      }
+      const wrongOrder = order.slice().reverse();
+      if (wrongOrder.map((i) => g.letters[i]).join("") !== g.word) {
+        for (const i of wrongOrder) tiles[i].click();
+        assert(/Not quite/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      }
+      for (const i of order) tiles[i].click();
+      assert($(".bot-line").textContent.startsWith(`✅ ${g.word}!`), $(".bot-line").textContent);
+      assert(shown(button("Next word ▶")));
+    });
+  }
+
+  /* ---------- Sudoku ---------- */
+
+  if (GAME === "sudoku") {
+    const S = window.SudokuGame;
+    const L = window.SudokuLogic;
+    const sq = () => $$(".sq", stage);
+    const put = (i, n) => {
+      sq()[i].click();
+      button(`Put ${n}`).click();
+    };
+    test("starts with a 6x6 puzzle whose givens can't be changed", async () => {
+      eq(sq().length, 36);
+      const g = S.game();
+      eq(sq().filter((b) => b.disabled).length, g.puzzle.filter(Boolean).length);
+      noNull();
+    });
+    test("a clashing number turns red; solving it all earns stars", async () => {
+      const g = S.game();
+      const empty = g.puzzle.findIndex((v) => !v);
+      const clashWith = L.peers(6, empty).find((p) => g.puzzle[p]);
+      put(empty, g.puzzle[clashWith]);
+      assert(sq()[empty].classList.contains("clash"), "shown in red");
+      assert(/clash/.test($(".bot-line").textContent));
+      g.puzzle.forEach((v, i) => { if (!v) put(i, g.solution[i]); });
+      assert($(".bot-line").textContent.startsWith("⭐⭐⭐ Solved!"), $(".bot-line").textContent);
+    });
+    test("hints fill a square and cost a star; every size works", async () => {
+      button("6×6 · ages 8–10").click();
+      button("💡 Hint").click();
+      eq(S.hints(), 1);
+      const g = S.game();
+      g.puzzle.forEach((v, i) => { if (!v && !S.grid()[i]) put(i, g.solution[i]); });
+      assert($(".bot-line").textContent.startsWith("⭐⭐☆ Solved! (1 hint)"), $(".bot-line").textContent);
+      button("4×4 · ages 5–7").click();
+      eq(sq().length, 16);
+      button("9×9 · ages 11–13").click();
+      eq(sq().length, 81);
+      eq(L.countSolutions(S.game().puzzle, 9, 2), 1);
+    });
+  }
+
+  /* ---------- Letter snake ---------- */
+
+  if (GAME === "snake") {
+    const G2 = window.SnakeGame;
+    test("shows the word to spell and its letters on the board", async () => {
+      const s = G2.state();
+      assert($(".snake-word").textContent.includes(s.word), $(".snake-word").textContent);
+      eq($$(".sc.food", stage).length, s.letters.length);
+      eq($$(".sc.snake", stage).length, 3);
+      noNull();
+    });
+    test("start runs the snake; steering turns it; hitting the wall ends the round", async () => {
+      button("▶ Start").click();
+      assert(G2.running());
+      button("Turn up").click();
+      eq(G2.state().dir, "up");
+      await waitFor(() => !G2.running(), "the round to end", 60000);
+      assert(/Bonk|Ouch|You spelled/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(/Try again|Next word/.test(button("▶ Try again") ? "Try again" : button("▶ Next word") ? "Next word" : ""), "restart offered");
+    });
+  }
+
   /* ---------- Privacy (every game, last) ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {

@@ -10,6 +10,15 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/memory/` | Tiffin gang memory match: 6 pairs (Idly, Dosa, Poori, Vada, Pongal, Botty) | `js/memory.js` |
 | `site/spot/` | Spot the AI: 8 rounds (4 real, 4 AI) from `content/data/spot-the-ai.md` | `js/spot.js` |
 | `site/rhythm/` | Rhythm copycat: Botty plays a beat, kids copy it; +1 beat per round (3 to 8) | `js/rhythm.js`, `js/drums.js` |
+| `site/abc/` | ABC train (5-7): letters in order, or spell a word from `content/data/abc-words.md` | `js/abc.js`, `js/words-logic.js` |
+| `site/words/` | Word puzzles (8-10): 8x8 word search by theme + jumbled words, from `content/data/word-lists.md` | `js/words.js`, `js/words-logic.js` |
+| `site/sudoku/` | Sudoku: 4x4 (5-7), 6x6 (8-10), 9x9 (11-13); unique solutions, clashes in red, hints cost stars | `js/sudoku.js`, `js/sudoku-logic.js` |
+| `site/snake/` | Letter snake (8-10): eat a word's letters in order; wrong letters hop away; arrows or d-pad | `js/snake.js`, `js/snake-logic.js` |
+
+- The index groups games by age (Ages 5–7, 8–10, 11–13); a game can sit in more than one group.
+- Ideas the user liked for later batches: Rangoli maker (creative); falling blocks, snack ninja
+  (swipe right answers), Snakes & Ladders vs Botty (arcade); chess (pieces → mate-in-one → vs Botty).
+  Use our own names and look, never copies of branded games.
 
 - `js/games-logic.js`: pure logic for all four (stars, memory moves, spot rounds, rhythm patterns). Node-tested.
 - `js/games-ui.js`: tiny DOM helpers. `window.IdlyRandom` makes randomness repeatable in tests.
@@ -27,5 +36,5 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 ## Tests
 - `python3 -m unittest discover tests`: static + privacy checks for every page, plus `test_browser.py`,
   which plays each game in headless Chrome (`tests/browser/<game>.html` + `game-tests.js`, privacy spy).
-- `node --test tests/logic.test.js`: logic, data and maze solvability.
+- `node --test tests/`: logic, data, maze solvability, unique Sudoku solutions, word grids, snake moves.
 - Ideas for later: puzzle of the day (same for everyone that day, from the date), more Spot the AI rounds.
