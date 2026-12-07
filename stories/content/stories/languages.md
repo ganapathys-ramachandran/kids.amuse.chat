@@ -3,8 +3,8 @@ title: Words on the story pages, in every language
 ---
 
 One row per word or phrase the story pages show; one column per language (a language code like `ta`).
-To add a language: add a column here, a `book.<code>.md` for each book, and `NN-story.<code>.md` files
-with the same pages as the English story. {n} is a number.
+A new language works as soon as a story file for it is dropped in (NN-story.<code>.md); until a column
+for it is added here, its pages use the English words. {n} is a number.
 
 | key | en | ta |
 |---|---|---|
@@ -17,4 +17,9 @@ with the same pages as the English story. {n} is a number.
 | lastOne | That was the last one in this book. Pick another story → | இந்தப் புத்தகத்தின் கடைசிக் கதை இது. வேறு கதையைத் தேர்ந்தெடுங்கள் → |
 | retold | Retold in our own words from the | எங்கள் சொந்த வார்த்தைகளில் மீண்டும் சொல்லப்பட்ட கதை: |
 | pages | {n} pages | {n} பக்கங்கள் |
-| readIn | Read in English | தமிழில் படிக்க |
+| readStory | Read the story | கதையைப் படி |
+| heading | Story time! 📖 | கதை நேரம்! 📖 |
+| lead | Old stories, told new, with a big picture on every page. Pick a language from the 🌐 menu. | பழைய கதைகள், புதிய முறையில், ஒவ்வொரு பக்கத்திலும் ஒரு பெரிய படத்துடன். 🌐 பட்டியலில் மொழியைத் தேர்ந்தெடுங்கள். |
+| shelfTitle | Amuse Stories: Picture-Book Tales | Amuse கதைகள்: படக் கதைகள் |
+| shelfDescription | Free picture-book stories for kids: the Ramayana and Panchatantra tales, retold gently in our own words. No sign-up, no ads, nothing stored. | குழந்தைகளுக்கான இலவசப் படக் கதைகள்: இராமாயணமும் பஞ்சதந்திரக் கதைகளும், எங்கள் சொந்த வார்த்தைகளில். பதிவு இல்லை, விளம்பரம் இல்லை. |
+| backHome | ← Back to Amuse | ← Amuse முகப்புக்கு |

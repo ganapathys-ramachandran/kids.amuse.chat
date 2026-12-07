@@ -116,7 +116,8 @@ a.corner:hover { border-color: var(--accent); }
 
 /* Stories index */
 .shelf { margin: 0 0 1.6rem; }
-.shelf h2 { font-size: 1.25rem; margin: 0 0 0.3rem; }
+.category { font-size: 1.45rem; margin: 1.6rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--rule); }
+.shelf h3 { font-size: 1.2rem; margin: 0 0 0.3rem; }
 .shelf-blurb { color: var(--muted); margin: 0 0 0.8rem; }
 
 /* A story: without JavaScript every page shows in order; reader.js shows one page at a time. */
@@ -134,11 +135,23 @@ a.corner:hover { border-color: var(--accent); }
 .reader-bar .btn { min-height: 3rem; }
 .next-story { font-weight: 700; font-size: 1.1rem; }
 
-/* Languages */
-.langs { margin: 1rem 0 0.2rem; font-weight: 700; }
-.langs a { margin-left: 0.4rem; }
-.corner-lang { display: block; margin: 0.4rem 0 0 0.2rem; font-weight: 700; }
-.also { font-weight: 600; color: var(--muted); }
+/* Languages: the 🌐 menu (a <details> dropdown: works without JavaScript, nothing to type) */
+.lang-menu { position: relative; display: inline-block; margin: 1rem 0 0.3rem; z-index: 4; }
+.lang-menu summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35em; min-height: 40px;
+  padding: 0.3em 1em; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 800;
+  background: var(--card); user-select: none;
+}
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu[open] summary { background: var(--accent); color: var(--accent-ink); }
+.lang-menu ul {
+  position: absolute; left: 0; top: calc(100% + 6px); min-width: 11rem; margin: 0; padding: 0.35rem; list-style: none;
+  background: var(--card); border: 2px solid var(--rule); border-radius: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+.lang-menu li a, .lang-menu li span { display: block; padding: 0.55em 0.8em; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.lang-menu li a { color: var(--fg); }
+.lang-menu li a:hover, .lang-menu li a:focus-visible { background: rgba(0, 0, 0, 0.06); }
+.lang-menu li .on { background: var(--accent); color: var(--accent-ink); }
 :lang(ta) .page p { font-size: 1.12rem; line-height: 1.8; }
 
 /* Emoji next to a word ("🧹 Clear", "Steer with ⬅️ ➡️"): this rounded font's space is very thin, so spaces get a
