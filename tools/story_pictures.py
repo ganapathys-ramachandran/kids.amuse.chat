@@ -47,7 +47,7 @@ SIZE = "1536x1024"
 MAX_BYTES = 400_000  # keep each picture small for phones
 MFLUX = Path.home() / ".local" / "bin" / "mflux-generate-z-image-turbo"
 MFLUX_PY = Path.home() / ".local" / "share" / "uv" / "tools" / "mflux" / "bin" / "python"  # has Pillow
-LOCAL_W, LOCAL_H = 1536, 1024
+LOCAL_W, LOCAL_H = 1200, 800  # the final size: making them smaller saves about 40% of the time
 SHRINK = """
 import sys
 from PIL import Image

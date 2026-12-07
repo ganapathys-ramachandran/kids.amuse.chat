@@ -348,6 +348,10 @@
       notes: "C D E F G A B C' | C' B A G F E D C" },
     { id: "sarali2", title: "Sarali varisai 2", from: "the second Carnatic practice exercise", bpm: 80,
       notes: "C D C D C D E F | C D E F G A B C' | C' B C' B C' B A G | C' B A G F E D C" },
+    { id: "janta1", title: "Janta varisai 1", from: "the first Carnatic double-note exercise", bpm: 90,
+      notes: "C C D D E E F F | G G A A B B C' C' | C' C' B B A A G G | F F E E D D C C" },
+    { id: "buns", title: "Hot Cross Buns", from: "an old English street cry", bpm: 90,
+      notes: "E D C- | E D C- | C C C C D D D D | E D C-" },
     { id: "twinkle", title: "Twinkle, Twinkle, Little Star", from: "an old French tune", bpm: 96,
       notes: "C C G G A A G- | F F E E D D C- | G G F F E E D- | G G F F E E D- | C C G G A A G- | F F E E D D C-" },
     { id: "ode", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 100,
@@ -356,6 +360,12 @@
       notes: "E D C D E E E- | D D D- E G G- | E D C D E E E E | D D E D C---" },
     { id: "jingle", title: "Jingle Bells (chorus)", from: "James Lord Pierpont, 1857", bpm: 110,
       notes: "E E E- E E E- | E G C D E--- | F F F F F E E E | E D D E D- G-" },
+    { id: "boat", title: "Row, Row, Row Your Boat", from: "an old American round, 1852", bpm: 100,
+      notes: "C- C- C D E- | E D E F G-- | C' C' C' G G G E E E C C C | G F E D C--" },
+    { id: "macdonald", title: "Old MacDonald Had a Farm", from: "a traditional farm song", bpm: 110,
+      notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
+    { id: "birthday", title: "Happy Birthday", from: "the Hill sisters' tune, 1893 (free to use)", bpm: 90,
+      notes: "C C D- C F E-- | C C D- C G F-- | C C C' A F E D-- | A# A# A F G F--" },
   ];
 
   const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

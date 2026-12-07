@@ -24,8 +24,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - **Learn a song** (both layouts): pick a song, the next key glows (`.key.guide`), the lesson waits for
   the right key (gentle "a little higher/lower" hint, no timer or score), note strip shows progress,
   Listen plays it on the current instrument (Done cancels), From the top restarts. Songs are only
-  traditional or public domain: Sarali varisai 1 and 2, Twinkle, Ode to Joy, Mary Had a Little Lamb,
-  Jingle Bells chorus. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
+  traditional or public domain: Sarali varisai 1 and 2, Janta varisai 1, Hot Cross Buns, Twinkle, Ode to Joy,
+  Mary Had a Little Lamb, Jingle Bells chorus, Row Your Boat, Old MacDonald, Happy Birthday (2026-12-07). Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
   `|` phrase); tests check every song fits the phone keyboard.
 - **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
   the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
