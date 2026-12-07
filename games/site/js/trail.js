@@ -25,8 +25,8 @@
   let cells = [];
   let dragging = false;
 
-  function start(size) {
-    puzzle = T.makePuzzle(size, rand);
+  function start(size, r = rand) {
+    puzzle = T.makePuzzle(size, r);
     path = [];
     hints = 0;
     for (const n of T.SIZES) {
@@ -136,11 +136,17 @@
     draw();
     line.textContent = "Fresh start! Begin on 1. 🐌";
   });
+  const daily = el("button", { type: "button", className: "btn small", textContent: "📅 Today's puzzle" });
+  daily.addEventListener("click", () => {
+    const size = puzzle ? puzzle.size : 5;
+    start(size, root.GamesUI.dailyRand("trail", size));
+    say(line, root.GamesUI.DAILY_NOTE);
+  });
   fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 5));
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...T.SIZES.map((n) => sizes[n])),
     board,
-    el("div", { className: "row-buttons" }, undo, clear, hint, fresh),
+    el("div", { className: "row-buttons" }, undo, clear, hint, fresh, daily),
     line
   );
   start(5);

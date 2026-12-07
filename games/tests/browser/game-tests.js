@@ -745,6 +745,25 @@
     });
   }
 
+  /* ---------- Puzzle of the day (Sudoku, Snail trail, Paati's quilt) ---------- */
+
+  if (["sudoku", "trail", "quilt"].includes(GAME)) {
+    const hook = { sudoku: () => window.SudokuGame.game(), trail: () => window.TrailGame.puzzle(), quilt: () => window.QuiltGame.puzzle() }[GAME];
+    const key = () => JSON.stringify(GAME === "sudoku" ? hook().puzzle : GAME === "trail" ? hook().marks : hook().clues);
+    test("📅 Today's puzzle is the same every time today, and not just another random one", async () => {
+      button("📅 Today's puzzle").click();
+      const first = key();
+      assert(/Today's puzzle/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      button("New puzzle 🔄").click();
+      assert(key() !== first, "a normal new puzzle is different");
+      button("📅 Today's puzzle").click();
+      eq(key(), first, "the same daily puzzle again");
+      const d = window.GamesUI.today();
+      assert(d > 20260000 && d < 21000000, `date key ${d}`);
+      noNull();
+    });
+  }
+
   /* ---------- A little party on every win (every game) ---------- */
 
   const WINS_IN_TESTS = { maze: 1, memory: 1, sudoku: 1, trail: 1, quilt: 1, chess: 2 };

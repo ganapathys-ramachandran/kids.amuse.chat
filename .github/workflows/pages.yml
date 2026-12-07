@@ -78,6 +78,13 @@ jobs:
           node --test tests/reader.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
+      - name: Art
+        working-directory: art
+        run: |
+          python -m unittest discover tests -v
+          node --test tests/art.test.js
+        env:
+          VERBOSE_BROWSER_TESTS: "1"
       - name: Music
         working-directory: music
         run: |

@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PARTS = {"": ROOT / "home", "study": ROOT / "study" / "site", "music": ROOT / "music" / "site", "games": ROOT / "games" / "site", "stories": ROOT / "stories" / "site"}
+PARTS = {"": ROOT / "home", "study": ROOT / "study" / "site", "music": ROOT / "music" / "site", "games": ROOT / "games" / "site", "stories": ROOT / "stories" / "site", "art": ROOT / "art" / "site"}
 SKIP = {".DS_Store"}
 
 

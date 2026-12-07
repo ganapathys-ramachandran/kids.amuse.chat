@@ -28,8 +28,8 @@
   let dragFrom = -1;
   let preview = null;
 
-  function start(size) {
-    puzzle = Q.makePuzzle(size, rand);
+  function start(size, r = rand) {
+    puzzle = Q.makePuzzle(size, r);
     patches = [];
     hints = 0;
     anchor = -1;
@@ -174,11 +174,17 @@
     draw();
     line.textContent = "A fresh quilt. Try the big numbers first!";
   });
+  const daily = el("button", { type: "button", className: "btn small", textContent: "📅 Today's puzzle" });
+  daily.addEventListener("click", () => {
+    const size = puzzle ? puzzle.size : 5;
+    start(size, root.GamesUI.dailyRand("quilt", size));
+    say(line, root.GamesUI.DAILY_NOTE);
+  });
   fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 5));
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...Q.SIZES.map((n) => sizes[n])),
     board,
-    el("div", { className: "row-buttons" }, clear, hint, fresh),
+    el("div", { className: "row-buttons" }, clear, hint, fresh, daily),
     line
   );
   start(5);
