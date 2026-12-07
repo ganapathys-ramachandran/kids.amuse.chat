@@ -80,7 +80,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise
 4. The Crows and the Snake 5. The Blue Jackal 6. The Four Friends and the Hunter 7. The Mice Who Freed the
-Elephants 8. The Daydreamer and the Pot of Flour 9. The Donkey Who Wanted to Sing. (The Lion and the Mouse is
+Elephants 8. The Daydreamer and the Pot of Flour 9. The Donkey Who Wanted to Sing 10. The Jackal and the Drum
+11. The Brahmin and the Three Tricksters 12. The Mouse Maiden 13. The Monkey and the Wedge. (The Lion and the Mouse is
 Aesop, not Panchatantra; The Brahmin and the Mongoose is too sad.) Ideas next: Hindu mythology for kids (Ganesha and the race around the world, Krishna and the butter, Prahlada), Akbar–Birbal,
 Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 30 words; < 700 words a story).
 

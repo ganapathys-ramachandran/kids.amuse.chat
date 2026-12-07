@@ -170,6 +170,150 @@
   "word": "பழம்",
   "english": "fruit",
   "picture": "🍎"
+ },
+ {
+  "letters": "அ ம் மா",
+  "word": "அம்மா",
+  "english": "mother",
+  "picture": "👩"
+ },
+ {
+  "letters": "அ ப் பா",
+  "word": "அப்பா",
+  "english": "father",
+  "picture": "👨"
+ },
+ {
+  "letters": "பா ட் டி",
+  "word": "பாட்டி",
+  "english": "grandmother",
+  "picture": "👵"
+ },
+ {
+  "letters": "தா த் தா",
+  "word": "தாத்தா",
+  "english": "grandfather",
+  "picture": "👴"
+ },
+ {
+  "letters": "ப ள் ளி",
+  "word": "பள்ளி",
+  "english": "school",
+  "picture": "🏫"
+ },
+ {
+  "letters": "பு த் த க ம்",
+  "word": "புத்தகம்",
+  "english": "book",
+  "picture": "📖"
+ },
+ {
+  "letters": "கா து",
+  "word": "காது",
+  "english": "ear",
+  "picture": "👂"
+ },
+ {
+  "letters": "மூ க் கு",
+  "word": "மூக்கு",
+  "english": "nose",
+  "picture": "👃"
+ },
+ {
+  "letters": "கா ல்",
+  "word": "கால்",
+  "english": "leg",
+  "picture": "🦵"
+ },
+ {
+  "letters": "வா ன ம்",
+  "word": "வானம்",
+  "english": "sky",
+  "picture": "🌌"
+ },
+ {
+  "letters": "க ட ல்",
+  "word": "கடல்",
+  "english": "sea",
+  "picture": "🌊"
+ },
+ {
+  "letters": "ம லை",
+  "word": "மலை",
+  "english": "mountain",
+  "picture": "⛰️"
+ },
+ {
+  "letters": "மு ட் டை",
+  "word": "முட்டை",
+  "english": "egg",
+  "picture": "🥚"
+ },
+ {
+  "letters": "த க் கா ளி",
+  "word": "தக்காளி",
+  "english": "tomato",
+  "picture": "🍅"
+ },
+ {
+  "letters": "மா ம் ப ழ ம்",
+  "word": "மாம்பழம்",
+  "english": "mango",
+  "picture": "🥭"
+ },
+ {
+  "letters": "வா ழை",
+  "word": "வாழை",
+  "english": "banana",
+  "picture": "🍌"
+ },
+ {
+  "letters": "நா ற் கா லி",
+  "word": "நாற்காலி",
+  "english": "chair",
+  "picture": "🪑"
+ },
+ {
+  "letters": "க டி கா ர ம்",
+  "word": "கடிகாரம்",
+  "english": "clock",
+  "picture": "⏰"
+ },
+ {
+  "letters": "க ர டி",
+  "word": "கரடி",
+  "english": "bear",
+  "picture": "🐻"
+ },
+ {
+  "letters": "பா ம் பு",
+  "word": "பாம்பு",
+  "english": "snake",
+  "picture": "🐍"
+ },
+ {
+  "letters": "கோ ழி",
+  "word": "கோழி",
+  "english": "hen",
+  "picture": "🐔"
+ },
+ {
+  "letters": "ஒ ட் ட க ம்",
+  "word": "ஒட்டகம்",
+  "english": "camel",
+  "picture": "🐪"
+ },
+ {
+  "letters": "வ ண் டு",
+  "word": "வண்டு",
+  "english": "beetle",
+  "picture": "🪲"
+ },
+ {
+  "letters": "வி ள க் கு",
+  "word": "விளக்கு",
+  "english": "lamp",
+  "picture": "🪔"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
