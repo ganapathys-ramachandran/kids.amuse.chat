@@ -266,6 +266,23 @@
     assert(L.run(w.puzzle, read()).outcome !== "goal", "a new bug to hunt");
   });
 
+  test("memory box: the program is shown, a wrong guess is explained, a right guess solves it", async () => {
+    await goTo("c6memory");
+    const w = lastWidget();
+    assert(w.classList.contains("var-card"), "the memory box card");
+    let p = w.puzzle;
+    eq($$(".var-code li", w).map((li) => li.textContent), p.lines.map((l) => L.varLine(p.box, l)));
+    assert($(".var-box", w).textContent.includes("?"), "the box starts hidden");
+    const wrong = p.choices.find((c) => c !== p.answer);
+    click(w, `Answer ${wrong}`);
+    await waitFor(() => /Not quite/.test($(".bot-line", w).textContent), "the wrong answer");
+    assert($(".var-box", w).textContent.includes(`: ${p.answer}`), $(".var-box", w).textContent);
+    click(w, "🔀 New program");
+    p = w.puzzle;
+    click(w, `Answer ${p.answer}`);
+    await waitFor(() => /Correct!/.test($(".bot-line", w).textContent), "the right answer");
+  });
+
   test("robot: running nothing asks for instructions", async () => {
     await goTo("c2robot");
     const w = lastWidget();

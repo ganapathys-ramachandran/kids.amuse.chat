@@ -349,7 +349,7 @@ test("pickStory and fill can't be tricked by odd specs or text", () => {
 
 test("secrets: each is behind one hidden reply, only shows when its flag is on, and leads back to the story", () => {
   const flags = Object.keys(STORY.chance);
-  assert.deepEqual(flags, ["secret1", "secret2", "secret3", "secret4", "secret5"]);
+  assert.deepEqual(flags, Array.from({ length: LAST_LEVEL }, (_, i) => `secret${i + 1}`), "one secret per chapter");
   const secretReplies = nodes.flatMap(([id, node]) => node.replies.filter((r) => r.when).map((r) => ({ from: id, ...r })));
   assert.deepEqual(secretReplies.map((r) => r.when).sort(), flags, "one hidden reply per secret");
   for (const r of secretReplies) {
@@ -495,4 +495,24 @@ test("bug hunt: every maze gets a program with exactly one wrong step, and turni
   }
   assert.deepEqual(L.turnStep([block("up"), block("right")], 1), [block("up"), block("up")], "right turns to up");
   assert.deepEqual(L.turnStep([block("up")], 5), [block("up")], "no such step: unchanged");
+});
+
+test("memory box: small programs whose values stay between 0 and 12, with three different answers", () => {
+  for (let seed = 1; seed <= 500; seed++) {
+    const p = L.makeVarPuzzle(L.seeded(seed));
+    assert.ok(p.lines.length >= 3 && p.lines.length <= 4, `seed ${seed}: 3 or 4 lines`);
+    assert.equal(p.lines[0].op, "set");
+    let v = null;
+    p.lines.forEach((line, i) => {
+      v = line.op === "set" ? line.n : line.op === "add" ? v + line.n : v - line.n;
+      assert.equal(p.values[i], v, `seed ${seed}: line ${i + 1}`);
+      assert.ok(v >= 0 && v <= L.MAX_BOX, `seed ${seed}: ${v} in range`);
+    });
+    assert.equal(p.answer, v);
+    assert.equal(new Set(p.choices).size, 3, `seed ${seed}: three different choices`);
+    assert.ok(p.choices.includes(p.answer) && p.choices.every((c) => c >= 0), `seed ${seed}: choices`);
+  }
+  const box = L.BOXES[0];
+  assert.equal(L.varLine(box, { op: "set", n: 3 }), `${box.name} = 3`);
+  assert.equal(L.varLine(box, { op: "take", n: 2 }), `${box.name} = ${box.name} - 2`);
 });

@@ -278,6 +278,15 @@ a.lesson:hover { border-color: var(--accent); }
 .robot-program li.empty { color: var(--muted); font-weight: 400; }
 .robot-program li.empty::before { content: none; }
 
+/* Chapter 6: Botty's memory box (variables). */
+.var-code { list-style: none; margin: 0.4rem 0; padding: 0.6rem 0.8rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--rule);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1rem; counter-reset: line; }
+.var-code li { counter-increment: line; padding: 0.15rem 0.4rem; border-radius: 8px; }
+.var-code li::before { content: counter(line) "  "; color: var(--muted); }
+.var-code li.now { background: var(--accent); color: var(--accent-ink); }
+.var-code li.now::before { color: inherit; }
+.var-box { font-size: 1.15rem; font-weight: 800; margin: 0.4rem 0; overflow-wrap: anywhere; }
+
 /* Storybook chapter titles ("📖 **Chapter 1: …**") */
 .msg.chapter .bubble {
   font-size: 1.15rem; text-align: center; padding: 0.8rem 1.1rem;

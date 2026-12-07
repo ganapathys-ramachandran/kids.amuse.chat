@@ -15,7 +15,8 @@
   "robotSecret",
   "ifElse",
   "ifElseIf",
-  "bugHunt"
+  "bugHunt",
+  "memoryBox"
  ],
  "characters": {
   "idly": {
@@ -98,7 +99,8 @@
    "secret2": 0.5,
    "secret3": 0.5,
    "secret4": 0.5,
-   "secret5": 0.5
+   "secret5": 0.5,
+   "secret6": 0.5
   }
  },
  "chapters": [
@@ -309,6 +311,47 @@
     "c5q3Yes",
     "c5q3No"
    ]
+  },
+  {
+   "n": 6,
+   "title": "Botty's memory box",
+   "hub": "code6",
+   "ends": [
+    "c6q3Yes",
+    "c6q3No"
+   ],
+   "solved": [
+    "c6memory"
+   ],
+   "secrets": [
+    "c6secret"
+   ],
+   "words": [
+    "variable",
+    "value",
+    "string"
+   ],
+   "scenes": [
+    "code6",
+    "c6box",
+    "c6value",
+    "c6valueQ",
+    "c6valueQYes",
+    "c6valueQNo",
+    "c6memory",
+    "c6secret",
+    "c6games",
+    "c6end",
+    "c6q1",
+    "c6q1Yes",
+    "c6q1No",
+    "c6q2",
+    "c6q2Yes",
+    "c6q2No",
+    "c6q3",
+    "c6q3Yes",
+    "c6q3No"
+   ]
   }
  ],
  "scenes": {
@@ -363,8 +406,8 @@
      "to": "code5"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "Chapter 6 · Memory box",
+     "to": "code6"
     },
     {
      "label": "I'm a grown-up",
@@ -407,7 +450,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
+    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -561,7 +604,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 5 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 6 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -918,7 +961,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 5 found! Remember that X…*"
+    "🔍 *Secret 2 of 6 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1203,7 +1246,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 5 found!*"
+    "🔍 *Secret 3 of 6 found!*"
    ],
    "replies": [
     {
@@ -1572,7 +1615,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 5 found! One more is hiding in Chapter 5.*"
+    "🔍 *Secret 4 of 6 found! More are hiding in Chapters 5 and 6.*"
    ],
    "replies": [
     {
@@ -1898,7 +1941,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 5 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 5 of 6 found! One more is hiding in Chapter 6.*"
    ],
    "replies": [
     {
@@ -1959,9 +2002,13 @@
    "who": "dosa",
    "say": [
     "*With every bug squashed and every test passing, Botty rolled forwards, said \"good morning\", and made the best dosa in Tiffin Town.* 🥞🎉",
-    "{friend} cheered. But then Botty asked something new: \"HOW DO I REMEMBER HOW MANY DOSAS I MADE?\" 🤔 **The end… for now!**"
+    "{friend} cheered. But then Botty asked something new: \"HOW DO I REMEMBER HOW MANY DOSAS I MADE?\" 🤔 *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 6 ▶",
+     "to": "code6"
+    },
     {
      "label": "Chapter 5 quiz",
      "to": "c5q1"
@@ -2076,12 +2123,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ Explaining each step slowly helps *you* spot the bug. The duck just listens. 🦆",
-    "You finished **Chapter 5**! 🏅 Chapter 6 is still being written. ✍️"
+    "You finished **Chapter 5**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 5 start",
-     "to": "code5"
+     "label": "Go to Chapter 6 ▶",
+     "to": "code6"
     },
     {
      "label": "Show me the menu",
@@ -2093,12 +2140,336 @@
    "who": "pongal",
    "say": [
     "Not quite! The duck doesn't know anything. 🦆 Saying each step out loud helps *you* notice the bug.",
-    "You finished **Chapter 5**! 🏅 Chapter 6 is still being written. ✍️"
+    "You finished **Chapter 5**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 5 start",
-     "to": "code5"
+     "label": "Go to Chapter 6 ▶",
+     "to": "code6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code6": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 6: Botty's memory box**",
+    "*With every bug fixed, Botty made dosas all morning for the {party}.* 🥞🥞🥞",
+    "\"How many have you made?\" asked {friend}. Botty's lights blinked. \"I FORGOT. MY MEMORY IS EMPTY.\" 🤖❓"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c6box"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6box": {
+   "who": "idly",
+   "say": [
+    "Idly here! Computers remember things in a **variable**. Think of it as a box with a name label on it. 📦",
+    "When Botty's program says *dosas = 0*, it means: put 0 in the box called *dosas*. Now Botty can look inside whenever it likes. 👀"
+   ],
+   "replies": [
+    {
+     "label": "What's inside the box?",
+     "to": "c6value"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6value": {
+   "who": "pongal",
+   "say": [
+    "The thing inside the box is called its **value**. Right now the value of *dosas* is 0. 🥣",
+    "Every time Botty makes a dosa, it runs *dosas = dosas + 1*. That means: look in the box, add one, and put the new number back in. 🥞➕1"
+   ],
+   "replies": [
+    {
+     "label": "Try it",
+     "to": "c6valueQ"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6valueQ": {
+   "who": "pongal",
+   "say": [
+    "A box called *score* holds 2. Then Botty runs *score = score + 1*. **What's the value of score now?**"
+   ],
+   "replies": [
+    {
+     "label": "3",
+     "to": "c6valueQYes"
+    },
+    {
+     "label": "21",
+     "to": "c6valueQNo"
+    }
+   ]
+  },
+  "c6valueQYes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Botty took the 2 out, added 1, and put 3 back in the box."
+   ],
+   "replies": [
+    {
+     "label": "Botty's memory box ▶",
+     "to": "c6memory"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6valueQNo": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 😄 It's not 2 and 1 stuck together. Botty adds them: 2 + 1 = 3."
+   ],
+   "replies": [
+    {
+     "label": "Botty's memory box ▶",
+     "to": "c6memory"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6memory": {
+   "who": "dosa",
+   "say": [
+    "Botty's turn to count! Read the little program from top to bottom. Each line changes what's in the box. 📦 Guess the value at the end, then watch Botty run it.",
+    {
+     "widget": "memoryBox"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c6games"
+    },
+    {
+     "label": "📦 A box full of words?",
+     "to": "c6secret",
+     "when": "secret6"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6secret": {
+   "who": "vada",
+   "say": [
+    "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
+    "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
+    "🔍 *Secret 6 of 6 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c6games"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6games": {
+   "who": "poori",
+   "say": [
+    "Poori here! Every game you play is full of variables. 🎮",
+    {
+     "list": [
+      "⭐ *score* goes up when you catch a star.",
+      "❤️ *lives* goes down when you bump into something.",
+      "🏁 *level* goes up when you finish a level."
+     ]
+    },
+    {
+     "who": "vada",
+     "text": "A variable's value can change, again and again. That's why it's called a *variable*! 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c6end"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    }
+   ]
+  },
+  "c6end": {
+   "who": "dosa",
+   "say": [
+    "*At the end of the {party}, Botty peeked into its box and beeped proudly: \"DOSAS = 24!\"* 🥞🎉",
+    "{friend} clapped. Then Botty had a new idea: \"CAN I PACK ALL MY DOSA STEPS INTO ONE MAGIC WORD?\" 🪄 **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q1": {
+   "who": "pongal",
+   "say": [
+    "Chapter 6 quiz! 🥣 Question 1 of 3: a box with a name, where a program keeps something to remember, is a…"
+   ],
+   "replies": [
+    {
+     "label": "Variable 📦",
+     "to": "c6q1Yes"
+    },
+    {
+     "label": "Vegetable 🥕",
+     "to": "c6q1No"
+    }
+   ]
+  },
+  "c6q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A variable is a named box in the computer's memory."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c6q2"
+    }
+   ]
+  },
+  "c6q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 🥕 Carrots are tasty, but the box is a **variable**."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c6q2"
+    }
+   ]
+  },
+  "c6q2": {
+   "who": "pongal",
+   "say": [
+    "Question 2 of 3: *stars = 5*, then *stars = stars - 2*. What's the value of stars?"
+   ],
+   "replies": [
+    {
+     "label": "7",
+     "to": "c6q2No"
+    },
+    {
+     "label": "3",
+     "to": "c6q2Yes"
+    }
+   ]
+  },
+  "c6q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 5 take away 2 leaves 3 stars in the box. ⭐⭐⭐"
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c6q3"
+    }
+   ]
+  },
+  "c6q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The line says *minus* 2, so it's 5 - 2 = 3. ⭐⭐⭐"
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c6q3"
+    }
+   ]
+  },
+  "c6q3": {
+   "who": "pongal",
+   "say": [
+    "Last one! Why is it called a *variable*?"
+   ],
+   "replies": [
+    {
+     "label": "Its value can change",
+     "to": "c6q3Yes"
+    },
+    {
+     "label": "It's very able",
+     "to": "c6q3No"
+    }
+   ]
+  },
+  "c6q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *Vary* means change. A variable's value can change as the program runs.",
+    "You finished **Chapter 6**! 🏅 Chapter 7 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 😄 It's because its value can *vary*, which means change, while the program runs.",
+    "You finished **Chapter 6**! 🏅 Chapter 7 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
     },
     {
      "label": "Show me the menu",
