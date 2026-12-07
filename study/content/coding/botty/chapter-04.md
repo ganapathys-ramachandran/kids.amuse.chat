@@ -68,7 +68,7 @@ Two choices aren't enough any more. Coders use **else if** to check one more thi
 
 {{widget ifElseIf}}
 
-🔍 *Secret 4 of 4 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 4 of 5 found! One more is hiding in Chapter 5.*
 
 → [What happens next? ▶](#c4condition)
 → [Chapter 4 start](#code4)
@@ -92,8 +92,9 @@ Computers check conditions millions of times every second. 🤯
 
 The picnic was perfect, and {friend} gave Botty a shiny gold star. ⭐
 
-*But that night, Botty's screen flickered: BEEP… ERR… Something inside Botty had a bug!* 🐛 **The end… for now!**
+*But that night, Botty's screen flickered: BEEP… ERR… Something inside Botty had a bug!* 🐛 *To be continued…*
 
+→ [Go to Chapter 5 ▶](#code5)
 → [Chapter 4 quiz](#c4q1)
 → [Chapter 4 start](#code4)
 → [Show me the menu](#menu)
@@ -147,16 +148,16 @@ Last one! When does the **else** part run?
 
 Correct! ✅ If it's *not* true, else takes over.
 
-You finished **Chapter 4**! 🏅 Chapter 5 is still being written. ✍️
+You finished **Chapter 4**! 🏅 The story continues…
 
-→ [Chapter 4 start](#code4)
+→ [Go to Chapter 5 ▶](#code5)
 → [Show me the menu](#menu)
 
 ## c4q3No @pongal
 
 Not quite! When it's true, the **if** part runs. Else is for when it's false.
 
-You finished **Chapter 4**! 🏅 Chapter 5 is still being written. ✍️
+You finished **Chapter 4**! 🏅 The story continues…
 
-→ [Chapter 4 start](#code4)
+→ [Go to Chapter 5 ▶](#code5)
 → [Show me the menu](#menu)

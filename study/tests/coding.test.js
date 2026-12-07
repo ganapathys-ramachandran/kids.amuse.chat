@@ -206,7 +206,8 @@ test("it reads like a story: chapters open with narration, end on a cliffhanger,
     }
   }
   for (const end of ["c3endDance", "c3endSong", "c3endFire"]) assert.ok(textsOf(FLOW[end]).join(" ").includes("To be continued"), end);
-  assert.ok(textsOf(FLOW[`c${LAST_LEVEL}picnic`] || { say: [] }).join(" ").includes("The end… for now!"), "the last chapter ends the story (for now)");
+  const lastOwn = nodes.filter(([id]) => id.startsWith(`c${LAST_LEVEL}`) && !/q\d/.test(id));
+  assert.ok(lastOwn.some(([, node]) => textsOf(node).join(" ").includes("The end… for now!")), "the last chapter ends the story (for now)");
 });
 
 test("each level introduces its new words in bold", () => {
@@ -348,7 +349,7 @@ test("pickStory and fill can't be tricked by odd specs or text", () => {
 
 test("secrets: each is behind one hidden reply, only shows when its flag is on, and leads back to the story", () => {
   const flags = Object.keys(STORY.chance);
-  assert.deepEqual(flags, ["secret1", "secret2", "secret3", "secret4"]);
+  assert.deepEqual(flags, ["secret1", "secret2", "secret3", "secret4", "secret5"]);
   const secretReplies = nodes.flatMap(([id, node]) => node.replies.filter((r) => r.when).map((r) => ({ from: id, ...r })));
   assert.deepEqual(secretReplies.map((r) => r.when).sort(), flags, "one hidden reply per secret");
   for (const r of secretReplies) {
@@ -472,4 +473,26 @@ test("rules: every wrong choice has a funny reason, and test days always include
     }
   }
   assert.equal(L.cycle(["a", "b", "c"], "c"), "a");
+});
+
+test("bug hunt: every maze gets a program with exactly one wrong step, and turning that step fixes it", () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const rand = L.seeded(seed);
+    const p = L.makeMaze("first", rand);
+    const made = L.makeBug(p, rand);
+    assert.ok(made, `seed ${seed}: a bug`);
+    const route = L.solve({ ...p, loops: false });
+    assert.equal(made.program.length, route.length, `seed ${seed}: same length as the right route`);
+    assert.equal(made.program.filter((b, i) => b.dir !== route[i].dir).length, 1, `seed ${seed}: one step changed`);
+    assert.notEqual(L.run(p, made.program).outcome, "goal", `seed ${seed}: the bug stops Botty`);
+    let prog = made.program;
+    let fixed = false;
+    for (let k = 0; k < 3 && !fixed; k++) {
+      prog = L.turnStep(prog, made.bug);
+      fixed = L.run(p, prog).outcome === "goal";
+    }
+    assert.ok(fixed, `seed ${seed}: turning the bug step fixes it`);
+  }
+  assert.deepEqual(L.turnStep([block("up"), block("right")], 1), [block("up"), block("up")], "right turns to up");
+  assert.deepEqual(L.turnStep([block("up")], 5), [block("up")], "no such step: unchanged");
 });

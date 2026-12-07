@@ -31,8 +31,10 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   `content/coding/`, `coding-games.js` (sets `IdlyGames`: `recipe`, `robot`, `robotLoop`,
   `robotSecret`, `ifElse`, `ifElseIf`). The coding page never loads the AI files.
 - Chapters: 1 instructions (silly literal robot, dosa recipe), 2 sequences (Botty's maze, bugs),
-  3 loops (×2/×3/×4), 4 if/else (weather rule builder, tested on 4 random days; secret 4 = else-if).
-  Planned next: 5 debugging, 6 variables, 7 functions, 8 events, 9 algorithms, 10 build it.
+  3 loops (×2/×3/×4), 4 if/else (weather rule builder, tested on 4 random days; secret 4 = else-if),
+  5 debugging (2026-12-07: the 1947 moth, errors, `bugHunt` widget = robot card in bug mode: `makeBug` gives the
+  shortest route with one wrong step, tap a step to turn it; rubber duck; testing; secret 5 = ladybug / bug bounties).
+  Planned next: 6 variables, 7 functions, 8 events, 9 algorithms, 10 build it.
   Add a chapter: new `content/coding/botty/chapter-NN.md`, add it to `menu` in `lesson.md`, point the last
   chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.
 - **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we

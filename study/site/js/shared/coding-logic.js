@@ -182,6 +182,37 @@
     return kind === "secret" ? PUZZLES.loops : PUZZLES.first;
   }
 
+  /* ---------- Chapter 5: the bug hunt ---------- */
+
+  // Botty's program for a maze, with exactly one wrong step: the shortest step-by-step route with one
+  // direction changed so that Botty no longer reaches the goal. `bug` is that step's index (for tests).
+  function makeBug(puzzle, rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const route = solve({ ...puzzle, loops: false });
+    if (!route || !route.length) return null;
+    const dirs = Object.keys(DIRS);
+    const order = route.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = pickInt(r, i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (const i of order) {
+      for (const dir of dirs) {
+        if (dir === route[i].dir) continue;
+        const program = route.map((b, k) => (k === i ? { dir, times: 1 } : { ...b }));
+        if (run(puzzle, program).outcome !== "goal") return { program, bug: i };
+      }
+    }
+    return null;
+  }
+
+  // Tapping a step turns it to the next direction: up, down, left, right, up…
+  function turnStep(program, index) {
+    if (!Array.isArray(program) || !Number.isInteger(index) || index < 0 || index >= program.length) return program;
+    const dirs = Object.keys(DIRS);
+    return program.map((b, k) => (k === index ? { dir: dirs[(dirs.indexOf(b.dir) + 1) % dirs.length], times: b.times } : b));
+  }
+
   /* ---------- Chapter 4: if / else rules ---------- */
 
   const WEATHER = Object.freeze({ rainy: "🌧️", sunny: "☀️", windy: "🌬️" });
@@ -249,7 +280,7 @@
     RECIPE, RECIPE_JUMBLED, isNextStep,
     DIRS, ARROWS, MAX_BLOCKS, MAX_TIMES, PUZZLES,
     isBlock, isWall, moveCount, run, addStep, setRepeat, undo, blockLabel,
-    KINDS, solve, seeded, transform, makeMaze,
+    KINDS, solve, seeded, transform, makeMaze, makeBug, turnStep,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

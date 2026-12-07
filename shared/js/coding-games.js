@@ -87,7 +87,7 @@
 
   // Story details (who Botty visits, what's in the way) come from the chat's story for this play.
   const DEFAULT_LOOK = Object.freeze({ friend: "Idly", face: "idly", obstacle: "tiffin tower", obstacles: "tiffin towers", wall: "🍱" });
-  const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️" });
+  const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️", bug: "Botty's bug hunt 🐛" });
 
   function robotGame(kind, opts) {
     const solved = (opts && opts.solved) || noop;
@@ -95,8 +95,14 @@
     const vars = (opts && opts.story && opts.story.vars) || {};
     const look = {};
     for (const k of Object.keys(DEFAULT_LOOK)) look[k] = typeof vars[k] === "string" && vars[k] ? vars[k] : DEFAULT_LOOK[k];
-    let puzzle = L.makeMaze(kind, rand);
+    // Bug mode (Chapter 5): Botty already has a program with one wrong step; tap a step to turn it.
+    const bugMode = kind === "bug";
+    let puzzle = L.makeMaze(bugMode ? "first" : kind, rand);
     let program = [];
+    const freshBug = () => {
+      const made = L.makeBug(puzzle, rand);
+      return made ? made.program : [];
+    };
     let running = false;
     let cells = [];
 
@@ -118,15 +124,15 @@
     const runBtn = el("button", { type: "button", className: "btn small", textContent: "▶ Run" });
     const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
     const clearBtn = el("button", { type: "button", className: "btn ghost small", textContent: "Clear" });
-    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New maze" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: bugMode ? "🔀 New bug" : "🔀 New maze" });
     runBtn.addEventListener("click", go);
     undoBtn.addEventListener("click", () => change(L.undo(program)));
     clearBtn.addEventListener("click", () => change([]));
     newBtn.addEventListener("click", () => {
       if (running) return;
-      puzzle = L.makeMaze(kind, rand);
+      puzzle = L.makeMaze(bugMode ? "first" : kind, rand);
       build();
-      change([]);
+      change(bugMode ? freshBug() : []);
     });
 
     function describe() {
@@ -168,7 +174,12 @@
     }
 
     function sync() {
-      list.replaceChildren(...program.map((b) => el("li", { textContent: L.blockLabel(b) })));
+      list.replaceChildren(...program.map((b, i) => {
+        if (!bugMode) return el("li", { textContent: L.blockLabel(b) });
+        const turn = el("button", { type: "button", className: "btn ghost small step", textContent: L.blockLabel(b), "aria-label": `Step ${i + 1}: ${b.dir}. Tap to turn it`, disabled: running });
+        turn.addEventListener("click", () => change(L.turnStep(program, i)));
+        return el("li", null, turn);
+      }));
       if (!program.length) list.append(el("li", { className: "empty", textContent: "No steps yet" }));
       const full = program.length >= L.MAX_BLOCKS;
       for (const b of arrows) b.disabled = running || full;
@@ -185,6 +196,7 @@
       program = next;
       draw(puzzle.start, []);
       if (sync()) say(line, "That's all the steps Botty can remember! Try a shorter program.");
+      else if (bugMode) line.textContent = "Press ▶ Run to watch Botty. Where does it go wrong?";
       else line.textContent = program.length ? `${program.length} step${program.length === 1 ? "" : "s"}. Press ▶ Run when you're ready.` : "Tap the arrows to build a program.";
     }
 
@@ -206,6 +218,11 @@
     function message(r) {
       const n = program.length;
       const steps = `${n} step${n === 1 ? "" : "s"}`;
+      if (r.outcome === "goal" && bugMode) return `Bug squashed! 🐛✅ Botty reached ${look.friend}. You debugged the program!`;
+      if (bugMode && (r.outcome === "wall" || r.outcome === "edge")) {
+        return `${r.outcome === "wall" ? `Bonk! ${look.wall}` : "Whoa! 🙀"} It went wrong on move ${r.move}. Tap that step (or one just before it) to turn it, then Run again.`;
+      }
+      if (bugMode && r.outcome === "short") return `Botty stopped too early. One step points the wrong way: tap it to turn it.`;
       if (r.outcome === "goal") {
         const moves = L.moveCount(program);
         let text = `Yay! 🎉 Botty reached ${look.friend} in ${steps}.`;
@@ -223,22 +240,23 @@
       "div",
       { className: "widget robot" },
       el("h3", { textContent: TITLES[kind] || TITLES.first }),
-      el("p", { className: "hint", textContent: puzzle.loops ? "Tap an arrow, then a × button to repeat it." : "Tap the arrows to add steps, then press Run." }),
+      el("p", { className: "hint", textContent: bugMode ? "One step is wrong. Run it, spot the bug, tap the step to turn it." : puzzle.loops ? "Tap an arrow, then a × button to repeat it." : "Tap the arrows to add steps, then press Run." }),
       board,
-      el("div", { className: "row-buttons" }, ...arrows),
+      bugMode ? null : el("div", { className: "row-buttons" }, ...arrows),
       repeats.length ? el("div", { className: "row-buttons" }, ...repeats) : null,
       list,
-      el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn),
+      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn),
       line
     );
     build();
-    change([]);
+    change(bugMode ? freshBug() : []);
     return card;
   }
 
   const robot = (opts) => robotGame("first", opts);
   const robotLoop = (opts) => robotGame("loops", opts);
   const robotSecret = (opts) => robotGame("secret", opts);
+  const bugHunt = (opts) => robotGame("bug", opts);
 
   /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
 
@@ -327,5 +345,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);
