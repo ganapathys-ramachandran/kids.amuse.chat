@@ -38,8 +38,14 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   book.md has `category:`; shelves show category headings (h2) with books (h3) under them, in table order.
 - 🕉️ Ramayana (`ramayana/`, 8 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
   words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Hanuman's leap,
-  the bridge (squirrel), coming home (lamps). Planned: Mahabharata episodes, then Thiruvilaiyadal (64 sacred
-  plays of Lord Shiva in Madurai). Ask a fluent, devout reader to check tone and accuracy.
+  the bridge (squirrel), coming home (lamps). Planned: Mahabharata episodes. Ask a fluent, devout reader to check.
+- 🔱 Thiruvilaiyadal (`thiruvilaiyadal/`; user: "Add all of thiruvizhaiyadal", 2026-12-07). File NN = padalam number
+  (traditional order from Tamil Wikipedia's list of 64: Madurai kandam 1-18, Koodal 19-48, Thiruvalavai 49-64).
+  Tamil titles are the padalam names. Each retelling is based on that padalam's Tamil Wikipedia article (English
+  Wikipedia where thin), fetched per batch; where sources disagree, follow the padalam title. Told gently (user's
+  choice). Batches: 1-18 done; then 19-33, 34-48, 49-64. Kids' site leaves out #26 (மாபாதகம்) and #63
+  (சமணரைக் கழுவேற்றிய) per the user; the book blurb says so. User idea: a separate grown-ups site for the
+  complete traditional tellings (needs its own domain and DNS: ask before setting up).
 
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise
