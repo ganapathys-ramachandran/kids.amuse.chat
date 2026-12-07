@@ -23,7 +23,8 @@ for path in CommandLine.arguments.dropFirst() {
         .filter { $0.confidence > 0.3 }
         .flatMap { $0.string.split(separator: " ") }
         .filter { $0.filter(\.isLetter).count >= 2 }
-    if words.count >= 2 {
+    // Two short words, or one word of 3+ letters ("banana" on a cloth), is painted text.
+    if words.count >= 2 || words.contains(where: { $0.filter(\.isLetter).count >= 3 }) {
         anyText = true
         print("TEXT \(path) \(words.prefix(8).joined(separator: " "))")
     } else {
