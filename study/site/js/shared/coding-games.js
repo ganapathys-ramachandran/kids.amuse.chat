@@ -416,6 +416,82 @@
     return card;
   }
 
+  /* ---------- Chapter 8: Botty's busy house (events) ---------- */
+
+  function eventGame(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let puzzle = L.makeEventPuzzle(rand);
+    let busy = false;
+
+    const rules = el("div", { className: "event-rules" });
+    const show = el("p", { className: "fn-stage", "aria-live": "polite" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const testBtn = el("button", { type: "button", className: "btn small", textContent: "▶ Test" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New house" });
+
+    function build() {
+      rules.replaceChildren(...puzzle.events.map((e) => {
+        const ev = L.EVENTS[e];
+        const pick = el("button", { type: "button", className: "btn ghost small", textContent: L.ACTIONS[puzzle.handlers[e]], "aria-label": `When ${ev.text}, Botty will ${L.ACTIONS[puzzle.handlers[e]]}. Tap to change` });
+        pick.addEventListener("click", () => {
+          if (busy) return;
+          puzzle.handlers[e] = L.cycle(puzzle.options, puzzle.handlers[e]);
+          build();
+        });
+        return el("p", { className: "event-rule" }, el("span", { textContent: `When ${ev.emoji} ${ev.text}: ` }), pick);
+      }));
+      show.textContent = "🏠";
+      line.textContent = "Tap each answer to change it. Then press ▶ Test.";
+      card.puzzle = puzzle; // read-only hook for the browser tests
+    }
+
+    async function test() {
+      if (busy) return;
+      busy = true;
+      testBtn.disabled = true;
+      newBtn.disabled = true;
+      const order = L.eventOrder(puzzle.events, rand);
+      const result = L.fireEvents(puzzle.handlers, order);
+      let firstWrong = null;
+      for (const r of result.results) {
+        const ev = L.EVENTS[r.event];
+        show.textContent = `${ev.emoji} → ${L.ACTIONS[r.action]} ${r.ok ? "✅" : "❌"}`;
+        if (!r.ok && !firstWrong) firstWrong = r;
+        await sleep(700);
+      }
+      busy = false;
+      testBtn.disabled = false;
+      newBtn.disabled = false;
+      if (result.ok) {
+        say(line, "Ding dong, beep beep, pitter patter: Botty handled every event! 🎉");
+        solved({ events: order.length });
+      } else {
+        say(line, `Oops! When ${L.EVENTS[firstWrong.event].text}, Botty tried to ${L.ACTIONS[firstWrong.action]}. Fix that one and test again.`);
+      }
+    }
+
+    testBtn.addEventListener("click", test);
+    newBtn.addEventListener("click", () => {
+      if (busy) return;
+      puzzle = L.makeEventPuzzle(rand);
+      build();
+    });
+
+    const card = el(
+      "div",
+      { className: "widget var-card event-card" },
+      el("h3", { textContent: "Botty's busy house 🏠" }),
+      el("p", { className: "hint", textContent: "Match each event to what Botty should do." }),
+      rules,
+      show,
+      el("div", { className: "row-buttons" }, testBtn, newBtn),
+      line
+    );
+    build();
+    return card;
+  }
+
   /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
 
   function ruleGame(kind, opts) {
@@ -503,5 +579,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

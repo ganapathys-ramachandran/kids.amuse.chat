@@ -17,7 +17,8 @@
   "ifElseIf",
   "bugHunt",
   "memoryBox",
-  "magicWords"
+  "magicWords",
+  "eventGame"
  ],
  "characters": {
   "idly": {
@@ -102,7 +103,8 @@
    "secret4": 0.5,
    "secret5": 0.5,
    "secret6": 0.5,
-   "secret7": 0.5
+   "secret7": 0.5,
+   "secret8": 0.5
   }
  },
  "chapters": [
@@ -395,6 +397,47 @@
     "c7q3Yes",
     "c7q3No"
    ]
+  },
+  {
+   "n": 8,
+   "title": "Botty's busy house",
+   "hub": "code8",
+   "ends": [
+    "c8q3Yes",
+    "c8q3No"
+   ],
+   "solved": [
+    "c8house"
+   ],
+   "secrets": [
+    "c8secret"
+   ],
+   "words": [
+    "event",
+    "handler",
+    "trigger"
+   ],
+   "scenes": [
+    "code8",
+    "c8event",
+    "c8handler",
+    "c8handlerQ",
+    "c8handlerQYes",
+    "c8handlerQNo",
+    "c8house",
+    "c8secret",
+    "c8games",
+    "c8end",
+    "c8q1",
+    "c8q1Yes",
+    "c8q1No",
+    "c8q2",
+    "c8q2Yes",
+    "c8q2No",
+    "c8q3",
+    "c8q3Yes",
+    "c8q3No"
+   ]
   }
  ],
  "scenes": {
@@ -429,6 +472,29 @@
    ],
    "replies": [
     {
+     "label": "Chapters 1 to 4",
+     "to": "menuA"
+    },
+    {
+     "label": "Chapters 5 to 8",
+     "to": "menuB"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuA": {
+   "say": [
+    "Chapters 1 to 4: Botty learns the basics. 🤖"
+   ],
+   "replies": [
+    {
      "label": "Chapter 1 · Botty wakes up",
      "to": "code1"
     },
@@ -445,6 +511,17 @@
      "to": "code4"
     },
     {
+     "label": "Chapters 5 to 8",
+     "to": "menuB"
+    }
+   ]
+  },
+  "menuB": {
+   "say": [
+    "Chapters 5 to 8: Botty gets clever. 🧠"
+   ],
+   "replies": [
+    {
      "label": "Chapter 5 · The bug hunt",
      "to": "code5"
     },
@@ -455,6 +532,14 @@
     {
      "label": "Chapter 7 · Magic words",
      "to": "code7"
+    },
+    {
+     "label": "Chapter 8 · Busy house",
+     "to": "code8"
+    },
+    {
+     "label": "Chapters 1 to 4",
+     "to": "menuA"
     }
    ]
   },
@@ -493,7 +578,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables, functions) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
+    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables, functions, events) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -647,7 +732,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 7 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 8 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -1004,7 +1089,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 7 found! Remember that X…*"
+    "🔍 *Secret 2 of 8 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1289,7 +1374,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 7 found!*"
+    "🔍 *Secret 3 of 8 found!*"
    ],
    "replies": [
     {
@@ -1658,7 +1743,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 7 found! More are hiding in Chapters 5 to 7.*"
+    "🔍 *Secret 4 of 8 found! More are hiding in Chapters 5 to 8.*"
    ],
    "replies": [
     {
@@ -1984,7 +2069,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 7 found! More are hiding in Chapters 6 and 7.*"
+    "🔍 *Secret 5 of 8 found! More are hiding in Chapters 6 to 8.*"
    ],
    "replies": [
     {
@@ -2329,7 +2414,7 @@
    "say": [
     "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
     "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
-    "🔍 *Secret 6 of 7 found! One more is hiding in Chapter 7.*"
+    "🔍 *Secret 6 of 8 found! More are hiding in Chapters 7 and 8.*"
    ],
    "replies": [
     {
@@ -2657,7 +2742,7 @@
    "say": [
     "*Vadai found an old recipe card in Paati's kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
     "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
-    "🔍 *Secret 7 of 7 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 7 of 8 found! One more is hiding in Chapter 8.*"
    ],
    "replies": [
     {
@@ -2697,9 +2782,13 @@
    "who": "dosa",
    "say": [
     "*With its magic words, Botty's dance program fitted on a tiny card.* 🃏 Botty boogied all evening and everyone joined in! 🕺💃",
-    "Then a doorbell rang. Ding dong! 🔔 Botty froze. \"WAIT. HOW DO I KNOW WHEN SOMETHING HAPPENS?\" **The end… for now!**"
+    "Then a doorbell rang. Ding dong! 🔔 Botty froze. \"WAIT. HOW DO I KNOW WHEN SOMETHING HAPPENS?\" *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 8 ▶",
+     "to": "code8"
+    },
     {
      "label": "Chapter 7 quiz",
      "to": "c7q1"
@@ -2814,12 +2903,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ Write the steps once, then reuse them by name. Shorter, tidier, fewer bugs!",
-    "You finished **Chapter 7**! 🏅 Chapter 8 is still being written. ✍️"
+    "You finished **Chapter 7**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 7 start",
-     "to": "code7"
+     "label": "Go to Chapter 8 ▶",
+     "to": "code8"
     },
     {
      "label": "Show me the menu",
@@ -2831,12 +2920,332 @@
    "who": "pongal",
    "say": [
     "Not quite! Functions make programs *shorter*: write the steps once, then reuse them by name.",
-    "You finished **Chapter 7**! 🏅 Chapter 8 is still being written. ✍️"
+    "You finished **Chapter 7**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 7 start",
-     "to": "code7"
+     "label": "Go to Chapter 8 ▶",
+     "to": "code8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code8": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 8: Botty's busy house**",
+    "*Ding dong! The doorbell rang during the {party}, and Botty froze in the middle of the kitchen.* 🔔🤖",
+    "\"MY PROGRAM SAYS: MAKE DOSAS. IT DOES NOT SAY WHAT TO DO WHEN A BELL RINGS!\" Poor Botty. 😵"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c8event"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8event": {
+   "who": "idly",
+   "say": [
+    "Idly here! A thing that happens is called an **event**: a bell ringing, a button being tapped, an alarm beeping. 🔔",
+    "A program can wait for events and spring into action when one happens, like a sprinter waiting for the whistle! 🏃"
+   ],
+   "replies": [
+    {
+     "label": "How does Botty react?",
+     "to": "c8handler"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8handler": {
+   "who": "pongal",
+   "say": [
+    "The steps that run when an event happens are called a **handler**. They're written like this: *when the doorbell rings, open the door.* 🚪",
+    "The event is the **trigger**. It sets the handler off, like pressing a light switch turns on the light. 💡"
+   ],
+   "replies": [
+    {
+     "label": "Try it",
+     "to": "c8handlerQ"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8handlerQ": {
+   "who": "pongal",
+   "say": [
+    "*When the alarm beeps, wake up.* Which part is the **trigger**? ⏰"
+   ],
+   "replies": [
+    {
+     "label": "The alarm beeps",
+     "to": "c8handlerQYes"
+    },
+    {
+     "label": "Wake up",
+     "to": "c8handlerQNo"
+    }
+   ]
+  },
+  "c8handlerQYes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The alarm beeping is the event that triggers the handler: wake up!"
+   ],
+   "replies": [
+    {
+     "label": "Botty's busy house ▶",
+     "to": "c8house"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8handlerQNo": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Waking up is the handler. The alarm beeping is the trigger that sets it off. ⏰"
+   ],
+   "replies": [
+    {
+     "label": "Botty's busy house ▶",
+     "to": "c8house"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8house": {
+   "who": "dosa",
+   "say": [
+    "Uh-oh. Someone mixed up Botty's handlers! 🙃 Tap each one to change it, then press **Test** to see if Botty copes when the events happen.",
+    {
+     "widget": "eventGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c8games"
+    },
+    {
+     "label": "🎹 What's that tune?",
+     "to": "c8secret",
+     "when": "secret8"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8secret": {
+   "who": "vada",
+   "say": [
+    "*Vadai pressed a key on the Amuse music keyboard, and it played a note.* 🎹🕵️",
+    "Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂",
+    "🔍 *Secret 8 of 8 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c8games"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8games": {
+   "who": "poori",
+   "say": [
+    "Poori here! You trigger events all day long. 🎮",
+    {
+     "list": [
+      "🕹️ *When you press jump*, the character jumps.",
+      "📱 *When you tap the screen*, the app opens a page.",
+      "🚦 *When the button is pressed*, the crossing light turns green."
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c8end"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    }
+   ]
+  },
+  "c8end": {
+   "who": "dosa",
+   "say": [
+    "*Now Botty knew what to do whenever anything happened.* Ding dong? Open the door! Beep beep? Wake up! 🎉",
+    "But then {friend} brought out a giant jumble of {obstacles} and laughed: \"Botty, can you sort these from smallest to biggest, *fast*?\" 🤯 **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q1": {
+   "who": "pongal",
+   "say": [
+    "Chapter 8 quiz! 🥣 Question 1 of 3: something that happens, like a bell ringing or a button tap, is an…"
+   ],
+   "replies": [
+    {
+     "label": "Event 🔔",
+     "to": "c8q1Yes"
+    },
+    {
+     "label": "Elephant 🐘",
+     "to": "c8q1No"
+    }
+   ]
+  },
+  "c8q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Programs can wait for events and react to them."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c8q2"
+    }
+   ]
+  },
+  "c8q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 🐘 Elephants are lovely, but a thing that happens is an **event**."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c8q2"
+    }
+   ]
+  },
+  "c8q2": {
+   "who": "pongal",
+   "say": [
+    "Question 2 of 3: *when the phone rings, say hello.* The part that says what to do is the…"
+   ],
+   "replies": [
+    {
+     "label": "Handler",
+     "to": "c8q2Yes"
+    },
+    {
+     "label": "Phone",
+     "to": "c8q2No"
+    }
+   ]
+  },
+  "c8q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Saying hello is the handler. The phone ringing is the trigger."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c8q3"
+    }
+   ]
+  },
+  "c8q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The phone ringing is the trigger. *Say hello* is the **handler**. 👋"
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c8q3"
+    }
+   ]
+  },
+  "c8q3": {
+   "who": "pongal",
+   "say": [
+    "Last one! When does a handler run?"
+   ],
+   "replies": [
+    {
+     "label": "When its event happens",
+     "to": "c8q3Yes"
+    },
+    {
+     "label": "All the time",
+     "to": "c8q3No"
+    }
+   ]
+  },
+  "c8q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It waits patiently until its event happens, then springs into action.",
+    "You finished **Chapter 8**! 🏅 Chapter 9 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! A handler waits, and runs only when its event happens. 🔔",
+    "You finished **Chapter 8**! 🏅 Chapter 9 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
     },
     {
      "label": "Show me the menu",
