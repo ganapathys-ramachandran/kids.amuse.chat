@@ -1,0 +1,21 @@
+---
+title: A Barking Dog Does Not Bite
+emoji: 🐕👴
+summary: Kuraikkira naai kadikkaadhu: a dog that barks does not bite. The children are scared of grumpy old Ponnusamy.
+moral: Loud and gruff does not always mean unkind; get to know people before you judge.
+---
+
+## 🏡😠
+At the end of the street lived old Ponnusamy. When the children's ball landed in his garden, he shouted, "Who threw this? Go away!" The children ran off, scared.
+
+## 😨⚽
+"He is the meanest man in the village," whispered Arun. But one day his ball went over the wall again, and nobody else would go. So Arun knocked on the gate, shaking.
+
+## 👴🥭
+Ponnusamy opened the gate, frowning. Then he held out the ball, and a bag of ripe mangoes from his tree. "I only shout because my flowers break," he grumbled. "Take these. Play over there."
+
+## 🌸🤝
+After that, the children helped Ponnusamy water his flowers, and he taught them the names of every plant. He still grumbled, but his eyes were smiling.
+
+## 👴😊
+"Kuraikkira naai kadikkaadhu," said Thatha. "A barking dog doesn't bite. Some people have loud voices and soft hearts. Knock on the gate and find out."
