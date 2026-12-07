@@ -43,8 +43,11 @@ def page_path(md: Path) -> str:
     return f"{md.parent.name}/{slug}/" + ("" if lang == "en" else f"{lang}/") + "index.html"
 
 
-PAGES = {"index.html": "/stories"} | {page_path(md): "/stories/" + page_path(md).rsplit("/", 1)[0] for md in story_files()}
-LANG = {page_path(md): lang_of(md) for md in story_files()}
+STORY_LANGS = sorted({lang_of(md) for md in story_files()})
+SHELVES = {("index.html" if c == "en" else f"{c}/index.html"): c for c in STORY_LANGS}  # a bookshelf per language
+PAGES = {rel: "/stories" + ("" if c == "en" else f"/{c}") for rel, c in SHELVES.items()} | {
+    page_path(md): "/stories/" + page_path(md).rsplit("/", 1)[0] for md in story_files()}
+LANG = {page_path(md): lang_of(md) for md in story_files()} | SHELVES
 ALLOWED_EXTERNAL = {
     "https://www.ganapathy.xyz", "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
 } | {f"https://{COUNTER_HOST}/count?p={p}" for p in PAGES.values()}
@@ -84,29 +87,49 @@ class StoriesSiteTests(unittest.TestCase):
         self.assertEqual(found, sorted(PAGES))
         self.assertGreaterEqual(len(PAGES), 11, "the index and at least five stories, in English and Tamil")
 
-    def test_index_lists_every_story_once(self):
-        links = [a["href"] for a in self.pages["index.html"].all("a") if "corner" in a.get("class", "").split()]
-        self.assertEqual(sorted(links), sorted(rel.removesuffix("index.html") for rel in PAGES if LANG.get(rel) == "en"))
-        tamil = [a["href"] for a in self.pages["index.html"].all("a") if a.get("lang") == "ta"]
-        self.assertEqual(sorted(tamil), sorted(rel.removesuffix("index.html") for rel in PAGES if LANG.get(rel) == "ta"))
-        self.assertIn('<h2 id="book-panchatantra">', self.pages["index.html"].html)
+    def test_a_shelf_per_language_lists_its_stories(self):
+        self.assertEqual(set(SHELVES.values()), {"en", "ta"})
+        for rel, code in SHELVES.items():
+            page = self.pages[rel]
+            links = [a["href"] for a in page.all("a") if "corner" in a.get("class", "").split()]
+            prefix = "" if code == "en" else "../"
+            want = sorted(prefix + r.removesuffix("index.html") for r in PAGES if LANG.get(r) == code and r not in SHELVES)
+            self.assertEqual(sorted(links), want, f"{rel}: every {code} story, once")
+            self.assertIn(f'<html lang="{code}">', page.html, rel)
+            self.assertIn('<h3 id="book-panchatantra">', page.html, rel)
+            self.assertIn('<h3 id="book-ramayana">', page.html, rel)
+            # Books sit under their category: Sacred stories first, then Animal fables.
+            self.assertLess(page.html.index('id="cat-sacred"'), page.html.index('id="book-ramayana"'), rel)
+            self.assertLess(page.html.index('id="book-ramayana"'), page.html.index('id="cat-fables"'), rel)
+            self.assertLess(page.html.index('id="cat-fables"'), page.html.index('id="book-panchatantra"'), rel)
+            self.assertIn('<details class="lang-menu">', page.html, f"{rel}: the language menu")
 
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
         for rel, page in self.pages.items():
-            if rel == "index.html":
+            if rel in SHELVES:
                 continue
             html = page.html
+            code = LANG[rel]
             self.assertGreaterEqual(html.count('<article class="page">'), 4, rel)
             self.assertEqual(html.count('<article class="page moral">'), 1, rel)
             self.assertLess(html.rindex('<article class="page">'), html.index('<article class="page moral">'), rel)
             root = "../" * (rel.count("/"))
-            self.assertIn(root, [a.get("href") for a in page.all("a")], f"{rel} links back to all stories")
+            shelf = root if code == "en" else f"{root}{code}/"
+            self.assertIn(shelf, [a.get("href") for a in page.all("a")], f"{rel} links back to the {code} shelf")
             self.assertRegex(html, r'<p class="next-story"><a href="(\.\./)+([a-z-]+/)*">', rel)
-            self.assertIn(f'<html lang="{LANG[rel]}">', html, rel)
-            self.assertIn('<p class="langs">', html, f"{rel}: a link to the other language")
+            self.assertIn(f'<html lang="{code}">', html, rel)
+            self.assertIn('<details class="lang-menu">', html, f"{rel}: a language menu")
+            self.assertIn(f'<span class="on" lang="{code}" aria-current="true">', html, f"{rel}: the current language is marked")
             ui = json.loads(html_lib.unescape(re.search(r'data-ui="([^"]*)"', html).group(1)))
             self.assertEqual(set(ui), {"back", "next"}, rel)
             self.assertNotRegex(html, r"🔊|data-voices|read aloud|Read to me", f"{rel}: no reading aloud")
+
+    def test_language_menus_link_to_real_pages(self):
+        for rel, page in self.pages.items():
+            menu = re.search(r'<details class="lang-menu">.*?</details>', page.html, re.S)
+            for href in re.findall(r'href="([^"]+)"', menu.group(0)):
+                target = ((SITE / rel).parent / href / "index.html").resolve()
+                self.assertTrue(target.is_file(), f"{rel}: menu link {href} goes nowhere")
 
     def test_strict_csp_and_no_inline_code(self):
         for rel, page in self.pages.items():
@@ -191,14 +214,6 @@ class StoriesSiteTests(unittest.TestCase):
 class StoryContentTests(unittest.TestCase):
     """The Markdown itself, and that broken Markdown stops the build."""
 
-    def test_translations_have_the_same_pictures_as_the_english(self):
-        for md in story_files():
-            if lang_of(md) == "en":
-                continue
-            english = md.with_name(md.name.split(".")[0] + ".md")
-            arts = lambda f: re.findall(r"(?m)^## (.+)$", f.read_text(encoding="utf-8"))
-            self.assertEqual(arts(md), arts(english), md.name)
-
     def test_stories_are_kind_short_and_plain(self):
         for md in story_files():
             text = md.read_text(encoding="utf-8")
@@ -211,16 +226,48 @@ class StoryContentTests(unittest.TestCase):
                     for sentence in re.split(r"(?<=[.!?])\s+", " ".join(para.split())):
                         self.assertLessEqual(len(sentence.split()), 30, f"{md.name}: a long sentence is hard to follow aloud: {sentence[:60]}")
 
-    def broken(self, name, text):
-        """Copy the part to a temp repo, add one broken story, and expect engine/build.py to refuse it."""
+    def broken(self, name, text, look=None):
+        """Copy the part to a temp repo, drop in one story file, and run engine/build.py. `look` can read
+        the built pages before the copy is thrown away."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             shutil.copytree(REPO / "engine", tmp / "engine")
             shutil.copytree(REPO / "shared", tmp / "shared")
             shutil.copytree(ROOT, tmp / "stories", ignore=shutil.ignore_patterns("tests", "__pycache__"))
-            (tmp / "stories" / "content" / "stories" / "panchatantra" / name).write_text(text, encoding="utf-8")
+            names = [name] if isinstance(name, str) else name
+            texts = [text] if isinstance(text, str) else text
+            for n, t in zip(names, texts):
+                (tmp / "stories" / "content" / "stories" / "panchatantra" / n).write_text(t, encoding="utf-8")
             proc = subprocess.run([sys.executable, str(tmp / "engine" / "build.py")], capture_output=True, text=True, cwd=tmp)
+            if look and proc.returncode == 0:
+                look(tmp / "stories" / "site")
             return proc.returncode, proc.stderr
+
+    def test_dropping_in_a_story_file_is_enough(self):
+        # A Tamil-only story, and a story in a brand-new language (Hindi) with no words for it yet.
+        pages = "".join(f"## 🌳\nPage {n} of the story.\n\n" for n in range(5))
+        seen = {}
+
+        def look(site):
+            seen["ta_shelf"] = (site / "ta" / "index.html").read_text(encoding="utf-8")
+            seen["hi_story"] = (site / "panchatantra" / "four-friends" / "hi" / "index.html").read_text(encoding="utf-8")
+            seen["hi_shelf"] = (site / "hi" / "index.html").read_text(encoding="utf-8")
+            seen["en_shelf"] = (site / "index.html").read_text(encoding="utf-8")
+            seen["ta_only"] = (site / "panchatantra" / "only-tamil" / "ta" / "index.html").is_file()
+            seen["no_en"] = not (site / "panchatantra" / "only-tamil" / "index.html").exists()
+
+        code, err = self.broken(
+            ["07-only-tamil.ta.md", "08-four-friends.hi.md"],
+            ["---\ntitle: தமிழ் மட்டும்\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + pages,
+             "---\ntitle: चार दोस्त\nemoji: 🐢\nsummary: S\nmoral: M\nlanguage: हिन्दी\n---\n\n" + pages], look)
+        self.assertEqual(code, 0, err)
+        self.assertTrue(seen["ta_only"] and seen["no_en"], "a Tamil-only story gets a Tamil page and no English one")
+        self.assertIn("தமிழ் மட்டும்", seen["ta_shelf"])
+        self.assertNotIn("தமிழ் மட்டும்", seen["en_shelf"])
+        self.assertIn('<html lang="hi">', seen["hi_story"])
+        self.assertIn("◀ Back", seen["hi_story"], "no Hindi words yet: English buttons")
+        self.assertIn("चार दोस्त", seen["hi_shelf"])
+        self.assertIn('lang="hi" hreflang="hi">हिन्दी</a>', seen["en_shelf"], "Hindi appears in the 🌐 menu")
 
     def test_build_refuses_broken_stories(self):
         good_pages = "".join(f"## 🌳\nPage {n} of the story.\n\n" for n in range(4))
@@ -231,9 +278,7 @@ class StoryContentTests(unittest.TestCase):
             "06-html.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n<b>Bold</b> text.\n\n" + good_pages,
             "06-link.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nSee https://example.com now.\n\n" + good_pages,
             "06-empty-page.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n\n" + good_pages,
-            "01-monkey-and-crocodile.xx.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
-            "09-no-english.ta.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
-            "01-monkey-and-crocodile.ta.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
+            "06-bad.code9.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
             "bad name.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
         }
         for name, text in cases.items():

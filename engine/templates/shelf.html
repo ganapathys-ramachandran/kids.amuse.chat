@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='58' rx='44' ry='30' fill='%23fff7e6' stroke='%23e0a43a' stroke-width='6'/%3E%3Ccircle cx='36' cy='54' r='5' fill='%23333'/%3E%3Ccircle cx='64' cy='54' r='5' fill='%23333'/%3E%3C/svg%3E">
+  <meta name="author" content="Ganapathy Subramanian Ramachandran">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="stylesheet" href="{{root}}styles.css">
+  <script src="{{root}}js/shared/visits.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="{{root}}../"><span class="logo" aria-hidden="true">📖</span> <span>Amuse <small>stories to read</small></span></a>
+      <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a>
+    </div>
+  </header>
+
+  <main class="wrap games" id="main">
+{{langs}}
+    <h1>{{heading}}</h1>
+    <p class="lead">{{lead}}</p>
+{{shelves}}
+    <p class="back"><a href="{{root}}../">{{backHome}}</a></p>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
+    <p>For grown-ups: free, no ads, no sign-up. Nothing about your child is stored or sent. We only count visits.</p>
+    <p class="copyright">© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>. Code: <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Stories: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, so you're welcome to reuse them, with credit and a link back. Want to make it better? <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat" target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>. Everyone who helps is thanked in <a href="https://github.com/ganapathys-ramachandran/kids.amuse.chat/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">CONTRIBUTORS</a>.</p>
+  </footer>
+
+  <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the
+       visitor is put in the URL, and no referrer is sent. Only a total is kept. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p={{count}}" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>

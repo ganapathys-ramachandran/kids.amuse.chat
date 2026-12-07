@@ -8,7 +8,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   (`book.md`: title, emoji, order, blurb) and one file per story, `NN-story-name.md` (front matter: title,
   emoji, summary, moral). Each `## ` heading starts a page; the heading is that page's picture (emoji only).
 - `python3 engine/build.py` (repo root) writes `site/<book>/<story>/index.html` (from
-  `engine/templates/story.html`) and the story cards in `site/index.html` between the `stories` markers.
+  `engine/templates/story.html`) and a bookshelf per language (see Languages).
   The whole story is in the HTML, so it reads fine without JavaScript (and every story has its own link and counter).
 - `site/js/reader.js` turns that into a picture book: one page at a time (◀ ▶, swipe, arrow keys). The moral
   is the last page.
@@ -17,17 +17,29 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the
   speech engine and show no listen buttons. If narration comes back, it should be recorded human audio.
 
-## Languages (user, 2026-12-06: "tamil, english, for other languages ppl can write a github MR")
-- English is the original (`NN-story.md`); a translation is `NN-story.<code>.md` with the same pages
-  (tested: same pictures), plus `book.<code>.md`. UI words: `content/stories/languages.md` (one column per
-  language). Pages: `/stories/<book>/<story>/<code>/` (counter path the same), `<html lang>` set, 🌐 links
-  between languages, and the index shows "தமிழில் படிக்க" links.
-- Tamil retellings were written by Claude: ask a fluent reader to check them. How to add a language:
-  CONTRIBUTING.md.
+## Languages (user, 2026-12-07: "a language drop down… each language its own MD file… users add stories by dropping a MD file")
+- Every story file stands alone: `NN-story.md` (English) or `NN-story.<code>.md`. Any mix of languages per
+  story, no English original required, translations may differ in pages. A new language needs nothing else:
+  English UI words until `languages.md` gets a column; menu name from front matter `language:` (else the code).
+- Pages: a bookshelf per language (`engine/templates/shelf.html`): `/stories/` (English) and `/stories/<code>/`,
+  listing that language's stories; story pages `<book>/<story>/` and `<book>/<story>/<code>/`. "All stories" and
+  "Next story" stay in the same language.
+- 🌐 menu on every shelf and story page: a `<details>` dropdown (no JS, nothing to type; `<select>` is banned by
+  the privacy tests). Tests: every menu link is a real page; a drop-in test adds a Tamil-only and a Hindi story.
+- Tamil retellings were written by Claude: ask a fluent reader to check them. How to add stories: CONTRIBUTING.md.
 
 ## Privacy (tested)
 - No storage, no inputs. One counter pixel per page (`/stories`, `/stories/<book>/<story>`) and the shared
   visit total (`js/shared/visits.js`).
+
+## Categories and books (user, 2026-12-07: Itihasas and Thiruvilaiyadal "categorized as religious or spiritual";
+   user chose the name "Sacred stories" and "Ramayana first")
+- `content/stories/categories.md`: key, emoji, name per language (🕉️ sacred "Sacred stories", 🦁 fables). Each
+  book.md has `category:`; shelves show category headings (h2) with books (h3) under them, in table order.
+- 🕉️ Ramayana (`ramayana/`, 8 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
+  words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Hanuman's leap,
+  the bridge (squirrel), coming home (lamps). Planned: Mahabharata episodes, then Thiruvilaiyadal (64 sacred
+  plays of Lord Shiva in Madurai). Ask a fluent, devout reader to check tone and accuracy.
 
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise

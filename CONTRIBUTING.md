@@ -25,18 +25,21 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 
 ## Add a story, or a whole language
 
-Stories are plain Markdown in `stories/content/stories/<book>/`. English is the original; Tamil sits next
-to it (`01-monkey-and-crocodile.ta.md`). To bring the stories to **your language** (Hindi, Telugu,
-Kannada, Malayalam, Bengali, …), one pull request is enough:
+Every story is one Markdown file in `stories/content/stories/<book>/`. Drop a file in and it appears:
 
-1. In `stories/content/stories/languages.md`, add a column with your language code (like `hi`) and
-   translate each row (the buttons and little phrases on a story page).
-2. Add `book.<code>.md` (the book's title and blurb) and one `NN-story.<code>.md` per story you translate:
-   the same pages (the `## 🌳🐒` picture lines) as the English story, in your own words.
-3. Run `python3 engine/build.py`, then the stories tests (below). Your pages appear at
-   `/stories/<book>/<story>/<code>/`, with a link to switch languages.
-
-Please keep stories gentle and sentences short.
+- `06-four-friends.md` is an English story; `06-four-friends.ta.md` is Tamil; `06-four-friends.hi.md` is Hindi,
+  and so on (any language code). The number sets the order; the name after it is the story's address.
+- A story can be in any mix of languages: Tamil only is fine, and translations don't need the same pages.
+- Inside: front matter (`title`, `emoji`, `summary`, `moral`), then one `## 🌳🐒` line per page (the page's
+  picture, emoji only) with a few short sentences under it. Retell old stories in your own words.
+- A **new language** works straight away: it gets its own bookshelf and a place in the 🌐 menu. Until someone
+  adds a column for it to `stories/content/stories/languages.md`, its buttons use English words; add
+  `language: हिन्दी` to the front matter so the menu shows its name. Optional `book.<code>.md` gives the
+  book's title and blurb in that language.
+- A **new book** is a folder with a `book.md` (title, emoji, order, blurb, and `category:` from
+  `stories/content/stories/categories.md`, like `sacred` or `fables`). Sacred stories are told with care:
+  gently, respectfully, and true to the tradition (please say which telling you followed).
+- Run `python3 engine/build.py`, then the stories tests (below). Please keep stories gentle and sentences short.
 
 ## The rules this site keeps (please keep them too)
 
