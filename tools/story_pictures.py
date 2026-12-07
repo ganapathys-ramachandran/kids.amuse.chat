@@ -155,6 +155,9 @@ def prompt_for(s: dict) -> str:
     first = re.sub(r"[\"“][^\"”]*[\"”]", " ", s["first"])
     scene = re.sub(r"[\"“”‘’]", "", f"{s['summary']} The scene: {first}")
     scene = " ".join(scene.split())
+    # Leftover speech tags ("he said,") still invite lettering, so drop every sentence that talks.
+    talk = re.compile(r"\b(said|says|asked|cried|shouted|whispered|told|replied|laughed|beeped|sang)\b", re.I)
+    scene = " ".join(s for s in re.split(r"(?<=[.!?])\s+", scene) if not talk.search(s))
     looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}", scene)))
     return f"{STYLE} {guide} {looks} {ONLY_NAMED} {scene} {NO_TEXT}"
 
