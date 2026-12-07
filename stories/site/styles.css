@@ -16,6 +16,8 @@
   --idly-edge: #e0a43a;
   --kofi: #ff5e5b;
   --max: 44rem;
+  --potd-bg: #fff4e0;
+  --potd-edge: #f08c00;
   color-scheme: light dark;
 }
 
@@ -33,6 +35,8 @@
     --bad: #ff8787;
     --rule: #3d362e;
     --idly: #f6efe2;
+    --potd-bg: #33281c;
+    --potd-edge: #e8590c;
   }
 }
 
@@ -119,6 +123,22 @@ a.corner:hover { border-color: var(--accent); }
 .category { font-size: 1.45rem; margin: 1.6rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--rule); }
 .shelf h3 { font-size: 1.2rem; margin: 0 0 0.3rem; }
 .shelf-blurb { color: var(--muted); margin: 0 0 0.8rem; }
+
+/* 📅 Of the day: one card shows (the first without JavaScript; of-the-day.js picks today's). */
+.potd { margin: 1rem 0 1.4rem; }
+.potd h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+.potd-list { list-style: none; margin: 0; padding: 0; }
+.potd-list > li { display: none; }
+.potd-list > li.today { display: block; }
+.potd-card {
+  display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem; border-radius: 18px;
+  background: var(--potd-bg); border: 2px solid var(--potd-edge); color: var(--fg); text-decoration: none;
+}
+a.potd-card:hover { border-color: var(--accent); }
+.potd-emoji { font-size: 2.2rem; line-height: 1; }
+.potd-name { font-size: 1.35rem; font-weight: 800; }
+.potd-desc { color: var(--muted); }
+.potd-go { font-weight: 700; color: var(--accent); }
 
 /* A story: without JavaScript every page shows in order; reader.js shows one page at a time. */
 .story h1 { margin-bottom: 0.4rem; }

@@ -104,6 +104,25 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertLess(page.html.index('id="cat-fables"'), page.html.index('id="book-panchatantra"'), rel)
             self.assertIn('<details class="lang-menu">', page.html, f"{rel}: the language menu")
 
+    def test_proverb_of_the_day_lists_every_proverb_with_one_showing(self):
+        # User, 2026-12-07: "proverb of the day through Thenkachi Ko. Swaminathan stories" (our own stories in
+        # his spirit, credited). Every proverb is in the card list; the first shows without JavaScript.
+        for rel, code in SHELVES.items():
+            page = self.pages[rel]
+            self.assertIn('<section class="potd" id="potd"', page.html, rel)
+            self.assertLess(page.html.index('id="potd"'), page.html.index('class="category"'), f"{rel}: the card comes first")
+            links = re.findall(r'<li(?: class="today")?><a class="potd-card" href="([^"]+)"', page.html)
+            prefix = "" if code == "en" else "../"
+            want = sorted(prefix + r.removesuffix("index.html") for r in PAGES
+                          if LANG.get(r) == code and r.startswith("proverbs/"))
+            self.assertEqual(sorted(links), want, f"{rel}: every {code} proverb, once")
+            self.assertGreaterEqual(len(links), 7, f"{rel}: at least a week of proverbs")
+            self.assertEqual(page.html.count('<li class="today">'), 1, rel)
+            self.assertIn('js/of-the-day.js" defer></script>', page.html, rel)
+        for rel in PAGES:
+            if rel.startswith("proverbs/"):
+                self.assertIn("Thenkachi" if LANG.get(rel) == "en" else "தென்கச்சி", self.pages[rel].html, f"{rel}: credits him")
+
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
         for rel, page in self.pages.items():
             if rel in SHELVES:
@@ -207,7 +226,7 @@ class StoriesSiteTests(unittest.TestCase):
                   "eval", "Function", "innerHTML", "outerHTML", "insertAdjacentHTML", "write", "import", "Worker",
                   "getUserMedia", "mediaDevices", "MediaRecorder", "Audio", "open"]
         files = sorted((SITE / "js").rglob("*.js"))
-        self.assertEqual([f.relative_to(SITE).as_posix() for f in files], ["js/reader.js", "js/shared/visits.js"])
+        self.assertEqual([f.relative_to(SITE).as_posix() for f in files], ["js/of-the-day.js", "js/reader.js", "js/shared/visits.js"])
         for f in files:
             code = js_code_only(f.read_text(encoding="utf-8"))
             for b in banned:
