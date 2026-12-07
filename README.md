@@ -10,7 +10,7 @@ Live: https://kids.amuse.chat
 | [**Study**](https://kids.amuse.chat/study/) (`study/`) | Story lessons told as tap-only chats: how AI works with Idly, and coding with Dosai and Botty the robot. |
 | [**Games**](https://kids.amuse.chat/games/) (`games/`) | 15 little games in four groups: puzzles, words and letters, arcade, and make and explore. |
 | [**Art**](https://kids.amuse.chat/art/) (`art/`) | A draw pad with mirror and kaleidoscope magic and stickers, and colouring pages with a new mandala every time. |
-| [**Stories**](https://kids.amuse.chat/stories/) (`stories/`) | Read or listen, in English and Tamil: Panchatantra tales retold in our own words, read aloud by the device's own voice. More languages welcome by pull request. |
+| [**Stories**](https://kids.amuse.chat/stories/) (`stories/`) | Picture-book stories in English and Tamil: Panchatantra tales retold in our own words. More languages welcome by pull request. |
 | [**Music**](https://kids.amuse.chat/music/) (`music/`) | A little instrument: piano and synth keys, drums, sound knobs and a loop recorder. |
 | **Stories** (coming soon) | Listen-along stories, including Hindu mythology and other tales. |
 

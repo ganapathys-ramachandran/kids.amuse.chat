@@ -129,17 +129,19 @@ a.corner:hover { border-color: var(--accent); }
 .page.moral h2 { margin: 0 0 0.4rem; }
 .reading .book { display: block; }
 .reading .page { min-height: 20rem; }
-.said { background: #ffec99; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0.4rem 0 0.8rem; }
 .page-count { font-weight: 800; min-width: 4.5rem; text-align: center; }
 .reader-bar .btn { min-height: 3rem; }
-.voice-note { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
-.voice-tip { text-align: center; color: var(--muted); font-size: 0.8rem; margin: 0 auto 0.6rem; max-width: 26rem; }
 .next-story { font-weight: 700; font-size: 1.1rem; }
 
 /* Languages */
-.langs { margin: -0.2rem 0 0.6rem; font-weight: 700; }
+.langs { margin: 1rem 0 0.2rem; font-weight: 700; }
 .langs a { margin-left: 0.4rem; }
 .corner-lang { display: block; margin: 0.4rem 0 0 0.2rem; font-weight: 700; }
 .also { font-weight: 600; color: var(--muted); }
 :lang(ta) .page p { font-size: 1.12rem; line-height: 1.8; }
+
+/* Emoji next to a word ("🧹 Clear", "Steer with ⬅️ ➡️"): this rounded font's space is very thin, so spaces get a
+   little more room everywhere, and a bit more in buttons. */
+body { word-spacing: 0.06em; }
+.btn { word-spacing: 0.14em; }

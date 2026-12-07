@@ -103,11 +103,10 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertIn(root, [a.get("href") for a in page.all("a")], f"{rel} links back to all stories")
             self.assertRegex(html, r'<p class="next-story"><a href="(\.\./)+([a-z-]+/)*">', rel)
             self.assertIn(f'<html lang="{LANG[rel]}">', html, rel)
-            private = {"en": "device's own voice: nothing is sent anywhere", "ta": "சாதனத்தின் சொந்தக் குரலில்"}[LANG[rel]]
-            self.assertIn(private, html, rel)
             self.assertIn('<p class="langs">', html, f"{rel}: a link to the other language")
             ui = json.loads(html_lib.unescape(re.search(r'data-ui="([^"]*)"', html).group(1)))
-            self.assertEqual(set(ui), {"back", "next", "read", "pause", "slower", "normal", "theEnd", "noVoice", "tip"}, rel)
+            self.assertEqual(set(ui), {"back", "next"}, rel)
+            self.assertNotRegex(html, r"🔊|data-voices|read aloud|Read to me", f"{rel}: no reading aloud")
 
     def test_strict_csp_and_no_inline_code(self):
         for rel, page in self.pages.items():
@@ -172,12 +171,10 @@ class StoriesSiteTests(unittest.TestCase):
                 self.assertIsNone(re.search(rf"\b{b}\b", code), f"{b} used in {f.name}")
             self.assertNotRegex(code, r"\.(src|href|action)\s*=", f.name)
 
-    def test_reading_aloud_uses_only_on_device_voices(self):
-        code = (SITE / "js" / "reader.js").read_text(encoding="utf-8")
-        self.assertIn("v.localService", code, "cloud voices would send the story text to a server")
-        no_comments = re.sub(r"(?m)^\s*//.*$", "", code)
-        self.assertEqual(len(re.findall(r"\bspeechSynthesis\b", no_comments)), 1, "speech is set up in one place")
-        self.assertIn("u.voice = voice;", code, "always speak with the chosen on-device voice")
+    def test_no_reading_aloud(self):
+        # The user removed reading aloud (2026-12-07): the story pages never use the speech engine.
+        for f in (SITE / "js").rglob("*.js"):
+            self.assertNotRegex(f.read_text(encoding="utf-8"), r"speechSynthesis|SpeechSynthesisUtterance", f.name)
 
     def test_author_license_and_copyright(self):
         for rel, page in self.pages.items():
@@ -234,7 +231,6 @@ class StoryContentTests(unittest.TestCase):
             "06-html.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n<b>Bold</b> text.\n\n" + good_pages,
             "06-link.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nSee https://example.com now.\n\n" + good_pages,
             "06-empty-page.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n\n" + good_pages,
-            "06-bad-voices.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nvoices: lion=roaring\nmoral: M\n---\n\n" + good_pages,
             "01-monkey-and-crocodile.xx.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
             "09-no-english.ta.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,
             "01-monkey-and-crocodile.ta.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + good_pages,

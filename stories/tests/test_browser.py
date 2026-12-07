@@ -112,15 +112,12 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(status, "pass", f"harness did not finish (status {status})\n{report}")
         self.assertGreaterEqual(len(results), minimum)
 
-    def test_story_with_a_voice(self):
-        self.check('[{"name": "Cloud", "lang": "en-US", "localService": false}, {"name": "Local", "lang": "en-GB", "localService": true}]', 6)
+    def test_english_story(self):
+        # A voice is offered by the fake engine, to prove the page never uses it.
+        self.check('[{"name": "Local", "lang": "en-IN", "localService": true}]', 4)
 
-    def test_tamil_story_with_a_tamil_voice(self):
-        self.check('[{"name": "Local", "lang": "en-IN", "localService": true}, {"name": "Vani", "lang": "ta-IN", "localService": true}]', 5, TAMIL)
-
-    def test_story_without_an_on_device_voice(self):
-        self.check('[{"name": "Cloud", "lang": "en-US", "localService": false}]', 3)
-
+    def test_tamil_story(self):
+        self.check('[{"name": "Vani", "lang": "ta-IN", "localService": true}]', 4, TAMIL)
 
 if __name__ == "__main__":
     unittest.main()
