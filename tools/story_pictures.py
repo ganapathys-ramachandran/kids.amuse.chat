@@ -84,7 +84,10 @@ BOOK_GUIDE = {
         "Everyday life in a small Tamil village: a grandfather on the front porch (thinnai), his grandchildren Meena "
         "(a girl of about ten) and Arun (her little brother), their grandmother, fields, a temple and a pond, drawn warmly."
     ),
-    "panchatantra": "Talking animals of an Indian forest and village, drawn kindly with expressive faces.",
+    "panchatantra": (
+        "Only the animals of the story in an Indian forest, drawn kindly with expressive faces: no people at all. "
+        "Each animal looks like its real self (a crow is a whole crow, a tortoise is a whole tortoise), never part child."
+    ),
     "ramayana": (
         "A scene from the Ramayana, drawn respectfully and devotionally in a traditional Indian style: "
         "Lord Rama as a gentle blue-skinned prince with a bow, Sita graceful in a sari, Lakshmana beside Rama, "

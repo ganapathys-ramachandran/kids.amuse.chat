@@ -234,6 +234,38 @@
     eq($$("button", w).filter((b) => /^×/.test(b.textContent)).length, 0, "no loop buttons in Chapter 2");
   });
 
+  test("bug hunt: Botty's program has one wrong step; turning it fixes the run", async () => {
+    await goTo("c5hunt");
+    const w = lastWidget();
+    assert(w.classList.contains("robot"), "the bug hunt is a robot card");
+    const p = w.puzzle;
+    const steps = () => $$(".robot-program button", w);
+    const read = () => steps().map((b) => ({ dir: /Step \d+: (\w+)\./.exec(b.getAttribute("aria-label"))[1], times: 1 }));
+    eq($$("button", w).filter((b) => /^Add step/.test(b.getAttribute("aria-label") || "")).length, 0, "no arrow buttons: the program is already written");
+    const start = read();
+    assert(start.length >= 5, "a full program");
+    assert(L.run(p, start).outcome !== "goal", "it starts with a bug");
+    click(w, "▶ Run");
+    await waitFor(() => !button(w, "▶ Run").disabled && /Bonk|Whoa|too early/.test($(".bot-line", w).textContent), "the buggy run");
+    // Find the step that, turned 1-3 times, gets Botty home, then tap it that many times.
+    let fix = null;
+    for (let i = 0; i < start.length && !fix; i++) {
+      let prog = start;
+      for (let k = 1; k <= 3; k++) {
+        prog = L.turnStep(prog, i);
+        if (L.run(p, prog).outcome === "goal") { fix = { i, k }; break; }
+      }
+    }
+    assert(fix, "one turned step fixes it");
+    for (let k = 0; k < fix.k; k++) steps()[fix.i].click();
+    click(w, "▶ Run");
+    await waitFor(() => !button(w, "▶ Run").disabled && /squashed/.test($(".bot-line", w).textContent), "the fixed run");
+    assert($(".bot-line", w).textContent.includes(`Botty reached ${story.vars.friend}`), $(".bot-line", w).textContent);
+    eq(robotAt(w), idx(p, p.goal), "Botty on the goal");
+    click(w, "🔀 New bug");
+    assert(L.run(w.puzzle, read()).outcome !== "goal", "a new bug to hunt");
+  });
+
   test("robot: running nothing asks for instructions", async () => {
     await goTo("c2robot");
     const w = lastWidget();

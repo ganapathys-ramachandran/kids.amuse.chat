@@ -14,7 +14,8 @@
   "robotLoop",
   "robotSecret",
   "ifElse",
-  "ifElseIf"
+  "ifElseIf",
+  "bugHunt"
  ],
  "characters": {
   "idly": {
@@ -96,7 +97,8 @@
    "secret1": 0.5,
    "secret2": 0.5,
    "secret3": 0.5,
-   "secret4": 0.5
+   "secret4": 0.5,
+   "secret5": 0.5
   }
  },
  "chapters": [
@@ -265,6 +267,48 @@
     "c4q3Yes",
     "c4q3No"
    ]
+  },
+  {
+   "n": 5,
+   "title": "The bug hunt",
+   "hub": "code5",
+   "ends": [
+    "c5q3Yes",
+    "c5q3No"
+   ],
+   "solved": [
+    "c5hunt"
+   ],
+   "secrets": [
+    "c5secret"
+   ],
+   "words": [
+    "error",
+    "testing",
+    "rubber duck"
+   ],
+   "scenes": [
+    "code5",
+    "c5moth",
+    "c5error",
+    "c5errorQ",
+    "c5errorQYes",
+    "c5errorQNo",
+    "c5hunt",
+    "c5secret",
+    "c5duck",
+    "c5testing",
+    "c5fixed",
+    "c5q1",
+    "c5q1Yes",
+    "c5q1No",
+    "c5q2",
+    "c5q2Yes",
+    "c5q2No",
+    "c5q3",
+    "c5q3Yes",
+    "c5q3No"
+   ]
   }
  ],
  "scenes": {
@@ -315,6 +359,10 @@
      "to": "code4"
     },
     {
+     "label": "Chapter 5 · The bug hunt",
+     "to": "code5"
+    },
+    {
      "label": "Meet the gang",
      "to": "friends"
     },
@@ -359,7 +407,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches the ideas behind coding (instructions, sequences, loops, if/else) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
+    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -513,7 +561,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 4 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 5 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -870,7 +918,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 4 found! Remember that X…*"
+    "🔍 *Secret 2 of 5 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1155,7 +1203,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 4 found!*"
+    "🔍 *Secret 3 of 5 found!*"
    ],
    "replies": [
     {
@@ -1524,7 +1572,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 4 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 4 of 5 found! One more is hiding in Chapter 5.*"
    ],
    "replies": [
     {
@@ -1566,9 +1614,13 @@
    "say": [
     "*Thanks to your rule, Botty brought exactly the right thing, every single time.* 🧺 Rain? ☂️ Sun? 🕶️",
     "The picnic was perfect, and {friend} gave Botty a shiny gold star. ⭐",
-    "*But that night, Botty's screen flickered: BEEP… ERR… Something inside Botty had a bug!* 🐛 **The end… for now!**"
+    "*But that night, Botty's screen flickered: BEEP… ERR… Something inside Botty had a bug!* 🐛 *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 5 ▶",
+     "to": "code5"
+    },
     {
      "label": "Chapter 4 quiz",
      "to": "c4q1"
@@ -1683,12 +1735,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ If it's *not* true, else takes over.",
-    "You finished **Chapter 4**! 🏅 Chapter 5 is still being written. ✍️"
+    "You finished **Chapter 4**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 4 start",
-     "to": "code4"
+     "label": "Go to Chapter 5 ▶",
+     "to": "code5"
     },
     {
      "label": "Show me the menu",
@@ -1700,12 +1752,353 @@
    "who": "pongal",
    "say": [
     "Not quite! When it's true, the **if** part runs. Else is for when it's false.",
-    "You finished **Chapter 4**! 🏅 Chapter 5 is still being written. ✍️"
+    "You finished **Chapter 4**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 4 start",
-     "to": "code4"
+     "label": "Go to Chapter 5 ▶",
+     "to": "code5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code5": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 5: The bug hunt**",
+    "*The morning after the picnic, Botty rolled into the kitchen… backwards.* 🤖↩️ It said \"GOOD NIGHT\" instead of \"good morning\" and put the {obstacle} on the stove!",
+    "Something inside Botty had a **bug**. Time for a bug hunt! 🐛🔍"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c5moth"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5moth": {
+   "who": "vada",
+   "say": [
+    "Vadai here, with a true story. 🕵️ In 1947, a big computer kept making mistakes. Its team looked inside and found… a real moth stuck in it! 🦋",
+    "They taped the moth in their notebook and wrote \"first actual case of bug being found.\" Coders have called mistakes bugs ever since. 😄"
+   ],
+   "replies": [
+    {
+     "label": "So what is a bug?",
+     "to": "c5error"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5error": {
+   "who": "pongal",
+   "say": [
+    "Today's bugs aren't moths. They're mistakes in the instructions. When a computer can't follow them, it often shows an **error**: a message saying what went wrong. 🚨",
+    "An error is a clue, not a telling-off. It points you to where the bug might be hiding. 🗺️"
+   ],
+   "replies": [
+    {
+     "label": "Spot the bug",
+     "to": "c5errorQ"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5errorQ": {
+   "who": "pongal",
+   "say": [
+    "Botty's recipe: heat the pan, pour the batter, **eat the dosa**, cook till golden. 🥞 **Which step is the bug?**"
+   ],
+   "replies": [
+    {
+     "label": "Heat the pan",
+     "to": "c5errorQNo"
+    },
+    {
+     "label": "Eat the dosa",
+     "to": "c5errorQYes"
+    }
+   ]
+  },
+  "c5errorQYes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Eating it before it's cooked? Yuck! That step is in the wrong place. Finding it is called **debugging**."
+   ],
+   "replies": [
+    {
+     "label": "Help Botty ▶",
+     "to": "c5hunt"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5errorQNo": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Heating the pan is a good first step. 🔥 The bug is eating the dosa before it's cooked!"
+   ],
+   "replies": [
+    {
+     "label": "Help Botty ▶",
+     "to": "c5hunt"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5hunt": {
+   "who": "dosa",
+   "say": [
+    "Botty wrote a program to bring {friend} a snack, but one step points the wrong way. 🐛 Press **Run**, watch where Botty goes wrong, then tap that step to turn it.",
+    {
+     "widget": "bugHunt"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c5duck"
+    },
+    {
+     "label": "🐞 What's on the screen?",
+     "to": "c5secret",
+     "when": "secret5"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5secret": {
+   "who": "vada",
+   "say": [
+    "*A tiny red ladybug landed right on Botty's screen!* 🐞",
+    "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
+    "🔍 *Secret 5 of 5 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c5duck"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5duck": {
+   "who": "poori",
+   "say": [
+    "Poori here! I make lots of bugs, so I have a secret helper: a **rubber duck**! 🦆",
+    "When I'm stuck, I explain my program to the duck, one step at a time. Halfway through I often say \"OH! There's the bug!\" The duck never says a word. 😄",
+    {
+     "who": "vada",
+     "text": "Real coders do this too. It's called rubber duck debugging! 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c5testing"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5testing": {
+   "who": "pongal",
+   "say": [
+    "Fixing one bug is great. But how do you know there aren't more? You try your program lots of ways. That's called **testing**. 🧪",
+    {
+     "list": [
+      "🌧️ Does Botty's rule work on a rainy day? And a sunny one?",
+      "🧭 Does the maze program work from every starting square?",
+      "🥞 Does the recipe work for one dosa, and for ten?"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c5fixed"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    }
+   ]
+  },
+  "c5fixed": {
+   "who": "dosa",
+   "say": [
+    "*With every bug squashed and every test passing, Botty rolled forwards, said \"good morning\", and made the best dosa in Tiffin Town.* 🥞🎉",
+    "{friend} cheered. But then Botty asked something new: \"HOW DO I REMEMBER HOW MANY DOSAS I MADE?\" 🤔 **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q1": {
+   "who": "pongal",
+   "say": [
+    "Chapter 5 quiz! 🥣 Question 1 of 3: a mistake in a program is called a…"
+   ],
+   "replies": [
+    {
+     "label": "Bug 🐛",
+     "to": "c5q1Yes"
+    },
+    {
+     "label": "Bubble 🫧",
+     "to": "c5q1No"
+    }
+   ]
+  },
+  "c5q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And finding and fixing it is called debugging."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c5q2"
+    }
+   ]
+  },
+  "c5q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 🫧 Bubbles are for bath time. A mistake in a program is a **bug**."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c5q2"
+    }
+   ]
+  },
+  "c5q2": {
+   "who": "pongal",
+   "say": [
+    "Question 2 of 3: the computer shows an error message. What is it?"
+   ],
+   "replies": [
+    {
+     "label": "A clue to the bug",
+     "to": "c5q2Yes"
+    },
+    {
+     "label": "A telling-off",
+     "to": "c5q2No"
+    }
+   ]
+  },
+  "c5q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ An error points you to where the bug might be. It's a helpful clue."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c5q3"
+    }
+   ]
+  },
+  "c5q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Computers don't tell you off. 😊 An error is a clue that helps you find the bug."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c5q3"
+    }
+   ]
+  },
+  "c5q3": {
+   "who": "pongal",
+   "say": [
+    "Last one! Poori explains the program to a rubber duck, step by step. Why does that help?"
+   ],
+   "replies": [
+    {
+     "label": "The duck knows coding",
+     "to": "c5q3No"
+    },
+    {
+     "label": "Saying it out loud",
+     "to": "c5q3Yes"
+    }
+   ]
+  },
+  "c5q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Explaining each step slowly helps *you* spot the bug. The duck just listens. 🦆",
+    "You finished **Chapter 5**! 🏅 Chapter 6 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The duck doesn't know anything. 🦆 Saying each step out loud helps *you* notice the bug.",
+    "You finished **Chapter 5**! 🏅 Chapter 6 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
     },
     {
      "label": "Show me the menu",
