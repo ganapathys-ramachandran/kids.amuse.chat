@@ -10,9 +10,9 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 | `home/` | `/` | Home page (no JS), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
-| `games/` | `/games/` | 16 games, each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
+| `games/` | `/games/` | 17 games (2026-12-07: + தமிழ் letter train), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
-| `stories/` | `/stories/` | Stories to read or hear (Panchatantra first; Hindu mythology and others next); read `stories/CLAUDE.md` |
+| `stories/` | `/stories/` | Picture-book stories in English and Tamil (sacred stories, fables, proverbs, Tenali Raman); read `stories/CLAUDE.md` |
 | `art/` | `/art/` | Art studio: draw pad (mirror, kaleidoscope, stickers, save PNG) and colouring pages; read `art/CLAUDE.md` |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |
@@ -34,6 +34,9 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 - `study/tests/every-lesson.test.js` checks every lesson automatically (graph, lengths in every story
   combination, speakers, widgets, questions, secrets, chapter words, counter).
 - Games corner built 2026-12-05 (15 games incl. the arcade batch: Dosai Dash, Tiffin Tumble, Snack Slice, Snakes & Ladders). Stories built 2026-12-06 (user: "audio book sort of thing starting from panchatantra"). Chess added 2026-12-06 (16 games).
+- Autonomous run 2026-12-07 (user: "run in auto mode for next 18 hours and build and push new things"): Thiruvilaiyadal done,
+  📅 Proverb of the day (31), Panchatantra 13, Mahabharata 8, Little Stories of the Gods 7, Tenali Raman 5, Coding
+  chapters 5-10, தமிழ் letter train, 4 colouring pages, 5 songs; story pictures made on the Mac (mflux, see stories/CLAUDE.md).
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
   `test` and `secrets` checks; the owner can still push directly; no force-push or deletion).
 
