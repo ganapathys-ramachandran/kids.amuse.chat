@@ -75,7 +75,7 @@ Botty's turn to count! Read the little program from top to bottom. Each line cha
 
 Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿
 
-🔍 *Secret 6 of 8 found! More are hiding in Chapters 7 and 8.*
+🔍 *Secret 6 of 9 found! More are hiding in Chapters 7 to 9.*
 
 → [What happens next? ▶](#c6games)
 → [Chapter 6 start](#code6)

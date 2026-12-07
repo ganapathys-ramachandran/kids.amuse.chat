@@ -70,7 +70,7 @@ It's twisty and dark, with {obstacles} everywhere. Only a real coder can get Bot
 
 {{widget robotSecret}}
 
-🔍 *Secret 3 of 8 found!*
+🔍 *Secret 3 of 9 found!*
 
 → [What happens next? ▶](#c3party)
 → [Chapter 3 start](#code3)

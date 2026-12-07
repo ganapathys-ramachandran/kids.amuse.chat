@@ -75,7 +75,7 @@ Uh-oh. Someone mixed up Botty's handlers! 🙃 Tap each one to change it, then p
 
 Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂
 
-🔍 *Secret 8 of 8 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 8 of 9 found! One more is hiding in Chapter 9.*
 
 → [What happens next? ▶](#c8games)
 → [Chapter 8 start](#code8)
@@ -95,8 +95,9 @@ Poori here! You trigger events all day long. 🎮
 
 *Now Botty knew what to do whenever anything happened.* Ding dong? Open the door! Beep beep? Wake up! 🎉
 
-But then {friend} brought out a giant jumble of {obstacles} and laughed: "Botty, can you sort these from smallest to biggest, *fast*?" 🤯 **The end… for now!**
+But then {friend} brought out a giant jumble of {obstacles} and laughed: "Botty, can you sort these from smallest to biggest, *fast*?" 🤯 *To be continued…*
 
+→ [Go to Chapter 9 ▶](#code9)
 → [Chapter 8 quiz](#c8q1)
 → [Chapter 8 start](#code8)
 → [Show me the menu](#menu)
@@ -150,16 +151,16 @@ Last one! When does a handler run?
 
 Correct! ✅ It waits patiently until its event happens, then springs into action.
 
-You finished **Chapter 8**! 🏅 Chapter 9 is still being written. ✍️
+You finished **Chapter 8**! 🏅 The story continues…
 
-→ [Chapter 8 start](#code8)
+→ [Go to Chapter 9 ▶](#code9)
 → [Show me the menu](#menu)
 
 ## c8q3No @pongal
 
 Not quite! A handler waits, and runs only when its event happens. 🔔
 
-You finished **Chapter 8**! 🏅 Chapter 9 is still being written. ✍️
+You finished **Chapter 8**! 🏅 The story continues…
 
-→ [Chapter 8 start](#code8)
+→ [Go to Chapter 9 ▶](#code9)
 → [Show me the menu](#menu)

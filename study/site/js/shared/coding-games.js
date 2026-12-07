@@ -492,6 +492,73 @@
     return card;
   }
 
+  /* ---------- Chapter 9: Botty's sorting game (algorithms) ---------- */
+
+  function sortGame(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let boxes = L.makeSortPuzzle(rand);
+    let best = L.inversions(boxes);
+    let swaps = 0;
+
+    const row = el("div", { className: "sort-row", role: "group", "aria-label": "Tiffin boxes" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New jumble" });
+    const sizes = ["", "1rem", "1.35rem", "1.7rem", "2.05rem", "2.4rem"];
+
+    function draw() {
+      const done = L.isSorted(boxes);
+      const parts = [];
+      boxes.forEach((size, i) => {
+        const box = el("span", { className: "sort-box", textContent: "🍱", "aria-label": `Box size ${size}` });
+        box.style.fontSize = sizes[size];
+        parts.push(el("span", { className: "sort-item" }, box, el("small", { textContent: String(size) })));
+        if (i < boxes.length - 1) {
+          const swap = el("button", { type: "button", className: "btn ghost small sort-swap", textContent: "⇄", "aria-label": `Swap boxes ${i + 1} and ${i + 2}`, disabled: done });
+          swap.addEventListener("click", () => {
+            if (L.isSorted(boxes)) return;
+            boxes = L.swapNeighbours(boxes, i);
+            swaps++;
+            draw();
+            if (L.isSorted(boxes)) {
+              say(line, swaps === best
+                ? `Sorted in ${swaps} swaps, the fewest possible! 🏆 You followed an algorithm like a pro.`
+                : `Sorted in ${swaps} swaps! 🎉 Could you do it in ${best}? Only swap boxes that are the wrong way round.`);
+              solved({ swaps, best });
+            } else {
+              line.textContent = `${swaps} swap${swaps === 1 ? "" : "s"} so far. Keep going: smallest on the left!`;
+            }
+          });
+          parts.push(swap);
+        }
+      });
+      row.replaceChildren(...parts);
+      card.boxes = boxes.slice(); // read-only hooks for the browser tests
+      card.best = best;
+    }
+
+    newBtn.addEventListener("click", () => {
+      boxes = L.makeSortPuzzle(rand);
+      best = L.inversions(boxes);
+      swaps = 0;
+      line.textContent = "Tap ⇄ to swap two boxes. Smallest on the left, biggest on the right!";
+      draw();
+    });
+
+    const card = el(
+      "div",
+      { className: "widget var-card sort-card" },
+      el("h3", { textContent: "Botty's tiffin sort 🍱" }),
+      el("p", { className: "hint", textContent: "Swap neighbours until the boxes go from smallest to biggest." }),
+      row,
+      el("div", { className: "row-buttons" }, newBtn),
+      line
+    );
+    line.textContent = "Tap ⇄ to swap two boxes. Smallest on the left, biggest on the right!";
+    draw();
+    return card;
+  }
+
   /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
 
   function ruleGame(kind, opts) {
@@ -579,5 +646,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

@@ -555,5 +555,23 @@ test("busy house: handlers start all wrong, the right ones pass every test order
     }
   }
   assert.equal(L.fireEvents({}, []).ok, false, "no events, no pass");
+});
+
+test("tiffin sort: jumbles need at least 3 swaps, and swapping wrong-way neighbours sorts in the fewest", () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    let boxes = L.makeSortPuzzle(L.seeded(seed));
+    assert.deepEqual(boxes.slice().sort(), [1, 2, 3, 4, 5]);
+    const best = L.inversions(boxes);
+    assert.ok(best >= 3 && !L.isSorted(boxes), `seed ${seed}: a real jumble`);
+    let swaps = 0;
+    while (!L.isSorted(boxes)) {
+      const i = boxes.findIndex((v, k) => k < boxes.length - 1 && v > boxes[k + 1]);
+      boxes = L.swapNeighbours(boxes, i);
+      swaps++;
+    }
+    assert.equal(swaps, best, `seed ${seed}: bubble sort uses exactly the inversions`);
+  }
+  assert.deepEqual(L.swapNeighbours([1, 2], 1), [1, 2], "no right-hand neighbour: unchanged");
+  assert.equal(L.inversions([3, 2, 1]), 3);
   assert.equal(L.moveLabel("nope"), "");
 });
