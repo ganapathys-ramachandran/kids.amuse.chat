@@ -40,7 +40,7 @@ STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
 UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "retold", "pages", "readStory", "aiPicture",
-           "heading", "lead", "shelfTitle", "shelfDescription", "backHome")
+           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
 SHELF_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor")
@@ -591,7 +591,10 @@ def stories_for(part: Path) -> dict[Path, str]:
         ordered = [{"id": sid, "versions": versions} for (nn, sid), versions in sorted(stories.items())]
         if len({s["id"] for s in ordered}) != len(ordered):
             fail(rel(folder), "two stories have the same name")
-        books.append({"id": folder.name, "meta": meta, "stories": ordered})
+        daily = meta["en"].get("daily", "")
+        if daily not in ("", "yes"):
+            fail(where, "daily: is yes (this book gives the 📅 of-the-day card) or left out")
+        books.append({"id": folder.name, "meta": meta, "stories": ordered, "daily": daily == "yes"})
     books.sort(key=lambda b: (int(b["meta"]["en"]["order"]), b["id"]))
     langs = [c for c in names if any(c in s["versions"] for b in books for s in b["stories"])]
     langs.sort(key=lambda c: (columns.index(c) if c in columns else len(columns), c))
@@ -634,7 +637,8 @@ def stories_for(part: Path) -> dict[Path, str]:
                              'width="1536" height="1024" decoding="async">\n')
                 else:  # a placeholder until tools/story_pictures.py makes the picture
                     cover = f'    <div class="cover placeholder book-{book["id"]}" aria-hidden="true"><span>{esc(v["meta"]["emoji"])}</span></div>\n'
-                values = {**site, "cover": cover, "aiNote": (" " + esc(word("aiPicture", code))) if pic.exists() else "", "lang": code, "root": root, "shelf": shelf, "title": esc(v["meta"]["title"]),
+                credit = book_meta.get("credit") or f'{word("retold", code)} {book_meta["title"]}.'  # optional credit: in book.md
+                values = {**site, "credit": esc(credit), "cover": cover, "aiNote": (" " + esc(word("aiPicture", code))) if pic.exists() else "", "lang": code, "root": root, "shelf": shelf, "title": esc(v["meta"]["title"]),
                           "emoji": esc(v["meta"]["emoji"]), "description": esc(v["meta"]["summary"]),
                           "bookTitle": esc(book_meta["title"]), "moral": esc(v["meta"]["moral"]), "pages": pages,
                           "next": next_html, "count": count, "langs": lang_menu,
@@ -682,7 +686,26 @@ def stories_for(part: Path) -> dict[Path, str]:
                            f'      <p class="shelf-blurb">{esc(bm["blurb"])}</p>\n      <ul class="corners">\n'
                            + "\n".join(cards) + "\n      </ul>\n    </section>")
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))
-        values = {**site, "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
+        # 📅 Of the day: every story of the daily book, in order; the first shows without JavaScript and
+        # js/of-the-day.js shows the one for today's date (the same for everyone, nothing stored).
+        potd = ""
+        for book in (b for b in books if b["daily"]):
+            mine = [s for s in book["stories"] if code in s["versions"]]
+            if not mine:
+                continue
+            items = []
+            for k, story in enumerate(mine):
+                v = story["versions"][code]
+                href = f'{book["id"]}/{story["id"]}/' if en else f'../{book["id"]}/{story["id"]}/{code}/'
+                items.append(f'        <li{" class=\"today\"" if k == 0 else ""}><a class="potd-card" href="{href}">'
+                             f'<span class="potd-emoji" aria-hidden="true">{esc(v["meta"]["emoji"])}</span> '
+                             f'<span class="potd-name">{esc(v["meta"]["title"])}</span> '
+                             f'<span class="potd-desc">{esc(v["meta"]["summary"])}</span> '
+                             f'<span class="potd-go">{esc(word("potdGo", code))} →</span></a></li>')
+            potd = (f'    <section class="potd" id="potd" aria-labelledby="potd-h">\n      <h2 id="potd-h">{esc(word("potdHeading", code))}</h2>\n'
+                    f'      <ul class="potd-list">\n' + "\n".join(items) + "\n      </ul>\n    </section>")
+            break
+        values = {**site, "potd": potd, "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
                   "pageTitle": esc(word("shelfTitle", code)), "description": esc(word("shelfDescription", code)),
                   "heading": esc(word("heading", code)), "lead": esc(word("lead", code)), "langs": lang_menu,
                   "shelves": "\n".join(shelves), "backHome": esc(word("backHome", code))}

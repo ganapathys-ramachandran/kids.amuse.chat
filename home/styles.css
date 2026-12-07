@@ -48,6 +48,14 @@ a.corner:hover { border-color: var(--accent); }
 .corner-name { font-size: 1.35rem; font-weight: 800; }
 .corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
 .corner-go { font-weight: 700; color: var(--accent); }
+.today-card { margin: 0 0 1rem; }
+.today-card a {
+  display: block; padding: 0.85rem 1.1rem; border-radius: 16px; border: 2px dashed var(--accent);
+  background: var(--card); color: var(--fg); text-decoration: none; line-height: 1.45;
+}
+.today-card a:hover { border-style: solid; }
+.today-card strong { color: var(--accent); margin-right: 0.25rem; }
+.today-card span:last-child { color: var(--muted); }
 .corner.soon { border-style: dashed; border-color: var(--rule); }
 .corner.soon .corner-name, .corner.soon .corner-go { color: var(--muted); }
 

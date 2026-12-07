@@ -61,6 +61,9 @@ class HomeTests(unittest.TestCase):
     def test_links_to_every_part(self):
         corners = [a["href"] for a in self.page.all("a") if "corner" in a.get("class", "").split()]
         self.assertEqual(corners, ["study/", "music/", "games/", "stories/", "art/"])
+        # 📅 Proverb of the day (user, 2026-12-07): a small card to today's proverb on the Stories bookshelf.
+        today = [a["href"] for a in self.page.all("a") if a["href"] == "stories/#potd"]
+        self.assertEqual(today, ["stories/#potd"])
         for part in ("study", "music", "games", "stories", "art"):
             self.assertTrue((ROOT / part / "site" / "index.html").is_file(), part)
 

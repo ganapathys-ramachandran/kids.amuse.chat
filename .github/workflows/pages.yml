@@ -75,7 +75,7 @@ jobs:
         working-directory: stories
         run: |
           python -m unittest discover tests -v
-          node --test tests/reader.test.js
+          node --test tests/reader.test.js tests/of-the-day.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
       - name: Art

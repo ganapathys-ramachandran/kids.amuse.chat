@@ -80,6 +80,10 @@ STYLE = (
 )
 NO_TEXT = "Remember: a picture only, with no words, captions, titles, speech bubbles or signs."
 BOOK_GUIDE = {
+    "proverbs": (
+        "Everyday life in a small Tamil village: a grandfather on the front porch (thinnai), his grandchildren Meena "
+        "(a girl of about ten) and Arun (her little brother), their grandmother, fields, a temple and a pond, drawn warmly."
+    ),
     "panchatantra": "Talking animals of an Indian forest and village, drawn kindly with expressive faces.",
     "ramayana": (
         "A scene from the Ramayana, drawn respectfully and devotionally in a traditional Indian style: "
