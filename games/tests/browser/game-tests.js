@@ -246,6 +246,16 @@
       for (const l of r) tile(l).click();
       eq(G.sent(), 2);
     });
+    test("numbers: Tamil numerals go on the train in order", async () => {
+      button("௧ ௨ ௩ Numbers").click();
+      eq(G.mode(), "num");
+      const t = G.target();
+      const N = window.TamilLogic.NUMBERS;
+      eq(t, N.slice(N.indexOf(t[0]), N.indexOf(t[0]) + t.length));
+      const before = G.sent();
+      for (const l of t) tile(l).click();
+      eq(G.sent(), before + 1);
+    });
     test("spell a word: shows the picture and spells the word on the train", async () => {
       assert(G.words() >= 20, "at least 20 words");
       button("🖼️ Spell a word").click();

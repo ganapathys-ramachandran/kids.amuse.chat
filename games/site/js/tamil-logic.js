@@ -6,6 +6,8 @@
 
   const UYIR = ["அ", "ஆ", "இ", "ஈ", "உ", "ஊ", "எ", "ஏ", "ஐ", "ஒ", "ஓ", "ஔ"];
   const MEI = ["க்", "ங்", "ச்", "ஞ்", "ட்", "ண்", "த்", "ந்", "ப்", "ம்", "ய்", "ர்", "ல்", "வ்", "ழ்", "ள்", "ற்", "ன்"];
+  // Tamil numerals 1 to 10 (௧ = 1 … ௰ = 10), for the numbers rounds.
+  const NUMBERS = ["௧", "௨", "௩", "௪", "௫", "௬", "௭", "௮", "௯", "௰"];
   // The vowel signs, in the same order as UYIR ("" = the plain consonant with its built-in அ sound).
   const SIGNS = ["", "ா", "ி", "ீ", "ு", "ூ", "ெ", "ே", "ை", "ொ", "ோ", "ௌ"];
   const PULLI = "்";
@@ -53,7 +55,7 @@
   // Is `letter` the next one the train needs? (`placed` = letters already on the train.)
   const nextOk = (target, placed, letter) => placed.length < target.length && target[placed.length] === letter;
 
-  const api = { UYIR, MEI, SIGNS, isLetter, row, run, wordLetters, spellTiles, nextOk, shuffle };
+  const api = { UYIR, MEI, NUMBERS, SIGNS, isLetter, row, run, wordLetters, spellTiles, nextOk, shuffle };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TamilLogic = api;
 })(typeof window !== "undefined" ? window : undefined);
