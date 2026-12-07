@@ -1,0 +1,170 @@
+// In-browser tests for the Art studio (draw.html and colour.html). Run by tests/test_browser.py.
+(function () {
+  "use strict";
+  const TOOL = document.body.dataset.tool;
+  const tests = [];
+  const test = (name, fn) => tests.push({ name, fn });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const button = (text) => $$("button").find((b) => b.textContent === text || b.getAttribute("aria-label") === text);
+  function assert(c, msg) {
+    if (!c) throw new Error(msg || "assertion failed");
+  }
+  function eq(a, b, msg) {
+    const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
+    if (x !== y) throw new Error(`${msg || "not equal"}: got ${x}, want ${y}`);
+  }
+  async function waitFor(fn, what, timeout = 20000) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+      if (fn()) return;
+      await sleep(20);
+    }
+    throw new Error("timed out waiting for " + what);
+  }
+  const noNull = () => assert(!/\bnull\b|\bundefined\b/.test($("#art").textContent), "stray text");
+
+  if (TOOL === "draw") {
+    const D = window.DrawPad;
+    const c = D.canvas;
+    const ctx = c.getContext("2d");
+    // Is the pixel at (x, y) in page units (not canvas pixels) anything but white?
+    const inked = (x, y) => {
+      const [w] = D.size();
+      const k = c.width / w;
+      const d = ctx.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data;
+      return d[0] < 240 || d[1] < 240 || d[2] < 240;
+    };
+    const stroke = (pts) => {
+      const r = c.getBoundingClientRect();
+      const [w, h] = D.size();
+      const at = ([x, y]) => ({ clientX: r.left + (x / w) * r.width, clientY: r.top + (y / h) * r.height, pointerId: 1, bubbles: true });
+      c.dispatchEvent(new PointerEvent("pointerdown", at(pts[0])));
+      for (const p of pts.slice(1)) c.dispatchEvent(new PointerEvent("pointermove", at(p)));
+      c.dispatchEvent(new PointerEvent("pointerup", at(pts.at(-1))));
+    };
+    test("a white page, colours, brushes, modes and stickers", async () => {
+      const [w, h] = D.size();
+      assert(w >= 260 && h > 0, `${w}x${h}`);
+      assert(!inked(w / 2, h / 2), "starts white");
+      eq($$(".swatch").length, 10);
+      eq($$(".sticker").length, 10);
+      assert(button("🪞 Mirror") && button("✳️ Kaleidoscope") && button("✏️ Plain"));
+      assert(button("↩️ Undo").disabled, "nothing to undo yet");
+      noNull();
+    });
+    test("drawing puts ink where the finger goes", async () => {
+      const [w, h] = D.size();
+      stroke([[w * 0.2, h * 0.3], [w * 0.25, h * 0.3], [w * 0.3, h * 0.3]]);
+      assert(inked(w * 0.25, h * 0.3), "ink on the line");
+      assert(!inked(w * 0.75, h * 0.3), "plain: nothing on the other side");
+    });
+    test("mirror draws on both sides; kaleidoscope 8 ways", async () => {
+      const [w, h] = D.size();
+      button("🧹 Clear").click();
+      button("🪞 Mirror").click();
+      eq(D.mode(), "mirror");
+      stroke([[w * 0.2, h * 0.6], [w * 0.22, h * 0.6], [w * 0.24, h * 0.6]]);
+      assert(inked(w * 0.22, h * 0.6) && inked(w * 0.78, h * 0.6), "both sides");
+      button("🧹 Clear").click();
+      button("✳️ Kaleidoscope").click();
+      const p = [w / 2 + 40, h / 2 + 15];
+      stroke([p, [p[0] + 2, p[1]], [p[0] + 4, p[1]]]);
+      const corners = [[w / 2 + 42, h / 2 + 15], [w / 2 - 42, h / 2 - 15], [w / 2 - 42, h / 2 + 15], [w / 2 + 42, h / 2 - 15]];
+      assert(corners.every(([x, y]) => inked(x, y)), "all four corners have ink");
+    });
+    test("stickers, undo and clear", async () => {
+      const [w, h] = D.size();
+      button("🧹 Clear").click();
+      button("✏️ Plain").click();
+      button("Sticker 🐘").click();
+      stroke([[w * 0.5, h * 0.5]]);
+      assert(inked(w * 0.5, h * 0.5), "the sticker is on the page");
+      button("↩️ Undo").click();
+      assert(!inked(w * 0.5, h * 0.5), "undo takes it away");
+      button("Sticker 🐘").click();
+      button("✨ Magic pattern").click();
+      let ink = 0;
+      for (let x = 10; x < w; x += 12) for (let y = 10; y < h; y += 12) ink += inked(x, y) ? 1 : 0;
+      assert(ink > 20, `magic pattern drew ${ink} spots`);
+      button("🧹 Clear").click();
+      ink = 0;
+      for (let x = 10; x < w; x += 12) for (let y = 10; y < h; y += 12) ink += inked(x, y) ? 1 : 0;
+      eq(ink, 0, "clear wipes the page");
+    });
+    test("💾 Save picture downloads a PNG made on this device", async () => {
+      button("💾 Save picture").click();
+      await waitFor(() => /Saved to this device/.test($(".art-line").textContent), "the save to finish");
+      const made = window.__spy.calls.filter((x) => x.what === "createObjectURL").map((x) => x.detail);
+      eq(made, ["image/png"]);
+      eq($$("a").length, 0, "the download link is removed again");
+    });
+  }
+
+  if (TOOL === "colour") {
+    const P = window.ColourPage;
+    test("a fresh mandala, all white, with colours and pages", async () => {
+      const shapes = $$(".colour-svg [data-id]");
+      assert(shapes.length >= 8, `${shapes.length} shapes`);
+      assert(shapes.every((s) => s.getAttribute("fill") === "#ffffff"), "all white to start");
+      eq($$(".swatch").length, 10);
+      eq(button("🌸 Mandala").getAttribute("aria-pressed"), "true");
+      noNull();
+    });
+    test("tapping a shape fills it; Enter works too", async () => {
+      button("Blue").click();
+      const s = $$(".colour-svg [data-id]")[2];
+      s.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      eq(s.getAttribute("fill"), "#1c7ed6");
+      button("Pink").click();
+      const t = $$(".colour-svg [data-id]")[3];
+      t.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      eq(t.getAttribute("fill"), "#e64980");
+      eq(P.fills().filter((f) => f !== "#ffffff").length, 2);
+      assert(/2 of \d+ shapes/.test($(".art-line").textContent), $(".art-line").textContent);
+    });
+    test("other pages, and colouring everything", async () => {
+      button("🚀 Rocket").click();
+      const shapes = $$(".colour-svg [data-id]");
+      eq(shapes.length, P.page().shapes.length);
+      for (const s of shapes) s.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      assert(/Every shape is coloured/.test($(".art-line").textContent), $(".art-line").textContent);
+      button("🧹 Start again").click();
+      assert($$(".colour-svg [data-id]").every((s) => s.getAttribute("fill") === "#ffffff"));
+    });
+    test("💾 Save picture downloads an SVG made on this device", async () => {
+      $$(".colour-svg [data-id]")[0].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button("💾 Save picture").click();
+      assert(/Saved to this device/.test($(".art-line").textContent), $(".art-line").textContent);
+      const made = window.__spy.calls.filter((x) => x.what === "createObjectURL").map((x) => x.detail);
+      eq(made, ["image/svg+xml"]);
+      eq($$("a").length, 0, "the download link is removed again");
+    });
+  }
+
+  test("PRIVACY: nothing stored or sent; the only file made is the saved picture", async () => {
+    const spy = window.__spy;
+    const other = spy.calls.filter((x) => !(x.what === "createObjectURL" && /^image\/(png|svg\+xml)$/.test(x.detail)) && x.what !== "a.click");
+    eq(other, [], "storage or network APIs were used");
+    eq(spy.errors, [], "page errors");
+    eq(location.href, spy.start.href, "URL changed");
+    for (const r of performance.getEntriesByType("resource")) assert(r.name.startsWith("file:") || r.name.startsWith(location.origin), "loaded " + r.name);
+  });
+
+  async function runAll() {
+    const out = document.getElementById("results");
+    const results = [];
+    for (const t of tests) {
+      try {
+        await t.fn();
+        results.push({ name: `${TOOL}: ${t.name}`, ok: true });
+      } catch (e) {
+        results.push({ name: `${TOOL}: ${t.name}`, ok: false, error: String((e && e.message) || e) });
+      }
+      out.textContent = JSON.stringify(results, null, 1);
+    }
+    out.dataset.status = results.every((r) => r.ok) ? "pass" : "fail";
+  }
+  runAll();
+})();

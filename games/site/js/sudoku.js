@@ -23,8 +23,8 @@
   let hints = 0;
   let cells = [];
 
-  function start(size) {
-    game = S.makePuzzle(size, rand);
+  function start(size, r = rand) {
+    game = S.makePuzzle(size, r);
     grid = game.puzzle.slice();
     selected = -1;
     hints = 0;
@@ -113,8 +113,14 @@
     draw();
     check();
   });
+  const daily = el("button", { type: "button", className: "btn small", textContent: "📅 Today's puzzle" });
+  daily.addEventListener("click", () => {
+    const size = game ? game.size : 6;
+    start(size, root.GamesUI.dailyRand("sudoku", size));
+    say(line, root.GamesUI.DAILY_NOTE);
+  });
   fresh.addEventListener("click", () => start(game ? game.size : 6));
-  stage.replaceChildren(el("div", { className: "row-buttons" }, ...S.SIZES.map((n) => sizes[n])), board, pad, el("div", { className: "row-buttons" }, hint, fresh), line);
+  stage.replaceChildren(el("div", { className: "row-buttons" }, ...S.SIZES.map((n) => sizes[n])), board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily), line);
   start(6);
   root.SudokuGame = { game: () => game, grid: () => grid.slice(), hints: () => hints }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

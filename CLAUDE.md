@@ -13,6 +13,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 | `games/` | `/games/` | 16 games, each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Stories to read or hear (Panchatantra first; Hindu mythology and others next); read `stories/CLAUDE.md` |
+| `art/` | `/art/` | Art studio: draw pad (mirror, kaleidoscope, stickers, save PNG) and colouring pages; read `art/CLAUDE.md` |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |
 | `tests/` | | Home page + assembled-site checks (`python3 -m unittest discover tests` from the root) |

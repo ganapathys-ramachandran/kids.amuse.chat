@@ -25,7 +25,10 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 
 - The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore
   (user, 2026-12-06). No ages anywhere: levels are named Beginner / Intermediate / Advanced (tested).
-- Next (user said Go, 2026-12-06): Art studio corner, then Puzzle of the day.
+- 📅 Puzzle of the day (2026-12-06): Sudoku, Snail trail and Paati's quilt have a "Today's puzzle" button;
+  `GamesUI.dailyRand(game, size)` seeds from the local date, so everyone gets the same puzzle that day (no accounts).
+- 🎉 Every win calls `GamesUI.celebrate()` (balloons, confetti, a prize sticker kept only for this visit;
+  `{ small: true }` = confetti only). The party has its own randomness, so it never changes a game. Tested.
   Use our own names and look, never copies of branded games. (User asked for "Zip and Patches" style
   puzzles on 2026-12-05: built as Snail trail and Paati's quilt, our own names and look.)
 
