@@ -415,3 +415,8 @@ a.corner:hover { border-color: var(--accent); }
 @keyframes rise { to { transform: translate(var(--sway), -118vh); } }
 @keyframes fall { to { transform: translateY(106vh) rotate(560deg); } }
 @keyframes prize { from { transform: translate(-50%, -50%) scale(0.4); opacity: 0; } }
+
+/* Emoji next to a word ("🧹 Clear", "Steer with ⬅️ ➡️"): this rounded font's space is very thin, so spaces get a
+   little more room everywhere, and a bit more in buttons. */
+body { word-spacing: 0.06em; }
+.btn { word-spacing: 0.14em; }

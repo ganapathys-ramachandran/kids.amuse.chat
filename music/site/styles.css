@@ -332,3 +332,8 @@ button { font: inherit; color: inherit; }
 
 /* "Buy me a coffee" stays on one line */
 .kofi { white-space: nowrap; }
+
+/* Emoji next to a word ("🧹 Clear", "Steer with ⬅️ ➡️"): this rounded font's space is very thin, so spaces get a
+   little more room everywhere, and a bit more in buttons. */
+body { word-spacing: 0.06em; }
+.btn { word-spacing: 0.14em; }

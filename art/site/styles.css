@@ -132,3 +132,8 @@ a.corner:hover { border-color: var(--accent); }
 .colour-svg [role="button"]:focus-visible { outline: none; stroke: var(--accent); stroke-width: 5; }
 .art-index .corner-icon { font-size: 2.2rem; }
 .more { margin-top: 1rem; }
+
+/* Emoji next to a word ("🧹 Clear", "Steer with ⬅️ ➡️"): this rounded font's space is very thin, so spaces get a
+   little more room everywhere, and a bit more in buttons. */
+body { word-spacing: 0.06em; }
+.btn { word-spacing: 0.14em; }

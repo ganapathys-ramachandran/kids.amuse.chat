@@ -2,7 +2,6 @@
 title: The Blue Jackal
 emoji: 🦊💙
 summary: A jackal falls into a tub of blue dye and pretends to be a magical king. But can he hide who he really is?
-voices: jackal=low | lion=deep | dogs=deep | animals=high
 moral: Be yourself. Pretending to be someone else never lasts.
 ---
 

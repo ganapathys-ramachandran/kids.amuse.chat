@@ -2,7 +2,6 @@
 title: The Clever Rabbit and the Lion
 emoji: 🐇🦁
 summary: A greedy lion eats too many animals. One small rabbit has a big idea, and a deep, dark well.
-voices: rabbit=squeaky | lion=deep | bhasuraka=deep | animals=high
 moral: Being clever matters more than being big and strong.
 ---
 
