@@ -8,7 +8,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 |---|---|---|
 | `site/index.html` | Two cards (Draw pad, Colouring pages) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
-| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds), house, fish, rocket; tap or Enter to fill; 💾 Save (SVG) | `js/colour.js` |
+| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds), house, fish, rocket, and (2026-12-07) diya, elephant, kite, peacock; tap or Enter to fill; 💾 Save (SVG) | `js/colour.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `mandala(rand)` and the scenes as shape data.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or
