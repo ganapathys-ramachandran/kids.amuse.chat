@@ -71,6 +71,12 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   static 📅 card linking to `stories/#potd` above the corners. Tests: tests/of-the-day.test.js and test_site.py.
 - Add a proverb by dropping `NN-slug.md` (+ `.ta.md`) in proverbs/; it joins the daily rotation automatically.
 
+## Other books (autonomous run, 2026-12-07)
+- 🪔 Little Stories of the Gods (`little-gods/`, sacred): mango of wisdom, laughing moon, butter pot, Govardhana,
+  Sudama, Dhruva, Prahlada (Narasimha: "the proud king's power came to an end").
+- 😄 Tenali Raman (`tenali-raman/`, new category `funny`): thieves water the garden, counting crows, pot of wisdom,
+  the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). Skipped cruel ones (golden mangoes, hot milk cat).
+
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise
 4. The Crows and the Snake 5. The Blue Jackal 6. The Four Friends and the Hunter 7. The Mice Who Freed the
