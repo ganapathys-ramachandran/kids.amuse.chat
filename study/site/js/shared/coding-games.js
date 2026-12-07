@@ -258,6 +258,82 @@
   const robotSecret = (opts) => robotGame("secret", opts);
   const bugHunt = (opts) => robotGame("bug", opts);
 
+  /* ---------- Chapter 6: Botty's memory box (variables) ---------- */
+
+  function memoryBox(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let puzzle = L.makeVarPuzzle(rand);
+    let busy = false;
+
+    const code = el("ol", { className: "var-code", "aria-label": "Botty's program" });
+    const box = el("p", { className: "var-box", "aria-live": "polite" });
+    const ask = el("p", { className: "hint" });
+    const choices = el("div", { className: "row-buttons var-choices", role: "group", "aria-label": "Your answer" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New program" });
+
+    function showBox(value) {
+      box.textContent = value === null ? `📦 ${puzzle.box.name}: ?` : `📦 ${puzzle.box.name}: ${value} ${puzzle.box.emoji.repeat(Math.min(value, L.MAX_BOX))}`;
+    }
+
+    function build() {
+      busy = false;
+      code.replaceChildren(...puzzle.lines.map((l) => el("li", { textContent: L.varLine(puzzle.box, l) })));
+      showBox(null);
+      ask.textContent = `Botty runs these lines from top to bottom. What's in the ${puzzle.box.name} box at the end?`;
+      line.textContent = "Tap your answer, then watch Botty run it.";
+      choices.replaceChildren(...puzzle.choices.map((v) => {
+        const b = el("button", { type: "button", className: "btn ghost small", textContent: String(v), "aria-label": `Answer ${v}` });
+        b.addEventListener("click", () => answer(v));
+        return b;
+      }));
+      card.puzzle = puzzle; // read-only hook for the browser tests
+    }
+
+    async function answer(v) {
+      if (busy) return;
+      busy = true;
+      for (const b of $$(choices)) b.disabled = true;
+      newBtn.disabled = true;
+      const rows = Array.from(code.children);
+      for (let i = 0; i < puzzle.lines.length; i++) {
+        rows.forEach((row, k) => row.classList.toggle("now", k === i));
+        showBox(puzzle.values[i]);
+        await sleep(650);
+      }
+      rows.forEach((row) => row.classList.remove("now"));
+      newBtn.disabled = false;
+      if (v === puzzle.answer) {
+        say(line, `Correct! ✅ The box holds ${puzzle.answer}. You tracked the variable like a real coder!`);
+        solved({ answer: v });
+      } else {
+        say(line, `Not quite! The box ends up holding ${puzzle.answer}, not ${v}. Watch each line change it, then try a new program.`);
+      }
+    }
+    const $$ = (node) => Array.from(node.querySelectorAll("button"));
+
+    newBtn.addEventListener("click", () => {
+      if (busy && newBtn.disabled) return;
+      puzzle = L.makeVarPuzzle(rand);
+      build();
+    });
+
+    const card = el(
+      "div",
+      { className: "widget var-card" },
+      el("h3", { textContent: "Botty's memory box 📦" }),
+      code,
+      box,
+      ask,
+      choices,
+      el("div", { className: "row-buttons" }, newBtn),
+      line
+    );
+    build();
+    return card;
+  }
+
   /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
 
   function ruleGame(kind, opts) {
@@ -345,5 +421,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

@@ -75,7 +75,7 @@ Botty wrote a program to bring {friend} a snack, but one step points the wrong w
 
 Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆
 
-🔍 *Secret 5 of 5 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 5 of 6 found! One more is hiding in Chapter 6.*
 
 → [What happens next? ▶](#c5duck)
 → [Chapter 5 start](#code5)
@@ -106,8 +106,9 @@ Fixing one bug is great. But how do you know there aren't more? You try your pro
 
 *With every bug squashed and every test passing, Botty rolled forwards, said "good morning", and made the best dosa in Tiffin Town.* 🥞🎉
 
-{friend} cheered. But then Botty asked something new: "HOW DO I REMEMBER HOW MANY DOSAS I MADE?" 🤔 **The end… for now!**
+{friend} cheered. But then Botty asked something new: "HOW DO I REMEMBER HOW MANY DOSAS I MADE?" 🤔 *To be continued…*
 
+→ [Go to Chapter 6 ▶](#code6)
 → [Chapter 5 quiz](#c5q1)
 → [Chapter 5 start](#code5)
 → [Show me the menu](#menu)
@@ -161,16 +162,16 @@ Last one! Poori explains the program to a rubber duck, step by step. Why does th
 
 Correct! ✅ Explaining each step slowly helps *you* spot the bug. The duck just listens. 🦆
 
-You finished **Chapter 5**! 🏅 Chapter 6 is still being written. ✍️
+You finished **Chapter 5**! 🏅 The story continues…
 
-→ [Chapter 5 start](#code5)
+→ [Go to Chapter 6 ▶](#code6)
 → [Show me the menu](#menu)
 
 ## c5q3No @pongal
 
 Not quite! The duck doesn't know anything. 🦆 Saying each step out loud helps *you* notice the bug.
 
-You finished **Chapter 5**! 🏅 Chapter 6 is still being written. ✍️
+You finished **Chapter 5**! 🏅 The story continues…
 
-→ [Chapter 5 start](#code5)
+→ [Go to Chapter 6 ▶](#code6)
 → [Show me the menu](#menu)

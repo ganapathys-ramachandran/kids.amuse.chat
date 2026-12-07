@@ -213,6 +213,50 @@
     return program.map((b, k) => (k === index ? { dir: dirs[(dirs.indexOf(b.dir) + 1) % dirs.length], times: b.times } : b));
   }
 
+  /* ---------- Chapter 6: variables (Botty's memory box) ---------- */
+
+  const BOXES = Object.freeze([
+    Object.freeze({ name: "dosas", emoji: "🥞" }),
+    Object.freeze({ name: "idlis", emoji: "🍚" }),
+    Object.freeze({ name: "laddus", emoji: "🟡" }),
+    Object.freeze({ name: "stars", emoji: "⭐" }),
+  ]);
+  const MAX_BOX = 12; // values stay small enough to count on fingers
+
+  // A tiny program: set a box, then change it 2 or 3 times. Never below 0 or above MAX_BOX.
+  //   lines: [{ op: "set" | "add" | "take", n }]; values: the box after each line; choices: 3 answers.
+  function makeVarPuzzle(rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const box = BOXES[pickInt(r, BOXES.length)];
+    const start = 1 + pickInt(r, 5);
+    const lines = [{ op: "set", n: start }];
+    const values = [start];
+    const steps = 2 + pickInt(r, 2);
+    while (lines.length <= steps) {
+      const now = values[values.length - 1];
+      const n = 1 + pickInt(r, 4);
+      const op = now - n < 0 ? "add" : now + n > MAX_BOX ? "take" : r() < 0.55 ? "add" : "take";
+      lines.push({ op, n });
+      values.push(op === "add" ? now + n : now - n);
+    }
+    const answer = values[values.length - 1];
+    const near = [answer + 1, answer - 1, answer + 2, answer - 2, answer + 3].filter((v) => v >= 0 && v !== answer);
+    const wrong = [];
+    for (const v of near) if (wrong.length < 2 && (r() < 0.6 || near.length - near.indexOf(v) <= 2 - wrong.length)) wrong.push(v);
+    const choices = [answer, ...wrong];
+    for (let i = choices.length - 1; i > 0; i--) {
+      const j = pickInt(r, i + 1);
+      [choices[i], choices[j]] = [choices[j], choices[i]];
+    }
+    return { box, lines, values, answer, choices };
+  }
+
+  // How a line reads: "dosas = 3", "dosas = dosas + 2".
+  function varLine(box, line) {
+    if (line.op === "set") return `${box.name} = ${line.n}`;
+    return `${box.name} = ${box.name} ${line.op === "add" ? "+" : "-"} ${line.n}`;
+  }
+
   /* ---------- Chapter 4: if / else rules ---------- */
 
   const WEATHER = Object.freeze({ rainy: "🌧️", sunny: "☀️", windy: "🌬️" });
@@ -281,6 +325,7 @@
     DIRS, ARROWS, MAX_BLOCKS, MAX_TIMES, PUZZLES,
     isBlock, isWall, moveCount, run, addStep, setRepeat, undo, blockLabel,
     KINDS, solve, seeded, transform, makeMaze, makeBug, turnStep,
+    BOXES, MAX_BOX, makeVarPuzzle, varLine,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

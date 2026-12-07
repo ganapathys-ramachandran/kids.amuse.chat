@@ -3,7 +3,7 @@ lesson: coding
 start: start
 narrator: dosa
 count: /study/coding
-widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf | bugHunt
+widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf | bugHunt | memoryBox
 order: 1
 page: coding
 pageTitle: Lesson 2: Coding
@@ -15,7 +15,7 @@ heading: Amuse: learn to code with Dosai
 chatWith: Dosai
 games: shared/coding-logic.js | shared/coding-games.js
 cardName: Coding
-card: A story that's different every time: help Botty the robot with a big day in Tiffin Town with exact instructions, steps in order, loops, if/else and bug hunting. Fresh mazes, secrets and 3 endings.
+card: A story that's different every time: help Botty the robot with a big day in Tiffin Town with exact instructions, steps in order, loops, if/else, bug hunting and variables. Fresh mazes, secrets and 3 endings.
 cardGo: Start the story →
 ---
 
@@ -73,6 +73,7 @@ Each secret's hidden reply shows in this share of plays (0.5 = about half).
 | secret3 | 0.5 |
 | secret4 | 0.5 |
 | secret5 | 0.5 |
+| secret6 | 0.5 |
 
 # Scenes
 
@@ -100,7 +101,7 @@ Pick a chapter! 📚 Each one is a little trickier than the last. More chapters 
 → [Chapter 3 · The long journey](#code3)
 → [Chapter 4 · Weather wobble](#code4)
 → [Chapter 5 · The bug hunt](#code5)
-→ [Meet the gang](#friends)
+→ [Chapter 6 · Memory box](#code6)
 → [I'm a grown-up](#grownups)
 
 ## friends
@@ -122,7 +123,7 @@ Here's my tiffin gang! 🍽️ We all live in a busy kitchen called **Tiffin Tow
 
 Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.
 
-It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.
+It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.
 
 The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.
 
