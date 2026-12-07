@@ -94,6 +94,11 @@ BOOK_GUIDE = {
         "A scene from the Mahabharata, drawn respectfully and devotionally in a traditional Indian style: Lord Krishna "
         "blue-skinned with a peacock feather in his crown and a flute; the five Pandava princes; Draupadi graceful in a sari."
     ),
+    "little-gods": (
+        "A scene from a beloved Hindu story for children, drawn respectfully and devotionally in a traditional Indian "
+        "style: Ganesha with his elephant head and little mouse, Murugan with his peacock and spear, Krishna blue-skinned "
+        "with a peacock feather and flute, Vishnu with conch and discus, as the story needs."
+    ),
     "thiruvilaiyadal": (
         "A scene from the Thiruvilaiyadal, the sacred plays of Lord Shiva in Madurai, drawn respectfully and "
         "devotionally in a traditional South Indian style: Lord Shiva as Sundareswarar with matted hair, a "
