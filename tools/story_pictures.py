@@ -90,6 +90,10 @@ BOOK_GUIDE = {
         "Lord Rama as a gentle blue-skinned prince with a bow, Sita graceful in a sari, Lakshmana beside Rama, "
         "Hanuman as a kind and mighty monkey devotee."
     ),
+    "mahabharata": (
+        "A scene from the Mahabharata, drawn respectfully and devotionally in a traditional Indian style: Lord Krishna "
+        "blue-skinned with a peacock feather in his crown and a flute; the five Pandava princes; Draupadi graceful in a sari."
+    ),
     "thiruvilaiyadal": (
         "A scene from the Thiruvilaiyadal, the sacred plays of Lord Shiva in Madurai, drawn respectfully and "
         "devotionally in a traditional South Indian style: Lord Shiva as Sundareswarar with matted hair, a "

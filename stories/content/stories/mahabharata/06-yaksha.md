@@ -1,0 +1,24 @@
+---
+title: 6. The Questions at the Lake
+emoji: ❓🌊
+summary: The thirsty brothers find a lake guarded by a mysterious voice. Only Yudhishthira stops to answer its questions.
+moral: Listen carefully and think before you act; wisdom and fairness matter most.
+---
+
+## 🌲😓
+One hot day in the forest, the five brothers were very thirsty. Sahadeva went to look for water and found a clear, beautiful lake.
+
+## 🌊🗣️
+As he bent to drink, a voice boomed: "This lake is mine! Answer my questions first, then you may drink." Sahadeva was too thirsty to listen. He drank, and fell into a deep sleep on the shore.
+
+## 😴😴
+One by one, Nakula, Arjuna and Bhima came looking for him. Each one heard the voice, each one drank without answering, and each one fell fast asleep.
+
+## 🙏❓
+At last Yudhishthira came. He saw his brothers and heard the voice. "I will answer your questions," he said politely. The voice belonged to a Yaksha, a spirit of the lake.
+
+## 💬✨
+"What is faster than the wind?" "The mind." "What is the greatest wonder?" "That every day we see changes all around, yet we think nothing will change for us." Question after question, Yudhishthira answered wisely.
+
+## 🌟🤝
+The Yaksha was pleased, and woke all the brothers. Then he showed who he really was: Yama, the god of dharma, Yudhishthira's own father in spirit. "You are wise and fair," he said, and blessed them all.

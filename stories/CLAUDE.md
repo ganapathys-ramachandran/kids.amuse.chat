@@ -48,7 +48,10 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   book.md has `category:`; shelves show category headings (h2) with books (h3) under them, in table order.
 - 🕉️ Ramayana (`ramayana/`, 8 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
   words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Hanuman's leap,
-  the bridge (squirrel), coming home (lamps). Planned: Mahabharata episodes. Ask a fluent, devout reader to check.
+  the bridge (squirrel), coming home (lamps).
+- 🐚 Mahabharata (`mahabharata/`, 8 episodes, en+ta, written 2026-12-07 in the autonomous run): five brothers, bird's eye,
+  house of wax, Draupadi's swayamvara (fish), akshaya patra, Yaksha's questions (brothers fall asleep, not die), the Gita,
+  Yudhishthira and the dog. Left out: dice game, Draupadi's humiliation, Ekalavya's thumb, war violence. Ask a fluent, devout reader to check.
 - 🔱 Thiruvilaiyadal (`thiruvilaiyadal/`; user: "Add all of thiruvizhaiyadal", 2026-12-07). File NN = padalam number
   (traditional order from Tamil Wikipedia's list of 64: Madurai kandam 1-18, Koodal 19-48, Thiruvalavai 49-64).
   Tamil titles are the padalam names. Each retelling is based on that padalam's Tamil Wikipedia article (English
@@ -70,9 +73,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise
-4. The Crows and the Snake 5. The Blue Jackal. Ideas next: more Panchatantra (The Lion and the Mouse is
-Aesop, not Panchatantra; try The Brahmin and the Mongoose, The Four Friends and the Hunter), then Hindu
-mythology for kids (Ganesha and the race around the world, Krishna and the butter, Prahlada), Akbar–Birbal,
+4. The Crows and the Snake 5. The Blue Jackal 6. The Four Friends and the Hunter 7. The Mice Who Freed the
+Elephants 8. The Daydreamer and the Pot of Flour 9. The Donkey Who Wanted to Sing. (The Lion and the Mouse is
+Aesop, not Panchatantra; The Brahmin and the Mongoose is too sad.) Ideas next: Hindu mythology for kids (Ganesha and the race around the world, Krishna and the butter, Prahlada), Akbar–Birbal,
 Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 30 words; < 700 words a story).
 
 ## Tests
