@@ -10,6 +10,8 @@ That covers:
   "Idly's Big Brain Adventure" and "Botty's Big Day"; the characters, their names and their look
   (Idly, Dosai, Poori, Vadai, Pongal and Botty); the quizzes, puzzles' wording and the page text.
 - **Games** (`games/`): the games' text, the Spot the AI rounds, and their design.
+- **Story pictures** (`stories/site/pictures/`): made with an AI image model (`tools/story_pictures.py`) for these
+  pages; shared here under the same terms as far as the law allows.
 - **Art** (`art/`): the colouring pages, mandala patterns and the studio's design.
 - **Stories** (`stories/`): our retellings of old tales (such as the Panchatantra) and their page pictures. The
   original tales are ancient and belong to everyone; these particular words are ours, shared under CC BY 4.0.

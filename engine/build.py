@@ -39,7 +39,7 @@ TEMPLATE = ROOT / "engine" / "templates" / "lesson.html"
 STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
-UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "retold", "pages", "readStory",
+UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "retold", "pages", "readStory", "aiPicture",
            "heading", "lead", "shelfTitle", "shelfDescription", "backHome")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
@@ -628,7 +628,13 @@ def stories_for(part: Path) -> dict[Path, str]:
                 have = [c for c in langs if c in story["versions"]]
                 lang_menu = menu(code, have, lambda c: ("" if en else "../") + ("" if c == "en" else f"{c}/"))
                 book_meta = book["meta"].get(code, book["meta"]["en"])
-                values = {**site, "lang": code, "root": root, "shelf": shelf, "title": esc(v["meta"]["title"]),
+                pic = part / "site" / "pictures" / book["id"] / f"{story['id']}.webp"
+                if pic.exists():
+                    cover = (f'    <img class="cover" src="{root}pictures/{book["id"]}/{story["id"]}.webp" alt="{esc(v["meta"]["title"])}" '
+                             'width="1536" height="1024" decoding="async">\n')
+                else:  # a placeholder until tools/story_pictures.py makes the picture
+                    cover = f'    <div class="cover placeholder book-{book["id"]}" aria-hidden="true"><span>{esc(v["meta"]["emoji"])}</span></div>\n'
+                values = {**site, "cover": cover, "aiNote": (" " + esc(word("aiPicture", code))) if pic.exists() else "", "lang": code, "root": root, "shelf": shelf, "title": esc(v["meta"]["title"]),
                           "emoji": esc(v["meta"]["emoji"]), "description": esc(v["meta"]["summary"]),
                           "bookTitle": esc(book_meta["title"]), "moral": esc(v["meta"]["moral"]), "pages": pages,
                           "next": next_html, "count": count, "langs": lang_menu,
@@ -662,8 +668,11 @@ def stories_for(part: Path) -> dict[Path, str]:
                 total += 1
                 href = f'{book["id"]}/{story["id"]}/' if en else f'../{book["id"]}/{story["id"]}/{code}/'
                 n = len(v["pages"]) + 1
-                cards.append(f'        <li>\n          <a class="corner" href="{href}">\n'
-                             f'            <span class="corner-icon" aria-hidden="true">{esc(v["meta"]["emoji"])}</span>\n'
+                pic = part / "site" / "pictures" / book["id"] / f"{story['id']}.webp"
+                img = (f'            <img class="card-cover" src="{root}pictures/{book["id"]}/{story["id"]}.webp" alt="" '
+                       'width="1536" height="1024" loading="lazy" decoding="async">\n') if pic.exists() else (
+                       f'            <span class="card-cover placeholder book-{book["id"]}" aria-hidden="true"><span>{esc(v["meta"]["emoji"])}</span></span>\n')
+                cards.append(f'        <li>\n          <a class="corner" href="{href}">\n{img}'
                              f'            <span class="corner-name">{esc(v["meta"]["title"])}</span>\n'
                              f'            <span class="corner-desc">{esc(v["meta"]["summary"])}</span>\n'
                              f'            <span class="corner-go">{esc(word("readStory", code))} · {esc(word("pages", code).replace("{n}", str(n)))} →</span>\n'

@@ -158,3 +158,14 @@ a.corner:hover { border-color: var(--accent); }
    little more room everywhere, and a bit more in buttons. */
 body { word-spacing: 0.06em; }
 .btn { word-spacing: 0.14em; }
+
+/* Story pictures (made with an AI image model; see tools/story_pictures.py) */
+.cover { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; margin: 0.2rem 0 0.8rem; background: var(--rule); }
+.card-cover { display: block; width: calc(100% + 2.2rem); max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+  margin: -1rem -1.1rem 0.5rem; border-radius: 14px 14px 0 0; background: var(--rule); }
+.placeholder { display: grid; place-items: center; aspect-ratio: 3 / 2; background: linear-gradient(135deg, #fff3bf, #ffd8a8); }
+.placeholder span { font-size: clamp(3rem, 14vw, 5rem); letter-spacing: 0.1em; line-height: 1; }
+.card-cover.placeholder span { font-size: clamp(2.6rem, 10vw, 3.6rem); }
+.placeholder.book-ramayana { background: linear-gradient(135deg, #d0ebff, #ffe8cc); }
+.placeholder.book-thiruvilaiyadal { background: linear-gradient(135deg, #fff3bf, #ffc9c9); }
+.placeholder.book-panchatantra { background: linear-gradient(135deg, #d3f9d8, #fff3bf); }

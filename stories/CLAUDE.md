@@ -28,6 +28,15 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   the privacy tests). Tests: every menu link is a real page; a drop-in test adds a Tamil-only and a Hindi story.
 - Tamil retellings were written by Claude: ask a fluent reader to check them. How to add stories: CONTRIBUTING.md.
 
+## Pictures (user, 2026-12-07: "generate pictures for each of the stories… all the stories"; chose AI, one per story)
+- `tools/story_pictures.py` (stdlib) makes one cover per story with OpenAI Images (`gpt-image-2.6-flare`, 1536x1024
+  WebP), shared by all languages, saved to `stories/site/pictures/<book>/<story>.webp` and committed. Prompt = gentle
+  picture-book style + the book's guidance (respectful traditional iconography for Shiva, Meenakshi, Rama) + title,
+  summary, first page. `--dry-run`, `--only book/story`, `--limit N`. Key: Keychain service `openai-api` (or
+  OPENAI_API_KEY), never printed or stored. The user will add the key; make 3 samples for review first.
+- Until a picture exists, pages and cards show a coloured placeholder with the story's emoji. With a picture: an
+  <img> plus "The picture was made with an AI image model" (tested). Tests: pictures are small WebP files for real stories.
+
 ## Privacy (tested)
 - No storage, no inputs. One counter pixel per page (`/stories`, `/stories/<book>/<story>`) and the shared
   visit total (`js/shared/visits.js`).
