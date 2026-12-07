@@ -100,6 +100,9 @@ class BrowserTests(unittest.TestCase):
     def test_abc(self):
         self.check("abc", 4)
 
+    def test_tamil(self):
+        self.check("tamil", 4)
+
     def test_words(self):
         self.check("words", 4)
 

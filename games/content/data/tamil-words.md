@@ -1,0 +1,40 @@
+---
+name: tamil-words
+---
+
+# தமிழ் letter train: little Tamil words
+
+Short Tamil words with a picture, for the "Spell a word" rounds. `letters` are the word's letters with a space
+between them (a letter like யா or னை is one carriage); together they must spell `word` exactly (tested).
+Add as many as you like. A fluent reader is welcome to check and add more.
+
+| letters | word | english | picture |
+|---|---|---|---|
+| ம ர ம் | மரம் | tree | 🌳 |
+| பூ னை | பூனை | cat | 🐱 |
+| நா ய் | நாய் | dog | 🐶 |
+| யா னை | யானை | elephant | 🐘 |
+| மீ ன் | மீன் | fish | 🐟 |
+| ப சு | பசு | cow | 🐄 |
+| கி ளி | கிளி | parrot | 🦜 |
+| ம யி ல் | மயில் | peacock | 🦚 |
+| நி லா | நிலா | moon | 🌙 |
+| வீ டு | வீடு | house | 🏠 |
+| பா ல் | பால் | milk | 🥛 |
+| தே ன் | தேன் | honey | 🍯 |
+| ப ட கு | படகு | boat | ⛵ |
+| ம ழை | மழை | rain | 🌧️ |
+| ம ல ர் | மலர் | flower | 🌸 |
+| ஆ டு | ஆடு | goat | 🐐 |
+| கு ர ங் கு | குரங்கு | monkey | 🐒 |
+| தோ சை | தோசை | dosai | 🥞 |
+| ப ந் து | பந்து | ball | ⚽ |
+| ஆ மை | ஆமை | tortoise | 🐢 |
+| மு ய ல் | முயல் | rabbit | 🐰 |
+| த வ ளை | தவளை | frog | 🐸 |
+| சி ங் க ம் | சிங்கம் | lion | 🦁 |
+| ப ட் ட ம் | பட்டம் | kite | 🪁 |
+| கா ர் | கார் | car | 🚗 |
+| ர யி ல் | ரயில் | train | 🚆 |
+| கு டை | குடை | umbrella | ☂️ |
+| ப ழ ம் | பழம் | fruit | 🍎 |

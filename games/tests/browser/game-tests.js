@@ -214,6 +214,54 @@
     });
   }
 
+  /* ---------- தமிழ் letter train ---------- */
+
+  if (GAME === "tamil") {
+    const G = window.TamilGame;
+    const tile = (l) => $$(".tile", stage).find((b) => b.textContent === l && !b.hidden);
+    test("vowels: a wrong letter gets a hint, the right ones fill the train and send it off", async () => {
+      eq(G.mode(), "uyir");
+      const t = G.target();
+      assert(t.length >= 4 && t.every((l) => window.TamilLogic.UYIR.includes(l)), t.join(" "));
+      $$(".tile", stage).find((b) => b.textContent !== t[0]).click();
+      assert(/comes first/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq(G.placed(), []);
+      for (const l of t) tile(l).click();
+      eq(G.placed(), t);
+      eq(G.sent(), 1);
+      assert(/Choo choo/.test($(".bot-line").textContent));
+      eq($$(".car.full", stage).map((c) => c.textContent), t);
+      noNull();
+    });
+    test("consonants and letter rows are in the real Tamil order", async () => {
+      button("க் ங் Consonants").click();
+      eq(G.mode(), "mei");
+      const m = G.target();
+      const MEI = window.TamilLogic.MEI;
+      eq(m, MEI.slice(MEI.indexOf(m[0]), MEI.indexOf(m[0]) + m.length));
+      button("க கா கி Letter rows").click();
+      eq(G.mode(), "row");
+      const r = G.target();
+      assert(r.every((l) => window.TamilLogic.isLetter(l)), r.join(" "));
+      for (const l of r) tile(l).click();
+      eq(G.sent(), 2);
+    });
+    test("spell a word: shows the picture and spells the word on the train", async () => {
+      assert(G.words() >= 20, "at least 20 words");
+      button("🖼️ Spell a word").click();
+      eq(G.mode(), "spell");
+      assert($(".abc-picture").textContent.length > 0, "picture");
+      const t = G.target();
+      eq($$(".tile", stage).length, t.length + 2, "the word's letters plus 2 extras");
+      for (const l of t) tile(l).click();
+      assert($(".bot-line").textContent.includes(`You spelled ${t.join("")}`), $(".bot-line").textContent);
+      button("Next train ▶").click();
+      eq(G.placed(), []);
+      assert(!shown(button("Next train ▶")));
+      noNull();
+    });
+  }
+
   /* ---------- ABC train ---------- */
 
   if (GAME === "abc") {
