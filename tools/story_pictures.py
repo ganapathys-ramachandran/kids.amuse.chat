@@ -16,7 +16,7 @@ Two ways to make them:
 Pictures are saved to stories/site/pictures/<book>/<story>.webp and committed, so the site stays static:
 nothing is generated in the browser and no child's data is involved. Existing pictures are kept unless
 --force. One picture per story, shared by all its languages; the prompt is built from the English
-version (title, summary, first page) plus a gentle picture-book style and the book's own guidance.
+version (its summary only) plus a gentle picture-book style and the book's own guidance.
 
 The API key is read from the macOS Keychain (service "openai-api"; add it once with
 `security add-generic-password -a "$USER" -s openai-api -w`) or the OPENAI_API_KEY environment variable.
@@ -78,6 +78,7 @@ STYLE = (
     "No text, letters, numbers or writing anywhere in the picture. Nothing scary: no injuries, no blood, "
     "no weapons pointed at anyone, no angry or frightening faces."
 )
+NO_TEXT = "Remember: a picture only, with no words, captions, titles, speech bubbles or signs."
 BOOK_GUIDE = {
     "panchatantra": "Talking animals of an Indian forest and village, drawn kindly with expressive faces.",
     "ramayana": (
@@ -119,9 +120,11 @@ def stories() -> list[dict]:
 
 
 def prompt_for(s: dict) -> str:
-    title = re.sub(r"^\d+\.\s*", "", s["title"])
+    # Summary only: no title, no dialogue, no quotation marks. Quoted words and speech make image models
+    # paint lettering on the picture (the first Ramayana sample came out with a garbled caption).
     guide = BOOK_GUIDE.get(s["book"], "")
-    return f"{STYLE} {guide} The story: \"{title}\". {s['summary']} The opening scene: {s['first']}"
+    scene = re.sub(r"[\"“”‘’]", "", s["summary"])
+    return f"{STYLE} {guide} {scene} {NO_TEXT}"
 
 
 def picture_path(s: dict) -> Path:
