@@ -43,7 +43,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   8 events (2026-12-07: `eventGame` widget: 3 events from doorbell/alarm/rain/phone/dosa, handlers start mixed up,
   tap to cycle, Test fires them in a shuffled order; secret 8 = the music keyboard). With 8 chapters the menu is two
   pickers, `menuA` (1-4) and `menuB` (5-8).
-  Planned next: 9 algorithms, 10 build it.
+  9 algorithms (2026-12-07: `sortGame` widget: 5 tiffin boxes, ⇄ swaps neighbours, fewest swaps = inversions;
+  efficient; secret 9 = binary search). Menu: `menuA` 1-4, `menuB` 5-9.
+  Planned next: 10 build it.
   Add a chapter: new `content/coding/botty/chapter-NN.md`, add it to `menu` in `lesson.md`, point the last
   chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.
 - **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we

@@ -357,6 +357,38 @@
     return order;
   }
 
+  /* ---------- Chapter 9: algorithms (sorting by swapping neighbours) ---------- */
+
+  // Five boxes, sizes 1 to 5, shuffled (never already in order).
+  function makeSortPuzzle(rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    for (;;) {
+      const sizes = [1, 2, 3, 4, 5];
+      for (let i = sizes.length - 1; i > 0; i--) {
+        const j = pickInt(r, i + 1);
+        [sizes[i], sizes[j]] = [sizes[j], sizes[i]];
+      }
+      if (inversions(sizes) >= 3) return sizes;
+    }
+  }
+
+  // How many pairs are the wrong way round: the fewest neighbour swaps that sort the row.
+  function inversions(list) {
+    let n = 0;
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) if (list[i] > list[j]) n++;
+    return n;
+  }
+
+  // Swap the box at `i` with its right-hand neighbour.
+  function swapNeighbours(list, i) {
+    if (!Array.isArray(list) || !Number.isInteger(i) || i < 0 || i >= list.length - 1) return list;
+    const out = list.slice();
+    [out[i], out[i + 1]] = [out[i + 1], out[i]];
+    return out;
+  }
+
+  const isSorted = (list) => Array.isArray(list) && list.every((v, i) => i === 0 || list[i - 1] <= v);
+
   /* ---------- Chapter 4: if / else rules ---------- */
 
   const WEATHER = Object.freeze({ rainy: "🌧️", sunny: "☀️", windy: "🌬️" });
@@ -428,6 +460,7 @@
     BOXES, MAX_BOX, makeVarPuzzle, varLine,
     MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
     EVENTS, ACTIONS, makeEventPuzzle, fireEvents, eventOrder,
+    makeSortPuzzle, inversions, swapNeighbours, isSorted,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

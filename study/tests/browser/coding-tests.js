@@ -317,6 +317,21 @@
     await waitFor(() => !button(w, "▶ Test").disabled && /handled every event/.test($(".bot-line", w).textContent), "the passing test");
   });
 
+  test("tiffin sort: swapping wrong-way neighbours sorts the boxes in the fewest swaps", async () => {
+    await goTo("c9sort");
+    const w = lastWidget();
+    assert(w.classList.contains("sort-card"), "the sort card");
+    eq($$(".sort-swap", w).length, 4);
+    const best = w.best;
+    while (!L.isSorted(w.boxes)) {
+      const i = w.boxes.findIndex((v, k) => k < w.boxes.length - 1 && v > w.boxes[k + 1]);
+      $$(".sort-swap", w)[i].click();
+    }
+    assert($(".bot-line", w).textContent.includes(`Sorted in ${best} swaps, the fewest possible!`), $(".bot-line", w).textContent);
+    assert($$(".sort-swap", w).every((b) => b.disabled), "no more swaps once sorted");
+    eq($$(".sort-item small", w).map((s) => s.textContent).join(""), "12345");
+  });
+
   test("robot: running nothing asks for instructions", async () => {
     await goTo("c2robot");
     const w = lastWidget();

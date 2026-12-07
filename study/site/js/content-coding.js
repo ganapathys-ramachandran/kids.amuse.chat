@@ -18,7 +18,8 @@
   "bugHunt",
   "memoryBox",
   "magicWords",
-  "eventGame"
+  "eventGame",
+  "sortGame"
  ],
  "characters": {
   "idly": {
@@ -104,7 +105,8 @@
    "secret5": 0.5,
    "secret6": 0.5,
    "secret7": 0.5,
-   "secret8": 0.5
+   "secret8": 0.5,
+   "secret9": 0.5
   }
  },
  "chapters": [
@@ -438,6 +440,47 @@
     "c8q3Yes",
     "c8q3No"
    ]
+  },
+  {
+   "n": 9,
+   "title": "The great tiffin sort",
+   "hub": "code9",
+   "ends": [
+    "c9q3Yes",
+    "c9q3No"
+   ],
+   "solved": [
+    "c9sort"
+   ],
+   "secrets": [
+    "c9secret"
+   ],
+   "words": [
+    "algorithm",
+    "sorting",
+    "efficient"
+   ],
+   "scenes": [
+    "code9",
+    "c9algorithm",
+    "c9sorting",
+    "c9sortingQ",
+    "c9sortingQYes",
+    "c9sortingQNo",
+    "c9sort",
+    "c9secret",
+    "c9efficient",
+    "c9end",
+    "c9q1",
+    "c9q1Yes",
+    "c9q1No",
+    "c9q2",
+    "c9q2Yes",
+    "c9q2No",
+    "c9q3",
+    "c9q3Yes",
+    "c9q3No"
+   ]
   }
  ],
  "scenes": {
@@ -476,7 +519,7 @@
      "to": "menuA"
     },
     {
-     "label": "Chapters 5 to 8",
+     "label": "Chapters 5 to 9",
      "to": "menuB"
     },
     {
@@ -511,14 +554,14 @@
      "to": "code4"
     },
     {
-     "label": "Chapters 5 to 8",
+     "label": "Chapters 5 to 9",
      "to": "menuB"
     }
    ]
   },
   "menuB": {
    "say": [
-    "Chapters 5 to 8: Botty gets clever. 🧠"
+    "Chapters 5 to 9: Botty gets clever. 🧠"
    ],
    "replies": [
     {
@@ -536,6 +579,10 @@
     {
      "label": "Chapter 8 · Busy house",
      "to": "code8"
+    },
+    {
+     "label": "Chapter 9 · Tiffin sort",
+     "to": "code9"
     },
     {
      "label": "Chapters 1 to 4",
@@ -578,7 +625,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables, functions, events) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
+    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables, functions, events, algorithms) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -732,7 +779,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 8 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 9 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -1089,7 +1136,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 8 found! Remember that X…*"
+    "🔍 *Secret 2 of 9 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1374,7 +1421,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 8 found!*"
+    "🔍 *Secret 3 of 9 found!*"
    ],
    "replies": [
     {
@@ -1743,7 +1790,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 8 found! More are hiding in Chapters 5 to 8.*"
+    "🔍 *Secret 4 of 9 found! More are hiding in Chapters 5 to 9.*"
    ],
    "replies": [
     {
@@ -2069,7 +2116,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 8 found! More are hiding in Chapters 6 to 8.*"
+    "🔍 *Secret 5 of 9 found! More are hiding in Chapters 6 to 9.*"
    ],
    "replies": [
     {
@@ -2414,7 +2461,7 @@
    "say": [
     "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
     "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
-    "🔍 *Secret 6 of 8 found! More are hiding in Chapters 7 and 8.*"
+    "🔍 *Secret 6 of 9 found! More are hiding in Chapters 7 to 9.*"
    ],
    "replies": [
     {
@@ -2742,7 +2789,7 @@
    "say": [
     "*Vadai found an old recipe card in Paati's kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
     "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
-    "🔍 *Secret 7 of 8 found! One more is hiding in Chapter 8.*"
+    "🔍 *Secret 7 of 9 found! More are hiding in Chapters 8 and 9.*"
    ],
    "replies": [
     {
@@ -3066,7 +3113,7 @@
    "say": [
     "*Vadai pressed a key on the Amuse music keyboard, and it played a note.* 🎹🕵️",
     "Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂",
-    "🔍 *Secret 8 of 8 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 8 of 9 found! One more is hiding in Chapter 9.*"
    ],
    "replies": [
     {
@@ -3106,9 +3153,13 @@
    "who": "dosa",
    "say": [
     "*Now Botty knew what to do whenever anything happened.* Ding dong? Open the door! Beep beep? Wake up! 🎉",
-    "But then {friend} brought out a giant jumble of {obstacles} and laughed: \"Botty, can you sort these from smallest to biggest, *fast*?\" 🤯 **The end… for now!**"
+    "But then {friend} brought out a giant jumble of {obstacles} and laughed: \"Botty, can you sort these from smallest to biggest, *fast*?\" 🤯 *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 9 ▶",
+     "to": "code9"
+    },
     {
      "label": "Chapter 8 quiz",
      "to": "c8q1"
@@ -3223,12 +3274,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ It waits patiently until its event happens, then springs into action.",
-    "You finished **Chapter 8**! 🏅 Chapter 9 is still being written. ✍️"
+    "You finished **Chapter 8**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 8 start",
-     "to": "code8"
+     "label": "Go to Chapter 9 ▶",
+     "to": "code9"
     },
     {
      "label": "Show me the menu",
@@ -3240,12 +3291,332 @@
    "who": "pongal",
    "say": [
     "Not quite! A handler waits, and runs only when its event happens. 🔔",
-    "You finished **Chapter 8**! 🏅 Chapter 9 is still being written. ✍️"
+    "You finished **Chapter 8**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 8 start",
-     "to": "code8"
+     "label": "Go to Chapter 9 ▶",
+     "to": "code9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code9": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 9: The great tiffin sort**",
+    "*{friend} tipped out a huge jumble of tiffin boxes: tiny ones, big ones, middle-sized ones.* 🍱🍱🍱",
+    "\"Botty, line them up from smallest to biggest!\" Botty's lights spun. \"WHERE DO I EVEN START?\" 🤖🌀"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c9algorithm"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9algorithm": {
+   "who": "idly",
+   "say": [
+    "Idly here! When you have a clear set of steps that always solves a kind of problem, that's an **algorithm**. 🧩",
+    "A recipe is an algorithm for dosa. Tying your shoelaces is an algorithm too! Same steps, every time, and it works. 👟"
+   ],
+   "replies": [
+    {
+     "label": "An algorithm for boxes",
+     "to": "c9sorting"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9sorting": {
+   "who": "pongal",
+   "say": [
+    "Putting things in order is called **sorting**. Here's a simple sorting algorithm Botty can follow: 🥣",
+    {
+     "list": [
+      "👀 Look at two boxes side by side.",
+      "🔄 If the left one is bigger, swap them.",
+      "➡️ Move along and repeat, until no swaps are needed."
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Try it",
+     "to": "c9sortingQ"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9sortingQ": {
+   "who": "pongal",
+   "say": [
+    "Botty looks at two neighbours: a **big** box on the left, a **small** box on the right. What should Botty do?"
+   ],
+   "replies": [
+    {
+     "label": "Swap them",
+     "to": "c9sortingQYes"
+    },
+    {
+     "label": "Leave them",
+     "to": "c9sortingQNo"
+    }
+   ]
+  },
+  "c9sortingQYes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The bigger one was on the left, so they swap. Smallest goes left!"
+   ],
+   "replies": [
+    {
+     "label": "The great tiffin sort ▶",
+     "to": "c9sort"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9sortingQNo": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The bigger box is on the left, so they're the wrong way round: swap them! 🔄"
+   ],
+   "replies": [
+    {
+     "label": "The great tiffin sort ▶",
+     "to": "c9sort"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9sort": {
+   "who": "dosa",
+   "say": [
+    "Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to biggest, in as few swaps as you can. 🍱",
+    {
+     "widget": "sortGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c9efficient"
+    },
+    {
+     "label": "📚 The librarian's trick?",
+     "to": "c9secret",
+     "when": "secret9"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9secret": {
+   "who": "vada",
+   "say": [
+    "*Vadai visited the Tiffin Town library. The librarian found a book among thousands in seconds!* 📚🕵️",
+    "Her trick: open the shelf in the middle. Too far? Look in the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍",
+    "🔍 *Secret 9 of 9 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c9efficient"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9efficient": {
+   "who": "poori",
+   "say": [
+    "Poori here! I once sorted my marbles by swapping every pair, again and again, for an hour. 😅",
+    "An algorithm that gets the job done with fewer steps is called **efficient**. Coders love finding efficient ones: they save time, and phone batteries! 🔋"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c9end"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    }
+   ]
+  },
+  "c9end": {
+   "who": "dosa",
+   "say": [
+    "*Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🍱🎉",
+    "Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. \"I THINK… I COULD BUILD SOMETHING OF MY OWN.\" 🛠️ **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q1": {
+   "who": "pongal",
+   "say": [
+    "Chapter 9 quiz! 🥣 Question 1 of 3: a clear set of steps that always solves a kind of problem is an…"
+   ],
+   "replies": [
+    {
+     "label": "Algorithm 🧩",
+     "to": "c9q1Yes"
+    },
+    {
+     "label": "Alligator 🐊",
+     "to": "c9q1No"
+    }
+   ]
+  },
+  "c9q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Recipes and shoelace-tying are algorithms too."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c9q2"
+    }
+   ]
+  },
+  "c9q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 🐊 Snappy, but no. A set of steps that always works is an **algorithm**."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c9q2"
+    }
+   ]
+  },
+  "c9q2": {
+   "who": "pongal",
+   "say": [
+    "Question 2 of 3: putting things in order, like smallest to biggest, is called…"
+   ],
+   "replies": [
+    {
+     "label": "Sorting",
+     "to": "c9q2Yes"
+    },
+    {
+     "label": "Snoring",
+     "to": "c9q2No"
+    }
+   ]
+  },
+  "c9q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Sorting puts things in order."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c9q3"
+    }
+   ]
+  },
+  "c9q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 😴 Snoring is for bedtime. Putting things in order is **sorting**."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c9q3"
+    }
+   ]
+  },
+  "c9q3": {
+   "who": "pongal",
+   "say": [
+    "Last one! Two algorithms both sort the boxes. One needs 5 swaps, the other 50. Which is more **efficient**?"
+   ],
+   "replies": [
+    {
+     "label": "The 5-swap one",
+     "to": "c9q3Yes"
+    },
+    {
+     "label": "The 50-swap one",
+     "to": "c9q3No"
+    }
+   ]
+  },
+  "c9q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Fewer steps for the same result: that's efficient.",
+    "You finished **Chapter 9**! 🏅 Chapter 10 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The one with fewer steps, 5 swaps, is more efficient. ⚡",
+    "You finished **Chapter 9**! 🏅 Chapter 10 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
     },
     {
      "label": "Show me the menu",
