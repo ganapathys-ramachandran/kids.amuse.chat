@@ -124,6 +124,28 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertEqual(set(ui), {"back", "next"}, rel)
             self.assertNotRegex(html, r"🔊|data-voices|read aloud|Read to me", f"{rel}: no reading aloud")
 
+    def test_pictures_are_local_small_and_belong_to_a_story(self):
+        stories = {page_path(md).split("/")[0] + "/" + page_path(md).split("/")[1] for md in story_files()}
+        pics = sorted((SITE / "pictures").rglob("*")) if (SITE / "pictures").exists() else []
+        for p in pics:
+            if p.is_dir():
+                continue
+            rel = p.relative_to(SITE / "pictures").as_posix()
+            self.assertRegex(rel, r"^[a-z-]+/[a-z0-9-]+\.webp$", rel)
+            self.assertIn(rel.removesuffix(".webp"), stories, f"{rel}: a picture for a story that doesn't exist")
+            self.assertLess(p.stat().st_size, 500_000, f"{rel}: keep pictures small for phones")
+            data = p.read_bytes()
+            self.assertTrue(data[:4] == b"RIFF" and data[8:12] == b"WEBP", f"{rel}: not a WebP picture")
+        for rel, page in self.pages.items():
+            for img in page.all("img"):
+                src = img.get("src", "")
+                if src.startswith("http"):
+                    continue  # the counter pixel, checked above
+                self.assertTrue(((SITE / rel).parent / src).resolve().is_file(), f"{rel}: missing picture {src}")
+                self.assertIn("alt", img, f"{rel}: {src} needs alt text")
+            if 'class="cover"' in page.html:
+                self.assertRegex(page.html, r"(AI image model|AI பட மாதிரி)", f"{rel}: say the picture was made with an AI")
+
     def test_language_menus_link_to_real_pages(self):
         for rel, page in self.pages.items():
             menu = re.search(r'<details class="lang-menu">.*?</details>', page.html, re.S)

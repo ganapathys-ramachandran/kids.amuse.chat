@@ -23,3 +23,4 @@ for it is added here, its pages use the English words. {n} is a number.
 | shelfTitle | Amuse Stories: Picture-Book Tales | Amuse கதைகள்: படக் கதைகள் |
 | shelfDescription | Free picture-book stories for kids: the Ramayana and Panchatantra tales, retold gently in our own words. No sign-up, no ads, nothing stored. | குழந்தைகளுக்கான இலவசப் படக் கதைகள்: இராமாயணமும் பஞ்சதந்திரக் கதைகளும், எங்கள் சொந்த வார்த்தைகளில். பதிவு இல்லை, விளம்பரம் இல்லை. |
 | backHome | ← Back to Amuse | ← Amuse முகப்புக்கு |
+| aiPicture | The picture was made with an AI image model. | படம் ஒரு AI பட மாதிரியால் உருவாக்கப்பட்டது. |
