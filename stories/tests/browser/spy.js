@@ -86,6 +86,11 @@
         // Skip the harness's own <script> tags as the HTML parser reads them; watch everything after.
         if (document.readyState === "loading" && (n.parentNode === document.head || n.parentNode === document.body)) continue;
         for (const el of [n, ...n.querySelectorAll("img,script,iframe,link,object,embed,video,audio,source")]) {
+          // The story's own picture is part of the page as the parser reads it: a relative path to
+          // the site's pictures/ folder (CSP img-src 'self'). Anything else is still recorded.
+          const ownPicture = el.tagName === "IMG" && document.readyState === "loading" &&
+            /^(\.\.\/)+pictures\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(el.getAttribute("src") || "");
+          if (ownPicture) continue;
           if (/^(IMG|SCRIPT|IFRAME|LINK|OBJECT|EMBED|VIDEO|AUDIO|SOURCE)$/.test(el.tagName)) record("added " + el.tagName, el.getAttribute("src") || el.getAttribute("href"));
         }
       }
