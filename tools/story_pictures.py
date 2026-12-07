@@ -72,6 +72,35 @@ def generate_local(prompt: str, seed: int) -> bytes:
         subprocess.run([str(MFLUX_PY), "-c", SHRINK, str(png), str(webp)], check=True)
         return webp.read_bytes()
 
+
+HAS_TEXT_SRC = ROOT / "tools" / "has_text.swift"
+
+
+def painted_text(image: bytes) -> str:
+    """Words the image model painted on the picture ("" if none), found with Apple's on-device Vision OCR
+    (tools/has_text.swift, compiled once into a temp folder). Without Swift (not a Mac) it can't check: ""."""
+    if sys.platform != "darwin" or not shutil.which("swiftc"):
+        return ""
+    binary = Path(tempfile.gettempdir()) / "amuse_has_text"
+    if not binary.exists() or binary.stat().st_mtime < HAS_TEXT_SRC.stat().st_mtime:
+        subprocess.run(["swiftc", "-O", str(HAS_TEXT_SRC), "-o", str(binary)], check=True, capture_output=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        pic = Path(tmp) / "picture.webp"
+        pic.write_bytes(image)
+        out = subprocess.run([str(binary), str(pic)], capture_output=True, text=True).stdout
+    return out.split(" ", 2)[2].strip() if out.startswith("TEXT ") and len(out.split(" ", 2)) == 3 else ""
+
+
+def generate_local_clean(prompt: str, seed: int, tries: int = 3) -> bytes | None:
+    """Make a picture, and make it again with the next seed if words got painted on it. None if every try had words."""
+    for k in range(tries):
+        img = generate_local(prompt, seed + 1000 * k)
+        words = painted_text(img)
+        if not words:
+            return img
+        print(f"  words painted on it ({words[:60]}), trying another seed", flush=True)
+    return None
+
 STYLE = (
     "A gentle children's picture-book illustration, soft watercolour and gouache, warm glowing colours, "
     "rounded friendly shapes, calm and joyful mood, set in India. Wide landscape scene. "
@@ -214,7 +243,10 @@ def main(argv: list[str]) -> int:
     for k, s in enumerate(todo, 1):
         path = picture_path(s)
         print(f"[{k}/{len(todo)}] {s['book']}/{s['id']} ...", flush=True)
-        img = generate_local(prompt_for(s), args.seed + k) if args.local else generate(prompt_for(s), key)
+        img = generate_local_clean(prompt_for(s), args.seed + k) if args.local else generate(prompt_for(s), key)
+        if img is None:
+            print("  skipped: every try had words on it (the page keeps its placeholder)", flush=True)
+            continue
         if not img.startswith(b"RIFF") or img[8:12] != b"WEBP":
             raise SystemExit("the reply was not a WebP picture")
         if len(img) > MAX_BYTES:

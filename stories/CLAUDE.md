@@ -33,7 +33,12 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   WebP), shared by all languages, saved to `stories/site/pictures/<book>/<story>.webp` and committed. Prompt = gentle
   picture-book style + the book's guidance (respectful traditional iconography for Shiva, Meenakshi, Rama) + the
   summary only (no title, dialogue or quotes: they made the model paint garbled captions). `--local` makes them free on
-  this Mac with mflux + Z-Image-Turbo (user declined a paid API key). `--dry-run`, `--only book/story`, `--limit N`. Key: Keychain service `openai-api` (or
+  this Mac with mflux + Z-Image-Turbo (user declined a paid API key). Lessons from the first batches (2026-12-07): the model draws every
+  character the prompt mentions, and paints prompt sentences as text. So the prompt = style + the book's base line +
+  looks only for characters the story names (`LOOKS`) + summary + first page with speech removed; and `--local` runs
+  `tools/has_text.swift` (Apple Vision OCR, on-device) on each picture and retries with a new seed if it finds words,
+  skipping the story after 3 tries. Pictures are 1200x800 (made at that size, ~12 min each on this Mac). Every picture
+  is still looked at by Claude before it is committed. `--dry-run`, `--only book/story`, `--limit N`. Key: Keychain service `openai-api` (or
   OPENAI_API_KEY), never printed or stored. The user will add the key; make 3 samples for review first.
 - Until a picture exists, pages and cards show a coloured placeholder with the story's emoji. With a picture: an
   <img> plus "The picture was made with an AI image model" (tested). Tests: pictures are small WebP files for real stories.
