@@ -87,7 +87,7 @@
 
   // Story details (who Botty visits, what's in the way) come from the chat's story for this play.
   const DEFAULT_LOOK = Object.freeze({ friend: "Idly", face: "idly", obstacle: "tiffin tower", obstacles: "tiffin towers", wall: "🍱" });
-  const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️", bug: "Botty's bug hunt 🐛" });
+  const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️", bug: "Botty's bug hunt 🐛", finale: "Botty's grand finale 🎆" });
 
   function robotGame(kind, opts) {
     const solved = (opts && opts.solved) || noop;
@@ -97,7 +97,8 @@
     for (const k of Object.keys(DEFAULT_LOOK)) look[k] = typeof vars[k] === "string" && vars[k] ? vars[k] : DEFAULT_LOOK[k];
     // Bug mode (Chapter 5): Botty already has a program with one wrong step; tap a step to turn it.
     const bugMode = kind === "bug";
-    let puzzle = L.makeMaze(bugMode ? "first" : kind, rand);
+    const mazeKind = bugMode ? "first" : kind === "finale" ? "secret" : kind; // the finale is a big 6x6 loops maze
+    let puzzle = L.makeMaze(mazeKind, rand);
     let program = [];
     const freshBug = () => {
       const made = L.makeBug(puzzle, rand);
@@ -130,7 +131,7 @@
     clearBtn.addEventListener("click", () => change([]));
     newBtn.addEventListener("click", () => {
       if (running) return;
-      puzzle = L.makeMaze(bugMode ? "first" : kind, rand);
+      puzzle = L.makeMaze(mazeKind, rand);
       build();
       change(bugMode ? freshBug() : []);
     });
@@ -257,6 +258,7 @@
   const robotLoop = (opts) => robotGame("loops", opts);
   const robotSecret = (opts) => robotGame("secret", opts);
   const bugHunt = (opts) => robotGame("bug", opts);
+  const finale = (opts) => robotGame("finale", opts);
 
   /* ---------- Chapter 6: Botty's memory box (variables) ---------- */
 
@@ -646,5 +648,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

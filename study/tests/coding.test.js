@@ -170,7 +170,7 @@ test("everything is reachable, and the menu is never far", () => {
   for (const [id] of nodes) {
     const taps = distances(id).get("menu");
     // Questions, quizzes and story choices (forks, endings, secret scenes) may be a few taps further.
-    const inChain = /^c\dq\d|Q(Yes|No)?$|fork|stove|shelf|party|end[A-Z]|secret/.test(id);
+    const inChain = /^c\d+q\d|Q(Yes|No)?$|fork|stove|shelf|party|end[A-Z]|secret/.test(id);
     assert.ok(taps !== undefined && taps <= (inChain ? 6 : 2), `${id} is ${taps} taps from the menu`);
   }
 });
@@ -353,7 +353,7 @@ test("secrets: each is behind one hidden reply, only shows when its flag is on, 
   const flags = Object.keys(STORY.chance);
   assert.deepEqual(flags, Array.from({ length: LAST_LEVEL }, (_, i) => `secret${i + 1}`), "one secret per chapter");
   const secretReplies = nodes.flatMap(([id, node]) => node.replies.filter((r) => r.when).map((r) => ({ from: id, ...r })));
-  assert.deepEqual(secretReplies.map((r) => r.when).sort(), flags, "one hidden reply per secret");
+  assert.deepEqual(secretReplies.map((r) => r.when).sort(), flags.slice().sort(), "one hidden reply per secret");
   for (const r of secretReplies) {
     assert.ok(/secret/.test(r.to), `${r.from} -> ${r.to}`);
     // The secret scene can only be reached through its hidden reply.

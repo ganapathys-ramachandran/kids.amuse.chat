@@ -75,7 +75,7 @@ Here's one of Botty's dances. 🪄 The dashed box is the magic word; the list is
 
 A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱
 
-🔍 *Secret 7 of 9 found! More are hiding in Chapters 8 and 9.*
+🔍 *Secret 7 of 10 found! More are hiding in Chapters 8 to 10.*
 
 → [What happens next? ▶](#c7everywhere)
 → [Chapter 7 start](#code7)

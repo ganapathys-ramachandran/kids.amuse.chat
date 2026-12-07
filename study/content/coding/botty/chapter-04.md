@@ -68,7 +68,7 @@ Two choices aren't enough any more. Coders use **else if** to check one more thi
 
 {{widget ifElseIf}}
 
-🔍 *Secret 4 of 9 found! More are hiding in Chapters 5 to 9.*
+🔍 *Secret 4 of 10 found! More are hiding in Chapters 5 to 10.*
 
 → [What happens next? ▶](#c4condition)
 → [Chapter 4 start](#code4)

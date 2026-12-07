@@ -77,7 +77,7 @@ Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to bi
 
 Her trick: open the shelf in the middle. Too far? Look in the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍
 
-🔍 *Secret 9 of 9 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 9 of 10 found! The last one is hiding in Chapter 10.*
 
 → [What happens next? ▶](#c9efficient)
 → [Chapter 9 start](#code9)
@@ -95,8 +95,9 @@ An algorithm that gets the job done with fewer steps is called **efficient**. Co
 
 *Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🍱🎉
 
-Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. "I THINK… I COULD BUILD SOMETHING OF MY OWN." 🛠️ **The end… for now!**
+Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. "I THINK… I COULD BUILD SOMETHING OF MY OWN." 🛠️ *To be continued…*
 
+→ [Go to Chapter 10 ▶](#code10)
 → [Chapter 9 quiz](#c9q1)
 → [Chapter 9 start](#code9)
 → [Show me the menu](#menu)
@@ -150,16 +151,16 @@ Last one! Two algorithms both sort the boxes. One needs 5 swaps, the other 50. W
 
 Correct! ✅ Fewer steps for the same result: that's efficient.
 
-You finished **Chapter 9**! 🏅 Chapter 10 is still being written. ✍️
+You finished **Chapter 9**! 🏅 The story continues…
 
-→ [Chapter 9 start](#code9)
+→ [Go to Chapter 10 ▶](#code10)
 → [Show me the menu](#menu)
 
 ## c9q3No @pongal
 
 Not quite! The one with fewer steps, 5 swaps, is more efficient. ⚡
 
-You finished **Chapter 9**! 🏅 Chapter 10 is still being written. ✍️
+You finished **Chapter 9**! 🏅 The story continues…
 
-→ [Chapter 9 start](#code9)
+→ [Go to Chapter 10 ▶](#code10)
 → [Show me the menu](#menu)
