@@ -305,6 +305,58 @@
     return m ? `${m.emoji} ${m.id}` : "";
   };
 
+  /* ---------- Chapter 8: events (when this happens, do that) ---------- */
+
+  const EVENTS = Object.freeze({
+    doorbell: Object.freeze({ emoji: "🔔", text: "the doorbell rings", good: "door" }),
+    alarm: Object.freeze({ emoji: "⏰", text: "the alarm beeps", good: "wake" }),
+    rain: Object.freeze({ emoji: "🌧️", text: "rain starts", good: "clothes" }),
+    phone: Object.freeze({ emoji: "📞", text: "the phone rings", good: "answer" }),
+    oven: Object.freeze({ emoji: "🔥", text: "the dosa smells done", good: "flip" }),
+  });
+  const ACTIONS = Object.freeze({
+    door: "open the door 🚪",
+    wake: "wake up 🥱",
+    clothes: "bring the washing in 👕",
+    answer: "say hello 👋",
+    flip: "take the dosa off 🥞",
+  });
+
+  // Three events with their handlers all mixed up; the child fixes them. `options` are the actions to cycle.
+  function makeEventPuzzle(rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const ids = Object.keys(EVENTS);
+    for (let i = ids.length - 1; i > 0; i--) {
+      const j = pickInt(r, i + 1);
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+    }
+    const events = ids.slice(0, 3);
+    const options = events.map((e) => EVENTS[e].good);
+    // Start every handler on a wrong action (rotate the right ones), so there's something to fix.
+    const handlers = Object.fromEntries(events.map((e, i) => [e, options[(i + 1) % options.length]]));
+    return { events, options, handlers };
+  }
+
+  // Fire events in an order: what Botty does each time, and whether all were right.
+  function fireEvents(handlers, order) {
+    const results = (Array.isArray(order) ? order : []).map((e) => {
+      const action = has(handlers || {}, e) ? handlers[e] : null;
+      return { event: e, action, ok: !!action && has(EVENTS, e) && EVENTS[e].good === action };
+    });
+    return { results, ok: results.length > 0 && results.every((x) => x.ok) };
+  }
+
+  // A test run: every event at least once, plus one more, in a shuffled order.
+  function eventOrder(events, rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const order = events.concat([events[pickInt(r, events.length)]]);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = pickInt(r, i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  }
+
   /* ---------- Chapter 4: if / else rules ---------- */
 
   const WEATHER = Object.freeze({ rainy: "🌧️", sunny: "☀️", windy: "🌬️" });
@@ -375,6 +427,7 @@
     KINDS, solve, seeded, transform, makeMaze, makeBug, turnStep,
     BOXES, MAX_BOX, makeVarPuzzle, varLine,
     MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
+    EVENTS, ACTIONS, makeEventPuzzle, fireEvents, eventOrder,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

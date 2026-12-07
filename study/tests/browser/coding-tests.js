@@ -300,6 +300,23 @@
     await waitFor(() => /Correct!/.test($(".bot-line", w).textContent), "the right answer");
   });
 
+  test("busy house: a mixed-up handler fails the test, fixing every handler passes", async () => {
+    await goTo("c8house");
+    const w = lastWidget();
+    assert(w.classList.contains("event-card"), "the busy house card");
+    const p = w.puzzle;
+    eq($$(".event-rule", w).length, 3);
+    click(w, "▶ Test");
+    await waitFor(() => !button(w, "▶ Test").disabled && /Oops!/.test($(".bot-line", w).textContent), "the failing test");
+    for (let i = 0; i < p.events.length; i++) {
+      const e = p.events[i];
+      for (let k = 0; k < 3 && p.handlers[e] !== L.EVENTS[e].good; k++) $$(".event-rule button", w)[i].click();
+      eq(p.handlers[e], L.EVENTS[e].good, `${e} fixed`);
+    }
+    click(w, "▶ Test");
+    await waitFor(() => !button(w, "▶ Test").disabled && /handled every event/.test($(".bot-line", w).textContent), "the passing test");
+  });
+
   test("robot: running nothing asks for instructions", async () => {
     await goTo("c2robot");
     const w = lastWidget();

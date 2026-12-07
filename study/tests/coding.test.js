@@ -176,7 +176,9 @@ test("everything is reachable, and the menu is never far", () => {
 });
 
 test("levels: the menu lists every level, each hub has its quiz, and each quiz leads on", () => {
-  const listed = FLOW.menu.replies.filter((r) => /^code\d+$/.test(r.to));
+  // The menu lists chapters directly, or (8+ chapters) through pickers like menuA / menuB, in order.
+  const pickers = ["menu", ...FLOW.menu.replies.map((r) => r.to).filter((to) => /^menu[A-Z]$/.test(to))];
+  const listed = pickers.flatMap((id) => FLOW[id].replies.filter((r) => /^code\d+$/.test(r.to)));
   assert.deepEqual(listed.map((r) => r.to), Array.from({ length: LAST_LEVEL }, (_, i) => `code${i + 1}`));
   for (const r of listed) assert.match(r.label, /^Chapter \d+ · /);
   for (let n = 1; n <= LAST_LEVEL; n++) {
@@ -531,5 +533,27 @@ test("magic words: the function is called at least twice, and the count matches 
     assert.ok(p.choices.includes(p.answer) && p.choices.every((c) => c >= 0));
   }
   assert.equal(L.moveLabel("clap"), "👏 clap");
+});
+
+test("busy house: handlers start all wrong, the right ones pass every test order", () => {
+  for (let seed = 1; seed <= 300; seed++) {
+    const rand = L.seeded(seed);
+    const p = L.makeEventPuzzle(rand);
+    assert.equal(p.events.length, 3);
+    assert.equal(new Set(p.events).size, 3);
+    assert.ok(p.events.every((e) => L.fireEvents(p.handlers, [e]).ok === false), `seed ${seed}: every handler starts wrong`);
+    const right = Object.fromEntries(p.events.map((e) => [e, L.EVENTS[e].good]));
+    const order = L.eventOrder(p.events, rand);
+    assert.equal(order.length, 4);
+    assert.ok(p.events.every((e) => order.includes(e)), `seed ${seed}: every event is tested`);
+    assert.ok(L.fireEvents(right, order).ok);
+    // Cycling through the options reaches the right action for each event.
+    for (const e of p.events) {
+      let a = p.handlers[e];
+      for (let k = 0; k < 3 && a !== L.EVENTS[e].good; k++) a = L.cycle(p.options, a);
+      assert.equal(a, L.EVENTS[e].good, `seed ${seed}: ${e} can be fixed`);
+    }
+  }
+  assert.equal(L.fireEvents({}, []).ok, false, "no events, no pass");
   assert.equal(L.moveLabel("nope"), "");
 });

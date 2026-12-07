@@ -75,7 +75,7 @@ Here's one of Botty's dances. 🪄 The dashed box is the magic word; the list is
 
 A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱
 
-🔍 *Secret 7 of 7 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 7 of 8 found! One more is hiding in Chapter 8.*
 
 → [What happens next? ▶](#c7everywhere)
 → [Chapter 7 start](#code7)
@@ -95,8 +95,9 @@ Poori here! You use magic words every day. 🌟
 
 *With its magic words, Botty's dance program fitted on a tiny card.* 🃏 Botty boogied all evening and everyone joined in! 🕺💃
 
-Then a doorbell rang. Ding dong! 🔔 Botty froze. "WAIT. HOW DO I KNOW WHEN SOMETHING HAPPENS?" **The end… for now!**
+Then a doorbell rang. Ding dong! 🔔 Botty froze. "WAIT. HOW DO I KNOW WHEN SOMETHING HAPPENS?" *To be continued…*
 
+→ [Go to Chapter 8 ▶](#code8)
 → [Chapter 7 quiz](#c7q1)
 → [Chapter 7 start](#code7)
 → [Show me the menu](#menu)
@@ -150,16 +151,16 @@ Last one! Why do coders love functions?
 
 Correct! ✅ Write the steps once, then reuse them by name. Shorter, tidier, fewer bugs!
 
-You finished **Chapter 7**! 🏅 Chapter 8 is still being written. ✍️
+You finished **Chapter 7**! 🏅 The story continues…
 
-→ [Chapter 7 start](#code7)
+→ [Go to Chapter 8 ▶](#code8)
 → [Show me the menu](#menu)
 
 ## c7q3No @pongal
 
 Not quite! Functions make programs *shorter*: write the steps once, then reuse them by name.
 
-You finished **Chapter 7**! 🏅 Chapter 8 is still being written. ✍️
+You finished **Chapter 7**! 🏅 The story continues…
 
-→ [Chapter 7 start](#code7)
+→ [Go to Chapter 8 ▶](#code8)
 → [Show me the menu](#menu)
