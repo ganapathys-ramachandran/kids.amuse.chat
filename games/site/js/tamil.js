@@ -13,6 +13,7 @@
     uyir: { label: "அ ஆ Vowels", hint: "உயிர் எழுத்துகள்: the vowels" },
     mei: { label: "க் ங் Consonants", hint: "மெய் எழுத்துகள்: the consonants" },
     row: { label: "க கா கி Letter rows", hint: "உயிர்மெய்: one consonant with every vowel sound" },
+    num: { label: "௧ ௨ ௩ Numbers", hint: "எண்கள்: Tamil numbers (௧ = 1, ௨ = 2, ௩ = 3 … ௰ = 10)" },
     spell: { label: "🖼️ Spell a word", hint: "சொல்: spell the word for the picture" },
   };
 
@@ -55,14 +56,15 @@
       picture.setAttribute("aria-label", `Spell the Tamil word for this picture (${word.english}): ${target.length} letters`);
       line.textContent = `Spell the word for the picture (${word.english}): ${target.length} carriages. 🚃`;
     } else {
-      const list = mode === "mei" ? T.MEI : mode === "row" ? T.row(T.MEI[Math.floor(rand() * T.MEI.length)]) : T.UYIR;
+      const list = mode === "mei" ? T.MEI : mode === "num" ? T.NUMBERS : mode === "row" ? T.row(T.MEI[Math.floor(rand() * T.MEI.length)]) : T.UYIR;
       const count = 4 + Math.floor(rand() * 2);
       target = T.run(list, Math.floor(rand() * (list.length - count + 1)), count);
       letters = T.shuffle(target, rand);
       line.textContent = `${MODES[mode].hint}. Put them in order, starting with ${target[0]}! 🚃`;
     }
     tiles.replaceChildren(...letters.map((letter) => {
-      const b = el("button", { type: "button", className: "tile", textContent: letter, "aria-label": `Letter ${letter}` });
+      const n = T.NUMBERS.indexOf(letter);
+      const b = el("button", { type: "button", className: "tile", textContent: letter, "aria-label": n >= 0 ? `Tamil number ${n + 1}` : `Letter ${letter}` });
       b.addEventListener("click", () => tap(b, letter));
       return b;
     }));
@@ -74,7 +76,7 @@
     if (!T.nextOk(target, placed, letter)) {
       say(line, mode === "spell"
         ? `Not that one! Say the word slowly: ${word ? word.word : ""}… ${picture.textContent}`
-        : (placed.length ? `Hmm, which letter comes after ${placed[placed.length - 1]}? 🤔` : `Which letter comes first? 🤔`));
+        : (placed.length ? `Hmm, which ${mode === "num" ? "number" : "letter"} comes after ${placed[placed.length - 1]}? 🤔` : `Which ${mode === "num" ? "number" : "letter"} comes first? 🤔`));
       b.classList.remove("shake");
       void b.offsetWidth;
       b.classList.add("shake");

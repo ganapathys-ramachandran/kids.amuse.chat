@@ -48,3 +48,10 @@ test("only the next letter of the target is accepted", () => {
   assert.ok(!T.nextOk(["அ", "ஆ"], [], "ஆ"));
   assert.ok(!T.nextOk(["அ"], ["அ"], "அ"));
 });
+
+test("Tamil numbers 1 to 10 are ten different numerals, in order", () => {
+  assert.equal(T.NUMBERS.length, 10);
+  assert.equal(new Set(T.NUMBERS).size, 10);
+  assert.deepEqual(T.NUMBERS.map((d) => d.codePointAt(0) - 0x0be6), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "Unicode Tamil digits ௧-௯ then ௰ (ten)");
+  assert.deepEqual(T.run(T.NUMBERS, 0, 4), ["௧", "௨", "௩", "௪"]);
+});
