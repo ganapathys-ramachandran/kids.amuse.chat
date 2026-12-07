@@ -99,6 +99,10 @@ BOOK_GUIDE = {
         "style: Ganesha with his elephant head and little mouse, Murugan with his peacock and spear, Krishna blue-skinned "
         "with a peacock feather and flute, Vishnu with conch and discus, as the story needs."
     ),
+    "tenali-raman": (
+        "A funny scene at the royal court of Vijayanagara, about 500 years ago: Tenali Raman, a cheerful, clever poet "
+        "with a tuft of hair and a big grin, and King Krishnadevaraya with his crown, drawn with gentle humour."
+    ),
     "thiruvilaiyadal": (
         "A scene from the Thiruvilaiyadal, the sacred plays of Lord Shiva in Madurai, drawn respectfully and "
         "devotionally in a traditional South Indian style: Lord Shiva as Sundareswarar with matted hair, a "

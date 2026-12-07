@@ -21,7 +21,7 @@ for it is added here, its pages use the English words. {n} is a number.
 | heading | Story time! 📖 | கதை நேரம்! 📖 |
 | lead | Old stories, told new, with a big picture on every page. Pick a language from the 🌐 menu. | பழைய கதைகள், புதிய முறையில், ஒவ்வொரு பக்கத்திலும் ஒரு பெரிய படத்துடன். 🌐 பட்டியலில் மொழியைத் தேர்ந்தெடுங்கள். |
 | shelfTitle | Amuse Stories: Picture-Book Tales | Amuse கதைகள்: படக் கதைகள் |
-| shelfDescription | Free picture-book stories for kids: the Ramayana, Mahabharata, Thiruvilaiyadal and Panchatantra, and a Tamil proverb a day, retold gently in our own words. No sign-up, no ads, nothing stored. | குழந்தைகளுக்கான இலவசப் படக் கதைகள்: இராமாயணம், மகாபாரதம், திருவிளையாடல், பஞ்சதந்திரம், தினம் ஒரு பழமொழி, எங்கள் சொந்த வார்த்தைகளில். பதிவு இல்லை, விளம்பரம் இல்லை. |
+| shelfDescription | Free picture-book stories for kids: the Ramayana, Mahabharata, Thiruvilaiyadal, Panchatantra and Tenali Raman, and a Tamil proverb a day, retold gently in our own words. No sign-up, no ads, nothing stored. | குழந்தைகளுக்கான இலவசப் படக் கதைகள்: இராமாயணம், மகாபாரதம், திருவிளையாடல், பஞ்சதந்திரம், தெனாலி ராமன், தினம் ஒரு பழமொழி, எங்கள் சொந்த வார்த்தைகளில். பதிவு இல்லை, விளம்பரம் இல்லை. |
 | backHome | ← Back to Amuse | ← Amuse முகப்புக்கு |
 | aiPicture | The picture was made with an AI image model. | படம் ஒரு AI பட மாதிரியால் உருவாக்கப்பட்டது. |
 | potdHeading | 📅 Proverb of the day | 📅 இன்று ஒரு பழமொழி |
