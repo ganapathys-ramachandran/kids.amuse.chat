@@ -115,8 +115,8 @@ BOOK_GUIDE = {
         "(a girl of about ten) and Arun (her little brother), their grandmother, fields, a temple and a pond, drawn warmly."
     ),
     "panchatantra": (
-        "Animals of an Indian forest, drawn kindly with expressive faces. Each animal looks like its real self "
-        "(a crow is a whole crow, a jackal is a whole jackal); no people unless the scene names one."
+        "Only the animals this scene names, drawn kindly with expressive faces in an Indian setting. Each animal looks "
+        "like its real self, never part child; no other animals, and no people unless the scene names one."
     ),
     "ramayana": "A scene from the Ramayana, drawn respectfully and devotionally in a traditional Indian style.",
     "mahabharata": "A scene from the Mahabharata, drawn respectfully in a traditional Indian style, long ago in palaces and forests.",
