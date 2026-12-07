@@ -516,3 +516,20 @@ test("memory box: small programs whose values stay between 0 and 12, with three 
   assert.equal(L.varLine(box, { op: "set", n: 3 }), `${box.name} = 3`);
   assert.equal(L.varLine(box, { op: "take", n: 2 }), `${box.name} = ${box.name} - 2`);
 });
+
+test("magic words: the function is called at least twice, and the count matches the unpacked dance", () => {
+  for (let seed = 1; seed <= 500; seed++) {
+    const p = L.makeFunctionPuzzle(L.seeded(seed));
+    assert.ok(p.fn.body.length >= 2 && p.fn.body.length <= 3, `seed ${seed}: 2 or 3 moves`);
+    assert.ok(p.program.length >= 3 && p.program.length <= 4, `seed ${seed}: 3 or 4 steps`);
+    assert.ok(p.program.filter((s) => s.call).length >= 2, `seed ${seed}: called twice or more`);
+    const unpacked = p.program.flatMap((s) => (s.call ? p.fn.body : [s.move]));
+    assert.deepEqual(p.moves, unpacked);
+    assert.equal(p.answer, unpacked.filter((m) => m === p.target).length);
+    assert.ok(p.fn.body.includes(p.target), `seed ${seed}: the counted move is in the magic word`);
+    assert.equal(new Set(p.choices).size, 3);
+    assert.ok(p.choices.includes(p.answer) && p.choices.every((c) => c >= 0));
+  }
+  assert.equal(L.moveLabel("clap"), "👏 clap");
+  assert.equal(L.moveLabel("nope"), "");
+});

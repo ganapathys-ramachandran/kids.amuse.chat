@@ -37,7 +37,10 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   6 variables (2026-12-07: `memoryBox` widget, `makeVarPuzzle`: 3-4 lines like `dosas = dosas + 2`, guess the
   value then watch it run; values 0-12; secret 6 = strings). One secret per chapter (tests). The menu holds at most 7 replies,
   so Meet the gang is only on the start screen now.
-  Planned next: 7 functions, 8 events, 9 algorithms, 10 build it.
+  7 functions (2026-12-07: `magicWords` widget, `makeFunctionPuzzle`: a magic word = 2-3 dance moves, a program
+  calling it 2+ times; count one move, then watch it unpack; secret 7 = functions calling functions). The menu now
+  lists only the chapters (Meet the gang and grown-ups are on the start screen).
+  Planned next: 8 events, 9 algorithms, 10 build it.
   Add a chapter: new `content/coding/botty/chapter-NN.md`, add it to `menu` in `lesson.md`, point the last
   chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.
 - **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we

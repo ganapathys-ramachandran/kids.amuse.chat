@@ -79,28 +79,31 @@ STYLE = (
     "no weapons pointed at anyone, no angry or frightening faces."
 )
 NO_TEXT = "Remember: a picture only, with no words, captions, titles, speech bubbles or signs."
+ONLY_NAMED = "Draw only the characters this scene names, doing what it says; no extra gods, heroes or children."
 BOOK_GUIDE = {
     "proverbs": (
         "Everyday life in a small Tamil village: a grandfather on the front porch (thinnai), his grandchildren Meena "
         "(a girl of about ten) and Arun (her little brother), their grandmother, fields, a temple and a pond, drawn warmly."
     ),
     "panchatantra": (
-        "Only the animals of the story in an Indian forest, drawn kindly with expressive faces: no people at all. "
-        "Each animal looks like its real self (a crow is a whole crow, a tortoise is a whole tortoise), never part child."
+        "Only the animals of the story in an Indian forest, drawn kindly with expressive faces: no people unless the "
+        "scene names one. Each animal looks like its real self (a crow is a whole crow, a jackal is a whole jackal)."
     ),
     "ramayana": (
-        "A scene from the Ramayana, drawn respectfully and devotionally in a traditional Indian style: "
-        "Lord Rama as a gentle blue-skinned prince with a bow, Sita graceful in a sari, Lakshmana beside Rama, "
-        "Hanuman as a kind and mighty monkey devotee."
+        "A scene from the Ramayana, drawn respectfully and devotionally in a traditional Indian style. When they appear: "
+        "Lord Rama is a gentle blue-skinned prince with a bow, Sita graceful in a sari, Lakshmana beside Rama, "
+        "Hanuman a kind and mighty monkey devotee."
     ),
     "mahabharata": (
-        "A scene from the Mahabharata, drawn respectfully and devotionally in a traditional Indian style: Lord Krishna "
-        "blue-skinned with a peacock feather in his crown and a flute; the five Pandava princes; Draupadi graceful in a sari."
+        "A scene from the Mahabharata, drawn respectfully in a traditional Indian style, set long ago in palaces and "
+        "forests. When they appear: Lord Krishna is blue-skinned with a peacock feather in his crown; the Pandava "
+        "princes are young royal brothers; Draupadi is graceful in a sari; Drona is an old teacher with a white beard."
     ),
     "little-gods": (
         "A scene from a beloved Hindu story for children, drawn respectfully and devotionally in a traditional Indian "
-        "style: Ganesha with his elephant head and little mouse, Murugan with his peacock and spear, Krishna blue-skinned "
-        "with a peacock feather and flute, Vishnu with conch and discus, as the story needs."
+        "style. Only the god or devotee the scene names. When they appear: Ganesha has an elephant head and a little "
+        "mouse; Murugan is a young god with a peacock and spear; little Krishna is a blue-skinned child with a peacock "
+        "feather; Vishnu is four-armed with conch and discus; Narasimha is half lion, half man, calm and protective."
     ),
     "tenali-raman": (
         "A funny scene at the royal court of Vijayanagara, about 500 years ago: Tenali Raman, a cheerful, clever poet "
@@ -108,9 +111,9 @@ BOOK_GUIDE = {
     ),
     "thiruvilaiyadal": (
         "A scene from the Thiruvilaiyadal, the sacred plays of Lord Shiva in Madurai, drawn respectfully and "
-        "devotionally in a traditional South Indian style: Lord Shiva as Sundareswarar with matted hair, a "
-        "crescent moon and the Ganga in his hair and a blue throat; Goddess Meenakshi in green, holding a parrot; "
-        "Madurai with its temple towers (gopurams), the golden lotus tank and the Vaigai river where it fits."
+        "devotionally in a traditional South Indian style. When they appear: Lord Shiva as Sundareswarar with matted "
+        "hair, a crescent moon and a blue throat; Goddess Meenakshi in green, holding a parrot. Madurai with its "
+        "temple towers (gopurams), the golden lotus tank and the Vaigai river where it fits."
     ),
 }
 
@@ -140,11 +143,13 @@ def stories() -> list[dict]:
 
 
 def prompt_for(s: dict) -> str:
-    # Summary only: no title, no dialogue, no quotation marks. Quoted words and speech make image models
-    # paint lettering on the picture (the first Ramayana sample came out with a garbled caption).
+    # The summary and the first page, with every spoken line and quotation mark taken out: quoted words and
+    # speech make image models paint lettering on the picture (the first Ramayana sample had a garbled caption).
     guide = BOOK_GUIDE.get(s["book"], "")
-    scene = re.sub(r"[\"“”‘’]", "", s["summary"])
-    return f"{STYLE} {guide} {scene} {NO_TEXT}"
+    first = re.sub(r"[\"“][^\"”]*[\"”]", " ", s["first"])
+    scene = re.sub(r"[\"“”‘’]", "", f"{s['summary']} The scene: {first}")
+    scene = " ".join(scene.split())
+    return f"{STYLE} {guide} {ONLY_NAMED} {scene} {NO_TEXT}"
 
 
 def picture_path(s: dict) -> Path:

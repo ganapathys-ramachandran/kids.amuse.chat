@@ -75,7 +75,7 @@ Botty wrote a program to bring {friend} a snack, but one step points the wrong w
 
 Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆
 
-🔍 *Secret 5 of 6 found! One more is hiding in Chapter 6.*
+🔍 *Secret 5 of 7 found! More are hiding in Chapters 6 and 7.*
 
 → [What happens next? ▶](#c5duck)
 → [Chapter 5 start](#code5)
