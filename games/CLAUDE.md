@@ -11,6 +11,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/spot/` | Spot the AI: 8 rounds (4 real, 4 AI) from `content/data/spot-the-ai.md` | `js/spot.js` |
 | `site/rhythm/` | Rhythm copycat: Botty plays a beat, kids copy it; +1 beat per round (3 to 8) | `js/rhythm.js`, `js/drums.js` |
 | `site/abc/` | ABC train (5-7): letters in order, or spell a word from `content/data/abc-words.md` | `js/abc.js`, `js/words-logic.js` |
+| `site/tamil/` | தமிழ் letter train (2026-12-07): உயிர் / மெய் / உயிர்மெய் rows in order, or spell a word (letters like யா are one carriage) from `content/data/tamil-words.md` | `js/tamil.js`, `js/tamil-logic.js`, `tests/tamil.test.js` |
 | `site/words/` | Word puzzles (8-10): 8x8 word search by theme + jumbled words, from `content/data/word-lists.md` | `js/words.js`, `js/words-logic.js` |
 | `site/sudoku/` | Sudoku: 4x4 (5-7), 6x6 (8-10), 9x9 (11-13); unique solutions, clashes in red, hints cost stars | `js/sudoku.js`, `js/sudoku-logic.js` |
 | `site/snake/` | Letter snake (8-10): eat a word's letters in order; wrong letters hop away; arrows or d-pad | `js/snake.js`, `js/snake-logic.js` |
