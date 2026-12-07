@@ -291,14 +291,14 @@ class StoryContentTests(unittest.TestCase):
 
         def look(site):
             seen["ta_shelf"] = (site / "ta" / "index.html").read_text(encoding="utf-8")
-            seen["hi_story"] = (site / "panchatantra" / "four-friends" / "hi" / "index.html").read_text(encoding="utf-8")
+            seen["hi_story"] = (site / "panchatantra" / "test-hindi-tale" / "hi" / "index.html").read_text(encoding="utf-8")
             seen["hi_shelf"] = (site / "hi" / "index.html").read_text(encoding="utf-8")
             seen["en_shelf"] = (site / "index.html").read_text(encoding="utf-8")
             seen["ta_only"] = (site / "panchatantra" / "only-tamil" / "ta" / "index.html").is_file()
             seen["no_en"] = not (site / "panchatantra" / "only-tamil" / "index.html").exists()
 
         code, err = self.broken(
-            ["07-only-tamil.ta.md", "08-four-friends.hi.md"],
+            ["97-only-tamil.ta.md", "98-test-hindi-tale.hi.md"],
             ["---\ntitle: தமிழ் மட்டும்\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n" + pages,
              "---\ntitle: चार दोस्त\nemoji: 🐢\nsummary: S\nmoral: M\nlanguage: हिन्दी\n---\n\n" + pages], look)
         self.assertEqual(code, 0, err)
