@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-"""Make one cover picture per story with an image AI (OpenAI Images API), for the Stories bookshelf.
+"""Make one cover picture per story with an image AI, for the Stories bookshelf.
 
+Two ways to make them:
+  --local   on this Mac, free and private: the open Z-Image-Turbo model (Apache-2.0) through mflux
+            (`uv tool install mflux`; the model downloads once, then everything runs offline)
+  default   the OpenAI Images API (needs a key, see below)
+
+    python3 tools/story_pictures.py --local --only ramayana/bridge   # one picture on this Mac
+    python3 tools/story_pictures.py --local                          # every missing picture
     python3 tools/story_pictures.py --dry-run              # show what would be made (no key, no network)
     python3 tools/story_pictures.py --only ramayana/bridge  # make one picture (to check the style)
     python3 tools/story_pictures.py --limit 5               # make up to 5 missing pictures
@@ -23,8 +30,10 @@ import base64
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -36,6 +45,32 @@ API_URL = "https://api.openai.com/v1/images/generations"
 MODEL = "gpt-image-2.6-flare"
 SIZE = "1536x1024"
 MAX_BYTES = 400_000  # keep each picture small for phones
+MFLUX = Path.home() / ".local" / "bin" / "mflux-generate-z-image-turbo"
+MFLUX_PY = Path.home() / ".local" / "share" / "uv" / "tools" / "mflux" / "bin" / "python"  # has Pillow
+LOCAL_W, LOCAL_H = 1536, 1024
+SHRINK = """
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+im.thumbnail((1200, 800))
+im.save(sys.argv[2], "WEBP", quality=72, method=6)
+"""
+
+
+def generate_local(prompt: str, seed: int) -> bytes:
+    """Z-Image-Turbo on this Mac through mflux (9 steps, 8-bit), then a small WebP via mflux's own Pillow."""
+    if not MFLUX.exists() or not MFLUX_PY.exists():
+        raise SystemExit("mflux isn't installed: uv tool install mflux")
+    with tempfile.TemporaryDirectory() as tmp:
+        png = Path(tmp) / "picture.png"
+        webp = Path(tmp) / "picture.webp"
+        run = subprocess.run([str(MFLUX), "--steps", "9", "--quantize", "8", "--seed", str(seed),
+                              "--width", str(LOCAL_W), "--height", str(LOCAL_H), "--prompt", prompt, "--output", str(png)],
+                             capture_output=True, text=True)
+        if run.returncode != 0 or not png.exists():
+            raise SystemExit(f"mflux failed: {(run.stderr or run.stdout)[-400:]}")
+        subprocess.run([str(MFLUX_PY), "-c", SHRINK, str(png), str(webp)], check=True)
+        return webp.read_bytes()
 
 STYLE = (
     "A gentle children's picture-book illustration, soft watercolour and gouache, warm glowing colours, "
@@ -123,6 +158,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--only", help="one story, as book/story (e.g. ramayana/bridge)")
     ap.add_argument("--limit", type=int, default=0, help="make at most this many pictures")
     ap.add_argument("--force", action="store_true", help="make pictures again even if they exist")
+    ap.add_argument("--local", action="store_true", help="make pictures on this Mac with Z-Image-Turbo (free, offline)")
+    ap.add_argument("--seed", type=int, default=7, help="starting seed for --local (change it to get a different picture)")
     args = ap.parse_args(argv)
     todo = [s for s in stories() if (not args.only or f"{s['book']}/{s['id']}" == args.only)]
     if args.only and not todo:
@@ -135,11 +172,11 @@ def main(argv: list[str]) -> int:
             print(f"{picture_path(s).relative_to(ROOT)}\n  {prompt_for(s)}\n")
         print(f"{len(todo)} picture(s) would be made")
         return 0
-    key = api_key() if todo else ""
+    key = "" if args.local or not todo else api_key()
     for k, s in enumerate(todo, 1):
         path = picture_path(s)
         print(f"[{k}/{len(todo)}] {s['book']}/{s['id']} ...", flush=True)
-        img = generate(prompt_for(s), key)
+        img = generate_local(prompt_for(s), args.seed + k) if args.local else generate(prompt_for(s), key)
         if not img.startswith(b"RIFF") or img[8:12] != b"WEBP":
             raise SystemExit("the reply was not a WebP picture")
         if len(img) > MAX_BYTES:
