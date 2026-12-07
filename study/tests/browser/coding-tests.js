@@ -283,6 +283,23 @@
     await waitFor(() => /Correct!/.test($(".bot-line", w).textContent), "the right answer");
   });
 
+  test("magic words: shows the magic word and program, unpacks the dance, and a right count solves it", async () => {
+    await goTo("c7magic");
+    const w = lastWidget();
+    assert(w.classList.contains("fn-card"), "the magic words card");
+    let p = w.puzzle;
+    assert($(".fn-def", w).textContent.startsWith(`🪄 ${p.fn.name} = `), $(".fn-def", w).textContent);
+    eq($$(".var-code li", w).length, p.program.length);
+    const wrong = p.choices.find((c) => c !== p.answer);
+    click(w, `Answer ${wrong}`);
+    await waitFor(() => /Not quite/.test($(".bot-line", w).textContent), "the wrong answer");
+    eq($(".fn-stage", w).textContent, `💃 ${p.moves.map((m) => L.moveOf(m).emoji).join(" ")}`, "the whole dance, unpacked");
+    click(w, "🔀 New dance");
+    p = w.puzzle;
+    click(w, `Answer ${p.answer}`);
+    await waitFor(() => /Correct!/.test($(".bot-line", w).textContent), "the right answer");
+  });
+
   test("robot: running nothing asks for instructions", async () => {
     await goTo("c2robot");
     const w = lastWidget();

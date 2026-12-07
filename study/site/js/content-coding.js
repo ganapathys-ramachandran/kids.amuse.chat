@@ -16,7 +16,8 @@
   "ifElse",
   "ifElseIf",
   "bugHunt",
-  "memoryBox"
+  "memoryBox",
+  "magicWords"
  ],
  "characters": {
   "idly": {
@@ -100,7 +101,8 @@
    "secret3": 0.5,
    "secret4": 0.5,
    "secret5": 0.5,
-   "secret6": 0.5
+   "secret6": 0.5,
+   "secret7": 0.5
   }
  },
  "chapters": [
@@ -352,6 +354,47 @@
     "c6q3Yes",
     "c6q3No"
    ]
+  },
+  {
+   "n": 7,
+   "title": "Botty's magic words",
+   "hub": "code7",
+   "ends": [
+    "c7q3Yes",
+    "c7q3No"
+   ],
+   "solved": [
+    "c7magic"
+   ],
+   "secrets": [
+    "c7secret"
+   ],
+   "words": [
+    "function",
+    "call",
+    "reuse"
+   ],
+   "scenes": [
+    "code7",
+    "c7function",
+    "c7call",
+    "c7callQ",
+    "c7callQYes",
+    "c7callQNo",
+    "c7magic",
+    "c7secret",
+    "c7everywhere",
+    "c7end",
+    "c7q1",
+    "c7q1Yes",
+    "c7q1No",
+    "c7q2",
+    "c7q2Yes",
+    "c7q2No",
+    "c7q3",
+    "c7q3Yes",
+    "c7q3No"
+   ]
   }
  ],
  "scenes": {
@@ -410,8 +453,8 @@
      "to": "code6"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "Chapter 7 · Magic words",
+     "to": "code7"
     }
    ]
   },
@@ -450,7 +493,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
+    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables, functions) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -604,7 +647,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 6 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 7 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -961,7 +1004,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 6 found! Remember that X…*"
+    "🔍 *Secret 2 of 7 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1246,7 +1289,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 6 found!*"
+    "🔍 *Secret 3 of 7 found!*"
    ],
    "replies": [
     {
@@ -1615,7 +1658,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 6 found! More are hiding in Chapters 5 and 6.*"
+    "🔍 *Secret 4 of 7 found! More are hiding in Chapters 5 to 7.*"
    ],
    "replies": [
     {
@@ -1941,7 +1984,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 6 found! One more is hiding in Chapter 6.*"
+    "🔍 *Secret 5 of 7 found! More are hiding in Chapters 6 and 7.*"
    ],
    "replies": [
     {
@@ -2286,7 +2329,7 @@
    "say": [
     "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
     "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
-    "🔍 *Secret 6 of 6 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 6 of 7 found! One more is hiding in Chapter 7.*"
    ],
    "replies": [
     {
@@ -2330,9 +2373,13 @@
    "who": "dosa",
    "say": [
     "*At the end of the {party}, Botty peeked into its box and beeped proudly: \"DOSAS = 24!\"* 🥞🎉",
-    "{friend} clapped. Then Botty had a new idea: \"CAN I PACK ALL MY DOSA STEPS INTO ONE MAGIC WORD?\" 🪄 **The end… for now!**"
+    "{friend} clapped. Then Botty had a new idea: \"CAN I PACK ALL MY DOSA STEPS INTO ONE MAGIC WORD?\" 🪄 *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 7 ▶",
+     "to": "code7"
+    },
     {
      "label": "Chapter 6 quiz",
      "to": "c6q1"
@@ -2447,12 +2494,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ *Vary* means change. A variable's value can change as the program runs.",
-    "You finished **Chapter 6**! 🏅 Chapter 7 is still being written. ✍️"
+    "You finished **Chapter 6**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 6 start",
-     "to": "code6"
+     "label": "Go to Chapter 7 ▶",
+     "to": "code7"
     },
     {
      "label": "Show me the menu",
@@ -2464,12 +2511,332 @@
    "who": "pongal",
    "say": [
     "Not quite! 😄 It's because its value can *vary*, which means change, while the program runs.",
-    "You finished **Chapter 6**! 🏅 Chapter 7 is still being written. ✍️"
+    "You finished **Chapter 6**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 6 start",
-     "to": "code6"
+     "label": "Go to Chapter 7 ▶",
+     "to": "code7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code7": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 7: Botty's magic words**",
+    "*Botty wanted to dance at the {party}. But its dance program was soooo long: clap, spin, clap, spin, clap, spin…* 🤖💃",
+    "{friend} yawned. \"Botty, by the time you finish reading it, the party will be over!\" 😴"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c7function"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7function": {
+   "who": "idly",
+   "say": [
+    "Idly here! Coders have a trick: give a bunch of steps one short name. That named bunch is a **function**. 🪄",
+    "Botty can write *boogie = clap, spin* once. After that, saying *boogie* does both moves. It's like a magic word! ✨"
+   ],
+   "replies": [
+    {
+     "label": "Using a magic word",
+     "to": "c7call"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7call": {
+   "who": "pongal",
+   "say": [
+    "Saying the magic word is called a **call**. When Botty calls *boogie*, it jumps to the steps inside, does them, then comes back to the next line. ↩️",
+    "And Botty can call it again and again. Write once, **reuse** many times! ♻️"
+   ],
+   "replies": [
+    {
+     "label": "Try it",
+     "to": "c7callQ"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7callQ": {
+   "who": "pongal",
+   "say": [
+    "*boogie = clap, spin.* Botty's program: boogie, boogie. **How many claps?** 👏"
+   ],
+   "replies": [
+    {
+     "label": "2 claps",
+     "to": "c7callQYes"
+    },
+    {
+     "label": "1 clap",
+     "to": "c7callQNo"
+    }
+   ]
+  },
+  "c7callQYes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Each call to boogie does one clap, and Botty called it twice."
+   ],
+   "replies": [
+    {
+     "label": "Botty's magic words ▶",
+     "to": "c7magic"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7callQNo": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Botty called boogie twice, and each call claps once: 2 claps! 👏👏"
+   ],
+   "replies": [
+    {
+     "label": "Botty's magic words ▶",
+     "to": "c7magic"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7magic": {
+   "who": "dosa",
+   "say": [
+    "Here's one of Botty's dances. 🪄 The dashed box is the magic word; the list is the program. Count the moves, tap your answer, then watch Botty dance it!",
+    {
+     "widget": "magicWords"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c7everywhere"
+    },
+    {
+     "label": "🧑‍🍳 Paati's recipe card?",
+     "to": "c7secret",
+     "when": "secret7"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7secret": {
+   "who": "vada",
+   "say": [
+    "*Vadai found an old recipe card in Paati's kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
+    "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
+    "🔍 *Secret 7 of 7 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c7everywhere"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7everywhere": {
+   "who": "poori",
+   "say": [
+    "Poori here! You use magic words every day. 🌟",
+    {
+     "list": [
+      "🦷 *Brush your teeth* means: wet the brush, add paste, brush, rinse.",
+      "🎂 *Make a cake* is a recipe full of smaller steps.",
+      "📱 A button that says *Share* calls a function inside the app."
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c7end"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    }
+   ]
+  },
+  "c7end": {
+   "who": "dosa",
+   "say": [
+    "*With its magic words, Botty's dance program fitted on a tiny card.* 🃏 Botty boogied all evening and everyone joined in! 🕺💃",
+    "Then a doorbell rang. Ding dong! 🔔 Botty froze. \"WAIT. HOW DO I KNOW WHEN SOMETHING HAPPENS?\" **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q1": {
+   "who": "pongal",
+   "say": [
+    "Chapter 7 quiz! 🥣 Question 1 of 3: a bunch of steps with one name, like a magic word, is a…"
+   ],
+   "replies": [
+    {
+     "label": "Function 🪄",
+     "to": "c7q1Yes"
+    },
+    {
+     "label": "Fountain ⛲",
+     "to": "c7q1No"
+    }
+   ]
+  },
+  "c7q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A function gives a bunch of steps one name."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c7q2"
+    }
+   ]
+  },
+  "c7q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! ⛲ Fountains are for splashing. A named bunch of steps is a **function**."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c7q2"
+    }
+   ]
+  },
+  "c7q2": {
+   "who": "pongal",
+   "say": [
+    "Question 2 of 3: *wiggle = jump, jump*. Botty's program: wiggle, wiggle, wiggle. How many jumps?"
+   ],
+   "replies": [
+    {
+     "label": "3",
+     "to": "c7q2No"
+    },
+    {
+     "label": "6",
+     "to": "c7q2Yes"
+    }
+   ]
+  },
+  "c7q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Three calls, two jumps each: 6 jumps! 🦘"
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c7q3"
+    }
+   ]
+  },
+  "c7q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Each wiggle has 2 jumps, and Botty calls it 3 times: 6 jumps. 🦘"
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c7q3"
+    }
+   ]
+  },
+  "c7q3": {
+   "who": "pongal",
+   "say": [
+    "Last one! Why do coders love functions?"
+   ],
+   "replies": [
+    {
+     "label": "Write once, use again",
+     "to": "c7q3Yes"
+    },
+    {
+     "label": "They make it longer",
+     "to": "c7q3No"
+    }
+   ]
+  },
+  "c7q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Write the steps once, then reuse them by name. Shorter, tidier, fewer bugs!",
+    "You finished **Chapter 7**! 🏅 Chapter 8 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Functions make programs *shorter*: write the steps once, then reuse them by name.",
+    "You finished **Chapter 7**! 🏅 Chapter 8 is still being written. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
     },
     {
      "label": "Show me the menu",

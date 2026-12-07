@@ -68,7 +68,7 @@ jobs:
         working-directory: games
         run: |
           python -m unittest discover tests -v
-          node --test tests/logic.test.js tests/puzzles.test.js
+          node --test tests/logic.test.js tests/puzzles.test.js tests/tamil.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
       - name: Stories

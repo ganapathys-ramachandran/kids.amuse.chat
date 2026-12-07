@@ -75,7 +75,7 @@ Botty's turn to count! Read the little program from top to bottom. Each line cha
 
 Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿
 
-🔍 *Secret 6 of 6 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 6 of 7 found! One more is hiding in Chapter 7.*
 
 → [What happens next? ▶](#c6games)
 → [Chapter 6 start](#code6)
@@ -97,8 +97,9 @@ Poori here! Every game you play is full of variables. 🎮
 
 *At the end of the {party}, Botty peeked into its box and beeped proudly: "DOSAS = 24!"* 🥞🎉
 
-{friend} clapped. Then Botty had a new idea: "CAN I PACK ALL MY DOSA STEPS INTO ONE MAGIC WORD?" 🪄 **The end… for now!**
+{friend} clapped. Then Botty had a new idea: "CAN I PACK ALL MY DOSA STEPS INTO ONE MAGIC WORD?" 🪄 *To be continued…*
 
+→ [Go to Chapter 7 ▶](#code7)
 → [Chapter 6 quiz](#c6q1)
 → [Chapter 6 start](#code6)
 → [Show me the menu](#menu)
@@ -152,16 +153,16 @@ Last one! Why is it called a *variable*?
 
 Correct! ✅ *Vary* means change. A variable's value can change as the program runs.
 
-You finished **Chapter 6**! 🏅 Chapter 7 is still being written. ✍️
+You finished **Chapter 6**! 🏅 The story continues…
 
-→ [Chapter 6 start](#code6)
+→ [Go to Chapter 7 ▶](#code7)
 → [Show me the menu](#menu)
 
 ## c6q3No @pongal
 
 Not quite! 😄 It's because its value can *vary*, which means change, while the program runs.
 
-You finished **Chapter 6**! 🏅 Chapter 7 is still being written. ✍️
+You finished **Chapter 6**! 🏅 The story continues…
 
-→ [Chapter 6 start](#code6)
+→ [Go to Chapter 7 ▶](#code7)
 → [Show me the menu](#menu)

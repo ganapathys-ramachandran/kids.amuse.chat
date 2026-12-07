@@ -334,6 +334,88 @@
     return card;
   }
 
+  /* ---------- Chapter 7: Botty's magic words (functions) ---------- */
+
+  function magicWords(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let puzzle = L.makeFunctionPuzzle(rand);
+    let busy = false;
+
+    const def = el("p", { className: "fn-def" });
+    const code = el("ol", { className: "var-code", "aria-label": "Botty's program" });
+    const stage = el("p", { className: "fn-stage", "aria-live": "polite" });
+    const ask = el("p", { className: "hint" });
+    const choices = el("div", { className: "row-buttons var-choices", role: "group", "aria-label": "Your answer" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New dance" });
+    const buttons = () => Array.from(choices.querySelectorAll("button"));
+
+    function build() {
+      busy = false;
+      const target = L.moveOf(puzzle.target);
+      def.textContent = `🪄 ${puzzle.fn.name} = ${puzzle.fn.body.map(L.moveLabel).join(", ")}`;
+      code.replaceChildren(...puzzle.program.map((step) => el("li", { textContent: step.call ? `🪄 ${puzzle.fn.name}` : L.moveLabel(step.move) })));
+      stage.textContent = "💃 …";
+      ask.textContent = `How many times does Botty ${target.id} ${target.emoji} in this dance?`;
+      line.textContent = "Tap your answer, then watch Botty dance.";
+      choices.replaceChildren(...puzzle.choices.map((v) => {
+        const b = el("button", { type: "button", className: "btn ghost small", textContent: String(v), "aria-label": `Answer ${v}` });
+        b.addEventListener("click", () => answer(v));
+        return b;
+      }));
+      card.puzzle = puzzle; // read-only hook for the browser tests
+    }
+
+    async function answer(v) {
+      if (busy) return;
+      busy = true;
+      for (const b of buttons()) b.disabled = true;
+      newBtn.disabled = true;
+      const rows = Array.from(code.children);
+      let done = [];
+      for (let i = 0; i < puzzle.program.length; i++) {
+        rows.forEach((row, k) => row.classList.toggle("now", k === i));
+        const step = puzzle.program[i];
+        for (const id of step.call ? puzzle.fn.body : [step.move]) {
+          done = done.concat(L.moveOf(id).emoji);
+          stage.textContent = `💃 ${done.join(" ")}`;
+          await sleep(350);
+        }
+      }
+      rows.forEach((row) => row.classList.remove("now"));
+      newBtn.disabled = false;
+      const target = L.moveOf(puzzle.target);
+      if (v === puzzle.answer) {
+        say(line, `Correct! ✅ Botty did ${puzzle.answer} × ${target.emoji}. You unpacked the magic word!`);
+        solved({ answer: v });
+      } else {
+        say(line, `Not quite! Count the ${target.emoji}: it's ${puzzle.answer}. Every 🪄 ${puzzle.fn.name} brings its moves along. Try a new dance!`);
+      }
+    }
+
+    newBtn.addEventListener("click", () => {
+      if (newBtn.disabled) return;
+      puzzle = L.makeFunctionPuzzle(rand);
+      build();
+    });
+
+    const card = el(
+      "div",
+      { className: "widget var-card fn-card" },
+      el("h3", { textContent: "Botty's magic words 🪄" }),
+      def,
+      code,
+      stage,
+      ask,
+      choices,
+      el("div", { className: "row-buttons" }, newBtn),
+      line
+    );
+    build();
+    return card;
+  }
+
   /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
 
   function ruleGame(kind, opts) {
@@ -421,5 +503,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

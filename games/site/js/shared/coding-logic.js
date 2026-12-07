@@ -257,6 +257,54 @@
     return `${box.name} = ${box.name} ${line.op === "add" ? "+" : "-"} ${line.n}`;
   }
 
+  /* ---------- Chapter 7: functions (Botty's magic words) ---------- */
+
+  const MOVES = Object.freeze([
+    Object.freeze({ id: "clap", emoji: "👏" }),
+    Object.freeze({ id: "stomp", emoji: "🦶" }),
+    Object.freeze({ id: "spin", emoji: "🌀" }),
+    Object.freeze({ id: "jump", emoji: "🦘" }),
+  ]);
+  const MAGIC_NAMES = Object.freeze(["boogie", "twirl", "shimmy", "wiggle"]);
+
+  // A magic word (a function) made of 2 or 3 moves, and a program of 3 or 4 steps that uses it at least
+  // twice. The question: how many times does Botty do one of the magic word's moves?
+  //   fn: { name, body: [moveId] }, program: [{ call: true } | { move: moveId }], target: moveId,
+  //   moves: the whole dance, unpacked; answer; choices (3 different numbers).
+  function makeFunctionPuzzle(rand) {
+    const r = typeof rand === "function" ? rand : Math.random;
+    const ids = MOVES.map((m) => m.id);
+    const name = MAGIC_NAMES[pickInt(r, MAGIC_NAMES.length)];
+    const body = [];
+    const size = 2 + pickInt(r, 2);
+    while (body.length < size) body.push(ids[pickInt(r, ids.length)]);
+    const length = 3 + pickInt(r, 2);
+    const program = [];
+    let calls = 0;
+    while (program.length < length) {
+      const left = length - program.length;
+      const call = calls < 2 && left <= 2 - calls ? true : r() < 0.6;
+      if (call) calls++;
+      program.push(call ? { call: true } : { move: ids[pickInt(r, ids.length)] });
+    }
+    const target = body[pickInt(r, body.length)];
+    const moves = program.flatMap((step) => (step.call ? body : [step.move]));
+    const answer = moves.filter((m) => m === target).length;
+    const near = [answer + 1, answer - 1, answer + 2, answer - 2, answer + 3].filter((v) => v >= 0 && v !== answer);
+    const choices = [answer, near[0], near[1]];
+    for (let i = choices.length - 1; i > 0; i--) {
+      const j = pickInt(r, i + 1);
+      [choices[i], choices[j]] = [choices[j], choices[i]];
+    }
+    return { fn: { name, body }, program, target, moves, answer, choices };
+  }
+
+  const moveOf = (id) => MOVES.find((m) => m.id === id) || null;
+  const moveLabel = (id) => {
+    const m = moveOf(id);
+    return m ? `${m.emoji} ${m.id}` : "";
+  };
+
   /* ---------- Chapter 4: if / else rules ---------- */
 
   const WEATHER = Object.freeze({ rainy: "🌧️", sunny: "☀️", windy: "🌬️" });
@@ -326,6 +374,7 @@
     isBlock, isWall, moveCount, run, addStep, setRepeat, undo, blockLabel,
     KINDS, solve, seeded, transform, makeMaze, makeBug, turnStep,
     BOXES, MAX_BOX, makeVarPuzzle, varLine,
+    MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -77,7 +77,7 @@ Tap them in the right order to write Botty's very first **program**.
 
 It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆
 
-🔍 *Secret 1 of 6 found! The others only appear in some stories. Keep playing to find them all.*
+🔍 *Secret 1 of 7 found! The others only appear in some stories. Keep playing to find them all.*
 
 → [What happens next? ▶](#c1end)
 → [Chapter 1 start](#code1)

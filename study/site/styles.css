@@ -286,6 +286,8 @@ a.lesson:hover { border-color: var(--accent); }
 .var-code li.now { background: var(--accent); color: var(--accent-ink); }
 .var-code li.now::before { color: inherit; }
 .var-box { font-size: 1.15rem; font-weight: 800; margin: 0.4rem 0; overflow-wrap: anywhere; }
+.fn-def { margin: 0.3rem 0; padding: 0.5rem 0.8rem; border-radius: 12px; border: 2px dashed var(--accent); font-weight: 800; }
+.fn-stage { font-size: 1.4rem; min-height: 2rem; margin: 0.4rem 0; overflow-wrap: anywhere; }
 
 /* Storybook chapter titles ("📖 **Chapter 1: …**") */
 .msg.chapter .bubble {
