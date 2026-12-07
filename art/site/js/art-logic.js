@@ -64,6 +64,30 @@
     return sorted.map((s, i) => ({ ...s, id: i }));
   };
 
+  // A five-pointed star as a path, for the night skies.
+  function star(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 ? r * 0.45 : r;
+      pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`);
+    }
+    return { kind: "path", d: `M ${pts.join(" L ")} Z` };
+  }
+
+  // The peacock's fan: feathers on an arc above its body, each with an eye.
+  function feathers() {
+    const out = [];
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI + (i + 0.5) * (Math.PI / 9);
+      const x = 150 + 92 * Math.cos(a);
+      const y = 205 + 92 * Math.sin(a);
+      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 20 });
+      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 8 });
+    }
+    return out;
+  }
+
   const SCENES = Object.freeze({
     house: () => number([
       { kind: "rect", x: 0, y: 0, w: 300, h: 210, back: true }, // sky
@@ -94,6 +118,64 @@
       { kind: "path", d: "M 250 300 Q 262 230 275 300 Z" }, // weed
       { kind: "ellipse", cx: 150, cy: 292, rx: 150, ry: 14 }, // sand
     ]),
+    diya: () => number([
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // night sky
+      { kind: "circle", cx: 245, cy: 55, r: 24 }, // moon
+      star(55, 60, 16),
+      star(110, 35, 10),
+      star(200, 110, 9),
+      { kind: "path", d: "M 70 200 Q 150 275 230 200 Z" }, // lamp bowl
+      { kind: "ellipse", cx: 150, cy: 200, rx: 80, ry: 13 }, // rim
+      { kind: "path", d: "M 150 112 Q 185 160 150 192 Q 115 160 150 112 Z" }, // flame
+      { kind: "path", d: "M 150 140 Q 166 166 150 186 Q 134 166 150 140 Z" }, // inner flame
+      { kind: "path", d: "M 112 270 L 188 270 L 172 236 L 128 236 Z" }, // stand
+      { kind: "circle", cx: 40, cy: 268, r: 10 }, // kolam dot
+      { kind: "circle", cx: 260, cy: 268, r: 10 }, // kolam dot
+    ]),
+    elephant: () => number([
+      { kind: "rect", x: 0, y: 0, w: 300, h: 240, back: true }, // sky
+      { kind: "rect", x: 0, y: 240, w: 300, h: 60 }, // ground
+      { kind: "circle", cx: 255, cy: 45, r: 22 }, // sun
+      { kind: "rect", x: 108, y: 195, w: 24, h: 55 }, // leg
+      { kind: "rect", x: 145, y: 200, w: 24, h: 50 }, // leg
+      { kind: "rect", x: 190, y: 200, w: 24, h: 50 }, // leg
+      { kind: "rect", x: 222, y: 195, w: 24, h: 55 }, // leg
+      { kind: "ellipse", cx: 175, cy: 160, rx: 85, ry: 58 }, // body
+      { kind: "path", d: "M 140 104 L 210 104 L 222 160 L 128 160 Z" }, // festival blanket
+      { kind: "path", d: "M 258 150 Q 278 172 266 198 L 259 195 Q 268 172 250 157 Z" }, // tail
+      { kind: "circle", cx: 92, cy: 128, r: 45 }, // head
+      { kind: "ellipse", cx: 115, cy: 128, rx: 26, ry: 38 }, // ear
+      { kind: "path", d: "M 58 140 Q 36 200 60 238 L 76 232 Q 60 198 80 152 Z" }, // trunk
+      { kind: "circle", cx: 78, cy: 115, r: 6 }, // eye
+      { kind: "path", d: "M 70 90 L 92 74 L 114 90 Q 92 100 70 90 Z" }, // forehead jewel
+    ]),
+    kite: () => number([
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // sky
+      { kind: "circle", cx: 255, cy: 45, r: 22 }, // sun
+      { kind: "ellipse", cx: 60, cy: 50, rx: 40, ry: 15 }, // cloud
+      { kind: "ellipse", cx: 235, cy: 150, rx: 34, ry: 12 }, // cloud
+      { kind: "path", d: "M 150 40 L 150 120 L 80 120 Z" }, // kite
+      { kind: "path", d: "M 150 40 L 220 120 L 150 120 Z" }, // kite
+      { kind: "path", d: "M 80 120 L 150 120 L 150 215 Z" }, // kite
+      { kind: "path", d: "M 220 120 L 150 120 L 150 215 Z" }, // kite
+      { kind: "path", d: "M 138 228 L 150 238 L 138 248 Z" }, // tail bow
+      { kind: "path", d: "M 162 228 L 150 238 L 162 248 Z" }, // tail bow
+      { kind: "path", d: "M 128 258 L 140 268 L 128 278 Z" }, // tail bow
+      { kind: "path", d: "M 152 258 L 140 268 L 152 278 Z" }, // tail bow
+      { kind: "ellipse", cx: 150, cy: 310, rx: 190, ry: 40 }, // hill
+    ]),
+    peacock: () => number([
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // garden
+      { kind: "path", d: "M 45 205 A 105 105 0 0 1 255 205 Z" }, // tail fan
+      ...feathers(),
+      { kind: "path", d: "M 138 245 Q 124 175 150 140 Q 176 175 162 245 Z" }, // body
+      { kind: "circle", cx: 150, cy: 128, r: 15 }, // head
+      { kind: "path", d: "M 163 124 L 180 129 L 163 134 Z" }, // beak
+      { kind: "circle", cx: 141, cy: 106, r: 4 }, // crest
+      { kind: "circle", cx: 150, cy: 102, r: 4 }, // crest
+      { kind: "circle", cx: 159, cy: 106, r: 4 }, // crest
+      { kind: "ellipse", cx: 150, cy: 282, rx: 150, ry: 18 }, // grass
+    ]),
     rocket: () => number([
       { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // space
       { kind: "circle", cx: 60, cy: 60, r: 22 }, // planet
@@ -113,7 +195,7 @@
     if (!SCENES[name]) return null;
     return { name: name[0].toUpperCase() + name.slice(1), viewBox: [300, 300], shapes: SCENES[name]() };
   }
-  const PAGES = Object.freeze(["mandala", "house", "fish", "rocket"]);
+  const PAGES = Object.freeze(["mandala", "house", "fish", "rocket", "diya", "elephant", "kite", "peacock"]);
 
   const api = { COLOURS, SIZES, STICKERS, MODES, PAGES, mirrorPoints, mandala, page };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -20,7 +20,7 @@
     return n;
   };
   const NAMES = ["Black", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "Brown", "White"];
-  const PAGE_LABELS = { mandala: "🌸 Mandala", house: "🏠 House", fish: "🐟 Fish", rocket: "🚀 Rocket" };
+  const PAGE_LABELS = { mandala: "🌸 Mandala", house: "🏠 House", fish: "🐟 Fish", rocket: "🚀 Rocket", diya: "🪔 Diya", elephant: "🐘 Elephant", kite: "🪁 Kite", peacock: "🦚 Peacock" };
 
   const stage = doc.getElementById("art");
   const holder = el("div", { className: "colour-page" });
