@@ -332,6 +332,20 @@
     eq($$(".sort-item small", w).map((s) => s.textContent).join(""), "12345");
   });
 
+  test("grand finale: a big 6x6 loops maze, solved with the shortest looped program", async () => {
+    await goTo("c10build");
+    const w = lastWidget();
+    assert(w.classList.contains("robot"), "a robot card");
+    eq($("h3", w).textContent, "Botty's grand finale 🎆");
+    const p = w.puzzle;
+    eq(p.size, 6);
+    assert($$("button", w).some((b) => /^×/.test(b.textContent)), "loop buttons");
+    const best = L.solve(p);
+    enter(w, best);
+    const msg = await runAndWait(w);
+    assert(msg.startsWith(`Yay! 🎉 Botty reached ${story.vars.friend} in ${best.length} steps.`), msg);
+  });
+
   test("robot: running nothing asks for instructions", async () => {
     await goTo("c2robot");
     const w = lastWidget();

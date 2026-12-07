@@ -19,7 +19,8 @@
   "memoryBox",
   "magicWords",
   "eventGame",
-  "sortGame"
+  "sortGame",
+  "finale"
  ],
  "characters": {
   "idly": {
@@ -106,7 +107,8 @@
    "secret6": 0.5,
    "secret7": 0.5,
    "secret8": 0.5,
-   "secret9": 0.5
+   "secret9": 0.5,
+   "secret10": 0.5
   }
  },
  "chapters": [
@@ -481,6 +483,46 @@
     "c9q3Yes",
     "c9q3No"
    ]
+  },
+  {
+   "n": 10,
+   "title": "Botty's grand finale",
+   "hub": "code10",
+   "ends": [
+    "c10q3Yes",
+    "c10q3No"
+   ],
+   "solved": [
+    "c10build"
+   ],
+   "secrets": [
+    "c10secret"
+   ],
+   "words": [
+    "project",
+    "plan",
+    "share"
+   ],
+   "scenes": [
+    "code10",
+    "c10plan",
+    "c10planQ",
+    "c10planQYes",
+    "c10planQNo",
+    "c10build",
+    "c10secret",
+    "c10share",
+    "c10end",
+    "c10q1",
+    "c10q1Yes",
+    "c10q1No",
+    "c10q2",
+    "c10q2Yes",
+    "c10q2No",
+    "c10q3",
+    "c10q3Yes",
+    "c10q3No"
+   ]
   }
  ],
  "scenes": {
@@ -511,7 +553,7 @@
   },
   "menu": {
    "say": [
-    "Pick a chapter! 📚 Each one is a little trickier than the last. More chapters are being written. ✍️"
+    "Pick a chapter! 📚 Each one is a little trickier than the last. There are 10 in all."
    ],
    "replies": [
     {
@@ -519,7 +561,7 @@
      "to": "menuA"
     },
     {
-     "label": "Chapters 5 to 9",
+     "label": "Chapters 5 to 10",
      "to": "menuB"
     },
     {
@@ -554,14 +596,14 @@
      "to": "code4"
     },
     {
-     "label": "Chapters 5 to 9",
+     "label": "Chapters 5 to 10",
      "to": "menuB"
     }
    ]
   },
   "menuB": {
    "say": [
-    "Chapters 5 to 9: Botty gets clever. 🧠"
+    "Chapters 5 to 10: Botty gets clever. 🧠"
    ],
    "replies": [
     {
@@ -583,6 +625,10 @@
     {
      "label": "Chapter 9 · Tiffin sort",
      "to": "code9"
+    },
+    {
+     "label": "Chapter 10 · Grand finale",
+     "to": "code10"
     },
     {
      "label": "Chapters 1 to 4",
@@ -625,7 +671,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches the ideas behind coding (instructions, sequences, loops, if/else, debugging, variables, functions, events, algorithms) as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
+    "It teaches the ideas behind coding, from instructions and loops to variables, functions and algorithms, as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.",
     "The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -779,7 +825,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 9 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 10 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -1136,7 +1182,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 9 found! Remember that X…*"
+    "🔍 *Secret 2 of 10 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1421,7 +1467,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 9 found!*"
+    "🔍 *Secret 3 of 10 found!*"
    ],
    "replies": [
     {
@@ -1790,7 +1836,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 9 found! More are hiding in Chapters 5 to 9.*"
+    "🔍 *Secret 4 of 10 found! More are hiding in Chapters 5 to 10.*"
    ],
    "replies": [
     {
@@ -2116,7 +2162,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 9 found! More are hiding in Chapters 6 to 9.*"
+    "🔍 *Secret 5 of 10 found! More are hiding in Chapters 6 to 10.*"
    ],
    "replies": [
     {
@@ -2461,7 +2507,7 @@
    "say": [
     "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
     "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
-    "🔍 *Secret 6 of 9 found! More are hiding in Chapters 7 to 9.*"
+    "🔍 *Secret 6 of 10 found! More are hiding in Chapters 7 to 10.*"
    ],
    "replies": [
     {
@@ -2789,7 +2835,7 @@
    "say": [
     "*Vadai found an old recipe card in Paati's kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
     "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
-    "🔍 *Secret 7 of 9 found! More are hiding in Chapters 8 and 9.*"
+    "🔍 *Secret 7 of 10 found! More are hiding in Chapters 8 to 10.*"
    ],
    "replies": [
     {
@@ -3113,7 +3159,7 @@
    "say": [
     "*Vadai pressed a key on the Amuse music keyboard, and it played a note.* 🎹🕵️",
     "Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂",
-    "🔍 *Secret 8 of 9 found! One more is hiding in Chapter 9.*"
+    "🔍 *Secret 8 of 10 found! More are hiding in Chapters 9 and 10.*"
    ],
    "replies": [
     {
@@ -3443,7 +3489,7 @@
    "say": [
     "*Vadai visited the Tiffin Town library. The librarian found a book among thousands in seconds!* 📚🕵️",
     "Her trick: open the shelf in the middle. Too far? Look in the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍",
-    "🔍 *Secret 9 of 9 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 9 of 10 found! The last one is hiding in Chapter 10.*"
    ],
    "replies": [
     {
@@ -3477,9 +3523,13 @@
    "who": "dosa",
    "say": [
     "*Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🍱🎉",
-    "Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. \"I THINK… I COULD BUILD SOMETHING OF MY OWN.\" 🛠️ **The end… for now!**"
+    "Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. \"I THINK… I COULD BUILD SOMETHING OF MY OWN.\" 🛠️ *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 10 ▶",
+     "to": "code10"
+    },
     {
      "label": "Chapter 9 quiz",
      "to": "c9q1"
@@ -3594,12 +3644,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ Fewer steps for the same result: that's efficient.",
-    "You finished **Chapter 9**! 🏅 Chapter 10 is still being written. ✍️"
+    "You finished **Chapter 9**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 9 start",
-     "to": "code9"
+     "label": "Go to Chapter 10 ▶",
+     "to": "code10"
     },
     {
      "label": "Show me the menu",
@@ -3611,12 +3661,315 @@
    "who": "pongal",
    "say": [
     "Not quite! The one with fewer steps, 5 swaps, is more efficient. ⚡",
-    "You finished **Chapter 9**! 🏅 Chapter 10 is still being written. ✍️"
+    "You finished **Chapter 9**! 🏅 The story continues…"
    ],
    "replies": [
     {
-     "label": "Chapter 9 start",
-     "to": "code9"
+     "label": "Go to Chapter 10 ▶",
+     "to": "code10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code10": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 10: Botty's grand finale**",
+    "*It was the last night of the {party}, and Tiffin Town wanted a show.* 🎆",
+    "Botty rolled onto the stage. \"I WILL BUILD MY OWN **PROJECT**: A DELIVERY TO THE TOP OF THE BIG TOWER!\" Everyone gasped. 🤖🏗️"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c10plan"
+    },
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10plan": {
+   "who": "idly",
+   "say": [
+    "Idly here! Every big **project** starts with a **plan**. 📝 Real coders do it in four steps:",
+    {
+     "list": [
+      "🗺️ Plan what you want to build.",
+      "⌨️ Write the code, step by step.",
+      "🧪 Test it, then 🐛 debug what goes wrong."
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Ready? Plan first!",
+     "to": "c10planQ"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    }
+   ]
+  },
+  "c10planQ": {
+   "who": "pongal",
+   "say": [
+    "Botty wants to build a maze program. **What should Botty do first?**"
+   ],
+   "replies": [
+    {
+     "label": "Make a plan",
+     "to": "c10planQYes"
+    },
+    {
+     "label": "Start running",
+     "to": "c10planQNo"
+    }
+   ]
+  },
+  "c10planQYes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Look at the maze, find a route, then write it down. A good plan saves lots of bugs!"
+   ],
+   "replies": [
+    {
+     "label": "The grand finale ▶",
+     "to": "c10build"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    }
+   ]
+  },
+  "c10planQNo": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Running first means bumping into things. 🙈 Make a plan first, then write the code."
+   ],
+   "replies": [
+    {
+     "label": "The grand finale ▶",
+     "to": "c10build"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    }
+   ]
+  },
+  "c10build": {
+   "who": "dosa",
+   "say": [
+    "The big tower maze! 🗼 It's 6 squares wide and twisty. Plan a route, use **loops** (the × buttons) to keep it short, then Run. If Botty bumps, debug and try again!",
+    {
+     "widget": "finale"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c10share"
+    },
+    {
+     "label": "🎁 A present for you?",
+     "to": "c10secret",
+     "when": "secret10"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    }
+   ]
+  },
+  "c10secret": {
+   "who": "vada",
+   "say": [
+    "*Behind the stage, Vadai found a little box with a bow. Inside was a tiny tag that said: for the coder who helped Botty.* 🎁🕵️",
+    "That's you! You've learned instructions, sequences, loops, if/else, debugging, variables, functions, events and algorithms. Real coders use exactly these every day. 🌟",
+    "🔍 *Secret 10 of 10 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c10share"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    }
+   ]
+  },
+  "c10share": {
+   "who": "poori",
+   "say": [
+    "Poori here! The last step of a project is to **share** it: show friends, explain how it works, and ask what they think. 🗣️",
+    "Then they spot bugs you missed, and you make it even better. Coding is a team game! 🤝"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c10end"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    }
+   ]
+  },
+  "c10end": {
+   "who": "dosa",
+   "say": [
+    "*Botty zoomed through the twisty maze, up the tower, and placed a golden dosa right on top. The crowd went wild!* 🥞🎆",
+    "{friend} hugged Botty. \"You're not a silly robot any more.\" Botty beeped softly: \"I HAD A GOOD TEACHER.\" It meant *you*. 💛 **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q1": {
+   "who": "pongal",
+   "say": [
+    "Final quiz! 🥣 Question 1 of 3: what comes first in a coding project?"
+   ],
+   "replies": [
+    {
+     "label": "Plan",
+     "to": "c10q1Yes"
+    },
+    {
+     "label": "Share",
+     "to": "c10q1No"
+    }
+   ]
+  },
+  "c10q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Plan, write, test, debug, share."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c10q2"
+    }
+   ]
+  },
+  "c10q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Sharing comes last. First you **plan**, then write, test and debug. 📝"
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c10q2"
+    }
+   ]
+  },
+  "c10q2": {
+   "who": "pongal",
+   "say": [
+    "Question 2 of 3: Botty's program works, but a friend finds a bug. What now?"
+   ],
+   "replies": [
+    {
+     "label": "Debug and improve it",
+     "to": "c10q2Yes"
+    },
+    {
+     "label": "Give up",
+     "to": "c10q2No"
+    }
+   ]
+  },
+  "c10q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Every program can get better. Bugs are clues, not failures."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c10q3"
+    }
+   ]
+  },
+  "c10q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 😊 Never give up: find the bug, fix it, and the program gets better."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c10q3"
+    }
+   ]
+  },
+  "c10q3": {
+   "who": "pongal",
+   "say": [
+    "Last one of all! Which of these did Botty learn on its big adventure?"
+   ],
+   "replies": [
+    {
+     "label": "Loops and functions",
+     "to": "c10q3Yes"
+    },
+    {
+     "label": "How to fly",
+     "to": "c10q3No"
+    }
+   ]
+  },
+  "c10q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Loops, functions and much more. And so did you!",
+    "You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 🪽 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!",
+    "You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
     },
     {
      "label": "Show me the menu",

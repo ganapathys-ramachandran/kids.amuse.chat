@@ -75,7 +75,7 @@ Uh-oh. Someone mixed up Botty's handlers! 🙃 Tap each one to change it, then p
 
 Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂
 
-🔍 *Secret 8 of 9 found! One more is hiding in Chapter 9.*
+🔍 *Secret 8 of 10 found! More are hiding in Chapters 9 and 10.*
 
 → [What happens next? ▶](#c8games)
 → [Chapter 8 start](#code8)

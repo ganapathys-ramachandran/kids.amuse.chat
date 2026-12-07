@@ -25,7 +25,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study`, `/study/ai`, `/study/coding`).
 
-## Lesson 2: Coding (`site/coding/`, added 2026-12-05; user approved a 10-level plan, Levels 1-3 built)
+## Lesson 2: Coding (`site/coding/`, added 2026-12-05; user approved a 10-level plan; all 10 built by 2026-12-07)
 - Same chat engine (`chat.js`, `lesson.js`) with its own files: `coding-logic.js` (pure: recipe order,
   robot grid `run`/`solve`/`makeMaze`, if/else rules `decide`/`checkRule`/`makeDays`), story in
   `content/coding/`, `coding-games.js` (sets `IdlyGames`: `recipe`, `robot`, `robotLoop`,
@@ -45,7 +45,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   pickers, `menuA` (1-4) and `menuB` (5-8).
   9 algorithms (2026-12-07: `sortGame` widget: 5 tiffin boxes, ⇄ swaps neighbours, fewest swaps = inversions;
   efficient; secret 9 = binary search). Menu: `menuA` 1-4, `menuB` 5-9.
-  Planned next: 10 build it.
+  10 grand finale (2026-12-07: plan, write, test, debug, share; `finale` widget = robot card on a 6x6 loops maze
+  (makeMaze "secret" recipe); secret 10 = a present for the coder). All 10 chapters done; one secret per chapter.
+  Tests handle two-digit chapters (c10q1, secret10).
   Add a chapter: new `content/coding/botty/chapter-NN.md`, add it to `menu` in `lesson.md`, point the last
   chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.
 - **Mix-and-match** (user, 2026-12-05: "create the story dynamically… more puzzling"; chose pieces we
