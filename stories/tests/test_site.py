@@ -262,6 +262,7 @@ class StoryContentTests(unittest.TestCase):
             words = len(re.findall(r"[^\s#]+", re.sub(r"(?m)^## .*$", "", body)))
             self.assertLess(words, 700, f"{md.name}: keep stories short enough to listen to in one go")
             self.assertNotRegex(body, r"(?i)\b(kill|killed|blood|die|died|dead|stupid|hate)\b", f"{md.name}: gentle words only")
+            self.assertNotIn("முட்டாள்", body, f"{md.name}: gentle words only (Tamil: no name-calling)")
             for para in re.split(r"\n\s*\n", body):
                 if para.strip() and not para.startswith("## "):
                     for sentence in re.split(r"(?<=[.!?])\s+", " ".join(para.split())):
