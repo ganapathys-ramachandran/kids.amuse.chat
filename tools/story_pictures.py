@@ -153,6 +153,62 @@ LOOKS = {
 }
 
 
+# The scene to draw, for stories whose summary and first page would picture the wrong moment.
+# Use it when the opening shows the very thing the moral warns against (a child must never be
+# drawn doing the unsafe thing a story teaches them not to do). Plain words, no speech or quotes.
+SCENE = {
+    "proverbs/know-the-depth": (
+        "A grandfather stands at the edge of a village pond on a hot summer day, pushing a long wooden stick "
+        "straight down into the water to measure how deep it is; the stick goes in almost to his shoulder. "
+        "His little grandson Arun stands safely on the dry bank beside him, watching the stick with wide, "
+        "curious eyes, his friends waiting behind him. Nobody is in the water."
+    ),
+    "proverbs/fly-at-the-forge": (
+        "At the village blacksmith's open-air workshop, the blacksmith hammers a glowing piece of iron on an anvil. "
+        "Little Arun stands a safe distance away beside his grandfather, who gently holds his hand; Arun watches "
+        "with wide, curious eyes. No child touches any tool or goes near the fire."
+    ),
+    "proverbs/truth-wins": (
+        "A boy, Arun, stands in front of his grandfather on the front porch, holding a cricket ball in both hands and "
+        "looking down, a little ashamed but brave. Behind them one window pane has a small crack. The grandfather "
+        "listens kindly. Nothing is flying or falling, and nobody is hurt."
+    ),
+    # These openings had only speech, sound words or a spelled-out word, which got painted on as lettering.
+    "proverbs/easy-to-say": (
+        "A little boy, Arun, waters a row of young tomato plants in a small village garden with a watering can, "
+        "while his grandmother watches from nearby with a warm smile. A few small red tomatoes hang on the plants."
+    ),
+    "proverbs/protect-before": (
+        "Evening in a cosy village home lit by a small lamp. A little boy, Arun, in his night clothes, brushes his "
+        "teeth at an outdoor water tap with a toothbrush, while his grandfather sits nearby on the porch, smiling."
+    ),
+    "proverbs/mustard-seed": (
+        "Beside two big stones in a village lane, the smallest girl in the village, Selvi, reaches her tiny hand into "
+        "a narrow crack between the stones to fetch a dropped key, while a tea-shop man and a few taller children "
+        "watch in surprise."
+    ),
+    "proverbs/elephant-slips": (
+        "On a village street on a festival day, a gentle temple elephant with festival decorations has just sat down "
+        "on the road with a surprised, funny face, unhurt. A grandfather and his granddaughter Meena watch from "
+        "nearby and smile kindly."
+    ),
+}
+
+# Books whose summary opens with a saying ("Transliteration: meaning. Story..."). Image models paint that
+# saying onto the picture as lettering (every skipped proverb on 2026-12-09 had it written on), so the prompt
+# keeps only the story part after it.
+SAYING_FIRST = {"proverbs"}
+
+
+def story_part(book: str, summary: str) -> str:
+    """The summary without its opening saying, for books in SAYING_FIRST; otherwise unchanged."""
+    if book not in SAYING_FIRST or ":" not in summary:
+        return summary
+    after = summary.split(":", 1)[1]
+    parts = re.split(r"(?<=[.!?])\s+", after.strip(), maxsplit=1)
+    return parts[1] if len(parts) == 2 else ""
+
+
 def front_matter(text: str) -> tuple[dict, str]:
     end = text.find("\n---\n", 4)
     meta = {}
@@ -181,11 +237,15 @@ def prompt_for(s: dict) -> str:
     # The summary and the first page, with every spoken line and quotation mark taken out: quoted words and
     # speech make image models paint lettering on the picture (the first Ramayana sample had a garbled caption).
     guide = BOOK_GUIDE.get(s["book"], "")
+    override = SCENE.get(f"{s['book']}/{s['id']}")
+    if override:
+        looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}", override)))
+        return f"{STYLE} {guide} {looks} {ONLY_NAMED} The scene: {override} {NO_TEXT}"
     first = re.sub(r"[\"“][^\"”]*[\"”]", " ", s["first"])
-    scene = re.sub(r"[\"“”‘’]", "", f"{s['summary']} The scene: {first}")
+    scene = re.sub(r"[\"“”‘’]", "", f"{story_part(s['book'], s['summary'])} The scene: {first}")
     scene = " ".join(scene.split())
     # Leftover speech tags ("he said,") still invite lettering, so drop every sentence that talks.
-    talk = re.compile(r"\b(said|says|asked|cried|shouted|whispered|told|replied|laughed|beeped|sang)\b", re.I)
+    talk = re.compile(r"\b(said|says|asked|cried|shouted|whispered|told|replied|laughed|beeped|sang|yawned|grumbled|sighed|groaned|giggled|called|muttered|exclaimed|answered|announced)\b", re.I)
     scene = " ".join(s for s in re.split(r"(?<=[.!?])\s+", scene) if not talk.search(s))
     looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}", scene)))
     return f"{STYLE} {guide} {looks} {ONLY_NAMED} {scene} {NO_TEXT}"
@@ -223,6 +283,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="list the pictures and prompts; no key, no network")
     ap.add_argument("--only", help="one story, as book/story (e.g. ramayana/bridge)")
+    ap.add_argument("--book", help="only the stories in this book (e.g. proverbs)")
     ap.add_argument("--limit", type=int, default=0, help="make at most this many pictures")
     ap.add_argument("--force", action="store_true", help="make pictures again even if they exist")
     ap.add_argument("--local", action="store_true", help="make pictures on this Mac with Z-Image-Turbo (free, offline)")
@@ -231,6 +292,10 @@ def main(argv: list[str]) -> int:
     todo = [s for s in stories() if (not args.only or f"{s['book']}/{s['id']}" == args.only)]
     if args.only and not todo:
         raise SystemExit(f"no story {args.only}")
+    if args.book:
+        todo = [s for s in todo if s["book"] == args.book]
+        if not todo:
+            raise SystemExit(f"no book {args.book}")
     todo = [s for s in todo if args.force or not picture_path(s).exists()]
     if args.limit:
         todo = todo[: args.limit]
