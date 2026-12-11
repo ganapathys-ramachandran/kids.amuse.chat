@@ -102,13 +102,13 @@ def generate_local_clean(prompt: str, seed: int, tries: int = 3) -> bytes | None
     return None
 
 STYLE = (
-    "A gentle children's picture-book illustration, soft watercolour and gouache, warm glowing colours, "
+    "A gentle storybook illustration, soft watercolour and gouache, warm glowing colours, "
     "rounded friendly shapes, calm and joyful mood, set in India. Wide landscape scene. "
     "No text, letters, numbers or writing anywhere in the picture. Nothing scary: no injuries, no blood, "
     "no weapons pointed at anyone, no angry or frightening faces."
 )
 NO_TEXT = "Remember: a picture only, with no words, captions, titles, speech bubbles or signs."
-ONLY_NAMED = "Draw only the characters this scene names, doing what it says; no extra gods, heroes, animals or children."
+ONLY_NAMED = "Draw only the characters this scene names, doing what it says, each of them once. Everyone is a grown-up unless the scene names a child."
 BOOK_GUIDE = {
     "proverbs": (
         "Everyday life in a small Tamil village: a grandfather on the front porch (thinnai), his grandchildren Meena "
@@ -156,45 +156,9 @@ LOOKS = {
 # The scene to draw, for stories whose summary and first page would picture the wrong moment.
 # Use it when the opening shows the very thing the moral warns against (a child must never be
 # drawn doing the unsafe thing a story teaches them not to do). Plain words, no speech or quotes.
-SCENE = {
-    "proverbs/know-the-depth": (
-        "A grandfather stands at the edge of a village pond on a hot summer day, pushing a long wooden stick "
-        "straight down into the water to measure how deep it is; the stick goes in almost to his shoulder. "
-        "His little grandson Arun stands safely on the dry bank beside him, watching the stick with wide, "
-        "curious eyes, his friends waiting behind him. Nobody is in the water."
-    ),
-    # Says nothing about the furnace: naming it, even to forbid it, put the children right beside the flames twice.
-    "proverbs/fly-at-the-forge": (
-        "Little Arun sits beside his grandfather on the front porch, leaning against him and pointing up in wonder "
-        "at one small, funny housefly buzzing in the air. Far away across the wide lane, small in the background, "
-        "the friendly village blacksmith rests beside a plain anvil with his hammer laid down, his work finished "
-        "for the day."
-    ),
-    "proverbs/truth-wins": (
-        "A boy, Arun, stands in front of his grandfather on the front porch, holding a cricket ball in both hands and "
-        "looking down, a little ashamed but brave. Behind them one window pane has a small crack. The grandfather "
-        "listens kindly. Nothing is flying or falling, and nobody is hurt."
-    ),
-    # These openings had only speech, sound words or a spelled-out word, which got painted on as lettering.
-    "proverbs/easy-to-say": (
-        "A little boy, Arun, waters a row of young tomato plants in a small village garden with a watering can, "
-        "while his grandmother watches from nearby with a warm smile. A few small red tomatoes hang on the plants."
-    ),
-    "proverbs/protect-before": (
-        "Evening in a cosy village home lit by a small lamp. A little boy, Arun, in his night clothes, brushes his "
-        "teeth at an outdoor water tap with a toothbrush, while his grandfather sits nearby on the porch, smiling."
-    ),
-    "proverbs/mustard-seed": (
-        "Beside two big stones in a village lane, the smallest girl in the village, Selvi, reaches her tiny hand into "
-        "a narrow crack between the stones to fetch a dropped key, while a tea-shop man and a few taller children "
-        "watch in surprise."
-    ),
-    "proverbs/elephant-slips": (
-        "On a village street on a festival day, a gentle temple elephant with festival decorations has just sat down "
-        "on the road with a surprised, funny face, unhurt. A grandfather and his granddaughter Meena watch from "
-        "nearby and smile kindly."
-    ),
-}
+# Describe what to draw, never what to leave out: naming a fire, even to forbid it, put children beside the flames.
+# Say how many people there are and that they are grown-ups, or the model adds a crowd of children.
+SCENE = json.loads((ROOT / "tools" / "story_scenes.json").read_text(encoding="utf-8"))
 
 # Books whose summary opens with a saying ("Transliteration: meaning. Story..."). Image models paint that
 # saying onto the picture as lettering (every skipped proverb on 2026-12-09 had it written on), so the prompt
@@ -241,7 +205,7 @@ def prompt_for(s: dict) -> str:
     guide = BOOK_GUIDE.get(s["book"], "")
     override = SCENE.get(f"{s['book']}/{s['id']}")
     if override:
-        looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}", override)))
+        looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}\b", override)))
         return f"{STYLE} {guide} {looks} {ONLY_NAMED} The scene: {override} {NO_TEXT}"
     first = re.sub(r"[\"“][^\"”]*[\"”]", " ", s["first"])
     scene = re.sub(r"[\"“”‘’]", "", f"{story_part(s['book'], s['summary'])} The scene: {first}")
@@ -249,7 +213,7 @@ def prompt_for(s: dict) -> str:
     # Leftover speech tags ("he said,") still invite lettering, so drop every sentence that talks.
     talk = re.compile(r"\b(said|says|asked|cried|shouted|whispered|told|replied|laughed|beeped|sang|yawned|grumbled|sighed|groaned|giggled|called|muttered|exclaimed|answered|announced)\b", re.I)
     scene = " ".join(s for s in re.split(r"(?<=[.!?])\s+", scene) if not talk.search(s))
-    looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}", scene)))
+    looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}\b", scene)))
     return f"{STYLE} {guide} {looks} {ONLY_NAMED} {scene} {NO_TEXT}"
 
 
