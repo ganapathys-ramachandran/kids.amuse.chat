@@ -47,6 +47,13 @@ class ScenePromptTest(unittest.TestCase):
                 f"{key}: speech words make the model paint lettering",
             )
 
+    def test_a_look_needs_the_whole_name(self):
+        # "Rama" used to match inside "Raman", which drew Lord Rama into the Tenali Raman stories.
+        for s in sp.stories():
+            if s["book"] == "tenali-raman":
+                self.assertNotIn(sp.LOOKS["Rama"], sp.prompt_for(s), s["id"])
+        self.assertIn(sp.LOOKS["Rama"], sp.prompt_for(_story("ramayana", "bridge")))
+
     def test_stories_without_override_keep_story_and_first_page(self):
         s = _story("proverbs", "one-tree")
         prompt = sp.prompt_for(s)
