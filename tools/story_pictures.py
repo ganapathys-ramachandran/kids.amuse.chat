@@ -163,10 +163,12 @@ SCENE = {
         "His little grandson Arun stands safely on the dry bank beside him, watching the stick with wide, "
         "curious eyes, his friends waiting behind him. Nobody is in the water."
     ),
+    # Says nothing about the furnace: naming it, even to forbid it, put the children right beside the flames twice.
     "proverbs/fly-at-the-forge": (
-        "At the village blacksmith's open-air workshop, the blacksmith hammers a glowing piece of iron on an anvil. "
-        "Little Arun stands a safe distance away beside his grandfather, who gently holds his hand; Arun watches "
-        "with wide, curious eyes. No child touches any tool or goes near the fire."
+        "Little Arun sits beside his grandfather on the front porch, leaning against him and pointing up in wonder "
+        "at one small, funny housefly buzzing in the air. Far away across the wide lane, small in the background, "
+        "the friendly village blacksmith rests beside a plain anvil with his hammer laid down, his work finished "
+        "for the day."
     ),
     "proverbs/truth-wins": (
         "A boy, Arun, stands in front of his grandfather on the front porch, holding a cricket ball in both hands and "
