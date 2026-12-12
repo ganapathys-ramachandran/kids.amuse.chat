@@ -73,17 +73,20 @@ STORY = SITE / "panchatantra" / "monkey-and-crocodile" / "index.html"
 TAMIL = SITE / "panchatantra" / "monkey-and-crocodile" / "ta" / "index.html"
 
 
-def make_harness(story: Path, out: Path, voices: str) -> Path:
+def make_harness(story: Path, out: Path, voices: str, extra: str = "") -> Path:
     """The real story page, with the CSP and counter pixel removed and the test scripts added: a fake
-    speech engine (so reading aloud can be checked without sound), the privacy spy, then the tests."""
+    speech engine (so reading aloud can be checked without sound), the privacy spy, then the tests.
+    `extra` is a script run before all of them, to prove the spy notices things that shouldn't be there."""
     page = story.read_text(encoding="utf-8")
     page = re.sub(r'  <meta http-equiv="Content-Security-Policy"[^>]*>\n', "", page)
     page = re.sub(r'  <img class="gc-pixel"[^>]*>\n', "", page)
+    covers = re.findall(r'<img class="cover" src="((?:\.\./)+pictures/[a-z0-9-]+/[a-z0-9-]+\.webp)"', page)
+    own_picture = json.dumps(covers[0] if covers else "")
     root = "../../../" if story.parent.name == "ta" else "../../"
     page = page.replace(f'  <script src="{root}js/shared/visits.js" defer></script>\n', "")  # the visit total has its own tests
     page = page.replace(f'href="{root}styles.css"', 'href="../../site/styles.css"')
     page = page.replace(f'<script src="{root}js/reader.js" defer></script>',
-                        f'<script>window.__voices = {voices};</script>\n  <script src="spy.js"></script>\n  <script src="fake-speech.js"></script>\n'
+                        f'<script>window.__voices = {voices}; window.__ownPicture = {own_picture}; {extra}</script>\n  <script src="spy.js"></script>\n  <script src="fake-speech.js"></script>\n'
                         '  <script src="../../site/js/reader.js" defer></script>\n  <script src="story-tests.js" defer></script>')
     page = page.replace("</body>", '  <pre id="results" data-status="running">[]</pre>\n</body>')
     out.write_text(page, encoding="utf-8")
@@ -118,6 +121,40 @@ class BrowserTests(unittest.TestCase):
 
     def test_tamil_story(self):
         self.check('[{"name": "Vani", "lang": "ta-IN", "localService": true}]', 4, TAMIL)
+
+    def privacy_result(self, extra):
+        """The privacy test's own result on the English story, with the script `extra` run first."""
+        chrome = find_chrome()
+        if not chrome:
+            if os.environ.get("CI"):
+                self.fail("Chrome not found in CI")
+            self.skipTest("Chrome not found; set CHROME=/path/to/chrome")
+        harness = make_harness(STORY, BROWSER / "_story.html", "[]", extra)
+        try:
+            _, results = run_harness(chrome, harness)
+        finally:
+            harness.unlink(missing_ok=True)
+        (privacy,) = [r for r in results if r["name"].startswith("PRIVACY")]
+        return privacy
+
+    def test_spy_accepts_the_cover_reported_late(self):
+        """Chrome may report the parsed page after loading ends. Force that: it made the privacy test flaky."""
+        late = 'Object.defineProperty(document, "readyState", {get: () => document.body ? "interactive" : "loading"});'
+        self.assertEqual(self.privacy_result(late).get("error"), None)
+
+    def test_spy_notices_other_pictures(self):
+        """The cover is allowed once: a script adding any other picture, or a copy of the cover, is caught."""
+        for name in ("other-story", "monkey-and-crocodile"):
+            src = f"../../pictures/panchatantra/{name}.webp"
+            with self.subTest(src=src):
+                # readystatechange comes just before the deferred scripts, so before the tests start
+                result = self.privacy_result(
+                    'document.addEventListener("readystatechange", () => document.querySelector("main")'
+                    f""".insertAdjacentHTML("beforeend", '<img src="{src}">'), {{once: true}});""")
+                self.assertFalse(result["ok"])
+                self.assertIn("added IMG", result["error"])
+                self.assertIn(src, result["error"])
+
 
 if __name__ == "__main__":
     unittest.main()
