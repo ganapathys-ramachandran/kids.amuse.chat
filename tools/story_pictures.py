@@ -108,6 +108,9 @@ STYLE = (
     "no weapons pointed at anyone, no angry or frightening faces."
 )
 NO_TEXT = "Remember: a picture only, with no words, captions, titles, speech bubbles or signs."
+# For our own scenes, which are complete. They come first in the prompt, and this line names no child and no
+# place: "unless the scene names a child" and "temple towers where it fits" put both into almost every picture.
+JUST_THE_SCENE = "A simple, uncluttered picture of exactly this, long ago, with clothes and things of that time."
 ONLY_NAMED = "Draw only the characters this scene names, doing what it says, each of them once. Everyone is a grown-up unless the scene names a child."
 BOOK_GUIDE = {
     "proverbs": (
@@ -127,7 +130,7 @@ BOOK_GUIDE = {
     ),
     "thiruvilaiyadal": (
         "A scene from the Thiruvilaiyadal, the sacred plays of Lord Shiva in Madurai, drawn respectfully and "
-        "devotionally in a traditional South Indian style, with Madurai's temple towers (gopurams) where it fits."
+        "devotionally in a traditional South Indian style."
     ),
 }
 # How a character looks, added only when the story's own words name them (so the model doesn't draw them all).
@@ -206,7 +209,7 @@ def prompt_for(s: dict) -> str:
     override = SCENE.get(f"{s['book']}/{s['id']}")
     if override:
         looks = " ".join(dict.fromkeys(look for name, look in LOOKS.items() if re.search(rf"\b{name}\b", override)))
-        return f"{STYLE} {guide} {looks} {ONLY_NAMED} The scene: {override} {NO_TEXT}"
+        return f"{override} {JUST_THE_SCENE} {looks} {STYLE} {guide} {NO_TEXT}"
     first = re.sub(r"[\"“][^\"”]*[\"”]", " ", s["first"])
     scene = re.sub(r"[\"“”‘’]", "", f"{story_part(s['book'], s['summary'])} The scene: {first}")
     scene = " ".join(scene.split())

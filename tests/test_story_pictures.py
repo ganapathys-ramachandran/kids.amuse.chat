@@ -35,7 +35,7 @@ class ScenePromptTest(unittest.TestCase):
         self.assertIn(sp.SCENE["proverbs/know-the-depth"], prompt)
         self.assertNotIn("ready to jump", prompt)  # the first page's unsafe moment is not drawn
         self.assertIn("Nobody is in the water", prompt)
-        self.assertTrue(prompt.startswith(sp.STYLE))
+        self.assertIn(sp.STYLE, prompt)
         self.assertTrue(prompt.endswith(sp.NO_TEXT))
 
     def test_overrides_are_plain_words(self):
@@ -46,6 +46,13 @@ class ScenePromptTest(unittest.TestCase):
                 __import__("re").search(r"\b(said|says|asked|shouted|told)\b", scene, __import__("re").I),
                 f"{key}: speech words make the model paint lettering",
             )
+
+    def test_our_own_scene_comes_first_and_adds_nobody(self):
+        """The tool's own wording must not bring in children or temple towers that the scene doesn't have."""
+        scene = sp.SCENE["thiruvilaiyadal/serpent-hill"]
+        prompt = sp.prompt_for(_story("thiruvilaiyadal", "serpent-hill"))
+        self.assertTrue(prompt.startswith(scene))
+        self.assertNotRegex(prompt.removeprefix(scene).lower(), r"\b(child|children|crowd|towers?|gopurams?)\b")
 
     def test_a_look_needs_the_whole_name(self):
         # "Rama" used to match inside "Raman", which drew Lord Rama into the Tenali Raman stories.
