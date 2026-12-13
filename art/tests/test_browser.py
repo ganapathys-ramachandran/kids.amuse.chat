@@ -89,7 +89,7 @@ class BrowserTests(unittest.TestCase):
         self.check("draw", 6)
 
     def test_colour(self):
-        self.check("colour", 4)
+        self.check("colour", 7)
 
 
 if __name__ == "__main__":

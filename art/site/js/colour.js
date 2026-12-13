@@ -1,5 +1,7 @@
-// Colouring pages: pick a colour, tap a shape to fill it. A new mandala every time, or a house, a fish or
-// a rocket. Shapes are buttons too (Tab, then Enter or Space). 💾 Save picture saves an SVG on this device.
+// Colouring pages: pick a colour (or 🌈, which changes on every tap) and a paint (plain, dots, stripes or
+// stars), then tap a shape to fill it. A new mandala every time, or a scene. When every shape is coloured the
+// picture comes alive; 🎬 plays it again. Shapes are buttons too (Tab, then Enter or Space). ↩️ Undo goes back
+// one tap. 💾 Save picture saves an SVG on this device.
 (function (root) {
   "use strict";
   const A = root.ArtLogic;
@@ -20,12 +22,18 @@
     return n;
   };
   const NAMES = ["Black", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "Brown", "White"];
+  const PAINT_LABELS = { plain: "🖍️ Plain", dots: "⚪ Dots", stripes: "🦓 Stripes", stars: "⭐ Stars" };
+  const WHITE = "#ffffff";
+  const RAINBOW = "rainbow";
   const PAGE_LABELS = { mandala: "🌸 Mandala", house: "🏠 House", fish: "🐟 Fish", rocket: "🚀 Rocket", diya: "🪔 Diya", elephant: "🐘 Elephant", kite: "🪁 Kite", peacock: "🦚 Peacock" };
 
   const stage = doc.getElementById("art");
   const holder = el("div", { className: "colour-page" });
   const line = el("p", { className: "art-line", "aria-live": "polite" });
   let colour = A.COLOURS[1];
+  let paint = "plain";
+  let rainbowAt = 0;
+  let undo = []; // [shape id, the fill it had before], newest last
   let name = "mandala";
   let page = null;
   let fills = [];
@@ -41,50 +49,119 @@
     });
     return b;
   });
+  const rainbow = el("button", { type: "button", className: "swatch rainbow", "aria-label": "Rainbow" });
+  rainbow.addEventListener("click", () => {
+    colour = RAINBOW;
+    sync();
+    line.textContent = "🌈 Rainbow! Every tap is a new colour.";
+  });
+  const paints = Object.keys(PAINT_LABELS).map((k) => {
+    const b = el("button", { type: "button", className: "btn ghost small", textContent: PAINT_LABELS[k] });
+    b.addEventListener("click", () => {
+      paint = k;
+      if (k !== "plain" && colour === WHITE) colour = RAINBOW; // white marks on white would not show
+      sync();
+      line.textContent = k === "plain" ? "Plain paint." : `${PAINT_LABELS[k]}! Tap a shape to try it.`;
+    });
+    return [k, b];
+  });
   const pages = A.PAGES.map((p) => {
     const b = el("button", { type: "button", className: "btn ghost small", textContent: PAGE_LABELS[p] });
     b.addEventListener("click", () => showPage(p));
     return [p, b];
   });
   const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Start again" });
+  const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
+  const again = el("button", { type: "button", className: "btn small", textContent: "🎬 Play again", hidden: true });
   const save = el("button", { type: "button", className: "btn small", textContent: "💾 Save picture" });
+
+  const finished = () => fills.length > 0 && fills.every((f) => f !== WHITE);
+  const calm = () => !!root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function sync() {
     swatches.forEach((b, k) => b.setAttribute("aria-pressed", String(A.COLOURS[k] === colour)));
+    rainbow.setAttribute("aria-pressed", String(colour === RAINBOW));
+    for (const [k, b] of paints) {
+      b.className = "btn small" + (k === paint ? "" : " ghost");
+      b.setAttribute("aria-pressed", String(k === paint));
+    }
+    undoBtn.disabled = !undo.length;
+    again.hidden = !finished() || calm();
     for (const [p, b] of pages) {
       b.className = "btn small" + (p === name ? "" : " ghost");
       b.setAttribute("aria-pressed", String(p === name));
     }
   }
 
-  function shapeNode(s) {
-    const common = { fill: fills[s.id], stroke: "#343a40", "stroke-width": 2, "stroke-linejoin": "round" };
+  function shapeNode(s, common) {
     if (s.kind === "circle") return svg("circle", { ...common, cx: s.cx, cy: s.cy, r: s.r });
     if (s.kind === "ellipse") return svg("ellipse", { ...common, cx: s.cx, cy: s.cy, rx: s.rx, ry: s.ry });
     if (s.kind === "rect") return svg("rect", { ...common, x: s.x, y: s.y, width: s.w, height: s.h });
     return svg("path", { ...common, d: s.d });
   }
 
+  // The fill for the next tap: a plain colour, or a pattern of white marks over it (made the first time).
+  function nextFill() {
+    const c = colour === RAINBOW ? A.RAINBOW[rainbowAt++ % A.RAINBOW.length] : colour;
+    const tile = A.PATTERNS[paint];
+    if (!tile || c === WHITE) return c;
+    const id = `${paint}-${c.slice(1)}`;
+    const defs = picture.querySelector("defs");
+    if (!defs.querySelector(`[id="${id}"]`)) {
+      const p = svg("pattern", { id, width: tile.size, height: tile.size, patternUnits: "userSpaceOnUse", patternTransform: `rotate(${tile.turn})` });
+      p.append(svg("rect", { width: tile.size, height: tile.size, fill: c }));
+      for (const m of tile.marks) p.append(shapeNode(m, { fill: WHITE, "fill-opacity": 0.8 }));
+      defs.append(p);
+    }
+    return `url(#${id})`;
+  }
+
+  function setFill(id, fill) {
+    fills[id] = fill;
+    picture.querySelector(`[data-id="${id}"]`).setAttribute("fill", fill);
+  }
+
+  function comeAlive() {
+    picture.classList.remove("alive");
+    picture.getBoundingClientRect(); // so the animations start from the beginning again
+    picture.classList.add("alive");
+  }
+
+  function fillShape(id) {
+    const before = finished();
+    const old = fills[id];
+    setFill(id, nextFill());
+    if (fills[id] !== old) undo.push([id, old]);
+    sync();
+    if (!finished()) {
+      picture.classList.remove("alive");
+      count();
+    } else if (!before) {
+      comeAlive();
+      line.textContent = calm() ? "🎨 Every shape is coloured. Beautiful! 💾 Save it, or try another page."
+        : "🎨 Every shape is coloured. Look, it's alive! 💾 Save it, or try another page.";
+    }
+  }
+
+  const count = () => (line.textContent = `${fills.filter((f) => f !== WHITE).length} of ${fills.length} shapes coloured.`);
+
   function draw() {
     const [w, h] = page.viewBox;
     picture = svg("svg", { viewBox: `0 0 ${w} ${h}`, class: "colour-svg", role: "group", "aria-label": `${page.name} colouring page` });
+    picture.append(svg("defs", {}));
     for (const s of page.shapes) {
-      const n = shapeNode(s);
+      const n = shapeNode(s, { fill: fills[s.id], stroke: "#343a40", "stroke-width": 2, "stroke-linejoin": "round" });
+      if (s.move) n.setAttribute("class", `mv mv-${s.move}${s.at ? " mv-at" : ""}`);
+      if (s.at) n.style.transformOrigin = `${s.at[0]}px ${s.at[1]}px`;
       n.setAttribute("tabindex", "0");
       n.setAttribute("role", "button");
       n.setAttribute("aria-label", `Shape ${s.id + 1} of ${page.shapes.length}`);
       n.setAttribute("data-id", String(s.id));
-      const paint = () => {
-        fills[s.id] = colour;
-        n.setAttribute("fill", colour);
-        const done = fills.filter((f) => f !== "#ffffff").length;
-        line.textContent = done === fills.length ? "🎨 Every shape is coloured. Beautiful! 💾 Save it, or try another page." : `${done} of ${fills.length} shapes coloured.`;
-      };
-      n.addEventListener("click", paint);
+      n.addEventListener("click", () => fillShape(s.id));
       n.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          paint();
+          fillShape(s.id);
         }
       });
       picture.append(n);
@@ -95,20 +172,31 @@
   function showPage(p) {
     name = p;
     page = A.page(p, Math.random);
-    fills = page.shapes.map(() => "#ffffff");
+    fills = page.shapes.map(() => WHITE);
+    undo = [];
     sync();
     draw();
     line.textContent = p === "mandala" ? "A brand-new mandala, just for you. Tap the shapes to colour them!" : "Tap the shapes to colour them!";
   }
 
   fresh.addEventListener("click", () => showPage(name));
+  undoBtn.addEventListener("click", () => {
+    const step = undo.pop();
+    if (!step) return;
+    setFill(...step);
+    if (!finished()) picture.classList.remove("alive");
+    sync();
+    count();
+  });
+  again.addEventListener("click", comeAlive);
   save.addEventListener("click", () => {
     const copy = picture.cloneNode(true);
     copy.setAttribute("xmlns", SVG);
     copy.setAttribute("width", String(page.viewBox[0] * 2));
     copy.setAttribute("height", String(page.viewBox[1] * 2));
+    copy.setAttribute("class", "colour-svg");
     for (const n of copy.querySelectorAll("[tabindex]")) {
-      for (const a of ["tabindex", "role", "aria-label", "data-id"]) n.removeAttribute(a);
+      for (const a of ["tabindex", "role", "aria-label", "data-id", "class", "style"]) n.removeAttribute(a);
     }
     const ok = root.ArtSave.saveSvg(new root.XMLSerializer().serializeToString(copy), "my-amuse-colouring.svg");
     line.textContent = ok ? "💾 Saved to this device as my-amuse-colouring.svg. Nothing was sent anywhere." : "Sorry, this browser can't save pictures. Try a screenshot!";
@@ -116,9 +204,10 @@
 
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...pages.map((x) => x[1])),
-    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches),
+    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow),
+    el("div", { className: "row-buttons paints", role: "group", "aria-label": "Paints" }, ...paints.map((x) => x[1])),
     holder,
-    el("div", { className: "row-buttons" }, fresh, save),
+    el("div", { className: "row-buttons" }, again, undoBtn, fresh, save),
     line
   );
   showPage("mandala");
