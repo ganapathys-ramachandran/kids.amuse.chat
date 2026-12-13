@@ -51,3 +51,26 @@ test("mandalas are different from one another", () => {
   }
   assert.ok(seen.size >= 20, `${seen.size} different mandalas out of 29`);
 });
+
+test("every page has something that moves when it is finished, and styles.css knows every move", () => {
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "../site/styles.css"), "utf8");
+  for (const m of A.MOVES) assert.ok(css.includes(`.alive .mv-${m} {`), `no animation for ${m}`);
+  const used = new Set();
+  for (const name of A.PAGES) {
+    const movers = A.page(name, seeded(3)).shapes.filter((s) => s.move);
+    assert.ok(movers.length >= 2, `${name}: ${movers.length} moving shapes`);
+    for (const s of movers) {
+      assert.ok(A.MOVES.includes(s.move), `${name}: ${s.move}`);
+      used.add(s.move);
+      if (s.at) assert.ok(s.at.length === 2 && s.at.every(Number.isFinite), `${name}: turns around ${s.at}`);
+    }
+  }
+  assert.deepEqual([...used].sort(), [...A.MOVES].sort(), "every move is used");
+});
+
+test("patterned and rainbow paints", () => {
+  assert.deepEqual(Object.keys(A.PATTERNS), ["dots", "stripes", "stars"]);
+  for (const [name, p] of Object.entries(A.PATTERNS)) assert.ok(p.size > 0 && p.marks.length > 0, name);
+  assert.equal(new Set(A.RAINBOW).size, 7);
+  assert.ok(!A.RAINBOW.includes("#ffffff"), "a rainbow tap always colours the shape");
+});

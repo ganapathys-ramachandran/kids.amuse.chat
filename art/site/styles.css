@@ -130,6 +130,43 @@ a.corner:hover { border-color: var(--accent); }
 .colour-svg { display: block; width: 100%; height: auto; }
 .colour-svg [role="button"] { cursor: pointer; }
 .colour-svg [role="button"]:focus-visible { outline: none; stroke: var(--accent); stroke-width: 5; }
+.swatch.rainbow { background: conic-gradient(#e03131, #f76707, #fcc419, #2f9e44, #1c7ed6, #7048e8, #e64980, #e03131); }
+.paints { flex-wrap: nowrap; justify-content: center; gap: 0.3rem; } /* one line, even on a small phone */
+.paints .btn { font-size: 0.8rem; padding: 0.3em 0.55em; white-space: nowrap; }
+
+/* A finished colouring page comes alive for a few seconds, then rests where it started. Shapes turn around their own
+   middle, or (mv-at) around a point in the picture set by colour.js, so the parts of a kite move as one. */
+.mv { transform-box: fill-box; transform-origin: center; }
+.mv-at { transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .alive .mv { animation: 1.6s ease-in-out 4; }
+  .alive .mv-spin { animation: mv-spin 6s ease-in-out 1; }
+  .alive .mv-unspin { animation: mv-spin 6s ease-in-out 1 reverse; }
+  .alive .mv-launch { animation: mv-launch 5s ease-in 1; }
+  .alive .mv-swim { animation-name: mv-swim; animation-duration: 3.2s; animation-iteration-count: 2; }
+  .alive .mv-rise { animation-name: mv-rise; }
+  .alive .mv-sway { animation-name: mv-sway; }
+  .alive .mv-wag { animation-name: mv-wag; animation-duration: 1.1s; animation-iteration-count: 6; }
+  .alive .mv-flicker { animation-name: mv-flicker; animation-duration: 0.8s; animation-iteration-count: 8; }
+  .alive .mv-twinkle { animation-name: mv-twinkle; }
+  .alive .mv-drift { animation-name: mv-drift; animation-duration: 3.2s; animation-iteration-count: 2; }
+  .alive .mv-bob { animation-name: mv-bob; animation-duration: 0.8s; animation-iteration-count: 8; }
+}
+@keyframes mv-spin { to { transform: rotate(360deg); } }
+@keyframes mv-launch {
+  5%, 15% { transform: translate(-3px, 0); }
+  10%, 20% { transform: translate(3px, 0); }
+  60% { transform: translate(0, -300px); animation-timing-function: step-end; }
+  60.1% { transform: translate(0, 300px); animation-timing-function: ease-out; }
+}
+@keyframes mv-swim { 25% { transform: translate(-28px, -10px); } 75% { transform: translate(22px, 10px); } }
+@keyframes mv-rise { 70% { transform: translateY(-50px); opacity: 0; } 71% { transform: translateY(30px); opacity: 0; } }
+@keyframes mv-sway { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+@keyframes mv-wag { 25% { transform: rotate(9deg); } 75% { transform: rotate(-5deg); } }
+@keyframes mv-flicker { 30% { transform: scale(0.94, 1.1); } 65% { transform: scale(1.05, 0.92); } }
+@keyframes mv-twinkle { 50% { transform: scale(1.22); } }
+@keyframes mv-drift { 25% { transform: translateX(16px); } 75% { transform: translateX(-16px); } }
+@keyframes mv-bob { 50% { transform: translateY(-6px); } }
 .art-index .corner-icon { font-size: 2.2rem; }
 .more { margin-top: 1rem; }
 

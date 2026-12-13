@@ -8,9 +8,10 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 |---|---|---|
 | `site/index.html` | Two cards (Draw pad, Colouring pages) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
-| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds), house, fish, rocket, and (2026-12-07) diya, elephant, kite, peacock; tap or Enter to fill; 💾 Save (SVG) | `js/colour.js` |
+| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds), house, fish, rocket, and (2026-12-07) diya, elephant, kite, peacock; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
 
-- `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `mandala(rand)` and the scenes as shape data.
+- `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
+  scenes as shape data. A shape's `move` (from `MOVES`) + optional `at` pivot pick its `.mv-*` animation in `styles.css`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or
   an SVG (made from our own shapes), as a `download`, removed after the click and revoked after 30 s. Tests enforce it.
 
@@ -23,4 +24,4 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - `python3 -m unittest discover tests`: static + privacy + the save rules, and `test_browser.py` (draws strokes with
   pointer events and checks the pixels: mirror inks both sides, kaleidoscope all four corners, undo, stickers,
   magic pattern, save; colouring by tap and Enter, every page, save).
-- `node --test tests/art.test.js`: mirror maths, shape data, mandalas differ.
+- `node --test tests/art.test.js`: mirror maths, shape data, moves and patterns, mandalas differ.

@@ -108,7 +108,8 @@
       const shapes = $$(".colour-svg [data-id]");
       assert(shapes.length >= 8, `${shapes.length} shapes`);
       assert(shapes.every((s) => s.getAttribute("fill") === "#ffffff"), "all white to start");
-      eq($$(".swatch").length, 10);
+      eq($$(".swatch").length, 11);
+      assert(button("↩️ Undo").disabled, "nothing to undo yet");
       eq(button("🌸 Mandala").getAttribute("aria-pressed"), "true");
       noNull();
     });
@@ -124,16 +125,52 @@
       eq(P.fills().filter((f) => f !== "#ffffff").length, 2);
       assert(/2 of \d+ shapes/.test($(".art-line").textContent), $(".art-line").textContent);
     });
+    test("undo goes back one tap at a time", async () => {
+      button("↩️ Undo").click();
+      eq(P.fills()[3], "#ffffff");
+      eq($$(".colour-svg [data-id]")[3].getAttribute("fill"), "#ffffff");
+      eq(P.fills()[2], "#1c7ed6", "the earlier tap stays");
+      button("↩️ Undo").click();
+      assert(P.fills().every((f) => f === "#ffffff") && button("↩️ Undo").disabled, "back to the start");
+    });
+    test("rainbow changes on every tap; patterns paint over a colour; white still rubs out", async () => {
+      const tap = (i) => $$(".colour-svg [data-id]")[i].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button("Rainbow").click();
+      tap(1);
+      tap(2);
+      assert(P.fills()[1] !== P.fills()[2], "two taps, two colours");
+      button("Blue").click();
+      for (const [label, id] of [["⚪ Dots", "dots"], ["🦓 Stripes", "stripes"], ["⭐ Stars", "stars"]]) {
+        button(label).click();
+        tap(1);
+        tap(2);
+        eq(P.fills()[1], `url(#${id}-1c7ed6)`);
+        eq($$(`.colour-svg defs [id="${id}-1c7ed6"]`).length, 1, "one pattern, used twice");
+      }
+      button("White").click();
+      tap(1);
+      eq(P.fills()[1], "#ffffff");
+      button("🖍️ Plain").click();
+      button("Blue").click();
+    });
     test("other pages, and colouring everything", async () => {
       button("🚀 Rocket").click();
       const shapes = $$(".colour-svg [data-id]");
       eq(shapes.length, P.page().shapes.length);
       for (const s of shapes) s.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       assert(/Every shape is coloured/.test($(".art-line").textContent), $(".art-line").textContent);
+      const alive = () => $(".colour-svg").classList.contains("alive");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      assert(alive(), "a finished picture comes alive");
+      eq(button("🎬 Play again").hidden, still);
+      if (!still) assert($$(".mv-launch").every((n) => getComputedStyle(n).animationName === "mv-launch"), "the rocket takes off");
+      button("↩️ Undo").click();
+      assert(!alive() && button("🎬 Play again").hidden, "not finished any more");
       button("🧹 Start again").click();
       assert($$(".colour-svg [data-id]").every((s) => s.getAttribute("fill") === "#ffffff"));
     });
     test("💾 Save picture downloads an SVG made on this device", async () => {
+      button("⚪ Dots").click();
       $$(".colour-svg [data-id]")[0].dispatchEvent(new MouseEvent("click", { bubbles: true }));
       button("💾 Save picture").click();
       assert(/Saved to this device/.test($(".art-line").textContent), $(".art-line").textContent);
