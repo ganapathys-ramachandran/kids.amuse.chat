@@ -6,17 +6,17 @@ count: /study/hindi
 widgets: hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk
 order: 2
 page: hindi
-pageTitle: Lesson 6: Hindi
+pageTitle: Lesson 5: Hindi
 description: A little Hindi school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
 face: poori
-subtitle: Lesson 6 · Hindi with Poori
+subtitle: Lesson 5 · Hindi with Poori
 subtitleShort: Hindi
 heading: Amuse: learn Hindi with Poori
 chatWith: Poori
 games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
 cardName: Hindi
-card: A little **Hindi school**, from the very first letter. Trace the letters with your finger, read your first words, count to ten, and say whole sentences with Poori. **नमस्ते** (namaste)!
-cardGo: Start school →
+cardNative: हिन्दी
+cardLang: hi
 ---
 
 # Hindi

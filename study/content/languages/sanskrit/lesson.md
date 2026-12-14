@@ -6,17 +6,17 @@ count: /study/sanskrit
 widgets: saWrite | saVowels | saWrite2 | saConsonants | saJoins | saHello | saNumbers | saAnimals | saFamily | saColours | saTalk
 order: 3
 page: sanskrit
-pageTitle: Lesson 7: Sanskrit
+pageTitle: Lesson 5: Sanskrit
 description: A little Sanskrit school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
 face: idly
-subtitle: Lesson 7 · Sanskrit with Idly
+subtitle: Lesson 5 · Sanskrit with Idly
 subtitleShort: Sanskrit
 heading: Amuse: learn Sanskrit with Idly
 chatWith: Idly
 games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
 cardName: Sanskrit
-card: A little **Sanskrit school**, from the very first letter. Trace the letters with your finger, read your first words, count to ten, and say whole sentences with Idly. **नमस्ते** (namaste)!
-cardGo: Start school →
+cardNative: संस्कृतम्
+cardLang: sa
 ---
 
 # Sanskrit

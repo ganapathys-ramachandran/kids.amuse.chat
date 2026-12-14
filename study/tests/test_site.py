@@ -125,7 +125,9 @@ class HubTests(unittest.TestCase):
 
     def test_lesson_1_is_ai_and_lesson_2_is_coding(self):
         lessons = [a for a in self.page.links if "lesson" in a.get("class", "").split()]
-        self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/", "maths/", "science/", "tamil/", "hindi/", "sanskrit/"])
+        self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/", "maths/", "science/"])
+        picks = [a["href"] for a in self.page.links if "lesson-pick" in a.get("class", "").split()]
+        self.assertEqual(picks, ["tamil/", "hindi/", "sanskrit/"], "the languages share one card")
         self.assertIn("Lesson 1", read(SITE / "index.html"))
         self.assertIn("Lesson 2", read(SITE / "index.html"))
 
@@ -289,8 +291,13 @@ class QuizLessonPageTests(unittest.TestCase):
                              + [f"../js/engine/{e}.js" for e in ("lesson", "counter", "story", "chat")], lesson)
 
     def test_lesson_numbers_match_the_lessons_page(self):
-        cards = re.findall(r'<a class="lesson" href="([a-z]+)/">\s*<span class="lesson-num">(Lesson \d+)<', read(SITE / "index.html"))
-        for lesson, number in cards[1:]:
+        cards = re.findall(r'<span class="lesson-num">(Lesson \d+)</span>(.*?)\n      </li>', read(SITE / "index.html"), re.S)
+        self.assertEqual(len(cards), 5)
+        links = dict(re.findall(r'<a class="lesson" href="([a-z]+)/">\s*<span class="lesson-num">(Lesson \d+)<', read(SITE / "index.html")))
+        for number, card in cards:
+            links.update({page: number for page in re.findall(r'class="lesson-pick" href="([a-z]+)/"', card)})
+        self.assertEqual(len(links), 7)
+        for lesson, number in list(links.items())[1:]:
             self.assertIn(f"<title>{number}: ", read(SITE / lesson / "index.html"), lesson)
 
 

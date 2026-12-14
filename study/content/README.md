@@ -11,7 +11,7 @@ content/
   coding/      Lesson 2: Botty's Big Day
     lesson.md
     chapter-01.md …
-  maths/, science/, languages/    Lessons 3 to 7
+  maths/, science/, languages/    Lessons 3 to 5
   data/        tables of words and things for the quiz games
 ```
 

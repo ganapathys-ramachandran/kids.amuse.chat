@@ -142,8 +142,8 @@ class GeneratedFilesTests(unittest.TestCase):
     def test_lesson_cards_are_in_order(self):
         index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
         names = re.findall(r'<span class="lesson-name">(?:<span class="face[^"]*"[^>]*><span></span><span></span></span> )?([^<]+)</span>', index)
-        self.assertEqual(names, ["AI", "Coding", "Maths", "Science", "Tamil", "Hindi", "Sanskrit"])
-        self.assertEqual(re.findall(r'<span class="lesson-num">([^<]+)</span>', index), [f"Lesson {n}" for n in range(1, 8)])
+        self.assertEqual(names, ["AI", "Coding", "Maths", "Science", "Languages"])
+        self.assertEqual(re.findall(r'<span class="lesson-num">([^<]+)</span>', index), [f"Lesson {n}" for n in range(1, 6)])
         self.assertEqual(index.count('class="lesson soon"'), 0, "nothing is still in the kitchen")
 
     def test_engine_copies_match_the_engine(self):
