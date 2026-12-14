@@ -82,12 +82,13 @@
   }
 
   /* Letters. Rows: { lang, set, letter, sound, word, wordsound, emoji, meaning }; word "-" means none. Two kinds
-     of round, turn about: which sound does it make, and which word has this letter in it? */
+     of round, turn about: which sound does it make (unless the letter gives it away, like b = b), and which word
+     has this letter in it? */
   function letters(rows, lang, set, rand, n = 6) {
     const own = rows.filter((r) => r.lang === lang && r.set === set);
     const label = (r) => `${r.emoji} ${r.word}`;
     return shuffle(own, rand).slice(0, n).map((r, i) => {
-      if (i % 2 === 0 || r.word === "-") {
+      if (r.word === "-" || (i % 2 === 0 && r.sound !== r.letter)) {
         return withOptions({ ask: "What sound does this letter make?", word: { text: r.letter, lang }, why: `${r.letter} = ${r.sound}` },
           r.sound, own.map((o) => o.sound), rand);
       }

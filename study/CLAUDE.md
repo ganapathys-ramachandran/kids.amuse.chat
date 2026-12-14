@@ -4,7 +4,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
 
 ## Stories are Markdown, code is code (user, 2026-12-05: "story as configuration MD files, don't mix code and data")
-- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
+- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit,spanish}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
   `# Story pieces`, `# Secrets` tables, shared `# Scenes`) and `chapter-NN.md` (front matter: chapter,
   title, hub, ends, solved, secrets, words; then `## scene @speaker` blocks). Format: `content/README.md`.
 - `engine/build.py` (repo root, stdlib) validates and writes `site/js/content-<lesson>.js` (data only),
@@ -20,7 +20,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Site layout (decided 2026-12-03: room for future subjects)
 - `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
-  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit). A subject without lessons is a "coming soon" card.
+  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit, Spanish). A subject without lessons is a "coming soon" card.
 - Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study`, `/study/ai`, `/study/coding`).
@@ -74,6 +74,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   (`c1write`, `c2write`: SVG and finger, never marked, nothing kept; canvas is banned in Study) and letter games use it.
 - **One Languages card** (user, 2026-12-13: "instead of having separate chapters … one chapter called language"): `card:` in a
   `subject.md` makes the subject one lesson with a button per lesson (`cardNative:`, `cardLang:`). Pages and counters stay `/study/tamil/`...
+- Spanish (Dosai, user 2026-12-13: "also add spanish"): same words and chapters; its `joins` are letter teams (que, lla, cha), and letters
+  that sound as in English skip the "which sound" round. Latin American sounds (z = s), with a note about Spain.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

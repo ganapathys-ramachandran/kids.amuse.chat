@@ -4,7 +4,7 @@ name: language-words
 
 # Words for the language lessons
 
-Used by the word games in the Tamil (`ta`), Hindi (`hi`) and Sanskrit (`sa`) lessons. `sound` is a simple guide for
+Used by the word games in the Tamil (`ta`), Hindi (`hi`), Sanskrit (`sa`) and Spanish (`es`) lessons. `sound` is a simple guide for
 English readers. A fluent reader is welcome to check and add more.
 
 | lang | set | word | sound | emoji | meaning |
@@ -129,3 +129,43 @@ English readers. A fluent reader is welcome to check and add more.
 | sa | talk | त्वं कथम् असि? | tvam katham asi? | 🙂 | how are you? |
 | sa | talk | अहं जलम् इच्छामि | aham jalam ichchhaami | 💧 | I want water |
 | sa | talk | आगच्छ, क्रीडाम | aagachchha, kreedaama | ⚽ | come, let's play |
+| es | hello | hola | ola | 🙏 | hello |
+| es | hello | gracias | grasyas | 💛 | thank you |
+| es | hello | sí | see | 👍 | yes |
+| es | hello | no | no | ✋ | no |
+| es | hello | mamá | mamah | 👩 | mother |
+| es | hello | papá | papah | 👨 | father |
+| es | numbers | uno | oono | 1️⃣ | one |
+| es | numbers | dos | dos | 2️⃣ | two |
+| es | numbers | tres | tres | 3️⃣ | three |
+| es | numbers | cuatro | kwatro | 4️⃣ | four |
+| es | numbers | cinco | seenko | 5️⃣ | five |
+| es | numbers | seis | seys | 6️⃣ | six |
+| es | numbers | siete | syeteh | 7️⃣ | seven |
+| es | numbers | ocho | ocho | 8️⃣ | eight |
+| es | numbers | nueve | nwebeh | 9️⃣ | nine |
+| es | numbers | diez | dyes | 🔟 | ten |
+| es | animals | perro | perro | 🐶 | dog |
+| es | animals | gato | gato | 🐱 | cat |
+| es | animals | elefante | elefanteh | 🐘 | elephant |
+| es | animals | vaca | baka | 🐄 | cow |
+| es | animals | pavo real | pabo real | 🦚 | peacock |
+| es | animals | pez | pes | 🐟 | fish |
+| es | family | abuelo | abwelo | 👴 | grandfather |
+| es | family | abuela | abwela | 👵 | grandmother |
+| es | family | hermano mayor | ermano mayor | 👦 | big brother |
+| es | family | hermana mayor | ermana mayor | 👧 | big sister |
+| es | family | bebé | bebeh | 👶 | baby |
+| es | family | amigo | ameego | 🤝 | friend |
+| es | colours | rojo | roho | 🔴 | red |
+| es | colours | amarillo | amareeyo | 🟡 | yellow |
+| es | colours | verde | berdeh | 🟢 | green |
+| es | colours | azul | asool | 🔵 | blue |
+| es | colours | blanco | blanko | ⚪ | white |
+| es | colours | negro | nehgro | ⚫ | black |
+| es | talk | ¿Qué es esto? | keh es esto? | ❓ | what is this? |
+| es | talk | Esto es un gato | esto es oon gato | 🐱 | this is a cat |
+| es | talk | Me llamo Meena | meh yamo meena | 🙋 | my name is Meena |
+| es | talk | ¿Cómo estás? | komo estas? | 🙂 | how are you? |
+| es | talk | Quiero agua | kyero agwa | 💧 | I want water |
+| es | talk | Ven, vamos a jugar | ben, bamos a hoogar | ⚽ | come, let's play |

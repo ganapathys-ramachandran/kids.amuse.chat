@@ -24,7 +24,7 @@ DOMAIN = "kids.amuse.chat"  # this part is published at https://kids.amuse.chat/
 COUNTER_HOST = "amusechat.goatcounter.com"
 # Every page and the fixed path its counter pixel reports. Add new lessons here.
 PAGES = {"index.html": "/study", "ai/index.html": "/study/ai", "coding/index.html": "/study/coding",
-         **{f"{page}/index.html": f"/study/{page}" for page in ("maths", "science", "tamil", "hindi", "sanskrit")}}
+         **{f"{page}/index.html": f"/study/{page}" for page in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish")}}
 CHAT = "ai/index.html"
 CODING = "coding/index.html"
 COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
@@ -127,7 +127,7 @@ class HubTests(unittest.TestCase):
         lessons = [a for a in self.page.links if "lesson" in a.get("class", "").split()]
         self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/", "maths/", "science/"])
         picks = [a["href"] for a in self.page.links if "lesson-pick" in a.get("class", "").split()]
-        self.assertEqual(picks, ["tamil/", "hindi/", "sanskrit/"], "the languages share one card")
+        self.assertEqual(picks, ["tamil/", "hindi/", "sanskrit/", "spanish/"], "the languages share one card")
         self.assertIn("Lesson 1", read(SITE / "index.html"))
         self.assertIn("Lesson 2", read(SITE / "index.html"))
 
@@ -284,7 +284,7 @@ class QuizLessonPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         data = {"maths": [], "science": ["science-things", "science-steps"]}
-        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit"):
+        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish"):
             words = data.get(lesson, ["language-letters", "language-words"])
             order = [s.get("src") for s in parse_page(f"{lesson}/index.html").scripts]
             self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
@@ -296,7 +296,7 @@ class QuizLessonPageTests(unittest.TestCase):
         links = dict(re.findall(r'<a class="lesson" href="([a-z]+)/">\s*<span class="lesson-num">(Lesson \d+)<', read(SITE / "index.html")))
         for number, card in cards:
             links.update({page: number for page in re.findall(r'class="lesson-pick" href="([a-z]+)/"', card)})
-        self.assertEqual(len(links), 7)
+        self.assertEqual(len(links), 8)
         for lesson, number in list(links.items())[1:]:
             self.assertIn(f"<title>{number}: ", read(SITE / lesson / "index.html"), lesson)
 

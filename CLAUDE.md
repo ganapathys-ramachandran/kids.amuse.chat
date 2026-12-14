@@ -40,7 +40,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 - **Sections bar** (user, 2026-12-13: "when i'm within study, i should go back to some other section"): Home, Study, Games,
   Stories, Art, Music on every section's first page and inside every lesson. Written once in `engine/build.py` (`SECTIONS`),
   filled between `<!-- sections -->` markers; its styles are the same block in each part's `styles.css` (tested).
-- 2026-12-13: Study gained Maths, Science (3 chapters each) and a Tamil, Hindi and Sanskrit school (9 each, see study/CLAUDE.md); 10 more proverbs
+- 2026-12-13: Study gained Maths, Science (3 chapters each) and a Tamil, Hindi, Sanskrit and Spanish school (9 each, see study/CLAUDE.md); 10 more proverbs
   (32-41, no pictures yet); colouring pages come alive.
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
   `test` and `secrets` checks; the owner can still push directly; no force-push or deletion).

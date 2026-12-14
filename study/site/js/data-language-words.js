@@ -962,6 +962,326 @@
   "sound": "aagachchha, kreedaama",
   "emoji": "⚽",
   "meaning": "come, let's play"
+ },
+ {
+  "lang": "es",
+  "set": "hello",
+  "word": "hola",
+  "sound": "ola",
+  "emoji": "🙏",
+  "meaning": "hello"
+ },
+ {
+  "lang": "es",
+  "set": "hello",
+  "word": "gracias",
+  "sound": "grasyas",
+  "emoji": "💛",
+  "meaning": "thank you"
+ },
+ {
+  "lang": "es",
+  "set": "hello",
+  "word": "sí",
+  "sound": "see",
+  "emoji": "👍",
+  "meaning": "yes"
+ },
+ {
+  "lang": "es",
+  "set": "hello",
+  "word": "no",
+  "sound": "no",
+  "emoji": "✋",
+  "meaning": "no"
+ },
+ {
+  "lang": "es",
+  "set": "hello",
+  "word": "mamá",
+  "sound": "mamah",
+  "emoji": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "es",
+  "set": "hello",
+  "word": "papá",
+  "sound": "papah",
+  "emoji": "👨",
+  "meaning": "father"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "uno",
+  "sound": "oono",
+  "emoji": "1️⃣",
+  "meaning": "one"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "dos",
+  "sound": "dos",
+  "emoji": "2️⃣",
+  "meaning": "two"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "tres",
+  "sound": "tres",
+  "emoji": "3️⃣",
+  "meaning": "three"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "cuatro",
+  "sound": "kwatro",
+  "emoji": "4️⃣",
+  "meaning": "four"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "cinco",
+  "sound": "seenko",
+  "emoji": "5️⃣",
+  "meaning": "five"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "seis",
+  "sound": "seys",
+  "emoji": "6️⃣",
+  "meaning": "six"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "siete",
+  "sound": "syeteh",
+  "emoji": "7️⃣",
+  "meaning": "seven"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "ocho",
+  "sound": "ocho",
+  "emoji": "8️⃣",
+  "meaning": "eight"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "nueve",
+  "sound": "nwebeh",
+  "emoji": "9️⃣",
+  "meaning": "nine"
+ },
+ {
+  "lang": "es",
+  "set": "numbers",
+  "word": "diez",
+  "sound": "dyes",
+  "emoji": "🔟",
+  "meaning": "ten"
+ },
+ {
+  "lang": "es",
+  "set": "animals",
+  "word": "perro",
+  "sound": "perro",
+  "emoji": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "es",
+  "set": "animals",
+  "word": "gato",
+  "sound": "gato",
+  "emoji": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "es",
+  "set": "animals",
+  "word": "elefante",
+  "sound": "elefanteh",
+  "emoji": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "es",
+  "set": "animals",
+  "word": "vaca",
+  "sound": "baka",
+  "emoji": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "es",
+  "set": "animals",
+  "word": "pavo real",
+  "sound": "pabo real",
+  "emoji": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "es",
+  "set": "animals",
+  "word": "pez",
+  "sound": "pes",
+  "emoji": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "es",
+  "set": "family",
+  "word": "abuelo",
+  "sound": "abwelo",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "es",
+  "set": "family",
+  "word": "abuela",
+  "sound": "abwela",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "es",
+  "set": "family",
+  "word": "hermano mayor",
+  "sound": "ermano mayor",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "es",
+  "set": "family",
+  "word": "hermana mayor",
+  "sound": "ermana mayor",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "es",
+  "set": "family",
+  "word": "bebé",
+  "sound": "bebeh",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "es",
+  "set": "family",
+  "word": "amigo",
+  "sound": "ameego",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "es",
+  "set": "colours",
+  "word": "rojo",
+  "sound": "roho",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "es",
+  "set": "colours",
+  "word": "amarillo",
+  "sound": "amareeyo",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "es",
+  "set": "colours",
+  "word": "verde",
+  "sound": "berdeh",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "es",
+  "set": "colours",
+  "word": "azul",
+  "sound": "asool",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "es",
+  "set": "colours",
+  "word": "blanco",
+  "sound": "blanko",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "es",
+  "set": "colours",
+  "word": "negro",
+  "sound": "nehgro",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "es",
+  "set": "talk",
+  "word": "¿Qué es esto?",
+  "sound": "keh es esto?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "es",
+  "set": "talk",
+  "word": "Esto es un gato",
+  "sound": "esto es oon gato",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "es",
+  "set": "talk",
+  "word": "Me llamo Meena",
+  "sound": "meh yamo meena",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "es",
+  "set": "talk",
+  "word": "¿Cómo estás?",
+  "sound": "komo estas?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "es",
+  "set": "talk",
+  "word": "Quiero agua",
+  "sound": "kyero agwa",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "es",
+  "set": "talk",
+  "word": "Ven, vamos a jugar",
+  "sound": "ben, bamos a hoogar",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

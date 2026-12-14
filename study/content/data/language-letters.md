@@ -4,8 +4,9 @@ name: language-letters
 
 # Letters for the language lessons
 
-Used by the letter games and the tracing card in the Tamil (`ta`), Hindi (`hi`) and Sanskrit (`sa`) lessons. Sets:
-`vowels`, `consonants` and `joins` (a consonant with each vowel sign). Each word has the letter in it; `-` means no
+Used by the letter games and the tracing card in the Tamil (`ta`), Hindi (`hi`),
+Sanskrit (`sa`) and Spanish (`es`) lessons. Sets:
+`vowels`, `consonants` and `joins` (a consonant with each vowel sign; in Spanish, letter teams). Each word has the letter in it; `-` means no
 easy word. `sound` is a simple guide for English readers, so two letters can share one (ट and त are both "ta").
 A fluent reader is welcome to check and fix.
 
@@ -160,3 +161,42 @@ A fluent reader is welcome to check and fix.
 | sa | joins | कै | kai | - | - | - | - |
 | sa | joins | को | ko | - | - | - | - |
 | sa | joins | कौ | kau | - | - | - | - |
+| es | vowels | a | ah | mapa | mapa | 🗺️ | map |
+| es | vowels | e | eh | tren | tren | 🚆 | train |
+| es | vowels | i | ee | kiwi | keewee | 🥝 | kiwi |
+| es | vowels | o | oh | sol | sol | ☀️ | sun |
+| es | vowels | u | oo | luz | loos | 💡 | light |
+| es | consonants | b | b | barco | barko | ⛵ | boat |
+| es | consonants | c | k | casa | kasa | 🏠 | house |
+| es | consonants | d | d | dado | dado | 🎲 | dice |
+| es | consonants | f | f | flor | flor | 🌸 | flower |
+| es | consonants | g | g | gato | gato | 🐱 | cat |
+| es | consonants | h | silent | huevo | webo | 🥚 | egg |
+| es | consonants | j | h | ojo | oho | 👁️ | eye |
+| es | consonants | k | k | koala | koala | 🐨 | koala |
+| es | consonants | l | l | luna | loona | 🌙 | moon |
+| es | consonants | m | m | mano | mano | ✋ | hand |
+| es | consonants | n | n | nube | noobeh | ☁️ | cloud |
+| es | consonants | ñ | ny | piña | peenya | 🍍 | pineapple |
+| es | consonants | p | p | pato | pato | 🦆 | duck |
+| es | consonants | q | k | queso | keso | 🧀 | cheese |
+| es | consonants | r | r | rosa | rosa | 🌹 | rose |
+| es | consonants | s | s | sopa | sopa | 🍲 | soup |
+| es | consonants | t | t | taza | tasa | ☕ | cup |
+| es | consonants | v | b | vaca | baka | 🐄 | cow |
+| es | consonants | w | w | wifi | weefee | 📶 | wifi |
+| es | consonants | x | ks | taxi | taksee | 🚕 | taxi |
+| es | consonants | y | y | yoyó | yoyo | 🪀 | yo-yo |
+| es | consonants | z | s | zapato | sapato | 👞 | shoe |
+| es | joins | ca | kah | - | - | - | - |
+| es | joins | co | koh | - | - | - | - |
+| es | joins | cu | koo | - | - | - | - |
+| es | joins | que | keh | - | - | - | - |
+| es | joins | qui | kee | - | - | - | - |
+| es | joins | ce | seh | - | - | - | - |
+| es | joins | ci | see | - | - | - | - |
+| es | joins | gue | geh | - | - | - | - |
+| es | joins | ja | hah | - | - | - | - |
+| es | joins | ña | nyah | - | - | - | - |
+| es | joins | lla | yah | - | - | - | - |
+| es | joins | cha | chah | - | - | - | - |

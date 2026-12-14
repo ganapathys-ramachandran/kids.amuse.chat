@@ -220,7 +220,7 @@
   };
   const letterGame = (lang, set, title) =>
     quiz(title, "Look closely at the letter, then tap.", (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");
-  for (const lang of ["ta", "hi", "sa"]) {
+  for (const lang of ["ta", "hi", "sa", "es"]) {
     games[`${lang}Write`] = tracing(lang, "vowels");
     games[`${lang}Write2`] = tracing(lang, "consonants");
     games[`${lang}Vowels`] = letterGame(lang, "vowels", "First letters 🔤");

@@ -1492,6 +1492,396 @@
   "wordsound": "-",
   "emoji": "-",
   "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "vowels",
+  "letter": "a",
+  "sound": "ah",
+  "word": "mapa",
+  "wordsound": "mapa",
+  "emoji": "🗺️",
+  "meaning": "map"
+ },
+ {
+  "lang": "es",
+  "set": "vowels",
+  "letter": "e",
+  "sound": "eh",
+  "word": "tren",
+  "wordsound": "tren",
+  "emoji": "🚆",
+  "meaning": "train"
+ },
+ {
+  "lang": "es",
+  "set": "vowels",
+  "letter": "i",
+  "sound": "ee",
+  "word": "kiwi",
+  "wordsound": "keewee",
+  "emoji": "🥝",
+  "meaning": "kiwi"
+ },
+ {
+  "lang": "es",
+  "set": "vowels",
+  "letter": "o",
+  "sound": "oh",
+  "word": "sol",
+  "wordsound": "sol",
+  "emoji": "☀️",
+  "meaning": "sun"
+ },
+ {
+  "lang": "es",
+  "set": "vowels",
+  "letter": "u",
+  "sound": "oo",
+  "word": "luz",
+  "wordsound": "loos",
+  "emoji": "💡",
+  "meaning": "light"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "b",
+  "sound": "b",
+  "word": "barco",
+  "wordsound": "barko",
+  "emoji": "⛵",
+  "meaning": "boat"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "c",
+  "sound": "k",
+  "word": "casa",
+  "wordsound": "kasa",
+  "emoji": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "d",
+  "sound": "d",
+  "word": "dado",
+  "wordsound": "dado",
+  "emoji": "🎲",
+  "meaning": "dice"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "f",
+  "sound": "f",
+  "word": "flor",
+  "wordsound": "flor",
+  "emoji": "🌸",
+  "meaning": "flower"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "g",
+  "sound": "g",
+  "word": "gato",
+  "wordsound": "gato",
+  "emoji": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "h",
+  "sound": "silent",
+  "word": "huevo",
+  "wordsound": "webo",
+  "emoji": "🥚",
+  "meaning": "egg"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "j",
+  "sound": "h",
+  "word": "ojo",
+  "wordsound": "oho",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "k",
+  "sound": "k",
+  "word": "koala",
+  "wordsound": "koala",
+  "emoji": "🐨",
+  "meaning": "koala"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "l",
+  "sound": "l",
+  "word": "luna",
+  "wordsound": "loona",
+  "emoji": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "m",
+  "sound": "m",
+  "word": "mano",
+  "wordsound": "mano",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "n",
+  "sound": "n",
+  "word": "nube",
+  "wordsound": "noobeh",
+  "emoji": "☁️",
+  "meaning": "cloud"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "ñ",
+  "sound": "ny",
+  "word": "piña",
+  "wordsound": "peenya",
+  "emoji": "🍍",
+  "meaning": "pineapple"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "p",
+  "sound": "p",
+  "word": "pato",
+  "wordsound": "pato",
+  "emoji": "🦆",
+  "meaning": "duck"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "q",
+  "sound": "k",
+  "word": "queso",
+  "wordsound": "keso",
+  "emoji": "🧀",
+  "meaning": "cheese"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "r",
+  "sound": "r",
+  "word": "rosa",
+  "wordsound": "rosa",
+  "emoji": "🌹",
+  "meaning": "rose"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "s",
+  "sound": "s",
+  "word": "sopa",
+  "wordsound": "sopa",
+  "emoji": "🍲",
+  "meaning": "soup"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "t",
+  "sound": "t",
+  "word": "taza",
+  "wordsound": "tasa",
+  "emoji": "☕",
+  "meaning": "cup"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "v",
+  "sound": "b",
+  "word": "vaca",
+  "wordsound": "baka",
+  "emoji": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "w",
+  "sound": "w",
+  "word": "wifi",
+  "wordsound": "weefee",
+  "emoji": "📶",
+  "meaning": "wifi"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "x",
+  "sound": "ks",
+  "word": "taxi",
+  "wordsound": "taksee",
+  "emoji": "🚕",
+  "meaning": "taxi"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "y",
+  "sound": "y",
+  "word": "yoyó",
+  "wordsound": "yoyo",
+  "emoji": "🪀",
+  "meaning": "yo-yo"
+ },
+ {
+  "lang": "es",
+  "set": "consonants",
+  "letter": "z",
+  "sound": "s",
+  "word": "zapato",
+  "wordsound": "sapato",
+  "emoji": "👞",
+  "meaning": "shoe"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "ca",
+  "sound": "kah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "co",
+  "sound": "koh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "cu",
+  "sound": "koo",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "que",
+  "sound": "keh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "qui",
+  "sound": "kee",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "ce",
+  "sound": "seh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "ci",
+  "sound": "see",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "gue",
+  "sound": "geh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "ja",
+  "sound": "hah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "ña",
+  "sound": "nyah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "lla",
+  "sound": "yah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "es",
+  "set": "joins",
+  "letter": "cha",
+  "sound": "chah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
