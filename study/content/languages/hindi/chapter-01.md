@@ -1,19 +1,19 @@
 ---
 chapter: 1
-title: First words
+title: First letters
 hub: hindi1
 ends: c1q3Yes | c1q3No
 solved: c1game
-words: नमस्ते | धन्यवाद | माँ
+words: अ | आ | स्वर
 ---
 
 ## hindi1
 
-📖 **Chapter 1: First words**
+📖 **Chapter 1: First letters**
 
-*Poori is on a train to Delhi. The seat is full of friendly people, and all of them have snacks.*
+*Poori was at the station with a ticket to Delhi. All the signs were in Hindi, and Poori couldn't read one!*
 
-Quick, what do I say? 🚂
+Help me learn the letters before the train comes! 🚉
 
 → [Let's go ▶](#c1a)
 → [Chapter 1 quiz](#c1q1)
@@ -21,101 +21,117 @@ Quick, what do I say? 🚂
 
 ## c1a
 
-**नमस्ते** (*namaste*) means hello. Palms together, little bow. 🙏
+Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
 
-And when somebody shares a snack, say **धन्यवाद** (*dhanyavaad*): thank you! 💛
+- **अ** (*a*) · अनानास, pineapple 🍍
+- **आ** (*aa*) · आम, mango 🥭
+- **इ** (*i*) · इमारत, building 🏢
+- **ई** (*ee*) · ईंट, brick 🧱
+- **उ** (*u*) · उल्लू, owl 🦉
+- **ऊ** (*oo*) · ऊँट, camel 🐫
 
-I've said it eleven times already. 🎈
-
-→ [More words ▶](#c1b)
+→ [More letters ▶](#c1b)
 → [Chapter 1 start](#hindi1)
 
 ## c1b
 
-**हाँ** (*haan*) is yes, and **नहीं** (*naheen*) is no. The *n* at the end is soft, as if it goes up your nose. 👃
+Five more. I can do this without puffing. Probably.
 
-**माँ** (*maan*) is mother, with that same nosy sound, and **पिता** (*pitaa*) is father.
+- **ऋ** (*ri*) · ऋषि, wise sage 🧘
+- **ए** (*e*) · एक, one 1️⃣
+- **ऐ** (*ai*) · ऐनक, glasses 👓
+- **ओ** (*o*) · ओस, dew 💧
+- **औ** (*au*) · औज़ार, tool 🔧
 
 → [Did you know? ▶](#c1c)
 → [Chapter 1 start](#hindi1)
 
 ## c1c
 
-See the line along the top of the letters? Hindi letters hang from it like washing on a line! 👕👖
+These letters are called **स्वर** (*svar*), the vowels. You can sing each one for as long as your breath lasts! 🎶
 
-The letters are called **देवनागरी** (*Devanagari*). Marathi and Nepali use them too.
+**ऋ** (*ri*) is rare. You'll meet it in ऋषि, a wise sage.
 
-→ [Play the word game ▶](#c1game)
+→ [Trace the letters ▶](#c1write)
+→ [Chapter 1 start](#hindi1)
+
+## c1write
+
+Now you write it! ✍️ Use your finger, or a mouse. Say the sound while you draw.
+
+{{widget hiWrite}}
+
+→ [Play the letter game ▶](#c1game)
 → [Chapter 1 start](#hindi1)
 
 ## c1game
 
-See the word, say the sound, tap the meaning. 👋
+Look at the letter. What does it say? 👀
 
-{{widget hiHello}}
+{{widget hiVowels}}
 
 → [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#hindi1)
 
 ## c1q1 @pongal
 
-Quiz time! 🥣 Somebody on the train gives you a laddu. What do you say?
+Quiz time! 🥣 Which letter starts आम (aam), mango?
 
-→ [धन्यवाद (dhanyavaad)](#c1q1Yes)
-→ [नहीं (naheen)](#c1q1No)
+→ [उ](#c1q1No)
+→ [आ](#c1q1Yes)
 
 ## c1q1Yes @pongal
 
-Correct! ✅ Thank you! And then eat it.
+Correct! ✅ आ for आम! 🥭
 
 → [Next question ▶](#c1q2)
 → [Chapter 1 start](#hindi1)
 
 ## c1q1No @pongal
 
-Not quite! नहीं means no, and the laddu would be sad. धन्यवाद (dhanyavaad) is thank you.
+Not quite! उ starts उल्लू, owl. आम starts with आ.
 
 → [Next question ▶](#c1q2)
 → [Chapter 1 start](#hindi1)
 
 ## c1q2 @pongal
 
-What does हाँ (haan) mean?
+Which one is the long sound, *eeee*?
 
-→ [No](#c1q2No)
-→ [Yes](#c1q2Yes)
+→ [ई](#c1q2Yes)
+→ [इ](#c1q2No)
 
 ## c1q2Yes @pongal
 
-Correct! ✅ हाँ, yes, that's it!
+Correct! ✅ The long one has a little hook on top.
 
 → [Next question ▶](#c1q3)
 → [Chapter 1 start](#hindi1)
 
 ## c1q2No @pongal
 
-Not quite! No is नहीं (naheen). हाँ (haan) is yes.
+Not quite! इ is the short one. The long one, with a hook on top, is ई.
 
 → [Next question ▶](#c1q3)
 → [Chapter 1 start](#hindi1)
 
 ## c1q3 @pongal
 
-Where is the line on Hindi letters?
+What are स्वर (svar)?
 
-→ [Along the top](#c1q3Yes)
-→ [Along the bottom](#c1q3No)
+→ [Trains](#c1q3No)
+→ [Vowels](#c1q3Yes)
 
 ## c1q3Yes @pongal
 
-Correct! ✅ They hang from it, like washing. *The train slows down. How many stations are left? To be continued…*
+Correct! ✅ And you can sing them! *Poori looked up at the big sign. There were still so many letters left! To be continued…*
 
 → [Chapter 2 ▶](#hindi2)
 → [Show me the menu](#menu)
 
 ## c1q3No @pongal
 
-Not quite! It runs along the top, and the letters hang from it. *The train slows down. How many stations are left? To be continued…*
+Not quite! Trains are coming soon! स्वर are the vowels. *Poori looked up at the big sign. There were still so many letters left! To be continued…*
 
 → [Chapter 2 ▶](#hindi2)
 → [Show me the menu](#menu)

@@ -37,7 +37,10 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 - Autonomous run 2026-12-07 (user: "run in auto mode for next 18 hours and build and push new things"): Thiruvilaiyadal done,
   📅 Proverb of the day (31), Panchatantra 13, Mahabharata 8, Little Stories of the Gods 7, Tenali Raman 5, Coding
   chapters 5-10, தமிழ் letter train, 4 colouring pages, 5 songs; story pictures made on the Mac (mflux, see stories/CLAUDE.md).
-- 2026-12-13: Study gained Maths, Science, Tamil, Hindi and Sanskrit (3 chapters each, see study/CLAUDE.md); 10 more proverbs
+- **Sections bar** (user, 2026-12-13: "when i'm within study, i should go back to some other section"): Home, Study, Games,
+  Stories, Art, Music on every section's first page and inside every lesson. Written once in `engine/build.py` (`SECTIONS`),
+  filled between `<!-- sections -->` markers; its styles are the same block in each part's `styles.css` (tested).
+- 2026-12-13: Study gained Maths, Science (3 chapters each) and a Tamil, Hindi and Sanskrit school (9 each, see study/CLAUDE.md); 10 more proverbs
   (32-41, no pictures yet); colouring pages come alive.
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
   `test` and `secrets` checks; the owner can still push directly; no force-push or deletion).

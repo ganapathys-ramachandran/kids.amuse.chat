@@ -31,6 +31,24 @@ English readers. A fluent reader is welcome to check and add more.
 | ta | animals | பசு | pasu | 🐄 | cow |
 | ta | animals | மயில் | mayil | 🦚 | peacock |
 | ta | animals | மீன் | meen | 🐟 | fish |
+| ta | family | தாத்தா | thaaththaa | 👴 | grandfather |
+| ta | family | பாட்டி | paatti | 👵 | grandmother |
+| ta | family | அண்ணன் | annan | 👦 | big brother |
+| ta | family | அக்கா | akkaa | 👧 | big sister |
+| ta | family | குழந்தை | kuzhandhai | 👶 | baby |
+| ta | family | நண்பன் | nanban | 🤝 | friend |
+| ta | colours | சிவப்பு | sivappu | 🔴 | red |
+| ta | colours | மஞ்சள் | manjal | 🟡 | yellow |
+| ta | colours | பச்சை | pachchai | 🟢 | green |
+| ta | colours | நீலம் | neelam | 🔵 | blue |
+| ta | colours | வெள்ளை | vellai | ⚪ | white |
+| ta | colours | கருப்பு | karuppu | ⚫ | black |
+| ta | talk | இது என்ன? | idhu enna? | ❓ | what is this? |
+| ta | talk | இது பூனை | idhu poonai | 🐱 | this is a cat |
+| ta | talk | என் பெயர் மீனா | en peyar meenaa | 🙋 | my name is Meena |
+| ta | talk | நீ எப்படி இருக்கிறாய்? | nee eppadi irukkiraay? | 🙂 | how are you? |
+| ta | talk | தண்ணீர் வேண்டும் | thanneer vaendum | 💧 | I want water |
+| ta | talk | வா, விளையாடலாம் | vaa, vilaiyaadalaam | ⚽ | come, let's play |
 | hi | hello | नमस्ते | namaste | 🙏 | hello |
 | hi | hello | धन्यवाद | dhanyavaad | 💛 | thank you |
 | hi | hello | हाँ | haan | 👍 | yes |
@@ -53,6 +71,24 @@ English readers. A fluent reader is welcome to check and add more.
 | hi | animals | गाय | gaay | 🐄 | cow |
 | hi | animals | मोर | mor | 🦚 | peacock |
 | hi | animals | मछली | machhlee | 🐟 | fish |
+| hi | family | दादा | daadaa | 👴 | grandfather |
+| hi | family | दादी | daadee | 👵 | grandmother |
+| hi | family | भैया | bhaiyaa | 👦 | big brother |
+| hi | family | दीदी | deedee | 👧 | big sister |
+| hi | family | बच्चा | bachchaa | 👶 | baby |
+| hi | family | दोस्त | dost | 🤝 | friend |
+| hi | colours | लाल | laal | 🔴 | red |
+| hi | colours | पीला | peelaa | 🟡 | yellow |
+| hi | colours | हरा | haraa | 🟢 | green |
+| hi | colours | नीला | neelaa | 🔵 | blue |
+| hi | colours | सफ़ेद | safed | ⚪ | white |
+| hi | colours | काला | kaalaa | ⚫ | black |
+| hi | talk | यह क्या है? | yah kyaa hai? | ❓ | what is this? |
+| hi | talk | यह बिल्ली है | yah billee hai | 🐱 | this is a cat |
+| hi | talk | मेरा नाम मीना है | meraa naam meenaa hai | 🙋 | my name is Meena |
+| hi | talk | तुम कैसे हो? | tum kaise ho? | 🙂 | how are you? |
+| hi | talk | मुझे पानी चाहिए | mujhe paanee chaahie | 💧 | I want water |
+| hi | talk | आओ, खेलें | aao, khelen | ⚽ | come, let's play |
 | sa | hello | नमस्ते | namaste | 🙏 | hello |
 | sa | hello | धन्यवादः | dhanyavaadah | 💛 | thank you |
 | sa | hello | आम् | aam | 👍 | yes |
@@ -75,3 +111,21 @@ English readers. A fluent reader is welcome to check and add more.
 | sa | animals | धेनुः | dhenuh | 🐄 | cow |
 | sa | animals | मयूरः | mayoorah | 🦚 | peacock |
 | sa | animals | मत्स्यः | matsyah | 🐟 | fish |
+| sa | family | पितामहः | pitaamahah | 👴 | grandfather |
+| sa | family | पितामही | pitaamahee | 👵 | grandmother |
+| sa | family | अग्रजः | agrajah | 👦 | big brother |
+| sa | family | अग्रजा | agrajaa | 👧 | big sister |
+| sa | family | शिशुः | shishuh | 👶 | baby |
+| sa | family | मित्रम् | mitram | 🤝 | friend |
+| sa | colours | रक्तः | raktah | 🔴 | red |
+| sa | colours | पीतः | peetah | 🟡 | yellow |
+| sa | colours | हरितः | haritah | 🟢 | green |
+| sa | colours | नीलः | neelah | 🔵 | blue |
+| sa | colours | श्वेतः | shvetah | ⚪ | white |
+| sa | colours | कृष्णः | krishnah | ⚫ | black |
+| sa | talk | एतत् किम्? | etat kim? | ❓ | what is this? |
+| sa | talk | एषः बिडालः | eshah bidaalah | 🐱 | this is a cat |
+| sa | talk | मम नाम मीना | mama naama meenaa | 🙋 | my name is Meena |
+| sa | talk | त्वं कथम् असि? | tvam katham asi? | 🙂 | how are you? |
+| sa | talk | अहं जलम् इच्छामि | aham jalam ichchhaami | 💧 | I want water |
+| sa | talk | आगच्छ, क्रीडाम | aagachchha, kreedaama | ⚽ | come, let's play |

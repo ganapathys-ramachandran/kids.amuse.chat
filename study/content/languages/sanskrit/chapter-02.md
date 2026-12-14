@@ -1,19 +1,19 @@
 ---
 chapter: 2
-title: One to ten
+title: More letters
 hub: sanskrit2
 ends: c2q3Yes | c2q3No
 solved: c2game
-words: एकम् | पञ्च | दश
+words: क | म | व्यञ्जन
 ---
 
 ## sanskrit2
 
-📖 **Chapter 2: One to ten**
+📖 **Chapter 2: More letters**
 
-*The second page was a counting song. Vadai was delighted.*
+*Row after row, the letters stood to attention. Poori saluted them.*
 
-Let's sing it slowly! 🎵
+Five to a row. Let's march! 🥁
 
 → [Let's go ▶](#c2a)
 → [Chapter 2 quiz](#c2q1)
@@ -21,107 +21,159 @@ Let's sing it slowly! 🎵
 
 ## c2a
 
-- 1 · **एकम्** (*ekam*)
-- 2 · **द्वे** (*dve*)
-- 3 · **त्रीणि** (*treeni*)
-- 4 · **चत्वारि** (*chatvaari*)
-- 5 · **पञ्च** (*pancha*)
+The first rows. Hold your hand in front of your mouth: ख and घ blow a puff of air!
 
-Do you know the **Panchatantra**? It has five books of stories, and *pancha* is five!
+- **क** (*ka*) · कमलम्, lotus 🪷
+- **ख** (*kha*) · खगः, bird 🐦
+- **ग** (*ga*) · गजः, elephant 🐘
+- **घ** (*gha*) · घटः, pot 🏺
+- **ङ** (*nga*)
 
-→ [More words ▶](#c2b)
+And the next row:
+
+- **च** (*cha*) · चन्द्रः, moon 🌙
+- **छ** (*chha*) · छत्रम्, umbrella ☂️
+- **ज** (*ja*) · जलम्, water 💧
+- **झ** (*jha*) · झषः, fish 🐟
+- **ञ** (*nya*)
+
+→ [The next letters ▶](#c2b)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2b
 
-- 6 · **षट्** (*shat*)
-- 7 · **सप्त** (*sapta*)
-- 8 · **अष्ट** (*ashta*)
-- 9 · **नव** (*nava*)
-- 10 · **दश** (*dasha*)
+For ट, curl your tongue back. For त, touch your teeth.
 
-@dosa: *Nava* and *raatri*: nine nights. That's **Navaratri**! 🪔
+- **ट** (*ta*) · मुकुटम्, crown 👑
+- **ठ** (*tha*) · पाठशाला, school 🏫
+- **ड** (*da*) · गरुडः, eagle 🦅
+- **ढ** (*dha*) · ढक्का, big drum 🥁
+- **ण** (*na*) · बाणः, arrow 🏹
 
-→ [Did you know? ▶](#c2c)
+And the next row:
+
+- **त** (*ta*) · तारा, star ⭐
+- **थ** (*tha*) · रथः, chariot 🛞
+- **द** (*da*) · दीपः, lamp 🪔
+- **ध** (*dha*) · धेनुः, cow 🐄
+- **न** (*na*) · नौका, boat ⛵
+
+→ [The last letters ▶](#c2c)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2c
 
-@vada: A clue! Say *sapta*, then *September*. Say *ashta*, then *octopus*, with its eight arms. Say *dasha*, then *decimal*. 🕵️
+The प row uses your lips. And then, the last eight.
 
-Sanskrit, Latin and Greek are old cousins, and their number words still look alike after thousands of years.
+- **प** (*pa*) · पुस्तकम्, book 📖
+- **फ** (*pha*) · फलम्, fruit 🍎
+- **ब** (*ba*) · बालः, boy 👦
+- **भ** (*bha*) · भल्लूकः, bear 🐻
+- **म** (*ma*) · मयूरः, peacock 🦚
 
-→ [Play the word game ▶](#c2game)
+And the next row:
+
+- **य** (*ya*) · हृदयम्, heart ❤️
+- **र** (*ra*) · रविः, sun ☀️
+- **ल** (*la*) · लता, creeper plant 🌿
+- **व** (*va*) · वनम्, forest 🌲
+
+And the next row:
+
+- **श** (*sha*) · शशकः, rabbit 🐰
+- **ष** (*sha*) · वृषभः, bull 🐂
+- **स** (*sa*) · सिंहः, lion 🦁
+- **ह** (*ha*) · हंसः, swan 🦢
+
+→ [Did you know? ▶](#c2d)
+→ [Chapter 2 start](#sanskrit2)
+
+## c2d
+
+These are **व्यञ्जन** (*vyanjana*), the consonants. Say क, च, ट, त, प slowly. Can you feel the sound walk from your throat to your lips? 👄
+
+More than two thousand years ago, teachers like **Panini** studied Sanskrit's sounds this carefully, without any machines. Just by listening!
+
+→ [Trace the letters ▶](#c2write)
+→ [Chapter 2 start](#sanskrit2)
+
+## c2write
+
+Pick up your pencil finger again! ✍️ Skip ahead whenever you like.
+
+{{widget saWrite2}}
+
+→ [Play the letter game ▶](#c2game)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2game
 
-Which number is it? 🔢
+Letter detectives, ready? 🕵️
 
-{{widget saNumbers}}
+{{widget saConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2q1 @pongal
 
-Quiz time! 🥣 How many books does the Panchatantra have?
+Quiz time! 🥣 Which letter starts गजः (gajah), elephant?
 
-→ [दश (dasha), 10](#c2q1No)
-→ [पञ्च (pancha), 5](#c2q1Yes)
+→ [ग](#c2q1Yes)
+→ [प](#c2q1No)
 
 ## c2q1Yes @pongal
 
-Correct! ✅ It's right there in the name!
+Correct! ✅ ग for गजः. 🐘
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2q1No @pongal
 
-Not quite! दश is ten. *Pancha* is five, and it's right there in the name.
+Not quite! प starts पुस्तकम्, book. गजः starts with ग.
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2q2 @pongal
 
-How many nights are in Navaratri?
+What sound does म make?
 
-→ [नव (nava), 9](#c2q2Yes)
-→ [सप्त (sapta), 7](#c2q2No)
+→ [ta](#c2q2No)
+→ [ma](#c2q2Yes)
 
 ## c2q2Yes @pongal
 
-Correct! ✅ *Nava* is nine, and *raatri* is night.
+Correct! ✅ As in मयूरः (mayoorah), peacock. 🦚
 
 → [Next question ▶](#c2q3)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2q2No @pongal
 
-Not quite! सप्त is seven. *Nava* is nine: nine nights.
+Not quite! म is ma, as in मयूरः (mayoorah), peacock.
 
 → [Next question ▶](#c2q3)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2q3 @pongal
 
-What comes after एकम्, द्वे?
+Where do you say प, फ, ब, भ, म?
 
-→ [षट् (shat)](#c2q3No)
-→ [त्रीणि (treeni)](#c2q3Yes)
+→ [With your lips](#c2q3Yes)
+→ [In your throat](#c2q3No)
 
 ## c2q3Yes @pongal
 
-Correct! ✅ Three! *Then something on the next page moved. Was that a tail? To be continued…*
+Correct! ✅ Try it in a mirror! *A little wind blew, and the letters reached for each other's hands. To be continued…*
 
 → [Chapter 3 ▶](#sanskrit3)
 → [Show me the menu](#menu)
 
 ## c2q3No @pongal
 
-Not quite! षट् is six. It's त्रीणि (treeni), three. *Then something on the next page moved. Was that a tail? To be continued…*
+Not quite! The throat row is क ख ग घ ङ. The प row uses your lips. *A little wind blew, and the letters reached for each other's hands. To be continued…*
 
 → [Chapter 3 ▶](#sanskrit3)
 → [Show me the menu](#menu)

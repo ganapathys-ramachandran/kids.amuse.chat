@@ -1,19 +1,19 @@
 ---
 chapter: 2
-title: One to ten
+title: More letters
 hub: hindi2
 ends: c2q3Yes | c2q3No
 solved: c2game
-words: एक | पाँच | दस
+words: क | म | व्यंजन
 ---
 
 ## hindi2
 
-📖 **Chapter 2: One to ten**
+📖 **Chapter 2: More letters**
 
-*Ten stations to go, and ten pooris in the lunch box. Not real ones, of course. Those are cousins.*
+*The big sign had 33 letters on it. They stood in neat rows, like passengers in a queue.*
 
-Let's count the stations! 🚉
+Row by row, then. Say them like a song! 🎵
 
 → [Let's go ▶](#c2a)
 → [Chapter 2 quiz](#c2q1)
@@ -21,107 +21,159 @@ Let's count the stations! 🚉
 
 ## c2a
 
-- 1 · **एक** (*ek*)
-- 2 · **दो** (*do*, like *doh*)
-- 3 · **तीन** (*teen*)
-- 4 · **चार** (*chaar*)
-- 5 · **पाँच** (*paanch*)
+The first rows. Put your hand in front of your mouth: ख and घ blow a puff of air!
 
-एक, दो, तीन, go! 🏃
+- **क** (*ka*) · कमल, lotus 🪷
+- **ख** (*kha*) · खरगोश, rabbit 🐰
+- **ग** (*ga*) · गाजर, carrot 🥕
+- **घ** (*gha*) · घर, house 🏠
+- **ङ** (*nga*)
 
-→ [More words ▶](#c2b)
+And the next row:
+
+- **च** (*cha*) · चम्मच, spoon 🥄
+- **छ** (*chha*) · छाता, umbrella ☂️
+- **ज** (*ja*) · जूता, shoe 👟
+- **झ** (*jha*) · झंडा, flag 🚩
+- **ञ** (*nya*)
+
+→ [The next letters ▶](#c2b)
 → [Chapter 2 start](#hindi2)
 
 ## c2b
 
-- 6 · **छह** (*chhah*)
-- 7 · **सात** (*saat*)
-- 8 · **आठ** (*aath*)
-- 9 · **नौ** (*nau*)
-- 10 · **दस** (*das*)
+For ट, curl your tongue back. For त, touch your teeth.
 
-दस stations! We made it to ten without falling asleep. 🎈
+- **ट** (*ta*) · टमाटर, tomato 🍅
+- **ठ** (*tha*) · ठेला, cart 🛒
+- **ड** (*da*) · डिब्बा, box 📦
+- **ढ** (*dha*) · ढोल, drum 🥁
+- **ण** (*na*) · बाण, arrow 🏹
 
-→ [Did you know? ▶](#c2c)
+And the next row:
+
+- **त** (*ta*) · तितली, butterfly 🦋
+- **थ** (*tha*) · थैला, bag 👜
+- **द** (*da*) · दरवाज़ा, door 🚪
+- **ध** (*dha*) · धागा, thread 🧵
+- **न** (*na*) · नाव, boat ⛵
+
+→ [The last letters ▶](#c2c)
 → [Chapter 2 start](#hindi2)
 
 ## c2c
 
-Hindi has its own way to write the digits: **१ २ ३ ४ ५**. That's 1 2 3 4 5!
+The प row uses your lips. Watch them in a mirror!
 
-Look at २ and ३. Do they remind you of 2 and 3? The digits most of the world uses today first grew up in India. 🇮🇳
+- **प** (*pa*) · पतंग, kite 🪁
+- **फ** (*pha*) · फूल, flower 🌸
+- **ब** (*ba*) · बकरी, goat 🐐
+- **भ** (*bha*) · भालू, bear 🐻
+- **म** (*ma*) · मछली, fish 🐟
 
-→ [Play the word game ▶](#c2game)
+And the next row:
+
+- **य** (*ya*) · गाय, cow 🐄
+- **र** (*ra*) · रेल, train 🚂
+- **ल** (*la*) · लोमड़ी, fox 🦊
+- **व** (*va*) · वन, forest 🌲
+
+And the next row:
+
+- **श** (*sha*) · शेर, lion 🦁
+- **ष** (*sha*) · धनुष, bow 🏹
+- **स** (*sa*) · सेब, apple 🍎
+- **ह** (*ha*) · हाथी, elephant 🐘
+
+→ [Did you know? ▶](#c2d)
+→ [Chapter 2 start](#hindi2)
+
+## c2d
+
+These are **व्यंजन** (*vyanjan*), the consonants. The rows aren't random! They start at the back of your throat and walk forward, all the way to your lips. 👄
+
+All the letters together are called **वर्णमाला** (*varnamaalaa*): a garland of letters. 🌼
+
+→ [Trace the letters ▶](#c2write)
+→ [Chapter 2 start](#hindi2)
+
+## c2write
+
+Pick up your pencil finger again! ✍️ Skip ahead whenever you like.
+
+{{widget hiWrite2}}
+
+→ [Play the letter game ▶](#c2game)
 → [Chapter 2 start](#hindi2)
 
 ## c2game
 
-Which number is it? 🔢
+Letter detectives, ready? 🕵️
 
-{{widget hiNumbers}}
+{{widget hiConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#hindi2)
 
 ## c2q1 @pongal
 
-Quiz time! 🥣 What is तीन (teen)?
+Quiz time! 🥣 Which letter starts कमल (kamal), lotus?
 
-→ [10](#c2q1No)
-→ [3](#c2q1Yes)
+→ [क](#c2q1Yes)
+→ [म](#c2q1No)
 
 ## c2q1Yes @pongal
 
-Correct! ✅ एक, दो, तीन!
+Correct! ✅ क for कमल. 🪷
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#hindi2)
 
 ## c2q1No @pongal
 
-Not quite! Ten is दस (das). तीन (teen) is 3, even if it sounds like a teenager.
+Not quite! म starts मछली, fish. कमल starts with क.
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#hindi2)
 
 ## c2q2 @pongal
 
-What comes after चार (chaar), four?
+What sound does ब make?
 
-→ [पाँच (paanch)](#c2q2Yes)
-→ [सात (saat)](#c2q2No)
+→ [ga](#c2q2No)
+→ [ba](#c2q2Yes)
 
 ## c2q2Yes @pongal
 
-Correct! ✅ Five, पाँच!
+Correct! ✅ As in बकरी (bakree), goat. 🐐
 
 → [Next question ▶](#c2q3)
 → [Chapter 2 start](#hindi2)
 
 ## c2q2No @pongal
 
-Not quite! सात is seven. After four comes पाँच (paanch), five.
+Not quite! That's ग. ब is ba, as in बकरी (bakree), goat.
 
 → [Next question ▶](#c2q3)
 → [Chapter 2 start](#hindi2)
 
 ## c2q3 @pongal
 
-What number is २?
+What does वर्णमाला mean?
 
-→ [5](#c2q3No)
-→ [2](#c2q3Yes)
+→ [A garland of letters](#c2q3Yes)
+→ [A train ticket](#c2q3No)
 
 ## c2q3Yes @pongal
 
-Correct! ✅ It even looks a bit like our 2. *The train stops. Something big and grey is standing on the platform. To be continued…*
+Correct! ✅ Every letter is a flower. *Then the letters on the sign began to put on little hats and tails. To be continued…*
 
 → [Chapter 3 ▶](#hindi3)
 → [Show me the menu](#menu)
 
 ## c2q3No @pongal
 
-Not quite! २ is 2, and it even looks a bit like it. *The train stops. Something big and grey is on the platform. To be continued…*
+Not quite! Poori has the ticket. वर्णमाला is a garland of letters. *Then the letters on the sign began to put on little hats and tails. To be continued…*
 
 → [Chapter 3 ▶](#hindi3)
 → [Show me the menu](#menu)

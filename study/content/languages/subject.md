@@ -8,5 +8,6 @@ order: 5
 
 Each folder here is one lesson (a `lesson.md` plus `chapter-NN.md` files).
 
-The words for the games are in `content/data/language-words.md`. To add a language: copy a lesson folder, add its
-words to that table, and add its code to the list in `site/js/quiz-games.js`.
+Each is a small beginners' school: letters (chapters 1-3), words (4-6), talking (7-9). The letters and words for the games
+are in `content/data/language-letters.md` and `language-words.md`. To add a language: copy a lesson folder, add its rows to
+those tables, and add its code to the list in `site/js/quiz-games.js`.

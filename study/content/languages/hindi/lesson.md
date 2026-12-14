@@ -3,20 +3,20 @@ lesson: hindi
 start: start
 narrator: poori
 count: /study/hindi
-widgets: hiHello | hiNumbers | hiAnimals
+widgets: hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk
 order: 2
 page: hindi
 pageTitle: Lesson 6: Hindi
-description: Learn your first Hindi words on Amuse: hello and thank you, one to ten, and animal friends, with letters, sounds and tap-only games. Free for kids, no sign-up.
+description: A little Hindi school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
 face: poori
 subtitle: Lesson 6 · Hindi with Poori
 subtitleShort: Hindi
 heading: Amuse: learn Hindi with Poori
 chatWith: Poori
-games: data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
 cardName: Hindi
-card: Say **नमस्ते** (namaste)! Your first Hindi words with Poori: hello and thank you, one to ten, and animal friends. See the letters, read the sound, play the word games.
-cardGo: Start the story →
+card: A little **Hindi school**, from the very first letter. Trace the letters with your finger, read your first words, count to ten, and say whole sentences with Poori. **नमस्ते** (namaste)!
+cardGo: Start school →
 ---
 
 # Hindi
@@ -50,13 +50,43 @@ Say each word out loud. The louder, the puffier.
 
 ## menu
 
-Pick a chapter! 📚 There are 3 so far, and more are in the kitchen.
+Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 
-→ [Chapter 1 · First words](#hindi1)
-→ [Chapter 2 · One to ten](#hindi2)
-→ [Chapter 3 · Animal friends](#hindi3)
+→ [Class 1 · Letters](#menuA)
+→ [Class 2 · Words](#menuB)
+→ [Class 3 · Talking](#menuC)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## menuA
+
+**Class 1: Letters.** See them, trace them, read them. ✍️
+
+→ [Chapter 1 · First letters](#hindi1)
+→ [Chapter 2 · More letters](#hindi2)
+→ [Chapter 3 · Join hands](#hindi3)
+→ [Class 2 · Words](#menuB)
+→ [All classes](#menu)
+
+## menuB
+
+**Class 2: Words.** Hello, numbers and animals. 🐘
+
+→ [Chapter 4 · First words](#hindi4)
+→ [Chapter 5 · One to ten](#hindi5)
+→ [Chapter 6 · Animals](#hindi6)
+→ [Class 3 · Talking](#menuC)
+→ [All classes](#menu)
+
+## menuC
+
+**Class 3: Talking.** Family, colours and whole sentences. 💬
+
+→ [Chapter 7 · My family](#hindi7)
+→ [Chapter 8 · Colours](#hindi8)
+→ [Chapter 9 · Sentences](#hindi9)
+→ [Class 1 · Letters](#menuA)
+→ [All classes](#menu)
 
 ## friends
 
@@ -77,7 +107,9 @@ Here's my gang! 🍽️ Every one of us can say hello.
 
 Hello, grown-up! 👋 This is **Hindi**, part of **Amuse**, a small hobby project for kids.
 
-It teaches a few everyday words, shown in their own script with a simple sound guide. There is no audio, so please say the words aloud together. If you speak it better than we do, corrections are very welcome on GitHub.
+It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.
+
+If you speak it better than we do, corrections are very welcome on GitHub.
 
 It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
 

@@ -1,19 +1,19 @@
 ---
 chapter: 2
-title: One to ten
+title: More letters
 hub: tamil2
 ends: c2q3Yes | c2q3No
 solved: c2game
-words: ஒன்று | ஐந்து | பத்து
+words: க | ம | மெய்
 ---
 
 ## tamil2
 
-📖 **Chapter 2: One to ten**
+📖 **Chapter 2: More letters**
 
-*Guests everywhere! They all want pongal, and somebody has to count the bowls.*
+*The other letters were hiding behind the mango tree. All 18 of them!*
 
-Count with me, on your fingers! ✋
+Let's call them out, six at a time. 🌳
 
 → [Let's go ▶](#c2a)
 → [Chapter 2 quiz](#c2q1)
@@ -21,107 +21,132 @@ Count with me, on your fingers! ✋
 
 ## c2a
 
-- 1 · **ஒன்று** (*ondru*)
-- 2 · **இரண்டு** (*irandu*)
-- 3 · **மூன்று** (*moondru*)
-- 4 · **நான்கு** (*naangu*)
-- 5 · **ஐந்து** (*aindhu*)
+Come out, first six! Find each letter in its word.
 
-That's one whole hand. High five! Or should we say, high *aindhu*! ✋
+- **க** (*ka*) · கண், eye 👁️
+- **ங** (*nga*) · சங்கு, conch shell 🐚
+- **ச** (*sa*) · சட்டை, shirt 👕
+- **ஞ** (*nya*) · ஞாயிறு, Sunday ☀️
+- **ட** (*ta*) · பட்டம், kite 🪁
+- **ண** (*na*) · வண்டி, cart 🛺
 
-→ [More words ▶](#c2b)
+→ [The next letters ▶](#c2b)
 → [Chapter 2 start](#tamil2)
 
 ## c2b
 
-- 6 · **ஆறு** (*aaru*)
-- 7 · **ஏழு** (*ezhu*)
-- 8 · **எட்டு** (*ettu*)
-- 9 · **ஒன்பது** (*onbadhu*)
-- 10 · **பத்து** (*paththu*)
+Next six, please! For த, put your tongue on your teeth.
 
-@poori: பத்து bowls of pongal for me, please! 🎈
+- **த** (*tha*) · தட்டு, plate 🍽️
+- **ந** (*na*) · நண்டு, crab 🦀
+- **ப** (*pa*) · பந்து, ball ⚽
+- **ம** (*ma*) · மரம், tree 🌳
+- **ய** (*ya*) · யானை, elephant 🐘
+- **ர** (*ra*) · ரயில், train 🚂
 
-→ [Did you know? ▶](#c2c)
+→ [The last letters ▶](#c2c)
 → [Chapter 2 start](#tamil2)
 
 ## c2c
 
-The sound **ழ** in ஏழு (*ezhu*) is special. Curl your tongue back and let it float, without touching the top of your mouth. 👅
+And the last six.
 
-It's in the name of the language too: **தமிழ்** (*Thamizh*). Even grown-ups need practice, so be proud of any try!
+- **ல** (*la*) · பல், tooth 🦷
+- **வ** (*va*) · வாத்து, duck 🦆
+- **ழ** (*zha*) · மழை, rain 🌧️
+- **ள** (*la*) · பள்ளி, school 🏫
+- **ற** (*ra*) · காற்று, wind 🌬️
+- **ன** (*na*) · மான், deer 🦌
 
-→ [Play the word game ▶](#c2game)
+→ [Did you know? ▶](#c2d)
+→ [Chapter 2 start](#tamil2)
+
+## c2d
+
+These 18 letters are called **மெய்** (*mey*), which means **body**. The vowels are life, and these are the body. Put them together and the language wakes up! ✨
+
+Some letters sound nearly the same, like ந, ண and ன. Don't worry. Your ears learn them slowly, by listening.
+
+→ [Trace the letters ▶](#c2write)
+→ [Chapter 2 start](#tamil2)
+
+## c2write
+
+Pick up your pencil finger again! ✍️ Skip ahead whenever you like.
+
+{{widget taWrite2}}
+
+→ [Play the letter game ▶](#c2game)
 → [Chapter 2 start](#tamil2)
 
 ## c2game
 
-Which number is it? 🔢
+Letter detectives, ready? 🕵️
 
-{{widget taNumbers}}
+{{widget taConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#tamil2)
 
 ## c2q1 @pongal
 
-Quiz time! 🥣 What is மூன்று (moondru)?
+Quiz time! 🥣 Which letter starts மரம் (maram), tree?
 
-→ [5](#c2q1No)
-→ [3](#c2q1Yes)
+→ [ம](#c2q1Yes)
+→ [க](#c2q1No)
 
 ## c2q1Yes @pongal
 
-Correct! ✅ ஒன்று, இரண்டு, மூன்று!
+Correct! ✅ ம for மரம். 🌳
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#tamil2)
 
 ## c2q1No @pongal
 
-Not quite! Count along: ஒன்று, இரண்டு, மூன்று. It's 3.
+Not quite! க starts கண், eye. மரம் starts with ம.
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#tamil2)
 
 ## c2q2 @pongal
 
-How many fingers are on one hand?
+What sound does ப make?
 
-→ [ஐந்து (aindhu)](#c2q2Yes)
-→ [பத்து (paththu)](#c2q2No)
+→ [ra](#c2q2No)
+→ [pa](#c2q2Yes)
 
 ## c2q2Yes @pongal
 
-Correct! ✅ Five fingers, ஐந்து!
+Correct! ✅ As in பந்து (pandhu), ball. ⚽
 
 → [Next question ▶](#c2q3)
 → [Chapter 2 start](#tamil2)
 
 ## c2q2No @pongal
 
-Not quite! பத்து is ten, and that's two hands. One hand has ஐந்து (aindhu), five.
+Not quite! That's ர. ப is pa, as in பந்து (pandhu), ball.
 
 → [Next question ▶](#c2q3)
 → [Chapter 2 start](#tamil2)
 
 ## c2q3 @pongal
 
-What comes after ஆறு (aaru), six?
+What does மெய் (mey) mean?
 
-→ [எட்டு (ettu)](#c2q3No)
-→ [ஏழு (ezhu)](#c2q3Yes)
+→ [Body](#c2q3Yes)
+→ [Mango](#c2q3No)
 
 ## c2q3Yes @pongal
 
-Correct! ✅ With the special ழ! *Then everyone heard a noise in the garden. Woof! To be continued…*
+Correct! ✅ Life and body: vowels and consonants. *Then the letters took each other by the hand, and something magical happened. To be continued…*
 
 → [Chapter 3 ▶](#tamil3)
 → [Show me the menu](#menu)
 
 ## c2q3No @pongal
 
-Close! எட்டு is eight. After six comes ஏழு (ezhu), seven. *Then there was a noise in the garden. Woof! To be continued…*
+Not quite! Good guess, under a mango tree! But மெய் is body. *Then the letters took each other by the hand, and something magical happened. To be continued…*
 
 → [Chapter 3 ▶](#tamil3)
 → [Show me the menu](#menu)

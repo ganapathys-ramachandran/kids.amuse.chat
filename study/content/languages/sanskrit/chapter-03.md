@@ -1,19 +1,19 @@
 ---
 chapter: 3
-title: Animal friends
+title: Letters join hands
 hub: sanskrit3
 ends: c3q3Yes | c3q3No
 solved: c3game
-words: गजः | मयूरः | मत्स्यः
+words: का | कि | मात्रा
 ---
 
 ## sanskrit3
 
-📖 **Chapter 3: Animal friends**
+📖 **Chapter 3: Letters join hands**
 
-*The third page was covered in tiny painted animals. One of them winked.*
+*The letters joined hands, and new sounds floated up from the page.*
 
-Who are they? 🐾
+This is the magic part: now we can read! ✨
 
 → [Let's go ▶](#c3a)
 → [Chapter 3 quiz](#c3q1)
@@ -21,97 +21,114 @@ Who are they? 🐾
 
 ## c3a
 
-**गजः** (*gajah*) is the elephant. 🐘 **कुक्कुरः** (*kukkurah*) is the dog. 🐶 **बिडालः** (*bidaalah*) is the cat. 🐱
+When a vowel joins a letter, it turns into a small sign called a **मात्रा** (*maatraa*). Here is **क** (*ka*) with each one:
 
-@poori: Hear the puff at the end? *Gaja-ha*! I love the puff. 🎈
+- **का** (*kaa*)
+- **कि** (*ki*)
+- **की** (*kee*)
+- **कु** (*ku*)
+- **कू** (*koo*)
 
-→ [More words ▶](#c3b)
+→ [More signs ▶](#c3b)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3b
 
-**मयूरः** (*mayoorah*) is the peacock. 🦚 **मत्स्यः** (*matsyah*) is the fish. 🐟 **धेनुः** (*dhenuh*) is the cow. 🐄
+And the rest:
 
-→ [Did you know? ▶](#c3c)
+- **कृ** (*kri*)
+- **के** (*ke*)
+- **कै** (*kai*)
+- **को** (*ko*)
+- **कौ** (*kau*)
+
+A little tail underneath takes the *a* away: **म्** is just *m*. You'll see it at the end of many Sanskrit words, like जलम्.
+
+→ [Read real words ▶](#c3c)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3c
 
-@dosa: Ganesha has another name: **Gajaanana**. *Gaja* is elephant and *aanana* is face. So: the one with an elephant's face! 🐘
+You can read real words now! Try these:
 
-Sanskrit loves joining small words to make big ones, like building blocks.
+- **माला** (*maalaa*) · garland 🌼
+- **नदी** (*nadee*) · river 🏞️
+- **सीता** (*Seetaa*) · Sita, from the Ramayana 👸
+- **बालिका** (*baalikaa*) · girl 👧
 
-→ [Play the word game ▶](#c3game)
+Slowly is fine. The book has waited a long time already. 📜
+
+→ [Play the sound game ▶](#c3game)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3game
 
-Who is it? 🐾
+Read the sound, then find the letter. 👂
 
-{{widget saAnimals}}
+{{widget saJoins}}
 
 → [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3q1 @pongal
 
-Quiz time! 🥣 What does Gajaanana mean?
+Quiz time! 🥣 क plus आ makes…
 
-→ [Elephant-faced](#c3q1Yes)
-→ [Peacock-tailed](#c3q1No)
+→ [की (kee)](#c3q1No)
+→ [का (kaa)](#c3q1Yes)
 
 ## c3q1Yes @pongal
 
-Correct! ✅ *Gaja* is elephant, *aanana* is face.
+Correct! ✅ The long *aa* is a straight line after it.
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3q1No @pongal
 
-Not quite! The peacock is मयूरः (mayoorah). *Gaja* is elephant and *aanana* is face.
+Not quite! की is क plus ई. With आ you get का (kaa).
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3q2 @pongal
 
-Which one lives in water?
+What does नदी (nadee) mean?
 
-→ [बिडालः (bidaalah)](#c3q2No)
-→ [मत्स्यः (matsyah)](#c3q2Yes)
+→ [River](#c3q2Yes)
+→ [Garland](#c3q2No)
 
 ## c3q2Yes @pongal
 
-Correct! ✅ The fish!
+Correct! ✅ A river! 🏞️
 
 → [Next question ▶](#c3q3)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3q2No @pongal
 
-Not quite! बिडालः is the cat, and cats don't like baths. मत्स्यः (matsyah) is the fish.
+Not quite! A garland is माला (maalaa). नदी is a river.
 
 → [Next question ▶](#c3q3)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3q3 @pongal
 
-What does मयूरः (mayoorah) mean?
+What does the tail do in म्?
 
-→ [Peacock](#c3q3Yes)
-→ [Dog](#c3q3No)
+→ [Makes it longer](#c3q3No)
+→ [Takes the a away](#c3q3Yes)
 
 ## c3q3Yes @pongal
 
-Correct! ✅ You can read a page of the old book now! 🏅 *More pages are in the kitchen.*
+Correct! ✅ No *a* left: just *m*. *Now Idly could read the first real word on the page. To be continued…*
 
+→ [Chapter 4 ▶](#sanskrit4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c3q3No @pongal
 
-Not quite! The dog is कुक्कुरः (kukkurah). मयूरः is the peacock. You can read a page of the old book now! 🏅 *More pages are in the kitchen.*
+Not quite! It takes the *a* away, so only *m* is left. *Now Idly could read the first real word on the page. To be continued…*
 
+→ [Chapter 4 ▶](#sanskrit4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

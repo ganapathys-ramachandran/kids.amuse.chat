@@ -189,3 +189,15 @@ body { word-spacing: 0.06em; }
 .placeholder.book-ramayana { background: linear-gradient(135deg, #d0ebff, #ffe8cc); }
 .placeholder.book-thiruvilaiyadal { background: linear-gradient(135deg, #fff3bf, #ffc9c9); }
 .placeholder.book-panchatantra { background: linear-gradient(135deg, #d3f9d8, #fff3bf); }
+
+/* The sections bar: the same in every part (tests/test_home.py checks) */
+.sections { display: flex; gap: 0.25rem; padding-top: 0; padding-bottom: 0.4rem; }
+.sections a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 10px; font-size: 0.75rem; font-weight: 700; line-height: 1.2; color: var(--fg); text-decoration: none;
+}
+.sections a span { font-size: 1.15rem; }
+.sections a:hover { background: var(--card); }
+.sections a[aria-current] { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
+.sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+/* end of the sections bar */
