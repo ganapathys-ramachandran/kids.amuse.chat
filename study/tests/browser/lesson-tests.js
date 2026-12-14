@@ -1,0 +1,115 @@
+// In-browser tests for the quiz lessons (Maths, Science, languages): the same checks on each lesson's real
+// page. Run by tests/test_browser.py, which adds this file, the privacy spy and a counter recorder.
+(function () {
+  "use strict";
+  const F = window.IdlyFlow;
+  const tests = [];
+  const test = (name, fn) => tests.push({ name, fn });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const assert = (c, msg) => {
+    if (!c) throw new Error(msg || "assertion failed");
+  };
+  const chips = () => $$("#replies .chip");
+  async function waitChips() {
+    const end = Date.now() + 60000;
+    while (!chips().length) {
+      if (Date.now() > end) throw new Error("no reply buttons");
+      await sleep(25);
+    }
+  }
+  async function tap(to, from) {
+    const label = F.FLOW[from].replies.find((r) => r.to === to).label;
+    const chip = chips().find((c) => c.textContent === label);
+    assert(chip, `${from}: no button "${label}"`);
+    chip.click();
+    await waitChips();
+  }
+  function path(target) {
+    const before = { [F.START]: null };
+    const queue = [F.START];
+    while (queue.length) {
+      const id = queue.shift();
+      for (const r of F.FLOW[id].replies) if (!(r.to in before)) before[r.to] = id, queue.push(r.to);
+    }
+    const out = [target];
+    while (before[out[0]]) out.unshift(before[out[0]]);
+    return out;
+  }
+  async function go(target) {
+    window.IdlyChat.startOver();
+    await waitChips();
+    const steps = path(target);
+    for (let i = 1; i < steps.length; i++) await tap(steps[i], steps[i - 1]);
+  }
+  const sent = () => window.__countSent.map((u) => u.split("?p=")[1]);
+
+  test("starts, and every scene can be shown without an error", async () => {
+    for (const id of Object.keys(F.FLOW)) {
+      await go(id);
+      assert($$("#log .msg.bot").length >= F.FLOW[id].say.length, `${id} shows its messages`);
+    }
+    assert(!/\bnull\b|\bundefined\b|\*\*/.test(document.getElementById("log").textContent), "stray text");
+  });
+
+  for (const ch of F.CHAPTERS) {
+    test(`chapter ${ch.n}: a wrong tap is gentle, the game can be won, and winning is counted once`, async () => {
+      const scene = ch.solved[0].replace(":solved", "");
+      await go(scene);
+      const card = $$("#log .widget").pop();
+      const line = card.querySelector(".bot-line");
+      const solved = `${F.COUNT_BASE}/level${ch.n}/solved`;
+      const buttons = () => $$(".quiz-choices button", card);
+      assert(!sent().includes(solved), "not won yet");
+      if (card.steps) {
+        const b = (text) => buttons().find((x) => x.textContent === text);
+        b(card.steps[2]).click();
+        assert(/Not yet/.test(line.textContent), line.textContent);
+        for (const s of card.steps) b(s).click();
+      } else {
+        const total = Number(card.querySelector(".quiz-count").textContent.split(" of ")[1]);
+        for (let i = 0; i < total; i++) {
+          const wrong = (card.round.answer + 1) % card.round.options.length;
+          buttons()[wrong].click();
+          assert(/Not quite/.test(line.textContent) && buttons()[wrong].disabled, line.textContent);
+          assert(card.querySelector(".btn.small").hidden, "no Next until it's right");
+          buttons()[card.round.answer].click();
+          assert(/^Yes! ✅/.test(line.textContent), line.textContent);
+          if (i < total - 1) {
+            assert(!sent().includes(solved), "not won until the last one");
+            card.querySelector(".btn.small").click();
+          }
+        }
+      }
+      assert(sent().filter((p) => p === solved).length === 1, "the win is counted");
+      const again = card.querySelector(":scope > .btn.small");
+      assert(!again.hidden && again.textContent === "🔀 Play again");
+      again.click();
+      assert(buttons().length > 1 && buttons().every((b) => !b.disabled), "a fresh game");
+    });
+  }
+
+  test("PRIVACY: nothing stored or sent but the fixed chapter counts", async () => {
+    assert(window.__spy.calls.length === 0, JSON.stringify(window.__spy.calls.slice(0, 3)));
+    assert(window.__spy.errors.length === 0, JSON.stringify(window.__spy.errors.slice(0, 3)));
+    const paths = sent();
+    assert(new Set(paths).size === paths.length, "each path once");
+    for (const p of paths) assert(new RegExp(`^${F.COUNT_BASE}/level[1-9](/(done|solved))?$`).test(p), p);
+    assert(paths.length === F.CHAPTERS.length * 3, `opened, finished and solved for each chapter: ${paths}`);
+  });
+
+  (async () => {
+    const out = document.getElementById("results");
+    const results = [];
+    for (const t of tests) {
+      try {
+        await t.fn();
+        results.push({ name: `${F.LESSON}: ${t.name}`, ok: true });
+      } catch (e) {
+        results.push({ name: `${F.LESSON}: ${t.name}`, ok: false, error: String((e && e.message) || e) });
+      }
+    }
+    out.textContent = JSON.stringify(results, null, 1);
+    out.dataset.status = results.every((r) => r.ok) ? "pass" : "fail";
+  })();
+})();

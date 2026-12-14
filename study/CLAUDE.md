@@ -4,7 +4,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
 
 ## Stories are Markdown, code is code (user, 2026-12-05: "story as configuration MD files, don't mix code and data")
-- **All lesson copy lives in `content/<subject>/<lesson>/`** (2026-12-05: subjects `ai/idly`, `coding/botty`; `maths`, `science` are "coming soon"; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
+- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
   `# Story pieces`, `# Secrets` tables, shared `# Scenes`) and `chapter-NN.md` (front matter: chapter,
   title, hub, ends, solved, secrets, words; then `## scene @speaker` blocks). Format: `content/README.md`.
 - `engine/build.py` (repo root, stdlib) validates and writes `site/js/content-<lesson>.js` (data only),
@@ -20,7 +20,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Site layout (decided 2026-12-03: room for future subjects)
 - `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
-  Lesson 1 = AI, Lesson 2 = Coding (live); Maths and Science are "coming soon" cards (not links).
+  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Tamil, 6 Hindi, 7 Sanskrit. A subject without lessons is a "coming soon" card.
 - Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study`, `/study/ai`, `/study/coding`).
@@ -61,6 +61,18 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   Tests check all 27 story combinations (length, placeholders), 900 generated mazes, and fixed stories
   in the browser (`IdlyChat.startOver(story)`, seeded `window.IdlyRandom`).
 - Tests: `tests/coding.test.js` (Node) and `tests/browser/coding.html` + `coding-tests.js` (Chrome).
+
+## Lessons 3-7: Maths, Science, Tamil, Hindi, Sanskrit (2026-12-13; user: "still maths and science are in the kitchen. add that
+   as well", "how about adding learning tamil language. sanskrit language and other languages")
+- 3 chapters each. Maths (Vadai): times tables as rows, fractions, patterns/odd/even. Science (Poori): solid/liquid/gas
+  (steam makes Poori puff), sink or float (prediction), seeds. Languages: first words, one to ten, animals.
+- `js/quiz-logic.js` (pure, `tests/quiz.test.js`) makes the rounds; `js/quiz-games.js` shows them (one generic quiz card +
+  one steps-in-order card). Words and things are tables in `content/data/` -> `js/data-*.js`.
+- Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
+- Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
+  `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.
+- No audio (the user turned down the computer voice for stories): sounds are written out. Ask a fluent reader to check each language.
+- Add a language: copy a lesson folder, add rows to `language-words.md`, its code to `quiz-games.js`, its page to `PAGES`.
 
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.

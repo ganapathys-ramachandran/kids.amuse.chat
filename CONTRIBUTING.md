@@ -8,7 +8,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 | Folder | Live at | What |
 |---|---|---|
 | `home/` | [kids.amuse.chat](https://kids.amuse.chat) | The home page: pick Study, Music or Stories |
-| `study/` | [kids.amuse.chat/study](https://kids.amuse.chat/study/) | Story lessons (AI, Coding). Stories are Markdown in `study/content/` |
+| `study/` | [kids.amuse.chat/study](https://kids.amuse.chat/study/) | Story lessons (AI, coding, maths, science, languages). Stories are Markdown in `study/content/` |
 | `games/` | [kids.amuse.chat/games](https://kids.amuse.chat/games/) | Little games. Spot the AI rounds are Markdown in `games/content/data/` |
 | `art/` | [kids.amuse.chat/art](https://kids.amuse.chat/art/) | Draw pad and colouring pages. New colouring pages are shape data in `art/site/js/art-logic.js` |
 | `stories/` | [kids.amuse.chat/stories](https://kids.amuse.chat/stories/) | Stories to read or hear. Each story is one Markdown file in `stories/content/stories/<book>/`: retell it in your own words (see `shelf.md`) |
