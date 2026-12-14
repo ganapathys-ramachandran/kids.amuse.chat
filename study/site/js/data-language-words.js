@@ -180,6 +180,150 @@
   "meaning": "fish"
  },
  {
+  "lang": "ta",
+  "set": "family",
+  "word": "தாத்தா",
+  "sound": "thaaththaa",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "ta",
+  "set": "family",
+  "word": "பாட்டி",
+  "sound": "paatti",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "ta",
+  "set": "family",
+  "word": "அண்ணன்",
+  "sound": "annan",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "ta",
+  "set": "family",
+  "word": "அக்கா",
+  "sound": "akkaa",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "ta",
+  "set": "family",
+  "word": "குழந்தை",
+  "sound": "kuzhandhai",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "ta",
+  "set": "family",
+  "word": "நண்பன்",
+  "sound": "nanban",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "ta",
+  "set": "colours",
+  "word": "சிவப்பு",
+  "sound": "sivappu",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "ta",
+  "set": "colours",
+  "word": "மஞ்சள்",
+  "sound": "manjal",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "ta",
+  "set": "colours",
+  "word": "பச்சை",
+  "sound": "pachchai",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "ta",
+  "set": "colours",
+  "word": "நீலம்",
+  "sound": "neelam",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "ta",
+  "set": "colours",
+  "word": "வெள்ளை",
+  "sound": "vellai",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "ta",
+  "set": "colours",
+  "word": "கருப்பு",
+  "sound": "karuppu",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "ta",
+  "set": "talk",
+  "word": "இது என்ன?",
+  "sound": "idhu enna?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "ta",
+  "set": "talk",
+  "word": "இது பூனை",
+  "sound": "idhu poonai",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "ta",
+  "set": "talk",
+  "word": "என் பெயர் மீனா",
+  "sound": "en peyar meenaa",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "ta",
+  "set": "talk",
+  "word": "நீ எப்படி இருக்கிறாய்?",
+  "sound": "nee eppadi irukkiraay?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "ta",
+  "set": "talk",
+  "word": "தண்ணீர் வேண்டும்",
+  "sound": "thanneer vaendum",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "ta",
+  "set": "talk",
+  "word": "வா, விளையாடலாம்",
+  "sound": "vaa, vilaiyaadalaam",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
+ },
+ {
   "lang": "hi",
   "set": "hello",
   "word": "नमस्ते",
@@ -356,6 +500,150 @@
   "meaning": "fish"
  },
  {
+  "lang": "hi",
+  "set": "family",
+  "word": "दादा",
+  "sound": "daadaa",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "hi",
+  "set": "family",
+  "word": "दादी",
+  "sound": "daadee",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "hi",
+  "set": "family",
+  "word": "भैया",
+  "sound": "bhaiyaa",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "hi",
+  "set": "family",
+  "word": "दीदी",
+  "sound": "deedee",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "hi",
+  "set": "family",
+  "word": "बच्चा",
+  "sound": "bachchaa",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "hi",
+  "set": "family",
+  "word": "दोस्त",
+  "sound": "dost",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "hi",
+  "set": "colours",
+  "word": "लाल",
+  "sound": "laal",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "hi",
+  "set": "colours",
+  "word": "पीला",
+  "sound": "peelaa",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "hi",
+  "set": "colours",
+  "word": "हरा",
+  "sound": "haraa",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "hi",
+  "set": "colours",
+  "word": "नीला",
+  "sound": "neelaa",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "hi",
+  "set": "colours",
+  "word": "सफ़ेद",
+  "sound": "safed",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "hi",
+  "set": "colours",
+  "word": "काला",
+  "sound": "kaalaa",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "hi",
+  "set": "talk",
+  "word": "यह क्या है?",
+  "sound": "yah kyaa hai?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "hi",
+  "set": "talk",
+  "word": "यह बिल्ली है",
+  "sound": "yah billee hai",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "hi",
+  "set": "talk",
+  "word": "मेरा नाम मीना है",
+  "sound": "meraa naam meenaa hai",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "hi",
+  "set": "talk",
+  "word": "तुम कैसे हो?",
+  "sound": "tum kaise ho?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "hi",
+  "set": "talk",
+  "word": "मुझे पानी चाहिए",
+  "sound": "mujhe paanee chaahie",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "hi",
+  "set": "talk",
+  "word": "आओ, खेलें",
+  "sound": "aao, khelen",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
+ },
+ {
   "lang": "sa",
   "set": "hello",
   "word": "नमस्ते",
@@ -530,6 +818,150 @@
   "sound": "matsyah",
   "emoji": "🐟",
   "meaning": "fish"
+ },
+ {
+  "lang": "sa",
+  "set": "family",
+  "word": "पितामहः",
+  "sound": "pitaamahah",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "sa",
+  "set": "family",
+  "word": "पितामही",
+  "sound": "pitaamahee",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "sa",
+  "set": "family",
+  "word": "अग्रजः",
+  "sound": "agrajah",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "sa",
+  "set": "family",
+  "word": "अग्रजा",
+  "sound": "agrajaa",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "sa",
+  "set": "family",
+  "word": "शिशुः",
+  "sound": "shishuh",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "sa",
+  "set": "family",
+  "word": "मित्रम्",
+  "sound": "mitram",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "sa",
+  "set": "colours",
+  "word": "रक्तः",
+  "sound": "raktah",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "sa",
+  "set": "colours",
+  "word": "पीतः",
+  "sound": "peetah",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "sa",
+  "set": "colours",
+  "word": "हरितः",
+  "sound": "haritah",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "sa",
+  "set": "colours",
+  "word": "नीलः",
+  "sound": "neelah",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "sa",
+  "set": "colours",
+  "word": "श्वेतः",
+  "sound": "shvetah",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "sa",
+  "set": "colours",
+  "word": "कृष्णः",
+  "sound": "krishnah",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "sa",
+  "set": "talk",
+  "word": "एतत् किम्?",
+  "sound": "etat kim?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "sa",
+  "set": "talk",
+  "word": "एषः बिडालः",
+  "sound": "eshah bidaalah",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "sa",
+  "set": "talk",
+  "word": "मम नाम मीना",
+  "sound": "mama naama meenaa",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "sa",
+  "set": "talk",
+  "word": "त्वं कथम् असि?",
+  "sound": "tvam katham asi?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "sa",
+  "set": "talk",
+  "word": "अहं जलम् इच्छामि",
+  "sound": "aham jalam ichchhaami",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "sa",
+  "set": "talk",
+  "word": "आगच्छ, क्रीडाम",
+  "sound": "aagachchha, kreedaama",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

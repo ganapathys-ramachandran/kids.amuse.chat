@@ -9,9 +9,17 @@
  "countBase": "/study/tamil",
  "graduated": null,
  "widgets": [
+  "taWrite",
+  "taVowels",
+  "taWrite2",
+  "taConsonants",
+  "taJoins",
   "taHello",
   "taNumbers",
-  "taAnimals"
+  "taAnimals",
+  "taFamily",
+  "taColours",
+  "taTalk"
  ],
  "characters": {
   "idly": {
@@ -39,7 +47,7 @@
  "chapters": [
   {
    "n": 1,
-   "title": "First words",
+   "title": "First letters",
    "hub": "tamil1",
    "ends": [
     "c1q3Yes",
@@ -50,15 +58,16 @@
    ],
    "secrets": [],
    "words": [
-    "வணக்கம்",
-    "நன்றி",
-    "அம்மா"
+    "அ",
+    "ஆ",
+    "உயிர்"
    ],
    "scenes": [
     "tamil1",
     "c1a",
     "c1b",
     "c1c",
+    "c1write",
     "c1game",
     "c1q1",
     "c1q1Yes",
@@ -73,7 +82,7 @@
   },
   {
    "n": 2,
-   "title": "One to ten",
+   "title": "More letters",
    "hub": "tamil2",
    "ends": [
     "c2q3Yes",
@@ -84,15 +93,17 @@
    ],
    "secrets": [],
    "words": [
-    "ஒன்று",
-    "ஐந்து",
-    "பத்து"
+    "க",
+    "ம",
+    "மெய்"
    ],
    "scenes": [
     "tamil2",
     "c2a",
     "c2b",
     "c2c",
+    "c2d",
+    "c2write",
     "c2game",
     "c2q1",
     "c2q1Yes",
@@ -107,7 +118,7 @@
   },
   {
    "n": 3,
-   "title": "Animal friends",
+   "title": "Letters join hands",
    "hub": "tamil3",
    "ends": [
     "c3q3Yes",
@@ -118,9 +129,9 @@
    ],
    "secrets": [],
    "words": [
-    "நாய்",
-    "யானை",
-    "மயில்"
+    "கா",
+    "கி",
+    "பூ"
    ],
    "scenes": [
     "tamil3",
@@ -137,6 +148,210 @@
     "c3q3",
     "c3q3Yes",
     "c3q3No"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "First words",
+   "hub": "tamil4",
+   "ends": [
+    "c4q3Yes",
+    "c4q3No"
+   ],
+   "solved": [
+    "c4game"
+   ],
+   "secrets": [],
+   "words": [
+    "வணக்கம்",
+    "நன்றி",
+    "அம்மா"
+   ],
+   "scenes": [
+    "tamil4",
+    "c4a",
+    "c4b",
+    "c4c",
+    "c4game",
+    "c4q1",
+    "c4q1Yes",
+    "c4q1No",
+    "c4q2",
+    "c4q2Yes",
+    "c4q2No",
+    "c4q3",
+    "c4q3Yes",
+    "c4q3No"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "One to ten",
+   "hub": "tamil5",
+   "ends": [
+    "c5q3Yes",
+    "c5q3No"
+   ],
+   "solved": [
+    "c5game"
+   ],
+   "secrets": [],
+   "words": [
+    "ஒன்று",
+    "ஐந்து",
+    "பத்து"
+   ],
+   "scenes": [
+    "tamil5",
+    "c5a",
+    "c5b",
+    "c5c",
+    "c5game",
+    "c5q1",
+    "c5q1Yes",
+    "c5q1No",
+    "c5q2",
+    "c5q2Yes",
+    "c5q2No",
+    "c5q3",
+    "c5q3Yes",
+    "c5q3No"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Animal friends",
+   "hub": "tamil6",
+   "ends": [
+    "c6q3Yes",
+    "c6q3No"
+   ],
+   "solved": [
+    "c6game"
+   ],
+   "secrets": [],
+   "words": [
+    "நாய்",
+    "யானை",
+    "மயில்"
+   ],
+   "scenes": [
+    "tamil6",
+    "c6a",
+    "c6b",
+    "c6c",
+    "c6game",
+    "c6q1",
+    "c6q1Yes",
+    "c6q1No",
+    "c6q2",
+    "c6q2Yes",
+    "c6q2No",
+    "c6q3",
+    "c6q3Yes",
+    "c6q3No"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "My family",
+   "hub": "tamil7",
+   "ends": [
+    "c7q3Yes",
+    "c7q3No"
+   ],
+   "solved": [
+    "c7game"
+   ],
+   "secrets": [],
+   "words": [
+    "பாட்டி",
+    "அக்கா",
+    "நண்பன்"
+   ],
+   "scenes": [
+    "tamil7",
+    "c7a",
+    "c7b",
+    "c7c",
+    "c7game",
+    "c7q1",
+    "c7q1Yes",
+    "c7q1No",
+    "c7q2",
+    "c7q2Yes",
+    "c7q2No",
+    "c7q3",
+    "c7q3Yes",
+    "c7q3No"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Colours",
+   "hub": "tamil8",
+   "ends": [
+    "c8q3Yes",
+    "c8q3No"
+   ],
+   "solved": [
+    "c8game"
+   ],
+   "secrets": [],
+   "words": [
+    "சிவப்பு",
+    "பச்சை",
+    "நீலம்"
+   ],
+   "scenes": [
+    "tamil8",
+    "c8a",
+    "c8b",
+    "c8c",
+    "c8game",
+    "c8q1",
+    "c8q1Yes",
+    "c8q1No",
+    "c8q2",
+    "c8q2Yes",
+    "c8q2No",
+    "c8q3",
+    "c8q3Yes",
+    "c8q3No"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Little sentences",
+   "hub": "tamil9",
+   "ends": [
+    "c9q3Yes",
+    "c9q3No"
+   ],
+   "solved": [
+    "c9game"
+   ],
+   "secrets": [],
+   "words": [
+    "இது என்ன?",
+    "இது பூனை",
+    "வேண்டும்"
+   ],
+   "scenes": [
+    "tamil9",
+    "c9a",
+    "c9b",
+    "c9c",
+    "c9game",
+    "c9q1",
+    "c9q1Yes",
+    "c9q1No",
+    "c9q2",
+    "c9q2Yes",
+    "c9q2No",
+    "c9q3",
+    "c9q3Yes",
+    "c9q3No"
    ]
   }
  ],
@@ -168,20 +383,20 @@
   },
   "menu": {
    "say": [
-    "Pick a chapter! 📚 There are 3 so far, and more are in the kitchen."
+    "Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all."
    ],
    "replies": [
     {
-     "label": "Chapter 1 · First words",
-     "to": "tamil1"
+     "label": "Class 1 · Letters",
+     "to": "menuA"
     },
     {
-     "label": "Chapter 2 · One to ten",
-     "to": "tamil2"
+     "label": "Class 2 · Words",
+     "to": "menuB"
     },
     {
-     "label": "Chapter 3 · Animal friends",
-     "to": "tamil3"
+     "label": "Class 3 · Talking",
+     "to": "menuC"
     },
     {
      "label": "Meet the gang",
@@ -190,6 +405,87 @@
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "menuA": {
+   "say": [
+    "**Class 1: Letters.** See them, trace them, read them. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 · First letters",
+     "to": "tamil1"
+    },
+    {
+     "label": "Chapter 2 · More letters",
+     "to": "tamil2"
+    },
+    {
+     "label": "Chapter 3 · Join hands",
+     "to": "tamil3"
+    },
+    {
+     "label": "Class 2 · Words",
+     "to": "menuB"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuB": {
+   "say": [
+    "**Class 2: Words.** Hello, numbers and animals. 🐘"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 · First words",
+     "to": "tamil4"
+    },
+    {
+     "label": "Chapter 5 · One to ten",
+     "to": "tamil5"
+    },
+    {
+     "label": "Chapter 6 · Animals",
+     "to": "tamil6"
+    },
+    {
+     "label": "Class 3 · Talking",
+     "to": "menuC"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuC": {
+   "say": [
+    "**Class 3: Talking.** Family, colours and whole sentences. 💬"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 · My family",
+     "to": "tamil7"
+    },
+    {
+     "label": "Chapter 8 · Colours",
+     "to": "tamil8"
+    },
+    {
+     "label": "Chapter 9 · Sentences",
+     "to": "tamil9"
+    },
+    {
+     "label": "Class 1 · Letters",
+     "to": "menuA"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
     }
    ]
   },
@@ -228,7 +524,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Tamil**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches a few everyday words, shown in their own script with a simple sound guide. There is no audio, so please say the words aloud together. If you speak it better than we do, corrections are very welcome on GitHub.",
+    "It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.",
+    "If you speak it better than we do, corrections are very welcome on GitHub.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -250,9 +547,9 @@
   },
   "tamil1": {
    "say": [
-    "📖 **Chapter 1: First words**",
-    "*A visitor is at the door. Pongal puts both hands together and smiles.*",
-    "What do we say? 🙏"
+    "📖 **Chapter 1: First letters**",
+    "*Pongal opened a tiny school under the mango tree. There was one blackboard, and one pupil: Poori.*",
+    "Welcome to class! We begin with the letters. 🥭"
    ],
    "replies": [
     {
@@ -271,16 +568,21 @@
   },
   "c1a": {
    "say": [
-    "**வணக்கம்** (*vanakkam*) means hello. Put your palms together when you say it. 🙏",
-    "When somebody gives you something nice, say **நன்றி** (*nandri*): thank you. 💛",
+    "These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!",
     {
-     "who": "poori",
-     "text": "Nandri for the chutney! Nandri for the bigger chutney! 🎈"
+     "list": [
+      "**அ** (*a*) · அம்மா, mother 👩",
+      "**ஆ** (*aa*) · ஆடு, goat 🐐",
+      "**இ** (*i*) · இலை, leaf 🍃",
+      "**ஈ** (*ee*) · ஈ, fly 🪰",
+      "**உ** (*u*) · உப்பு, salt 🧂",
+      "**ஊ** (*oo*) · ஊசி, needle 🪡"
+     ]
     }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "More letters ▶",
      "to": "c1b"
     },
     {
@@ -291,8 +593,17 @@
   },
   "c1b": {
    "say": [
-    "**ஆம்** (*aam*) is yes, and **இல்லை** (*illai*) is no. 👍✋",
-    "And two of the first words most children say: **அம்மா** (*ammaa*), mother, and **அப்பா** (*appaa*), father."
+    "Six more. Poori, no puffing in class, please.",
+    {
+     "list": [
+      "**எ** (*e*) · எலி, mouse 🐭",
+      "**ஏ** (*ae*) · ஏணி, ladder 🪜",
+      "**ஐ** (*ai*) · ஐந்து, five 5️⃣",
+      "**ஒ** (*o*) · ஒட்டகம், camel 🐫",
+      "**ஓ** (*oh*) · ஓடம், boat 🛶",
+      "**ஔ** (*au*) · ஔவை, Auvai the poet 👵"
+     ]
+    }
    ],
    "replies": [
     {
@@ -307,12 +618,34 @@
   },
   "c1c": {
    "say": [
-    "Tamil letters are round and curly. One old story says it's because people wrote on palm leaves, and straight lines could tear them! 🌴",
-    "The first letter is **அ** (*a*), and அம்மா starts with it. Can you spot it?"
+    "These 12 letters are called **உயிர்** (*uyir*), which means **life**. They're the breath of the language! 🌬️",
+    "One more letter lives all alone: **ஃ** (*akh*). Three dots, like three little idlis.",
+    {
+     "who": "poori",
+     "text": "Can I eat them? 🎈"
+    }
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Trace the letters ▶",
+     "to": "c1write"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "tamil1"
+    }
+   ]
+  },
+  "c1write": {
+   "say": [
+    "Now you write it! ✍️ Use your finger, or a mouse. Say the sound while you draw.",
+    {
+     "widget": "taWrite"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the letter game ▶",
      "to": "c1game"
     },
     {
@@ -323,9 +656,9 @@
   },
   "c1game": {
    "say": [
-    "See the word, say the sound, tap the meaning. 👋",
+    "Look at the letter. What does it say? 👀",
     {
-     "widget": "taHello"
+     "widget": "taVowels"
     }
    ],
    "replies": [
@@ -342,23 +675,23 @@
   "c1q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 A friend shares a mango with you. What do you say?"
+    "Quiz time! 🥣 Which letter starts அம்மா (ammaa)?"
    ],
    "replies": [
     {
-     "label": "நன்றி (nandri)",
-     "to": "c1q1Yes"
+     "label": "உ",
+     "to": "c1q1No"
     },
     {
-     "label": "இல்லை (illai)",
-     "to": "c1q1No"
+     "label": "அ",
+     "to": "c1q1Yes"
     }
    ]
   },
   "c1q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Thank you! And please share the next one too."
+    "Correct! ✅ அ for அம்மா!"
    ],
    "replies": [
     {
@@ -374,7 +707,7 @@
   "c1q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! இல்லை means no, and who says no to a mango? நன்றி (nandri) is thank you."
+    "Not quite! உ is the start of உப்பு, salt. அம்மா starts with அ."
    ],
    "replies": [
     {
@@ -390,23 +723,23 @@
   "c1q2": {
    "who": "pongal",
    "say": [
-    "Who is அம்மா (ammaa)?"
+    "Which one is the long sound, *aaaa*?"
    ],
    "replies": [
     {
-     "label": "Father",
-     "to": "c1q2No"
+     "label": "ஆ",
+     "to": "c1q2Yes"
     },
     {
-     "label": "Mother",
-     "to": "c1q2Yes"
+     "label": "அ",
+     "to": "c1q2No"
     }
    ]
   },
   "c1q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ அம்மா is mother."
+    "Correct! ✅ The long one has an extra loop."
    ],
    "replies": [
     {
@@ -422,7 +755,7 @@
   "c1q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! Father is அப்பா (appaa). அம்மா (ammaa) is mother."
+    "Not quite! அ is the short one. The long one is ஆ."
    ],
    "replies": [
     {
@@ -438,23 +771,23 @@
   "c1q3": {
    "who": "pongal",
    "say": [
-    "How do you say hello?"
+    "What does உயிர் (uyir) mean?"
    ],
    "replies": [
     {
-     "label": "வணக்கம் (vanakkam)",
-     "to": "c1q3Yes"
+     "label": "Lunch",
+     "to": "c1q3No"
     },
     {
-     "label": "ஆம் (aam)",
-     "to": "c1q3No"
+     "label": "Life",
+     "to": "c1q3Yes"
     }
    ]
   },
   "c1q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ And hands together! 🙏 *Now, how many guests are at the door? We need numbers. To be continued…*"
+    "Correct! ✅ The vowels give every word its breath. *Poori looked at the blackboard. Where had all the other letters gone? To be continued…*"
    ],
    "replies": [
     {
@@ -470,7 +803,7 @@
   "c1q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! ஆம் means yes. Hello is வணக்கம் (vanakkam). 🙏 *And how many guests are at the door? To be continued…*"
+    "Not quite! Poori says lunch too. But it means life. *Poori looked at the blackboard. Where had all the other letters gone? To be continued…*"
    ],
    "replies": [
     {
@@ -485,9 +818,9 @@
   },
   "tamil2": {
    "say": [
-    "📖 **Chapter 2: One to ten**",
-    "*Guests everywhere! They all want pongal, and somebody has to count the bowls.*",
-    "Count with me, on your fingers! ✋"
+    "📖 **Chapter 2: More letters**",
+    "*The other letters were hiding behind the mango tree. All 18 of them!*",
+    "Let's call them out, six at a time. 🌳"
    ],
    "replies": [
     {
@@ -506,20 +839,21 @@
   },
   "c2a": {
    "say": [
+    "Come out, first six! Find each letter in its word.",
     {
      "list": [
-      "1 · **ஒன்று** (*ondru*)",
-      "2 · **இரண்டு** (*irandu*)",
-      "3 · **மூன்று** (*moondru*)",
-      "4 · **நான்கு** (*naangu*)",
-      "5 · **ஐந்து** (*aindhu*)"
+      "**க** (*ka*) · கண், eye 👁️",
+      "**ங** (*nga*) · சங்கு, conch shell 🐚",
+      "**ச** (*sa*) · சட்டை, shirt 👕",
+      "**ஞ** (*nya*) · ஞாயிறு, Sunday ☀️",
+      "**ட** (*ta*) · பட்டம், kite 🪁",
+      "**ண** (*na*) · வண்டி, cart 🛺"
      ]
-    },
-    "That's one whole hand. High five! Or should we say, high *aindhu*! ✋"
+    }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "The next letters ▶",
      "to": "c2b"
     },
     {
@@ -530,23 +864,21 @@
   },
   "c2b": {
    "say": [
+    "Next six, please! For த, put your tongue on your teeth.",
     {
      "list": [
-      "6 · **ஆறு** (*aaru*)",
-      "7 · **ஏழு** (*ezhu*)",
-      "8 · **எட்டு** (*ettu*)",
-      "9 · **ஒன்பது** (*onbadhu*)",
-      "10 · **பத்து** (*paththu*)"
+      "**த** (*tha*) · தட்டு, plate 🍽️",
+      "**ந** (*na*) · நண்டு, crab 🦀",
+      "**ப** (*pa*) · பந்து, ball ⚽",
+      "**ம** (*ma*) · மரம், tree 🌳",
+      "**ய** (*ya*) · யானை, elephant 🐘",
+      "**ர** (*ra*) · ரயில், train 🚂"
      ]
-    },
-    {
-     "who": "poori",
-     "text": "பத்து bowls of pongal for me, please! 🎈"
     }
    ],
    "replies": [
     {
-     "label": "Did you know? ▶",
+     "label": "The last letters ▶",
      "to": "c2c"
     },
     {
@@ -557,12 +889,55 @@
   },
   "c2c": {
    "say": [
-    "The sound **ழ** in ஏழு (*ezhu*) is special. Curl your tongue back and let it float, without touching the top of your mouth. 👅",
-    "It's in the name of the language too: **தமிழ்** (*Thamizh*). Even grown-ups need practice, so be proud of any try!"
+    "And the last six.",
+    {
+     "list": [
+      "**ல** (*la*) · பல், tooth 🦷",
+      "**வ** (*va*) · வாத்து, duck 🦆",
+      "**ழ** (*zha*) · மழை, rain 🌧️",
+      "**ள** (*la*) · பள்ளி, school 🏫",
+      "**ற** (*ra*) · காற்று, wind 🌬️",
+      "**ன** (*na*) · மான், deer 🦌"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Did you know? ▶",
+     "to": "c2d"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "tamil2"
+    }
+   ]
+  },
+  "c2d": {
+   "say": [
+    "These 18 letters are called **மெய்** (*mey*), which means **body**. The vowels are life, and these are the body. Put them together and the language wakes up! ✨",
+    "Some letters sound nearly the same, like ந, ண and ன. Don't worry. Your ears learn them slowly, by listening."
+   ],
+   "replies": [
+    {
+     "label": "Trace the letters ▶",
+     "to": "c2write"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "tamil2"
+    }
+   ]
+  },
+  "c2write": {
+   "say": [
+    "Pick up your pencil finger again! ✍️ Skip ahead whenever you like.",
+    {
+     "widget": "taWrite2"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the letter game ▶",
      "to": "c2game"
     },
     {
@@ -573,9 +948,9 @@
   },
   "c2game": {
    "say": [
-    "Which number is it? 🔢",
+    "Letter detectives, ready? 🕵️",
     {
-     "widget": "taNumbers"
+     "widget": "taConsonants"
     }
    ],
    "replies": [
@@ -592,23 +967,23 @@
   "c2q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 What is மூன்று (moondru)?"
+    "Quiz time! 🥣 Which letter starts மரம் (maram), tree?"
    ],
    "replies": [
     {
-     "label": "5",
-     "to": "c2q1No"
+     "label": "ம",
+     "to": "c2q1Yes"
     },
     {
-     "label": "3",
-     "to": "c2q1Yes"
+     "label": "க",
+     "to": "c2q1No"
     }
    ]
   },
   "c2q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ ஒன்று, இரண்டு, மூன்று!"
+    "Correct! ✅ ம for மரம். 🌳"
    ],
    "replies": [
     {
@@ -624,7 +999,7 @@
   "c2q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! Count along: ஒன்று, இரண்டு, மூன்று. It's 3."
+    "Not quite! க starts கண், eye. மரம் starts with ம."
    ],
    "replies": [
     {
@@ -640,23 +1015,23 @@
   "c2q2": {
    "who": "pongal",
    "say": [
-    "How many fingers are on one hand?"
+    "What sound does ப make?"
    ],
    "replies": [
     {
-     "label": "ஐந்து (aindhu)",
-     "to": "c2q2Yes"
+     "label": "ra",
+     "to": "c2q2No"
     },
     {
-     "label": "பத்து (paththu)",
-     "to": "c2q2No"
+     "label": "pa",
+     "to": "c2q2Yes"
     }
    ]
   },
   "c2q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Five fingers, ஐந்து!"
+    "Correct! ✅ As in பந்து (pandhu), ball. ⚽"
    ],
    "replies": [
     {
@@ -672,7 +1047,7 @@
   "c2q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! பத்து is ten, and that's two hands. One hand has ஐந்து (aindhu), five."
+    "Not quite! That's ர. ப is pa, as in பந்து (pandhu), ball."
    ],
    "replies": [
     {
@@ -688,23 +1063,23 @@
   "c2q3": {
    "who": "pongal",
    "say": [
-    "What comes after ஆறு (aaru), six?"
+    "What does மெய் (mey) mean?"
    ],
    "replies": [
     {
-     "label": "எட்டு (ettu)",
-     "to": "c2q3No"
+     "label": "Body",
+     "to": "c2q3Yes"
     },
     {
-     "label": "ஏழு (ezhu)",
-     "to": "c2q3Yes"
+     "label": "Mango",
+     "to": "c2q3No"
     }
    ]
   },
   "c2q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ With the special ழ! *Then everyone heard a noise in the garden. Woof! To be continued…*"
+    "Correct! ✅ Life and body: vowels and consonants. *Then the letters took each other by the hand, and something magical happened. To be continued…*"
    ],
    "replies": [
     {
@@ -720,7 +1095,7 @@
   "c2q3No": {
    "who": "pongal",
    "say": [
-    "Close! எட்டு is eight. After six comes ஏழு (ezhu), seven. *Then there was a noise in the garden. Woof! To be continued…*"
+    "Not quite! Good guess, under a mango tree! But மெய் is body. *Then the letters took each other by the hand, and something magical happened. To be continued…*"
    ],
    "replies": [
     {
@@ -735,9 +1110,9 @@
   },
   "tamil3": {
    "say": [
-    "📖 **Chapter 3: Animal friends**",
-    "*The garden is full of visitors. Not all of them have two legs.*",
-    "Let's greet them by name! 🐾"
+    "📖 **Chapter 3: Letters join hands**",
+    "*One letter held out a hand. Another letter took it. Together they made a brand new sound!*",
+    "This is the magic part: now we can read. ✨"
    ],
    "replies": [
     {
@@ -756,15 +1131,20 @@
   },
   "c3a": {
    "say": [
-    "**நாய்** (*naay*) is the dog. 🐶 **பூனை** (*poonai*) is the cat. 🐱 And **பசு** (*pasu*) is the cow. 🐄",
+    "**க** (*ka*) meets the vowels. Watch what it wears! க plus ஆ is கா.",
     {
-     "who": "poori",
-     "text": "The பூனை is looking at me. Why is the பூனை looking at me? 🎈"
+     "list": [
+      "**கா** (*kaa*)",
+      "**கி** (*ki*)",
+      "**கீ** (*kee*)",
+      "**கு** (*ku*)",
+      "**கூ** (*koo*)"
+     ]
     }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "More signs ▶",
      "to": "c3b"
     },
     {
@@ -775,12 +1155,22 @@
   },
   "c3b": {
    "say": [
-    "**யானை** (*yaanai*) is the elephant. 🐘 **மயில்** (*mayil*) is the peacock. 🦚 **மீன்** (*meen*) is the fish. 🐟",
-    "Now you can say hello to all of them: வணக்கம், யானை!"
+    "Look where the sign goes: in front, or on both sides like a hug! 🤗",
+    {
+     "list": [
+      "**கெ** (*ke*)",
+      "**கே** (*kae*)",
+      "**கை** (*kai*)",
+      "**கொ** (*ko*)",
+      "**கோ** (*koh*)",
+      "**கௌ** (*kau*)"
+     ]
+    },
+    "And a dot on top takes the *a* away: **க்** is just *k*."
    ],
    "replies": [
     {
-     "label": "Did you know? ▶",
+     "label": "Read real words ▶",
      "to": "c3c"
     },
     {
@@ -791,12 +1181,20 @@
   },
   "c3c": {
    "say": [
-    "The English word *peacock* has nothing to do with மயில். But some English words did come from Tamil!",
-    "*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶"
+    "You can read real words now! Try these:",
+    {
+     "list": [
+      "**பூ** (*poo*) · flower 🌸",
+      "**தீ** (*thee*) · fire 🔥",
+      "**கை** (*kai*) · hand ✋",
+      "**மாமா** (*maamaa*) · uncle 👨"
+     ]
+    },
+    "Want to build more? Ride the தமிழ் letter train in Games. 🚂"
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Play the sound game ▶",
      "to": "c3game"
     },
     {
@@ -807,9 +1205,9 @@
   },
   "c3game": {
    "say": [
-    "Who is it? 🐾",
+    "Read the sound, then find the letter. 👂",
     {
-     "widget": "taAnimals"
+     "widget": "taJoins"
     }
    ],
    "replies": [
@@ -826,23 +1224,23 @@
   "c3q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 Who has a long trunk?"
+    "Quiz time! 🥣 க plus ஆ makes…"
    ],
    "replies": [
     {
-     "label": "யானை (yaanai)",
-     "to": "c3q1Yes"
+     "label": "கி (ki)",
+     "to": "c3q1No"
     },
     {
-     "label": "மீன் (meen)",
-     "to": "c3q1No"
+     "label": "கா (kaa)",
+     "to": "c3q1Yes"
     }
    ]
   },
   "c3q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The யானை, our elephant."
+    "Correct! ✅ The long *aa* stands behind it."
    ],
    "replies": [
     {
@@ -858,7 +1256,7 @@
   "c3q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! மீன் is a fish. The elephant is யானை (yaanai)."
+    "Not quite! கி is க plus இ. With ஆ you get கா (kaa)."
    ],
    "replies": [
     {
@@ -874,23 +1272,23 @@
   "c3q2": {
    "who": "pongal",
    "say": [
-    "What does மயில் (mayil) mean?"
+    "What does பூ (poo) mean?"
    ],
    "replies": [
     {
-     "label": "Dog",
-     "to": "c3q2No"
+     "label": "Flower",
+     "to": "c3q2Yes"
     },
     {
-     "label": "Peacock",
-     "to": "c3q2Yes"
+     "label": "Fire",
+     "to": "c3q2No"
     }
    ]
   },
   "c3q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ It dances when the rain clouds come. 🦚"
+    "Correct! ✅ பூ, a flower. 🌸"
    ],
    "replies": [
     {
@@ -906,7 +1304,7 @@
   "c3q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! The dog is நாய் (naay). மயில் (mayil) is the peacock."
+    "Not quite! Fire is தீ (thee). பூ is a flower. 🌸"
    ],
    "replies": [
     {
@@ -922,23 +1320,1471 @@
   "c3q3": {
    "who": "pongal",
    "say": [
-    "How do you say hello to the cat?"
+    "What does the dot do in க்?"
    ],
    "replies": [
     {
-     "label": "வணக்கம், பூனை!",
-     "to": "c3q3Yes"
+     "label": "Makes it louder",
+     "to": "c3q3No"
     },
     {
-     "label": "நன்றி, நாய்!",
-     "to": "c3q3No"
+     "label": "Takes the a away",
+     "to": "c3q3Yes"
     }
    ]
   },
   "c3q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ You speak some Tamil now! 🏅 For the letters, try the தமிழ் train in Games. *More chapters are in the kitchen.*"
+    "Correct! ✅ No *a* left: just *k*. *Knock, knock! Somebody was at the school gate. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "tamil4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c3q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It takes the *a* away, so only *k* is left. *Knock, knock! Somebody was at the school gate. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "tamil4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil4": {
+   "say": [
+    "📖 **Chapter 4: First words**",
+    "*A visitor is at the door. Pongal puts both hands together and smiles.*",
+    "What do we say? 🙏"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c4a"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4a": {
+   "say": [
+    "**வணக்கம்** (*vanakkam*) means hello. Put your palms together when you say it. 🙏",
+    "When somebody gives you something nice, say **நன்றி** (*nandri*): thank you. 💛",
+    {
+     "who": "poori",
+     "text": "Nandri for the chutney! Nandri for the bigger chutney! 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c4b"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4b": {
+   "say": [
+    "**ஆம்** (*aam*) is yes, and **இல்லை** (*illai*) is no. 👍✋",
+    "And two of the first words most children say: **அம்மா** (*ammaa*), mother, and **அப்பா** (*appaa*), father."
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c4c"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4c": {
+   "say": [
+    "Tamil letters are round and curly. One old story says it's because people wrote on palm leaves, and straight lines could tear them! 🌴",
+    "Look at அம்மா again. You know its first letter already: **அ** (*a*)!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4game": {
+   "say": [
+    "See the word, say the sound, tap the meaning. 👋",
+    {
+     "widget": "taHello"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 A friend shares a mango with you. What do you say?"
+   ],
+   "replies": [
+    {
+     "label": "நன்றி (nandri)",
+     "to": "c4q1Yes"
+    },
+    {
+     "label": "இல்லை (illai)",
+     "to": "c4q1No"
+    }
+   ]
+  },
+  "c4q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Thank you! And please share the next one too."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! இல்லை means no, and who says no to a mango? நன்றி (nandri) is thank you."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4q2": {
+   "who": "pongal",
+   "say": [
+    "Who is அம்மா (ammaa)?"
+   ],
+   "replies": [
+    {
+     "label": "Father",
+     "to": "c4q2No"
+    },
+    {
+     "label": "Mother",
+     "to": "c4q2Yes"
+    }
+   ]
+  },
+  "c4q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ அம்மா is mother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Father is அப்பா (appaa). அம்மா (ammaa) is mother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4q3": {
+   "who": "pongal",
+   "say": [
+    "How do you say hello?"
+   ],
+   "replies": [
+    {
+     "label": "வணக்கம் (vanakkam)",
+     "to": "c4q3Yes"
+    },
+    {
+     "label": "ஆம் (aam)",
+     "to": "c4q3No"
+    }
+   ]
+  },
+  "c4q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And hands together! 🙏 *Now, how many guests are at the door? We need numbers. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "tamil5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! ஆம் means yes. Hello is வணக்கம் (vanakkam). 🙏 *And how many guests are at the door? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "tamil5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil5": {
+   "say": [
+    "📖 **Chapter 5: One to ten**",
+    "*Guests everywhere! They all want pongal, and somebody has to count the bowls.*",
+    "Count with me, on your fingers! ✋"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c5a"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5a": {
+   "say": [
+    {
+     "list": [
+      "1 · **ஒன்று** (*ondru*)",
+      "2 · **இரண்டு** (*irandu*)",
+      "3 · **மூன்று** (*moondru*)",
+      "4 · **நான்கு** (*naangu*)",
+      "5 · **ஐந்து** (*aindhu*)"
+     ]
+    },
+    "That's one whole hand. High five! Or should we say, high *aindhu*! ✋"
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c5b"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5b": {
+   "say": [
+    {
+     "list": [
+      "6 · **ஆறு** (*aaru*)",
+      "7 · **ஏழு** (*ezhu*)",
+      "8 · **எட்டு** (*ettu*)",
+      "9 · **ஒன்பது** (*onbadhu*)",
+      "10 · **பத்து** (*paththu*)"
+     ]
+    },
+    {
+     "who": "poori",
+     "text": "பத்து bowls of pongal for me, please! 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c5c"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5c": {
+   "say": [
+    "The sound **ழ** in ஏழு (*ezhu*) is special. Curl your tongue back and let it float, without touching the top of your mouth. 👅",
+    "It's in the name of the language too: **தமிழ்** (*Thamizh*). Even grown-ups need practice, so be proud of any try!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5game": {
+   "say": [
+    "Which number is it? 🔢",
+    {
+     "widget": "taNumbers"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What is மூன்று (moondru)?"
+   ],
+   "replies": [
+    {
+     "label": "5",
+     "to": "c5q1No"
+    },
+    {
+     "label": "3",
+     "to": "c5q1Yes"
+    }
+   ]
+  },
+  "c5q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ ஒன்று, இரண்டு, மூன்று!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Count along: ஒன்று, இரண்டு, மூன்று. It's 3."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5q2": {
+   "who": "pongal",
+   "say": [
+    "How many fingers are on one hand?"
+   ],
+   "replies": [
+    {
+     "label": "ஐந்து (aindhu)",
+     "to": "c5q2Yes"
+    },
+    {
+     "label": "பத்து (paththu)",
+     "to": "c5q2No"
+    }
+   ]
+  },
+  "c5q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Five fingers, ஐந்து!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! பத்து is ten, and that's two hands. One hand has ஐந்து (aindhu), five."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5q3": {
+   "who": "pongal",
+   "say": [
+    "What comes after ஆறு (aaru), six?"
+   ],
+   "replies": [
+    {
+     "label": "எட்டு (ettu)",
+     "to": "c5q3No"
+    },
+    {
+     "label": "ஏழு (ezhu)",
+     "to": "c5q3Yes"
+    }
+   ]
+  },
+  "c5q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ With the special ழ! *Then everyone heard a noise in the garden. Woof! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "tamil6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q3No": {
+   "who": "pongal",
+   "say": [
+    "Close! எட்டு is eight. After six comes ஏழு (ezhu), seven. *Then there was a noise in the garden. Woof! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "tamil6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil6": {
+   "say": [
+    "📖 **Chapter 6: Animal friends**",
+    "*The garden is full of visitors. Not all of them have two legs.*",
+    "Let's greet them by name! 🐾"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c6a"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6a": {
+   "say": [
+    "**நாய்** (*naay*) is the dog. 🐶 **பூனை** (*poonai*) is the cat. 🐱 And **பசு** (*pasu*) is the cow. 🐄",
+    {
+     "who": "poori",
+     "text": "The பூனை is looking at me. Why is the பூனை looking at me? 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c6b"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6b": {
+   "say": [
+    "**யானை** (*yaanai*) is the elephant. 🐘 **மயில்** (*mayil*) is the peacock. 🦚 **மீன்** (*meen*) is the fish. 🐟",
+    "Now you can say hello to all of them: வணக்கம், யானை!"
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c6c"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6c": {
+   "say": [
+    "The English word *peacock* has nothing to do with மயில். But some English words did come from Tamil!",
+    "*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6game": {
+   "say": [
+    "Who is it? 🐾",
+    {
+     "widget": "taAnimals"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Who has a long trunk?"
+   ],
+   "replies": [
+    {
+     "label": "யானை (yaanai)",
+     "to": "c6q1Yes"
+    },
+    {
+     "label": "மீன் (meen)",
+     "to": "c6q1No"
+    }
+   ]
+  },
+  "c6q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The யானை, our elephant."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! மீன் is a fish. The elephant is யானை (yaanai)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6q2": {
+   "who": "pongal",
+   "say": [
+    "What does மயில் (mayil) mean?"
+   ],
+   "replies": [
+    {
+     "label": "Dog",
+     "to": "c6q2No"
+    },
+    {
+     "label": "Peacock",
+     "to": "c6q2Yes"
+    }
+   ]
+  },
+  "c6q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It dances when the rain clouds come. 🦚"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The dog is நாய் (naay). மயில் (mayil) is the peacock."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6q3": {
+   "who": "pongal",
+   "say": [
+    "How do you say hello to the cat?"
+   ],
+   "replies": [
+    {
+     "label": "வணக்கம், பூனை!",
+     "to": "c6q3Yes"
+    },
+    {
+     "label": "நன்றி, நாய்!",
+     "to": "c6q3No"
+    }
+   ]
+  },
+  "c6q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ You speak some Tamil now! 🏅 *Then somebody called from the gate. It was Paatti! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "tamil7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That was *thank you, dog*. Hello, cat is வணக்கம், பூனை! 🏅 *Then somebody called from the gate. It was Paatti! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "tamil7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil7": {
+   "say": [
+    "📖 **Chapter 7: My family**",
+    "*Saturday! The whole family came to see the school. Paatti brought murukku.*",
+    "Let's learn who's who. 👵"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c7a"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7a": {
+   "say": [
+    "Stand up and say hello to everybody!",
+    {
+     "list": [
+      "**தாத்தா** (*thaaththaa*) · grandfather 👴",
+      "**பாட்டி** (*paatti*) · grandmother 👵",
+      "**அண்ணன்** (*annan*) · big brother 👦"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c7b"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7b": {
+   "say": [
+    "And there are more at the gate.",
+    {
+     "list": [
+      "**அக்கா** (*akkaa*) · big sister 👧",
+      "**குழந்தை** (*kuzhandhai*) · baby 👶",
+      "**நண்பன்** (*nanban*) · friend 🤝"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c7c"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7c": {
+   "say": [
+    "Tamil has different words for older and younger. A little brother is **தம்பி** (*thambi*), and a little sister is **தங்கை** (*thangai*).",
+    "Many people also say அண்ணா or அக்கா to anyone a bit older, just to be polite. So the whole street is family! 🏘️"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7game": {
+   "say": [
+    "Who is it? 👨‍👩‍👧",
+    {
+     "widget": "taFamily"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Who is பாட்டி (paatti)?"
+   ],
+   "replies": [
+    {
+     "label": "Baby",
+     "to": "c7q1No"
+    },
+    {
+     "label": "Grandmother",
+     "to": "c7q1Yes"
+    }
+   ]
+  },
+  "c7q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And she brought murukku!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The baby is குழந்தை (kuzhandhai). பாட்டி is grandmother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7q2": {
+   "who": "pongal",
+   "say": [
+    "Your big sister is your…"
+   ],
+   "replies": [
+    {
+     "label": "அக்கா (akkaa)",
+     "to": "c7q2Yes"
+    },
+    {
+     "label": "தம்பி (thambi)",
+     "to": "c7q2No"
+    }
+   ]
+  },
+  "c7q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ அக்கா, big sister."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! தம்பி is a little brother. A big sister is அக்கா (akkaa)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7q3": {
+   "who": "pongal",
+   "say": [
+    "What does நண்பன் (nanban) mean?"
+   ],
+   "replies": [
+    {
+     "label": "Grandfather",
+     "to": "c7q3No"
+    },
+    {
+     "label": "Friend",
+     "to": "c7q3Yes"
+    }
+   ]
+  },
+  "c7q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A friend! 🤝 *Paatti opened her bag. It was full of colours! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "tamil8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Grandfather is தாத்தா (thaaththaa). நண்பன் is a friend. *Paatti opened her bag. It was full of colours! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "tamil8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil8": {
+   "say": [
+    "📖 **Chapter 8: Colours**",
+    "*Paatti had brought kolam powder in every colour. Poori sneezed, and turned blue.*",
+    "Quick, learn the colours before he sneezes again! 🤧"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c8a"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8a": {
+   "say": [
+    "Three little heaps of powder:",
+    {
+     "list": [
+      "**சிவப்பு** (*sivappu*) · red 🔴",
+      "**மஞ்சள்** (*manjal*) · yellow 🟡",
+      "**பச்சை** (*pachchai*) · green 🟢"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c8b"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8b": {
+   "say": [
+    "And three more:",
+    {
+     "list": [
+      "**நீலம்** (*neelam*) · blue 🔵",
+      "**வெள்ளை** (*vellai*) · white ⚪",
+      "**கருப்பு** (*karuppu*) · black ⚫"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c8c"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8c": {
+   "say": [
+    "Look around you. Can you find something **பச்சை**, like a leaf? And something **சிவப்பு**, like a tomato?",
+    "**மஞ்சள்** (*manjal*) is also the word for turmeric, the yellow spice in the kitchen. Same word, same colour! 💛"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8game": {
+   "say": [
+    "Which colour is it? 🌈",
+    {
+     "widget": "taColours"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What colour is a leaf?"
+   ],
+   "replies": [
+    {
+     "label": "பச்சை (pachchai)",
+     "to": "c8q1Yes"
+    },
+    {
+     "label": "சிவப்பு (sivappu)",
+     "to": "c8q1No"
+    }
+   ]
+  },
+  "c8q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Green as a mango leaf. 🍃"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! சிவப்பு is red. A leaf is பச்சை (pachchai)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8q2": {
+   "who": "pongal",
+   "say": [
+    "மஞ்சள் is yellow, and also…"
+   ],
+   "replies": [
+    {
+     "label": "A pencil",
+     "to": "c8q2No"
+    },
+    {
+     "label": "Turmeric",
+     "to": "c8q2Yes"
+    }
+   ]
+  },
+  "c8q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The yellow spice!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It's turmeric, the yellow spice in the kitchen."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8q3": {
+   "who": "pongal",
+   "say": [
+    "What colour is நீலம் (neelam)?"
+   ],
+   "replies": [
+    {
+     "label": "Blue",
+     "to": "c8q3Yes"
+    },
+    {
+     "label": "White",
+     "to": "c8q3No"
+    }
+   ]
+  },
+  "c8q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Blue, like Poori after that sneeze. *\"Now,\" said Paatti, \"let me hear you talk!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "tamil9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! White is வெள்ளை (vellai). நீலம் is blue, like Poori after that sneeze. *\"Now,\" said Paatti, \"let me hear you talk!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "tamil9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil9": {
+   "say": [
+    "📖 **Chapter 9: Little sentences**",
+    "*The last lesson under the mango tree. Today, we don't say words. We say whole sentences!*",
+    "Deep breath… 😮‍💨"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c9a"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9a": {
+   "say": [
+    "Point at things and ask!",
+    {
+     "list": [
+      "**இது என்ன?** (*idhu enna?*) · what is this? ❓",
+      "**இது பூனை** (*idhu poonai*) · this is a cat 🐱",
+      "**என் பெயர் மீனா** (*en peyar meenaa*) · my name is Meena 🙋"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More sentences ▶",
+     "to": "c9b"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9b": {
+   "say": [
+    "And three more to use every day:",
+    {
+     "list": [
+      "**நீ எப்படி இருக்கிறாய்?** (*nee eppadi irukkiraay?*) · how are you? 🙂",
+      "**தண்ணீர் வேண்டும்** (*thanneer vaendum*) · I want water 💧",
+      "**வா, விளையாடலாம்** (*vaa, vilaiyaadalaam*) · come, let's play ⚽"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c9c"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9c": {
+   "say": [
+    "Tamil needs no word for *is*. **இது பூனை** just says *this cat*! Now swap the last word: இது **யானை**, இது **மயில்**.",
+    "And **வேண்டும்** (*vaendum*) means *want*. Put anything before it: பால் வேண்டும், I want milk! 🥛"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9game": {
+   "say": [
+    "Read the whole sentence. What does it say? 💬",
+    {
+     "widget": "taTalk"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 You see something strange. What do you ask?"
+   ],
+   "replies": [
+    {
+     "label": "வா, விளையாடலாம்",
+     "to": "c9q1No"
+    },
+    {
+     "label": "இது என்ன?",
+     "to": "c9q1Yes"
+    }
+   ]
+  },
+  "c9q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *What is this?* The best question there is."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That means *come, let's play*. To ask what it is, say இது என்ன?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9q2": {
+   "who": "pongal",
+   "say": [
+    "How do you say *this is an elephant*?"
+   ],
+   "replies": [
+    {
+     "label": "இது யானை",
+     "to": "c9q2Yes"
+    },
+    {
+     "label": "இது பூனை",
+     "to": "c9q2No"
+    }
+   ]
+  },
+  "c9q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ This, elephant. Easy!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! பூனை is the cat. This is an elephant: இது யானை."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9q3": {
+   "who": "pongal",
+   "say": [
+    "You're thirsty. What do you say?"
+   ],
+   "replies": [
+    {
+     "label": "நீ எப்படி இருக்கிறாய்?",
+     "to": "c9q3No"
+    },
+    {
+     "label": "தண்ணீர் வேண்டும்",
+     "to": "c9q3Yes"
+    }
+   ]
+  },
+  "c9q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Water, please! 💧 🎓 You finished Pongal's school! Say one Tamil sentence to somebody today."
    ],
    "replies": [
     {
@@ -951,10 +2797,10 @@
     }
    ]
   },
-  "c3q3No": {
+  "c9q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! That was *thank you, dog*. Hello, cat is வணக்கம், பூனை! 🏅 For the letters, try the தமிழ் train in Games. *More chapters are in the kitchen.*"
+    "Not quite! That asks *how are you?* For water, say தண்ணீர் வேண்டும். 🎓 You finished Pongal's school! Say one Tamil sentence to somebody today."
    ],
    "replies": [
     {

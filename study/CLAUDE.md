@@ -64,15 +64,19 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Lessons 3-7: Maths, Science, Tamil, Hindi, Sanskrit (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
-- 3 chapters each. Maths (Vadai): times tables as rows, fractions, patterns/odd/even. Science (Poori): solid/liquid/gas
-  (steam makes Poori puff), sink or float (prediction), seeds. Languages: first words, one to ten, animals.
+- Maths and Science have 3 chapters, each language 9 (below). Maths (Vadai): times tables as rows, fractions, patterns/odd/even. Science (Poori): solid/liquid/gas
+  (steam makes Poori puff), sink or float (prediction), seeds.
 - `js/quiz-logic.js` (pure, `tests/quiz.test.js`) makes the rounds; `js/quiz-games.js` shows them (one generic quiz card +
   one steps-in-order card). Words and things are tables in `content/data/` -> `js/data-*.js`.
+- **Language school** (user, 2026-12-13: "it should be basics for kids. like a language school"): three classes in the menu.
+  Class 1 Letters: 1 vowels, 2 consonants, 3 joining (vowel signs). Class 2 Words: 4 first words, 5 one to ten, 6 animals.
+  Class 3 Talking: 7 family, 8 colours, 9 little sentences. Letters are `content/data/language-letters.md`; a tracing card
+  (`c1write`, `c2write`: SVG and finger, never marked, nothing kept; canvas is banned in Study) and letter games use it.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.
 - No audio (the user turned down the computer voice for stories): sounds are written out. Ask a fluent reader to check each language.
-- Add a language: copy a lesson folder, add rows to `language-words.md`, its code to `quiz-games.js`, its page to `PAGES`.
+- Add a language: copy a lesson folder, add rows to `language-words.md` and `language-letters.md`, its code to `quiz-games.js`, its page to `PAGES`.
 
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.

@@ -9,9 +9,17 @@
  "countBase": "/study/sanskrit",
  "graduated": null,
  "widgets": [
+  "saWrite",
+  "saVowels",
+  "saWrite2",
+  "saConsonants",
+  "saJoins",
   "saHello",
   "saNumbers",
-  "saAnimals"
+  "saAnimals",
+  "saFamily",
+  "saColours",
+  "saTalk"
  ],
  "characters": {
   "idly": {
@@ -39,7 +47,7 @@
  "chapters": [
   {
    "n": 1,
-   "title": "First words",
+   "title": "First letters",
    "hub": "sanskrit1",
    "ends": [
     "c1q3Yes",
@@ -50,15 +58,16 @@
    ],
    "secrets": [],
    "words": [
-    "नमस्ते",
-    "धन्यवादः",
-    "माता"
+    "अ",
+    "आ",
+    "स्वर"
    ],
    "scenes": [
     "sanskrit1",
     "c1a",
     "c1b",
     "c1c",
+    "c1write",
     "c1game",
     "c1q1",
     "c1q1Yes",
@@ -73,7 +82,7 @@
   },
   {
    "n": 2,
-   "title": "One to ten",
+   "title": "More letters",
    "hub": "sanskrit2",
    "ends": [
     "c2q3Yes",
@@ -84,15 +93,17 @@
    ],
    "secrets": [],
    "words": [
-    "एकम्",
-    "पञ्च",
-    "दश"
+    "क",
+    "म",
+    "व्यञ्जन"
    ],
    "scenes": [
     "sanskrit2",
     "c2a",
     "c2b",
     "c2c",
+    "c2d",
+    "c2write",
     "c2game",
     "c2q1",
     "c2q1Yes",
@@ -107,7 +118,7 @@
   },
   {
    "n": 3,
-   "title": "Animal friends",
+   "title": "Letters join hands",
    "hub": "sanskrit3",
    "ends": [
     "c3q3Yes",
@@ -118,9 +129,9 @@
    ],
    "secrets": [],
    "words": [
-    "गजः",
-    "मयूरः",
-    "मत्स्यः"
+    "का",
+    "कि",
+    "मात्रा"
    ],
    "scenes": [
     "sanskrit3",
@@ -137,6 +148,210 @@
     "c3q3",
     "c3q3Yes",
     "c3q3No"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "First words",
+   "hub": "sanskrit4",
+   "ends": [
+    "c4q3Yes",
+    "c4q3No"
+   ],
+   "solved": [
+    "c4game"
+   ],
+   "secrets": [],
+   "words": [
+    "नमस्ते",
+    "धन्यवादः",
+    "माता"
+   ],
+   "scenes": [
+    "sanskrit4",
+    "c4a",
+    "c4b",
+    "c4c",
+    "c4game",
+    "c4q1",
+    "c4q1Yes",
+    "c4q1No",
+    "c4q2",
+    "c4q2Yes",
+    "c4q2No",
+    "c4q3",
+    "c4q3Yes",
+    "c4q3No"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "One to ten",
+   "hub": "sanskrit5",
+   "ends": [
+    "c5q3Yes",
+    "c5q3No"
+   ],
+   "solved": [
+    "c5game"
+   ],
+   "secrets": [],
+   "words": [
+    "एकम्",
+    "पञ्च",
+    "दश"
+   ],
+   "scenes": [
+    "sanskrit5",
+    "c5a",
+    "c5b",
+    "c5c",
+    "c5game",
+    "c5q1",
+    "c5q1Yes",
+    "c5q1No",
+    "c5q2",
+    "c5q2Yes",
+    "c5q2No",
+    "c5q3",
+    "c5q3Yes",
+    "c5q3No"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Animal friends",
+   "hub": "sanskrit6",
+   "ends": [
+    "c6q3Yes",
+    "c6q3No"
+   ],
+   "solved": [
+    "c6game"
+   ],
+   "secrets": [],
+   "words": [
+    "गजः",
+    "मयूरः",
+    "मत्स्यः"
+   ],
+   "scenes": [
+    "sanskrit6",
+    "c6a",
+    "c6b",
+    "c6c",
+    "c6game",
+    "c6q1",
+    "c6q1Yes",
+    "c6q1No",
+    "c6q2",
+    "c6q2Yes",
+    "c6q2No",
+    "c6q3",
+    "c6q3Yes",
+    "c6q3No"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "My family",
+   "hub": "sanskrit7",
+   "ends": [
+    "c7q3Yes",
+    "c7q3No"
+   ],
+   "solved": [
+    "c7game"
+   ],
+   "secrets": [],
+   "words": [
+    "पितामहः",
+    "अग्रजः",
+    "मित्रम्"
+   ],
+   "scenes": [
+    "sanskrit7",
+    "c7a",
+    "c7b",
+    "c7c",
+    "c7game",
+    "c7q1",
+    "c7q1Yes",
+    "c7q1No",
+    "c7q2",
+    "c7q2Yes",
+    "c7q2No",
+    "c7q3",
+    "c7q3Yes",
+    "c7q3No"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Colours",
+   "hub": "sanskrit8",
+   "ends": [
+    "c8q3Yes",
+    "c8q3No"
+   ],
+   "solved": [
+    "c8game"
+   ],
+   "secrets": [],
+   "words": [
+    "रक्तः",
+    "नीलः",
+    "कृष्णः"
+   ],
+   "scenes": [
+    "sanskrit8",
+    "c8a",
+    "c8b",
+    "c8c",
+    "c8game",
+    "c8q1",
+    "c8q1Yes",
+    "c8q1No",
+    "c8q2",
+    "c8q2Yes",
+    "c8q2No",
+    "c8q3",
+    "c8q3Yes",
+    "c8q3No"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Little sentences",
+   "hub": "sanskrit9",
+   "ends": [
+    "c9q3Yes",
+    "c9q3No"
+   ],
+   "solved": [
+    "c9game"
+   ],
+   "secrets": [],
+   "words": [
+    "एतत् किम्?",
+    "मम नाम मीना",
+    "अहं जलम् इच्छामि"
+   ],
+   "scenes": [
+    "sanskrit9",
+    "c9a",
+    "c9b",
+    "c9c",
+    "c9game",
+    "c9q1",
+    "c9q1Yes",
+    "c9q1No",
+    "c9q2",
+    "c9q2Yes",
+    "c9q2No",
+    "c9q3",
+    "c9q3Yes",
+    "c9q3No"
    ]
   }
  ],
@@ -168,20 +383,20 @@
   },
   "menu": {
    "say": [
-    "Pick a chapter! 📚 There are 3 so far, and more are in the kitchen."
+    "Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all."
    ],
    "replies": [
     {
-     "label": "Chapter 1 · First words",
-     "to": "sanskrit1"
+     "label": "Class 1 · Letters",
+     "to": "menuA"
     },
     {
-     "label": "Chapter 2 · One to ten",
-     "to": "sanskrit2"
+     "label": "Class 2 · Words",
+     "to": "menuB"
     },
     {
-     "label": "Chapter 3 · Animal friends",
-     "to": "sanskrit3"
+     "label": "Class 3 · Talking",
+     "to": "menuC"
     },
     {
      "label": "Meet the gang",
@@ -190,6 +405,87 @@
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "menuA": {
+   "say": [
+    "**Class 1: Letters.** See them, trace them, read them. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 · First letters",
+     "to": "sanskrit1"
+    },
+    {
+     "label": "Chapter 2 · More letters",
+     "to": "sanskrit2"
+    },
+    {
+     "label": "Chapter 3 · Join hands",
+     "to": "sanskrit3"
+    },
+    {
+     "label": "Class 2 · Words",
+     "to": "menuB"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuB": {
+   "say": [
+    "**Class 2: Words.** Hello, numbers and animals. 🐘"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 · First words",
+     "to": "sanskrit4"
+    },
+    {
+     "label": "Chapter 5 · One to ten",
+     "to": "sanskrit5"
+    },
+    {
+     "label": "Chapter 6 · Animals",
+     "to": "sanskrit6"
+    },
+    {
+     "label": "Class 3 · Talking",
+     "to": "menuC"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuC": {
+   "say": [
+    "**Class 3: Talking.** Family, colours and whole sentences. 💬"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 · My family",
+     "to": "sanskrit7"
+    },
+    {
+     "label": "Chapter 8 · Colours",
+     "to": "sanskrit8"
+    },
+    {
+     "label": "Chapter 9 · Sentences",
+     "to": "sanskrit9"
+    },
+    {
+     "label": "Class 1 · Letters",
+     "to": "menuA"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
     }
    ]
   },
@@ -228,7 +524,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Sanskrit**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches a few everyday words, shown in their own script with a simple sound guide. There is no audio, so please say the words aloud together. If you speak it better than we do, corrections are very welcome on GitHub.",
+    "It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.",
+    "If you speak it better than we do, corrections are very welcome on GitHub.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -250,9 +547,9 @@
   },
   "sanskrit1": {
    "say": [
-    "📖 **Chapter 1: First words**",
-    "*Idly blew the dust off the old book and opened the first page. One word was shining in gold.*",
-    "I know this one! 🙏"
+    "📖 **Chapter 1: First letters**",
+    "*In Grandfather Idli's trunk lay a very old book. On the cover, letters were glowing softly.*",
+    "Before we can read it, we need the letters. 📜"
    ],
    "replies": [
     {
@@ -271,12 +568,21 @@
   },
   "c1a": {
    "say": [
-    "**नमस्ते** (*namaste*) is made of two parts: **नमः** (*namah*), a bow, and **ते** (*te*), to you. So it means *I bow to you*. 🙏",
-    "**धन्यवादः** (*dhanyavaadah*) is thank you. 💛"
+    "Many come in pairs: a short sound, then a long one that lasts two claps. Clap for *a*. Clap clap for *aa*!",
+    {
+     "list": [
+      "**अ** (*a*) · अश्वः, horse 🐎",
+      "**आ** (*aa*) · आम्रम्, mango 🥭",
+      "**इ** (*i*) · इष्टका, brick 🧱",
+      "**ई** (*ee*) · ईश्वरः, God 🙏",
+      "**उ** (*u*) · उलूकः, owl 🦉",
+      "**ऊ** (*oo*) · ऊर्णा, wool 🧶"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "More letters ▶",
      "to": "c1b"
     },
     {
@@ -287,8 +593,16 @@
   },
   "c1b": {
    "say": [
-    "**आम्** (*aam*) is yes, and **न** (*na*) is no. The shortest no in the world! ✋",
-    "**माता** (*maataa*) is mother, and **पिता** (*pitaa*) is father."
+    "And five more, shining on the back cover:",
+    {
+     "list": [
+      "**ऋ** (*ri*) · ऋषिः, wise sage 🧘",
+      "**ए** (*e*) · एकम्, one 1️⃣",
+      "**ऐ** (*ai*) · ऐरावतः, Indra's elephant 🐘",
+      "**ओ** (*o*) · ओदनम्, rice 🍚",
+      "**औ** (*au*) · औषधम्, medicine 💊"
+     ]
+    }
    ],
    "replies": [
     {
@@ -303,12 +617,30 @@
   },
   "c1c": {
    "say": [
-    "See the two dots at the end of धन्यवादः? That's a little puff of breath, like a soft *ha*. It's called **visarga**. 💨",
-    "And listen: *maataa*, *mother*. *Pitaa*, *father*. Sanskrit and English are very distant cousins!"
+    "Vowels are called **स्वर** (*svara*), and in music, *svara* also means a **note**. So the letters are already singing! 🎶",
+    "Sanskrit is written in the same letters as Hindi. Learn them once, and you can sound out both."
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Trace the letters ▶",
+     "to": "c1write"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "sanskrit1"
+    }
+   ]
+  },
+  "c1write": {
+   "say": [
+    "Now you write it! ✍️ Use your finger, or a mouse. Say the sound while you draw.",
+    {
+     "widget": "saWrite"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the letter game ▶",
      "to": "c1game"
     },
     {
@@ -319,9 +651,9 @@
   },
   "c1game": {
    "say": [
-    "See the word, say the sound, tap the meaning. 👋",
+    "Look at the letter. What does it say? 👀",
     {
-     "widget": "saHello"
+     "widget": "saVowels"
     }
    ],
    "replies": [
@@ -338,23 +670,23 @@
   "c1q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 What does नमस्ते really say?"
+    "Quiz time! 🥣 Which letter starts अश्वः (ashvah), horse?"
    ],
    "replies": [
     {
-     "label": "I bow to you",
-     "to": "c1q1Yes"
+     "label": "उ",
+     "to": "c1q1No"
     },
     {
-     "label": "Good morning",
-     "to": "c1q1No"
+     "label": "अ",
+     "to": "c1q1Yes"
     }
    ]
   },
   "c1q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ नमः is a bow, ते is to you."
+    "Correct! ✅ अ for अश्वः. 🐎"
    ],
    "replies": [
     {
@@ -370,7 +702,7 @@
   "c1q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! नमः is a bow and ते is to you, so it says: I bow to you."
+    "Not quite! उ starts उलूकः, owl. अश्वः starts with अ."
    ],
    "replies": [
     {
@@ -386,23 +718,23 @@
   "c1q2": {
    "who": "pongal",
    "say": [
-    "Who is माता (maataa)?"
+    "How many claps does आ get?"
    ],
    "replies": [
     {
-     "label": "Father",
-     "to": "c1q2No"
+     "label": "Two",
+     "to": "c1q2Yes"
     },
     {
-     "label": "Mother",
-     "to": "c1q2Yes"
+     "label": "One",
+     "to": "c1q2No"
     }
    ]
   },
   "c1q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ It even sounds a bit like mother."
+    "Correct! ✅ It's a long sound: clap clap!"
    ],
    "replies": [
     {
@@ -418,7 +750,7 @@
   "c1q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! Father is पिता (pitaa). माता (maataa) is mother."
+    "Not quite! One clap is for अ. आ is long, so it gets two."
    ],
    "replies": [
     {
@@ -434,23 +766,23 @@
   "c1q3": {
    "who": "pongal",
    "say": [
-    "What do the two dots in धन्यवादः do?"
+    "What else does स्वर (svara) mean?"
    ],
    "replies": [
     {
-     "label": "Add a puff of breath",
-     "to": "c1q3Yes"
+     "label": "A kind of book",
+     "to": "c1q3No"
     },
     {
-     "label": "Ask a question",
-     "to": "c1q3No"
+     "label": "A note in music",
+     "to": "c1q3Yes"
     }
    ]
   },
   "c1q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ A soft *ha*. *Idly turned the page, and it was full of numbers. To be continued…*"
+    "Correct! ✅ The letters are singing! *The cover creaked. Inside, more letters stood in rows, like soldiers. To be continued…*"
    ],
    "replies": [
     {
@@ -466,7 +798,7 @@
   "c1q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! They add a soft puff of breath, *ha*. *Idly turned the page, and it was full of numbers. To be continued…*"
+    "Not quite! It's a note in music. The letters are singing! *The cover creaked. Inside, more letters stood in rows, like soldiers. To be continued…*"
    ],
    "replies": [
     {
@@ -481,9 +813,9 @@
   },
   "sanskrit2": {
    "say": [
-    "📖 **Chapter 2: One to ten**",
-    "*The second page was a counting song. Vadai was delighted.*",
-    "Let's sing it slowly! 🎵"
+    "📖 **Chapter 2: More letters**",
+    "*Row after row, the letters stood to attention. Poori saluted them.*",
+    "Five to a row. Let's march! 🥁"
    ],
    "replies": [
     {
@@ -502,20 +834,30 @@
   },
   "c2a": {
    "say": [
+    "The first rows. Hold your hand in front of your mouth: ख and घ blow a puff of air!",
     {
      "list": [
-      "1 · **एकम्** (*ekam*)",
-      "2 · **द्वे** (*dve*)",
-      "3 · **त्रीणि** (*treeni*)",
-      "4 · **चत्वारि** (*chatvaari*)",
-      "5 · **पञ्च** (*pancha*)"
+      "**क** (*ka*) · कमलम्, lotus 🪷",
+      "**ख** (*kha*) · खगः, bird 🐦",
+      "**ग** (*ga*) · गजः, elephant 🐘",
+      "**घ** (*gha*) · घटः, pot 🏺",
+      "**ङ** (*nga*)"
      ]
     },
-    "Do you know the **Panchatantra**? It has five books of stories, and *pancha* is five!"
+    "And the next row:",
+    {
+     "list": [
+      "**च** (*cha*) · चन्द्रः, moon 🌙",
+      "**छ** (*chha*) · छत्रम्, umbrella ☂️",
+      "**ज** (*ja*) · जलम्, water 💧",
+      "**झ** (*jha*) · झषः, fish 🐟",
+      "**ञ** (*nya*)"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "The next letters ▶",
      "to": "c2b"
     },
     {
@@ -526,23 +868,30 @@
   },
   "c2b": {
    "say": [
+    "For ट, curl your tongue back. For त, touch your teeth.",
     {
      "list": [
-      "6 · **षट्** (*shat*)",
-      "7 · **सप्त** (*sapta*)",
-      "8 · **अष्ट** (*ashta*)",
-      "9 · **नव** (*nava*)",
-      "10 · **दश** (*dasha*)"
+      "**ट** (*ta*) · मुकुटम्, crown 👑",
+      "**ठ** (*tha*) · पाठशाला, school 🏫",
+      "**ड** (*da*) · गरुडः, eagle 🦅",
+      "**ढ** (*dha*) · ढक्का, big drum 🥁",
+      "**ण** (*na*) · बाणः, arrow 🏹"
      ]
     },
+    "And the next row:",
     {
-     "who": "dosa",
-     "text": "*Nava* and *raatri*: nine nights. That's **Navaratri**! 🪔"
+     "list": [
+      "**त** (*ta*) · तारा, star ⭐",
+      "**थ** (*tha*) · रथः, chariot 🛞",
+      "**द** (*da*) · दीपः, lamp 🪔",
+      "**ध** (*dha*) · धेनुः, cow 🐄",
+      "**न** (*na*) · नौका, boat ⛵"
+     ]
     }
    ],
    "replies": [
     {
-     "label": "Did you know? ▶",
+     "label": "The last letters ▶",
      "to": "c2c"
     },
     {
@@ -553,15 +902,72 @@
   },
   "c2c": {
    "say": [
+    "The प row uses your lips. And then, the last eight.",
     {
-     "who": "vada",
-     "text": "A clue! Say *sapta*, then *September*. Say *ashta*, then *octopus*, with its eight arms. Say *dasha*, then *decimal*. 🕵️"
+     "list": [
+      "**प** (*pa*) · पुस्तकम्, book 📖",
+      "**फ** (*pha*) · फलम्, fruit 🍎",
+      "**ब** (*ba*) · बालः, boy 👦",
+      "**भ** (*bha*) · भल्लूकः, bear 🐻",
+      "**म** (*ma*) · मयूरः, peacock 🦚"
+     ]
     },
-    "Sanskrit, Latin and Greek are old cousins, and their number words still look alike after thousands of years."
+    "And the next row:",
+    {
+     "list": [
+      "**य** (*ya*) · हृदयम्, heart ❤️",
+      "**र** (*ra*) · रविः, sun ☀️",
+      "**ल** (*la*) · लता, creeper plant 🌿",
+      "**व** (*va*) · वनम्, forest 🌲"
+     ]
+    },
+    "And the next row:",
+    {
+     "list": [
+      "**श** (*sha*) · शशकः, rabbit 🐰",
+      "**ष** (*sha*) · वृषभः, bull 🐂",
+      "**स** (*sa*) · सिंहः, lion 🦁",
+      "**ह** (*ha*) · हंसः, swan 🦢"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Did you know? ▶",
+     "to": "c2d"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "sanskrit2"
+    }
+   ]
+  },
+  "c2d": {
+   "say": [
+    "These are **व्यञ्जन** (*vyanjana*), the consonants. Say क, च, ट, त, प slowly. Can you feel the sound walk from your throat to your lips? 👄",
+    "More than two thousand years ago, teachers like **Panini** studied Sanskrit's sounds this carefully, without any machines. Just by listening!"
+   ],
+   "replies": [
+    {
+     "label": "Trace the letters ▶",
+     "to": "c2write"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "sanskrit2"
+    }
+   ]
+  },
+  "c2write": {
+   "say": [
+    "Pick up your pencil finger again! ✍️ Skip ahead whenever you like.",
+    {
+     "widget": "saWrite2"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the letter game ▶",
      "to": "c2game"
     },
     {
@@ -572,9 +978,9 @@
   },
   "c2game": {
    "say": [
-    "Which number is it? 🔢",
+    "Letter detectives, ready? 🕵️",
     {
-     "widget": "saNumbers"
+     "widget": "saConsonants"
     }
    ],
    "replies": [
@@ -591,23 +997,23 @@
   "c2q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 How many books does the Panchatantra have?"
+    "Quiz time! 🥣 Which letter starts गजः (gajah), elephant?"
    ],
    "replies": [
     {
-     "label": "दश (dasha), 10",
-     "to": "c2q1No"
+     "label": "ग",
+     "to": "c2q1Yes"
     },
     {
-     "label": "पञ्च (pancha), 5",
-     "to": "c2q1Yes"
+     "label": "प",
+     "to": "c2q1No"
     }
    ]
   },
   "c2q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ It's right there in the name!"
+    "Correct! ✅ ग for गजः. 🐘"
    ],
    "replies": [
     {
@@ -623,7 +1029,7 @@
   "c2q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! दश is ten. *Pancha* is five, and it's right there in the name."
+    "Not quite! प starts पुस्तकम्, book. गजः starts with ग."
    ],
    "replies": [
     {
@@ -639,23 +1045,23 @@
   "c2q2": {
    "who": "pongal",
    "say": [
-    "How many nights are in Navaratri?"
+    "What sound does म make?"
    ],
    "replies": [
     {
-     "label": "नव (nava), 9",
-     "to": "c2q2Yes"
+     "label": "ta",
+     "to": "c2q2No"
     },
     {
-     "label": "सप्त (sapta), 7",
-     "to": "c2q2No"
+     "label": "ma",
+     "to": "c2q2Yes"
     }
    ]
   },
   "c2q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ *Nava* is nine, and *raatri* is night."
+    "Correct! ✅ As in मयूरः (mayoorah), peacock. 🦚"
    ],
    "replies": [
     {
@@ -671,7 +1077,7 @@
   "c2q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! सप्त is seven. *Nava* is nine: nine nights."
+    "Not quite! म is ma, as in मयूरः (mayoorah), peacock."
    ],
    "replies": [
     {
@@ -687,23 +1093,23 @@
   "c2q3": {
    "who": "pongal",
    "say": [
-    "What comes after एकम्, द्वे?"
+    "Where do you say प, फ, ब, भ, म?"
    ],
    "replies": [
     {
-     "label": "षट् (shat)",
-     "to": "c2q3No"
+     "label": "With your lips",
+     "to": "c2q3Yes"
     },
     {
-     "label": "त्रीणि (treeni)",
-     "to": "c2q3Yes"
+     "label": "In your throat",
+     "to": "c2q3No"
     }
    ]
   },
   "c2q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Three! *Then something on the next page moved. Was that a tail? To be continued…*"
+    "Correct! ✅ Try it in a mirror! *A little wind blew, and the letters reached for each other's hands. To be continued…*"
    ],
    "replies": [
     {
@@ -719,7 +1125,7 @@
   "c2q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! षट् is six. It's त्रीणि (treeni), three. *Then something on the next page moved. Was that a tail? To be continued…*"
+    "Not quite! The throat row is क ख ग घ ङ. The प row uses your lips. *A little wind blew, and the letters reached for each other's hands. To be continued…*"
    ],
    "replies": [
     {
@@ -734,9 +1140,9 @@
   },
   "sanskrit3": {
    "say": [
-    "📖 **Chapter 3: Animal friends**",
-    "*The third page was covered in tiny painted animals. One of them winked.*",
-    "Who are they? 🐾"
+    "📖 **Chapter 3: Letters join hands**",
+    "*The letters joined hands, and new sounds floated up from the page.*",
+    "This is the magic part: now we can read! ✨"
    ],
    "replies": [
     {
@@ -755,15 +1161,20 @@
   },
   "c3a": {
    "say": [
-    "**गजः** (*gajah*) is the elephant. 🐘 **कुक्कुरः** (*kukkurah*) is the dog. 🐶 **बिडालः** (*bidaalah*) is the cat. 🐱",
+    "When a vowel joins a letter, it turns into a small sign called a **मात्रा** (*maatraa*). Here is **क** (*ka*) with each one:",
     {
-     "who": "poori",
-     "text": "Hear the puff at the end? *Gaja-ha*! I love the puff. 🎈"
+     "list": [
+      "**का** (*kaa*)",
+      "**कि** (*ki*)",
+      "**की** (*kee*)",
+      "**कु** (*ku*)",
+      "**कू** (*koo*)"
+     ]
     }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "More signs ▶",
      "to": "c3b"
     },
     {
@@ -774,11 +1185,21 @@
   },
   "c3b": {
    "say": [
-    "**मयूरः** (*mayoorah*) is the peacock. 🦚 **मत्स्यः** (*matsyah*) is the fish. 🐟 **धेनुः** (*dhenuh*) is the cow. 🐄"
+    "And the rest:",
+    {
+     "list": [
+      "**कृ** (*kri*)",
+      "**के** (*ke*)",
+      "**कै** (*kai*)",
+      "**को** (*ko*)",
+      "**कौ** (*kau*)"
+     ]
+    },
+    "A little tail underneath takes the *a* away: **म्** is just *m*. You'll see it at the end of many Sanskrit words, like जलम्."
    ],
    "replies": [
     {
-     "label": "Did you know? ▶",
+     "label": "Read real words ▶",
      "to": "c3c"
     },
     {
@@ -789,15 +1210,20 @@
   },
   "c3c": {
    "say": [
+    "You can read real words now! Try these:",
     {
-     "who": "dosa",
-     "text": "Ganesha has another name: **Gajaanana**. *Gaja* is elephant and *aanana* is face. So: the one with an elephant's face! 🐘"
+     "list": [
+      "**माला** (*maalaa*) · garland 🌼",
+      "**नदी** (*nadee*) · river 🏞️",
+      "**सीता** (*Seetaa*) · Sita, from the Ramayana 👸",
+      "**बालिका** (*baalikaa*) · girl 👧"
+     ]
     },
-    "Sanskrit loves joining small words to make big ones, like building blocks."
+    "Slowly is fine. The book has waited a long time already. 📜"
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Play the sound game ▶",
      "to": "c3game"
     },
     {
@@ -808,9 +1234,9 @@
   },
   "c3game": {
    "say": [
-    "Who is it? 🐾",
+    "Read the sound, then find the letter. 👂",
     {
-     "widget": "saAnimals"
+     "widget": "saJoins"
     }
    ],
    "replies": [
@@ -827,23 +1253,23 @@
   "c3q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 What does Gajaanana mean?"
+    "Quiz time! 🥣 क plus आ makes…"
    ],
    "replies": [
     {
-     "label": "Elephant-faced",
-     "to": "c3q1Yes"
+     "label": "की (kee)",
+     "to": "c3q1No"
     },
     {
-     "label": "Peacock-tailed",
-     "to": "c3q1No"
+     "label": "का (kaa)",
+     "to": "c3q1Yes"
     }
    ]
   },
   "c3q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ *Gaja* is elephant, *aanana* is face."
+    "Correct! ✅ The long *aa* is a straight line after it."
    ],
    "replies": [
     {
@@ -859,7 +1285,7 @@
   "c3q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! The peacock is मयूरः (mayoorah). *Gaja* is elephant and *aanana* is face."
+    "Not quite! की is क plus ई. With आ you get का (kaa)."
    ],
    "replies": [
     {
@@ -875,23 +1301,23 @@
   "c3q2": {
    "who": "pongal",
    "say": [
-    "Which one lives in water?"
+    "What does नदी (nadee) mean?"
    ],
    "replies": [
     {
-     "label": "बिडालः (bidaalah)",
-     "to": "c3q2No"
+     "label": "River",
+     "to": "c3q2Yes"
     },
     {
-     "label": "मत्स्यः (matsyah)",
-     "to": "c3q2Yes"
+     "label": "Garland",
+     "to": "c3q2No"
     }
    ]
   },
   "c3q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The fish!"
+    "Correct! ✅ A river! 🏞️"
    ],
    "replies": [
     {
@@ -907,7 +1333,7 @@
   "c3q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! बिडालः is the cat, and cats don't like baths. मत्स्यः (matsyah) is the fish."
+    "Not quite! A garland is माला (maalaa). नदी is a river."
    ],
    "replies": [
     {
@@ -923,23 +1349,1472 @@
   "c3q3": {
    "who": "pongal",
    "say": [
-    "What does मयूरः (mayoorah) mean?"
+    "What does the tail do in म्?"
    ],
    "replies": [
     {
-     "label": "Peacock",
-     "to": "c3q3Yes"
+     "label": "Makes it longer",
+     "to": "c3q3No"
     },
     {
-     "label": "Dog",
-     "to": "c3q3No"
+     "label": "Takes the a away",
+     "to": "c3q3Yes"
     }
    ]
   },
   "c3q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ You can read a page of the old book now! 🏅 *More pages are in the kitchen.*"
+    "Correct! ✅ No *a* left: just *m*. *Now Idly could read the first real word on the page. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "sanskrit4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c3q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It takes the *a* away, so only *m* is left. *Now Idly could read the first real word on the page. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "sanskrit4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit4": {
+   "say": [
+    "📖 **Chapter 4: First words**",
+    "*Idly blew the dust off the page. One word was shining in gold.*",
+    "I know this one! 🙏"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c4a"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4a": {
+   "say": [
+    "**नमस्ते** (*namaste*) is made of two parts: **नमः** (*namah*), a bow, and **ते** (*te*), to you. So it means *I bow to you*. 🙏",
+    "**धन्यवादः** (*dhanyavaadah*) is thank you. 💛"
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c4b"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4b": {
+   "say": [
+    "**आम्** (*aam*) is yes, and **न** (*na*) is no. The shortest no in the world! ✋",
+    "**माता** (*maataa*) is mother, and **पिता** (*pitaa*) is father."
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c4c"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4c": {
+   "say": [
+    "See the two dots at the end of धन्यवादः? That's a little puff of breath, like a soft *ha*. It's called **visarga**. 💨",
+    "And listen: *maataa*, *mother*. *Pitaa*, *father*. Sanskrit and English are very distant cousins!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4game": {
+   "say": [
+    "See the word, say the sound, tap the meaning. 👋",
+    {
+     "widget": "saHello"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does नमस्ते really say?"
+   ],
+   "replies": [
+    {
+     "label": "I bow to you",
+     "to": "c4q1Yes"
+    },
+    {
+     "label": "Good morning",
+     "to": "c4q1No"
+    }
+   ]
+  },
+  "c4q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ नमः is a bow, ते is to you."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! नमः is a bow and ते is to you, so it says: I bow to you."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4q2": {
+   "who": "pongal",
+   "say": [
+    "Who is माता (maataa)?"
+   ],
+   "replies": [
+    {
+     "label": "Father",
+     "to": "c4q2No"
+    },
+    {
+     "label": "Mother",
+     "to": "c4q2Yes"
+    }
+   ]
+  },
+  "c4q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It even sounds a bit like mother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Father is पिता (pitaa). माता (maataa) is mother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4q3": {
+   "who": "pongal",
+   "say": [
+    "What do the two dots in धन्यवादः do?"
+   ],
+   "replies": [
+    {
+     "label": "Add a puff of breath",
+     "to": "c4q3Yes"
+    },
+    {
+     "label": "Ask a question",
+     "to": "c4q3No"
+    }
+   ]
+  },
+  "c4q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A soft *ha*. *Idly turned the page, and it was full of numbers. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "sanskrit5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! They add a soft puff of breath, *ha*. *Idly turned the page, and it was full of numbers. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "sanskrit5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit5": {
+   "say": [
+    "📖 **Chapter 5: One to ten**",
+    "*The next page was a counting song. Vadai was delighted.*",
+    "Let's sing it slowly! 🎵"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c5a"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5a": {
+   "say": [
+    {
+     "list": [
+      "1 · **एकम्** (*ekam*)",
+      "2 · **द्वे** (*dve*)",
+      "3 · **त्रीणि** (*treeni*)",
+      "4 · **चत्वारि** (*chatvaari*)",
+      "5 · **पञ्च** (*pancha*)"
+     ]
+    },
+    "Do you know the **Panchatantra**? It has five books of stories, and *pancha* is five!"
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c5b"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5b": {
+   "say": [
+    {
+     "list": [
+      "6 · **षट्** (*shat*)",
+      "7 · **सप्त** (*sapta*)",
+      "8 · **अष्ट** (*ashta*)",
+      "9 · **नव** (*nava*)",
+      "10 · **दश** (*dasha*)"
+     ]
+    },
+    {
+     "who": "dosa",
+     "text": "*Nava* and *raatri*: nine nights. That's **Navaratri**! 🪔"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c5c"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "A clue! Say *sapta*, then *September*. Say *ashta*, then *octopus*, with its eight arms. Say *dasha*, then *decimal*. 🕵️"
+    },
+    "Sanskrit, Latin and Greek are old cousins, and their number words still look alike after thousands of years."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5game": {
+   "say": [
+    "Which number is it? 🔢",
+    {
+     "widget": "saNumbers"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How many books does the Panchatantra have?"
+   ],
+   "replies": [
+    {
+     "label": "दश (dasha), 10",
+     "to": "c5q1No"
+    },
+    {
+     "label": "पञ्च (pancha), 5",
+     "to": "c5q1Yes"
+    }
+   ]
+  },
+  "c5q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It's right there in the name!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! दश is ten. *Pancha* is five, and it's right there in the name."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5q2": {
+   "who": "pongal",
+   "say": [
+    "How many nights are in Navaratri?"
+   ],
+   "replies": [
+    {
+     "label": "नव (nava), 9",
+     "to": "c5q2Yes"
+    },
+    {
+     "label": "सप्त (sapta), 7",
+     "to": "c5q2No"
+    }
+   ]
+  },
+  "c5q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *Nava* is nine, and *raatri* is night."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! सप्त is seven. *Nava* is nine: nine nights."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5q3": {
+   "who": "pongal",
+   "say": [
+    "What comes after एकम्, द्वे?"
+   ],
+   "replies": [
+    {
+     "label": "षट् (shat)",
+     "to": "c5q3No"
+    },
+    {
+     "label": "त्रीणि (treeni)",
+     "to": "c5q3Yes"
+    }
+   ]
+  },
+  "c5q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Three! *Then something on the next page moved. Was that a tail? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "sanskrit6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! षट् is six. It's त्रीणि (treeni), three. *Then something on the next page moved. Was that a tail? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "sanskrit6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit6": {
+   "say": [
+    "📖 **Chapter 6: Animal friends**",
+    "*This page was covered in tiny painted animals. One of them winked.*",
+    "Who are they? 🐾"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c6a"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6a": {
+   "say": [
+    "**गजः** (*gajah*) is the elephant. 🐘 **कुक्कुरः** (*kukkurah*) is the dog. 🐶 **बिडालः** (*bidaalah*) is the cat. 🐱",
+    {
+     "who": "poori",
+     "text": "Hear the puff at the end? *Gaja-ha*! I love the puff. 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c6b"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6b": {
+   "say": [
+    "**मयूरः** (*mayoorah*) is the peacock. 🦚 **मत्स्यः** (*matsyah*) is the fish. 🐟 **धेनुः** (*dhenuh*) is the cow. 🐄"
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c6c"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6c": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "Ganesha has another name: **Gajaanana**. *Gaja* is elephant and *aanana* is face. So: the one with an elephant's face! 🐘"
+    },
+    "Sanskrit loves joining small words to make big ones, like building blocks."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6game": {
+   "say": [
+    "Who is it? 🐾",
+    {
+     "widget": "saAnimals"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does Gajaanana mean?"
+   ],
+   "replies": [
+    {
+     "label": "Elephant-faced",
+     "to": "c6q1Yes"
+    },
+    {
+     "label": "Peacock-tailed",
+     "to": "c6q1No"
+    }
+   ]
+  },
+  "c6q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *Gaja* is elephant, *aanana* is face."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The peacock is मयूरः (mayoorah). *Gaja* is elephant and *aanana* is face."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6q2": {
+   "who": "pongal",
+   "say": [
+    "Which one lives in water?"
+   ],
+   "replies": [
+    {
+     "label": "बिडालः (bidaalah)",
+     "to": "c6q2No"
+    },
+    {
+     "label": "मत्स्यः (matsyah)",
+     "to": "c6q2Yes"
+    }
+   ]
+  },
+  "c6q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The fish!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! बिडालः is the cat, and cats don't like baths. मत्स्यः (matsyah) is the fish."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6q3": {
+   "who": "pongal",
+   "say": [
+    "What does मयूरः (mayoorah) mean?"
+   ],
+   "replies": [
+    {
+     "label": "Peacock",
+     "to": "c6q3Yes"
+    },
+    {
+     "label": "Dog",
+     "to": "c6q3No"
+    }
+   ]
+  },
+  "c6q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ You can read a page of the old book now! 🏅 *On the next page grew a tree, with people in it. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "sanskrit7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The dog is कुक्कुरः (kukkurah). मयूरः is the peacock. You can read a page of the old book now! 🏅 *On the next page grew a tree, with people in it. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "sanskrit7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit7": {
+   "say": [
+    "📖 **Chapter 7: My family**",
+    "*The next page had a family tree on it. A real tree, with people sitting on the branches!*",
+    "Mind your head. Who lives up there? 🌳"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c7a"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7a": {
+   "say": [
+    "On the top branches:",
+    {
+     "list": [
+      "**पितामहः** (*pitaamahah*) · grandfather 👴",
+      "**पितामही** (*pitaamahee*) · grandmother 👵",
+      "**अग्रजः** (*agrajah*) · big brother 👦"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c7b"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7b": {
+   "say": [
+    "And lower down, where it's easier to climb:",
+    {
+     "list": [
+      "**अग्रजा** (*agrajaa*) · big sister 👧",
+      "**शिशुः** (*shishuh*) · baby 👶",
+      "**मित्रम्** (*mitram*) · friend 🤝"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c7c"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7c": {
+   "say": [
+    "These words are made of smaller ones. **अग्र** (*agra*) is *first*, and **ज** (*ja*) is *born*. So अग्रजः is the first-born: your big brother! 🧩",
+    "And in the Mahabharata, everybody calls the wise old Bhishma **Pitaamaha**: grandfather."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7game": {
+   "say": [
+    "Who is it? 👨‍👩‍👧",
+    {
+     "widget": "saFamily"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Who is पितामहः (pitaamahah)?"
+   ],
+   "replies": [
+    {
+     "label": "Baby",
+     "to": "c7q1No"
+    },
+    {
+     "label": "Grandfather",
+     "to": "c7q1Yes"
+    }
+   ]
+  },
+  "c7q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Like Bhishma in the Mahabharata."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The baby is शिशुः (shishuh). पितामहः is grandfather."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7q2": {
+   "who": "pongal",
+   "say": [
+    "What does अग्रजः (agrajah) really say?"
+   ],
+   "replies": [
+    {
+     "label": "First-born",
+     "to": "c7q2Yes"
+    },
+    {
+     "label": "Tall tree",
+     "to": "c7q2No"
+    }
+   ]
+  },
+  "c7q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *Agra*, first. *Ja*, born. A big brother!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *Agra* is first and *ja* is born: first-born. A big brother!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7q3": {
+   "who": "pongal",
+   "say": [
+    "What does मित्रम् (mitram) mean?"
+   ],
+   "replies": [
+    {
+     "label": "Grandmother",
+     "to": "c7q3No"
+    },
+    {
+     "label": "Friend",
+     "to": "c7q3Yes"
+    }
+   ]
+  },
+  "c7q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A friend! 🤝 *Poori turned the page, and a drop of old paint fell on Idly's nose. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "sanskrit8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Grandmother is पितामही (pitaamahee). मित्रम् is a friend. *Poori turned the page, and a drop of old paint fell on Idly's nose. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "sanskrit8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit8": {
+   "say": [
+    "📖 **Chapter 8: Colours**",
+    "*The paint on this page was still wet, after all these years. Idly now had a red nose.*",
+    "Ah. That's रक्तः, I think. 🔴"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c8a"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8a": {
+   "say": [
+    "The first three pots of paint:",
+    {
+     "list": [
+      "**रक्तः** (*raktah*) · red 🔴",
+      "**पीतः** (*peetah*) · yellow 🟡",
+      "**हरितः** (*haritah*) · green 🟢"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c8b"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8b": {
+   "say": [
+    "And three more:",
+    {
+     "list": [
+      "**नीलः** (*neelah*) · blue 🔵",
+      "**श्वेतः** (*shvetah*) · white ⚪",
+      "**कृष्णः** (*krishnah*) · black ⚫"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c8c"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8c": {
+   "say": [
+    "You already know one of these! **कृष्णः** (*krishnah*) means *dark* or *black*, and it's also a name: **Krishna**. 🪈",
+    "Colour words change their ending to match the thing. A blue lotus is **नीलं कमलम्** (*neelam kamalam*)."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8game": {
+   "say": [
+    "Which colour is it? 🌈",
+    {
+     "widget": "saColours"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which colour word is also a famous name?"
+   ],
+   "replies": [
+    {
+     "label": "कृष्णः (krishnah)",
+     "to": "c8q1Yes"
+    },
+    {
+     "label": "पीतः (peetah)",
+     "to": "c8q1No"
+    }
+   ]
+  },
+  "c8q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Krishna, the dark one. 🪈"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! पीतः is yellow. It's कृष्णः, like Krishna."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8q2": {
+   "who": "pongal",
+   "say": [
+    "What colour is हरितः (haritah)?"
+   ],
+   "replies": [
+    {
+     "label": "Red",
+     "to": "c8q2No"
+    },
+    {
+     "label": "Green",
+     "to": "c8q2Yes"
+    }
+   ]
+  },
+  "c8q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Green as a forest. 🌲"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Red is रक्तः (raktah). हरितः is green."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8q3": {
+   "who": "pongal",
+   "say": [
+    "What colour is a swan?"
+   ],
+   "replies": [
+    {
+     "label": "श्वेतः (shvetah)",
+     "to": "c8q3Yes"
+    },
+    {
+     "label": "नीलः (neelah)",
+     "to": "c8q3No"
+    }
+   ]
+  },
+  "c8q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ White! 🦢 *Only one page was left. It was blank, and it seemed to be waiting. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "sanskrit9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! नीलः is blue. A swan is श्वेतः (shvetah), white. *Only one page was left. It was blank, and it seemed to be waiting. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "sanskrit9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit9": {
+   "say": [
+    "📖 **Chapter 9: Little sentences**",
+    "*The last page was empty. \"I think,\" whispered Dosai, \"we have to say something.\"*",
+    "Whole sentences, then. Clearly and kindly. 🙏"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c9a"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9a": {
+   "say": [
+    "Every time you speak, words appear on the page!",
+    {
+     "list": [
+      "**एतत् किम्?** (*etat kim?*) · what is this? ❓",
+      "**एषः बिडालः** (*eshah bidaalah*) · this is a cat 🐱",
+      "**मम नाम मीना** (*mama naama meenaa*) · my name is Meena 🙋"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More sentences ▶",
+     "to": "c9b"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9b": {
+   "say": [
+    "Keep going, the page is nearly full:",
+    {
+     "list": [
+      "**त्वं कथम् असि?** (*tvam katham asi?*) · how are you? 🙂",
+      "**अहं जलम् इच्छामि** (*aham jalam ichchhaami*) · I want water 💧",
+      "**आगच्छ, क्रीडाम** (*aagachchha, kreedaama*) · come, let's play ⚽"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c9c"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9c": {
+   "say": [
+    "In Sanskrit the words can trade places! **अहं जलम् इच्छामि** and **जलम् अहम् इच्छामि** both mean *I want water*. The endings tell you who does what. 🔀",
+    "Now swap a word: एषः **गजः**, this is an elephant. एषः **मयूरः**, this is a peacock."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9game": {
+   "say": [
+    "Read the whole sentence. What does it say? 💬",
+    {
+     "widget": "saTalk"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 You see something strange. What do you ask?"
+   ],
+   "replies": [
+    {
+     "label": "आगच्छ, क्रीडाम",
+     "to": "c9q1No"
+    },
+    {
+     "label": "एतत् किम्?",
+     "to": "c9q1Yes"
+    }
+   ]
+  },
+  "c9q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *What is this?* The best question there is."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That means *come, let's play*. To ask what it is, say एतत् किम्?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9q2": {
+   "who": "pongal",
+   "say": [
+    "How do you say *this is an elephant*?"
+   ],
+   "replies": [
+    {
+     "label": "एषः गजः",
+     "to": "c9q2Yes"
+    },
+    {
+     "label": "एषः बिडालः",
+     "to": "c9q2No"
+    }
+   ]
+  },
+  "c9q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ This, elephant. Easy!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! बिडालः is the cat. This is an elephant: एषः गजः."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9q3": {
+   "who": "pongal",
+   "say": [
+    "What does इच्छामि (ichchhaami) mean?"
+   ],
+   "replies": [
+    {
+     "label": "I sleep",
+     "to": "c9q3No"
+    },
+    {
+     "label": "I want",
+     "to": "c9q3Yes"
+    }
+   ]
+  },
+  "c9q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Water, mangoes, one more story… 🎓 The old book is full of *your* words now. Say one Sanskrit sentence to somebody today."
    ],
    "replies": [
     {
@@ -952,10 +2827,10 @@
     }
    ]
   },
-  "c3q3No": {
+  "c9q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! The dog is कुक्कुरः (kukkurah). मयूरः is the peacock. You can read a page of the old book now! 🏅 *More pages are in the kitchen.*"
+    "Not quite! It means *I want*, as in अहं जलम् इच्छामि: I want water. 🎓 The old book is full of *your* words now. Say one Sanskrit sentence to somebody today."
    ],
    "replies": [
     {

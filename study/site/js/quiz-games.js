@@ -1,5 +1,5 @@
 // Game cards for Maths, Science and the language lessons: a few rounds of "look, then tap the answer",
-// and one "tap the steps in order". A wrong tap just says so and lets you try again. The words and things
+// one "tap the steps in order", and a card for tracing letters with a finger. A wrong tap just says so and lets you try again. The words and things
 // come from content/data/ (root.AmuseData). Builds the DOM with createElement/textContent only.
 (function (root) {
   "use strict";
@@ -43,7 +43,7 @@
     }
     if (round.trail) return el("p", { className: "quiz-big", textContent: `${round.trail.join("  →  ")}  →  ❓` });
     if (round.word) {
-      return el("p", { className: "quiz-big" }, el("span", { textContent: round.word.text, lang: round.word.lang }), el("small", { textContent: round.word.sound }));
+      return el("p", { className: "quiz-big" }, el("span", { textContent: round.word.text, lang: round.word.lang }), ...(round.word.sound ? [el("small", { textContent: round.word.sound })] : []));
     }
     return el("p", { className: "quiz-big quiz-emoji", textContent: round.emoji, "aria-hidden": "true" });
   }
@@ -72,6 +72,7 @@
         next.hidden = true;
         choices.replaceChildren(...round.options.map((text, i) => {
           const b = el("button", { type: "button", textContent: text });
+          if (round.optionLang) b.lang = round.optionLang;
           b.addEventListener("click", () => {
             if (i !== round.answer) {
               b.disabled = true;
@@ -143,9 +144,71 @@
     };
   }
 
+  // Trace the letters: a pale letter to draw over with a finger or mouse. Nobody marks it; the line lives only
+  // on the page and goes when you rub it out or move on.
+  const SVG = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs) {
+    const node = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  }
+  function tracing(lang, set) {
+    return () => {
+      const letters = data["language-letters"].filter((r) => r.lang === lang && r.set === set);
+      let at = 0;
+      let line = null;
+      const count = el("p", { className: "quiz-count" });
+      const guide = svg("text", { x: 150, y: 130, class: "trace-guide", lang });
+      const ink = svg("g", { class: "trace-ink" });
+      const pad = svg("svg", { viewBox: "0 0 300 200", class: "trace-pad", role: "img" });
+      pad.append(guide, ink);
+      const sound = el("p", { className: "quiz-ask trace-sound", "aria-live": "polite" });
+      const button = (text, go) => {
+        const b = el("button", { type: "button", className: "btn small", textContent: text });
+        b.addEventListener("click", go);
+        return b;
+      };
+      const back = button("◀ Back", () => show(at - 1));
+      const next = button("Next letter ▶", () => show((at + 1) % letters.length));
+
+      function show(i) {
+        at = i;
+        line = null;
+        const r = letters[at];
+        ink.replaceChildren();
+        guide.textContent = r.letter;
+        pad.setAttribute("aria-label", `The letter ${r.letter}, to trace`);
+        count.textContent = `${at + 1} of ${letters.length}`;
+        sound.textContent = `${r.letter} says “${r.sound}”`;
+        back.disabled = at === 0;
+        next.textContent = at === letters.length - 1 ? "🔀 Start again" : "Next letter ▶";
+      }
+      const point = (e) => {
+        const box = pad.getBoundingClientRect();
+        return `${(((e.clientX - box.left) / box.width) * 300).toFixed(1)},${(((e.clientY - box.top) / box.height) * 200).toFixed(1)}`;
+      };
+      pad.addEventListener("pointerdown", (e) => {
+        if (!e.isPrimary) return;
+        e.preventDefault();
+        if (e.isTrusted) pad.setPointerCapture(e.pointerId); // keep drawing if the finger slips off the edge
+        const p = point(e);
+        line = svg("polyline", { points: `${p} ${p}` }); // twice, so a tap makes a dot
+        ink.append(line);
+      });
+      pad.addEventListener("pointermove", (e) => {
+        if (line && e.isPrimary) line.setAttribute("points", `${line.getAttribute("points")} ${point(e)}`);
+      });
+      for (const end of ["pointerup", "pointercancel"]) pad.addEventListener(end, () => (line = null));
+      show(0);
+      return el("div", { className: "widget quiz trace" }, el("h3", { textContent: "Trace the letters ✍️" }),
+        el("p", { className: "hint", textContent: "Draw over the pale letter. Wobbly is fine!" }), count, pad, sound,
+        el("div", { className: "trace-buttons" }, back, button("🧽 Rub out", () => ink.replaceChildren()), next));
+    };
+  }
+
   const things = (set, ask) => (rand) => Q.groups(data["science-things"], set, ask, rand);
   const words = (lang, set) => (rand) => Q.words(data["language-words"], lang, set, rand);
-  const wordGame = (lang, set, title) => quiz(title, "Read the word, then tap what it means.", words(lang, set), "You know them all! 🎉");
+  const wordGame = (lang, set, title) => quiz(title, `Read the ${set === "talk" ? "sentence" : "word"}, then tap what it means.`, words(lang, set), "You know them all! 🎉");
 
   const games = {
     trayGame: quiz("Count the trays 🍽️", "Don't count one by one. Use the rows!", (rand) => Q.trays(rand), "Super counting! 🎉"),
@@ -155,10 +218,20 @@
     sinkGame: quiz("Sink or float? 🛁", "Guess first. That's what scientists do!", things("sink", "what will it do in water?"), "Splash! Super science! 🎉"),
     seedGame: inOrder("Wake the seed 🌱", "Tap the steps in the right order.", "seed", "From a seed to a plant, and back to new seeds! 🎉"),
   };
+  const letterGame = (lang, set, title) =>
+    quiz(title, "Look closely at the letter, then tap.", (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");
   for (const lang of ["ta", "hi", "sa"]) {
+    games[`${lang}Write`] = tracing(lang, "vowels");
+    games[`${lang}Write2`] = tracing(lang, "consonants");
+    games[`${lang}Vowels`] = letterGame(lang, "vowels", "First letters 🔤");
+    games[`${lang}Consonants`] = letterGame(lang, "consonants", "Letter detective 🕵️");
+    games[`${lang}Joins`] = quiz("Find the sound 👂", "Say the sound out loud, then find its letter.", (rand) => Q.joins(data["language-letters"], lang, rand), "You can read! 🎉");
     games[`${lang}Hello`] = wordGame(lang, "hello", "First words 👋");
     games[`${lang}Numbers`] = wordGame(lang, "numbers", "Number match 🔢");
     games[`${lang}Animals`] = wordGame(lang, "animals", "Animal match 🐾");
+    games[`${lang}Family`] = wordGame(lang, "family", "Who is who? 👨‍👩‍👧");
+    games[`${lang}Colours`] = wordGame(lang, "colours", "Colour match 🌈");
+    games[`${lang}Talk`] = wordGame(lang, "talk", "Talk time 💬");
   }
   root.IdlyGames = games;
 })(typeof window !== "undefined" ? window : undefined);

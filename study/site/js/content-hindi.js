@@ -9,9 +9,17 @@
  "countBase": "/study/hindi",
  "graduated": null,
  "widgets": [
+  "hiWrite",
+  "hiVowels",
+  "hiWrite2",
+  "hiConsonants",
+  "hiJoins",
   "hiHello",
   "hiNumbers",
-  "hiAnimals"
+  "hiAnimals",
+  "hiFamily",
+  "hiColours",
+  "hiTalk"
  ],
  "characters": {
   "idly": {
@@ -39,7 +47,7 @@
  "chapters": [
   {
    "n": 1,
-   "title": "First words",
+   "title": "First letters",
    "hub": "hindi1",
    "ends": [
     "c1q3Yes",
@@ -50,15 +58,16 @@
    ],
    "secrets": [],
    "words": [
-    "नमस्ते",
-    "धन्यवाद",
-    "माँ"
+    "अ",
+    "आ",
+    "स्वर"
    ],
    "scenes": [
     "hindi1",
     "c1a",
     "c1b",
     "c1c",
+    "c1write",
     "c1game",
     "c1q1",
     "c1q1Yes",
@@ -73,7 +82,7 @@
   },
   {
    "n": 2,
-   "title": "One to ten",
+   "title": "More letters",
    "hub": "hindi2",
    "ends": [
     "c2q3Yes",
@@ -84,15 +93,17 @@
    ],
    "secrets": [],
    "words": [
-    "एक",
-    "पाँच",
-    "दस"
+    "क",
+    "म",
+    "व्यंजन"
    ],
    "scenes": [
     "hindi2",
     "c2a",
     "c2b",
     "c2c",
+    "c2d",
+    "c2write",
     "c2game",
     "c2q1",
     "c2q1Yes",
@@ -107,7 +118,7 @@
   },
   {
    "n": 3,
-   "title": "Animal friends",
+   "title": "Letters join hands",
    "hub": "hindi3",
    "ends": [
     "c3q3Yes",
@@ -118,9 +129,9 @@
    ],
    "secrets": [],
    "words": [
-    "हाथी",
-    "बिल्ली",
-    "मोर"
+    "का",
+    "कि",
+    "मात्रा"
    ],
    "scenes": [
     "hindi3",
@@ -137,6 +148,210 @@
     "c3q3",
     "c3q3Yes",
     "c3q3No"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "First words",
+   "hub": "hindi4",
+   "ends": [
+    "c4q3Yes",
+    "c4q3No"
+   ],
+   "solved": [
+    "c4game"
+   ],
+   "secrets": [],
+   "words": [
+    "नमस्ते",
+    "धन्यवाद",
+    "माँ"
+   ],
+   "scenes": [
+    "hindi4",
+    "c4a",
+    "c4b",
+    "c4c",
+    "c4game",
+    "c4q1",
+    "c4q1Yes",
+    "c4q1No",
+    "c4q2",
+    "c4q2Yes",
+    "c4q2No",
+    "c4q3",
+    "c4q3Yes",
+    "c4q3No"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "One to ten",
+   "hub": "hindi5",
+   "ends": [
+    "c5q3Yes",
+    "c5q3No"
+   ],
+   "solved": [
+    "c5game"
+   ],
+   "secrets": [],
+   "words": [
+    "एक",
+    "पाँच",
+    "दस"
+   ],
+   "scenes": [
+    "hindi5",
+    "c5a",
+    "c5b",
+    "c5c",
+    "c5game",
+    "c5q1",
+    "c5q1Yes",
+    "c5q1No",
+    "c5q2",
+    "c5q2Yes",
+    "c5q2No",
+    "c5q3",
+    "c5q3Yes",
+    "c5q3No"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Animal friends",
+   "hub": "hindi6",
+   "ends": [
+    "c6q3Yes",
+    "c6q3No"
+   ],
+   "solved": [
+    "c6game"
+   ],
+   "secrets": [],
+   "words": [
+    "हाथी",
+    "बिल्ली",
+    "मोर"
+   ],
+   "scenes": [
+    "hindi6",
+    "c6a",
+    "c6b",
+    "c6c",
+    "c6game",
+    "c6q1",
+    "c6q1Yes",
+    "c6q1No",
+    "c6q2",
+    "c6q2Yes",
+    "c6q2No",
+    "c6q3",
+    "c6q3Yes",
+    "c6q3No"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "My family",
+   "hub": "hindi7",
+   "ends": [
+    "c7q3Yes",
+    "c7q3No"
+   ],
+   "solved": [
+    "c7game"
+   ],
+   "secrets": [],
+   "words": [
+    "दादी",
+    "भैया",
+    "दोस्त"
+   ],
+   "scenes": [
+    "hindi7",
+    "c7a",
+    "c7b",
+    "c7c",
+    "c7game",
+    "c7q1",
+    "c7q1Yes",
+    "c7q1No",
+    "c7q2",
+    "c7q2Yes",
+    "c7q2No",
+    "c7q3",
+    "c7q3Yes",
+    "c7q3No"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Colours",
+   "hub": "hindi8",
+   "ends": [
+    "c8q3Yes",
+    "c8q3No"
+   ],
+   "solved": [
+    "c8game"
+   ],
+   "secrets": [],
+   "words": [
+    "लाल",
+    "हरा",
+    "नीला"
+   ],
+   "scenes": [
+    "hindi8",
+    "c8a",
+    "c8b",
+    "c8c",
+    "c8game",
+    "c8q1",
+    "c8q1Yes",
+    "c8q1No",
+    "c8q2",
+    "c8q2Yes",
+    "c8q2No",
+    "c8q3",
+    "c8q3Yes",
+    "c8q3No"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Little sentences",
+   "hub": "hindi9",
+   "ends": [
+    "c9q3Yes",
+    "c9q3No"
+   ],
+   "solved": [
+    "c9game"
+   ],
+   "secrets": [],
+   "words": [
+    "यह क्या है?",
+    "यह बिल्ली है",
+    "चाहिए"
+   ],
+   "scenes": [
+    "hindi9",
+    "c9a",
+    "c9b",
+    "c9c",
+    "c9game",
+    "c9q1",
+    "c9q1Yes",
+    "c9q1No",
+    "c9q2",
+    "c9q2Yes",
+    "c9q2No",
+    "c9q3",
+    "c9q3Yes",
+    "c9q3No"
    ]
   }
  ],
@@ -168,20 +383,20 @@
   },
   "menu": {
    "say": [
-    "Pick a chapter! 📚 There are 3 so far, and more are in the kitchen."
+    "Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all."
    ],
    "replies": [
     {
-     "label": "Chapter 1 · First words",
-     "to": "hindi1"
+     "label": "Class 1 · Letters",
+     "to": "menuA"
     },
     {
-     "label": "Chapter 2 · One to ten",
-     "to": "hindi2"
+     "label": "Class 2 · Words",
+     "to": "menuB"
     },
     {
-     "label": "Chapter 3 · Animal friends",
-     "to": "hindi3"
+     "label": "Class 3 · Talking",
+     "to": "menuC"
     },
     {
      "label": "Meet the gang",
@@ -190,6 +405,87 @@
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "menuA": {
+   "say": [
+    "**Class 1: Letters.** See them, trace them, read them. ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 · First letters",
+     "to": "hindi1"
+    },
+    {
+     "label": "Chapter 2 · More letters",
+     "to": "hindi2"
+    },
+    {
+     "label": "Chapter 3 · Join hands",
+     "to": "hindi3"
+    },
+    {
+     "label": "Class 2 · Words",
+     "to": "menuB"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuB": {
+   "say": [
+    "**Class 2: Words.** Hello, numbers and animals. 🐘"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 · First words",
+     "to": "hindi4"
+    },
+    {
+     "label": "Chapter 5 · One to ten",
+     "to": "hindi5"
+    },
+    {
+     "label": "Chapter 6 · Animals",
+     "to": "hindi6"
+    },
+    {
+     "label": "Class 3 · Talking",
+     "to": "menuC"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuC": {
+   "say": [
+    "**Class 3: Talking.** Family, colours and whole sentences. 💬"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 · My family",
+     "to": "hindi7"
+    },
+    {
+     "label": "Chapter 8 · Colours",
+     "to": "hindi8"
+    },
+    {
+     "label": "Chapter 9 · Sentences",
+     "to": "hindi9"
+    },
+    {
+     "label": "Class 1 · Letters",
+     "to": "menuA"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
     }
    ]
   },
@@ -228,7 +524,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Hindi**, part of **Amuse**, a small hobby project for kids.",
-    "It teaches a few everyday words, shown in their own script with a simple sound guide. There is no audio, so please say the words aloud together. If you speak it better than we do, corrections are very welcome on GitHub.",
+    "It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.",
+    "If you speak it better than we do, corrections are very welcome on GitHub.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -250,9 +547,9 @@
   },
   "hindi1": {
    "say": [
-    "📖 **Chapter 1: First words**",
-    "*Poori is on a train to Delhi. The seat is full of friendly people, and all of them have snacks.*",
-    "Quick, what do I say? 🚂"
+    "📖 **Chapter 1: First letters**",
+    "*Poori was at the station with a ticket to Delhi. All the signs were in Hindi, and Poori couldn't read one!*",
+    "Help me learn the letters before the train comes! 🚉"
    ],
    "replies": [
     {
@@ -271,13 +568,21 @@
   },
   "c1a": {
    "say": [
-    "**नमस्ते** (*namaste*) means hello. Palms together, little bow. 🙏",
-    "And when somebody shares a snack, say **धन्यवाद** (*dhanyavaad*): thank you! 💛",
-    "I've said it eleven times already. 🎈"
+    "Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!",
+    {
+     "list": [
+      "**अ** (*a*) · अनानास, pineapple 🍍",
+      "**आ** (*aa*) · आम, mango 🥭",
+      "**इ** (*i*) · इमारत, building 🏢",
+      "**ई** (*ee*) · ईंट, brick 🧱",
+      "**उ** (*u*) · उल्लू, owl 🦉",
+      "**ऊ** (*oo*) · ऊँट, camel 🐫"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "More letters ▶",
      "to": "c1b"
     },
     {
@@ -288,8 +593,16 @@
   },
   "c1b": {
    "say": [
-    "**हाँ** (*haan*) is yes, and **नहीं** (*naheen*) is no. The *n* at the end is soft, as if it goes up your nose. 👃",
-    "**माँ** (*maan*) is mother, with that same nosy sound, and **पिता** (*pitaa*) is father."
+    "Five more. I can do this without puffing. Probably.",
+    {
+     "list": [
+      "**ऋ** (*ri*) · ऋषि, wise sage 🧘",
+      "**ए** (*e*) · एक, one 1️⃣",
+      "**ऐ** (*ai*) · ऐनक, glasses 👓",
+      "**ओ** (*o*) · ओस, dew 💧",
+      "**औ** (*au*) · औज़ार, tool 🔧"
+     ]
+    }
    ],
    "replies": [
     {
@@ -304,12 +617,30 @@
   },
   "c1c": {
    "say": [
-    "See the line along the top of the letters? Hindi letters hang from it like washing on a line! 👕👖",
-    "The letters are called **देवनागरी** (*Devanagari*). Marathi and Nepali use them too."
+    "These letters are called **स्वर** (*svar*), the vowels. You can sing each one for as long as your breath lasts! 🎶",
+    "**ऋ** (*ri*) is rare. You'll meet it in ऋषि, a wise sage."
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Trace the letters ▶",
+     "to": "c1write"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "hindi1"
+    }
+   ]
+  },
+  "c1write": {
+   "say": [
+    "Now you write it! ✍️ Use your finger, or a mouse. Say the sound while you draw.",
+    {
+     "widget": "hiWrite"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the letter game ▶",
      "to": "c1game"
     },
     {
@@ -320,9 +651,9 @@
   },
   "c1game": {
    "say": [
-    "See the word, say the sound, tap the meaning. 👋",
+    "Look at the letter. What does it say? 👀",
     {
-     "widget": "hiHello"
+     "widget": "hiVowels"
     }
    ],
    "replies": [
@@ -339,23 +670,23 @@
   "c1q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 Somebody on the train gives you a laddu. What do you say?"
+    "Quiz time! 🥣 Which letter starts आम (aam), mango?"
    ],
    "replies": [
     {
-     "label": "धन्यवाद (dhanyavaad)",
-     "to": "c1q1Yes"
+     "label": "उ",
+     "to": "c1q1No"
     },
     {
-     "label": "नहीं (naheen)",
-     "to": "c1q1No"
+     "label": "आ",
+     "to": "c1q1Yes"
     }
    ]
   },
   "c1q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Thank you! And then eat it."
+    "Correct! ✅ आ for आम! 🥭"
    ],
    "replies": [
     {
@@ -371,7 +702,7 @@
   "c1q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! नहीं means no, and the laddu would be sad. धन्यवाद (dhanyavaad) is thank you."
+    "Not quite! उ starts उल्लू, owl. आम starts with आ."
    ],
    "replies": [
     {
@@ -387,23 +718,23 @@
   "c1q2": {
    "who": "pongal",
    "say": [
-    "What does हाँ (haan) mean?"
+    "Which one is the long sound, *eeee*?"
    ],
    "replies": [
     {
-     "label": "No",
-     "to": "c1q2No"
+     "label": "ई",
+     "to": "c1q2Yes"
     },
     {
-     "label": "Yes",
-     "to": "c1q2Yes"
+     "label": "इ",
+     "to": "c1q2No"
     }
    ]
   },
   "c1q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ हाँ, yes, that's it!"
+    "Correct! ✅ The long one has a little hook on top."
    ],
    "replies": [
     {
@@ -419,7 +750,7 @@
   "c1q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! No is नहीं (naheen). हाँ (haan) is yes."
+    "Not quite! इ is the short one. The long one, with a hook on top, is ई."
    ],
    "replies": [
     {
@@ -435,23 +766,23 @@
   "c1q3": {
    "who": "pongal",
    "say": [
-    "Where is the line on Hindi letters?"
+    "What are स्वर (svar)?"
    ],
    "replies": [
     {
-     "label": "Along the top",
-     "to": "c1q3Yes"
+     "label": "Trains",
+     "to": "c1q3No"
     },
     {
-     "label": "Along the bottom",
-     "to": "c1q3No"
+     "label": "Vowels",
+     "to": "c1q3Yes"
     }
    ]
   },
   "c1q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ They hang from it, like washing. *The train slows down. How many stations are left? To be continued…*"
+    "Correct! ✅ And you can sing them! *Poori looked up at the big sign. There were still so many letters left! To be continued…*"
    ],
    "replies": [
     {
@@ -467,7 +798,7 @@
   "c1q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! It runs along the top, and the letters hang from it. *The train slows down. How many stations are left? To be continued…*"
+    "Not quite! Trains are coming soon! स्वर are the vowels. *Poori looked up at the big sign. There were still so many letters left! To be continued…*"
    ],
    "replies": [
     {
@@ -482,9 +813,9 @@
   },
   "hindi2": {
    "say": [
-    "📖 **Chapter 2: One to ten**",
-    "*Ten stations to go, and ten pooris in the lunch box. Not real ones, of course. Those are cousins.*",
-    "Let's count the stations! 🚉"
+    "📖 **Chapter 2: More letters**",
+    "*The big sign had 33 letters on it. They stood in neat rows, like passengers in a queue.*",
+    "Row by row, then. Say them like a song! 🎵"
    ],
    "replies": [
     {
@@ -503,20 +834,30 @@
   },
   "c2a": {
    "say": [
+    "The first rows. Put your hand in front of your mouth: ख and घ blow a puff of air!",
     {
      "list": [
-      "1 · **एक** (*ek*)",
-      "2 · **दो** (*do*, like *doh*)",
-      "3 · **तीन** (*teen*)",
-      "4 · **चार** (*chaar*)",
-      "5 · **पाँच** (*paanch*)"
+      "**क** (*ka*) · कमल, lotus 🪷",
+      "**ख** (*kha*) · खरगोश, rabbit 🐰",
+      "**ग** (*ga*) · गाजर, carrot 🥕",
+      "**घ** (*gha*) · घर, house 🏠",
+      "**ङ** (*nga*)"
      ]
     },
-    "एक, दो, तीन, go! 🏃"
+    "And the next row:",
+    {
+     "list": [
+      "**च** (*cha*) · चम्मच, spoon 🥄",
+      "**छ** (*chha*) · छाता, umbrella ☂️",
+      "**ज** (*ja*) · जूता, shoe 👟",
+      "**झ** (*jha*) · झंडा, flag 🚩",
+      "**ञ** (*nya*)"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "The next letters ▶",
      "to": "c2b"
     },
     {
@@ -527,20 +868,30 @@
   },
   "c2b": {
    "say": [
+    "For ट, curl your tongue back. For त, touch your teeth.",
     {
      "list": [
-      "6 · **छह** (*chhah*)",
-      "7 · **सात** (*saat*)",
-      "8 · **आठ** (*aath*)",
-      "9 · **नौ** (*nau*)",
-      "10 · **दस** (*das*)"
+      "**ट** (*ta*) · टमाटर, tomato 🍅",
+      "**ठ** (*tha*) · ठेला, cart 🛒",
+      "**ड** (*da*) · डिब्बा, box 📦",
+      "**ढ** (*dha*) · ढोल, drum 🥁",
+      "**ण** (*na*) · बाण, arrow 🏹"
      ]
     },
-    "दस stations! We made it to ten without falling asleep. 🎈"
+    "And the next row:",
+    {
+     "list": [
+      "**त** (*ta*) · तितली, butterfly 🦋",
+      "**थ** (*tha*) · थैला, bag 👜",
+      "**द** (*da*) · दरवाज़ा, door 🚪",
+      "**ध** (*dha*) · धागा, thread 🧵",
+      "**न** (*na*) · नाव, boat ⛵"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "Did you know? ▶",
+     "label": "The last letters ▶",
      "to": "c2c"
     },
     {
@@ -551,12 +902,72 @@
   },
   "c2c": {
    "say": [
-    "Hindi has its own way to write the digits: **१ २ ३ ४ ५**. That's 1 2 3 4 5!",
-    "Look at २ and ३. Do they remind you of 2 and 3? The digits most of the world uses today first grew up in India. 🇮🇳"
+    "The प row uses your lips. Watch them in a mirror!",
+    {
+     "list": [
+      "**प** (*pa*) · पतंग, kite 🪁",
+      "**फ** (*pha*) · फूल, flower 🌸",
+      "**ब** (*ba*) · बकरी, goat 🐐",
+      "**भ** (*bha*) · भालू, bear 🐻",
+      "**म** (*ma*) · मछली, fish 🐟"
+     ]
+    },
+    "And the next row:",
+    {
+     "list": [
+      "**य** (*ya*) · गाय, cow 🐄",
+      "**र** (*ra*) · रेल, train 🚂",
+      "**ल** (*la*) · लोमड़ी, fox 🦊",
+      "**व** (*va*) · वन, forest 🌲"
+     ]
+    },
+    "And the next row:",
+    {
+     "list": [
+      "**श** (*sha*) · शेर, lion 🦁",
+      "**ष** (*sha*) · धनुष, bow 🏹",
+      "**स** (*sa*) · सेब, apple 🍎",
+      "**ह** (*ha*) · हाथी, elephant 🐘"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Did you know? ▶",
+     "to": "c2d"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "hindi2"
+    }
+   ]
+  },
+  "c2d": {
+   "say": [
+    "These are **व्यंजन** (*vyanjan*), the consonants. The rows aren't random! They start at the back of your throat and walk forward, all the way to your lips. 👄",
+    "All the letters together are called **वर्णमाला** (*varnamaalaa*): a garland of letters. 🌼"
+   ],
+   "replies": [
+    {
+     "label": "Trace the letters ▶",
+     "to": "c2write"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "hindi2"
+    }
+   ]
+  },
+  "c2write": {
+   "say": [
+    "Pick up your pencil finger again! ✍️ Skip ahead whenever you like.",
+    {
+     "widget": "hiWrite2"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the letter game ▶",
      "to": "c2game"
     },
     {
@@ -567,9 +978,9 @@
   },
   "c2game": {
    "say": [
-    "Which number is it? 🔢",
+    "Letter detectives, ready? 🕵️",
     {
-     "widget": "hiNumbers"
+     "widget": "hiConsonants"
     }
    ],
    "replies": [
@@ -586,23 +997,23 @@
   "c2q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 What is तीन (teen)?"
+    "Quiz time! 🥣 Which letter starts कमल (kamal), lotus?"
    ],
    "replies": [
     {
-     "label": "10",
-     "to": "c2q1No"
+     "label": "क",
+     "to": "c2q1Yes"
     },
     {
-     "label": "3",
-     "to": "c2q1Yes"
+     "label": "म",
+     "to": "c2q1No"
     }
    ]
   },
   "c2q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ एक, दो, तीन!"
+    "Correct! ✅ क for कमल. 🪷"
    ],
    "replies": [
     {
@@ -618,7 +1029,7 @@
   "c2q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! Ten is दस (das). तीन (teen) is 3, even if it sounds like a teenager."
+    "Not quite! म starts मछली, fish. कमल starts with क."
    ],
    "replies": [
     {
@@ -634,23 +1045,23 @@
   "c2q2": {
    "who": "pongal",
    "say": [
-    "What comes after चार (chaar), four?"
+    "What sound does ब make?"
    ],
    "replies": [
     {
-     "label": "पाँच (paanch)",
-     "to": "c2q2Yes"
+     "label": "ga",
+     "to": "c2q2No"
     },
     {
-     "label": "सात (saat)",
-     "to": "c2q2No"
+     "label": "ba",
+     "to": "c2q2Yes"
     }
    ]
   },
   "c2q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Five, पाँच!"
+    "Correct! ✅ As in बकरी (bakree), goat. 🐐"
    ],
    "replies": [
     {
@@ -666,7 +1077,7 @@
   "c2q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! सात is seven. After four comes पाँच (paanch), five."
+    "Not quite! That's ग. ब is ba, as in बकरी (bakree), goat."
    ],
    "replies": [
     {
@@ -682,23 +1093,23 @@
   "c2q3": {
    "who": "pongal",
    "say": [
-    "What number is २?"
+    "What does वर्णमाला mean?"
    ],
    "replies": [
     {
-     "label": "5",
-     "to": "c2q3No"
+     "label": "A garland of letters",
+     "to": "c2q3Yes"
     },
     {
-     "label": "2",
-     "to": "c2q3Yes"
+     "label": "A train ticket",
+     "to": "c2q3No"
     }
    ]
   },
   "c2q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ It even looks a bit like our 2. *The train stops. Something big and grey is standing on the platform. To be continued…*"
+    "Correct! ✅ Every letter is a flower. *Then the letters on the sign began to put on little hats and tails. To be continued…*"
    ],
    "replies": [
     {
@@ -714,7 +1125,7 @@
   "c2q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! २ is 2, and it even looks a bit like it. *The train stops. Something big and grey is on the platform. To be continued…*"
+    "Not quite! Poori has the ticket. वर्णमाला is a garland of letters. *Then the letters on the sign began to put on little hats and tails. To be continued…*"
    ],
    "replies": [
     {
@@ -729,9 +1140,9 @@
   },
   "hindi3": {
    "say": [
-    "📖 **Chapter 3: Animal friends**",
-    "*On the platform stood an elephant with a suitcase. Behind it was a whole line of animals.*",
-    "It's an animal holiday! Let's say hello. 🧳"
+    "📖 **Chapter 3: Letters join hands**",
+    "*Some letters wore hats. Some had tails. Poori laughed so hard that the ticket man came to look.*",
+    "The hats and tails are the vowels! Now we can read. 🎩"
    ],
    "replies": [
     {
@@ -750,12 +1161,20 @@
   },
   "c3a": {
    "say": [
-    "**हाथी** (*haathee*) is the elephant. 🐘 It comes from **हाथ** (*haath*), hand, because the trunk works like a hand!",
-    "**कुत्ता** (*kuttaa*) is the dog 🐶 and **बिल्ली** (*billee*) is the cat. 🐱"
+    "A vowel's hat or tail is called a **मात्रा** (*maatraa*). Here is **क** (*ka*) trying them on:",
+    {
+     "list": [
+      "**का** (*kaa*)",
+      "**कि** (*ki*)",
+      "**की** (*kee*)",
+      "**कु** (*ku*)",
+      "**कू** (*koo*)"
+     ]
+    }
    ],
    "replies": [
     {
-     "label": "More words ▶",
+     "label": "More signs ▶",
      "to": "c3b"
     },
     {
@@ -766,12 +1185,21 @@
   },
   "c3b": {
    "say": [
-    "**गाय** (*gaay*) is the cow 🐄, **मोर** (*mor*) is the peacock 🦚, and **मछली** (*machhlee*) is the fish. 🐟",
-    "The fish has its own little bucket. Very sensible."
+    "And the rest of the hats:",
+    {
+     "list": [
+      "**कृ** (*kri*)",
+      "**के** (*ke*)",
+      "**कै** (*kai*)",
+      "**को** (*ko*)",
+      "**कौ** (*kau*)"
+     ]
+    },
+    "Look at कि again: the sign stands *before* the letter, but you say it *after*. Sneaky!"
    ],
    "replies": [
     {
-     "label": "Did you know? ▶",
+     "label": "Read real words ▶",
      "to": "c3c"
     },
     {
@@ -782,12 +1210,20 @@
   },
   "c3c": {
    "say": [
-    "Some English words came from Hindi. *Shampoo* comes from **चाँपो** (*chaanpo*), press or massage. *Bungalow* comes from **बंगला** (*banglaa*). 🏡",
-    "So you already knew some Hindi before you got on this train!"
+    "You can read real words now! Try these:",
+    {
+     "list": [
+      "**पानी** (*paanee*) · water 💧",
+      "**चाबी** (*chaabee*) · key 🔑",
+      "**तोता** (*totaa*) · parrot 🦜",
+      "**मामा** (*maamaa*) · mother's brother 👨"
+     ]
+    },
+    "I read the sign! It says पानी. I was thirsty all along. 🎈"
    ],
    "replies": [
     {
-     "label": "Play the word game ▶",
+     "label": "Play the sound game ▶",
      "to": "c3game"
     },
     {
@@ -798,9 +1234,9 @@
   },
   "c3game": {
    "say": [
-    "Who is it? 🐾",
+    "Read the sound, then find the letter. 👂",
     {
-     "widget": "hiAnimals"
+     "widget": "hiJoins"
     }
    ],
    "replies": [
@@ -817,23 +1253,23 @@
   "c3q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 Whose name comes from the word for hand?"
+    "Quiz time! 🥣 क plus आ makes…"
    ],
    "replies": [
     {
-     "label": "हाथी (haathee)",
-     "to": "c3q1Yes"
+     "label": "की (kee)",
+     "to": "c3q1No"
     },
     {
-     "label": "मछली (machhlee)",
-     "to": "c3q1No"
+     "label": "का (kaa)",
+     "to": "c3q1Yes"
     }
    ]
   },
   "c3q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The elephant, with its handy trunk."
+    "Correct! ✅ The long *aa* is a straight tail."
    ],
    "replies": [
     {
@@ -849,7 +1285,7 @@
   "c3q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! मछली is the fish, and it has no hands at all. It's हाथी (haathee), the elephant."
+    "Not quite! की is क plus ई. With आ you get का (kaa)."
    ],
    "replies": [
     {
@@ -865,23 +1301,23 @@
   "c3q2": {
    "who": "pongal",
    "say": [
-    "What does बिल्ली (billee) mean?"
+    "What does पानी (paanee) mean?"
    ],
    "replies": [
     {
-     "label": "Cow",
-     "to": "c3q2No"
+     "label": "Water",
+     "to": "c3q2Yes"
     },
     {
-     "label": "Cat",
-     "to": "c3q2Yes"
+     "label": "Key",
+     "to": "c3q2No"
     }
    ]
   },
   "c3q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Meow!"
+    "Correct! ✅ Poori drank two glasses."
    ],
    "replies": [
     {
@@ -897,7 +1333,7 @@
   "c3q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! The cow is गाय (gaay). बिल्ली (billee) is the cat."
+    "Not quite! A key is चाबी (chaabee). पानी is water."
    ],
    "replies": [
     {
@@ -913,23 +1349,1462 @@
   "c3q3": {
    "who": "pongal",
    "say": [
-    "How do you say hello to the peacock?"
+    "What is a मात्रा (maatraa)?"
    ],
    "replies": [
     {
-     "label": "नमस्ते, मोर!",
-     "to": "c3q3Yes"
+     "label": "A kind of train",
+     "to": "c3q3No"
     },
     {
-     "label": "धन्यवाद, गाय!",
-     "to": "c3q3No"
+     "label": "A vowel's sign",
+     "to": "c3q3Yes"
     }
    ]
   },
   "c3q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ You speak some Hindi now! 🏅 *More chapters are in the kitchen.*"
+    "Correct! ✅ The hats and tails! *Choo choo! The train to Delhi was here. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "hindi4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c3q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It's the sign a vowel turns into: a hat or a tail. *Choo choo! The train to Delhi was here. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "hindi4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi4": {
+   "say": [
+    "📖 **Chapter 4: First words**",
+    "*Poori is on a train to Delhi. The seat is full of friendly people, and all of them have snacks.*",
+    "Quick, what do I say? 🚂"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c4a"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4a": {
+   "say": [
+    "**नमस्ते** (*namaste*) means hello. Palms together, little bow. 🙏",
+    "And when somebody shares a snack, say **धन्यवाद** (*dhanyavaad*): thank you! 💛",
+    "I've said it eleven times already. 🎈"
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c4b"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4b": {
+   "say": [
+    "**हाँ** (*haan*) is yes, and **नहीं** (*naheen*) is no. The *n* at the end is soft, as if it goes up your nose. 👃",
+    "**माँ** (*maan*) is mother, with that same nosy sound, and **पिता** (*pitaa*) is father."
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c4c"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4c": {
+   "say": [
+    "See the line along the top of the letters? Hindi letters hang from it like washing on a line! 👕👖",
+    "The letters are called **देवनागरी** (*Devanagari*). Marathi and Nepali use them too."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4game": {
+   "say": [
+    "See the word, say the sound, tap the meaning. 👋",
+    {
+     "widget": "hiHello"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Somebody on the train gives you a laddu. What do you say?"
+   ],
+   "replies": [
+    {
+     "label": "धन्यवाद (dhanyavaad)",
+     "to": "c4q1Yes"
+    },
+    {
+     "label": "नहीं (naheen)",
+     "to": "c4q1No"
+    }
+   ]
+  },
+  "c4q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Thank you! And then eat it."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! नहीं means no, and the laddu would be sad. धन्यवाद (dhanyavaad) is thank you."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4q2": {
+   "who": "pongal",
+   "say": [
+    "What does हाँ (haan) mean?"
+   ],
+   "replies": [
+    {
+     "label": "No",
+     "to": "c4q2No"
+    },
+    {
+     "label": "Yes",
+     "to": "c4q2Yes"
+    }
+   ]
+  },
+  "c4q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ हाँ, yes, that's it!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! No is नहीं (naheen). हाँ (haan) is yes."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4q3": {
+   "who": "pongal",
+   "say": [
+    "Where is the line on Hindi letters?"
+   ],
+   "replies": [
+    {
+     "label": "Along the top",
+     "to": "c4q3Yes"
+    },
+    {
+     "label": "Along the bottom",
+     "to": "c4q3No"
+    }
+   ]
+  },
+  "c4q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ They hang from it, like washing. *The train slows down. How many stations are left? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "hindi5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It runs along the top, and the letters hang from it. *The train slows down. How many stations are left? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "hindi5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi5": {
+   "say": [
+    "📖 **Chapter 5: One to ten**",
+    "*Ten stations to go, and ten pooris in the lunch box. Not real ones, of course. Those are cousins.*",
+    "Let's count the stations! 🚉"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c5a"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5a": {
+   "say": [
+    {
+     "list": [
+      "1 · **एक** (*ek*)",
+      "2 · **दो** (*do*, like *doh*)",
+      "3 · **तीन** (*teen*)",
+      "4 · **चार** (*chaar*)",
+      "5 · **पाँच** (*paanch*)"
+     ]
+    },
+    "एक, दो, तीन, go! 🏃"
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c5b"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5b": {
+   "say": [
+    {
+     "list": [
+      "6 · **छह** (*chhah*)",
+      "7 · **सात** (*saat*)",
+      "8 · **आठ** (*aath*)",
+      "9 · **नौ** (*nau*)",
+      "10 · **दस** (*das*)"
+     ]
+    },
+    "दस stations! We made it to ten without falling asleep. 🎈"
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c5c"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5c": {
+   "say": [
+    "Hindi has its own way to write the digits: **१ २ ३ ४ ५**. That's 1 2 3 4 5!",
+    "Look at २ and ३. Do they remind you of 2 and 3? The digits most of the world uses today first grew up in India. 🇮🇳"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5game": {
+   "say": [
+    "Which number is it? 🔢",
+    {
+     "widget": "hiNumbers"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What is तीन (teen)?"
+   ],
+   "replies": [
+    {
+     "label": "10",
+     "to": "c5q1No"
+    },
+    {
+     "label": "3",
+     "to": "c5q1Yes"
+    }
+   ]
+  },
+  "c5q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ एक, दो, तीन!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Ten is दस (das). तीन (teen) is 3, even if it sounds like a teenager."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5q2": {
+   "who": "pongal",
+   "say": [
+    "What comes after चार (chaar), four?"
+   ],
+   "replies": [
+    {
+     "label": "पाँच (paanch)",
+     "to": "c5q2Yes"
+    },
+    {
+     "label": "सात (saat)",
+     "to": "c5q2No"
+    }
+   ]
+  },
+  "c5q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Five, पाँच!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! सात is seven. After four comes पाँच (paanch), five."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5q3": {
+   "who": "pongal",
+   "say": [
+    "What number is २?"
+   ],
+   "replies": [
+    {
+     "label": "5",
+     "to": "c5q3No"
+    },
+    {
+     "label": "2",
+     "to": "c5q3Yes"
+    }
+   ]
+  },
+  "c5q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It even looks a bit like our 2. *The train stops. Something big and grey is standing on the platform. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "hindi6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! २ is 2, and it even looks a bit like it. *The train stops. Something big and grey is on the platform. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "hindi6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi6": {
+   "say": [
+    "📖 **Chapter 6: Animal friends**",
+    "*On the platform stood an elephant with a suitcase. Behind it was a whole line of animals.*",
+    "It's an animal holiday! Let's say hello. 🧳"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c6a"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6a": {
+   "say": [
+    "**हाथी** (*haathee*) is the elephant. 🐘 It comes from **हाथ** (*haath*), hand, because the trunk works like a hand!",
+    "**कुत्ता** (*kuttaa*) is the dog 🐶 and **बिल्ली** (*billee*) is the cat. 🐱"
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c6b"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6b": {
+   "say": [
+    "**गाय** (*gaay*) is the cow 🐄, **मोर** (*mor*) is the peacock 🦚, and **मछली** (*machhlee*) is the fish. 🐟",
+    "The fish has its own little bucket. Very sensible."
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c6c"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6c": {
+   "say": [
+    "Some English words came from Hindi. *Shampoo* comes from **चाँपो** (*chaanpo*), press or massage. *Bungalow* comes from **बंगला** (*banglaa*). 🏡",
+    "So you already knew some Hindi before you got on this train!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6game": {
+   "say": [
+    "Who is it? 🐾",
+    {
+     "widget": "hiAnimals"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Whose name comes from the word for hand?"
+   ],
+   "replies": [
+    {
+     "label": "हाथी (haathee)",
+     "to": "c6q1Yes"
+    },
+    {
+     "label": "मछली (machhlee)",
+     "to": "c6q1No"
+    }
+   ]
+  },
+  "c6q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The elephant, with its handy trunk."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! मछली is the fish, and it has no hands at all. It's हाथी (haathee), the elephant."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6q2": {
+   "who": "pongal",
+   "say": [
+    "What does बिल्ली (billee) mean?"
+   ],
+   "replies": [
+    {
+     "label": "Cow",
+     "to": "c6q2No"
+    },
+    {
+     "label": "Cat",
+     "to": "c6q2Yes"
+    }
+   ]
+  },
+  "c6q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Meow!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The cow is गाय (gaay). बिल्ली (billee) is the cat."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6q3": {
+   "who": "pongal",
+   "say": [
+    "How do you say hello to the peacock?"
+   ],
+   "replies": [
+    {
+     "label": "नमस्ते, मोर!",
+     "to": "c6q3Yes"
+    },
+    {
+     "label": "धन्यवाद, गाय!",
+     "to": "c6q3No"
+    }
+   ]
+  },
+  "c6q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ You speak some Hindi now! 🏅 *Next stop, Delhi! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "hindi7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That was *thank you, cow*. Hello, peacock is नमस्ते, मोर! You speak some Hindi now. 🏅 *Next stop, Delhi! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "hindi7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi7": {
+   "say": [
+    "📖 **Chapter 7: My family**",
+    "*The train rolled into Delhi. On the platform stood a very big family with a very small sign: WELCOME POORI.*",
+    "So many people! Who is who? 🥹"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c7a"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7a": {
+   "say": [
+    "They all hugged me at once. I went flat.",
+    {
+     "list": [
+      "**दादा** (*daadaa*) · grandfather 👴",
+      "**दादी** (*daadee*) · grandmother 👵",
+      "**भैया** (*bhaiyaa*) · big brother 👦"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c7b"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7b": {
+   "say": [
+    "And there are more behind them:",
+    {
+     "list": [
+      "**दीदी** (*deedee*) · big sister 👧",
+      "**बच्चा** (*bachchaa*) · baby 👶",
+      "**दोस्त** (*dost*) · friend 🤝"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c7c"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7c": {
+   "say": [
+    "Hindi has special names for each side of the family. **दादा** and **दादी** are your father's parents. Your mother's parents are **नाना** (*naanaa*) and **नानी** (*naanee*).",
+    "So when somebody says नानी, you know exactly which grandma has the sweets. 🍬"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7game": {
+   "say": [
+    "Who is it? 👨‍👩‍👧",
+    {
+     "widget": "hiFamily"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Who is दादी (daadee)?"
+   ],
+   "replies": [
+    {
+     "label": "Little brother",
+     "to": "c7q1No"
+    },
+    {
+     "label": "Father's mother",
+     "to": "c7q1Yes"
+    }
+   ]
+  },
+  "c7q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And नानी is your mother's mother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! दादी is your father's mother, one of your grandmothers."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7q2": {
+   "who": "pongal",
+   "say": [
+    "Your big brother is your…"
+   ],
+   "replies": [
+    {
+     "label": "भैया (bhaiyaa)",
+     "to": "c7q2Yes"
+    },
+    {
+     "label": "दीदी (deedee)",
+     "to": "c7q2No"
+    }
+   ]
+  },
+  "c7q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ भैया, big brother."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! दीदी is a big sister. A big brother is भैया (bhaiyaa)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7q3": {
+   "who": "pongal",
+   "say": [
+    "What does दोस्त (dost) mean?"
+   ],
+   "replies": [
+    {
+     "label": "Baby",
+     "to": "c7q3No"
+    },
+    {
+     "label": "Friend",
+     "to": "c7q3Yes"
+    }
+   ]
+  },
+  "c7q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A friend! 🤝 *Suddenly, a cloud of pink powder flew over the wall. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "hindi8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! A baby is बच्चा (bachchaa). दोस्त is a friend. *Suddenly, a cloud of pink powder flew over the wall. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "hindi8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi8": {
+   "say": [
+    "📖 **Chapter 8: Colours**",
+    "*It was Holi, the festival of colours! Poori had arrived golden. That didn't last long.*",
+    "What colour am I now? 🎨"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c8a"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8a": {
+   "say": [
+    "The first three handfuls:",
+    {
+     "list": [
+      "**लाल** (*laal*) · red 🔴",
+      "**पीला** (*peelaa*) · yellow 🟡",
+      "**हरा** (*haraa*) · green 🟢"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More words ▶",
+     "to": "c8b"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8b": {
+   "say": [
+    "And three more:",
+    {
+     "list": [
+      "**नीला** (*neelaa*) · blue 🔵",
+      "**सफ़ेद** (*safed*) · white ⚪",
+      "**काला** (*kaalaa*) · black ⚫"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c8c"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8c": {
+   "say": [
+    "Some colour words change a little to match the thing. A blue box is **नीला** (*neelaa*), but a blue car is **नीली** (*neelee*).",
+    "**लाल** is easy. It's लाल for everybody! ❤️"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8game": {
+   "say": [
+    "Which colour is it? 🌈",
+    {
+     "widget": "hiColours"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What colour is a tomato?"
+   ],
+   "replies": [
+    {
+     "label": "लाल (laal)",
+     "to": "c8q1Yes"
+    },
+    {
+     "label": "हरा (haraa)",
+     "to": "c8q1No"
+    }
+   ]
+  },
+  "c8q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Red! 🍅"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! हरा is green. A ripe tomato is लाल (laal)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8q2": {
+   "who": "pongal",
+   "say": [
+    "What colour is पीला (peelaa)?"
+   ],
+   "replies": [
+    {
+     "label": "Black",
+     "to": "c8q2No"
+    },
+    {
+     "label": "Yellow",
+     "to": "c8q2Yes"
+    }
+   ]
+  },
+  "c8q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Yellow, like a banana. 🍌"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Black is काला (kaalaa). पीला is yellow."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8q3": {
+   "who": "pongal",
+   "say": [
+    "What is Holi?"
+   ],
+   "replies": [
+    {
+     "label": "A festival of colours",
+     "to": "c8q3Yes"
+    },
+    {
+     "label": "A kind of train",
+     "to": "c8q3No"
+    }
+   ]
+  },
+  "c8q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And Poori is still pink. *Dadi wiped Poori's face and said, \"Now tell me everything!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "hindi9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It's the festival of colours. Poori is still pink. *Dadi wiped Poori's face and said, \"Now tell me everything!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "hindi9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi9": {
+   "say": [
+    "📖 **Chapter 9: Little sentences**",
+    "*Everybody sat on the roof, all pink and green. Poori took a deep breath, and tried a whole sentence.*",
+    "If I can do it, you can too! 🎈"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c9a"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9a": {
+   "say": [
+    "Point at things and ask!",
+    {
+     "list": [
+      "**यह क्या है?** (*yah kyaa hai?*) · what is this? ❓",
+      "**यह बिल्ली है** (*yah billee hai*) · this is a cat 🐱",
+      "**मेरा नाम मीना है** (*meraa naam meenaa hai*) · my name is Meena 🙋"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More sentences ▶",
+     "to": "c9b"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9b": {
+   "say": [
+    "And three more to use every day:",
+    {
+     "list": [
+      "**तुम कैसे हो?** (*tum kaise ho?*) · how are you? 🙂",
+      "**मुझे पानी चाहिए** (*mujhe paanee chaahie*) · I want water 💧",
+      "**आओ, खेलें** (*aao, khelen*) · come, let's play ⚽"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c9c"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9c": {
+   "say": [
+    "In Hindi, the little word **है** (*hai*), *is*, waits at the end. **यह बिल्ली है** says *this cat is*! Now swap the middle: यह **हाथी** है, यह **मोर** है.",
+    "And **चाहिए** (*chaahie*) is for things you want: मुझे आम चाहिए, I want a mango! 🥭"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9game": {
+   "say": [
+    "Read the whole sentence. What does it say? 💬",
+    {
+     "widget": "hiTalk"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 You see something strange. What do you ask?"
+   ],
+   "replies": [
+    {
+     "label": "आओ, खेलें",
+     "to": "c9q1No"
+    },
+    {
+     "label": "यह क्या है?",
+     "to": "c9q1Yes"
+    }
+   ]
+  },
+  "c9q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *What is this?* The best question there is."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That means *come, let's play*. To ask what it is, say यह क्या है?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9q2": {
+   "who": "pongal",
+   "say": [
+    "How do you say *this is an elephant*?"
+   ],
+   "replies": [
+    {
+     "label": "यह हाथी है",
+     "to": "c9q2Yes"
+    },
+    {
+     "label": "यह बिल्ली है",
+     "to": "c9q2No"
+    }
+   ]
+  },
+  "c9q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ This elephant is. Easy!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! बिल्ली is the cat. This is an elephant: यह हाथी है."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9q3": {
+   "who": "pongal",
+   "say": [
+    "Where does है (hai) go?"
+   ],
+   "replies": [
+    {
+     "label": "At the start",
+     "to": "c9q3No"
+    },
+    {
+     "label": "At the end",
+     "to": "c9q3Yes"
+    }
+   ]
+  },
+  "c9q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It waits for everybody else first. 🎓 You finished Poori's school! Say one Hindi sentence to somebody today."
    ],
    "replies": [
     {
@@ -942,10 +2817,10 @@
     }
    ]
   },
-  "c3q3No": {
+  "c9q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! That was *thank you, cow*. Hello, peacock is नमस्ते, मोर! You speak some Hindi now. 🏅 *More chapters are in the kitchen.*"
+    "Not quite! It waits politely at the end: यह बिल्ली है. 🎓 You finished Poori's school! Say one Hindi sentence to somebody today."
    ],
    "replies": [
     {

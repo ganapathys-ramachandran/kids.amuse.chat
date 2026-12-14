@@ -9,6 +9,7 @@ Lesson 1 is the AI chat (site/ai/index.html). Groups:
   the public visit total (plus the Ko-fi link).
 """
 
+import posixpath
 import re
 import unittest
 from html.parser import HTMLParser
@@ -90,9 +91,14 @@ def parse_page(rel=CHAT):
 
 
 def local_target(page_rel, href):
-    """The file a relative link from page_rel points at (a folder means its index.html)."""
-    target = (SITE / page_rel).parent / href.split("#")[0]
-    return target / "index.html" if href.endswith("/") or target.is_dir() else target
+    """The file a relative link opens. Links that leave this part go to another section (../games/ -> games/site/)."""
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(page_rel), href.split("#")[0].split("?")[0]))
+    if target == ".." or target.startswith("../"):
+        section, _, rest = target[3:].partition("/")
+        path = REPO / (section + "/site" if section else "home") / rest
+    else:
+        path = SITE / target
+    return path / "index.html" if path.is_dir() else path
 
 
 def pages():
@@ -277,7 +283,7 @@ class QuizLessonPageTests(unittest.TestCase):
     def test_scripts_load_in_dependency_order(self):
         data = {"maths": [], "science": ["science-things", "science-steps"]}
         for lesson in ("maths", "science", "tamil", "hindi", "sanskrit"):
-            words = data.get(lesson, ["language-words"])
+            words = data.get(lesson, ["language-letters", "language-words"])
             order = [s.get("src") for s in parse_page(f"{lesson}/index.html").scripts]
             self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
                              + [f"../js/engine/{e}.js" for e in ("lesson", "counter", "story", "chat")], lesson)
@@ -376,7 +382,9 @@ class PrivacyTests(unittest.TestCase):
                         found.add(v)
                     else:
                         self.assertTrue(local_target(rel, v).is_file(), f"{rel}: missing local file {v}")
-        for src in self.js.values():
+        for name, src in self.js.items():
+            if name == "quiz-games.js":  # the fixed XML name for drawing SVG; never requested
+                src = src.replace('"http://www.w3.org/2000/svg"', "")
             found |= set(re.findall(r"""https?://[^\s"'<>)`]+""", src))
         self.assertTrue(found <= ALLOWED_EXTERNAL, f"unexpected URLs: {found - ALLOWED_EXTERNAL}")
 

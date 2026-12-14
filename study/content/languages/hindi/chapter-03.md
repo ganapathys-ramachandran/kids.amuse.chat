@@ -1,19 +1,19 @@
 ---
 chapter: 3
-title: Animal friends
+title: Letters join hands
 hub: hindi3
 ends: c3q3Yes | c3q3No
 solved: c3game
-words: हाथी | बिल्ली | मोर
+words: का | कि | मात्रा
 ---
 
 ## hindi3
 
-📖 **Chapter 3: Animal friends**
+📖 **Chapter 3: Letters join hands**
 
-*On the platform stood an elephant with a suitcase. Behind it was a whole line of animals.*
+*Some letters wore hats. Some had tails. Poori laughed so hard that the ticket man came to look.*
 
-It's an animal holiday! Let's say hello. 🧳
+The hats and tails are the vowels! Now we can read. 🎩
 
 → [Let's go ▶](#c3a)
 → [Chapter 3 quiz](#c3q1)
@@ -21,99 +21,114 @@ It's an animal holiday! Let's say hello. 🧳
 
 ## c3a
 
-**हाथी** (*haathee*) is the elephant. 🐘 It comes from **हाथ** (*haath*), hand, because the trunk works like a hand!
+A vowel's hat or tail is called a **मात्रा** (*maatraa*). Here is **क** (*ka*) trying them on:
 
-**कुत्ता** (*kuttaa*) is the dog 🐶 and **बिल्ली** (*billee*) is the cat. 🐱
+- **का** (*kaa*)
+- **कि** (*ki*)
+- **की** (*kee*)
+- **कु** (*ku*)
+- **कू** (*koo*)
 
-→ [More words ▶](#c3b)
+→ [More signs ▶](#c3b)
 → [Chapter 3 start](#hindi3)
 
 ## c3b
 
-**गाय** (*gaay*) is the cow 🐄, **मोर** (*mor*) is the peacock 🦚, and **मछली** (*machhlee*) is the fish. 🐟
+And the rest of the hats:
 
-The fish has its own little bucket. Very sensible.
+- **कृ** (*kri*)
+- **के** (*ke*)
+- **कै** (*kai*)
+- **को** (*ko*)
+- **कौ** (*kau*)
 
-→ [Did you know? ▶](#c3c)
+Look at कि again: the sign stands *before* the letter, but you say it *after*. Sneaky!
+
+→ [Read real words ▶](#c3c)
 → [Chapter 3 start](#hindi3)
 
 ## c3c
 
-Some English words came from Hindi. *Shampoo* comes from **चाँपो** (*chaanpo*), press or massage. *Bungalow* comes from **बंगला** (*banglaa*). 🏡
+You can read real words now! Try these:
 
-So you already knew some Hindi before you got on this train!
+- **पानी** (*paanee*) · water 💧
+- **चाबी** (*chaabee*) · key 🔑
+- **तोता** (*totaa*) · parrot 🦜
+- **मामा** (*maamaa*) · mother's brother 👨
 
-→ [Play the word game ▶](#c3game)
+I read the sign! It says पानी. I was thirsty all along. 🎈
+
+→ [Play the sound game ▶](#c3game)
 → [Chapter 3 start](#hindi3)
 
 ## c3game
 
-Who is it? 🐾
+Read the sound, then find the letter. 👂
 
-{{widget hiAnimals}}
+{{widget hiJoins}}
 
 → [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#hindi3)
 
 ## c3q1 @pongal
 
-Quiz time! 🥣 Whose name comes from the word for hand?
+Quiz time! 🥣 क plus आ makes…
 
-→ [हाथी (haathee)](#c3q1Yes)
-→ [मछली (machhlee)](#c3q1No)
+→ [की (kee)](#c3q1No)
+→ [का (kaa)](#c3q1Yes)
 
 ## c3q1Yes @pongal
 
-Correct! ✅ The elephant, with its handy trunk.
+Correct! ✅ The long *aa* is a straight tail.
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#hindi3)
 
 ## c3q1No @pongal
 
-Not quite! मछली is the fish, and it has no hands at all. It's हाथी (haathee), the elephant.
+Not quite! की is क plus ई. With आ you get का (kaa).
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#hindi3)
 
 ## c3q2 @pongal
 
-What does बिल्ली (billee) mean?
+What does पानी (paanee) mean?
 
-→ [Cow](#c3q2No)
-→ [Cat](#c3q2Yes)
+→ [Water](#c3q2Yes)
+→ [Key](#c3q2No)
 
 ## c3q2Yes @pongal
 
-Correct! ✅ Meow!
+Correct! ✅ Poori drank two glasses.
 
 → [Next question ▶](#c3q3)
 → [Chapter 3 start](#hindi3)
 
 ## c3q2No @pongal
 
-Not quite! The cow is गाय (gaay). बिल्ली (billee) is the cat.
+Not quite! A key is चाबी (chaabee). पानी is water.
 
 → [Next question ▶](#c3q3)
 → [Chapter 3 start](#hindi3)
 
 ## c3q3 @pongal
 
-How do you say hello to the peacock?
+What is a मात्रा (maatraa)?
 
-→ [नमस्ते, मोर!](#c3q3Yes)
-→ [धन्यवाद, गाय!](#c3q3No)
+→ [A kind of train](#c3q3No)
+→ [A vowel's sign](#c3q3Yes)
 
 ## c3q3Yes @pongal
 
-Correct! ✅ You speak some Hindi now! 🏅 *More chapters are in the kitchen.*
+Correct! ✅ The hats and tails! *Choo choo! The train to Delhi was here. To be continued…*
 
+→ [Chapter 4 ▶](#hindi4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c3q3No @pongal
 
-Not quite! That was *thank you, cow*. Hello, peacock is नमस्ते, मोर! You speak some Hindi now. 🏅 *More chapters are in the kitchen.*
+Not quite! It's the sign a vowel turns into: a hat or a tail. *Choo choo! The train to Delhi was here. To be continued…*
 
+→ [Chapter 4 ▶](#hindi4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

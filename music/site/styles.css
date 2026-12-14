@@ -337,3 +337,16 @@ button { font: inherit; color: inherit; }
    little more room everywhere, and a bit more in buttons. */
 body { word-spacing: 0.06em; }
 .btn { word-spacing: 0.14em; }
+
+/* The sections bar: the same in every part (tests/test_home.py checks) */
+.sections { display: flex; gap: 0.25rem; padding-top: 0; padding-bottom: 0.4rem; }
+.sections a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 10px; font-size: 0.75rem; font-weight: 700; line-height: 1.2; color: var(--fg); text-decoration: none;
+}
+.sections a span { font-size: 1.15rem; }
+.sections a:hover { background: var(--card); }
+.sections a[aria-current] { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
+.sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+/* end of the sections bar */
+a.brand { color: var(--fg); text-decoration: none; }

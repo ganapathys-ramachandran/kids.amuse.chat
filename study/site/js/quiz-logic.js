@@ -1,6 +1,7 @@
 // Pure logic for the picture quizzes in Maths, Science and the language lessons: makes the rounds of a
 // game. No DOM, no storage. A round is { ask, options, answer, why } plus something to look at: `tray`
 // [rows, columns], `pie` [coloured, slices], `trail` [numbers], or `word` { text, lang, sound }, `emoji`.
+// `optionLang` is the language of the buttons when it isn't English.
 (function (root) {
   "use strict";
 
@@ -76,11 +77,35 @@
     const own = rows.filter((r) => r.lang === lang && r.set === set);
     const label = (r) => `${r.emoji} ${r.meaning}`;
     return shuffle(own, rand).slice(0, n).map((r) =>
-      withOptions({ ask: "What does this word mean?", word: { text: r.word, lang: r.lang, sound: r.sound }, why: `${r.word} (${r.sound}) = ${r.meaning}` },
+      withOptions({ ask: `What does this ${set === "talk" ? "sentence" : "word"} mean?`, word: { text: r.word, lang: r.lang, sound: r.sound }, why: `${r.word} (${r.sound}) = ${r.meaning}` },
         label(r), own.map(label), rand));
   }
 
-  const api = { shuffle, trays, slices, trails, groups, words, FRACTIONS };
+  /* Letters. Rows: { lang, set, letter, sound, word, wordsound, emoji, meaning }; word "-" means none. Two kinds
+     of round, turn about: which sound does it make, and which word has this letter in it? */
+  function letters(rows, lang, set, rand, n = 6) {
+    const own = rows.filter((r) => r.lang === lang && r.set === set);
+    const label = (r) => `${r.emoji} ${r.word}`;
+    return shuffle(own, rand).slice(0, n).map((r, i) => {
+      if (i % 2 === 0 || r.word === "-") {
+        return withOptions({ ask: "What sound does this letter make?", word: { text: r.letter, lang }, why: `${r.letter} = ${r.sound}` },
+          r.sound, own.map((o) => o.sound), rand);
+      }
+      const others = own.filter((o) => o.word !== "-" && !o.word.includes(r.letter));
+      return withOptions({ ask: "Which word has this letter in it?", word: { text: r.letter, lang, sound: r.sound }, optionLang: lang, why: `${r.word} (${r.wordsound}) = ${r.meaning}` },
+        label(r), others.map(label), rand);
+    });
+  }
+
+  /* A letter with a vowel sign: read the sound, find the letter. */
+  function joins(rows, lang, rand, n = 6) {
+    const own = rows.filter((r) => r.lang === lang && r.set === "joins");
+    return shuffle(own, rand).slice(0, n).map((r) =>
+      withOptions({ ask: "Which one makes this sound?", word: { text: r.sound, lang: "en" }, optionLang: lang, why: `${r.letter} = ${r.sound}` },
+        r.letter, own.map((o) => o.letter), rand));
+  }
+
+  const api = { shuffle, trays, slices, trails, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

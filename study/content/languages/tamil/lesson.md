@@ -3,20 +3,20 @@ lesson: tamil
 start: start
 narrator: pongal
 count: /study/tamil
-widgets: taHello | taNumbers | taAnimals
+widgets: taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk
 order: 1
 page: tamil
 pageTitle: Lesson 5: Tamil
-description: Learn your first Tamil words on Amuse: hello and thank you, one to ten, and animal friends, with letters, sounds and tap-only games. Free for kids, no sign-up.
+description: A little Tamil school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
 face: pongal
 subtitle: Lesson 5 · Tamil with Pongal
 subtitleShort: Tamil
 heading: Amuse: learn Tamil with Pongal
 chatWith: Pongal
-games: data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
 cardName: Tamil
-card: Say **வணக்கம்** (vanakkam)! Your first Tamil words with Pongal: hello and thank you, one to ten, and animal friends. See the letters, read the sound, play the word games.
-cardGo: Start the story →
+card: A little **Tamil school**, from the very first letter. Trace the letters with your finger, read your first words, count to ten, and say whole sentences with Pongal. **வணக்கம்** (vanakkam)!
+cardGo: Start school →
 ---
 
 # Tamil
@@ -50,13 +50,43 @@ Say each word out loud. Loudly is fine. The neighbours will learn it too.
 
 ## menu
 
-Pick a chapter! 📚 There are 3 so far, and more are in the kitchen.
+Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 
-→ [Chapter 1 · First words](#tamil1)
-→ [Chapter 2 · One to ten](#tamil2)
-→ [Chapter 3 · Animal friends](#tamil3)
+→ [Class 1 · Letters](#menuA)
+→ [Class 2 · Words](#menuB)
+→ [Class 3 · Talking](#menuC)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## menuA
+
+**Class 1: Letters.** See them, trace them, read them. ✍️
+
+→ [Chapter 1 · First letters](#tamil1)
+→ [Chapter 2 · More letters](#tamil2)
+→ [Chapter 3 · Join hands](#tamil3)
+→ [Class 2 · Words](#menuB)
+→ [All classes](#menu)
+
+## menuB
+
+**Class 2: Words.** Hello, numbers and animals. 🐘
+
+→ [Chapter 4 · First words](#tamil4)
+→ [Chapter 5 · One to ten](#tamil5)
+→ [Chapter 6 · Animals](#tamil6)
+→ [Class 3 · Talking](#menuC)
+→ [All classes](#menu)
+
+## menuC
+
+**Class 3: Talking.** Family, colours and whole sentences. 💬
+
+→ [Chapter 7 · My family](#tamil7)
+→ [Chapter 8 · Colours](#tamil8)
+→ [Chapter 9 · Sentences](#tamil9)
+→ [Class 1 · Letters](#menuA)
+→ [All classes](#menu)
 
 ## friends
 
@@ -77,7 +107,9 @@ Guess what? Our names are from South Indian kitchens! 🍽️
 
 Hello, grown-up! 👋 This is **Tamil**, part of **Amuse**, a small hobby project for kids.
 
-It teaches a few everyday words, shown in their own script with a simple sound guide. There is no audio, so please say the words aloud together. If you speak it better than we do, corrections are very welcome on GitHub.
+It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.
+
+If you speak it better than we do, corrections are very welcome on GitHub.
 
 It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
 

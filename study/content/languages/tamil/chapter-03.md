@@ -1,19 +1,19 @@
 ---
 chapter: 3
-title: Animal friends
+title: Letters join hands
 hub: tamil3
 ends: c3q3Yes | c3q3No
 solved: c3game
-words: நாய் | யானை | மயில்
+words: கா | கி | பூ
 ---
 
 ## tamil3
 
-📖 **Chapter 3: Animal friends**
+📖 **Chapter 3: Letters join hands**
 
-*The garden is full of visitors. Not all of them have two legs.*
+*One letter held out a hand. Another letter took it. Together they made a brand new sound!*
 
-Let's greet them by name! 🐾
+This is the magic part: now we can read. ✨
 
 → [Let's go ▶](#c3a)
 → [Chapter 3 quiz](#c3q1)
@@ -21,99 +21,115 @@ Let's greet them by name! 🐾
 
 ## c3a
 
-**நாய்** (*naay*) is the dog. 🐶 **பூனை** (*poonai*) is the cat. 🐱 And **பசு** (*pasu*) is the cow. 🐄
+**க** (*ka*) meets the vowels. Watch what it wears! க plus ஆ is கா.
 
-@poori: The பூனை is looking at me. Why is the பூனை looking at me? 🎈
+- **கா** (*kaa*)
+- **கி** (*ki*)
+- **கீ** (*kee*)
+- **கு** (*ku*)
+- **கூ** (*koo*)
 
-→ [More words ▶](#c3b)
+→ [More signs ▶](#c3b)
 → [Chapter 3 start](#tamil3)
 
 ## c3b
 
-**யானை** (*yaanai*) is the elephant. 🐘 **மயில்** (*mayil*) is the peacock. 🦚 **மீன்** (*meen*) is the fish. 🐟
+Look where the sign goes: in front, or on both sides like a hug! 🤗
 
-Now you can say hello to all of them: வணக்கம், யானை!
+- **கெ** (*ke*)
+- **கே** (*kae*)
+- **கை** (*kai*)
+- **கொ** (*ko*)
+- **கோ** (*koh*)
+- **கௌ** (*kau*)
 
-→ [Did you know? ▶](#c3c)
+And a dot on top takes the *a* away: **க்** is just *k*.
+
+→ [Read real words ▶](#c3c)
 → [Chapter 3 start](#tamil3)
 
 ## c3c
 
-The English word *peacock* has nothing to do with மயில். But some English words did come from Tamil!
+You can read real words now! Try these:
 
-*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶
+- **பூ** (*poo*) · flower 🌸
+- **தீ** (*thee*) · fire 🔥
+- **கை** (*kai*) · hand ✋
+- **மாமா** (*maamaa*) · uncle 👨
 
-→ [Play the word game ▶](#c3game)
+Want to build more? Ride the தமிழ் letter train in Games. 🚂
+
+→ [Play the sound game ▶](#c3game)
 → [Chapter 3 start](#tamil3)
 
 ## c3game
 
-Who is it? 🐾
+Read the sound, then find the letter. 👂
 
-{{widget taAnimals}}
+{{widget taJoins}}
 
 → [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#tamil3)
 
 ## c3q1 @pongal
 
-Quiz time! 🥣 Who has a long trunk?
+Quiz time! 🥣 க plus ஆ makes…
 
-→ [யானை (yaanai)](#c3q1Yes)
-→ [மீன் (meen)](#c3q1No)
+→ [கி (ki)](#c3q1No)
+→ [கா (kaa)](#c3q1Yes)
 
 ## c3q1Yes @pongal
 
-Correct! ✅ The யானை, our elephant.
+Correct! ✅ The long *aa* stands behind it.
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#tamil3)
 
 ## c3q1No @pongal
 
-Not quite! மீன் is a fish. The elephant is யானை (yaanai).
+Not quite! கி is க plus இ. With ஆ you get கா (kaa).
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#tamil3)
 
 ## c3q2 @pongal
 
-What does மயில் (mayil) mean?
+What does பூ (poo) mean?
 
-→ [Dog](#c3q2No)
-→ [Peacock](#c3q2Yes)
+→ [Flower](#c3q2Yes)
+→ [Fire](#c3q2No)
 
 ## c3q2Yes @pongal
 
-Correct! ✅ It dances when the rain clouds come. 🦚
+Correct! ✅ பூ, a flower. 🌸
 
 → [Next question ▶](#c3q3)
 → [Chapter 3 start](#tamil3)
 
 ## c3q2No @pongal
 
-Not quite! The dog is நாய் (naay). மயில் (mayil) is the peacock.
+Not quite! Fire is தீ (thee). பூ is a flower. 🌸
 
 → [Next question ▶](#c3q3)
 → [Chapter 3 start](#tamil3)
 
 ## c3q3 @pongal
 
-How do you say hello to the cat?
+What does the dot do in க்?
 
-→ [வணக்கம், பூனை!](#c3q3Yes)
-→ [நன்றி, நாய்!](#c3q3No)
+→ [Makes it louder](#c3q3No)
+→ [Takes the a away](#c3q3Yes)
 
 ## c3q3Yes @pongal
 
-Correct! ✅ You speak some Tamil now! 🏅 For the letters, try the தமிழ் train in Games. *More chapters are in the kitchen.*
+Correct! ✅ No *a* left: just *k*. *Knock, knock! Somebody was at the school gate. To be continued…*
 
+→ [Chapter 4 ▶](#tamil4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c3q3No @pongal
 
-Not quite! That was *thank you, dog*. Hello, cat is வணக்கம், பூனை! 🏅 For the letters, try the தமிழ் train in Games. *More chapters are in the kitchen.*
+Not quite! It takes the *a* away, so only *k* is left. *Knock, knock! Somebody was at the school gate. To be continued…*
 
+→ [Chapter 4 ▶](#tamil4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

@@ -89,6 +89,37 @@
     });
   }
 
+  if (F.FLOW.c1write) {
+    test("tracing: draw on a letter, rub it out, move on and back", async () => {
+      await go("c1write");
+      const card = $$("#log .trace").pop();
+      const pad = card.querySelector(".trace-pad");
+      const lines = () => $$(".trace-ink polyline", card);
+      const button = (text) => $$("button", card).find((b) => b.textContent.includes(text));
+      const first = card.querySelector(".trace-guide").textContent;
+      const box = pad.getBoundingClientRect();
+      const at = (type, x, y) => pad.dispatchEvent(new PointerEvent(type, { isPrimary: true, bubbles: true, clientX: box.left + box.width * x, clientY: box.top + box.height * y }));
+      at("pointermove", 0.1, 0.1);
+      assert(lines().length === 0, "no line until the finger is down");
+      at("pointerdown", 0.25, 0.5);
+      at("pointermove", 0.5, 0.5);
+      at("pointerup", 0.5, 0.5);
+      at("pointermove", 0.9, 0.9);
+      assert(lines().length === 1 && lines()[0].getAttribute("points") === "75.0,100.0 75.0,100.0 150.0,100.0", lines()[0].getAttribute("points"));
+      button("Rub out").click();
+      assert(lines().length === 0, "rubbed out");
+      at("pointerdown", 0.5, 0.5);
+      button("Next").click();
+      assert(lines().length === 0 && card.querySelector(".trace-guide").textContent !== first, "a new letter on a clean page");
+      button("Back").click();
+      assert(card.querySelector(".trace-guide").textContent === first && button("Back").disabled, "back to the first");
+      const total = Number(card.querySelector(".quiz-count").textContent.split(" of ")[1]);
+      for (let i = 1; i < total; i++) button("Next").click();
+      button("Start again").click();
+      assert(card.querySelector(".trace-guide").textContent === first, "round again");
+    });
+  }
+
   test("PRIVACY: nothing stored or sent but the fixed chapter counts", async () => {
     assert(window.__spy.calls.length === 0, JSON.stringify(window.__spy.calls.slice(0, 3)));
     assert(window.__spy.errors.length === 0, JSON.stringify(window.__spy.errors.slice(0, 3)));

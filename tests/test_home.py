@@ -135,6 +135,26 @@ class AssembleTests(unittest.TestCase):
                     for m in re.finditer(r'(?:href|src)="(/[^"]*)"', html.read_text(encoding="utf-8")):
                         self.fail(f"{html.relative_to(out)} uses a root-absolute link {m.group(1)}")
 
+    def test_every_section_and_lesson_links_to_every_other_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = (Path(tmp) / "_site").resolve()
+            assemble_site.assemble(out)
+            sections = [out] + [out / p for p in ("study", "games", "stories", "art", "music")]
+            pages = [p / "index.html" for p in sections[1:]] + sorted((out / "study").glob("*/index.html")) + [out / "stories/ta/index.html"]
+            self.assertGreaterEqual(len(pages), 13)
+            for page in pages:
+                with self.subTest(page=str(page.relative_to(out))):
+                    nav = re.search(r'<nav class="wrap sections".*?</nav>', page.read_text(encoding="utf-8"), re.S).group(0)
+                    links = [(page.parent / h).resolve() for h in re.findall(r'href="([^"]+)"', nav)]
+                    self.assertEqual(links, sections)
+                    here = re.findall(r'href="([^"]+)" aria-current="true"', nav)
+                    self.assertEqual([(page.parent / h).resolve() for h in here], [out / page.relative_to(out).parts[0]])
+
+    def test_the_sections_bar_looks_the_same_everywhere(self):
+        blocks = {re.search(r"/\* The sections bar.*?/\* end of the sections bar \*/", (ROOT / p / "site/styles.css").read_text(encoding="utf-8"), re.S).group(0)
+                  for p in ("study", "games", "stories", "art", "music")}
+        self.assertEqual(len(blocks), 1)
+
     def test_refuses_to_replace_an_unexpected_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(SystemExit):

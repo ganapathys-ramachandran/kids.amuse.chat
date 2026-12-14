@@ -1,19 +1,19 @@
 ---
 chapter: 1
-title: First words
+title: First letters
 hub: sanskrit1
 ends: c1q3Yes | c1q3No
 solved: c1game
-words: नमस्ते | धन्यवादः | माता
+words: अ | आ | स्वर
 ---
 
 ## sanskrit1
 
-📖 **Chapter 1: First words**
+📖 **Chapter 1: First letters**
 
-*Idly blew the dust off the old book and opened the first page. One word was shining in gold.*
+*In Grandfather Idli's trunk lay a very old book. On the cover, letters were glowing softly.*
 
-I know this one! 🙏
+Before we can read it, we need the letters. 📜
 
 → [Let's go ▶](#c1a)
 → [Chapter 1 quiz](#c1q1)
@@ -21,99 +21,117 @@ I know this one! 🙏
 
 ## c1a
 
-**नमस्ते** (*namaste*) is made of two parts: **नमः** (*namah*), a bow, and **ते** (*te*), to you. So it means *I bow to you*. 🙏
+Many come in pairs: a short sound, then a long one that lasts two claps. Clap for *a*. Clap clap for *aa*!
 
-**धन्यवादः** (*dhanyavaadah*) is thank you. 💛
+- **अ** (*a*) · अश्वः, horse 🐎
+- **आ** (*aa*) · आम्रम्, mango 🥭
+- **इ** (*i*) · इष्टका, brick 🧱
+- **ई** (*ee*) · ईश्वरः, God 🙏
+- **उ** (*u*) · उलूकः, owl 🦉
+- **ऊ** (*oo*) · ऊर्णा, wool 🧶
 
-→ [More words ▶](#c1b)
+→ [More letters ▶](#c1b)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1b
 
-**आम्** (*aam*) is yes, and **न** (*na*) is no. The shortest no in the world! ✋
+And five more, shining on the back cover:
 
-**माता** (*maataa*) is mother, and **पिता** (*pitaa*) is father.
+- **ऋ** (*ri*) · ऋषिः, wise sage 🧘
+- **ए** (*e*) · एकम्, one 1️⃣
+- **ऐ** (*ai*) · ऐरावतः, Indra's elephant 🐘
+- **ओ** (*o*) · ओदनम्, rice 🍚
+- **औ** (*au*) · औषधम्, medicine 💊
 
 → [Did you know? ▶](#c1c)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1c
 
-See the two dots at the end of धन्यवादः? That's a little puff of breath, like a soft *ha*. It's called **visarga**. 💨
+Vowels are called **स्वर** (*svara*), and in music, *svara* also means a **note**. So the letters are already singing! 🎶
 
-And listen: *maataa*, *mother*. *Pitaa*, *father*. Sanskrit and English are very distant cousins!
+Sanskrit is written in the same letters as Hindi. Learn them once, and you can sound out both.
 
-→ [Play the word game ▶](#c1game)
+→ [Trace the letters ▶](#c1write)
+→ [Chapter 1 start](#sanskrit1)
+
+## c1write
+
+Now you write it! ✍️ Use your finger, or a mouse. Say the sound while you draw.
+
+{{widget saWrite}}
+
+→ [Play the letter game ▶](#c1game)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1game
 
-See the word, say the sound, tap the meaning. 👋
+Look at the letter. What does it say? 👀
 
-{{widget saHello}}
+{{widget saVowels}}
 
 → [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1q1 @pongal
 
-Quiz time! 🥣 What does नमस्ते really say?
+Quiz time! 🥣 Which letter starts अश्वः (ashvah), horse?
 
-→ [I bow to you](#c1q1Yes)
-→ [Good morning](#c1q1No)
+→ [उ](#c1q1No)
+→ [अ](#c1q1Yes)
 
 ## c1q1Yes @pongal
 
-Correct! ✅ नमः is a bow, ते is to you.
+Correct! ✅ अ for अश्वः. 🐎
 
 → [Next question ▶](#c1q2)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1q1No @pongal
 
-Not quite! नमः is a bow and ते is to you, so it says: I bow to you.
+Not quite! उ starts उलूकः, owl. अश्वः starts with अ.
 
 → [Next question ▶](#c1q2)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1q2 @pongal
 
-Who is माता (maataa)?
+How many claps does आ get?
 
-→ [Father](#c1q2No)
-→ [Mother](#c1q2Yes)
+→ [Two](#c1q2Yes)
+→ [One](#c1q2No)
 
 ## c1q2Yes @pongal
 
-Correct! ✅ It even sounds a bit like mother.
+Correct! ✅ It's a long sound: clap clap!
 
 → [Next question ▶](#c1q3)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1q2No @pongal
 
-Not quite! Father is पिता (pitaa). माता (maataa) is mother.
+Not quite! One clap is for अ. आ is long, so it gets two.
 
 → [Next question ▶](#c1q3)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1q3 @pongal
 
-What do the two dots in धन्यवादः do?
+What else does स्वर (svara) mean?
 
-→ [Add a puff of breath](#c1q3Yes)
-→ [Ask a question](#c1q3No)
+→ [A kind of book](#c1q3No)
+→ [A note in music](#c1q3Yes)
 
 ## c1q3Yes @pongal
 
-Correct! ✅ A soft *ha*. *Idly turned the page, and it was full of numbers. To be continued…*
+Correct! ✅ The letters are singing! *The cover creaked. Inside, more letters stood in rows, like soldiers. To be continued…*
 
 → [Chapter 2 ▶](#sanskrit2)
 → [Show me the menu](#menu)
 
 ## c1q3No @pongal
 
-Not quite! They add a soft puff of breath, *ha*. *Idly turned the page, and it was full of numbers. To be continued…*
+Not quite! It's a note in music. The letters are singing! *The cover creaked. Inside, more letters stood in rows, like soldiers. To be continued…*
 
 → [Chapter 2 ▶](#sanskrit2)
 → [Show me the menu](#menu)

@@ -33,6 +33,12 @@ VISITS_JS = "visits.js"
 SAVE_JS = "save.js"
 
 
+def section_page(href):
+    """The page a link to another section opens: ../ is the home page, ../games/ is games/site/."""
+    name = href.removeprefix("../").strip("/")
+    return (REPO / name / "site" if name else REPO / "home") / "index.html"
+
+
 class Collector(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -129,6 +135,9 @@ class SiteTests(unittest.TestCase):
             href = a.get("href", "")
             if href.startswith("#"):
                 self.assertIn(href[1:], self.page.ids, f"broken anchor {href}")
+                continue
+            if href.startswith("../"):
+                self.assertTrue(section_page(href).is_file(), f"broken link {href}")
                 continue
             self.assertTrue(href.startswith("https://"), f"non-HTTPS link {href}")
             self.assertEqual(a.get("target"), "_blank", href)
@@ -265,7 +274,8 @@ class PrivacyTests(unittest.TestCase):
                 if re.match(r"^(https?:)?//", v):
                     found.add(v)
                 else:
-                    self.assertTrue((SITE / v).is_file(), f"missing local file {v}")
+                    target = section_page(v) if tag == "a" and v.startswith("../") else SITE / v
+                    self.assertTrue(target.is_file(), f"missing local file {v}")
         for src in self.js.values():
             found |= set(re.findall(r"""https?://[^\s"'<>)`]+""", src))
         self.assertTrue(found <= ALLOWED_EXTERNAL, f"unexpected URLs: {found - ALLOWED_EXTERNAL}")
