@@ -20,7 +20,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Site layout (decided 2026-12-03: room for future subjects)
 - `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
-  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Tamil, 6 Hindi, 7 Sanskrit. A subject without lessons is a "coming soon" card.
+  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit). A subject without lessons is a "coming soon" card.
 - Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study`, `/study/ai`, `/study/coding`).
@@ -62,7 +62,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   in the browser (`IdlyChat.startOver(story)`, seeded `window.IdlyRandom`).
 - Tests: `tests/coding.test.js` (Node) and `tests/browser/coding.html` + `coding-tests.js` (Chrome).
 
-## Lessons 3-7: Maths, Science, Tamil, Hindi, Sanskrit (2026-12-13; user: "still maths and science are in the kitchen. add that
+## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
 - Maths and Science have 3 chapters, each language 9 (below). Maths (Vadai): times tables as rows, fractions, patterns/odd/even. Science (Poori): solid/liquid/gas
   (steam makes Poori puff), sink or float (prediction), seeds.
@@ -72,6 +72,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   Class 1 Letters: 1 vowels, 2 consonants, 3 joining (vowel signs). Class 2 Words: 4 first words, 5 one to ten, 6 animals.
   Class 3 Talking: 7 family, 8 colours, 9 little sentences. Letters are `content/data/language-letters.md`; a tracing card
   (`c1write`, `c2write`: SVG and finger, never marked, nothing kept; canvas is banned in Study) and letter games use it.
+- **One Languages card** (user, 2026-12-13: "instead of having separate chapters … one chapter called language"): `card:` in a
+  `subject.md` makes the subject one lesson with a button per lesson (`cardNative:`, `cardLang:`). Pages and counters stay `/study/tamil/`...
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

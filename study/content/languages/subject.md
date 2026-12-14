@@ -2,9 +2,12 @@
 subject: languages
 name: Languages
 order: 5
+card: A little **language school** for beginners. Trace your first letters, read your first words, count to ten, and say whole sentences. Which one shall we learn?
 ---
 
 # Languages
+
+`card:` above makes this whole subject **one lesson** on the Study page, with a button for each language.
 
 Each folder here is one lesson (a `lesson.md` plus `chapter-NN.md` files).
 

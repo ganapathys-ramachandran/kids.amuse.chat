@@ -250,6 +250,11 @@ a.lesson:hover { border-color: var(--accent); }
 .lesson-name { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; font-weight: 800; }
 .lesson-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.45; flex: 1; }
 .lesson-go { font-weight: 700; color: var(--accent); }
+.lesson.shared { border-color: var(--idly-edge); }
+.lesson-picks { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.lesson-pick { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.4rem 0.9rem; border: 2px solid var(--accent); border-radius: 14px; color: var(--fg); font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+.lesson-pick small { margin-left: 0.3rem; font-size: 1rem; font-weight: 600; color: var(--muted); }
+.lesson-pick:hover { background: var(--bg); }
 .lesson.soon { border-style: dashed; }
 .lesson.soon .lesson-name, .lesson.soon .lesson-go { color: var(--muted); }
 .hub-note { margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--muted); }

@@ -15,8 +15,8 @@ heading: Amuse: learn Tamil with Pongal
 chatWith: Pongal
 games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
 cardName: Tamil
-card: A little **Tamil school**, from the very first letter. Trace the letters with your finger, read your first words, count to ten, and say whole sentences with Pongal. **வணக்கம்** (vanakkam)!
-cardGo: Start school →
+cardNative: தமிழ்
+cardLang: ta
 ---
 
 # Tamil

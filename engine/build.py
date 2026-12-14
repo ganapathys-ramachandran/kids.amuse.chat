@@ -60,7 +60,9 @@ SPEAKER_RX = re.compile(r"^@([a-z]+): (.+)$")
 PLACEHOLDER_RX = re.compile(r"\{([a-zA-Z][a-zA-Z0-9]{0,30})\}")
 PATH_RX = re.compile(r"^/[a-z]{2,20}/[a-z][a-z0-9-]{1,30}$")
 LESSON_ID_RX = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
-PAGE_KEYS = ("page", "pageTitle", "description", "face", "subtitle", "subtitleShort", "heading", "chatWith", "cardName", "card", "cardGo")
+PAGE_KEYS = ("page", "pageTitle", "description", "face", "subtitle", "subtitleShort", "heading", "chatWith", "cardName")
+CARD_KEYS = ("card", "cardGo")  # a lesson with its own card; lessons in a `card:` subject share that one
+SHARED_CARD_KEYS = ("cardNative", "cardLang")
 SITE_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor", "icon")
 
 
@@ -395,6 +397,24 @@ def card_html(n: int, meta: dict | None, subject: dict) -> str:
             f'          <span class="lesson-go">{esc(meta["cardGo"])}</span>\n        </a>\n      </li>\n')
 
 
+def shared_card_html(n: int, subject: dict, lessons: list[dict], where: str) -> str:
+    """One card for a whole subject (its subject.md has `card:`), with a button for each lesson in it."""
+    picks = []
+    for content in lessons:
+        meta = content["_meta"]
+        for key in SHARED_CARD_KEYS:
+            if not meta.get(key):
+                fail(where, f"lesson {content['lesson']}: front matter needs `{key}:` for the shared card")
+        if not LANG_RX.fullmatch(meta["cardLang"]):
+            fail(where, f"lesson {content['lesson']}: cardLang must be a language code")
+        picks.append(f'            <li><a class="lesson-pick" href="{esc(meta["page"])}/"><span class="face face-{esc(meta["face"])}" aria-hidden="true"><span></span><span></span></span> '
+                     f'<span>{esc(meta["cardName"])} <small lang="{meta["cardLang"]}">{esc(meta["cardNative"])}</small></span></a></li>\n')
+    return (f'      <li>\n        <div class="lesson shared">\n          <span class="lesson-num">Lesson {n}</span>\n'
+            f'          <span class="lesson-name">{esc(subject["name"])}</span>\n'
+            f'          <span class="lesson-desc">{inline_md(subject["card"])}</span>\n'
+            f'          <ul class="lesson-picks">\n{"".join(picks)}          </ul>\n        </div>\n      </li>\n')
+
+
 def build_part(part: Path) -> dict[Path, str]:
     """Everything a part should contain, as {path: text}."""
     content_dir = part / "content"
@@ -427,6 +447,10 @@ def build_part(part: Path) -> dict[Path, str]:
         if not lessons:
             n += 1
             cards.append(card_html(n, None, subject))
+        shared = bool(lessons and subject.get("card"))
+        if shared:
+            n += 1
+            cards.append(shared_card_html(n, subject, lessons, f"{rel(part)}/content/{subject['subject']}"))
         for content in lessons:
             meta = {**content["_meta"]}
             w = f"{rel(part)}/content/{subject['subject']}/… lesson {content['lesson']}"
@@ -436,8 +460,12 @@ def build_part(part: Path) -> dict[Path, str]:
                 seen.add(meta.get(key))
             if not meta["count"].startswith(f"/{part.name}/"):
                 fail(w, f"count: should start with /{part.name}/")
-            n += 1
-            cards.append(card_html(n, meta, subject))
+            if not shared:
+                for key in CARD_KEYS:
+                    if not meta.get(key):
+                        fail(w, f"front matter needs `{key}:` for the lesson card")
+                n += 1
+                cards.append(card_html(n, meta, subject))
             out[site_dir / "js" / f"content-{content['lesson']}.js"] = render(content)
             out[site_dir / meta["page"] / "index.html"] = page_html(site, meta, w)
 
