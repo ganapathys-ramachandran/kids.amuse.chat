@@ -22,7 +22,8 @@ KOFI = "https://ko-fi.com/ganapathy"
 DOMAIN = "kids.amuse.chat"  # this part is published at https://kids.amuse.chat/study/
 COUNTER_HOST = "amusechat.goatcounter.com"
 # Every page and the fixed path its counter pixel reports. Add new lessons here.
-PAGES = {"index.html": "/study", "ai/index.html": "/study/ai", "coding/index.html": "/study/coding"}
+PAGES = {"index.html": "/study", "ai/index.html": "/study/ai", "coding/index.html": "/study/coding",
+         **{f"{page}/index.html": f"/study/{page}" for page in ("maths", "science", "tamil", "hindi", "sanskrit")}}
 CHAT = "ai/index.html"
 CODING = "coding/index.html"
 COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
@@ -118,7 +119,7 @@ class HubTests(unittest.TestCase):
 
     def test_lesson_1_is_ai_and_lesson_2_is_coding(self):
         lessons = [a for a in self.page.links if "lesson" in a.get("class", "").split()]
-        self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/"])
+        self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/", "maths/", "science/", "tamil/", "hindi/", "sanskrit/"])
         self.assertIn("Lesson 1", read(SITE / "index.html"))
         self.assertIn("Lesson 2", read(SITE / "index.html"))
 
@@ -131,7 +132,6 @@ class HubTests(unittest.TestCase):
     def test_coming_soon_lessons_are_not_links(self):
         html = read(SITE / "index.html")
         soon = re.findall(r'<(\w+) class="lesson soon"', html)
-        self.assertGreaterEqual(len(soon), 1)
         self.assertTrue(all(tag != "a" for tag in soon))
 
     def test_lessons_page_only_loads_the_visit_total(self):
@@ -140,7 +140,7 @@ class HubTests(unittest.TestCase):
         self.assertIn('class="visits" hidden', read(SITE / "index.html"), "hidden until the total arrives")
 
     def test_chat_links_back_to_lessons(self):
-        for rel in (CHAT, CODING):
+        for rel in set(PAGES) - {"index.html"}:
             self.assertIn("../", [a.get("href") for a in parse_page(rel).links], rel)
 
 
@@ -269,6 +269,23 @@ class CodingPageTests(unittest.TestCase):
     def test_works_without_javascript_message_and_says_coding(self):
         self.assertIn("<noscript>", self.html)
         self.assertIn("Lesson 2: Coding", self.html)
+
+
+class QuizLessonPageTests(unittest.TestCase):
+    """Maths, Science and the language lessons share the quiz games; each page loads only what it needs."""
+
+    def test_scripts_load_in_dependency_order(self):
+        data = {"maths": [], "science": ["science-things", "science-steps"]}
+        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit"):
+            words = data.get(lesson, ["language-words"])
+            order = [s.get("src") for s in parse_page(f"{lesson}/index.html").scripts]
+            self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
+                             + [f"../js/engine/{e}.js" for e in ("lesson", "counter", "story", "chat")], lesson)
+
+    def test_lesson_numbers_match_the_lessons_page(self):
+        cards = re.findall(r'<a class="lesson" href="([a-z]+)/">\s*<span class="lesson-num">(Lesson \d+)<', read(SITE / "index.html"))
+        for lesson, number in cards[1:]:
+            self.assertIn(f"<title>{number}: ", read(SITE / lesson / "index.html"), lesson)
 
 
 class PrivacyTests(unittest.TestCase):

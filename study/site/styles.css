@@ -327,3 +327,17 @@ a.lesson:hover { border-color: var(--accent); }
    little more room everywhere, and a bit more in buttons. */
 body { word-spacing: 0.06em; }
 .btn { word-spacing: 0.14em; }
+
+/* Picture quizzes (Maths, Science and the language lessons) */
+.quiz-count { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.quiz-ask { margin: 0.4rem 0 0.5rem; font-weight: 700; }
+.quiz-big { margin: 0.5rem 0; text-align: center; font-size: 1.7rem; font-weight: 800; line-height: 1.4; }
+.quiz-big small { display: block; font-size: 1rem; font-weight: 600; color: var(--muted); }
+.quiz-emoji { font-size: 3.2rem; line-height: 1.2; }
+.quiz-tray { width: fit-content; margin: 0.6rem auto; padding: 0.5rem; background: #ced4da; border-radius: 12px; }
+.quiz-tray div { display: flex; }
+.quiz-tray i { width: 1.9rem; height: 1.5rem; margin: 0.2rem; border-radius: 50%; background: #fffdf7; border: 2px solid #e0a43a; }
+.quiz-pie { width: 8.5rem; height: 8.5rem; margin: 0.6rem auto; border-radius: 50%; border: 4px solid #7a4a10; }
+.quiz-choices { margin-bottom: 0.2rem; }
+.quiz-choices button:disabled { opacity: 0.45; cursor: default; }
+.quiz-choices button.right { opacity: 1; background: var(--good); border-color: var(--good); color: var(--card); font-weight: 700; }

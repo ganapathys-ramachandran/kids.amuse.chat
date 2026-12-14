@@ -18,6 +18,7 @@ import unittest
 from pathlib import Path
 
 HARNESS = Path(__file__).resolve().parent / "browser" / "index.html"  # the AI lesson
+SITE = Path(__file__).resolve().parent.parent / "site"
 CODING_HARNESS = Path(__file__).resolve().parent / "browser" / "coding.html"
 CANDIDATES = [
     os.environ.get("CHROME", ""),
@@ -67,6 +68,24 @@ def run_harness(chrome, harness=HARNESS):
     return m.group(1), json.loads(html.unescape(m.group(2)))
 
 
+def make_lesson_harness(lesson, out):
+    """A lesson's real page, with the CSP and counter pixel removed and the tests added: the privacy spy first,
+    and a recorder in place of the chapter counter, so tests never add fake visits."""
+    page = (SITE / lesson / "index.html").read_text(encoding="utf-8")
+    page = re.sub(r'  <meta http-equiv="Content-Security-Policy"[^>]*>\n', "", page)
+    page = re.sub(r'  <img class="gc-pixel"[^>]*>\n', "", page)
+    scripts = re.findall(r'  <script src="\.\./(js/[^"]+)" defer></script>\n', page)
+    page = re.sub(r'  <script src="[^"]+" defer></script>\n', "", page).replace('href="../styles.css"', 'href="../../site/styles.css"')
+    tags = '<pre id="results" data-status="running">[]</pre>\n<script src="spy.js"></script>\n'
+    for src in scripts:
+        tags += f'<script src="../../site/{src}"></script>\n'
+        if src.endswith("/counter.js"):
+            tags += ("<script>window.__countSent = []; window.IdlyCount = Object.assign({}, window.IdlyCount, "
+                     "window.IdlyCount.createCounter((url) => window.__countSent.push(url), window.IdlyCount.table));</script>\n")
+    out.write_text(page.replace("</body>", tags + '<script src="lesson-tests.js"></script>\n</body>'), encoding="utf-8")
+    return out
+
+
 class BrowserTests(unittest.TestCase):
     def check(self, harness, minimum):
         chrome = find_chrome()
@@ -88,6 +107,15 @@ class BrowserTests(unittest.TestCase):
 
     def test_coding_lesson_robot_and_privacy_in_a_real_browser(self):
         self.check(CODING_HARNESS, 15)
+
+    def test_quiz_lessons_in_a_real_browser(self):
+        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit"):
+            with self.subTest(lesson=lesson):
+                harness = make_lesson_harness(lesson, HARNESS.parent / f"_{lesson}.html")
+                try:
+                    self.check(harness, 5)
+                finally:
+                    harness.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
