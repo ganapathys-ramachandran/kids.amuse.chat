@@ -130,7 +130,7 @@ class GeneratedFilesTests(unittest.TestCase):
         ids = sorted(build.front_matter(f.read_text(encoding="utf-8"), str(f))[0]["lesson"] for f in folders)
         generated = sorted(p.name[len("content-"):-3] for p in (ROOT / "site" / "js").glob("content-*.js"))
         self.assertEqual(ids, generated)
-        self.assertEqual(ids, ["ai", "coding", "hindi", "maths", "sanskrit", "science", "tamil"])
+        self.assertEqual(ids, ["ai", "coding", "hindi", "maths", "sanskrit", "science", "spanish", "tamil"])
         index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
         for f in folders:
             meta = build.front_matter(f.read_text(encoding="utf-8"), str(f))[0]

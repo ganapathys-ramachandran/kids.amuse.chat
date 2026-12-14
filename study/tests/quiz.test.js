@@ -12,8 +12,8 @@ function seeded(seed) {
   let s = seed % 2147483647 || 1;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
-const SCRIPT = { ta: "\\u0B80-\\u0BFF", hi: "\\u0900-\\u097F", sa: "\\u0900-\\u097F" };
-const LESSONS = [["tamil", "ta"], ["hindi", "hi"], ["sanskrit", "sa"]];
+const SCRIPT = { ta: "\\u0B80-\\u0BFF", hi: "\\u0900-\\u097F", sa: "\\u0900-\\u097F", es: "A-Za-zÁÉÍÓÚáéíóúüñ" };
+const LESSONS = [["tamil", "ta"], ["hindi", "hi"], ["sanskrit", "sa"], ["spanish", "es"]];
 const right = (r) => r.options[r.answer];
 function wellFormed(rounds, n, options = 3) {
   assert.equal(rounds.length, n);
@@ -68,8 +68,8 @@ test("languages: the same words in each, no duplicates, in their own script", ()
     const own = WORDS.filter((w) => w.lang === l);
     assert.equal(new Set(own.map((w) => w.word)).size, own.length, `${l}: no word twice`);
     for (const w of own) {
-      // Sentences may also have spaces, commas and question marks.
-      const extra = w.set === "talk" ? " ,?" : "";
+      // Some names are two words; sentences may also have commas and question marks.
+      const extra = w.set === "talk" ? " ,?¿" : " ";
       assert.match(w.word, new RegExp(`^[${SCRIPT[l]}${extra}]+$`), `${l}: ${w.word}`);
       assert.match(w.sound, new RegExp(`^[a-z${extra}]+$`), `${l}: ${w.sound}`);
     }
@@ -100,6 +100,8 @@ test("letters: the full alphabet, each word has its letter, all in the right scr
     assert.equal(order(l, "vowels"), "अआइईउऊऋएऐओऔ");
     assert.equal(order(l, "consonants"), "कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह");
   }
+  assert.equal(order("es", "vowels"), "aeiou");
+  assert.equal(order("es", "consonants"), "bcdfghjklmnñpqrstvwxyz");
   for (const r of LETTERS) {
     assert.match(r.letter, new RegExp(`^[${SCRIPT[r.lang]}]+$`), r.letter);
     assert.match(r.sound, /^[a-z]+$/, r.letter);
@@ -119,7 +121,7 @@ test("letters: every game has exactly one right button", () => {
     for (const set of ["vowels", "consonants"]) {
       for (let seed = 1; seed < 200; seed++) {
         const rounds = Q.letters(LETTERS, l, set, seeded(seed));
-        wellFormed(rounds, 6);
+        wellFormed(rounds, l === "es" && set === "vowels" ? 5 : 6); // Spanish has five vowels
         for (const r of rounds) {
           const row = LETTERS.find((x) => x.lang === l && x.set === set && x.letter === r.word.text);
           const fits = r.optionLang ? r.options.filter((o) => o.includes(row.letter)) : r.options.filter((o) => o === row.sound);

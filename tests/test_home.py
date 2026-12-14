@@ -121,7 +121,7 @@ class AssembleTests(unittest.TestCase):
             out = Path(tmp) / "_site"
             files = assemble_site.assemble(out)
             for needed in ("index.html", "404.html", "CNAME", "styles.css",
-                           "study/index.html", "study/ai/index.html", "study/coding/index.html", "study/maths/index.html", "study/science/index.html", "study/tamil/index.html", "study/hindi/index.html", "study/sanskrit/index.html", "study/styles.css",
+                           "study/index.html", "study/ai/index.html", "study/coding/index.html", "study/maths/index.html", "study/science/index.html", "study/tamil/index.html", "study/hindi/index.html", "study/sanskrit/index.html", "study/spanish/index.html", "study/styles.css",
                            "music/index.html", "music/styles.css", "games/index.html", "games/maze/index.html", "games/js/shared/coding-logic.js",
                            "stories/index.html", "stories/panchatantra/monkey-and-crocodile/index.html", "stories/js/reader.js",
                            "art/index.html", "art/draw/index.html", "art/colour/index.html", "art/js/save.js"):
