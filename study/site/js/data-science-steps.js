@@ -32,6 +32,76 @@
   "set": "seed",
   "emoji": "🫘",
   "step": "New seeds grow"
+ },
+ {
+  "set": "rain",
+  "emoji": "☀️",
+  "step": "The Sun warms the puddle"
+ },
+ {
+  "set": "rain",
+  "emoji": "💨",
+  "step": "Water rises as a gas you can't see"
+ },
+ {
+  "set": "rain",
+  "emoji": "💧",
+  "step": "High up, it cools into tiny drops"
+ },
+ {
+  "set": "rain",
+  "emoji": "☁️",
+  "step": "The drops make a cloud"
+ },
+ {
+  "set": "rain",
+  "emoji": "⚖️",
+  "step": "Drops join and get heavy"
+ },
+ {
+  "set": "rain",
+  "emoji": "🌧️",
+  "step": "Rain falls"
+ },
+ {
+  "set": "planets",
+  "emoji": "🪨",
+  "step": "Mercury"
+ },
+ {
+  "set": "planets",
+  "emoji": "🟡",
+  "step": "Venus"
+ },
+ {
+  "set": "planets",
+  "emoji": "🌍",
+  "step": "Earth"
+ },
+ {
+  "set": "planets",
+  "emoji": "🔴",
+  "step": "Mars"
+ },
+ {
+  "set": "planets",
+  "emoji": "🟠",
+  "step": "Jupiter"
+ },
+ {
+  "set": "planets",
+  "emoji": "🪐",
+  "step": "Saturn"
+ },
+ {
+  "set": "planets",
+  "emoji": "🧊",
+  "step": "Uranus"
+ },
+ {
+  "set": "planets",
+  "emoji": "🔵",
+  "step": "Neptune"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

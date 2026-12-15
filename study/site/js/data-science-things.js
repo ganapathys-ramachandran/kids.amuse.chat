@@ -121,6 +121,244 @@
   "name": "A ball full of air",
   "group": "Float",
   "why": "Air is very light for its size."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🔩",
+  "name": "An iron bolt",
+  "group": "Sticks",
+  "why": "Iron is what magnets pull best."
+ },
+ {
+  "set": "magnet",
+  "emoji": "📎",
+  "name": "A steel paper clip",
+  "group": "Sticks",
+  "why": "Steel is mostly iron."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🧷",
+  "name": "A steel safety pin",
+  "group": "Sticks",
+  "why": "Steel is mostly iron."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🍳",
+  "name": "An iron dosa pan",
+  "group": "Sticks",
+  "why": "It's iron, so even a heavy pan is pulled."
+ },
+ {
+  "set": "magnet",
+  "emoji": "💍",
+  "name": "A gold ring",
+  "group": "Doesn't stick",
+  "why": "Gold is a metal, but magnets don't pull it."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🥤",
+  "name": "An aluminium can",
+  "group": "Doesn't stick",
+  "why": "Aluminium is a metal, but magnets don't pull it."
+ },
+ {
+  "set": "magnet",
+  "emoji": "✏️",
+  "name": "A wooden pencil",
+  "group": "Doesn't stick",
+  "why": "Wood isn't iron."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🏺",
+  "name": "A clay pot",
+  "group": "Doesn't stick",
+  "why": "A clay pot isn't iron."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🧦",
+  "name": "A cotton sock",
+  "group": "Doesn't stick",
+  "why": "Cotton isn't iron. Your feet are safe!"
+ },
+ {
+  "set": "light",
+  "emoji": "🪟",
+  "name": "A clean window",
+  "group": "All of it",
+  "why": "Clean glass is transparent."
+ },
+ {
+  "set": "light",
+  "emoji": "💧",
+  "name": "A glass of clean water",
+  "group": "All of it",
+  "why": "Clean water in a glass is transparent: you can see through it."
+ },
+ {
+  "set": "light",
+  "emoji": "👓",
+  "name": "Plain glasses",
+  "group": "All of it",
+  "why": "You have to see through them, so they're transparent!"
+ },
+ {
+  "set": "light",
+  "emoji": "🧻",
+  "name": "Thin tissue paper",
+  "group": "Some of it",
+  "why": "It glows, but you can't see clearly. It's translucent."
+ },
+ {
+  "set": "light",
+  "emoji": "🧊",
+  "name": "A cloudy ice cube",
+  "group": "Some of it",
+  "why": "Light gets in, but it looks blurry. It's translucent."
+ },
+ {
+  "set": "light",
+  "emoji": "🏮",
+  "name": "A paper lantern",
+  "group": "Some of it",
+  "why": "The paper glows softly. It's translucent."
+ },
+ {
+  "set": "light",
+  "emoji": "🧱",
+  "name": "A brick",
+  "group": "None of it",
+  "why": "A brick is opaque."
+ },
+ {
+  "set": "light",
+  "emoji": "📕",
+  "name": "A thick book",
+  "group": "None of it",
+  "why": "A thick book is opaque."
+ },
+ {
+  "set": "light",
+  "emoji": "🥥",
+  "name": "A coconut",
+  "group": "None of it",
+  "why": "A coconut is opaque."
+ },
+ {
+  "set": "sound",
+  "emoji": "🦟",
+  "name": "A mosquito",
+  "group": "High",
+  "why": "Its wings beat very fast."
+ },
+ {
+  "set": "sound",
+  "emoji": "🐤",
+  "name": "A baby chick",
+  "group": "High",
+  "why": "Cheep! Small things often shake fast."
+ },
+ {
+  "set": "sound",
+  "emoji": "🔔",
+  "name": "A tiny bell",
+  "group": "High",
+  "why": "A tiny bell shakes very fast."
+ },
+ {
+  "set": "sound",
+  "emoji": "🐭",
+  "name": "A squeaky mouse",
+  "group": "High",
+  "why": "Squeak! That's very fast shaking."
+ },
+ {
+  "set": "sound",
+  "emoji": "⛈️",
+  "name": "Far-off thunder",
+  "group": "Low",
+  "why": "A deep, slow rumble."
+ },
+ {
+  "set": "sound",
+  "emoji": "🥁",
+  "name": "A big drum",
+  "group": "Low",
+  "why": "A big, loose skin shakes slowly."
+ },
+ {
+  "set": "sound",
+  "emoji": "🦁",
+  "name": "A lion's roar",
+  "group": "Low",
+  "why": "A lion is big, and its roar is deep."
+ },
+ {
+  "set": "sound",
+  "emoji": "🐘",
+  "name": "An elephant's rumble",
+  "group": "Low",
+  "why": "So low that people can't hear all of it!"
+ },
+ {
+  "set": "body",
+  "emoji": "🩸",
+  "name": "Pumps blood all around you",
+  "group": "Heart",
+  "why": "Your heart is a pump that never stops."
+ },
+ {
+  "set": "body",
+  "emoji": "🥁",
+  "name": "Goes thump, thump",
+  "group": "Heart",
+  "why": "You can feel it in your chest."
+ },
+ {
+  "set": "body",
+  "emoji": "🌬️",
+  "name": "Fill up with air",
+  "group": "Lungs",
+  "why": "Air goes in, and your lungs take the oxygen."
+ },
+ {
+  "set": "body",
+  "emoji": "🎈",
+  "name": "Give oxygen to your blood",
+  "group": "Lungs",
+  "why": "Your lungs pass it on, and your heart pumps it around."
+ },
+ {
+  "set": "body",
+  "emoji": "💭",
+  "name": "Thinks and remembers",
+  "group": "Brain",
+  "why": "Your brain is the boss."
+ },
+ {
+  "set": "body",
+  "emoji": "🌙",
+  "name": "Makes your dreams",
+  "group": "Brain",
+  "why": "Your brain is busy even when you sleep."
+ },
+ {
+  "set": "body",
+  "emoji": "🏗️",
+  "name": "Hold you up",
+  "group": "Bones",
+  "why": "Without bones you'd be very floppy!"
+ },
+ {
+  "set": "body",
+  "emoji": "🪖",
+  "name": "Make a hard hat for your brain",
+  "group": "Bones",
+  "why": "Your skull is made of bone."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

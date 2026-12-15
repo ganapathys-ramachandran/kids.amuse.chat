@@ -11,7 +11,13 @@
  "widgets": [
   "stateGame",
   "sinkGame",
-  "seedGame"
+  "seedGame",
+  "magnetGame",
+  "lightGame",
+  "soundGame",
+  "bodyGame",
+  "rainGame",
+  "planetGame"
  ],
  "characters": {
   "idly": {
@@ -149,6 +155,235 @@
     "c3q3Yes",
     "c3q3No"
    ]
+  },
+  {
+   "n": 4,
+   "title": "The key in the sand",
+   "hub": "science4",
+   "ends": [
+    "c4q3Yes",
+    "c4q3No"
+   ],
+   "solved": [
+    "c4game"
+   ],
+   "secrets": [],
+   "words": [
+    "magnet",
+    "iron",
+    "poles"
+   ],
+   "scenes": [
+    "science4",
+    "c4pull",
+    "c4iron",
+    "c4poles",
+    "c4ask",
+    "c4askYes",
+    "c4askNo",
+    "c4game",
+    "c4home",
+    "c4q1",
+    "c4q1Yes",
+    "c4q1No",
+    "c4q2",
+    "c4q2Yes",
+    "c4q2No",
+    "c4q3",
+    "c4q3Yes",
+    "c4q3No"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The monster on the wall",
+   "hub": "science5",
+   "ends": [
+    "c5q3Yes",
+    "c5q3No"
+   ],
+   "solved": [
+    "c5game"
+   ],
+   "secrets": [],
+   "words": [
+    "shadow",
+    "transparent",
+    "opaque"
+   ],
+   "scenes": [
+    "science5",
+    "c5light",
+    "c5big",
+    "c5through",
+    "c5ask",
+    "c5askYes",
+    "c5askNo",
+    "c5game",
+    "c5home",
+    "c5q1",
+    "c5q1Yes",
+    "c5q1No",
+    "c5q2",
+    "c5q2Yes",
+    "c5q2No",
+    "c5q3",
+    "c5q3Yes",
+    "c5q3No"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "The mystery boing",
+   "hub": "science6",
+   "ends": [
+    "c6q3Yes",
+    "c6q3No"
+   ],
+   "solved": [
+    "c6game"
+   ],
+   "secrets": [],
+   "words": [
+    "vibrate",
+    "high",
+    "low"
+   ],
+   "scenes": [
+    "science6",
+    "c6shake",
+    "c6air",
+    "c6high",
+    "c6ask",
+    "c6askYes",
+    "c6askNo",
+    "c6game",
+    "c6home",
+    "c6q1",
+    "c6q1Yes",
+    "c6q1No",
+    "c6q2",
+    "c6q2Yes",
+    "c6q2No",
+    "c6q3",
+    "c6q3Yes",
+    "c6q3No"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Thump, thump!",
+   "hub": "science7",
+   "ends": [
+    "c7q3Yes",
+    "c7q3No"
+   ],
+   "solved": [
+    "c7game"
+   ],
+   "secrets": [],
+   "words": [
+    "heart",
+    "lungs",
+    "muscles"
+   ],
+   "scenes": [
+    "science7",
+    "c7heart",
+    "c7lungs",
+    "c7bones",
+    "c7ask",
+    "c7askYes",
+    "c7askNo",
+    "c7game",
+    "c7home",
+    "c7q1",
+    "c7q1Yes",
+    "c7q1No",
+    "c7q2",
+    "c7q2Yes",
+    "c7q2No",
+    "c7q3",
+    "c7q3Yes",
+    "c7q3No"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Who drank the puddle?",
+   "hub": "science8",
+   "ends": [
+    "c8q3Yes",
+    "c8q3No"
+   ],
+   "solved": [
+    "c8game"
+   ],
+   "secrets": [],
+   "words": [
+    "evaporate",
+    "condense",
+    "water cycle"
+   ],
+   "scenes": [
+    "science8",
+    "c8up",
+    "c8cloud",
+    "c8rain",
+    "c8ask",
+    "c8askYes",
+    "c8askNo",
+    "c8game",
+    "c8home",
+    "c8q1",
+    "c8q1Yes",
+    "c8q1No",
+    "c8q2",
+    "c8q2Yes",
+    "c8q2No",
+    "c8q3",
+    "c8q3Yes",
+    "c8q3No"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Poori goes to space",
+   "hub": "science9",
+   "ends": [
+    "c9q3Yes",
+    "c9q3No"
+   ],
+   "solved": [
+    "c9game"
+   ],
+   "secrets": [],
+   "words": [
+    "planet",
+    "orbit",
+    "gravity"
+   ],
+   "scenes": [
+    "science9",
+    "c9earth",
+    "c9moon",
+    "c9planets",
+    "c9ask",
+    "c9askYes",
+    "c9askNo",
+    "c9game",
+    "c9end",
+    "c9medal",
+    "c9q1",
+    "c9q1Yes",
+    "c9q1No",
+    "c9q2",
+    "c9q2Yes",
+    "c9q2No",
+    "c9q3",
+    "c9q3Yes",
+    "c9q3No"
+   ]
   }
  ],
  "scenes": {
@@ -179,7 +414,34 @@
   },
   "menu": {
    "say": [
-    "Pick a question! 🔬 There are 3 so far, and more are in the kitchen."
+    "Pick a question! 🔬 There are 9 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "Part 1 · Puff and grow",
+     "to": "menuA"
+    },
+    {
+     "label": "Part 2 · Pull, shine, boing",
+     "to": "menuB"
+    },
+    {
+     "label": "Part 3 · Me, rain and space",
+     "to": "menuC"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuA": {
+   "say": [
+    "**Part 1: Puff and grow.** Steam, floating and seeds. 🌱"
    ],
    "replies": [
     {
@@ -195,12 +457,66 @@
      "to": "science3"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "Part 2 · Pull, shine, boing",
+     "to": "menuB"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All chapters",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuB": {
+   "say": [
+    "**Part 2: Pull, shine, boing.** Magnets, light and sound. 🧲"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 · Key in the sand",
+     "to": "science4"
+    },
+    {
+     "label": "Chapter 5 · Wall monster",
+     "to": "science5"
+    },
+    {
+     "label": "Chapter 6 · Mystery boing",
+     "to": "science6"
+    },
+    {
+     "label": "Part 3 · Me, rain and space",
+     "to": "menuC"
+    },
+    {
+     "label": "All chapters",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuC": {
+   "say": [
+    "**Part 3: Me, rain and space.** Your body, the weather and the planets. 🚀"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 · Thump, thump!",
+     "to": "science7"
+    },
+    {
+     "label": "Chapter 8 · The puddle",
+     "to": "science8"
+    },
+    {
+     "label": "Chapter 9 · Space trip",
+     "to": "science9"
+    },
+    {
+     "label": "Part 1 · Puff and grow",
+     "to": "menuA"
+    },
+    {
+     "label": "All chapters",
+     "to": "menu"
     }
    ]
   },
@@ -239,7 +555,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.",
-    "It covers solids, liquids and gases, floating and sinking, and how seeds grow. The ideas for trying at home need only water, a bowl and some dal. Please stay close when there's water.",
+    "It covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. The ideas for home use simple things. Please stay close, above all with water, glass and magnets.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -1149,7 +1465,1951 @@
   "c3q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ So be nice to trees! You're a real scientist now. 🏅 *More questions are in the kitchen.*"
+    "Correct! ✅ So be nice to trees! You're a real scientist now. 🏅 *Then Pongal gave Poori a very important key to carry. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "science4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c3q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Leaves give out oxygen. So be nice to trees! You're a real scientist now. 🏅 *Then Pongal gave Poori a very important key to carry. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "science4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science4": {
+   "say": [
+    "📖 **Chapter 4: The key in the sand**",
+    "*Poori had one job: to carry Pongal's iron key across the garden. Poori rolled. The key flew. Plop!*",
+    "Oh no. It fell in the sand pit. I've looked for an hour, and all I've found is sand! 😭"
+   ],
+   "replies": [
+    {
+     "label": "There must be a way ▶",
+     "to": "c4pull"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4pull": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Try this. It's a **magnet**. It pulls some things without even touching them. 🧲"
+    },
+    "*Poori swept the magnet slowly over the sand. Nothing. Nothing. Then… CLICK!*",
+    "The key jumped! It jumped right up! Is it alive?!"
+   ],
+   "replies": [
+    {
+     "label": "How does it do that? ▶",
+     "to": "c4iron"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4iron": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Not alive! Magnets pull things made of **iron**, and most kinds of steel, because steel is mostly iron."
+    },
+    "So does it pull every metal? Dosai's copper pot? Pongal's gold ring?",
+    {
+     "who": "vada",
+     "text": "No! Copper, gold, silver and aluminium don't stick. That surprises nearly everybody."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Two magnets! ▶",
+     "to": "c4poles"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4poles": {
+   "say": [
+    "Now I have *two* magnets. Watch! This way they snap together. Turn one round, and they push each other away! 😮",
+    {
+     "who": "vada",
+     "text": "Every magnet has two ends, called **poles**: north and south."
+    },
+    {
+     "list": [
+      "North and south pull together.",
+      "North and north push apart.",
+      "South and south push apart."
+     ]
+    },
+    "Opposites are best friends!"
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c4ask"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4ask": {
+   "who": "vada",
+   "say": [
+    "The sand didn't stick to the magnet, but the key did. Why?"
+   ],
+   "replies": [
+    {
+     "label": "The key is heavier",
+     "to": "c4askNo"
+    },
+    {
+     "label": "The key is made of iron",
+     "to": "c4askYes"
+    }
+   ]
+  },
+  "c4askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ Magnets pull iron, and sand has hardly any."
+   ],
+   "replies": [
+    {
+     "label": "Test some things ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4askNo": {
+   "who": "vada",
+   "say": [
+    "Even a tiny iron pin would stick! It isn't about weight. The key is made of iron, and most sand isn't."
+   ],
+   "replies": [
+    {
+     "label": "Test some things ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4game": {
+   "say": [
+    "What will the magnet pick up? Say your prediction first! 🧲",
+    {
+     "widget": "magnetGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "A magnet hunt at home ▶",
+     "to": "c4home"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    }
+   ]
+  },
+  "c4home": {
+   "say": [
+    "Is there a magnet on your fridge? Ask a grown-up if you may borrow it. 🧑‍🔬",
+    {
+     "list": [
+      "Try a spoon, a key, a toy and a cup.",
+      "Say your prediction before each one.",
+      "Keep magnets away from phones, cards and watches."
+     ]
+    },
+    {
+     "who": "pongal",
+     "text": "And never put a magnet in your mouth. Tiny, strong ones are dangerous to swallow."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which one sticks to a magnet?"
+   ],
+   "replies": [
+    {
+     "label": "An iron nail",
+     "to": "c4q1Yes"
+    },
+    {
+     "label": "A gold ring",
+     "to": "c4q1No"
+    }
+   ]
+  },
+  "c4q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Magnets love iron."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Gold is a metal, but magnets don't pull it. The iron nail sticks."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4q2": {
+   "who": "pongal",
+   "say": [
+    "Two north poles meet. What happens?"
+   ],
+   "replies": [
+    {
+     "label": "They snap together",
+     "to": "c4q2No"
+    },
+    {
+     "label": "They push apart",
+     "to": "c4q2Yes"
+    }
+   ]
+  },
+  "c4q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The same poles push each other away."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Only opposites pull together. Two norths push apart."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "science4"
+    }
+   ]
+  },
+  "c4q3": {
+   "who": "pongal",
+   "say": [
+    "Does a magnet have to touch a pin to pull it?"
+   ],
+   "replies": [
+    {
+     "label": "No, it pulls from nearby",
+     "to": "c4q3Yes"
+    },
+    {
+     "label": "Yes, always",
+     "to": "c4q3No"
+    }
+   ]
+  },
+  "c4q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It pulls through air, and even through paper! *That night, Poori saw a huge, dark monster on the wall. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "science5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It pulls from nearby, even through paper. *That night, Poori saw a huge, dark monster on the wall. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "science5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science5": {
+   "say": [
+    "📖 **Chapter 5: The monster on the wall**",
+    "*The lamp was lit. And there, on the wall, was something enormous. Round. Dark. Poori moved. It moved too.*",
+    "M-m-monster! And it's copying me! 😱"
+   ],
+   "replies": [
+    {
+     "label": "Let's look closer ▶",
+     "to": "c5light"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5light": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Wave at it, Poori."
+    },
+    "It waved back. Wait. Round, like me… Is it *me*?",
+    {
+     "who": "vada",
+     "text": "It's your **shadow**! Light travels in straight lines. It can't bend around you, so behind you there's a dark patch where no lamplight lands."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Why is it so big? ▶",
+     "to": "c5big"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5big": {
+   "say": [
+    "*Poori rolled closer to the lamp. The shadow grew. Poori rolled closer to the wall. It shrank.*",
+    "Near the lamp, I block *lots* of the light, so my shadow is huge. Near the wall, I block less, so it's small.",
+    "I can be a giant whenever I like! 🎈"
+   ],
+   "replies": [
+    {
+     "label": "Does everything do it? ▶",
+     "to": "c5through"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5through": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "Some things let light through, and some don't. 🥞"
+    },
+    {
+     "list": [
+      "**Transparent**: light goes straight through, and you can see clearly. Like clean glass.",
+      "**Translucent**: only some light gets through, all blurry. Like thin paper.",
+      "**Opaque**: no light gets through. Like a brick, or a poori!"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c5ask"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5ask": {
+   "who": "vada",
+   "say": [
+    "Which one makes the darkest shadow?"
+   ],
+   "replies": [
+    {
+     "label": "A wooden door",
+     "to": "c5askYes"
+    },
+    {
+     "label": "A clean glass window",
+     "to": "c5askNo"
+    }
+   ]
+  },
+  "c5askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ Wood is opaque, so it blocks all the light."
+   ],
+   "replies": [
+    {
+     "label": "Sort by light ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5askNo": {
+   "who": "vada",
+   "say": [
+    "A window lets nearly all the light through. The wooden door is opaque, so its shadow is dark."
+   ],
+   "replies": [
+    {
+     "label": "Sort by light ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5game": {
+   "say": [
+    "How much light gets through? Hold it up to the lamp in your mind! 💡",
+    {
+     "widget": "lightGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Make shadow animals ▶",
+     "to": "c5home"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    }
+   ]
+  },
+  "c5home": {
+   "say": [
+    "Let's have a shadow show! Ask a grown-up for a torch. 🔦",
+    {
+     "list": [
+      "Shine it on a wall in a dark room.",
+      "Hook your thumbs together and flap your fingers: a bird!",
+      "Move nearer to the torch, then nearer to the wall."
+     ]
+    },
+    {
+     "who": "pongal",
+     "text": "Never shine a light in anyone's eyes, and never look straight at the Sun."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What makes a shadow?"
+   ],
+   "replies": [
+    {
+     "label": "Dark paint on the wall",
+     "to": "c5q1No"
+    },
+    {
+     "label": "Something blocks the light",
+     "to": "c5q1Yes"
+    }
+   ]
+  },
+  "c5q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The light can't bend around it."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! A shadow is where something blocks the light."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5q2": {
+   "who": "pongal",
+   "say": [
+    "Your hand moves closer to the torch. What does its shadow do?"
+   ],
+   "replies": [
+    {
+     "label": "It gets bigger",
+     "to": "c5q2Yes"
+    },
+    {
+     "label": "It gets smaller",
+     "to": "c5q2No"
+    }
+   ]
+  },
+  "c5q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It blocks more of the light."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Near the torch, your hand blocks more light, so the shadow gets bigger."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "science5"
+    }
+   ]
+  },
+  "c5q3": {
+   "who": "pongal",
+   "say": [
+    "Clean glass lets you see right through. It is…"
+   ],
+   "replies": [
+    {
+     "label": "Opaque",
+     "to": "c5q3No"
+    },
+    {
+     "label": "Transparent",
+     "to": "c5q3Yes"
+    }
+   ]
+  },
+  "c5q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Clear as can be! *Then, from the dark kitchen, came a sound. Boooinnng. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "science6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Opaque things block light. Clean glass is transparent. *Then, from the dark kitchen, came a sound. Boooinnng. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "science6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science6": {
+   "say": [
+    "📖 **Chapter 6: The mystery boing**",
+    "*Boooinnng. Poori tiptoed into the kitchen. (It's hard to tiptoe when you're round.)*",
+    {
+     "who": "idly",
+     "text": "Oh, hello! I'm playing a rubber band. I stretched it over a tiffin box. Listen! *Boing!*"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Where's the sound from? ▶",
+     "to": "c6shake"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6shake": {
+   "say": [
+    "Look at the band when you pluck it! It goes all blurry. It's shaking so fast!",
+    {
+     "who": "vada",
+     "text": "That shaking is the secret. When something shakes quickly back and forth, we say it **vibrates**. To **vibrate** is how every sound starts!"
+    },
+    {
+     "who": "idly",
+     "text": "And when I hold the band still… silence."
+    }
+   ],
+   "replies": [
+    {
+     "label": "How does it reach me? ▶",
+     "to": "c6air"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6air": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "The band shakes the air next to it. That air shakes the air next to *it*, and so on, all the way to your ear. 👂"
+    },
+    "Like passing a secret down a line of friends!",
+    {
+     "who": "vada",
+     "text": "Put your fingers on your throat and hum. Feel that buzz? Your voice is a vibration too."
+    }
+   ],
+   "replies": [
+    {
+     "label": "High and low ▶",
+     "to": "c6high"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6high": {
+   "say": [
+    "*Idly stretched one band tight. Ping! Then a loose one. Bommm.*",
+    {
+     "who": "idly",
+     "text": "Fast shaking makes a **high** sound, like a whistle. Slow shaking makes a **low** sound, like a big drum."
+    },
+    {
+     "who": "pongal",
+     "text": "And big shakes are **loud**, small shakes are **quiet**. High and loud are not the same thing!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c6ask"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6ask": {
+   "who": "vada",
+   "say": [
+    "A mosquito flaps its wings hundreds of times a second. What sound do we hear? 🦟"
+   ],
+   "replies": [
+    {
+     "label": "A low rumble",
+     "to": "c6askNo"
+    },
+    {
+     "label": "A high whine",
+     "to": "c6askYes"
+    }
+   ]
+  },
+  "c6askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ Very fast shaking makes a high sound. Eeeeee!"
+   ],
+   "replies": [
+    {
+     "label": "High or low? ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6askNo": {
+   "who": "vada",
+   "say": [
+    "A low rumble needs slow shaking. A mosquito's wings are super fast, so we hear a high whine. Eeeeee!"
+   ],
+   "replies": [
+    {
+     "label": "High or low? ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6game": {
+   "say": [
+    "Listen in your head. Is the sound high or low? 🎵",
+    {
+     "widget": "soundGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Make a band ▶",
+     "to": "c6home"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    }
+   ]
+  },
+  "c6home": {
+   "say": [
+    "Make a glass xylophone! Ask a grown-up to help. 🥛",
+    {
+     "list": [
+      "Line up some glasses of the same kind.",
+      "Pour a different amount of water in each.",
+      "Tap them gently with a spoon."
+     ]
+    },
+    "More water makes the glass shake more slowly, so the sound is lower. Can you play a tune?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does a thing do when it makes a sound?"
+   ],
+   "replies": [
+    {
+     "label": "It vibrates",
+     "to": "c6q1Yes"
+    },
+    {
+     "label": "It glows",
+     "to": "c6q1No"
+    }
+   ]
+  },
+  "c6q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Shake, shake, shake!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Every sound starts when something vibrates."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6q2": {
+   "who": "pongal",
+   "say": [
+    "What does very fast shaking make?"
+   ],
+   "replies": [
+    {
+     "label": "A low sound",
+     "to": "c6q2No"
+    },
+    {
+     "label": "A high sound",
+     "to": "c6q2Yes"
+    }
+   ]
+  },
+  "c6q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Like a whistle or a mosquito."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Slow shaking is low. Fast shaking makes a high sound, like a whistle."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "science6"
+    }
+   ]
+  },
+  "c6q3": {
+   "who": "pongal",
+   "say": [
+    "How does a sound get from the drum to your ear?"
+   ],
+   "replies": [
+    {
+     "label": "It shakes the air",
+     "to": "c6q3Yes"
+    },
+    {
+     "label": "It slides on the floor",
+     "to": "c6q3No"
+    }
+   ]
+  },
+  "c6q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The air passes the shake along. *Everybody danced to Idly's band, until Poori stopped. \"Something inside is going thump!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "science7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It shakes the air, all the way to you. *Everybody danced, until Poori stopped. \"Something inside is going thump!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "science7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science7": {
+   "say": [
+    "📖 **Chapter 7: Thump, thump!**",
+    "*Poori had danced for an hour. Now Poori lay on the mat, going puff, puff, puff.*",
+    "Thump, thump, thump! Is it a drum? No… I think I'm just full of steam. But what about *you*? What's inside **you**?"
+   ],
+   "replies": [
+    {
+     "label": "Let's find out! ▶",
+     "to": "c7heart"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7heart": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Put your hand on your chest. That thump is your **heart**. It's a pump, about as big as your own fist. ❤️"
+    },
+    "It pushes blood all around your body. Blood carries food and oxygen to every part of you.",
+    "It never takes a holiday! It beats about 100,000 times every day."
+   ],
+   "replies": [
+    {
+     "label": "And the puffing? ▶",
+     "to": "c7lungs"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7lungs": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "When you breathe in, air fills your **lungs**. They're like two soft, spongy bags. 🫁"
+    },
+    "Remember the oxygen that leaves give out? Your lungs take it from the air and pass it to your blood.",
+    "And when you dance, your body needs more. So you breathe faster, and your heart beats faster!"
+   ],
+   "replies": [
+    {
+     "label": "What holds you up? ▶",
+     "to": "c7bones"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7bones": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Your **bones** hold you up. Without them, you'd be as floppy as a wet dosa!"
+    },
+    {
+     "who": "dosa",
+     "text": "Hey!"
+    },
+    {
+     "who": "vada",
+     "text": "A grown-up has 206 bones. **Muscles** pull on them, and that's how you move. And your **brain** is the boss of it all. 🧠"
+    }
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c7ask"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7ask": {
+   "who": "vada",
+   "say": [
+    "You run up the stairs. Why does your heart beat faster?"
+   ],
+   "replies": [
+    {
+     "label": "My heart is scared",
+     "to": "c7askNo"
+    },
+    {
+     "label": "My body needs more oxygen",
+     "to": "c7askYes"
+    }
+   ]
+  },
+  "c7askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ Hard-working muscles need more, so the heart speeds up."
+   ],
+   "replies": [
+    {
+     "label": "Who does what? ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7askNo": {
+   "who": "vada",
+   "say": [
+    "It isn't scared, it's helping! Your muscles need more oxygen, so your heart pumps faster."
+   ],
+   "replies": [
+    {
+     "label": "Who does what? ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7game": {
+   "say": [
+    "Every part has a job. Who does this one? 🧍",
+    {
+     "widget": "bodyGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Count your heartbeat ▶",
+     "to": "c7home"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    }
+   ]
+  },
+  "c7home": {
+   "say": [
+    "Be a heart scientist! ❤️",
+    {
+     "list": [
+      "Sit still. Put your hand on your chest, or two fingers on your wrist.",
+      "Feel the thumps for a little while.",
+      "Now jump ten times, and feel again."
+     ]
+    },
+    "Is it faster? How long until it slows down? Scientists ask questions like that all day."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does your heart do?"
+   ],
+   "replies": [
+    {
+     "label": "It pumps blood",
+     "to": "c7q1Yes"
+    },
+    {
+     "label": "It makes bones",
+     "to": "c7q1No"
+    }
+   ]
+  },
+  "c7q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ All day and all night."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Your heart is a pump. It pushes blood all around your body."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7q2": {
+   "who": "pongal",
+   "say": [
+    "Where does the air go when you breathe in?"
+   ],
+   "replies": [
+    {
+     "label": "Into my tummy",
+     "to": "c7q2No"
+    },
+    {
+     "label": "Into my lungs",
+     "to": "c7q2Yes"
+    }
+   ]
+  },
+  "c7q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Two soft, spongy bags of air."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Your tummy is for food. Air goes into your lungs."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "science7"
+    }
+   ]
+  },
+  "c7q3": {
+   "who": "pongal",
+   "say": [
+    "What pulls on your bones to make you move?"
+   ],
+   "replies": [
+    {
+     "label": "Muscles",
+     "to": "c7q3Yes"
+    },
+    {
+     "label": "Tiny strings",
+     "to": "c7q3No"
+    }
+   ]
+  },
+  "c7q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Even a smile needs muscles! *Then it rained. In the morning there was a big puddle. By lunch, it was gone! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "science8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q3No": {
+   "who": "pongal",
+   "say": [
+    "Like a puppet? No! Your muscles do it. *Then it rained. In the morning there was a big puddle. By lunch, it was gone! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "science8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science8": {
+   "say": [
+    "📖 **Chapter 8: Who drank the puddle?**",
+    "*This morning: a lovely big puddle. Now: dry ground. Poori looked at everyone, one by one.*",
+    "All right. Who drank it? Was it the cat? 🐈"
+   ],
+   "replies": [
+    {
+     "label": "Look for clues ▶",
+     "to": "c8up"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8up": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Nobody drank it. It went **up**. 🕵️"
+    },
+    "The Sun warmed the water, and bit by bit it turned into a gas that mixed into the air. You can't see it. We say it **evaporated**.",
+    "That's how wet clothes dry on the line, too! To **evaporate** is to turn from liquid into gas."
+   ],
+   "replies": [
+    {
+     "label": "And then? ▶",
+     "to": "c8cloud"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8cloud": {
+   "say": [
+    "High in the sky, it's cold. There the gas turns back into tiny drops of water. That's called to **condense**.",
+    "Have you seen drops on the *outside* of a cold glass? Same thing! They came from the air.",
+    "Millions and millions of tiny drops, all floating together… that's a **cloud**! ☁️"
+   ],
+   "replies": [
+    {
+     "label": "So rain is… ▶",
+     "to": "c8rain"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8rain": {
+   "say": [
+    "The tiny drops bump and join. They get bigger and heavier, until they fall. Rain! 🌧️",
+    "Then the rain makes puddles, rivers and seas, and the Sun warms them again. Up, and down, and up. It's called the **water cycle**.",
+    {
+     "who": "pongal",
+     "text": "The water in your cup is very, very old. Maybe a dinosaur drank it once! 🦕"
+    }
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c8ask"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8ask": {
+   "who": "vada",
+   "say": [
+    "You hang out a wet towel. Where does the water go when it dries?"
+   ],
+   "replies": [
+    {
+     "label": "Into the air",
+     "to": "c8askYes"
+    },
+    {
+     "label": "It disappears forever",
+     "to": "c8askNo"
+    }
+   ]
+  },
+  "c8askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ It evaporates, and it may come back as rain."
+   ],
+   "replies": [
+    {
+     "label": "Build the rain ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8askNo": {
+   "who": "vada",
+   "say": [
+    "It looks that way! But the water is still there, as a gas in the air. It may come back as rain."
+   ],
+   "replies": [
+    {
+     "label": "Build the rain ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8game": {
+   "say": [
+    "Help our puddle travel to the sky and back! 🌦️",
+    {
+     "widget": "rainGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Make a puddle test ▶",
+     "to": "c8home"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    }
+   ]
+  },
+  "c8home": {
+   "say": [
+    "Try this on a sunny day! ☀️",
+    {
+     "list": [
+      "Pour a little water on a dry floor outside.",
+      "Draw around the puddle with chalk.",
+      "Come back after a while and draw around it again."
+     ]
+    },
+    "What do you see? Now try one in the shade. Which one shrinks faster? Say your prediction first!"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does water do when it evaporates?"
+   ],
+   "replies": [
+    {
+     "label": "It turns into ice",
+     "to": "c8q1No"
+    },
+    {
+     "label": "It turns into a gas",
+     "to": "c8q1Yes"
+    }
+   ]
+  },
+  "c8q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And the gas mixes into the air."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Ice needs cold. When water evaporates it turns into a gas and mixes into the air."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8q2": {
+   "who": "pongal",
+   "say": [
+    "What are clouds made of?"
+   ],
+   "replies": [
+    {
+     "label": "Tiny drops of water",
+     "to": "c8q2Yes"
+    },
+    {
+     "label": "Cotton wool",
+     "to": "c8q2No"
+    }
+   ]
+  },
+  "c8q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Tiny drops, and sometimes tiny bits of ice too."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8q2No": {
+   "who": "pongal",
+   "say": [
+    "They do look soft! But clouds are tiny drops of water, and sometimes tiny bits of ice."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "science8"
+    }
+   ]
+  },
+  "c8q3": {
+   "who": "pongal",
+   "say": [
+    "Why do wet clothes dry faster in the sun?"
+   ],
+   "replies": [
+    {
+     "label": "The Sun drinks it",
+     "to": "c8q3No"
+    },
+    {
+     "label": "Warm water evaporates faster",
+     "to": "c8q3Yes"
+    }
+   ]
+  },
+  "c8q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Heat speeds it up. *That night the clouds went away, and Poori looked up at the biggest question of all. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "science9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Warm water evaporates faster. *That night the clouds went away, and Poori looked up at the biggest question of all. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "science9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science9": {
+   "say": [
+    "📖 **Chapter 9: Poori goes to space**",
+    "*It was late. Poori lay on the terrace and looked at the stars. Then Poori's eyes closed, and…* 3… 2… 1… **PUFF!**",
+    "I'm flying! I knew all this steam was good for something! 🚀🎈"
+   ],
+   "replies": [
+    {
+     "label": "Look back at Earth ▶",
+     "to": "c9earth"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9earth": {
+   "say": [
+    "*Far below was a beautiful ball, blue and white and green.*",
+    "That's home! It's round, just like me! 🌍",
+    {
+     "who": "vada",
+     "text": "The Earth **spins**, once every day. When your side faces the Sun, it's day. When it turns away, it's night."
+    },
+    "So the Sun doesn't go to bed. *We* turn around!"
+   ],
+   "replies": [
+    {
+     "label": "Land on the Moon ▶",
+     "to": "c9moon"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9moon": {
+   "say": [
+    "*Poori landed on the Moon and gave a little hop. Up, up, up… and slowly down.* Wheeee! 🌕",
+    {
+     "who": "vada",
+     "text": "The Moon pulls on you less than the Earth does. That pull is called **gravity**. It's what brings a ball back down when you throw it."
+    },
+    {
+     "who": "vada",
+     "text": "And the Moon has no light of its own. It shines because the Sun lights it up."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Visit the planets ▶",
+     "to": "c9planets"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9planets": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "The Earth is a **planet**. Eight planets travel around the Sun. Each one's path is called its **orbit**. For the Earth, once around takes a year."
+    },
+    {
+     "who": "vada",
+     "text": "Start nearest the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. 🪐"
+    },
+    "How will I remember that? I know! **M**y **V**ery **E**ager **M**onkey **J**ust **S**aw **U**nusual **N**oodles! 🐒🍜"
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c9ask"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9ask": {
+   "who": "vada",
+   "say": [
+    "It's night where you are. Why?"
+   ],
+   "replies": [
+    {
+     "label": "The Sun switched off",
+     "to": "c9askNo"
+    },
+    {
+     "label": "My side turned from the Sun",
+     "to": "c9askYes"
+    }
+   ]
+  },
+  "c9askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ The Earth keeps on spinning, so morning will come."
+   ],
+   "replies": [
+    {
+     "label": "Line up the planets ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9askNo": {
+   "who": "vada",
+   "say": [
+    "The Sun never switches off! Your side of the Earth has turned away from it. Morning will come."
+   ],
+   "replies": [
+    {
+     "label": "Line up the planets ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9game": {
+   "say": [
+    "Fly past all eight planets. Start nearest the Sun! ☀️",
+    {
+     "widget": "planetGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Time to go home ▶",
+     "to": "c9end"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    }
+   ]
+  },
+  "c9end": {
+   "say": [
+    "*Then gravity gave a gentle tug, and down came Poori. Down, down, down… flop. Onto the mat.*",
+    {
+     "who": "pongal",
+     "text": "Wake up, sleepyhead. It's morning. Our side is facing the Sun again! ☀️"
+    },
+    "It was a dream? But I learned so much! Steam, magnets, shadows, sounds, hearts, rain and planets. And I *still* have questions!"
+   ],
+   "replies": [
+    {
+     "label": "That's the best part ▶",
+     "to": "c9medal"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9medal": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Scientists never run out of questions. They just find better ones. 🔬"
+    },
+    "In 2023, India's Chandrayaan-3 landed near the Moon's south pole. It all started with someone looking up and asking *why?*",
+    "That's me! And that's *you*. Never stop asking, scientist! 🏅"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Why do we have day and night?"
+   ],
+   "replies": [
+    {
+     "label": "The Earth spins",
+     "to": "c9q1Yes"
+    },
+    {
+     "label": "The Sun goes to sleep",
+     "to": "c9q1No"
+    }
+   ]
+  },
+  "c9q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Once around, every day."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The Sun keeps shining. The Earth spins, so we turn towards it and away again."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9q2": {
+   "who": "pongal",
+   "say": [
+    "Why does a ball come back down when you throw it up?"
+   ],
+   "replies": [
+    {
+     "label": "It gets tired",
+     "to": "c9q2No"
+    },
+    {
+     "label": "Gravity pulls it",
+     "to": "c9q2Yes"
+    }
+   ]
+  },
+  "c9q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The Earth pulls everything towards it."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9q2No": {
+   "who": "pongal",
+   "say": [
+    "Ha, poor ball! It's gravity. The Earth pulls everything towards it."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9q3": {
+   "who": "pongal",
+   "say": [
+    "What makes the Moon shine?"
+   ],
+   "replies": [
+    {
+     "label": "The Sun lights it up",
+     "to": "c9q3Yes"
+    },
+    {
+     "label": "A big lamp inside",
+     "to": "c9q3No"
+    }
+   ]
+  },
+  "c9q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Its grey rock bounces sunlight down to us. Well done, scientist. *The end.* 🎉"
    ],
    "replies": [
     {
@@ -1162,10 +3422,10 @@
     }
    ]
   },
-  "c3q3No": {
+  "c9q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Leaves give out oxygen. So be nice to trees! You're a real scientist now. 🏅 *More questions are in the kitchen.*"
+    "Not quite! It has no light of its own. The Sun lights it up. Well done, scientist. *The end.* 🎉"
    ],
    "replies": [
     {

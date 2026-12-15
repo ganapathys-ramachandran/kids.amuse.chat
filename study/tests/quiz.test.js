@@ -46,8 +46,65 @@ test("maths: the marked answer is right, and the only right one, in hundreds of 
   assert.equal(places.size, 3, "the answer isn't always in the same place");
 });
 
+test("maths 4-9: the marked answer is right, and the only right one, in hundreds of games", () => {
+  for (let seed = 1; seed < 400; seed++) {
+    const only = (r, value) => assert.deepEqual(r.options.filter((o) => o === String(value)), [right(r)], `${r.ask} ${r.options}`);
+    const places = Q.places(seeded(seed));
+    wellFormed(places, 4);
+    for (const r of places) only(r, r.blocks[0] * 100 + r.blocks[1] * 10 + r.blocks[2]);
+    const shares = Q.shares(seeded(seed));
+    wellFormed(shares, 4);
+    for (const r of shares) {
+      const [total, friends] = r.ask.match(/\d+/g).map(Number);
+      if (/each/.test(r.ask)) assert.equal(total % friends, 0, "no leftovers when asking how many each");
+      only(r, /left over/.test(r.ask) ? total % friends : total / friends);
+      assert.equal([...new Intl.Segmenter("en").segment(r.big.text)].length, total, "the picture shows them all");
+      for (const o of r.options) assert.ok(Number(o) >= 0);
+    }
+    const changes = Q.changes(seeded(seed));
+    wellFormed(changes, 4);
+    for (const r of changes) {
+      const [price, note] = r.ask.match(/\d+/g).map(Number);
+      assert.ok(price > 0 && price < note);
+      only(r, `₹${note - price}`);
+    }
+    const clocks = Q.clocks(seeded(seed));
+    wellFormed(clocks, 4);
+    for (const r of clocks) {
+      only(r, `${r.clock[0]}:${String(r.clock[1]).padStart(2, "0")}`);
+      for (const o of r.options) assert.match(o, /^([1-9]|1[0-2]):[0-5]\d$/);
+    }
+    const shapes = Q.shapes(seeded(seed));
+    wellFormed(shapes, 4);
+    for (const r of shapes) {
+      only(r, r.shape.name);
+      assert.ok(!(r.options.includes("Square") && r.options.includes("Rectangle")), "a square is a rectangle too");
+    }
+    const charts = Q.charts(seeded(seed));
+    wellFormed(charts, 4);
+    for (const r of charts) assert.equal(new Set(r.chart.map((v) => v.n)).size, r.chart.length, "no two bars the same");
+    const [most, one, more, all] = charts;
+    const count = (r, name) => r.chart.find((v) => v.name === name).n;
+    assert.ok(right(most).endsWith(most.chart.slice().sort((a, b) => b.n - a.n)[0].name));
+    only(one, count(one, one.ask.match(/the (\w+) come/)[1]));
+    const [, a, b] = more.ask.match(/the (\w+) come than the (\w+)/);
+    only(more, count(more, a) - count(more, b));
+    only(all, all.chart.reduce((s, v) => s + v.n, 0));
+  }
+});
+
+test("maths: the clock says the time in words, and quarter to 1 comes after 12", () => {
+  const said = {};
+  for (let seed = 1; seed < 400; seed++) for (const r of Q.clocks(seeded(seed))) said[right(r)] = r.why;
+  assert.equal(Object.keys(said).length, 48);
+  assert.equal(said["4:30"], "It's half past 4.");
+  assert.equal(said["12:45"], "It's quarter to 1.");
+  assert.equal(said["9:00"], "It's 9 o'clock.");
+});
+
 test("science: every thing has its group; every game has something from each group", () => {
-  for (const [set, names] of [["state", ["Solid", "Liquid", "Gas"]], ["sink", ["Sink", "Float"]]]) {
+  for (const [set, names] of [["state", ["Solid", "Liquid", "Gas"]], ["sink", ["Sink", "Float"]], ["magnet", ["Sticks", "Doesn't stick"]],
+    ["light", ["All of it", "Some of it", "None of it"]], ["sound", ["High", "Low"]], ["body", ["Heart", "Lungs", "Brain", "Bones"]]]) {
     for (let seed = 1; seed < 60; seed++) {
       const rounds = Q.groups(THINGS, set, "?", seeded(seed));
       wellFormed(rounds, 6, names.length);
@@ -56,7 +113,9 @@ test("science: every thing has its group; every game has something from each gro
       for (const r of rounds) assert.equal(THINGS.find((t) => t.set === set && r.ask.startsWith(`${t.name}:`)).group, right(r));
     }
   }
-  assert.ok(STEPS.length >= 5);
+  const steps = (set) => STEPS.filter((s) => s.set === set).map((s) => s.step);
+  assert.deepEqual(steps("planets"), ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]);
+  for (const set of ["seed", "rain"]) assert.equal(steps(set).length, 6);
 });
 
 test("languages: the same words in each, no duplicates, in their own script", () => {

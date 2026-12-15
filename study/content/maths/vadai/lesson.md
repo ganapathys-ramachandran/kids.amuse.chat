@@ -3,11 +3,11 @@ lesson: maths
 start: start
 narrator: vada
 count: /study/maths
-widgets: trayGame | sliceGame | trailGame
+widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame
 order: 1
 page: maths
 pageTitle: Lesson 3: Maths
-description: A maths detective story on Amuse: count trays the quick way, share a dosa fairly and follow a number trail with Vadai. Tap-only games for curious kids, free, no sign-up.
+description: Maths detective stories on Amuse: times tables, fractions, big numbers, sharing, money, time, shapes and charts with Vadai. Tap-only games for kids, free, no sign-up.
 face: vada
 subtitle: Lesson 3 · maths with Vadai
 subtitleShort: Maths
@@ -15,7 +15,7 @@ heading: Amuse: learn Maths with Vadai
 chatWith: Vadai
 games: quiz-logic.js | quiz-games.js
 cardName: Maths
-card: A detective story with numbers: help Vadai find the missing idlis with **times tables**, share a dosa with **fractions**, and follow a trail of **patterns**. A fresh game every time.
+card: Nine detective chapters with Vadai: find the missing idlis with **times tables** and **fractions**, then solve the case of the golden spoon with **money**, **time**, **shapes** and **charts**. Fresh games every time.
 cardGo: Start the story →
 ---
 
@@ -50,13 +50,43 @@ No scary sums here. Just clues, snacks and *you*.
 
 ## menu
 
-Pick a case to solve! 🔍 There are 3 so far, and more are in the kitchen.
+Pick a case to solve! 🔍 There are 9 chapters in all.
+
+→ [Part 1 · Missing idlis](#menuA)
+→ [Part 2 · Golden spoon](#menuB)
+→ [Part 3 · Who did it?](#menuC)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuA
+
+**Part 1: The missing idlis.** Times tables, fractions and patterns. 🍽️
 
 → [Chapter 1 · Missing idlis](#maths1)
 → [Chapter 2 · Fair shares](#maths2)
 → [Chapter 3 · The number trail](#maths3)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [Part 2 · Golden spoon](#menuB)
+→ [All chapters](#menu)
+
+## menuB
+
+**Part 2: The golden spoon.** Big numbers, sharing and money. 🥄
+
+→ [Chapter 4 · Missing spoon](#maths4)
+→ [Chapter 5 · The last laddu](#maths5)
+→ [Chapter 6 · The shiny coin](#maths6)
+→ [Part 3 · Who did it?](#menuC)
+→ [All chapters](#menu)
+
+## menuC
+
+**Part 3: Who did it?** Time, shapes and charts. 🕵️
+
+→ [Chapter 7 · Stopped clock](#maths7)
+→ [Chapter 8 · Muddy shapes](#maths8)
+→ [Chapter 9 · The proof](#maths9)
+→ [Part 1 · Missing idlis](#menuA)
+→ [All chapters](#menu)
 
 ## friends
 
@@ -77,7 +107,7 @@ Here's my detective team! 🍽️
 
 Hello, grown-up! 👋 This is **Maths**, part of **Amuse**, a small hobby project for kids.
 
-It covers multiplication as rows, simple fractions, and number patterns with odd and even. The numbers in the games change every time.
+It covers times tables, simple fractions, patterns, place value, division with remainders, money, telling the time, shapes and bar charts. The numbers in the games change every time.
 
 It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
 
