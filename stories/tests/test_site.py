@@ -165,6 +165,22 @@ class StoriesSiteTests(unittest.TestCase):
             if 'class="cover"' in page.html:
                 self.assertRegex(page.html, r"(AI image model|AI பட மாதிரி)", f"{rel}: say the picture was made with an AI")
 
+    def test_text_is_readable_on_every_page_card_in_light_and_dark(self):
+        css = (SITE / "styles.css").read_text(encoding="utf-8")
+        light, dark = re.findall(r":root \{(.*?)\}", css, re.S)[:2]
+        light, dark = (dict(re.findall(r"(--[\w-]+): (#[0-9a-f]{6});", block)) for block in (light, dark))
+
+        def brightness(colour):
+            parts = [int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            parts = [p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+            return 0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]
+
+        self.assertIn(".page.moral { background: var(--moral-bg);", css, "the lesson card must change with dark mode")
+        for name, tokens in (("light", light), ("dark", {**light, **dark})):
+            for card in ("--bg", "--card", "--potd-bg", "--moral-bg"):
+                low, high = sorted((brightness(tokens["--fg"]), brightness(tokens[card])))
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 7, f"{name}: --fg on {card}")
+
     def test_language_menus_link_to_real_pages(self):
         for rel, page in self.pages.items():
             menu = re.search(r'<details class="lang-menu">.*?</details>', page.html, re.S)

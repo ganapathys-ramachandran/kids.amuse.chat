@@ -311,6 +311,7 @@ a.corner:hover { border-color: var(--accent); }
   aspect-ratio: 1; border: 1px dashed var(--rule); background: var(--card); color: var(--fg); font: inherit; font-weight: 800;
   font-size: 1.15rem; padding: 0; cursor: pointer; user-select: none; -webkit-user-select: none;
 }
+.qc[class*=" q"], .qc.bad { color: #2b2622; } /* always pale, also in dark mode */
 .qc.q0 { background: #ffe8cc; } .qc.q1 { background: #d3f9d8; } .qc.q2 { background: #d0ebff; }
 .qc.q3 { background: #ffdeeb; } .qc.q4 { background: #fff3bf; } .qc.q5 { background: #e5dbff; }
 .qc.bad { background: repeating-linear-gradient(45deg, #ffe3e3 0 6px, #fff5f5 6px 12px); }
@@ -373,7 +374,7 @@ a.corner:hover { border-color: var(--accent); }
 .ladders { position: relative; display: grid; width: 100%; max-width: 26rem; margin: 0.5rem auto; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; }
 .ladders.cols-6 { grid-template-columns: repeat(6, 1fr); }
 .ladders.cols-10 { grid-template-columns: repeat(10, 1fr); }
-.sqr { aspect-ratio: 1; background: #fff9db; position: relative; display: grid; place-items: center; }
+.sqr { aspect-ratio: 1; background: #fff9db; color: #2b2622; position: relative; display: grid; place-items: center; }
 .sqr.alt { background: #ffe8cc; }
 .sqr small { position: absolute; top: 1px; left: 3px; font-size: 0.62rem; font-weight: 700; opacity: 0.7; }
 .cols-6 .sqr small { font-size: 0.8rem; }
