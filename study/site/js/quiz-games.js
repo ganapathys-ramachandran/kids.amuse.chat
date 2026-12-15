@@ -24,6 +24,64 @@
     line.classList.add("pop");
   }
 
+  const SVG = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs, ...children) {
+    const node = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    node.append(...children);
+    return node;
+  }
+  // A point on a circle of radius r around (cx, cy); 0 degrees is straight up, going clockwise.
+  const around = (cx, cy, r, deg) => {
+    const a = ((deg - 90) * Math.PI) / 180;
+    return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)];
+  };
+
+  function clockFace([h, m]) {
+    const face = svg("svg", { viewBox: "0 0 200 200", class: "quiz-svg", role: "img", "aria-label": `A clock. The long hand points at ${m / 5 || 12}. The short hand ${m ? `is just after ${h}` : `points at ${h}`}.` });
+    face.append(svg("circle", { cx: 100, cy: 100, r: 94, class: "clock-face" }));
+    for (let i = 1; i <= 12; i++) {
+      const [x, y] = around(100, 100, 76, i * 30);
+      face.append(svg("text", { x, y, class: "clock-num" }, String(i)));
+    }
+    const hand = (cls, r, deg) => {
+      const [x2, y2] = around(100, 100, r, deg);
+      face.append(svg("line", { x1: 100, y1: 100, x2, y2, class: cls }));
+    };
+    hand("clock-hour", 38, (h % 12) * 30 + m / 2);
+    hand("clock-minute", 62, m * 6);
+    face.append(svg("circle", { cx: 100, cy: 100, r: 6, class: "clock-pin" }));
+    return face;
+  }
+
+  function flatShape({ name, sides, turn }) {
+    const box = svg("svg", { viewBox: "0 0 200 200", class: "quiz-svg", role: "img", "aria-label": sides ? `A shape with ${sides} straight sides${sides === 4 ? (name === "Square" ? ", all the same length" : ", two long and two short") : ""}` : "A perfectly round shape" });
+    if (!sides) box.append(svg("circle", { cx: 100, cy: 100, r: 75, class: "quiz-shape" }));
+    else if (name === "Rectangle") box.append(svg("rect", { x: 20, y: 62, width: 160, height: 76, class: "quiz-shape", transform: `rotate(${turn} 100 100)` }));
+    else box.append(svg("polygon", { class: "quiz-shape", points: Array.from({ length: sides }, (_, i) => around(100, 100, 85, turn + (i * 360) / sides).join()).join(" ") }));
+    return box;
+  }
+
+  function barChart(bars) {
+    const chart = svg("svg", { viewBox: "0 0 300 210", class: "quiz-svg quiz-chart", role: "img", "aria-label": `A bar chart of visits: ${bars.map((b) => `${b.name} ${b.n}`).join(", ")}` });
+    const y = (n) => 175 - n * 20;
+    for (let n = 0; n <= 8; n++) {
+      chart.append(svg("line", { x1: 28, x2: 295, y1: y(n), y2: y(n), class: "chart-line" }), svg("text", { x: 14, y: y(n), class: "chart-num" }, String(n)));
+    }
+    bars.forEach((b, i) => {
+      const x = 42 + i * 65;
+      chart.append(svg("rect", { x, y: y(b.n), width: 42, height: b.n * 20, rx: 4, class: `chart-bar bar-${i}` }), svg("text", { x: x + 21, y: 195, class: "chart-who" }, b.emoji));
+    });
+    return chart;
+  }
+
+  // Crates of 100 (a 10 by 10 grid), packets of 10 (a strip) and loose ones, drawn to scale.
+  function crates([h, t, o]) {
+    const group = (n, cls) => el("div", { className: "quiz-blocks-row" }, ...Array.from({ length: n }, () => el("i", { className: cls })));
+    return el("div", { className: "quiz-blocks", role: "img", "aria-label": `${h} crates of 100, ${t} packets of 10 and ${o} loose` },
+      ...[[h, "hundred"], [t, "ten"], [o, "one"]].filter(([n]) => n).map(([n, cls]) => group(n, cls)));
+  }
+
   // Whatever there is to look at in a round.
   function picture(round) {
     if (round.tray) {
@@ -41,6 +99,11 @@
       pie.style.background = `conic-gradient(${stops.join(", ")})`;
       return pie;
     }
+    if (round.blocks) return crates(round.blocks);
+    if (round.clock) return clockFace(round.clock);
+    if (round.shape) return flatShape(round.shape);
+    if (round.chart) return barChart(round.chart);
+    if (round.big) return el("p", { className: `quiz-big${round.big.small ? " quiz-pile" : ""}`, role: "img", "aria-label": round.big.label, textContent: round.big.text });
     if (round.trail) return el("p", { className: "quiz-big", textContent: `${round.trail.join("  →  ")}  →  ❓` });
     if (round.word) {
       return el("p", { className: "quiz-big" }, el("span", { textContent: round.word.text, lang: round.word.lang }), ...(round.word.sound ? [el("small", { textContent: round.word.sound })] : []));
@@ -106,7 +169,7 @@
   }
 
   // Tap the steps in the right order. Rows: { set, emoji, step }, already in order in the table.
-  function inOrder(title, hint, set, cheer) {
+  function inOrder(title, hint, set, cheer, words = { first: "What happens first?", early: "Not yet! Something else has to happen before that. 🔍", next: "Yes! ✅ And then?" }) {
     return (opts) => {
       const solved = (opts && opts.solved) || noop;
       const rand = (opts && opts.rand) || Math.random;
@@ -122,15 +185,15 @@
         let at = 0;
         done.replaceChildren();
         again.hidden = true;
-        line.textContent = "What happens first?";
+        line.textContent = words.first;
         pile.replaceChildren(...Q.shuffle(steps, rand).map((text) => {
           const b = el("button", { type: "button", textContent: text });
           b.addEventListener("click", () => {
-            if (text !== steps[at]) return say(line, "Not yet! Something else has to happen before that. 🔍");
+            if (text !== steps[at]) return say(line, words.early);
             at++;
             b.remove();
             done.append(el("li", { textContent: text }));
-            if (at < steps.length) return say(line, "Yes! ✅ And then?");
+            if (at < steps.length) return say(line, words.next);
             say(line, cheer);
             again.hidden = false;
             solved();
@@ -146,12 +209,6 @@
 
   // Trace the letters: a pale letter to draw over with a finger or mouse. Nobody marks it; the line lives only
   // on the page and goes when you rub it out or move on.
-  const SVG = "http://www.w3.org/2000/svg";
-  function svg(tag, attrs) {
-    const node = document.createElementNS(SVG, tag);
-    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-    return node;
-  }
   function tracing(lang, set) {
     return () => {
       const letters = data["language-letters"].filter((r) => r.lang === lang && r.set === set);
@@ -217,6 +274,19 @@
     stateGame: quiz("Solid, liquid or gas? 🧊", "Does it keep its shape, pour, or float about?", things("state", "what is it?"), "Super sorting! 🎉"),
     sinkGame: quiz("Sink or float? 🛁", "Guess first. That's what scientists do!", things("sink", "what will it do in water?"), "Splash! Super science! 🎉"),
     seedGame: inOrder("Wake the seed 🌱", "Tap the steps in the right order.", "seed", "From a seed to a plant, and back to new seeds! 🎉"),
+    placeGame: quiz("Count the crates 📦", "Big crate = 100, long packet = 10, small one = 1.", (rand) => Q.places(rand), "You can count anything! 🎉"),
+    shareGame: quiz("Fair shares 🍬", "Deal them out evenly. Some may be left over.", (rand) => Q.shares(rand), "Everybody's happy! 🎉"),
+    changeGame: quiz("The snack shop 🛍️", "Count up from the price to the note.", (rand) => Q.changes(rand), "Ting! Best shopkeeper ever! 🎉"),
+    clockGame: quiz("What's the time? 🕰️", "Short hand for the hour, long hand for the minutes.", (rand) => Q.clocks(rand), "Right on time! 🎉"),
+    shapeGame: quiz("Shape detective 📐", "Count the sides. Tilting doesn't change a shape!", (rand) => Q.shapes(rand), "You're in great shape! 🎉"),
+    chartGame: quiz("Who came to the window? 📊", "Look at the top of each bar, then across to the number.", (rand) => Q.charts(rand), "That's proof! 🎉"),
+    magnetGame: quiz("Magnet test 🧲", "Guess first. Not every metal sticks!", things("magnet", "what will a magnet do?"), "Click! You've got it! 🎉"),
+    lightGame: quiz("Light test 💡", "How much light gets through?", things("light", "how much light gets through?"), "Bright thinking! 🎉"),
+    soundGame: quiz("High or low? 🎵", "Fast shaking is high. Slow shaking is low.", things("sound", "high or low?"), "What sharp ears! 🎉"),
+    bodyGame: quiz("Who does this job? 🧍", "Which part of you is it?", things("body", "which part?"), "You know yourself inside out! 🎉"),
+    rainGame: inOrder("The puddle's trip 🌦️", "Tap the steps in the right order. Start with the puddle.", "rain", "Up, down, and round again: the water cycle! 🎉"),
+    planetGame: inOrder("Fly past the planets 🪐", "Tap them in order, starting nearest the Sun.", "planets", "All eight! What a trip! 🎉",
+      { first: "Which planet is nearest the Sun?", early: "Not yet! Another planet comes before that one. 🔭", next: "Yes! ✅ And the next one out?" }),
   };
   const letterGame = (lang, set, title) =>
     quiz(title, "Look closely at the letter, then tap.", (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");

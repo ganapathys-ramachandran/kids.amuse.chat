@@ -25,3 +25,37 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | sink | 🍃 | A leaf | Float | A leaf is light for its size. |
 | sink | 🧊 | An ice cube | Float | Ice is a little lighter than the same amount of water. |
 | sink | 🏐 | A ball full of air | Float | Air is very light for its size. |
+| magnet | 🔩 | An iron bolt | Sticks | Iron is what magnets pull best. |
+| magnet | 📎 | A steel paper clip | Sticks | Steel is mostly iron. |
+| magnet | 🧷 | A steel safety pin | Sticks | Steel is mostly iron. |
+| magnet | 🍳 | An iron dosa pan | Sticks | It's iron, so even a heavy pan is pulled. |
+| magnet | 💍 | A gold ring | Doesn't stick | Gold is a metal, but magnets don't pull it. |
+| magnet | 🥤 | An aluminium can | Doesn't stick | Aluminium is a metal, but magnets don't pull it. |
+| magnet | ✏️ | A wooden pencil | Doesn't stick | Wood isn't iron. |
+| magnet | 🏺 | A clay pot | Doesn't stick | A clay pot isn't iron. |
+| magnet | 🧦 | A cotton sock | Doesn't stick | Cotton isn't iron. Your feet are safe! |
+| light | 🪟 | A clean window | All of it | Clean glass is transparent. |
+| light | 💧 | A glass of clean water | All of it | Clean water in a glass is transparent: you can see through it. |
+| light | 👓 | Plain glasses | All of it | You have to see through them, so they're transparent! |
+| light | 🧻 | Thin tissue paper | Some of it | It glows, but you can't see clearly. It's translucent. |
+| light | 🧊 | A cloudy ice cube | Some of it | Light gets in, but it looks blurry. It's translucent. |
+| light | 🏮 | A paper lantern | Some of it | The paper glows softly. It's translucent. |
+| light | 🧱 | A brick | None of it | A brick is opaque. |
+| light | 📕 | A thick book | None of it | A thick book is opaque. |
+| light | 🥥 | A coconut | None of it | A coconut is opaque. |
+| sound | 🦟 | A mosquito | High | Its wings beat very fast. |
+| sound | 🐤 | A baby chick | High | Cheep! Small things often shake fast. |
+| sound | 🔔 | A tiny bell | High | A tiny bell shakes very fast. |
+| sound | 🐭 | A squeaky mouse | High | Squeak! That's very fast shaking. |
+| sound | ⛈️ | Far-off thunder | Low | A deep, slow rumble. |
+| sound | 🥁 | A big drum | Low | A big, loose skin shakes slowly. |
+| sound | 🦁 | A lion's roar | Low | A lion is big, and its roar is deep. |
+| sound | 🐘 | An elephant's rumble | Low | So low that people can't hear all of it! |
+| body | 🩸 | Pumps blood all around you | Heart | Your heart is a pump that never stops. |
+| body | 🥁 | Goes thump, thump | Heart | You can feel it in your chest. |
+| body | 🌬️ | Fill up with air | Lungs | Air goes in, and your lungs take the oxygen. |
+| body | 🎈 | Give oxygen to your blood | Lungs | Your lungs pass it on, and your heart pumps it around. |
+| body | 💭 | Thinks and remembers | Brain | Your brain is the boss. |
+| body | 🌙 | Makes your dreams | Brain | Your brain is busy even when you sleep. |
+| body | 🏗️ | Hold you up | Bones | Without bones you'd be very floppy! |
+| body | 🪖 | Make a hard hat for your brain | Bones | Your skull is made of bone. |

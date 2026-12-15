@@ -343,6 +343,27 @@ body { word-spacing: 0.06em; }
 .quiz-tray div { display: flex; }
 .quiz-tray i { width: 1.9rem; height: 1.5rem; margin: 0.2rem; border-radius: 50%; background: #fffdf7; border: 2px solid #e0a43a; }
 .quiz-pie { width: 8.5rem; height: 8.5rem; margin: 0.6rem auto; border-radius: 50%; border: 4px solid #7a4a10; }
+.quiz-pile { font-size: 1.5rem; max-width: 15rem; margin: 0.5rem auto; line-height: 1.25; overflow-wrap: anywhere; }
+.quiz-svg { display: block; width: 11rem; max-width: 100%; margin: 0.5rem auto; }
+.quiz-chart { width: 19rem; }
+.clock-face { fill: #fffdf7; stroke: #a5651a; stroke-width: 8; }
+.clock-num { fill: #2b2622; font-size: 17px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+.clock-hour, .clock-minute { stroke-linecap: round; }
+.clock-hour { stroke: #d9480f; stroke-width: 9; }
+.clock-minute { stroke: #1864ab; stroke-width: 5; }
+.clock-pin { fill: #2b2622; }
+.quiz-shape { fill: #f4c66d; stroke: #a5651a; stroke-width: 5; stroke-linejoin: round; }
+.chart-line { stroke: var(--rule); stroke-width: 1.5; }
+.chart-num { fill: var(--muted); font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.chart-who { font-size: 22px; text-anchor: middle; dominant-baseline: central; }
+.chart-bar { fill: #1c7ed6; }
+.chart-bar.bar-1 { fill: #2f9e44; } .chart-bar.bar-2 { fill: #e8590c; } .chart-bar.bar-3 { fill: #9c36b5; }
+.quiz-blocks { display: grid; gap: 0.6rem; justify-content: center; margin: 0.6rem 0; }
+.quiz-blocks-row { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.quiz-blocks i { --u: 0.42rem; border: 1px solid #7a4a10; background: repeating-linear-gradient(#7a4a1066 0 1px, transparent 1px var(--u)), repeating-linear-gradient(90deg, #7a4a1066 0 1px, transparent 1px var(--u)), #f4c66d; }
+.quiz-blocks .hundred { width: calc(var(--u) * 10); height: calc(var(--u) * 10); }
+.quiz-blocks .ten { width: var(--u); height: calc(var(--u) * 10); background: repeating-linear-gradient(#7a4a1066 0 1px, transparent 1px var(--u)), #ff922b; box-sizing: content-box; }
+.quiz-blocks .one { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #69db7c; }
 .quiz-choices { margin-bottom: 0.2rem; }
 .quiz-choices button:disabled { opacity: 0.45; cursor: default; }
 .quiz-choices button.right { opacity: 1; background: var(--good); border-color: var(--good); color: var(--card); font-weight: 700; }

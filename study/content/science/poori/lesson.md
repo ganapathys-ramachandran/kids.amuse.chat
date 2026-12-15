@@ -3,11 +3,11 @@ lesson: science
 start: start
 narrator: poori
 count: /study/science
-widgets: stateGame | sinkGame | seedGame
+widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame
 order: 1
 page: science
 pageTitle: Lesson 4: Science
-description: A science story on Amuse: find out why Poori puffs up, what sinks and floats, and how a seed wakes up. Tap-only games for curious kids, free, no sign-up.
+description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain and space with Poori. Tap-only games for curious kids, free, no sign-up.
 face: poori
 subtitle: Lesson 4 · science with Poori
 subtitleShort: Science
@@ -15,7 +15,7 @@ heading: Amuse: learn Science with Poori
 chatWith: Poori
 games: data-science-things.js | data-science-steps.js | quiz-logic.js | quiz-games.js
 cardName: Science
-card: Poori has a big question: **why do I puff up?** Find out with solids, liquids and gases, guess what sinks and floats, and wake a sleeping seed. Fresh games every time.
+card: Poori has a big question: **why do I puff up?** Find out in nine chapters, then play with **magnets**, **shadows** and **sounds**, meet your own **heart**, follow the **rain**, and fly past the **planets**.
 cardGo: Start the story →
 ---
 
@@ -50,13 +50,43 @@ So let's be scientists, you and me.
 
 ## menu
 
-Pick a question! 🔬 There are 3 so far, and more are in the kitchen.
+Pick a question! 🔬 There are 9 chapters in all.
+
+→ [Part 1 · Puff and grow](#menuA)
+→ [Part 2 · Pull, shine, boing](#menuB)
+→ [Part 3 · Me, rain and space](#menuC)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuA
+
+**Part 1: Puff and grow.** Steam, floating and seeds. 🌱
 
 → [Chapter 1 · Why Poori puffs](#science1)
 → [Chapter 2 · Sink or float?](#science2)
 → [Chapter 3 · Sleeping seed](#science3)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [Part 2 · Pull, shine, boing](#menuB)
+→ [All chapters](#menu)
+
+## menuB
+
+**Part 2: Pull, shine, boing.** Magnets, light and sound. 🧲
+
+→ [Chapter 4 · Key in the sand](#science4)
+→ [Chapter 5 · Wall monster](#science5)
+→ [Chapter 6 · Mystery boing](#science6)
+→ [Part 3 · Me, rain and space](#menuC)
+→ [All chapters](#menu)
+
+## menuC
+
+**Part 3: Me, rain and space.** Your body, the weather and the planets. 🚀
+
+→ [Chapter 7 · Thump, thump!](#science7)
+→ [Chapter 8 · The puddle](#science8)
+→ [Chapter 9 · Space trip](#science9)
+→ [Part 1 · Puff and grow](#menuA)
+→ [All chapters](#menu)
 
 ## friends
 
@@ -77,7 +107,7 @@ Here are my science friends! 🍽️
 
 Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.
 
-It covers solids, liquids and gases, floating and sinking, and how seeds grow. The ideas for trying at home need only water, a bowl and some dal. Please stay close when there's water.
+It covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. The ideas for home use simple things. Please stay close, above all with water, glass and magnets.
 
 It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
 

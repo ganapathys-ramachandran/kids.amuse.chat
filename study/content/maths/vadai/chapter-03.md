@@ -131,14 +131,14 @@ What comes next: red, gold, gold, red, gold, gold…? 🪔
 
 ## c3q3Yes @pongal
 
-Correct! ✅ The pattern is red, gold, gold, again and again. Case closed, detective! 🏅 *More cases are in the kitchen.*
+Correct! ✅ The pattern is red, gold, gold, again and again. Case closed, detective! 🏅 *But the next day, something shiny was missing. To be continued…*
 
+→ [Chapter 4 ▶](#maths4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c3q3No @pongal
 
-Not quite! The pattern is red, gold, gold, then it starts again. So: red. Case closed, detective! 🏅 *More cases are in the kitchen.*
+Not quite! The pattern is red, gold, gold, then it starts again. So: red. Case closed, detective! 🏅 *But the next day, something shiny was missing. To be continued…*
 
+→ [Chapter 4 ▶](#maths4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

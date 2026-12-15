@@ -11,7 +11,13 @@
  "widgets": [
   "trayGame",
   "sliceGame",
-  "trailGame"
+  "trailGame",
+  "placeGame",
+  "shareGame",
+  "changeGame",
+  "clockGame",
+  "shapeGame",
+  "chartGame"
  ],
  "characters": {
   "idly": {
@@ -148,6 +154,232 @@
     "c3q3Yes",
     "c3q3No"
    ]
+  },
+  {
+   "n": 4,
+   "title": "The missing spoon",
+   "hub": "maths4",
+   "ends": [
+    "c4q3Yes",
+    "c4q3No"
+   ],
+   "solved": [
+    "c4game"
+   ],
+   "secrets": [],
+   "words": [
+    "ones",
+    "tens",
+    "hundreds"
+   ],
+   "scenes": [
+    "maths4",
+    "c4pack",
+    "c4place",
+    "c4zero",
+    "c4ask",
+    "c4askYes",
+    "c4askNo",
+    "c4game",
+    "c4clue",
+    "c4q1",
+    "c4q1Yes",
+    "c4q1No",
+    "c4q2",
+    "c4q2Yes",
+    "c4q2No",
+    "c4q3",
+    "c4q3Yes",
+    "c4q3No"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The last laddu",
+   "hub": "maths5",
+   "ends": [
+    "c5q3Yes",
+    "c5q3No"
+   ],
+   "solved": [
+    "c5game"
+   ],
+   "secrets": [],
+   "words": [
+    "divide",
+    "remainder",
+    "share"
+   ],
+   "scenes": [
+    "maths5",
+    "c5deal",
+    "c5left",
+    "c5trick",
+    "c5ask",
+    "c5askYes",
+    "c5askNo",
+    "c5game",
+    "c5clue",
+    "c5q1",
+    "c5q1Yes",
+    "c5q1No",
+    "c5q2",
+    "c5q2Yes",
+    "c5q2No",
+    "c5q3",
+    "c5q3Yes",
+    "c5q3No"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "The shiny coin",
+   "hub": "maths6",
+   "ends": [
+    "c6q3Yes",
+    "c6q3No"
+   ],
+   "solved": [
+    "c6game"
+   ],
+   "secrets": [],
+   "words": [
+    "rupees",
+    "change",
+    "cost"
+   ],
+   "scenes": [
+    "maths6",
+    "c6coin",
+    "c6make",
+    "c6ask",
+    "c6askYes",
+    "c6askNo",
+    "c6game",
+    "c6clue",
+    "c6q1",
+    "c6q1Yes",
+    "c6q1No",
+    "c6q2",
+    "c6q2Yes",
+    "c6q2No",
+    "c6q3",
+    "c6q3Yes",
+    "c6q3No"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "The stopped clock",
+   "hub": "maths7",
+   "ends": [
+    "c7q3Yes",
+    "c7q3No"
+   ],
+   "solved": [
+    "c7game"
+   ],
+   "secrets": [],
+   "words": [
+    "hour hand",
+    "minute hand",
+    "half past"
+   ],
+   "scenes": [
+    "maths7",
+    "c7hands",
+    "c7half",
+    "c7ask",
+    "c7askYes",
+    "c7askNo",
+    "c7game",
+    "c7clue",
+    "c7q1",
+    "c7q1Yes",
+    "c7q1No",
+    "c7q2",
+    "c7q2Yes",
+    "c7q2No",
+    "c7q3",
+    "c7q3Yes",
+    "c7q3No"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Shapes in the mud",
+   "hub": "maths8",
+   "ends": [
+    "c8q3Yes",
+    "c8q3No"
+   ],
+   "solved": [
+    "c8game"
+   ],
+   "secrets": [],
+   "words": [
+    "sides",
+    "corners",
+    "triangle",
+    "hexagon"
+   ],
+   "scenes": [
+    "maths8",
+    "c8sides",
+    "c8square",
+    "c8ask",
+    "c8askYes",
+    "c8askNo",
+    "c8game",
+    "c8clue",
+    "c8q1",
+    "c8q1Yes",
+    "c8q1No",
+    "c8q2",
+    "c8q2Yes",
+    "c8q2No",
+    "c8q3",
+    "c8q3Yes",
+    "c8q3No"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "The proof",
+   "hub": "maths9",
+   "ends": [
+    "c9q3Yes",
+    "c9q3No"
+   ],
+   "solved": [
+    "c9game"
+   ],
+   "secrets": [],
+   "words": [
+    "data",
+    "tally",
+    "bar chart"
+   ],
+   "scenes": [
+    "maths9",
+    "c9data",
+    "c9chart",
+    "c9ask",
+    "c9askYes",
+    "c9askNo",
+    "c9game",
+    "c9end",
+    "c9medal",
+    "c9q1",
+    "c9q1Yes",
+    "c9q1No",
+    "c9q2",
+    "c9q2Yes",
+    "c9q2No",
+    "c9q3",
+    "c9q3Yes",
+    "c9q3No"
+   ]
   }
  ],
  "scenes": {
@@ -178,7 +410,34 @@
   },
   "menu": {
    "say": [
-    "Pick a case to solve! 🔍 There are 3 so far, and more are in the kitchen."
+    "Pick a case to solve! 🔍 There are 9 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "Part 1 · Missing idlis",
+     "to": "menuA"
+    },
+    {
+     "label": "Part 2 · Golden spoon",
+     "to": "menuB"
+    },
+    {
+     "label": "Part 3 · Who did it?",
+     "to": "menuC"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuA": {
+   "say": [
+    "**Part 1: The missing idlis.** Times tables, fractions and patterns. 🍽️"
    ],
    "replies": [
     {
@@ -194,12 +453,66 @@
      "to": "maths3"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "Part 2 · Golden spoon",
+     "to": "menuB"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All chapters",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuB": {
+   "say": [
+    "**Part 2: The golden spoon.** Big numbers, sharing and money. 🥄"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 · Missing spoon",
+     "to": "maths4"
+    },
+    {
+     "label": "Chapter 5 · The last laddu",
+     "to": "maths5"
+    },
+    {
+     "label": "Chapter 6 · The shiny coin",
+     "to": "maths6"
+    },
+    {
+     "label": "Part 3 · Who did it?",
+     "to": "menuC"
+    },
+    {
+     "label": "All chapters",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuC": {
+   "say": [
+    "**Part 3: Who did it?** Time, shapes and charts. 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 · Stopped clock",
+     "to": "maths7"
+    },
+    {
+     "label": "Chapter 8 · Muddy shapes",
+     "to": "maths8"
+    },
+    {
+     "label": "Chapter 9 · The proof",
+     "to": "maths9"
+    },
+    {
+     "label": "Part 1 · Missing idlis",
+     "to": "menuA"
+    },
+    {
+     "label": "All chapters",
+     "to": "menu"
     }
    ]
   },
@@ -238,7 +551,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Maths**, part of **Amuse**, a small hobby project for kids.",
-    "It covers multiplication as rows, simple fractions, and number patterns with odd and even. The numbers in the games change every time.",
+    "It covers times tables, simple fractions, patterns, place value, division with remainders, money, telling the time, shapes and bar charts. The numbers in the games change every time.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -1123,7 +1436,1838 @@
   "c3q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The pattern is red, gold, gold, again and again. Case closed, detective! 🏅 *More cases are in the kitchen.*"
+    "Correct! ✅ The pattern is red, gold, gold, again and again. Case closed, detective! 🏅 *But the next day, something shiny was missing. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "maths4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c3q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The pattern is red, gold, gold, then it starts again. So: red. Case closed, detective! 🏅 *But the next day, something shiny was missing. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 ▶",
+     "to": "maths4"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths4": {
+   "say": [
+    "📖 **Chapter 4: The missing spoon**",
+    "*The party was over. Pongal opened the spoon drawer, and went very quiet.*",
+    {
+     "who": "pongal",
+     "text": "My little golden spoon! It was my grandmother's. It's gone! 😢"
+    },
+    "A brand new case! Where did you last see it? 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "To the storeroom ▶",
+     "to": "c4pack"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4pack": {
+   "say": [
+    "*The storeroom was full of murukkus. Hundreds of them!*",
+    {
+     "who": "poori",
+     "text": "We'll be counting until next Deepavali! 🎈"
+    },
+    "No, we won't. Look how they're packed: 10 murukkus in a packet, and 10 packets in a crate.",
+    "So a packet is **ten**, and a crate is ten tens. That's one **hundred**!"
+   ],
+   "replies": [
+    {
+     "label": "How do we write it? ▶",
+     "to": "c4place"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4place": {
+   "say": [
+    "I see 2 crates, 4 packets and 3 loose murukkus. Two hundred and forty-three. We write **243**.",
+    {
+     "list": [
+      "2 is in the **hundreds** place: 200.",
+      "4 is in the **tens** place: 40.",
+      "3 is in the **ones** place: 3."
+     ]
+    },
+    "Every digit has its own seat. Change seats, and the number changes!"
+   ],
+   "replies": [
+    {
+     "label": "What about zero? ▶",
+     "to": "c4zero"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4zero": {
+   "say": [
+    "Now my favourite number: **zero**. It looks like my middle! 🍩",
+    "2 crates, no packets, 3 loose ones. If I write 23, that's wrong! So zero sits in the empty seat: **203**.",
+    "Zero means \"nobody is here, but please keep the seat.\""
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c4ask"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4ask": {
+   "who": "vada",
+   "say": [
+    "5 crates, 1 packet and 7 loose murukkus. How many murukkus?"
+   ],
+   "replies": [
+    {
+     "label": "571",
+     "to": "c4askNo"
+    },
+    {
+     "label": "517",
+     "to": "c4askYes"
+    }
+   ]
+  },
+  "c4askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ 5 hundreds, 1 ten and 7 ones."
+   ],
+   "replies": [
+    {
+     "label": "Count the murukkus ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4askNo": {
+   "who": "vada",
+   "say": [
+    "Check the seats! 1 packet is 1 ten, so the 1 goes in the middle: 517."
+   ],
+   "replies": [
+    {
+     "label": "Count the murukkus ▶",
+     "to": "c4game"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4game": {
+   "say": [
+    "Crates, packets and loose ones. What's the number? 📦",
+    {
+     "widget": "placeGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Look on the shelf ▶",
+     "to": "c4clue"
+    },
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    }
+   ]
+  },
+  "c4clue": {
+   "say": [
+    "*The label says 243 murukkus. But there are only 2 loose ones on the shelf, not 3.*",
+    "One murukku is missing too! And what's this, stuck to the packet?",
+    "*It was small, soft and black. A feather.* 🪶"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 In 358, what is the 5 worth?"
+   ],
+   "replies": [
+    {
+     "label": "50",
+     "to": "c4q1Yes"
+    },
+    {
+     "label": "5",
+     "to": "c4q1No"
+    }
+   ]
+  },
+  "c4q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It sits in the tens place, so it's 5 tens."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The 5 sits in the tens place, so it's worth 5 tens: 50."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q2"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4q2": {
+   "who": "pongal",
+   "say": [
+    "Which number is bigger?"
+   ],
+   "replies": [
+    {
+     "label": "301",
+     "to": "c4q2No"
+    },
+    {
+     "label": "310",
+     "to": "c4q2Yes"
+    }
+   ]
+  },
+  "c4q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Both have 3 hundreds, but 310 has 1 ten and 301 has none."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4q2No": {
+   "who": "pongal",
+   "say": [
+    "Look at the tens! Both have 3 hundreds, but 310 has 1 ten and 301 has none. So 310 is bigger."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c4q3"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4q3": {
+   "who": "pongal",
+   "say": [
+    "How many tens make one hundred?"
+   ],
+   "replies": [
+    {
+     "label": "10",
+     "to": "c4q3Yes"
+    },
+    {
+     "label": "100",
+     "to": "c4q3No"
+    }
+   ]
+  },
+  "c4q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Ten tens are a hundred. *Then somebody shouted from the kitchen: \"Who took the last laddu?\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "maths5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c4q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Ten tens make a hundred. *Then somebody shouted from the kitchen: \"Who took the last laddu?\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 ▶",
+     "to": "maths5"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths5": {
+   "say": [
+    "📖 **Chapter 5: The last laddu**",
+    "*In the kitchen, there was a plate of 13 laddus and four friends. Everyone wanted the same number.*",
+    {
+     "who": "idly",
+     "text": "I gave them out fairly. I promise! But then one went missing."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Show me how ▶",
+     "to": "c5deal"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5deal": {
+   "say": [
+    "Let's **share** them again, one at a time. One for you, one for you, one for you, one for you…",
+    "After three rounds, everybody has 3. That's 4 × 3 = 12 laddus gone.",
+    "Sharing into equal groups has a name: we **divide**. 12 ÷ 4 = 3."
+   ],
+   "replies": [
+    {
+     "label": "But there were 13! ▶",
+     "to": "c5left"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5left": {
+   "say": [
+    "Yes! One laddu is left over. It can't go round to everybody. The part left over is called the **remainder**.",
+    "13 ÷ 4 is 3 each, with remainder 1.",
+    {
+     "who": "poori",
+     "text": "A lonely laddu! I would have looked after it. 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "A secret trick ▶",
+     "to": "c5trick"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5trick": {
+   "say": [
+    "Here's a detective trick. Dividing is multiplying **backwards**.",
+    "What is 20 ÷ 5? Ask yourself: 5 times *what* is 20? 5 × 4 = 20. So the answer is 4!",
+    "If you know your times tables, you already know how to divide."
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c5ask"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5ask": {
+   "who": "vada",
+   "say": [
+    "15 bananas, 3 monkeys. How many for each monkey? 🐒"
+   ],
+   "replies": [
+    {
+     "label": "5",
+     "to": "c5askYes"
+    },
+    {
+     "label": "12",
+     "to": "c5askNo"
+    }
+   ]
+  },
+  "c5askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ 3 × 5 = 15, so 15 ÷ 3 = 5."
+   ],
+   "replies": [
+    {
+     "label": "Share some snacks ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5askNo": {
+   "who": "vada",
+   "say": [
+    "12 is 15 take away 3. To share, ask: 3 times what is 15? It's 5!"
+   ],
+   "replies": [
+    {
+     "label": "Share some snacks ▶",
+     "to": "c5game"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5game": {
+   "say": [
+    "Share the snacks fairly. Watch out: sometimes I ask what's left over! 🍬",
+    {
+     "widget": "shareGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "So who took it? ▶",
+     "to": "c5clue"
+    },
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    }
+   ]
+  },
+  "c5clue": {
+   "say": [
+    "So the thirteenth laddu was the remainder. Nobody's laddu. It sat on the plate, near the open window.",
+    "*Vadai leaned over. There were yellow crumbs on the windowsill. And next to them, one shiny coin.* 🪙",
+    "A thief who **pays**? This is getting strange."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What is 18 ÷ 3?"
+   ],
+   "replies": [
+    {
+     "label": "15",
+     "to": "c5q1No"
+    },
+    {
+     "label": "6",
+     "to": "c5q1Yes"
+    }
+   ]
+  },
+  "c5q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 3 × 6 = 18."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 15 is 18 take away 3. Ask: 3 times what is 18? It's 6."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q2"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5q2": {
+   "who": "pongal",
+   "say": [
+    "11 idlis for 2 hungry friends, whole idlis only. How many are left over?"
+   ],
+   "replies": [
+    {
+     "label": "1",
+     "to": "c5q2Yes"
+    },
+    {
+     "label": "0",
+     "to": "c5q2No"
+    }
+   ]
+  },
+  "c5q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 5 each, and 1 left. 11 is odd, remember?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 5 each makes 10, so 1 is left over. 11 is odd, so it can't split in two."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c5q3"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5q3": {
+   "who": "pongal",
+   "say": [
+    "6 friends sit in autos. Each auto takes 3. How many autos? 🛺"
+   ],
+   "replies": [
+    {
+     "label": "3",
+     "to": "c5q3No"
+    },
+    {
+     "label": "2",
+     "to": "c5q3Yes"
+    }
+   ]
+  },
+  "c5q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 6 ÷ 3 = 2. *Vadai put the coin in a pocket and went to the shop. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "maths6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c5q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 6 ÷ 3 = 2 autos. *Vadai put the coin in a pocket and went to the shop. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 ▶",
+     "to": "maths6"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths6": {
+   "say": [
+    "📖 **Chapter 6: The shiny coin**",
+    "*Dosai was looking after the snack shop. Jars of murukku stood in a row, and a bell went ting.*",
+    {
+     "who": "dosa",
+     "text": "Welcome, detective! Careful with the jars, please. 🥞"
+    },
+    "Dosai, have you seen this coin before?"
+   ],
+   "replies": [
+    {
+     "label": "Dosai looks closely ▶",
+     "to": "c6coin"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6coin": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "A five-rupee coin! In India we pay in **rupees**. The sign is ₹, so this is ₹5."
+    },
+    {
+     "who": "dosa",
+     "text": "It's funny. Every day a murukku goes missing from my counter. And every day, there's a shiny coin in its place!"
+    },
+    "But what does a murukku **cost**?",
+    {
+     "who": "dosa",
+     "text": "₹5. Exactly."
+    }
+   ],
+   "replies": [
+    {
+     "label": "An honest thief! ▶",
+     "to": "c6make"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6make": {
+   "say": [
+    {
+     "who": "poori",
+     "text": "I have a ₹10 coin. May I have one ₹5 murukku?"
+    },
+    {
+     "who": "dosa",
+     "text": "Of course! You gave me too much, so I give some back. That's called **change**. ₹10 − ₹5 = ₹5."
+    },
+    "A smart way to find the change is to **count up**. From 35 to 50? 35… 40… 50. That's 5 and 10: ₹15!"
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c6ask"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6ask": {
+   "who": "dosa",
+   "say": [
+    "A lemon soda costs ₹30. You pay with ₹50. How much change? 🍋"
+   ],
+   "replies": [
+    {
+     "label": "₹80",
+     "to": "c6askNo"
+    },
+    {
+     "label": "₹20",
+     "to": "c6askYes"
+    }
+   ]
+  },
+  "c6askYes": {
+   "who": "dosa",
+   "say": [
+    "Correct! ✅ From 30 up to 50 is 20."
+   ],
+   "replies": [
+    {
+     "label": "Run the shop ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6askNo": {
+   "who": "dosa",
+   "say": [
+    "Oh no, I'd go broke! Don't add. Count up from 30 to 50: that's ₹20."
+   ],
+   "replies": [
+    {
+     "label": "Run the shop ▶",
+     "to": "c6game"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6game": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "Can you help me at the counter? Give the right change! 🛍️"
+    },
+    {
+     "widget": "changeGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Back to the case ▶",
+     "to": "c6clue"
+    },
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    }
+   ]
+  },
+  "c6clue": {
+   "say": [
+    "So our thief takes small, round snacks and leaves shiny things. But who finds shiny coins every day?",
+    {
+     "who": "dosa",
+     "text": "Somebody with very sharp eyes. It's always in the afternoon, when I'm having my nap. 😴"
+    },
+    "When, exactly? A detective needs the **time**!"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Two ₹10 notes and one ₹5 coin. How much is that?"
+   ],
+   "replies": [
+    {
+     "label": "₹25",
+     "to": "c6q1Yes"
+    },
+    {
+     "label": "₹15",
+     "to": "c6q1No"
+    }
+   ]
+  },
+  "c6q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 10 + 10 + 5 = 25."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! There are two tens: 10 + 10 + 5 = 25."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q2"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6q2": {
+   "who": "pongal",
+   "say": [
+    "A kite costs ₹40. You have ₹30. How much more do you need? 🪁"
+   ],
+   "replies": [
+    {
+     "label": "₹70",
+     "to": "c6q2No"
+    },
+    {
+     "label": "₹10",
+     "to": "c6q2Yes"
+    }
+   ]
+  },
+  "c6q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ From 30 up to 40 is 10."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Count up from 30 to 40. You need just ₹10 more."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c6q3"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6q3": {
+   "who": "pongal",
+   "say": [
+    "One jasmine garland costs ₹20. How much do 3 cost?"
+   ],
+   "replies": [
+    {
+     "label": "₹60",
+     "to": "c6q3Yes"
+    },
+    {
+     "label": "₹23",
+     "to": "c6q3No"
+    }
+   ]
+  },
+  "c6q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 3 × 20 = 60. *Then Vadai looked up at the big hall clock, and stopped. So had the clock! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "maths7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c6q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It's 3 lots of 20: ₹60. *Then Vadai looked up at the big hall clock, and stopped. So had the clock! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 ▶",
+     "to": "maths7"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths7": {
+   "say": [
+    "📖 **Chapter 7: The stopped clock**",
+    "*The big hall clock always goes tick, tock. Today it says nothing at all.*",
+    {
+     "who": "idly",
+     "text": "It must have stopped when something bumped into it! There's a scratch on the glass."
+    },
+    "So the clock can tell us **when** the thief flew by… I mean, *went* by. 🤔"
+   ],
+   "replies": [
+    {
+     "label": "Read the clock ▶",
+     "to": "c7hands"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7hands": {
+   "say": [
+    "A clock has two hands that tell the time.",
+    {
+     "list": [
+      "The short one is the **hour hand**. It's slow. It tells the hour.",
+      "The long one is the **minute hand**. It goes all the way round in one hour."
+     ]
+    },
+    "One hour is 60 minutes. When the long hand points straight up at 12, it's exactly *something* o'clock."
+   ],
+   "replies": [
+    {
+     "label": "Half and quarter ▶",
+     "to": "c7half"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7half": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "A clock is just like me. Cut it in half! 🥞"
+    },
+    "When the long hand has gone half way round, it points at 6. That's **half past**, or 30 minutes.",
+    "A quarter of the way, at 3, is **quarter past**: 15 minutes. At 9, it's **quarter to** the next hour."
+   ],
+   "replies": [
+    {
+     "label": "What does ours say? ▶",
+     "to": "c7ask"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7ask": {
+   "who": "vada",
+   "say": [
+    "Our long hand points at 6. The short hand is between 4 and 5. What time is it?"
+   ],
+   "replies": [
+    {
+     "label": "Half past 4",
+     "to": "c7askYes"
+    },
+    {
+     "label": "6 o'clock",
+     "to": "c7askNo"
+    }
+   ]
+  },
+  "c7askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ 4:30, right in the middle of Dosai's nap!"
+   ],
+   "replies": [
+    {
+     "label": "Read more clocks ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7askNo": {
+   "who": "vada",
+   "say": [
+    "The long hand at 6 means half past. The short hand has gone past 4, so it's half past 4: 4:30."
+   ],
+   "replies": [
+    {
+     "label": "Read more clocks ▶",
+     "to": "c7game"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7game": {
+   "say": [
+    "Short hand first, then the long one. What time is it? 🕰️",
+    {
+     "widget": "clockGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Half past four… ▶",
+     "to": "c7clue"
+    },
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    }
+   ]
+  },
+  "c7clue": {
+   "say": [
+    "At half past four, something bumped the clock. It must have been in a hurry.",
+    {
+     "who": "poori",
+     "text": "And look up there! The little round window above the clock is open. 🎈"
+    },
+    "Nobody could climb that high. Unless… *they didn't climb.*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How many minutes are in one hour?"
+   ],
+   "replies": [
+    {
+     "label": "100",
+     "to": "c7q1No"
+    },
+    {
+     "label": "60",
+     "to": "c7q1Yes"
+    }
+   ]
+  },
+  "c7q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 60 minutes, once round for the long hand."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7q1No": {
+   "who": "pongal",
+   "say": [
+    "It would be neat, but no! An hour has 60 minutes."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q2"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7q2": {
+   "who": "pongal",
+   "say": [
+    "A film starts at 3 o'clock and lasts 2 hours. When does it end? 🎬"
+   ],
+   "replies": [
+    {
+     "label": "5 o'clock",
+     "to": "c7q2Yes"
+    },
+    {
+     "label": "2 o'clock",
+     "to": "c7q2No"
+    }
+   ]
+  },
+  "c7q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Two hours after 3 is 5."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Count on two hours from 3: four, five. It ends at 5 o'clock."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c7q3"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7q3": {
+   "who": "pongal",
+   "say": [
+    "The long hand points at 3. What does that mean?"
+   ],
+   "replies": [
+    {
+     "label": "Half past",
+     "to": "c7q3No"
+    },
+    {
+     "label": "Quarter past",
+     "to": "c7q3Yes"
+    }
+   ]
+  },
+  "c7q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 15 minutes gone. *Outside, under the window, there were strange marks in the mud. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "maths8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c7q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Half past is at 6. At 3 it's quarter past. *Outside, under the window, there were strange marks in the mud. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 ▶",
+     "to": "maths8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths8": {
+   "say": [
+    "📖 **Chapter 8: Shapes in the mud**",
+    "*Under the window, the mud was full of marks. Some were round. Some were pointy.*",
+    {
+     "who": "poori",
+     "text": "The round ones are mine. I rolled here. Sorry! 🎈"
+    },
+    "Then let's look at the others. Detectives describe a shape very carefully."
+   ],
+   "replies": [
+    {
+     "label": "How? ▶",
+     "to": "c8sides"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8sides": {
+   "say": [
+    "Count the straight **sides** and the **corners**. A flat shape with straight sides has the same number of both!",
+    {
+     "list": [
+      "3 sides: a **triangle**, like a samosa.",
+      "4 sides: a square or a rectangle.",
+      "5 sides: a **pentagon**.",
+      "6 sides: a **hexagon**, like a bee's honeycomb. 🐝"
+     ]
+    },
+    "And a circle? No corners, and no straight sides at all."
+   ],
+   "replies": [
+    {
+     "label": "Square or rectangle? ▶",
+     "to": "c8square"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8square": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "Rectangles and squares both have 4 square corners. What's the difference?"
+    },
+    "In a **square**, all four sides are the same length. A **rectangle** can be long and thin, like a door.",
+    "So a square is a very special rectangle. It's a bit proud of that."
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c8ask"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8ask": {
+   "who": "vada",
+   "say": [
+    "If you turn a square so it stands on one corner, what is it now? 🔶"
+   ],
+   "replies": [
+    {
+     "label": "A new shape",
+     "to": "c8askNo"
+    },
+    {
+     "label": "Still a square",
+     "to": "c8askYes"
+    }
+   ]
+  },
+  "c8askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ Turning never changes the sides or corners."
+   ],
+   "replies": [
+    {
+     "label": "Name some shapes ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8askNo": {
+   "who": "vada",
+   "say": [
+    "It looks new, but count again: 4 equal sides, 4 square corners. Still a square!"
+   ],
+   "replies": [
+    {
+     "label": "Name some shapes ▶",
+     "to": "c8game"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8game": {
+   "say": [
+    "Count the sides. Don't be fooled if a shape is tilted! 📐",
+    {
+     "widget": "shapeGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Now the mud marks ▶",
+     "to": "c8clue"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    }
+   ]
+  },
+  "c8clue": {
+   "say": [
+    "*Three thin lines at the front, spread out. One line at the back. Again and again, with a little hop between.*",
+    "Three toes in front, one behind. These aren't shoes. These are **bird feet**! 🐦",
+    "A black feather. Sharp eyes. A love of shiny things. But which bird? We need *proof*."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How many corners does a triangle have?"
+   ],
+   "replies": [
+    {
+     "label": "3",
+     "to": "c8q1Yes"
+    },
+    {
+     "label": "4",
+     "to": "c8q1No"
+    }
+   ]
+  },
+  "c8q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Three sides, three corners."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Three sides and three corners. \"Tri\" means three."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q2"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8q2": {
+   "who": "pongal",
+   "say": [
+    "Which shape has 6 sides?"
+   ],
+   "replies": [
+    {
+     "label": "Pentagon",
+     "to": "c8q2No"
+    },
+    {
+     "label": "Hexagon",
+     "to": "c8q2Yes"
+    }
+   ]
+  },
+  "c8q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Just like a bee's honeycomb."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! A pentagon has 5. A hexagon has 6, like a bee's honeycomb."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c8q3"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8q3": {
+   "who": "pongal",
+   "say": [
+    "How is a square different from other rectangles?"
+   ],
+   "replies": [
+    {
+     "label": "Its sides are all equal",
+     "to": "c8q3Yes"
+    },
+    {
+     "label": "It has more corners",
+     "to": "c8q3No"
+    }
+   ]
+  },
+  "c8q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Four equal sides. *Vadai took out a notebook, sat under the neem tree, and began to count birds. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "maths9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c8q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Both have 4 corners, but a square's sides are all equal. *Vadai took out a notebook and began to count birds. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 ▶",
+     "to": "maths9"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths9": {
+   "say": [
+    "📖 **Chapter 9: The proof**",
+    "*For five days, Vadai sat under the neem tree. Every time a bird came to the window, Vadai made a mark.*",
+    {
+     "who": "poori",
+     "text": "You've drawn a lot of little sticks. Is it a fence? 🎈"
+    },
+    "It's better than a fence. It's **data**!"
+   ],
+   "replies": [
+    {
+     "label": "What is data? ▶",
+     "to": "c9data"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9data": {
+   "say": [
+    "**Data** is information we collect, like counts. I made one line for each visit. That's called a **tally**.",
+    "After four lines, the fifth goes *across* them, like a gate. So you can count in fives! 5, 10, 15…",
+    {
+     "who": "idly",
+     "text": "I know that word! AI learns from data too. 🤖"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Make it a picture ▶",
+     "to": "c9chart"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9chart": {
+   "say": [
+    "Numbers in a list are hard to see. So we draw a **bar chart**: one bar for each bird. A taller bar means more visits.",
+    "To read it, go to the top of the bar, then look across at the number.",
+    "The tallest bar jumps out at you. That's why detectives love charts!"
+   ],
+   "replies": [
+    {
+     "label": "A question for you ▶",
+     "to": "c9ask"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9ask": {
+   "who": "vada",
+   "say": [
+    "The parrot's bar goes up to 3, and the crow's goes up to 8. How many more visits did the crow make?"
+   ],
+   "replies": [
+    {
+     "label": "11",
+     "to": "c9askNo"
+    },
+    {
+     "label": "5",
+     "to": "c9askYes"
+    }
+   ]
+  },
+  "c9askYes": {
+   "who": "vada",
+   "say": [
+    "Correct! ✅ 8 − 3 = 5."
+   ],
+   "replies": [
+    {
+     "label": "Read the charts ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9askNo": {
+   "who": "vada",
+   "say": [
+    "11 is both of them together. \"How many more\" means the difference: 8 − 3 = 5."
+   ],
+   "replies": [
+    {
+     "label": "Read the charts ▶",
+     "to": "c9game"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9game": {
+   "say": [
+    "Here are some days from my notebook. What do the bars say? 📊",
+    {
+     "widget": "chartGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Who was it? ▶",
+     "to": "c9end"
+    },
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    }
+   ]
+  },
+  "c9end": {
+   "say": [
+    "*Over all five days, one bar was the tallest of all. And at half past four, it came again: hop, hop, hop.*",
+    {
+     "who": "pongal",
+     "text": "A **crow**! And look, in its nest! My golden spoon! 🥄"
+    },
+    "*A kind neighbour fetched it with a long ladder. The crow looked sad. So Pongal left a murukku there, and a shiny bottle cap.*"
+   ],
+   "replies": [
+    {
+     "label": "Case closed! ▶",
+     "to": "c9medal"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9medal": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "Now it can have one murukku a day. No payment needed! 🥞"
+    },
+    "You read big numbers, shared laddus, counted change, read a clock, named shapes and made sense of data.",
+    "That isn't just maths. That's **detective work**, and you did it! 🕵️🏅"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 In a bar chart, what does the tallest bar show?"
+   ],
+   "replies": [
+    {
+     "label": "The most",
+     "to": "c9q1Yes"
+    },
+    {
+     "label": "The oldest",
+     "to": "c9q1No"
+    }
+   ]
+  },
+  "c9q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Taller means more."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The height shows how many, so the tallest bar shows the most."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q2"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9q2": {
+   "who": "pongal",
+   "say": [
+    "A tally has 2 full gates of five, and 3 more lines. How many is that?"
+   ],
+   "replies": [
+    {
+     "label": "5",
+     "to": "c9q2No"
+    },
+    {
+     "label": "13",
+     "to": "c9q2Yes"
+    }
+   ]
+  },
+  "c9q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 5 + 5 + 3 = 13."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Each gate is 5, so 5 + 5 + 3 = 13."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c9q3"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9q3": {
+   "who": "pongal",
+   "say": [
+    "Why did Vadai count for five days, and not just one?"
+   ],
+   "replies": [
+    {
+     "label": "More data, better proof",
+     "to": "c9q3Yes"
+    },
+    {
+     "label": "Vadai likes fences",
+     "to": "c9q3No"
+    }
+   ]
+  },
+  "c9q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ One day could be just luck. The case of the golden spoon is closed. *The end.* 🎉"
    ],
    "replies": [
     {
@@ -1136,10 +3280,10 @@
     }
    ]
   },
-  "c3q3No": {
+  "c9q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! The pattern is red, gold, gold, then it starts again. So: red. Case closed, detective! 🏅 *More cases are in the kitchen.*"
+    "Ha! But really, one day could be just luck. More data gives better proof. The case of the golden spoon is closed. *The end.* 🎉"
    ],
    "replies": [
     {

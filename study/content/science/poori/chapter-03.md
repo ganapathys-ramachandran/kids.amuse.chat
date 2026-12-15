@@ -146,14 +146,14 @@ What do leaves give out that we need to breathe?
 
 ## c3q3Yes @pongal
 
-Correct! ✅ So be nice to trees! You're a real scientist now. 🏅 *More questions are in the kitchen.*
+Correct! ✅ So be nice to trees! You're a real scientist now. 🏅 *Then Pongal gave Poori a very important key to carry. To be continued…*
 
+→ [Chapter 4 ▶](#science4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c3q3No @pongal
 
-Not quite! Leaves give out oxygen. So be nice to trees! You're a real scientist now. 🏅 *More questions are in the kitchen.*
+Not quite! Leaves give out oxygen. So be nice to trees! You're a real scientist now. 🏅 *Then Pongal gave Poori a very important key to carry. To be continued…*
 
+→ [Chapter 4 ▶](#science4)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

@@ -14,3 +14,17 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | seed | 🍃 | Green leaves open |
 | seed | 🌼 | A flower blooms |
 | seed | 🫘 | New seeds grow |
+| rain | ☀️ | The Sun warms the puddle |
+| rain | 💨 | Water rises as a gas you can't see |
+| rain | 💧 | High up, it cools into tiny drops |
+| rain | ☁️ | The drops make a cloud |
+| rain | ⚖️ | Drops join and get heavy |
+| rain | 🌧️ | Rain falls |
+| planets | 🪨 | Mercury |
+| planets | 🟡 | Venus |
+| planets | 🌍 | Earth |
+| planets | 🔴 | Mars |
+| planets | 🟠 | Jupiter |
+| planets | 🪐 | Saturn |
+| planets | 🧊 | Uranus |
+| planets | 🔵 | Neptune |

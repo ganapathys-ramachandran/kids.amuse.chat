@@ -64,8 +64,12 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
-- Maths and Science have 3 chapters, each language 9 (below). Maths (Vadai): times tables as rows, fractions, patterns/odd/even. Science (Poori): solid/liquid/gas
-  (steam makes Poori puff), sink or float (prediction), seeds.
+- Every one has 9 chapters, in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
+  - Maths (Vadai): 1 times tables as rows, 2 fractions, 3 patterns/odd/even; then one mystery (Pongal's golden spoon; a crow took it):
+    4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart.
+  - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,
+    6 sound, 7 the body, 8 water cycle, 9 space. Home experiments carry a safety line where one is needed.
+  - Game pictures (clock, shapes, bar chart, crates) are drawn in `quiz-games.js` with SVG/CSS. Square and Rectangle are never both buttons.
 - `js/quiz-logic.js` (pure, `tests/quiz.test.js`) makes the rounds; `js/quiz-games.js` shows them (one generic quiz card +
   one steps-in-order card). Words and things are tables in `content/data/` -> `js/data-*.js`.
 - **Language school** (user, 2026-12-13: "it should be basics for kids. like a language school"): three classes in the menu.
