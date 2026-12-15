@@ -18,6 +18,8 @@
   --max: 44rem;
   --potd-bg: #fff4e0;
   --potd-edge: #f08c00;
+  --moral-bg: #fff9db;
+  --moral-edge: #fcc419;
   color-scheme: light dark;
 }
 
@@ -37,6 +39,8 @@
     --idly: #f6efe2;
     --potd-bg: #33281c;
     --potd-edge: #e8590c;
+    --moral-bg: #37301a;
+    --moral-edge: #b8860b;
   }
 }
 
@@ -146,7 +150,7 @@ a.potd-card:hover { border-color: var(--accent); }
 .page { background: var(--card); border: 2px solid var(--rule); border-radius: 18px; padding: 1rem 1.1rem 1.2rem; }
 .page .art { font-size: clamp(3rem, 16vw, 5.5rem); line-height: 1.15; text-align: center; letter-spacing: 0.08em; margin: 0.2rem 0 0.6rem; }
 .page p { font-size: 1.22rem; line-height: 1.65; margin: 0 0 0.7rem; }
-.page.moral { background: #fff9db; border-color: #fcc419; text-align: center; }
+.page.moral { background: var(--moral-bg); border-color: var(--moral-edge); text-align: center; }
 .page.moral h2 { margin: 0 0 0.4rem; }
 .reading .book { display: block; }
 .reading .page { min-height: 20rem; }
