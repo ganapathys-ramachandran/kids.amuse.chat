@@ -206,6 +206,16 @@ a.corner:hover { border-color: var(--accent); }
 .tile.shake { animation: shake 0.3s; }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
+/* Magic pencil: the pad stays paper-coloured in dark mode, like a real page */
+.trace-pad { display: block; width: 100%; max-width: 26rem; margin: 0.4rem auto; border-radius: 16px; border: 3px solid var(--idly-edge); background: #fffdf7; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.trace-bar { max-width: 26rem; height: 0.7rem; margin: 0.3rem auto; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.trace-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--good); transition: width 0.2s; }
+.trace-buttons { justify-content: center; }
+.trace-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.35rem; }
+.trace-tile { min-height: 2.75rem; padding: 0; border-radius: 10px; border: 2px solid var(--rule); background: var(--bg); color: var(--muted); font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+.trace-tile.lit { background: #ffe066; border-color: #f08c00; color: #2b2622; }
+.trace-tile[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+
 /* Word puzzles */
 .word-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; max-width: 22rem; margin: 0.4rem 0; }
 .letter {

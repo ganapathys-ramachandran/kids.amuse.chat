@@ -8,7 +8,7 @@ Live: https://kids.amuse.chat
 | | |
 |---|---|
 | [**Study**](https://kids.amuse.chat/study/) (`study/`) | Story lessons told as tap-only chats: AI, coding, maths, science, and a beginners' language school for Tamil, Hindi, Sanskrit and Spanish. |
-| [**Games**](https://kids.amuse.chat/games/) (`games/`) | 15 little games in four groups: puzzles, words and letters, arcade, and make and explore. |
+| [**Games**](https://kids.amuse.chat/games/) (`games/`) | 18 little games in four groups: puzzles, words and letters, arcade, and make and explore. |
 | [**Art**](https://kids.amuse.chat/art/) (`art/`) | A draw pad with mirror and kaleidoscope magic and stickers, and colouring pages with a new mandala every time. |
 | [**Stories**](https://kids.amuse.chat/stories/) (`stories/`) | Picture-book stories in English and Tamil: the Ramayana (Sacred stories) and Panchatantra tales, retold in our own words. More languages welcome by pull request. |
 | [**Music**](https://kids.amuse.chat/music/) (`music/`) | A little instrument: piano and synth keys, drums, sound knobs and a loop recorder. |

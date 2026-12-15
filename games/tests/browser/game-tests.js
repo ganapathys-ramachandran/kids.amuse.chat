@@ -214,6 +214,103 @@
     });
   }
 
+  /* ---------- Magic pencil ---------- */
+
+  if (GAME === "trace") {
+    const T = window.TraceGame;
+    const pad = $(".trace-pad", stage);
+    const says = () => $(".bot-line", stage).textContent;
+    const send = (type, [x, y]) => {
+      const box = pad.getBoundingClientRect();
+      pad.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, clientX: box.left + (x / T.size[0]) * box.width, clientY: box.top + (y / T.size[1]) * box.height }));
+    };
+    const swipe = (a, b) => { send("pointerdown", a); send("pointermove", b); send("pointerup", b); };
+    // Dab along the letter's own dots until it lights up.
+    const trace = () => {
+      const before = T.traced();
+      for (const d of T.dots()) {
+        if (T.traced() > before) return;
+        swipe(d, d);
+      }
+    };
+    test("starts with a pale A to trace, nothing lit", async () => {
+      eq([T.set(), T.at(), T.lit()], ["ABC", 0, []]);
+      assert(T.dots().length > 100, `the letter is on the pad: ${T.dots().length} dots`);
+      const [w, h] = T.size;
+      assert(T.dots().every(([x, y]) => x > 24 && x < w - 24 && y > 24 && y < h - 24), "inside the page");
+      eq($(".tally").textContent, "Letters lit: 0 of 26");
+      noNull();
+    });
+    test("a single tap leaves a dot of ink", async () => {
+      const ink = () => [...pad.getContext("2d").getImageData(60, 60, 1, 1).data];
+      eq(ink()[3], 0, "clean paper");
+      swipe([60, 60], [60, 60]);
+      eq(ink(), [224, 49, 49, 255]);
+      button("🧽 Rub out").click();
+      eq(ink()[3], 0, "rubbed out");
+    });
+    test("an A without its bar is not finished yet", async () => {
+      for (const level of ["Intermediate", "Advanced", "Beginner"]) {
+        button(level).click();
+        const d = T.dots();
+        const low = Math.max(...d.map((p) => p[1]));
+        const feet = d.filter((p) => p[1] === low).map((p) => p[0]);
+        const top = [T.size[0] / 2, d[0][1] + 10];
+        swipe(top, [Math.min(...feet) + 10, low]);
+        swipe(top, [Math.max(...feet) - 10, low]);
+        assert(T.lit().length === 0 && !/⭐/.test(says()), `${level}: ${says()}`);
+      }
+      button("🧽 Rub out").click();
+    });
+    test("tracing the letter lights it, gives stars and says its word", async () => {
+      trace();
+      eq(T.lit(), [0]);
+      assert(/^⭐⭐⭐ A is for apple/.test(says()), says());
+      assert($$(".trace-tile", stage)[0].classList.contains("lit"));
+      assert(!shown(button("🧽 Rub out")), "nothing to rub out now");
+      button("Next ▶").click();
+      eq(T.at(), 1);
+    });
+    test("scribbling all over is sweet, but doesn't light the letter", async () => {
+      for (let y = 10; y < T.size[1]; y += 25) swipe([5, y], [T.size[0] - 5, y]);
+      assert(/scribble/.test(says()), says());
+      eq(T.lit(), [0]);
+      button("🧽 Rub out").click();
+      eq($(".trace-bar i").style.width, "0%");
+    });
+    test("Advanced hides the letter once you start, and Peek shows it", async () => {
+      button("Advanced").click();
+      assert(!T.hidden() && shown(button("👀 Peek")));
+      swipe(T.dots()[0], T.dots()[0]);
+      assert(T.hidden(), "hidden while drawing");
+      button("👀 Peek").click();
+      assert(!T.hidden(), "shown again");
+      trace();
+      eq(T.lit(), [0, 1]);
+      button("Beginner").click();
+    });
+    test("every alphabet fits the pad, and five letters make a party", async () => {
+      const parties = window.GamesUI.celebrations().stickers.length;
+      for (const name of ["abc", "123", "தமிழ்", "हिन्दी", "संस्कृतम्", "español"]) {
+        button(name).click();
+        const tiles = $$(".trace-tile", stage);
+        assert(tiles.length >= 10, name);
+        for (const t of tiles) {
+          t.click();
+          const [w, h] = T.size;
+          assert(T.dots().length > 20 && T.dots().every(([x, y]) => x > 10 && x < w - 10 && y > 10 && y < h - 10), `${name} ${t.textContent}: ${T.dots().length} dots`);
+        }
+        noNull();
+      }
+      button("123").click();
+      for (let i = 0; i < 5; i++) { trace(); button("Next ▶").click(); }
+      eq(T.lit(), [0, 1, 2, 3, 4]);
+      eq(window.GamesUI.celebrations().stickers.length, parties + 1);
+      button("ABC").click();
+      eq(T.lit(), [0, 1], "other shelves stay lit while the page is open");
+    });
+  }
+
   /* ---------- தமிழ் letter train ---------- */
 
   if (GAME === "tamil") {
