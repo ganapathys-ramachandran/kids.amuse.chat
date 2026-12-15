@@ -26,6 +26,7 @@ PAGES = {
     "rhythm/index.html": "/games/rhythm",
     "abc/index.html": "/games/abc",
     "tamil/index.html": "/games/tamil",
+    "trace/index.html": "/games/trace",
     "words/index.html": "/games/words",
     "sudoku/index.html": "/games/sudoku",
     "snake/index.html": "/games/snake",

@@ -179,7 +179,7 @@
         guide.textContent = r.letter;
         pad.setAttribute("aria-label", `The letter ${r.letter}, to trace`);
         count.textContent = `${at + 1} of ${letters.length}`;
-        sound.textContent = `${r.letter} says “${r.sound}”`;
+        sound.textContent = r.sound === "silent" ? `${r.letter} is silent` : `${r.letter} says “${r.sound}”`;
         back.disabled = at === 0;
         next.textContent = at === letters.length - 1 ? "🔀 Start again" : "Next letter ▶";
       }
