@@ -10,7 +10,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
 | `home/` | `/` | Home page (no JS), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
-| `games/` | `/games/` | 17 games (2026-12-07: + தமிழ் letter train), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
+| `games/` | `/games/` | 18 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Picture-book stories in English and Tamil (sacred stories, fables, proverbs, Tenali Raman); read `stories/CLAUDE.md` |
 | `art/` | `/art/` | Art studio: draw pad (mirror, kaleidoscope, stickers, save PNG) and colouring pages; read `art/CLAUDE.md` |
@@ -41,7 +41,7 @@ and `music.amuse.chat` repos (full history kept) at the user's request.
   Stories, Art, Music on every section's first page and inside every lesson. Written once in `engine/build.py` (`SECTIONS`),
   filled between `<!-- sections -->` markers; its styles are the same block in each part's `styles.css` (tested).
 - 2026-12-13: Study gained Maths, Science (3 chapters each) and a Tamil, Hindi, Sanskrit and Spanish school (9 each, see study/CLAUDE.md); 10 more proverbs
-  (32-41, no pictures yet); colouring pages come alive.
+  (32-41, pictures drawn on the Mac the same day); colouring pages come alive.
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
   `test` and `secrets` checks; the owner can still push directly; no force-push or deletion).
 
