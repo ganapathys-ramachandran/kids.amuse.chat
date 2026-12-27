@@ -167,12 +167,13 @@
     }));
   }
 
+  const SENTENCES = ["talk", "actions", "time", "story"]; // word sets whose rows are whole sentences
   /* Languages: match the word to its meaning. Rows: { lang, set, word, sound, emoji, meaning }. */
   function words(rows, lang, set, rand, n = 6) {
     const own = rows.filter((r) => r.lang === lang && r.set === set);
     const label = (r) => `${r.emoji} ${r.meaning}`;
     return shuffle(own, rand).slice(0, n).map((r) =>
-      withOptions({ ask: `What does this ${set === "talk" ? "sentence" : "word"} mean?`, word: { text: r.word, lang: r.lang, sound: r.sound }, why: `${r.word} (${r.sound}) = ${r.meaning}` },
+      withOptions({ ask: `What does this ${SENTENCES.includes(set) ? "sentence" : "word"} mean?`, word: { text: r.word, lang: r.lang, sound: r.sound }, why: `${r.word} (${r.sound}) = ${r.meaning}` },
         label(r), own.map(label), rand));
   }
 
@@ -201,7 +202,7 @@
         r.letter, own.map((o) => o.letter), rand));
   }
 
-  const api = { shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, groups, words, letters, joins, FRACTIONS };
+  const api = { SENTENCES, shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

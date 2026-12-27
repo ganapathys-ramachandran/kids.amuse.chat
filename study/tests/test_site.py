@@ -364,7 +364,8 @@ class PrivacyTests(unittest.TestCase):
         self.assertIsNotNone(re.search(r"\bfetch\b", js_code_only("await fetch(u) // fetch")))
 
     def test_js_never_sets_a_url_from_data(self):
-        # The only URL JS ever creates is the Ko-fi constant: no src= or href= built from anything else.
+        # The only URLs JS ever creates are constants: Ko-fi, and the Magic pencil on this same site (four fixed links).
+        self.assertIn('const PENCIL = { ' + ", ".join(f'{c}: "../../games/trace/#{c}"' for c in ("ta", "hi", "sa", "es")) + " };", self.js["quiz-games.js"])
         for name, src in self.js.items():
             code = strip_js_comments(src)
             if name == COUNTER_JS:
@@ -372,7 +373,7 @@ class PrivacyTests(unittest.TestCase):
             self.assertNotRegex(code, r"\.(src|href|action|formAction)\s*=", name)
             self.assertNotRegex(code, r"""setAttribute\(\s*["'](src|href|action)""", name)
             for m in re.finditer(r"href:\s*([^,}]+)", code):
-                self.assertEqual(m.group(1).strip(), "KOFI_URL", f"{name}: href from {m.group(1)}")
+                self.assertIn(m.group(1).strip(), ("KOFI_URL", "PENCIL[lang]"), f"{name}: href from {m.group(1)}")
 
     def test_only_allowed_external_urls_anywhere(self):
         found = set()

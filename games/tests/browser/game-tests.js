@@ -225,13 +225,14 @@
       pad.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, clientX: box.left + (x / T.size[0]) * box.width, clientY: box.top + (y / T.size[1]) * box.height }));
     };
     const swipe = (a, b) => { send("pointerdown", a); send("pointermove", b); send("pointerup", b); };
-    // Dab along the letter's own dots until it lights up.
+    const follow = (s) => {
+      send("pointerdown", s[0]);
+      for (const p of s.slice(1)) send("pointermove", p);
+      send("pointerup", s[s.length - 1]);
+    };
     const trace = () => {
       const before = T.traced();
-      for (const d of T.dots()) {
-        if (T.traced() > before) return;
-        swipe(d, d);
-      }
+      for (const s of T.strokes()) if (T.traced() === before) follow(s);
     };
     test("starts with a pale A to trace, nothing lit", async () => {
       eq([T.set(), T.at(), T.lit()], ["ABC", 0, []]);
@@ -243,24 +244,34 @@
     });
     test("a single tap leaves a dot of ink", async () => {
       const ink = () => [...pad.getContext("2d").getImageData(60, 60, 1, 1).data];
+      button("Intermediate").click();
       eq(ink()[3], 0, "clean paper");
       swipe([60, 60], [60, 60]);
       eq(ink(), [224, 49, 49, 255]);
       button("🧽 Rub out").click();
       eq(ink()[3], 0, "rubbed out");
+      button("Beginner").click();
+      swipe([60, 60], [90, 60]);
+      eq([ink()[3], T.full()], [0, 0], "Beginner: no ink away from the letter");
+      assert(/green dot/.test(says()), says());
     });
-    test("an A without its bar is not finished yet", async () => {
-      for (const level of ["Intermediate", "Advanced", "Beginner"]) {
-        button(level).click();
-        const d = T.dots();
-        const low = Math.max(...d.map((p) => p[1]));
-        const feet = d.filter((p) => p[1] === low).map((p) => p[0]);
-        const top = [T.size[0] / 2, d[0][1] + 10];
-        swipe(top, [Math.min(...feet) + 10, low]);
-        swipe(top, [Math.max(...feet) - 10, low]);
-        assert(T.lit().length === 0 && !/⭐/.test(says()), `${level}: ${says()}`);
-      }
-      button("🧽 Rub out").click();
+    test("80% is enough: an A without its bar waits a moment for it, then lights up anyway", async () => {
+      button("Intermediate").click();
+      const [left, right, bar] = T.strokes();
+      follow(left);
+      eq(T.traced(), 0);
+      follow(right);
+      assert(T.lit().length === 0 && /last little bit/.test(says()), says());
+      follow(bar);
+      assert(/^⭐⭐⭐/.test(says()), `there was time to add it: ${says()}`);
+      button("🔁 Again") ? button("🔁 Again").click() : $$(".trace-tile", stage)[0].click();
+      const before = T.traced();
+      follow(T.strokes()[0]);
+      follow(T.strokes()[1]);
+      await waitFor(() => T.traced() === before + 1, "the A to light up by itself");
+      assert(/^⭐/.test(says()), says());
+      $$(".trace-tile", stage)[0].click();
+      button("Beginner").click();
     });
     test("tracing the letter lights it, gives stars and says its word", async () => {
       trace();
@@ -271,12 +282,14 @@
       button("Next ▶").click();
       eq(T.at(), 1);
     });
-    test("scribbling all over is sweet, but doesn't light the letter", async () => {
-      for (let y = 10; y < T.size[1]; y += 25) swipe([5, y], [T.size[0] - 5, y]);
-      assert(/scribble/.test(says()), says());
-      eq(T.lit(), [0]);
+    test("Beginner can't go wrong: a scribble leaves no mess, a wobbly line comes out neat", async () => {
+      for (let y = 300; y < T.size[1]; y += 25) swipe([5, y], [T.size[0] - 5, y]);
+      eq([T.lit(), T.full()], [[0], 0]);
       button("🧽 Rub out").click();
-      eq($(".trace-bar i").style.width, "0%");
+      const before = T.traced();
+      T.strokes().forEach((s) => follow(s.flatMap(([x, y], i) => (i % 2 ? [[x + 16, y - 16]] : [[x - 16, y + 16]]))));
+      assert(T.traced() === before + 1 && /^⭐⭐⭐/.test(says()), says());
+      $$(".trace-tile", stage)[1].click();
     });
     test("Advanced hides the letter once you start, and Peek shows it", async () => {
       button("Advanced").click();
@@ -309,11 +322,6 @@
       button("ABC").click();
       eq(T.lit(), [0, 1], "other shelves stay lit while the page is open");
     });
-    const follow = (s) => {
-      send("pointerdown", s[0]);
-      for (const p of s.slice(1)) send("pointermove", p);
-      send("pointerup", s[s.length - 1]);
-    };
     test("stroke by stroke: the green dot moves on, and the right order is praised", async () => {
       button("ABC").click();
       $$(".trace-tile", stage)[4].click();
@@ -323,12 +331,14 @@
       assert(/⭐.*elephant.*Right order, too/.test(says()), says());
     });
     test("another order still lights the letter, without the extra praise", async () => {
+      button("Intermediate").click();
       $$(".trace-tile", stage)[19].click();
       const [down, across] = T.strokes();
       follow(across);
       assert(/works too/.test(says()), says());
       follow(down);
       assert(/⭐.*tiger/.test(says()) && !/Right order/.test(says()), says());
+      button("Beginner").click();
     });
     test("Show me writes the letter, and a touch stops it", async () => {
       $$(".trace-tile", stage)[11].click();
@@ -339,7 +349,13 @@
       assert(!T.showing(), "stopped");
       button("▶ Show me").click();
       button("தமிழ்").click();
-      assert(!T.showing() && T.strokes() === null && !shown(button("▶ Show me")), "no made-up strokes for Tamil");
+      assert(!T.showing() && shown(button("▶ Show me")), "Tamil has it too");
+      trace();
+      assert(!shown(button("▶ Show me")), "not on a finished letter");
+      $$(".trace-tile", stage)[1].click();
+      button("▶ Show me").click();
+      assert(T.showing(), "running for Tamil");
+      button("ABC").click();
     });
     test("every whole word can be written, at every level", async () => {
       button("🐱 Words").click();
@@ -363,7 +379,7 @@
     test("every letter can be written stroke by stroke, at every level", async () => {
       for (const level of ["Intermediate", "Advanced", "Beginner"]) {
         button(level).click();
-        for (const name of ["abc", "ABC", "123", "español"]) {
+        for (const name of ["abc", "ABC", "123", "தமிழ்", "हिन्दी", "संस्कृतम्", "español"]) {
           button(name).click();
           const n = $$(".trace-tile", stage).length;
           for (let i = 0; i < n; i++) {

@@ -259,13 +259,19 @@
       show(0);
       return el("div", { className: "widget quiz trace" }, el("h3", { textContent: "Trace the letters ✍️" }),
         el("p", { className: "hint", textContent: "Draw over the pale letter. Wobbly is fine!" }), count, pad, sound,
-        el("div", { className: "trace-buttons" }, back, button("🧽 Rub out", () => ink.replaceChildren()), next));
+        el("div", { className: "trace-buttons" }, back, button("🧽 Rub out", () => ink.replaceChildren()), next), pencilLink(lang));
     };
   }
 
+  // Magic pencil, in the Games corner, teaches each letter stroke by stroke. It opens on this lesson's alphabet.
+  const PENCIL = { ta: "../../games/trace/#ta", hi: "../../games/trace/#hi", sa: "../../games/trace/#sa", es: "../../games/trace/#es" };
+  const pencilLink = (lang) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang], textContent: "✨ Magic pencil: follow the arrows" }));
+  const pencilCard = (lang) => () => el("div", { className: "widget quiz" }, el("h3", { textContent: "Magic pencil ✍️" }),
+    el("p", { className: "hint", textContent: "Every letter lights up when you write it. Wobbly is fine!" }), pencilLink(lang));
+
   const things = (set, ask) => (rand) => Q.groups(data["science-things"], set, ask, rand);
   const words = (lang, set) => (rand) => Q.words(data["language-words"], lang, set, rand);
-  const wordGame = (lang, set, title) => quiz(title, `Read the ${set === "talk" ? "sentence" : "word"}, then tap what it means.`, words(lang, set), "You know them all! 🎉");
+  const wordGame = (lang, set, title) => quiz(title, `Read the ${Q.SENTENCES.includes(set) ? "sentence" : "word"}, then tap what it means.`, words(lang, set), "You know them all! 🎉");
 
   const games = {
     trayGame: quiz("Count the trays 🍽️", "Don't count one by one. Use the rows!", (rand) => Q.trays(rand), "Super counting! 🎉"),
@@ -291,6 +297,7 @@
   const letterGame = (lang, set, title) =>
     quiz(title, "Look closely at the letter, then tap.", (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");
   for (const lang of ["ta", "hi", "sa", "es"]) {
+    games[`${lang}Pencil`] = pencilCard(lang);
     games[`${lang}Write`] = tracing(lang, "vowels");
     games[`${lang}Write2`] = tracing(lang, "consonants");
     games[`${lang}Vowels`] = letterGame(lang, "vowels", "First letters 🔤");
@@ -303,5 +310,12 @@
     games[`${lang}Colours`] = wordGame(lang, "colours", "Colour match 🌈");
     games[`${lang}Talk`] = wordGame(lang, "talk", "Talk time 💬");
   }
+  // Tamil's Middle and High levels.
+  games.taActions = wordGame("ta", "actions", "Action time 🏃");
+  games.taQuestions = wordGame("ta", "questions", "Question detective 🕵️");
+  games.taTime = wordGame("ta", "time", "Time travel ⏰");
+  games.taJoining = wordGame("ta", "joining", "Glue words 🧩");
+  games.taStory = wordGame("ta", "story", "The clever crow 🐦");
+  games.taKural = wordGame("ta", "kural", "Big words 📜");
   root.IdlyGames = games;
 })(typeof window !== "undefined" ? window : undefined);

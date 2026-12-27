@@ -9,6 +9,7 @@
  "countBase": "/study/spanish",
  "graduated": null,
  "widgets": [
+  "esPencil",
   "esWrite",
   "esVowels",
   "esWrite2",
@@ -372,6 +373,10 @@
      "to": "menu"
     },
     {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
      "label": "Meet the gang",
      "to": "friends"
     },
@@ -479,6 +484,24 @@
      "label": "Chapter 9 · Sentences",
      "to": "spanish9"
     },
+    {
+     "label": "Class 1 · Letters",
+     "to": "menuA"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "pencil": {
+   "say": [
+    "Learn to write every Spanish letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️",
+    {
+     "widget": "esPencil"
+    }
+   ],
+   "replies": [
     {
      "label": "Class 1 · Letters",
      "to": "menuA"

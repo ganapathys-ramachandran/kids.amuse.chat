@@ -3,16 +3,17 @@
 (function (root) {
   "use strict";
 
+  // rails: the ink stays on the letter and only goes the right way, so there is nothing to get wrong.
   // reach: how far from the pencil a dot still counts as painted. slack: how far outside the letter the pencil
-  // may wander before it counts as wobbly. need: how much of the letter has to be painted. gap: the furthest an
-  // unpainted dot may be from a painted one, so an A needs its bar. All in pad units.
+  // may wander before it counts as wobbly. gap: the furthest an unpainted dot may be from a painted one before
+  // we say a bit is missing. All in pad units.
   const LEVELS = {
-    Beginner: { reach: 30, slack: 34, need: 0.8, gap: 20, memory: false },
-    Intermediate: { reach: 24, slack: 22, need: 0.88, gap: 15, memory: false },
-    Advanced: { reach: 42, slack: 44, need: 0.75, gap: 24, memory: true },
+    Beginner: { rails: true, reach: 30, slack: 34, gap: 20, memory: false },
+    Intermediate: { rails: false, reach: 27, slack: 26, gap: 18, memory: false },
+    Advanced: { rails: false, reach: 42, slack: 44, gap: 24, memory: true },
   };
-  const PIECE_NEED = 0.5; // every separate piece, like the dot on an i, needs at least this much
-  const TOO_WOBBLY = 0.45; // less of the line than this on the letter is a scribble, not a letter
+  const PASS = 0.8; // this much of a letter is always enough, at every level (user, 2026-12-27)
+  const PIECE_NEED = 0.5; // a separate piece, like the dot on an i, counts as missing below this
 
   const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
@@ -83,29 +84,71 @@
       return dots.some((d, i) => !painted[i] && !inked.some((p) => apart(p, d) <= level.gap));
     }
 
-    const full = () => Math.min(1, dots.length ? count / dots.length / level.need : 0);
+    const full = () => Math.min(1, dots.length ? count / dots.length / PASS : 0);
+    // done: enough to light up. missing: a whole bit is still waiting, so give the child a moment to add it first.
     function look() {
       const tidy = line ? on / line : 1;
-      const filled = full() === 1;
-      const missing = filled && (got.some((n, i) => n / total[i] < PIECE_NEED) || gap());
-      const scribble = filled && !missing && tidy < TOO_WOBBLY;
-      const done = dots.length > 0 && filled && !missing && !scribble;
-      return { full: full(), tidy, missing, scribble, done, stars: !done ? 0 : tidy >= 0.9 ? 3 : tidy >= 0.7 ? 2 : 1 };
+      const done = dots.length > 0 && full() === 1;
+      const missing = done && (got.some((n, i) => n / total[i] < PIECE_NEED) || gap());
+      const stars = !done ? 0 : tidy >= 0.9 && !missing ? 3 : tidy >= 0.7 ? 2 : 1;
+      return { full: full(), tidy, missing, done, stars };
     }
     return { add, look, full };
   }
 
-  // Reads one letter's strokes ("0,0 0,100 ; @cx,cy,rx,ry,from,to", see trace-strokes.md) into lists of points.
+  // A smooth curve through all the points (a centripetal Catmull-Rom spline, so it never loops back on itself).
+  // before and after are the points it comes from and goes on to, when it should join them without a corner.
+  function smooth(points, before, after) {
+    const n = points.length;
+    const beyond = (a, b) => [2 * a[0] - b[0], 2 * a[1] - b[1]];
+    const all = [before || beyond(points[0], points[1]), ...points, after || beyond(points[n - 1], points[n - 2])];
+    const mix = (a, b, ta, tb, t) => [0, 1].map((i) => (a[i] * (tb - t) + b[i] * (t - ta)) / (tb - ta));
+    const out = [points[0]];
+    for (let i = 1; i < n; i++) {
+      const p = all.slice(i - 1, i + 3);
+      const t = [0];
+      for (let j = 1; j < 4; j++) t.push(t[j - 1] + Math.sqrt(apart(p[j], p[j - 1])));
+      for (let k = 1; k <= 8; k++) {
+        const at = t[1] + ((t[2] - t[1]) * k) / 8;
+        const [a, b, c] = [0, 1, 2].map((j) => mix(p[j], p[j + 1], t[j], t[j + 1], at));
+        out.push(mix(mix(a, b, t[0], t[2], at), mix(b, c, t[1], t[3], at), t[1], t[2], at));
+      }
+    }
+    return out;
+  }
+  // Does the line a-b-c bend only a little at b? Then a curve may flow through b; otherwise b is a real corner.
+  function gentle(a, b, c) {
+    const [u, v] = [[b[0] - a[0], b[1] - a[1]], [c[0] - b[0], c[1] - b[1]]];
+    return u[0] * v[0] + u[1] * v[1] > 0.6 * Math.hypot(...u) * Math.hypot(...v);
+  }
+
+  // Reads one letter's strokes (the notation is explained in trace-strokes.md) into lists of points.
   function readStrokes(text) {
-    return text.split(";").map((part) => part.trim().split(/\s+/).flatMap((bit) => {
-      if (bit[0] !== "@") return [bit.split(",").map(Number)];
-      const [cx, cy, rx, ry, from, to] = bit.slice(1).split(",").map(Number);
-      const n = Math.max(2, Math.ceil(Math.abs(to - from) / 8));
-      return Array.from({ length: n + 1 }, (_, k) => {
-        const turn = ((from + ((to - from) * k) / n) * Math.PI) / 180;
-        return [cx + rx * Math.cos(turn), cy + ry * Math.sin(turn)];
-      });
-    }));
+    const pair = (t) => t.split(",").map(Number);
+    return text.split(";").map((part) => {
+      const bits = part.trim().split(/\s+/);
+      const out = [];
+      for (let i = 0; i < bits.length; i++) {
+        if (bits[i][0] === "@") out.push(...oval(...pair(bits[i].slice(1))));
+        else if (bits[i][0] !== "~") out.push(pair(bits[i]));
+        else {
+          const curve = [out[out.length - 1]];
+          while (i < bits.length && bits[i][0] === "~") curve.push(pair(bits[i++].slice(1)));
+          const [from, to] = [out[out.length - 2], i < bits.length && bits[i][0] !== "@" ? pair(bits[i]) : null];
+          const n = curve.length;
+          out.push(...smooth(curve, from && gentle(from, curve[0], curve[1]) && from, to && gentle(curve[n - 2], curve[n - 1], to) && to).slice(1));
+          i--;
+        }
+      }
+      return out;
+    });
+  }
+  function oval(cx, cy, rx, ry, from, to) {
+    const n = Math.max(2, Math.ceil(Math.abs(to - from) / 8));
+    return Array.from({ length: n + 1 }, (_, k) => {
+      const turn = ((from + ((to - from) * k) / n) * Math.PI) / 180;
+      return [cx + rx * Math.cos(turn), cy + ry * Math.sin(turn)];
+    });
   }
 
   const SPACE = 24; // between the letters of a word
@@ -144,31 +187,36 @@
     return out;
   }
 
-  // Follows the strokes in order. Lifting the finger half way is fine; the wrong end or the wrong stroke gets nowhere.
-  // It only ever guides: a letter drawn another way still lights up.
-  const AHEAD = 6; // how many points further on the pencil may skip to
-  const NEARLY = 0.75; // the last stroke may stop a little early
+  // Follows the strokes in order: the ink runs along the letter towards the finger, only forwards. Lifting half way is
+  // fine, wobbling is fine, and the wrong end or the wrong stroke simply gets nowhere.
+  const AHEAD = 7; // how many points further on the ink may run to in one step
   function follower(strokes, reach) {
     const paths = strokes.map((s) => evenly(s, reach / 3));
+    const total = paths.reduce((n, p) => n + p.length, 0);
     let k = 0;
     let i = -1; // the last point reached on stroke k
-    const near = (p) => {
-      for (let j = Math.min(paths[k].length - 1, i + AHEAD); j > i; j--) if (apart(paths[k][j], p) <= (i < 0 ? reach : reach * 0.8)) return j;
-      return -1;
-    };
-    function add(a, b) {
-      const first = k;
-      for (const p of evenly([a, b], reach / 3)) {
-        if (k !== first || k >= paths.length) return; // one swipe never starts the next stroke by accident
-        const j = i < 0 && apart(paths[k][0], p) > reach ? -1 : near(p);
-        if (j > i) i = j;
-        if (i === paths[k].length - 1) [k, i] = [k + 1, -1];
+    function step(p) {
+      const path = paths[k];
+      if (!path || (i < 0 && apart(path[0], p) > reach * 1.4)) return;
+      if (i < 0) i = 0;
+      let best = reach;
+      const from = i;
+      for (let j = from + 1; j <= Math.min(path.length - 1, from + AHEAD); j++) {
+        const d = apart(path[j], p);
+        if (d < best && d < apart(path[from], p)) [best, i] = [d, j];
       }
+      if (i >= path.length - 1) [k, i] = [k + 1, -1];
+    }
+    const add = (a, b) => evenly([a, b], reach / 3).forEach(step);
+    // The finger is up: a stroke that is nearly finished counts as finished.
+    function lift() {
+      if (paths[k] && i >= 0 && (i + 1) / paths[k].length >= PASS) [k, i] = [k + 1, -1];
     }
     // Is this a sensible place to put the pencil down?
     const starts = (p) => k >= paths.length || apart(paths[k][Math.max(0, i)], p) <= reach * 1.5;
-    const inOrder = () => k >= paths.length || (k === paths.length - 1 && (i + 1) / paths[k].length >= NEARLY);
-    return { add, starts, inOrder, stroke: () => k, from: () => Math.max(0, i), path: () => paths[k] || null };
+    const full = () => (paths.slice(0, k).reduce((n, p) => n + p.length, 0) + i + 1) / total;
+    const inked = () => paths.slice(0, k).concat(i >= 0 ? [paths[k].slice(0, i + 1)] : []);
+    return { add, lift, starts, full, inked, inOrder: () => k >= paths.length, stroke: () => k, from: () => Math.max(0, i), path: () => paths[k] || null };
   }
 
   // The alphabets to choose from, each a list of { letter, say } in order.
@@ -195,7 +243,7 @@
     return r.word === "-" ? says : `${says}, as in ${r.word} (${r.wordsound}) ${r.emoji}, ${r.meaning}`;
   }
 
-  const api = { LEVELS, pieces, tracer, readStrokes, strokesOf, fitStrokes, follower, alphabets };
+  const api = { LEVELS, PASS, pieces, tracer, readStrokes, strokesOf, fitStrokes, evenly, follower, alphabets };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TraceLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

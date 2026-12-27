@@ -9,6 +9,7 @@
  "countBase": "/study/tamil",
  "graduated": null,
  "widgets": [
+  "taPencil",
   "taWrite",
   "taVowels",
   "taWrite2",
@@ -19,7 +20,13 @@
   "taAnimals",
   "taFamily",
   "taColours",
-  "taTalk"
+  "taTalk",
+  "taActions",
+  "taQuestions",
+  "taTime",
+  "taJoining",
+  "taStory",
+  "taKural"
  ],
  "characters": {
   "idly": {
@@ -353,6 +360,210 @@
     "c9q3Yes",
     "c9q3No"
    ]
+  },
+  {
+   "n": 10,
+   "title": "Action words",
+   "hub": "tamil10",
+   "ends": [
+    "c10q3Yes",
+    "c10q3No"
+   ],
+   "solved": [
+    "c10game"
+   ],
+   "secrets": [],
+   "words": [
+    "நான் படிக்கிறேன்",
+    "நான் ஓடுகிறேன்",
+    "ஓடுகிறோம்"
+   ],
+   "scenes": [
+    "tamil10",
+    "c10a",
+    "c10b",
+    "c10c",
+    "c10game",
+    "c10q1",
+    "c10q1Yes",
+    "c10q1No",
+    "c10q2",
+    "c10q2Yes",
+    "c10q2No",
+    "c10q3",
+    "c10q3Yes",
+    "c10q3No"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Question words",
+   "hub": "tamil11",
+   "ends": [
+    "c11q3Yes",
+    "c11q3No"
+   ],
+   "solved": [
+    "c11game"
+   ],
+   "secrets": [],
+   "words": [
+    "யார்",
+    "எங்கே",
+    "ஏன்"
+   ],
+   "scenes": [
+    "tamil11",
+    "c11a",
+    "c11b",
+    "c11c",
+    "c11game",
+    "c11q1",
+    "c11q1Yes",
+    "c11q1No",
+    "c11q2",
+    "c11q2Yes",
+    "c11q2No",
+    "c11q3",
+    "c11q3Yes",
+    "c11q3No"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Yesterday and tomorrow",
+   "hub": "tamil12",
+   "ends": [
+    "c12q3Yes",
+    "c12q3No"
+   ],
+   "solved": [
+    "c12game"
+   ],
+   "secrets": [],
+   "words": [
+    "நேற்று",
+    "இன்று",
+    "நாளை"
+   ],
+   "scenes": [
+    "tamil12",
+    "c12a",
+    "c12b",
+    "c12c",
+    "c12game",
+    "c12q1",
+    "c12q1Yes",
+    "c12q1No",
+    "c12q2",
+    "c12q2Yes",
+    "c12q2No",
+    "c12q3",
+    "c12q3Yes",
+    "c12q3No"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Joining ideas",
+   "hub": "tamil13",
+   "ends": [
+    "c13q3Yes",
+    "c13q3No"
+   ],
+   "solved": [
+    "c13game"
+   ],
+   "secrets": [],
+   "words": [
+    "ஆனால்",
+    "அதனால்",
+    "ஏனென்றால்"
+   ],
+   "scenes": [
+    "tamil13",
+    "c13a",
+    "c13b",
+    "c13c",
+    "c13game",
+    "c13q1",
+    "c13q1Yes",
+    "c13q1No",
+    "c13q2",
+    "c13q2Yes",
+    "c13q2No",
+    "c13q3",
+    "c13q3Yes",
+    "c13q3No"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Read a story",
+   "hub": "tamil14",
+   "ends": [
+    "c14q3Yes",
+    "c14q3No"
+   ],
+   "solved": [
+    "c14game"
+   ],
+   "secrets": [],
+   "words": [
+    "ஒரு காகம் பறந்தது",
+    "பானை",
+    "-இல்"
+   ],
+   "scenes": [
+    "tamil14",
+    "c14a",
+    "c14b",
+    "c14c",
+    "c14game",
+    "c14q1",
+    "c14q1Yes",
+    "c14q1No",
+    "c14q2",
+    "c14q2Yes",
+    "c14q2No",
+    "c14q3",
+    "c14q3Yes",
+    "c14q3No"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "The Thirukkural",
+   "hub": "tamil15",
+   "ends": [
+    "c15q3Yes",
+    "c15q3No"
+   ],
+   "solved": [
+    "c15game"
+   ],
+   "secrets": [],
+   "words": [
+    "குறள்",
+    "கல்வி",
+    "அன்பு"
+   ],
+   "scenes": [
+    "tamil15",
+    "c15a",
+    "c15b",
+    "c15c",
+    "c15game",
+    "c15q1",
+    "c15q1Yes",
+    "c15q1No",
+    "c15q2",
+    "c15q2Yes",
+    "c15q2No",
+    "c15q3",
+    "c15q3Yes",
+    "c15q3No"
+   ]
   }
  ],
  "scenes": {
@@ -368,8 +579,12 @@
      "to": "tamil1"
     },
     {
-     "label": "Pick a chapter",
+     "label": "Pick a level",
      "to": "menu"
+    },
+    {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
     },
     {
      "label": "Meet the gang",
@@ -383,7 +598,38 @@
   },
   "menu": {
    "say": [
-    "Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "🌱 Elementary",
+     "to": "menuE"
+    },
+    {
+     "label": "🌿 Middle",
+     "to": "menuM"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuE": {
+   "say": [
+    "🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9."
    ],
    "replies": [
     {
@@ -399,12 +645,84 @@
      "to": "menuC"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "🌿 Middle",
+     "to": "menuM"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuM": {
+   "say": [
+    "🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 · Action words",
+     "to": "tamil10"
+    },
+    {
+     "label": "Chapter 11 · Questions",
+     "to": "tamil11"
+    },
+    {
+     "label": "Chapter 12 · Time travel",
+     "to": "tamil12"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuH": {
+   "say": [
+    "🌳 **High**: join ideas, read a story, and meet a very old poem."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 · Joining ideas",
+     "to": "tamil13"
+    },
+    {
+     "label": "Chapter 14 · Read a story",
+     "to": "tamil14"
+    },
+    {
+     "label": "Chapter 15 · Thirukkural",
+     "to": "tamil15"
+    },
+    {
+     "label": "🌿 Middle",
+     "to": "menuM"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "pencil": {
+   "say": [
+    "Learn to write every Tamil letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️",
+    {
+     "widget": "taPencil"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Class 1 · Letters",
+     "to": "menuA"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
     }
    ]
   },
@@ -426,12 +744,16 @@
      "to": "tamil3"
     },
     {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
      "label": "Class 2 · Words",
      "to": "menuB"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -457,8 +779,8 @@
      "to": "menuC"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -484,8 +806,8 @@
      "to": "menuA"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -524,7 +846,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Tamil**, part of **Amuse**, a small hobby project for kids.",
-    "It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.",
+    "There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and a Thirukkural verse. They go by what a child can read, not by age.",
+    "There's a simple sound guide but no audio, so please say it all aloud together.",
     "If you speak it better than we do, corrections are very welcome on GitHub.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
@@ -2784,7 +3107,1473 @@
   "c9q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Water, please! 💧 🎓 You finished Pongal's school! Say one Tamil sentence to somebody today."
+    "Correct! ✅ Water, please! 💧 🌱 Elementary school done! Say one Tamil sentence to somebody today. *Pongal pointed up the path. A bigger school was waiting…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "tamil10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That asks *how are you?* For water, say தண்ணீர் வேண்டும். 🌱 Elementary school done! Say one Tamil sentence to somebody today. *Pongal pointed up the path. A bigger school was waiting…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "tamil10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil10": {
+   "say": [
+    "📖 **Chapter 10: Action words**",
+    "*Middle school! Pongal moved the class to a bench by the pond. Nobody could sit still.*",
+    "Perfect. Today is all about doing things. 🏃"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c10a"
+    },
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10a": {
+   "say": [
+    "**நான்** (*naan*) means **I**. Now act these out!",
+    {
+     "list": [
+      "**நான் படிக்கிறேன்** (*naan padikkiraen*) · I read 📖",
+      "**நான் எழுதுகிறேன்** (*naan ezhudhugiraen*) · I write ✍️",
+      "**நான் சாப்பிடுகிறேன்** (*naan saappidugiraen*) · I eat 🍽️"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c10b"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10b": {
+   "say": [
+    "Three more. No running while drinking, Poori.",
+    {
+     "list": [
+      "**நான் குடிக்கிறேன்** (*naan kudikkiraen*) · I drink 🥛",
+      "**நான் ஓடுகிறேன்** (*naan ohdugiraen*) · I run 🏃",
+      "**நான் பாடுகிறேன்** (*naan paadugiraen*) · I sing 🎤"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c10c"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10c": {
+   "say": [
+    "Look at the end of each word: **-ஏன்** (*-aen*) says **I** am doing it. Change the end, change the person: **ஓடுகிறாய்** (*ohdugiraay*), you run. **ஓடுகிறோம்** (*ohdugirohm*), we run!",
+    "And in Tamil the action comes **last**: நான் தோசை சாப்பிடுகிறேன். *I dosai eat!*"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10game": {
+   "say": [
+    "Read the sentence. Who's doing what? 🏃",
+    {
+     "widget": "taActions"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How do you say *I write*?"
+   ],
+   "replies": [
+    {
+     "label": "நான் எழுதுகிறேன்",
+     "to": "c10q1Yes"
+    },
+    {
+     "label": "நான் பாடுகிறேன்",
+     "to": "c10q1No"
+    }
+   ]
+  },
+  "c10q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Pencils up!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That means *I sing*. I write is நான் எழுதுகிறேன்."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10q2": {
+   "who": "pongal",
+   "say": [
+    "Where does the action word go in Tamil?"
+   ],
+   "replies": [
+    {
+     "label": "At the start",
+     "to": "c10q2No"
+    },
+    {
+     "label": "At the end",
+     "to": "c10q2Yes"
+    }
+   ]
+  },
+  "c10q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ *I dosai eat.* The action waits for last."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Tamil saves it for last: *I dosai eat*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10q3": {
+   "who": "pongal",
+   "say": [
+    "Which one means *we run*?"
+   ],
+   "replies": [
+    {
+     "label": "ஓடுகிறோம்",
+     "to": "c10q3Yes"
+    },
+    {
+     "label": "ஓடுகிறாய்",
+     "to": "c10q3No"
+    }
+   ]
+  },
+  "c10q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ -ஓம் means *we*, all together. *Poori stopped running. \"Who hid my slipper?\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "tamil11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! -ஆய் is *you*. For *we*, listen for -ஓம்: ஓடுகிறோம். *Poori stopped running. \"Who hid my slipper?\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "tamil11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil11": {
+   "say": [
+    "📖 **Chapter 11: Question words**",
+    "*Poori's slipper was gone. Vadai took out a magnifying glass.*",
+    "A detective needs question words! 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c11a"
+    },
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11a": {
+   "say": [
+    "Three words to start any case:",
+    {
+     "list": [
+      "**யார்** (*yaar*) · who 🧑",
+      "**எங்கே** (*engae*) · where 📍",
+      "**எப்போது** (*eppohdhu*) · when ⏰"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c11b"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11b": {
+   "say": [
+    "And three more for the notebook:",
+    {
+     "list": [
+      "**ஏன்** (*aen*) · why 🤔",
+      "**எத்தனை** (*eththanai*) · how many 🔢",
+      "**எது** (*edhu*) · which one 👉"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c11c"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11c": {
+   "say": [
+    "Most Tamil question words begin with **எ** or **ஏ**. **யார்** is the odd one out!",
+    "You can also turn a sentence into a question: put **ஆ** (*aa*) on the end. **இது பூனை**, this is a cat. **இது பூனையா?** (*idhu poonaiyaa?*), is this a cat? 🐱"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11game": {
+   "say": [
+    "Read the question word. What is it asking? 🔎",
+    {
+     "widget": "taQuestions"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 You can't find your slipper. Which word do you need?"
+   ],
+   "replies": [
+    {
+     "label": "எப்போது",
+     "to": "c11q1No"
+    },
+    {
+     "label": "எங்கே",
+     "to": "c11q1Yes"
+    }
+   ]
+  },
+  "c11q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Where? Under the cat, of course."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That one asks *when*. For *where*, ask எங்கே?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11q2": {
+   "who": "pongal",
+   "say": [
+    "What does ஏன் ask?"
+   ],
+   "replies": [
+    {
+     "label": "Why",
+     "to": "c11q2Yes"
+    },
+    {
+     "label": "Who",
+     "to": "c11q2No"
+    }
+   ]
+  },
+  "c11q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The question that never ends!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *Who* is யார். ஏன் asks *why*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11q3": {
+   "who": "pongal",
+   "say": [
+    "How do you ask *is this a cat?*"
+   ],
+   "replies": [
+    {
+     "label": "இது பூனை",
+     "to": "c11q3No"
+    },
+    {
+     "label": "இது பூனையா?",
+     "to": "c11q3Yes"
+    }
+   ]
+  },
+  "c11q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ One little ஆ and it's a question. *The cat was wearing the slipper. But since when? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "tamil12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That says *this is a cat*. Add ஆ to ask: இது பூனையா? *The cat was wearing the slipper. But since when? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "tamil12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil12": {
+   "say": [
+    "📖 **Chapter 12: Yesterday and tomorrow**",
+    "*\"I had it yesterday,\" said Poori. \"I need it tomorrow!\"*",
+    "Then we need words that can travel in time. ⏰"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c12a"
+    },
+    {
+     "label": "Chapter 12 quiz",
+     "to": "c12q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12a": {
+   "say": [
+    "**நேற்று** is yesterday, **இன்று** is today, **நாளை** is tomorrow. Watch the end of the word change!",
+    {
+     "list": [
+      "**நேற்று விளையாடினேன்** (*naetru vilaiyaadinaen*) · yesterday I played ⏪",
+      "**இன்று விளையாடுகிறேன்** (*indru vilaiyaadugiraen*) · today I am playing ⚽",
+      "**நாளை விளையாடுவேன்** (*naalai vilaiyaaduvaen*) · tomorrow I will play ⏩"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c12b"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12b": {
+   "say": [
+    "The same trick with reading:",
+    {
+     "list": [
+      "**நேற்று படித்தேன்** (*naetru padiththaen*) · yesterday I read 📕",
+      "**இன்று படிக்கிறேன்** (*indru padikkiraen*) · today I am reading 📖",
+      "**நாளை படிப்பேன்** (*naalai padippaen*) · tomorrow I will read 🔖"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c12c"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12c": {
+   "say": [
+    "A Tamil action word has three parts: **what** + **when** + **who**. In விளையாடு-**கிற்**-ஏன், the middle bit **கிற்** says *now*. In விளையாடு-**வ்**-ஏன், the **வ்** says *later*.",
+    "It's like a little train with three carriages! 🚃"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12game": {
+   "say": [
+    "Read the sentence. Past, now or later? ⏳",
+    {
+     "widget": "taTime"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which word means *tomorrow*?"
+   ],
+   "replies": [
+    {
+     "label": "நாளை",
+     "to": "c12q1Yes"
+    },
+    {
+     "label": "நேற்று",
+     "to": "c12q1No"
+    }
+   ]
+  },
+  "c12q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ See you நாளை!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! நேற்று was yesterday. Tomorrow is நாளை."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12q2": {
+   "who": "pongal",
+   "say": [
+    "How do you say *I will play*?"
+   ],
+   "replies": [
+    {
+     "label": "விளையாடினேன்",
+     "to": "c12q2No"
+    },
+    {
+     "label": "விளையாடுவேன்",
+     "to": "c12q2Yes"
+    }
+   ]
+  },
+  "c12q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The வ் says later."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That one already happened. Later is விளையாடுவேன்."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12q3": {
+   "who": "pongal",
+   "say": [
+    "In the word train, what does the last carriage tell you?"
+   ],
+   "replies": [
+    {
+     "label": "Who does it",
+     "to": "c12q3Yes"
+    },
+    {
+     "label": "What colour it is",
+     "to": "c12q3No"
+    }
+   ]
+  },
+  "c12q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ -ஏன் at the end means *I*. 🎒 That's Middle school done! *Poori got the slipper back, and the big school bell rang. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "tamil13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! No paint on this train! The last bit says who does it. 🎒 That's Middle school done! *Poori got the slipper back, and the big school bell rang. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "tamil13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil13": {
+   "say": [
+    "📖 **Chapter 13: Joining ideas**",
+    "*High school! Pongal's class sat on the roof, under the stars.*",
+    "Small sentences are nice. Joined-up ones can say what you really think. 💭"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c13a"
+    },
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13a": {
+   "say": [
+    "Glue words, part one:",
+    {
+     "list": [
+      "**ஆனால்** (*aanaal*) · but ↩️",
+      "**அதனால்** (*adhanaal*) · so ➡️",
+      "**ஏனென்றால்** (*aenendraal*) · because 💡"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c13b"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13b": {
+   "say": [
+    "Glue words, part two:",
+    {
+     "list": [
+      "**பிறகு** (*piragu*) · after that ⏭️",
+      "**அல்லது** (*alladhu*) · or 🔀",
+      "**ஒருவேளை** (*oruvaelai*) · maybe 🤷"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c13c"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13c": {
+   "say": [
+    "Now stick two ideas together:",
+    {
+     "list": [
+      "எனக்குப் பசி, **அதனால்** சாப்பிடுகிறேன். I'm hungry, **so** I'm eating.",
+      "மழை பெய்கிறது, **ஆனால்** விளையாடுகிறேன். It's raining, **but** I'm playing."
+     ]
+    },
+    "Books and talking differ, too. Books say சாப்பிடுகிறேன். Out loud, many people say **சாப்பிடுறேன்** (*saappiduraen*). Both are real Tamil!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13game": {
+   "say": [
+    "Read the glue word. How does it join two ideas? 🧩",
+    {
+     "widget": "taJoining"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 *It's raining, ___ I'm playing.* Which word fits?"
+   ],
+   "replies": [
+    {
+     "label": "ஏனென்றால்",
+     "to": "c13q1No"
+    },
+    {
+     "label": "ஆனால்",
+     "to": "c13q1Yes"
+    }
+   ]
+  },
+  "c13q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ But! A little rain never stopped anyone."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's *because*. Here we want *but*: ஆனால்."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13q2": {
+   "who": "pongal",
+   "say": [
+    "What does அல்லது mean?"
+   ],
+   "replies": [
+    {
+     "label": "Or",
+     "to": "c13q2Yes"
+    },
+    {
+     "label": "So",
+     "to": "c13q2No"
+    }
+   ]
+  },
+  "c13q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ தோசை அல்லது இட்லி? Dosai or idli? Hard one."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *So* is அதனால். அல்லது means *or*: தோசை அல்லது இட்லி?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13q3": {
+   "who": "pongal",
+   "say": [
+    "Why do books say சாப்பிடுகிறேன், but people say சாப்பிடுறேன்?"
+   ],
+   "replies": [
+    {
+     "label": "One is a mistake",
+     "to": "c13q3No"
+    },
+    {
+     "label": "Talking is shorter",
+     "to": "c13q3Yes"
+    }
+   ]
+  },
+  "c13q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Writing is long, talking is quick. Both are right. *A crow landed on the roof and listened. It had a story of its own. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "tamil14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Both are right! Talking just likes a shorter word. *A crow landed on the roof and listened. It had a story of its own. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "tamil14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil14": {
+   "say": [
+    "📖 **Chapter 14: Read a story**",
+    "*The crow on the roof cleared its throat. \"Kaa. This happened to my grandmother.\"*",
+    "Today you read a whole story in Tamil! 📖"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c14a"
+    },
+    {
+     "label": "Chapter 14 quiz",
+     "to": "c14q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14a": {
+   "say": [
+    "Read slowly. Then read it again, faster.",
+    {
+     "list": [
+      "**ஒரு காகம் பறந்தது** (*oru kaagam parandhadhu*) · a crow flew by 🐦",
+      "**காகத்துக்குத் தாகம்** (*kaagaththukkuth thaagam*) · the crow was thirsty 🥵",
+      "**பானையில் தண்ணீர் இருந்தது** (*paanaiyil thanneer irundhadhu*) · there was water in the pot 🏺"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Keep reading ▶",
+     "to": "c14b"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14b": {
+   "say": [
+    "What did the clever crow do?",
+    {
+     "list": [
+      "**காகம் கற்களைப் போட்டது** (*kaagam karkalaip pohttadhu*) · the crow dropped stones in 🪨",
+      "**தண்ணீர் மேலே வந்தது** (*thanneer maelae vandhadhu*) · the water came up ⬆️",
+      "**காகம் தண்ணீர் குடித்தது** (*kaagam thanneer kudiththadhu*) · the crow drank the water 💧"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c14c"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14c": {
+   "say": [
+    "You just read a whole story! 🎉 It's a very old one, about thinking before giving up.",
+    "Look at **பானையில்** (*paanaiyil*). **பானை** is a pot, and **-இல்** (*-il*) means **in**. So பள்ளியில் is *in school*. One small ending does the job of a whole word."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14game": {
+   "say": [
+    "Read each line of the story. What happened? 🐦",
+    {
+     "widget": "taStory"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What was the crow's problem?"
+   ],
+   "replies": [
+    {
+     "label": "It was thirsty",
+     "to": "c14q1Yes"
+    },
+    {
+     "label": "It was lost",
+     "to": "c14q1No"
+    }
+   ]
+  },
+  "c14q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ தாகம் means thirst."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It knew the way! காகத்துக்குத் தாகம்: the crow was thirsty."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14q2": {
+   "who": "pongal",
+   "say": [
+    "What does பானையில் mean?"
+   ],
+   "replies": [
+    {
+     "label": "Under the pot",
+     "to": "c14q2No"
+    },
+    {
+     "label": "In the pot",
+     "to": "c14q2Yes"
+    }
+   ]
+  },
+  "c14q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ -இல் means *in*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! -இல் means *in*, so it's *in the pot*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14q3": {
+   "who": "pongal",
+   "say": [
+    "Why did the water come up?"
+   ],
+   "replies": [
+    {
+     "label": "Stones went in",
+     "to": "c14q3Yes"
+    },
+    {
+     "label": "It rained",
+     "to": "c14q3No"
+    }
+   ]
+  },
+  "c14q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The stones took up room, so the water rose. Science! *\"Who taught your grandmother to be so wise?\" asked Poori. The crow pointed at a very old book. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "tamil15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! No rain today. The crow dropped stones in, and the water rose. *\"Who taught your grandmother to be so wise?\" asked Poori. The crow pointed at a very old book. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "tamil15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil15": {
+   "say": [
+    "📖 **Chapter 15: The Thirukkural**",
+    "*The old book was full of tiny poems. Each was only two lines long.*",
+    "It's the **திருக்குறள்** (*thirukkural*), by the poet Thiruvalluvar. People have loved it for well over a thousand years. 📜"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c15a"
+    },
+    {
+     "label": "Chapter 15 quiz",
+     "to": "c15q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15a": {
+   "say": [
+    "Three big words from its pages:",
+    {
+     "list": [
+      "**எழுத்து** (*ezhuththu*) · letter 🔤",
+      "**கல்வி** (*kalvi*) · learning 🎓",
+      "**அறிவு** (*arivu*) · wisdom 🧠"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c15b"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15b": {
+   "say": [
+    "And three more:",
+    {
+     "list": [
+      "**அன்பு** (*anbu*) · love ❤️",
+      "**நட்பு** (*natpu*) · friendship 🤝",
+      "**உலகு** (*ulagu*) · world 🌍"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c15c"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15c": {
+   "say": [
+    "Each poem, a **குறள்** (*kural*), has just seven words: four, then three. There are 1,330 of them! Try this one:",
+    "*கற்க கசடறக் கற்பவை கற்றபின்*",
+    "*நிற்க அதற்குத் தக.*",
+    "Learn well what is worth learning. Then **live by it**. 🌟"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15game": {
+   "say": [
+    "Read the big word. What does it mean? 📜",
+    {
+     "widget": "taKural"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How many words are in one kural?"
+   ],
+   "replies": [
+    {
+     "label": "Seventy",
+     "to": "c15q1No"
+    },
+    {
+     "label": "Seven",
+     "to": "c15q1Yes"
+    }
+   ]
+  },
+  "c15q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Four, then three. Tiny and mighty."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Much shorter! Seven: four, then three."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15q2": {
+   "who": "pongal",
+   "say": [
+    "What does கல்வி mean?"
+   ],
+   "replies": [
+    {
+     "label": "Learning",
+     "to": "c15q2Yes"
+    },
+    {
+     "label": "Lunch",
+     "to": "c15q2No"
+    }
+   ]
+  },
+  "c15q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And you've done a lot of it!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Poori, no. கல்வி means learning."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15q3": {
+   "who": "pongal",
+   "say": [
+    "What does the poem say to do after you learn?"
+   ],
+   "replies": [
+    {
+     "label": "Forget it",
+     "to": "c15q3No"
+    },
+    {
+     "label": "Live by it",
+     "to": "c15q3Yes"
+    }
+   ]
+  },
+  "c15q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Learn it, then do it. 🎓 You finished Pongal's whole school! *The crow said \"kaa\", which means well done.* Read one Tamil sign or book cover today."
    ],
    "replies": [
     {
@@ -2797,10 +4586,10 @@
     }
    ]
   },
-  "c9q3No": {
+  "c15q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! That asks *how are you?* For water, say தண்ணீர் வேண்டும். 🎓 You finished Pongal's school! Say one Tamil sentence to somebody today."
+    "Not quite! Not after all this work! It says: live by it. 🎓 You finished Pongal's whole school! *The crow said \"kaa\", which means well done.* Read one Tamil sign or book cover today."
    ],
    "replies": [
     {

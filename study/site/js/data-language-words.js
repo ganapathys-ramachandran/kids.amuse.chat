@@ -324,6 +324,294 @@
   "meaning": "come, let's play"
  },
  {
+  "lang": "ta",
+  "set": "actions",
+  "word": "நான் படிக்கிறேன்",
+  "sound": "naan padikkiraen",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "ta",
+  "set": "actions",
+  "word": "நான் எழுதுகிறேன்",
+  "sound": "naan ezhudhugiraen",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "ta",
+  "set": "actions",
+  "word": "நான் சாப்பிடுகிறேன்",
+  "sound": "naan saappidugiraen",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "ta",
+  "set": "actions",
+  "word": "நான் குடிக்கிறேன்",
+  "sound": "naan kudikkiraen",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "ta",
+  "set": "actions",
+  "word": "நான் ஓடுகிறேன்",
+  "sound": "naan ohdugiraen",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "ta",
+  "set": "actions",
+  "word": "நான் பாடுகிறேன்",
+  "sound": "naan paadugiraen",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "ta",
+  "set": "questions",
+  "word": "யார்",
+  "sound": "yaar",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "ta",
+  "set": "questions",
+  "word": "எங்கே",
+  "sound": "engae",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "ta",
+  "set": "questions",
+  "word": "எப்போது",
+  "sound": "eppohdhu",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "ta",
+  "set": "questions",
+  "word": "ஏன்",
+  "sound": "aen",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "ta",
+  "set": "questions",
+  "word": "எத்தனை",
+  "sound": "eththanai",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "ta",
+  "set": "questions",
+  "word": "எது",
+  "sound": "edhu",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "ta",
+  "set": "time",
+  "word": "நேற்று விளையாடினேன்",
+  "sound": "naetru vilaiyaadinaen",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "ta",
+  "set": "time",
+  "word": "இன்று விளையாடுகிறேன்",
+  "sound": "indru vilaiyaadugiraen",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "ta",
+  "set": "time",
+  "word": "நாளை விளையாடுவேன்",
+  "sound": "naalai vilaiyaaduvaen",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "ta",
+  "set": "time",
+  "word": "நேற்று படித்தேன்",
+  "sound": "naetru padiththaen",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "ta",
+  "set": "time",
+  "word": "இன்று படிக்கிறேன்",
+  "sound": "indru padikkiraen",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "ta",
+  "set": "time",
+  "word": "நாளை படிப்பேன்",
+  "sound": "naalai padippaen",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "ta",
+  "set": "joining",
+  "word": "ஆனால்",
+  "sound": "aanaal",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "ta",
+  "set": "joining",
+  "word": "அதனால்",
+  "sound": "adhanaal",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "ta",
+  "set": "joining",
+  "word": "ஏனென்றால்",
+  "sound": "aenendraal",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "ta",
+  "set": "joining",
+  "word": "பிறகு",
+  "sound": "piragu",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "ta",
+  "set": "joining",
+  "word": "அல்லது",
+  "sound": "alladhu",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "ta",
+  "set": "joining",
+  "word": "ஒருவேளை",
+  "sound": "oruvaelai",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "ta",
+  "set": "story",
+  "word": "ஒரு காகம் பறந்தது",
+  "sound": "oru kaagam parandhadhu",
+  "emoji": "🐦",
+  "meaning": "a crow flew by"
+ },
+ {
+  "lang": "ta",
+  "set": "story",
+  "word": "காகத்துக்குத் தாகம்",
+  "sound": "kaagaththukkuth thaagam",
+  "emoji": "🥵",
+  "meaning": "the crow was thirsty"
+ },
+ {
+  "lang": "ta",
+  "set": "story",
+  "word": "பானையில் தண்ணீர் இருந்தது",
+  "sound": "paanaiyil thanneer irundhadhu",
+  "emoji": "🏺",
+  "meaning": "there was water in the pot"
+ },
+ {
+  "lang": "ta",
+  "set": "story",
+  "word": "காகம் கற்களைப் போட்டது",
+  "sound": "kaagam karkalaip pohttadhu",
+  "emoji": "🪨",
+  "meaning": "the crow dropped stones in"
+ },
+ {
+  "lang": "ta",
+  "set": "story",
+  "word": "தண்ணீர் மேலே வந்தது",
+  "sound": "thanneer maelae vandhadhu",
+  "emoji": "⬆️",
+  "meaning": "the water came up"
+ },
+ {
+  "lang": "ta",
+  "set": "story",
+  "word": "காகம் தண்ணீர் குடித்தது",
+  "sound": "kaagam thanneer kudiththadhu",
+  "emoji": "💧",
+  "meaning": "the crow drank the water"
+ },
+ {
+  "lang": "ta",
+  "set": "kural",
+  "word": "எழுத்து",
+  "sound": "ezhuththu",
+  "emoji": "🔤",
+  "meaning": "letter"
+ },
+ {
+  "lang": "ta",
+  "set": "kural",
+  "word": "கல்வி",
+  "sound": "kalvi",
+  "emoji": "🎓",
+  "meaning": "learning"
+ },
+ {
+  "lang": "ta",
+  "set": "kural",
+  "word": "அறிவு",
+  "sound": "arivu",
+  "emoji": "🧠",
+  "meaning": "wisdom"
+ },
+ {
+  "lang": "ta",
+  "set": "kural",
+  "word": "அன்பு",
+  "sound": "anbu",
+  "emoji": "❤️",
+  "meaning": "love"
+ },
+ {
+  "lang": "ta",
+  "set": "kural",
+  "word": "நட்பு",
+  "sound": "natpu",
+  "emoji": "🤝",
+  "meaning": "friendship"
+ },
+ {
+  "lang": "ta",
+  "set": "kural",
+  "word": "உலகு",
+  "sound": "ulagu",
+  "emoji": "🌍",
+  "meaning": "world"
+ },
+ {
   "lang": "hi",
   "set": "hello",
   "word": "नमस्ते",

@@ -3,7 +3,7 @@ lesson: hindi
 start: start
 narrator: poori
 count: /study/hindi
-widgets: hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk
+widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk
 order: 2
 page: hindi
 pageTitle: Lesson 5: Hindi
@@ -45,6 +45,7 @@ Say each word out loud. The louder, the puffier.
 
 → [Start the story ▶](#hindi1)
 → [Pick a chapter](#menu)
+→ [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
@@ -85,6 +86,15 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 7 · My family](#hindi7)
 → [Chapter 8 · Colours](#hindi8)
 → [Chapter 9 · Sentences](#hindi9)
+→ [Class 1 · Letters](#menuA)
+→ [All classes](#menu)
+
+## pencil
+
+Learn to write every Hindi letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️
+
+{{widget hiPencil}}
+
 → [Class 1 · Letters](#menuA)
 → [All classes](#menu)
 

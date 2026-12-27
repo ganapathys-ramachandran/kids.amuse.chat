@@ -76,6 +76,11 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   Class 1 Letters: 1 vowels, 2 consonants, 3 joining (vowel signs). Class 2 Words: 4 first words, 5 one to ten, 6 animals.
   Class 3 Talking: 7 family, 8 colours, 9 little sentences. Letters are `content/data/language-letters.md`; a tracing card
   (`c1write`, `c2write`: SVG and finger, never marked, nothing kept; canvas is banned in Study) and letter games use it.
+- **School levels** (user, 2026-12-27: "add levels for elementary middle high"; Tamil only so far): Elementary = chapters 1-9 (the three classes),
+  Middle = 10 action words, 11 question words, 12 yesterday/today/tomorrow; High = 13 joining ideas, 14 a story (the clever crow), 15 the
+  Thirukkural. `menu` -> `menuE/M/H`. Their word sets (`actions`, `questions`, `time`, `joining`, `story`, `kural`) are in `language-words.md`;
+  the "same words in every language" test skips them. The other languages keep three classes until they get their own.
+- **Magic pencil link** (user, 2026-12-27): scene `pencil` and the tracing cards link to `games/trace/#<lang>` (fixed links in `PENCIL`, tested).
 - **One Languages card** (user, 2026-12-13: "instead of having separate chapters … one chapter called language"): `card:` in a
   `subject.md` makes the subject one lesson with a button per lesson (`cardNative:`, `cardLang:`). Pages and counters stay `/study/tamil/`...
 - Spanish (Dosai, user 2026-12-13: "also add spanish"): same words and chapters; its `joins` are letter teams (que, lla, cha), and letters

@@ -9,6 +9,7 @@
  "countBase": "/study/hindi",
  "graduated": null,
  "widgets": [
+  "hiPencil",
   "hiWrite",
   "hiVowels",
   "hiWrite2",
@@ -372,6 +373,10 @@
      "to": "menu"
     },
     {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
      "label": "Meet the gang",
      "to": "friends"
     },
@@ -479,6 +484,24 @@
      "label": "Chapter 9 · Sentences",
      "to": "hindi9"
     },
+    {
+     "label": "Class 1 · Letters",
+     "to": "menuA"
+    },
+    {
+     "label": "All classes",
+     "to": "menu"
+    }
+   ]
+  },
+  "pencil": {
+   "say": [
+    "Learn to write every Hindi letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️",
+    {
+     "widget": "hiPencil"
+    }
+   ],
+   "replies": [
     {
      "label": "Class 1 · Letters",
      "to": "menuA"

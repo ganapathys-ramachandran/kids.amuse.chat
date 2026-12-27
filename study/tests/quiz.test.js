@@ -121,7 +121,8 @@ test("science: every thing has its group; every game has something from each gro
 test("languages: the same words in each, no duplicates, in their own script", () => {
   const langs = [...new Set(WORDS.map((w) => w.lang))];
   assert.deepEqual(langs.sort(), Object.keys(SCRIPT).sort());
-  const meanings = (l) => WORDS.filter((w) => w.lang === l).map((w) => `${w.set}:${w.meaning}`);
+  const HIGHER = ["actions", "questions", "time", "joining", "story", "kural"]; // Middle and High: only Tamil so far
+  const meanings = (l) => WORDS.filter((w) => w.lang === l && !HIGHER.includes(w.set)).map((w) => `${w.set}:${w.meaning}`);
   for (const l of langs) {
     assert.deepEqual(meanings(l), meanings("ta"), `${l} teaches the same words`);
     const own = WORDS.filter((w) => w.lang === l);
@@ -132,7 +133,9 @@ test("languages: the same words in each, no duplicates, in their own script", ()
       assert.match(w.word, new RegExp(`^[${SCRIPT[l]}${extra}]+$`), `${l}: ${w.word}`);
       assert.match(w.sound, new RegExp(`^[a-z${extra}]+$`), `${l}: ${w.sound}`);
     }
-    for (const set of ["hello", "numbers", "animals", "family", "colours", "talk"]) {
+    const sets = new Set(own.map((w) => w.set));
+    assert.deepEqual(HIGHER.filter((s) => sets.has(s)), l === "ta" ? HIGHER : [], `${l}: levels`);
+    for (const set of sets) {
       for (let seed = 1; seed < 40; seed++) {
         const rounds = Q.words(WORDS, l, set, seeded(seed));
         wellFormed(rounds, 6);

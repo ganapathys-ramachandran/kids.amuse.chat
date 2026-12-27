@@ -147,6 +147,10 @@ class GamesSiteTests(unittest.TestCase):
         self.assertGreaterEqual(len(files), 8)
         for f in files:
             code = js_code_only(f.read_text(encoding="utf-8"))
+            if f.name == "trace.js":
+                # Its one read of the address: /games/trace/#ta opens on Tamil. Compared with our own names, never kept or sent.
+                self.assertEqual(code.count("root.location"), 1)
+                code = code.replace("=== root.location.hash)", "")
             for b in banned:
                 if b == "fetch" and f.relative_to(SITE).as_posix() == "js/shared/visits.js":
                     continue  # the one read of the public visit total: checked in test_visit_total_on_every_page

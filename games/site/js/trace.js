@@ -5,10 +5,9 @@
   const L = root.TraceLogic;
   const { el, say, starsText } = root.GamesUI;
   const SETS = L.alphabets(root.AmuseData["trace-words"], root.AmuseData["language-letters"], root.AmuseData["trace-spell"]);
-  // Letters we can teach stroke by stroke. We draw these ourselves, so the guide fits on every device; the rest come
-  // from the device's own font.
+  // How every letter is drawn. We draw them ourselves, not with the device's font, so the guide fits everywhere.
   const STROKES = new Map(root.AmuseData["trace-strokes"].map((r) => [r.letter, L.readStrokes(r.strokes)]));
-  const [W, H, PARTY_EVERY] = [600, 440, 5];
+  const [W, H, PARTY_EVERY, PAUSE] = [600, 440, 5, 2000]; // PAUSE: ms to add a forgotten bit before the letter lights up anyway
   const PENCILS = ["#e03131", "#f76707", "#2f9e44", "#1c7ed6", "#7048e8", "#e64980"];
 
   const stage = document.getElementById("game");
@@ -39,11 +38,11 @@
   let set = SETS[0];
   let level = "Beginner";
   let at = 0;
-  let glyph = null; // { size, x, y }: where the letter sits on the pad
-  let shape = null; // { scale, strokes }: the letter's strokes on the pad, when we know them
-  let small = 1; // whole words are smaller, so the pencil and its slack shrink too
-  let step = 10;
+  let shape = null; // { scale, strokes }: the letter's strokes on the pad
+  let small = 1; // words and wide letters are smaller, so the pencil and its slack shrink too
   let guide = null;
+  let soon = 0; // the timer that lights up a letter that is nearly all there
+  let hint = false; // make the green dot bigger for a moment
   let showing = 0; // the running "Show me", if any
   let dots = [];
   let tracer = null;
@@ -53,24 +52,6 @@
   let lost = false; // did this stroke start somewhere else than the green dot?
   let done = false;
   let traced = 0;
-
-  const font = (size) => `${size}px ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif`;
-
-  // Make any letter, in any script, as big as the pad allows, and put it in the middle.
-  function fit(text) {
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    ctx.font = font(200);
-    const m = ctx.measureText(text);
-    const [w, h] = [m.actualBoundingBoxLeft + m.actualBoundingBoxRight, m.actualBoundingBoxAscent + m.actualBoundingBoxDescent];
-    const size = Math.min(420, 200 * Math.min((W - 130) / (w || 1), (H - 110) / (h || 1)));
-    const k = size / 200;
-    return {
-      size,
-      x: W / 2 - (w * k) / 2 + m.actualBoundingBoxLeft * k,
-      y: H / 2 - (h * k) / 2 + m.actualBoundingBoxAscent * k,
-    };
-  }
 
   function ink(points, colour, width) {
     ctx.lineCap = "round";
@@ -85,17 +66,11 @@
   }
 
   function letterShape(colour) {
-    if (shape) {
-      for (const s of shape.strokes) ink(s, colour, 46 * small);
-      return;
-    }
-    ctx.font = font(glyph.size);
-    ctx.fillStyle = colour;
-    ctx.fillText(set.letters[at].letter, glyph.x, glyph.y);
+    for (const s of shape.strokes) ink(s, colour, Math.min(46, 14.4 * shape.scale));
   }
 
   // The points inside the letter, read once from a clean pad.
-  function findDots() {
+  function findDots(step) {
     ctx.clearRect(0, 0, W, H);
     letterShape("#000");
     const data = ctx.getImageData(0, 0, W, H).data;
@@ -113,8 +88,9 @@
     ctx.setLineDash([]);
     if (!hidden) letterShape(done ? "#ffe066" : "#d5cec3");
     const width = (level === "Intermediate" ? 18 : 26) * small;
-    for (const s of strokes) ink(s, PENCILS[at % PENCILS.length], width);
-    if (guide && !hidden && !done && !showing) drawGuide();
+    const rails = L.LEVELS[level].rails;
+    for (const s of !rails ? strokes : done ? shape.strokes : guide.inked()) ink(s, PENCILS[at % PENCILS.length], width);
+    if (!hidden && !done && !showing) drawGuide();
   }
 
   // The next stroke: a dashed line to follow, an arrow, and a numbered green dot where the pencil goes.
@@ -122,7 +98,7 @@
     const path = guide.path();
     if (!path) return;
     const left = path.slice(guide.from());
-    const r = Math.max(13, 19 * small);
+    const r = Math.max(14, 19 * small) * (hint ? 1.7 : 1);
     if (left.length > 1) {
       ctx.setLineDash([2, 11]);
       ink(left, "#2b2622", 4);
@@ -147,7 +123,6 @@
 
   // "Show me": a pencil writes the whole thing once, in order. Any touch stops it.
   function demo() {
-    if (!shape) return;
     start(at);
     const speed = 420; // pad units a second
     const rest = 0.35; // seconds between strokes
@@ -210,38 +185,41 @@
 
   function start(i) {
     stopDemo();
+    clearTimeout(soon);
     at = i;
     strokes = [];
     stroke = null;
     done = false;
     hidden = false;
     const rules = L.LEVELS[level];
-    const known = L.strokesOf(set.letters[at].letter, STROKES);
-    shape = known && L.fitStrokes(known, W, H, 62, 3.2);
-    small = shape && set.words ? Math.min(1, Math.max(0.5, shape.scale / 3.2)) : 1;
-    step = set.words ? 6 : 10;
-    glyph = shape ? null : fit(set.letters[at].letter);
-    dots = findDots();
+    shape = L.fitStrokes(L.strokesOf(set.letters[at].letter, STROKES), W, H, 62, 3.2);
+    small = Math.min(1, Math.max(0.5, shape.scale / 3.2));
+    const step = small < 0.8 ? 6 : 10;
+    dots = findDots(step);
     tracer = L.tracer(dots, step, { ...rules, reach: rules.reach * small, slack: rules.slack * small, gap: Math.max(step * 1.5, rules.gap * small) });
-    guide = shape && L.follower(shape.strokes, 34 * small);
-    show.hidden = !shape;
+    guide = L.follower(shape.strokes, rules.rails ? 46 * Math.max(0.8, small) : 34 * small);
+    show.hidden = false;
+    hint = false;
     fill.style.width = "0%";
     rub.hidden = false;
     peek.hidden = !L.LEVELS[level].memory;
     next.textContent = "Skip ▶";
     pad.setAttribute("aria-label", `The ${set.words ? "word" : set.key === "123" ? "number" : "letter"} ${set.letters[at].letter}, to trace`);
-    line.textContent = L.LEVELS[level].memory ? "Look carefully… it hides when you start to draw! 🙈" : shape ? "Start at the green dot and follow the arrow. 🟢" : "Draw over the pale letter with your finger. ✍️";
+    line.textContent = L.LEVELS[level].memory ? "Look carefully… it hides when you start to draw! 🙈" : "Start at the green dot and follow the arrow. 🟢";
     draw();
     showTally();
   }
 
-  function finish(look) {
+  function finish(stars) {
+    clearTimeout(soon);
+    stroke = null;
     done = true;
+    fill.style.width = "100%";
     hidden = false;
-    const order = guide && guide.inOrder() ? " Right order, too! ✨" : "";
+    const order = guide.inOrder() ? " Right order, too! ✨" : "";
     traced += 1;
     const was = lit[set.key].size;
-    lit[set.key].set(at, Math.max(look.stars, lit[set.key].get(at) || 0));
+    lit[set.key].set(at, Math.max(stars, lit[set.key].get(at) || 0));
     const now = lit[set.key].size;
     const all = now === set.letters.length && now > was;
     if (all || (now > was && now % PARTY_EVERY === 0)) root.GamesUI.celebrate();
@@ -252,16 +230,19 @@
     peek.hidden = true;
     show.hidden = true;
     next.textContent = "Next ▶";
-    say(line, `${starsText(look.stars)} ${set.letters[at].say}${/[.!]$/.test(set.letters[at].say) ? "" : "."}${order}${all ? " You lit the whole shelf! 🏆" : ""}`);
+    say(line, `${starsText(stars)} ${set.letters[at].say}${/[.!]$/.test(set.letters[at].say) ? "" : "."}${order}${all ? " You lit the whole shelf! 🏆" : ""}`);
   }
 
   const point = (e) => {
     const box = pad.getBoundingClientRect();
     return [((e.clientX - box.left) / box.width) * W, ((e.clientY - box.top) / box.height) * H];
   };
+  const progress = () => (L.LEVELS[level].rails ? guide.full() : tracer.full() * L.PASS);
+  const showProgress = () => { fill.style.width = `${Math.round(Math.min(0.95, progress()) * 100)}%`; };
   pad.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || done) return;
     e.preventDefault();
+    clearTimeout(soon);
     if (e.isTrusted) pad.setPointerCapture(e.pointerId); // keep drawing if the finger slips off the edge
     if (showing) {
       stopDemo();
@@ -271,9 +252,10 @@
     const p = point(e);
     stroke = [p];
     strokes.push(stroke);
-    lost = Boolean(guide) && !guide.starts(p);
+    lost = !guide.starts(p);
+    hint = lost && !hidden;
     tracer.add(p, p);
-    if (guide) guide.add(p, p);
+    guide.add(p, p);
     draw();
   });
   pad.addEventListener("pointermove", (e) => {
@@ -282,24 +264,39 @@
     const last = stroke[stroke.length - 1];
     if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
     tracer.add(last, p);
-    if (guide) guide.add(last, p);
+    guide.add(last, p);
     stroke.push(p);
-    fill.style.width = `${Math.round(Math.min(0.95, tracer.full()) * 100)}%`;
-    draw();
+    showProgress();
+    if (L.LEVELS[level].rails && guide.inOrder()) finish(3);
+    else draw();
   });
   for (const end of ["pointerup", "pointercancel"]) {
     pad.addEventListener(end, () => {
       if (!stroke) return;
       stroke = null;
-      const look = tracer.look();
-      fill.style.width = `${Math.round((look.done ? 1 : Math.min(0.95, look.full)) * 100)}%`;
-      if (look.done) finish(look);
-      else if (look.scribble) say(line, "What a lovely scribble! 🌀 Now rub it out and follow the letter.");
-      else if (look.missing) say(line, "So close! A little bit is still waiting. Can you spot it? 🔍");
-      else if (lost && !hidden) line.textContent = "That works too! The green dot shows where many people start. 🟢";
-      else line.textContent = look.full > 0.6 ? "Nearly there! Fill in the rest. 🌟" : "Lovely! Keep going. ✍️";
-      draw();
+      hint = false;
+      guide.lift();
+      if (L.LEVELS[level].rails) liftOnRails();
+      else liftFree();
+      if (!done) draw();
     });
+  }
+  // Most of it is there: light it up soon, but let the child add the last bit first.
+  const lightSoon = (stars) => { soon = setTimeout(() => finish(stars), PAUSE); };
+  function liftOnRails() {
+    if (guide.inOrder()) return finish(3);
+    showProgress();
+    if (guide.full() >= L.PASS) lightSoon(3);
+    line.textContent = lost ? "Put your finger on the green dot. 🟢" : guide.full() >= L.PASS ? "Nearly there! 🌟" : "Lovely! Now the next green dot. 🟢";
+  }
+  function liftFree() {
+    const look = tracer.look();
+    if (look.done && !look.missing) return finish(look.stars);
+    showProgress();
+    if (look.done) lightSoon(look.stars);
+    if (look.done) line.textContent = "So close! Can you spot the last little bit? 🔍";
+    else if (lost && !hidden) line.textContent = "That works too! The green dot shows where many people start. 🟢";
+    else line.textContent = look.full > 0.6 ? "Nearly there! Fill in the rest. 🌟" : "Lovely! Keep going. ✍️";
   }
 
   function mark(buttons, chosen) {
@@ -329,7 +326,7 @@
     el("div", { className: "row-buttons", role: "group", "aria-label": "Level" }, ...levelButtons),
     pad, bar, line, el("div", { className: "row-buttons trace-buttons" }, show, rub, peek, next), tally, shelf);
   mark(levelButtons, level);
-  pickSet(set);
+  pickSet(SETS.find((s) => `#${s.key}` === root.location.hash) || set); // trace/#ta opens on Tamil
   // Read-only hooks for the browser tests.
-  root.TraceGame = { dots: () => dots.map((d) => d.slice()), size: [W, H], at: () => at, set: () => set.key, lit: () => [...lit[set.key].keys()], traced: () => traced, hidden: () => hidden, strokes: () => (shape ? shape.strokes.map((s) => s.map((p) => p.slice())) : null), stroke: () => (guide ? guide.stroke() : -1), showing: () => showing !== 0 };
+  root.TraceGame = { dots: () => dots.map((d) => d.slice()), size: [W, H], at: () => at, set: () => set.key, lit: () => [...lit[set.key].keys()], traced: () => traced, hidden: () => hidden, strokes: () => shape.strokes.map((s) => s.map((p) => p.slice())), stroke: () => guide.stroke(), full: () => progress(), showing: () => showing !== 0 };
 })(typeof window !== "undefined" ? window : undefined);

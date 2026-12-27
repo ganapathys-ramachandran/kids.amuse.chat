@@ -373,6 +373,8 @@ body { word-spacing: 0.06em; }
 .trace-guide { font-size: 130px; font-weight: 400; text-anchor: middle; fill: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
 .trace-ink polyline { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
 .trace-sound { text-align: center; }
+.pencil-link { text-align: center; margin: 0.9rem 0 0.2rem; }
+.pencil-link a { display: inline-block; padding: 0.6rem 1rem; border: 2px solid var(--accent); border-radius: 999px; font-weight: 700; text-decoration: none; }
 .trace-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
 
 /* The sections bar: the same in every part (tests/test_home.py checks) */

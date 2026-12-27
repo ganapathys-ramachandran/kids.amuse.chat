@@ -3,11 +3,11 @@ lesson: tamil
 start: start
 narrator: pongal
 count: /study/tamil
-widgets: taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk
+widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taKural
 order: 1
 page: tamil
 pageTitle: Lesson 5: Tamil
-description: A little Tamil school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
+description: A little Tamil school on Amuse in three levels, Elementary, Middle and High: trace the letters, read first words, make sentences, then read a story and a Thirukkural poem. Free for kids, no sign-up.
 face: pongal
 subtitle: Lesson 5 · Tamil with Pongal
 subtitleShort: Tamil
@@ -44,19 +44,60 @@ Tamil is one of the oldest languages that people still speak every day. Its olde
 Say each word out loud. Loudly is fine. The neighbours will learn it too.
 
 → [Start the story ▶](#tamil1)
-→ [Pick a chapter](#menu)
+→ [Pick a level](#menu)
+→ [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
 ## menu
 
-Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+
+→ [🌱 Elementary](#menuE)
+→ [🌿 Middle](#menuM)
+→ [🌳 High](#menuH)
+→ [✨ Magic pencil](#pencil)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuE
+
+🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9.
 
 → [Class 1 · Letters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## menuM
+
+🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters.
+
+→ [Chapter 10 · Action words](#tamil10)
+→ [Chapter 11 · Questions](#tamil11)
+→ [Chapter 12 · Time travel](#tamil12)
+→ [🌳 High](#menuH)
+→ [All levels](#menu)
+
+## menuH
+
+🌳 **High**: join ideas, read a story, and meet a very old poem.
+
+→ [Chapter 13 · Joining ideas](#tamil13)
+→ [Chapter 14 · Read a story](#tamil14)
+→ [Chapter 15 · Thirukkural](#tamil15)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## pencil
+
+Learn to write every Tamil letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️
+
+{{widget taPencil}}
+
+→ [Class 1 · Letters](#menuA)
+→ [All levels](#menu)
 
 ## menuA
 
@@ -65,8 +106,9 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 1 · First letters](#tamil1)
 → [Chapter 2 · More letters](#tamil2)
 → [Chapter 3 · Join hands](#tamil3)
+→ [✨ Magic pencil](#pencil)
 → [Class 2 · Words](#menuB)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuB
 
@@ -76,7 +118,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 5 · One to ten](#tamil5)
 → [Chapter 6 · Animals](#tamil6)
 → [Class 3 · Talking](#menuC)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuC
 
@@ -86,7 +128,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 8 · Colours](#tamil8)
 → [Chapter 9 · Sentences](#tamil9)
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## friends
 
@@ -107,7 +149,9 @@ Guess what? Our names are from South Indian kitchens! 🍽️
 
 Hello, grown-up! 👋 This is **Tamil**, part of **Amuse**, a small hobby project for kids.
 
-It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.
+There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and a Thirukkural verse. They go by what a child can read, not by age.
+
+There's a simple sound guide but no audio, so please say it all aloud together.
 
 If you speak it better than we do, corrections are very welcome on GitHub.
 

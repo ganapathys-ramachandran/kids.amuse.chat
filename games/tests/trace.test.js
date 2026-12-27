@@ -31,25 +31,18 @@ test("following the letter lights it with three stars, at every level", () => {
   }
 });
 
-test("a forgotten dot is noticed", () => {
-  const t = L.tracer(I, STEP, L.LEVELS.Beginner);
-  t.add([310, 150], [310, 340]);
-  const look = t.look();
-  assert.ok(look.missing && !look.done && look.stars === 0, JSON.stringify(look));
-});
-
-test("an A needs its bar, at every level", () => {
-  // Two slanting legs and a bar, like the real letter on the pad.
-  const legs = Array.from({ length: 26 }, (_, i) => i).flatMap((i) => [-10, 0, 10].flatMap((x) => [[300 - Math.round(i * 0.4) * 10 + x, 90 + i * 10], [300 + Math.round(i * 0.4) * 10 + x, 90 + i * 10]]));
-  const bar = block(250, 260, 11, 3);
-  const A = [...new Map([...legs, ...bar].map((d) => [d.join(), d])).values()];
+test("80% is always enough; a forgotten bit only costs a star", () => {
+  assert.equal(L.PASS, 0.8);
   for (const [name, level] of Object.entries(L.LEVELS)) {
-    const t = L.tracer(A, STEP, level);
-    t.add([300, 90], [200, 340]);
-    t.add([300, 90], [400, 340]);
-    assert.equal(t.look().done, false, name);
-    t.add([240, 270], [360, 270]);
-    assert.equal(t.look().stars, 3, name);
+    const t = L.tracer(I, STEP, level);
+    t.add([310, 150], [310, 340]); // no dot on the i
+    const look = t.look();
+    assert.ok(look.done && look.missing && look.stars === 2, `${name} ${JSON.stringify(look)}`);
+    const line = L.tracer(block(100, 200, 40, 3), STEP, { ...level, reach: 12 });
+    line.add([100, 210], [330, 210]);
+    assert.equal(line.look().done, false, `${name}: 60%`);
+    line.add([330, 210], [420, 210]);
+    assert.equal(line.look().done, true, `${name}: a bit over 80%`);
   }
 });
 
@@ -62,16 +55,15 @@ test("half a letter is not done, and no letter is ever done by itself", () => {
   assert.equal(empty.look().done, false);
 });
 
-test("a little wander costs a star; scribbling over the whole pad does not count", () => {
-  const t = L.tracer(I, STEP, L.LEVELS.Beginner);
+test("a wander costs a star, a big scribble costs two, but both still pass", () => {
+  const t = L.tracer(I, STEP, L.LEVELS.Intermediate);
   t.add([310, 150], [310, 340]);
   t.add([310, 70], [310, 70]);
   t.add([310, 340], [380, 340]);
-  assert.equal(t.look().done, true);
-  assert.ok(t.look().stars < 3);
-  const s = L.tracer(I, STEP, L.LEVELS.Beginner);
+  assert.ok(t.look().done && t.look().stars === 2, JSON.stringify(t.look()));
+  const s = L.tracer(I, STEP, L.LEVELS.Intermediate);
   for (let y = 20; y < 440; y += 30) s.add([20, y], [580, y]);
-  assert.ok(s.look().scribble && !s.look().done, JSON.stringify(s.look()));
+  assert.ok(s.look().done && s.look().stars === 1, JSON.stringify(s.look()));
 });
 
 test("seven alphabets and a shelf of words, each once and with something to say", () => {
@@ -102,13 +94,31 @@ test("stroke notation: lines, ovals and dots", () => {
   assert.ok(half.every((p) => p[0] >= 50 - 1e-9), "the right half");
 });
 
-test("every English and Spanish letter and number has strokes; none are made up for the other scripts", () => {
-  const sets = L.alphabets(WORDS, LETTERS, SPELL);
-  for (const s of sets) {
+test("stroke notation: ~ makes a smooth curve through every point", () => {
+  const [s] = L.readStrokes("0,0 ~50,50 ~100,0 100,-50");
+  assert.deepEqual([s[0], s[s.length - 1]], [[0, 0], [100, -50]]);
+  for (const p of [[50, 50], [100, 0]]) assert.ok(s.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9), `goes through ${p}`);
+  assert.ok(s.length > 12 && s.flat().every(Number.isFinite));
+});
+
+test("every letter of every alphabet has strokes, each letter once", () => {
+  const rows = require("../site/js/data-trace-strokes.js");
+  assert.equal(new Set(rows.map((r) => r.letter)).size, rows.length);
+  for (const s of L.alphabets(WORDS, LETTERS, SPELL)) {
+    const [top, bottom] = ["ta", "hi", "sa"].includes(s.key) ? [-60, 155] : [-1, 141];
     for (const r of s.letters) {
       const strokes = L.strokesOf(r.letter, STROKES);
-      if (["ta", "hi", "sa"].includes(s.key)) assert.equal(strokes, null, r.letter);
-      else assert.ok(strokes && strokes.flat().every((p) => p.every(Number.isFinite) && p[1] >= -1 && p[1] <= 141), r.letter);
+      assert.ok(strokes && strokes.flat().every((p) => p.every(Number.isFinite) && p[1] >= top && p[1] <= bottom), r.letter);
+    }
+  }
+});
+
+test("Hindi and Sanskrit: the line on top runs left to right", () => {
+  for (const s of L.alphabets(WORDS, LETTERS, SPELL).filter((x) => ["hi", "sa"].includes(x.key))) {
+    for (const r of s.letters) {
+      const lines = STROKES.get(r.letter).filter((k) => k.length === 2 && k[0][1] === 0 && k[1][1] === 0);
+      assert.equal(lines.length, 1, r.letter);
+      assert.ok(lines[0][0][0] < lines[0][1][0], r.letter);
     }
   }
 });
@@ -116,17 +126,18 @@ test("every English and Spanish letter and number has strokes; none are made up 
 test("within a stroke nothing jumps: each oval starts where the line before it stopped", () => {
   for (const { letter, strokes } of require("../site/js/data-trace-strokes.js")) {
     for (const stroke of strokes.split(";")) {
-      const bits = stroke.trim().split(/\s+/).map((b) => L.readStrokes(b)[0]);
+      const bits = stroke.trim().split(/\s+/);
       for (let i = 1; i < bits.length; i++) {
-        if (bits[i].length === 1) continue; // a plain point is meant to be a line away
-        const [a, b] = [bits[i - 1][bits[i - 1].length - 1], bits[i][0]];
+        if (bits[i][0] !== "@") continue; // a point is meant to be a line or a curve away
+        const [before, [oval]] = [L.readStrokes(bits.slice(0, i).join(" "))[0], L.readStrokes(bits[i])];
+        const [a, b] = [before[before.length - 1], oval[0]];
         assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) <= 3.5, `${letter}: ${a} to ${b}`);
       }
     }
   }
 });
 
-const REACH = 34;
+const [REACH, RAILS] = [34, 46]; // freehand levels, and Beginner
 const write = (guide, stroke) => {
   guide.add(stroke[0], stroke[0]);
   for (let i = 1; i < stroke.length; i++) guide.add(stroke[i - 1], stroke[i]);
@@ -135,19 +146,54 @@ const write = (guide, stroke) => {
 test("writing the strokes in order is noticed, for every letter", () => {
   for (const [letter, raw] of STROKES) {
     const { strokes } = L.fitStrokes(raw, 600, 440, 62, 3.2);
-    const g = L.follower(strokes, REACH);
+    for (const reach of [REACH, RAILS]) {
+    const g = L.follower(strokes, reach);
     assert.equal(g.inOrder(), false, letter);
     strokes.forEach((s, k) => {
       assert.equal(g.stroke(), k, `${letter} stroke ${k + 1}`);
       assert.ok(g.starts(s[0]), letter);
       write(g, s);
+      g.lift();
     });
     assert.ok(g.inOrder() && g.path() === null, `${letter}: stopped at stroke ${g.stroke() + 1}`);
+    }
   }
 });
 
+test("on rails a very shaky finger still writes every letter, and the ink never leaves it", () => {
+  let seed = 7;
+  const shake = () => (((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5) * 44; // up to 22 each way
+  for (const [letter, raw] of STROKES) {
+    const { strokes, scale } = L.fitStrokes(raw, 600, 440, 62, 3.2);
+    const g = L.follower(strokes, RAILS * Math.max(0.8, Math.min(1, scale / 3.2)));
+    for (const s of strokes) {
+      write(g, L.evenly(s, 12).map(([x, y]) => [x + shake(), y + shake()]));
+      g.lift();
+    }
+    assert.ok(g.inOrder(), `${letter}: ${g.full()}`);
+    assert.equal(g.full(), 1, letter);
+    const own = strokes.flatMap((s) => L.evenly(s, 1));
+    for (const p of g.inked().flat()) assert.ok(own.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.5), letter);
+  }
+});
+
+test("on rails: the wrong place gets nowhere, most of a stroke is enough, a short try is not", () => {
+  const down = [[300, 50], [300, 390]];
+  const g = L.follower([down, [[100, 50], [500, 50]]], RAILS);
+  g.add([500, 380], [520, 300]);
+  assert.deepEqual([g.full(), g.inked()], [0, []], "no ink away from the letter");
+  g.add([300, 390], [300, 200]);
+  assert.equal(g.full(), 0, "not from the wrong end");
+  g.add([300, 50], [300, 200]);
+  g.lift();
+  assert.equal(g.stroke(), 0, "under half way");
+  g.add([300, 200], [300, 340]);
+  g.lift();
+  assert.equal(g.stroke(), 1, "85% counts");
+});
+
 test("a long stroke drawn backwards, or the strokes the wrong way round, is not the right order", () => {
-  for (const letter of ["l", "L", "C", "S", "7", "T", "E", "A"]) {
+  for (const letter of ["l", "L", "C", "S", "7", "T", "E", "A", "ட", "ப", "ல", "त", "ट"]) {
     const { strokes } = L.fitStrokes(STROKES.get(letter), 600, 440, 62, 3.2);
     const g = L.follower(strokes, REACH);
     for (const s of strokes) write(g, [...s].reverse());

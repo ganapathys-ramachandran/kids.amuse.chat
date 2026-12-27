@@ -118,6 +118,14 @@
       button("Start again").click();
       assert(card.querySelector(".trace-guide").textContent === first, "round again");
     });
+    test("the Magic pencil is linked, on this lesson's own alphabet", async () => {
+      const key = { tamil: "ta", hindi: "hi", sanskrit: "sa", spanish: "es" }[F.COUNT_BASE.split("/").pop()];
+      for (const scene of ["pencil", "c1write", "c2write"]) {
+        await go(scene);
+        const link = $$("#log .pencil-link a").pop();
+        assert(link && link.getAttribute("href") === `../../games/trace/#${key}`, `${scene}: ${link}`);
+      }
+    });
   }
 
   test("PRIVACY: nothing stored or sent but the fixed chapter counts", async () => {
@@ -125,7 +133,7 @@
     assert(window.__spy.errors.length === 0, JSON.stringify(window.__spy.errors.slice(0, 3)));
     const paths = sent();
     assert(new Set(paths).size === paths.length, "each path once");
-    for (const p of paths) assert(new RegExp(`^${F.COUNT_BASE}/level[1-9](/(done|solved))?$`).test(p), p);
+    for (const p of paths) assert(new RegExp(`^${F.COUNT_BASE}/level[1-9][0-9]?(/(done|solved))?$`).test(p), p);
     assert(paths.length === F.CHAPTERS.length * 3, `opened, finished and solved for each chapter: ${paths}`);
   });
 

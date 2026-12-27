@@ -3,7 +3,7 @@ lesson: sanskrit
 start: start
 narrator: idly
 count: /study/sanskrit
-widgets: saWrite | saVowels | saWrite2 | saConsonants | saJoins | saHello | saNumbers | saAnimals | saFamily | saColours | saTalk
+widgets: saPencil | saWrite | saVowels | saWrite2 | saConsonants | saJoins | saHello | saNumbers | saAnimals | saFamily | saColours | saTalk
 order: 3
 page: sanskrit
 pageTitle: Lesson 5: Sanskrit
@@ -45,6 +45,7 @@ Say each word slowly. Sanskrit likes to be said clearly.
 
 → [Start the story ▶](#sanskrit1)
 → [Pick a chapter](#menu)
+→ [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
@@ -85,6 +86,15 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 7 · My family](#sanskrit7)
 → [Chapter 8 · Colours](#sanskrit8)
 → [Chapter 9 · Sentences](#sanskrit9)
+→ [Class 1 · Letters](#menuA)
+→ [All classes](#menu)
+
+## pencil
+
+Learn to write every Sanskrit letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️
+
+{{widget saPencil}}
+
 → [Class 1 · Letters](#menuA)
 → [All classes](#menu)
 

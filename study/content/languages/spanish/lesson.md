@@ -3,7 +3,7 @@ lesson: spanish
 start: start
 narrator: dosa
 count: /study/spanish
-widgets: esWrite | esVowels | esWrite2 | esConsonants | esJoins | esHello | esNumbers | esAnimals | esFamily | esColours | esTalk
+widgets: esPencil | esWrite | esVowels | esWrite2 | esConsonants | esJoins | esHello | esNumbers | esAnimals | esFamily | esColours | esTalk
 order: 4
 page: spanish
 pageTitle: Lesson 5: Spanish
@@ -45,6 +45,7 @@ Say each word out loud. Crispy is best.
 
 → [Start the story ▶](#spanish1)
 → [Pick a chapter](#menu)
+→ [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
@@ -85,6 +86,15 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 7 · My family](#spanish7)
 → [Chapter 8 · Colours](#spanish8)
 → [Chapter 9 · Sentences](#spanish9)
+→ [Class 1 · Letters](#menuA)
+→ [All classes](#menu)
+
+## pencil
+
+Learn to write every Spanish letter, one stroke at a time. A green dot shows where to start, and an arrow shows which way to go. ✍️
+
+{{widget esPencil}}
+
 → [Class 1 · Letters](#menuA)
 → [All classes](#menu)
 

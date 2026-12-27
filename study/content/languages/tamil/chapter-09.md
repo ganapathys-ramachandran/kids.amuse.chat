@@ -110,14 +110,14 @@ You're thirsty. What do you say?
 
 ## c9q3Yes @pongal
 
-Correct! ✅ Water, please! 💧 🎓 You finished Pongal's school! Say one Tamil sentence to somebody today.
+Correct! ✅ Water, please! 💧 🌱 Elementary school done! Say one Tamil sentence to somebody today. *Pongal pointed up the path. A bigger school was waiting…*
 
+→ [Chapter 10 ▶](#tamil10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c9q3No @pongal
 
-Not quite! That asks *how are you?* For water, say தண்ணீர் வேண்டும். 🎓 You finished Pongal's school! Say one Tamil sentence to somebody today.
+Not quite! That asks *how are you?* For water, say தண்ணீர் வேண்டும். 🌱 Elementary school done! Say one Tamil sentence to somebody today. *Pongal pointed up the path. A bigger school was waiting…*
 
+→ [Chapter 10 ▶](#tamil10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
