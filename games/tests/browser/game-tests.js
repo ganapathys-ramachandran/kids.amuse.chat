@@ -309,6 +309,72 @@
       button("ABC").click();
       eq(T.lit(), [0, 1], "other shelves stay lit while the page is open");
     });
+    const follow = (s) => {
+      send("pointerdown", s[0]);
+      for (const p of s.slice(1)) send("pointermove", p);
+      send("pointerup", s[s.length - 1]);
+    };
+    test("stroke by stroke: the green dot moves on, and the right order is praised", async () => {
+      button("ABC").click();
+      $$(".trace-tile", stage)[4].click();
+      const strokes = T.strokes();
+      eq([strokes.length, T.stroke()], [4, 0]);
+      strokes.forEach((s, k) => { eq(T.stroke(), k); follow(s); });
+      assert(/⭐.*elephant.*Right order, too/.test(says()), says());
+    });
+    test("another order still lights the letter, without the extra praise", async () => {
+      $$(".trace-tile", stage)[19].click();
+      const [down, across] = T.strokes();
+      follow(across);
+      assert(/works too/.test(says()), says());
+      follow(down);
+      assert(/⭐.*tiger/.test(says()) && !/Right order/.test(says()), says());
+    });
+    test("Show me writes the letter, and a touch stops it", async () => {
+      $$(".trace-tile", stage)[11].click();
+      button("▶ Show me").click();
+      assert(T.showing(), "running");
+      eq(T.lit().includes(11), false, "watching doesn't light it");
+      swipe([60, 60], [60, 60]);
+      assert(!T.showing(), "stopped");
+      button("▶ Show me").click();
+      button("தமிழ்").click();
+      assert(!T.showing() && T.strokes() === null && !shown(button("▶ Show me")), "no made-up strokes for Tamil");
+    });
+    test("every whole word can be written, at every level", async () => {
+      button("🐱 Words").click();
+      const n = $$(".trace-tile", stage).length;
+      assert(n >= 20);
+      for (const level of ["Intermediate", "Advanced", "Beginner"]) {
+        button(level).click();
+        for (let i = 0; i < n; i++) {
+          $$(".trace-tile", stage)[i].click();
+          const before = T.traced();
+          const strokes = T.strokes();
+          strokes.slice(0, -2).forEach(follow);
+          if (strokes.length > 3) eq(T.traced(), before, `${level} word ${i}: not finished early`);
+          strokes.slice(-2).forEach((s) => { if (T.traced() === before) follow(s); });
+          assert(T.traced() === before + 1 && /You wrote .*Right order/.test(says()), `${level} word ${i}: ${says()}`);
+        }
+      }
+      eq($(".tally").textContent, `Words lit: ${n} of ${n}`);
+      noNull();
+    });
+    test("every letter can be written stroke by stroke, at every level", async () => {
+      for (const level of ["Intermediate", "Advanced", "Beginner"]) {
+        button(level).click();
+        for (const name of ["abc", "ABC", "123", "español"]) {
+          button(name).click();
+          const n = $$(".trace-tile", stage).length;
+          for (let i = 0; i < n; i++) {
+            $$(".trace-tile", stage)[i].click();
+            const before = T.traced();
+            for (const s of T.strokes()) if (T.traced() === before) follow(s);
+            assert(T.traced() === before + 1 && /⭐⭐⭐.*Right order/.test(says()), `${level} ${name} ${i}: ${says()}`);
+          }
+        }
+      }
+    });
   }
 
   /* ---------- தமிழ் letter train ---------- */

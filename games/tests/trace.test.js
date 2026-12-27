@@ -3,6 +3,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const L = require("../site/js/trace-logic.js");
 const WORDS = require("../site/js/data-trace-words.js");
+const SPELL = require("../site/js/data-trace-spell.js");
+const STROKES = new Map(require("../site/js/data-trace-strokes.js").map((r) => [r.letter, L.readStrokes(r.strokes)]));
 const LETTERS = require("../site/js/data-language-letters.js");
 
 const STEP = 10;
@@ -72,21 +74,116 @@ test("a little wander costs a star; scribbling over the whole pad does not count
   assert.ok(s.look().scribble && !s.look().done, JSON.stringify(s.look()));
 });
 
-test("seven alphabets, each letter once and with something to say", () => {
-  const sets = L.alphabets(WORDS, LETTERS);
-  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "ta", "hi", "sa", "es"]);
+test("seven alphabets and a shelf of words, each once and with something to say", () => {
+  const sets = L.alphabets(WORDS, LETTERS, SPELL);
+  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "words", "ta", "hi", "sa", "es"]);
   assert.equal(sets[0].letters.map((r) => r.letter).join(""), "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   assert.equal(sets[1].letters.map((r) => r.letter).join(""), "abcdefghijklmnopqrstuvwxyz");
   assert.equal(sets[2].letters.map((r) => r.letter).join(""), "0123456789");
-  assert.equal(sets[6].letters.length, 27, "Spanish has 27 letters");
+  assert.equal(sets[7].letters.length, 27, "Spanish has 27 letters");
   for (const s of sets) {
     assert.ok(s.letters.length >= 10, s.key);
     assert.equal(new Set(s.letters.map((r) => r.letter)).size, s.letters.length, `${s.key}: no repeats`);
     for (const r of s.letters) {
-      assert.ok(r.say.startsWith(r.letter) && r.say.length <= 120, r.say);
+      assert.ok(r.say.startsWith(s.words ? `You wrote ${r.letter}` : r.letter) && r.say.length <= 120, r.say);
       assert.doesNotMatch(r.say, /undefined|null|\(-\)|“silent”/);
     }
   }
   // A word for x may hold the letter; every other English word starts with its own.
   for (const r of WORDS) assert.ok(r.small === "x" ? r.word.includes("x") : r.word.startsWith(r.small), r.word);
+});
+
+test("stroke notation: lines, ovals and dots", () => {
+  assert.deepEqual(L.readStrokes("0,0 0,100 ; 5,20"), [[[0, 0], [0, 100]], [[5, 20]]]);
+  const [half] = L.readStrokes("@50,50,10,20,-90,90");
+  const near = (p, q) => assert.ok(Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9, `${p} is not ${q}`);
+  near(half[0], [50, 30]);
+  near(half[half.length - 1], [50, 70]);
+  assert.ok(half.every((p) => p[0] >= 50 - 1e-9), "the right half");
+});
+
+test("every English and Spanish letter and number has strokes; none are made up for the other scripts", () => {
+  const sets = L.alphabets(WORDS, LETTERS, SPELL);
+  for (const s of sets) {
+    for (const r of s.letters) {
+      const strokes = L.strokesOf(r.letter, STROKES);
+      if (["ta", "hi", "sa"].includes(s.key)) assert.equal(strokes, null, r.letter);
+      else assert.ok(strokes && strokes.flat().every((p) => p.every(Number.isFinite) && p[1] >= -1 && p[1] <= 141), r.letter);
+    }
+  }
+});
+
+test("within a stroke nothing jumps: each oval starts where the line before it stopped", () => {
+  for (const { letter, strokes } of require("../site/js/data-trace-strokes.js")) {
+    for (const stroke of strokes.split(";")) {
+      const bits = stroke.trim().split(/\s+/).map((b) => L.readStrokes(b)[0]);
+      for (let i = 1; i < bits.length; i++) {
+        if (bits[i].length === 1) continue; // a plain point is meant to be a line away
+        const [a, b] = [bits[i - 1][bits[i - 1].length - 1], bits[i][0]];
+        assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) <= 3.5, `${letter}: ${a} to ${b}`);
+      }
+    }
+  }
+});
+
+const REACH = 34;
+const write = (guide, stroke) => {
+  guide.add(stroke[0], stroke[0]);
+  for (let i = 1; i < stroke.length; i++) guide.add(stroke[i - 1], stroke[i]);
+};
+
+test("writing the strokes in order is noticed, for every letter", () => {
+  for (const [letter, raw] of STROKES) {
+    const { strokes } = L.fitStrokes(raw, 600, 440, 62, 3.2);
+    const g = L.follower(strokes, REACH);
+    assert.equal(g.inOrder(), false, letter);
+    strokes.forEach((s, k) => {
+      assert.equal(g.stroke(), k, `${letter} stroke ${k + 1}`);
+      assert.ok(g.starts(s[0]), letter);
+      write(g, s);
+    });
+    assert.ok(g.inOrder() && g.path() === null, `${letter}: stopped at stroke ${g.stroke() + 1}`);
+  }
+});
+
+test("a long stroke drawn backwards, or the strokes the wrong way round, is not the right order", () => {
+  for (const letter of ["l", "L", "C", "S", "7", "T", "E", "A"]) {
+    const { strokes } = L.fitStrokes(STROKES.get(letter), 600, 440, 62, 3.2);
+    const g = L.follower(strokes, REACH);
+    for (const s of strokes) write(g, [...s].reverse());
+    assert.equal(g.inOrder(), false, `${letter} backwards`);
+  }
+  const { strokes } = L.fitStrokes(STROKES.get("T"), 600, 440, 62, 3.2);
+  const g = L.follower(strokes, REACH);
+  assert.equal(g.starts(strokes[1][0]), false, "the bar of a T comes second");
+  write(g, strokes[1]);
+  write(g, strokes[0]);
+  assert.equal(g.inOrder(), false);
+});
+
+test("lifting the finger half way down is fine", () => {
+  const g = L.follower([[[300, 50], [300, 390]]], REACH);
+  g.add([300, 50], [300, 200]);
+  assert.ok(!g.inOrder() && g.starts([300, 205]));
+  g.add([300, 205], [300, 390]);
+  assert.ok(g.inOrder());
+});
+
+test("whole words: short, no repeats, big enough for a finger, letters never touching", () => {
+  assert.ok(SPELL.length >= 20);
+  assert.equal(new Set(SPELL.map((r) => r.word)).size, SPELL.length);
+  for (const { word, picture } of SPELL) {
+    assert.ok(/^[a-z]{3,5}$/.test(word) && picture, word);
+    const strokes = L.strokesOf(word, STROKES);
+    const fit = L.fitStrokes(strokes, 600, 440, 62, 3.2);
+    assert.ok(fit.scale >= 1.4, `${word}: ${fit.scale}`);
+    assert.ok(fit.strokes.flat().every(([x, y]) => x >= 61 && x <= 539 && y >= 61 && y <= 379), word);
+    let edge = -Infinity;
+    let k = 0;
+    for (const letter of word) {
+      const mine = strokes.slice(k, (k += STROKES.get(letter).length)).flat().map((p) => p[0]);
+      assert.ok(Math.min(...mine) - edge >= 20, `${word}: ${letter}`);
+      edge = Math.max(...mine);
+    }
+  }
 });

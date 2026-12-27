@@ -104,7 +104,7 @@ class BrowserTests(unittest.TestCase):
         self.check("tamil", 4)
 
     def test_trace(self):
-        self.check("trace", 8)
+        self.check("trace", 13)
 
     def test_words(self):
         self.check("words", 4)
