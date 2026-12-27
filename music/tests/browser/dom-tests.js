@@ -10,6 +10,22 @@
   const test = (name, fn) => tests.push({ name, fn });
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // Chrome runs these tests on a fast clock that jumps ahead whenever the page looks idle, and it looks idle while
+  // the browser works in the background (rendering sound, reading a file). So time ran out before the work was done,
+  // more often on a slow machine. Passing a message back and forth keeps the page busy, which holds the clock still.
+  function holdClock(work) {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => port2.postMessage(0);
+    port2.postMessage(0);
+    const stop = () => port1.close();
+    work.then(stop, stop);
+    return work;
+  }
+  const startRendering = OfflineAudioContext.prototype.startRendering;
+  OfflineAudioContext.prototype.startRendering = function () {
+    return holdClock(startRendering.apply(this, arguments));
+  };
+
   function assert(cond, msg) {
     if (!cond) throw new Error(msg || "assertion failed");
   }
@@ -496,14 +512,7 @@
     const ctx = new OfflineAudioContext(1, Math.ceil(sr * seconds), sr);
     const engine = window.AmuseSound.createEngine(ctx);
     play(engine);
-    // Rendering runs on the audio thread, outside Chrome's fast-forwarded clock. Wait in 1 ms steps so
-    // the virtual clock creeps instead of jumping to the end of the budget while the audio renders.
-    let buf = null;
-    let failed = null;
-    ctx.startRendering().then((b) => (buf = b), (e) => (failed = e));
-    for (let i = 0; !buf && !failed && i < 200000; i++) await sleep(1);
-    if (failed) throw failed;
-    assert(buf, "rendering timed out");
+    const buf = await ctx.startRendering();
     const data = buf.getChannelData(0);
     const slice = (a, b) => data.subarray(Math.floor(a * sr), Math.floor(b * sr));
     const peak = (d) => d.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
@@ -1102,7 +1111,7 @@
       URL.createObjectURL = wrapped;
       document.removeEventListener("click", stop, true);
     }
-    const bytes = blob ? new Uint8Array(await blob.arrayBuffer()) : null;
+    const bytes = blob ? new Uint8Array(await holdClock(blob.arrayBuffer())) : null;
     return { blob, link, bytes, status: $("#loop-status").textContent };
   }
 
@@ -1188,7 +1197,7 @@
     eq(localStorage.length, 0, "localStorage");
     eq(sessionStorage.length, 0, "sessionStorage");
     if (indexedDB.databases) {
-      const dbs = await Promise.race([indexedDB.databases(), sleep(1000).then(() => null)]);
+      const dbs = await Promise.race([holdClock(indexedDB.databases()), sleep(1000).then(() => null)]);
       if (dbs) eq(dbs.length, 0, "IndexedDB");
     }
     eq($$("input, textarea, select, form, iframe, audio, video, [contenteditable]").length, 0, "places to type or media");
