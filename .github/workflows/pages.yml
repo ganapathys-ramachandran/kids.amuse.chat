@@ -61,14 +61,14 @@ jobs:
         working-directory: study
         run: |
           python -m unittest discover tests -v
-          node --test tests/app.test.js tests/visits.test.js tests/counter.test.js tests/coding.test.js tests/every-lesson.test.js
+          node --test tests/app.test.js tests/visits.test.js tests/counter.test.js tests/coding.test.js tests/every-lesson.test.js tests/quiz.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
       - name: Games
         working-directory: games
         run: |
           python -m unittest discover tests -v
-          node --test tests/logic.test.js tests/puzzles.test.js tests/tamil.test.js
+          node --test tests/logic.test.js tests/puzzles.test.js tests/tamil.test.js tests/trace.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
       - name: Stories
