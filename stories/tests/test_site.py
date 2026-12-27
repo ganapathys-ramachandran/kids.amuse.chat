@@ -123,6 +123,22 @@ class StoriesSiteTests(unittest.TestCase):
             if rel.startswith("proverbs/"):
                 self.assertIn("Thenkachi" if LANG.get(rel) == "en" else "தென்கச்சி", self.pages[rel].html, f"{rel}: credits him")
 
+    def test_sayings_from_known_people_name_them_and_the_source(self):
+        # User, 2026-12-27: "if it's from some one like Buddha or Confucius mention them, with a story".
+        folder = SITE.parent / "content" / "stories" / "proverbs"
+        named = [p for p in sorted(folder.glob("*.md")) if lang_of(p) == "en" and re.search(r"^by: ", p.read_text(encoding="utf-8"), re.M)]
+        self.assertGreaterEqual(len(named), 10)
+        shelf = self.pages["index.html"].html
+        cards = re.findall(r'<a class="potd-card"(.*?)</a>', shelf, re.S)
+        has = [i for i, c in enumerate(cards) if "potd-by" in c]
+        self.assertEqual(len(has), len(named))
+        self.assertTrue(all(2 <= b - a <= 6 for a, b in zip(has, has[1:])), f"spread out: {has}")
+        for p in named:
+            by = re.search(r"^by: (.*)$", p.read_text(encoding="utf-8"), re.M).group(1)
+            page = self.pages[f"proverbs/{p.stem[3:]}/index.html"].html
+            self.assertIn(f'<p class="said-by">{by}</p>', page)
+            self.assertIn(f"The saying: {by}, from ", page, "the source is named")
+
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
         for rel, page in self.pages.items():
             if rel in SHELVES:

@@ -12,6 +12,10 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   The whole story is in the HTML, so it reads fine without JavaScript (and every story has its own link and counter).
 - `site/js/reader.js` turns that into a picture book: one page at a time (◀ ▶, swipe, arrow keys). The moral
   is the last page.
+- **Sayings from known people** (user, 2026-12-27: "just proverb instead of Tamil… if it's from Buddha or Confucius mention them… with a
+  story"): the card says "Proverb of the day"; a story may have `by:` (who said it, shown on the card and page) and its own `credit:`
+  (with the source text). Only sayings with a real source: name the book and verse, never an internet quote. The builder spreads them
+  among the Tamil ones. 42-51 are the first ten, in English and Tamil; no pictures yet.
 
 ## No reading aloud (user, 2026-12-07: "Voice is not right. Remove voice option for stories")
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the

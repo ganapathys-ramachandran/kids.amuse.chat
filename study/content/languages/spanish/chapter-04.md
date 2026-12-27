@@ -26,7 +26,9 @@ Wave and say it. Remember, the h is silent!
 - **hola** (*ola*) · hello 🙏
 - **gracias** (*grasyas*) · thank you 💛
 
-Gracias for the sugar, Churro!
+@churro: **¡Hola, Dosai!** I'm **Churro**: flour, water, and a lot of sugar. Have some!
+
+Gracias, Churro!
 
 → [More words ▶](#c4b)
 → [Chapter 4 start](#spanish4)

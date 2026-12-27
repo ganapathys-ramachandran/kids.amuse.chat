@@ -1882,6 +1882,786 @@
   "wordsound": "-",
   "emoji": "-",
   "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "a",
+  "sound": "ah",
+  "word": "Ball",
+  "wordsound": "bal",
+  "emoji": "⚽",
+  "meaning": "ball"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "e",
+  "sound": "eh",
+  "word": "Bett",
+  "wordsound": "bet",
+  "emoji": "🛏️",
+  "meaning": "bed"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "i",
+  "sound": "ee",
+  "word": "Tiger",
+  "wordsound": "teeger",
+  "emoji": "🐯",
+  "meaning": "tiger"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "o",
+  "sound": "oh",
+  "word": "Brot",
+  "wordsound": "broht",
+  "emoji": "🍞",
+  "meaning": "bread"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "u",
+  "sound": "oo",
+  "word": "Blume",
+  "wordsound": "bloomeh",
+  "emoji": "🌸",
+  "meaning": "flower"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "ä",
+  "sound": "air",
+  "word": "Bär",
+  "wordsound": "bair",
+  "emoji": "🐻",
+  "meaning": "bear"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "ö",
+  "sound": "ur",
+  "word": "Löwe",
+  "wordsound": "lurveh",
+  "emoji": "🦁",
+  "meaning": "lion"
+ },
+ {
+  "lang": "de",
+  "set": "vowels",
+  "letter": "ü",
+  "sound": "ew",
+  "word": "Tür",
+  "wordsound": "tewr",
+  "emoji": "🚪",
+  "meaning": "door"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "b",
+  "sound": "b",
+  "word": "Gabel",
+  "wordsound": "gahbel",
+  "emoji": "🍴",
+  "meaning": "fork"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "c",
+  "sound": "k",
+  "word": "Comic",
+  "wordsound": "komik",
+  "emoji": "📚",
+  "meaning": "comic"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "d",
+  "sound": "d",
+  "word": "Nudel",
+  "wordsound": "noodel",
+  "emoji": "🍝",
+  "meaning": "noodle"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "f",
+  "sound": "f",
+  "word": "Schaf",
+  "wordsound": "shahf",
+  "emoji": "🐑",
+  "meaning": "sheep"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "g",
+  "sound": "g",
+  "word": "Auge",
+  "wordsound": "owgeh",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "h",
+  "sound": "h",
+  "word": "Uhu",
+  "wordsound": "oohoo",
+  "emoji": "🦉",
+  "meaning": "owl"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "j",
+  "sound": "y",
+  "word": "Kajak",
+  "wordsound": "kahyak",
+  "emoji": "🛶",
+  "meaning": "kayak"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "k",
+  "sound": "k",
+  "word": "Wolke",
+  "wordsound": "volkeh",
+  "emoji": "☁️",
+  "meaning": "cloud"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "l",
+  "sound": "l",
+  "word": "Vogel",
+  "wordsound": "fohgel",
+  "emoji": "🐦",
+  "meaning": "bird"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "m",
+  "sound": "m",
+  "word": "Baum",
+  "wordsound": "bowm",
+  "emoji": "🌳",
+  "meaning": "tree"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "n",
+  "sound": "n",
+  "word": "Sonne",
+  "wordsound": "zonneh",
+  "emoji": "☀️",
+  "meaning": "sun"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "p",
+  "sound": "p",
+  "word": "Lampe",
+  "wordsound": "lampeh",
+  "emoji": "💡",
+  "meaning": "lamp"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "q",
+  "sound": "kv",
+  "word": "Aquarium",
+  "wordsound": "akvahrium",
+  "emoji": "🐠",
+  "meaning": "fish tank"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "r",
+  "sound": "r",
+  "word": "Birne",
+  "wordsound": "birneh",
+  "emoji": "🍐",
+  "meaning": "pear"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "s",
+  "sound": "z",
+  "word": "Nase",
+  "wordsound": "nahzeh",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "ß",
+  "sound": "s",
+  "word": "Fuß",
+  "wordsound": "foos",
+  "emoji": "🦶",
+  "meaning": "foot"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "t",
+  "sound": "t",
+  "word": "Torte",
+  "wordsound": "torteh",
+  "emoji": "🎂",
+  "meaning": "cake"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "v",
+  "sound": "f",
+  "word": "vier",
+  "wordsound": "feer",
+  "emoji": "4️⃣",
+  "meaning": "four"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "w",
+  "sound": "v",
+  "word": "Schwein",
+  "wordsound": "shvine",
+  "emoji": "🐷",
+  "meaning": "pig"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "x",
+  "sound": "ks",
+  "word": "Taxi",
+  "wordsound": "taksee",
+  "emoji": "🚕",
+  "meaning": "taxi"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "y",
+  "sound": "ee",
+  "word": "Pony",
+  "wordsound": "ponee",
+  "emoji": "🐴",
+  "meaning": "pony"
+ },
+ {
+  "lang": "de",
+  "set": "consonants",
+  "letter": "z",
+  "sound": "ts",
+  "word": "Pilz",
+  "wordsound": "pilts",
+  "emoji": "🍄",
+  "meaning": "mushroom"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "ei",
+  "sound": "eye",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "ie",
+  "sound": "ee",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "au",
+  "sound": "ow",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "eu",
+  "sound": "oy",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "sch",
+  "sound": "sh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "ch",
+  "sound": "kh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "st",
+  "sound": "sht",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "sp",
+  "sound": "shp",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "qu",
+  "sound": "kv",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "tz",
+  "sound": "ts",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "zw",
+  "sound": "tsv",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "de",
+  "set": "joins",
+  "letter": "tsch",
+  "sound": "ch",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "人",
+  "sound": "rén",
+  "word": "人",
+  "wordsound": "rén",
+  "emoji": "🧑",
+  "meaning": "person"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "口",
+  "sound": "kǒu",
+  "word": "口",
+  "wordsound": "kǒu",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "日",
+  "sound": "rì",
+  "word": "日",
+  "wordsound": "rì",
+  "emoji": "☀️",
+  "meaning": "sun"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "月",
+  "sound": "yuè",
+  "word": "月",
+  "wordsound": "yuè",
+  "emoji": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "山",
+  "sound": "shān",
+  "word": "山",
+  "wordsound": "shān",
+  "emoji": "⛰️",
+  "meaning": "mountain"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "水",
+  "sound": "shuǐ",
+  "word": "水",
+  "wordsound": "shuǐ",
+  "emoji": "💧",
+  "meaning": "water"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "火",
+  "sound": "huǒ",
+  "word": "火",
+  "wordsound": "huǒ",
+  "emoji": "🔥",
+  "meaning": "fire"
+ },
+ {
+  "lang": "zh",
+  "set": "vowels",
+  "letter": "木",
+  "sound": "mù",
+  "word": "木",
+  "wordsound": "mù",
+  "emoji": "🌳",
+  "meaning": "tree"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "大",
+  "sound": "dà",
+  "word": "大",
+  "wordsound": "dà",
+  "emoji": "🐘",
+  "meaning": "big"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "小",
+  "sound": "xiǎo",
+  "word": "小",
+  "wordsound": "xiǎo",
+  "emoji": "🐜",
+  "meaning": "small"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "上",
+  "sound": "shàng",
+  "word": "上",
+  "wordsound": "shàng",
+  "emoji": "⬆️",
+  "meaning": "up"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "下",
+  "sound": "xià",
+  "word": "下",
+  "wordsound": "xià",
+  "emoji": "⬇️",
+  "meaning": "down"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "天",
+  "sound": "tiān",
+  "word": "天",
+  "wordsound": "tiān",
+  "emoji": "🌌",
+  "meaning": "sky"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "土",
+  "sound": "tǔ",
+  "word": "土",
+  "wordsound": "tǔ",
+  "emoji": "🪴",
+  "meaning": "soil"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "田",
+  "sound": "tián",
+  "word": "田",
+  "wordsound": "tián",
+  "emoji": "🌾",
+  "meaning": "field"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "手",
+  "sound": "shǒu",
+  "word": "手",
+  "wordsound": "shǒu",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "目",
+  "sound": "mù",
+  "word": "目",
+  "wordsound": "mù",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "女",
+  "sound": "nǚ",
+  "word": "女",
+  "wordsound": "nǚ",
+  "emoji": "👩",
+  "meaning": "woman"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "子",
+  "sound": "zǐ",
+  "word": "子",
+  "wordsound": "zǐ",
+  "emoji": "👶",
+  "meaning": "child"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "门",
+  "sound": "mén",
+  "word": "门",
+  "wordsound": "mén",
+  "emoji": "🚪",
+  "meaning": "door"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "马",
+  "sound": "mǎ",
+  "word": "马",
+  "wordsound": "mǎ",
+  "emoji": "🐴",
+  "meaning": "horse"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "鱼",
+  "sound": "yú",
+  "word": "鱼",
+  "wordsound": "yú",
+  "emoji": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "雨",
+  "sound": "yǔ",
+  "word": "雨",
+  "wordsound": "yǔ",
+  "emoji": "🌧️",
+  "meaning": "rain"
+ },
+ {
+  "lang": "zh",
+  "set": "consonants",
+  "letter": "牛",
+  "sound": "niú",
+  "word": "牛",
+  "wordsound": "niú",
+  "emoji": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "林",
+  "sound": "lín",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "森",
+  "sound": "sēn",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "从",
+  "sound": "cóng",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "众",
+  "sound": "zhòng",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "炎",
+  "sound": "yán",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "明",
+  "sound": "míng",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "好",
+  "sound": "hǎo",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "休",
+  "sound": "xiū",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "看",
+  "sound": "kàn",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "尖",
+  "sound": "jiān",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "妈",
+  "sound": "mā",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "zh",
+  "set": "joins",
+  "letter": "问",
+  "sound": "wèn",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

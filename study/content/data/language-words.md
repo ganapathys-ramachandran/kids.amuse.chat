@@ -4,7 +4,7 @@ name: language-words
 
 # Words for the language lessons
 
-Used by the word games in the Tamil (`ta`), Hindi (`hi`), Sanskrit (`sa`) and Spanish (`es`) lessons. `sound` is a simple guide for
+Used by the word games in the Tamil (`ta`), Hindi (`hi`), Sanskrit (`sa`), Spanish (`es`), German (`de`) and Mandarin (`zh`, sounds in pinyin) lessons. `sound` is a simple guide for
 English readers. A fluent reader is welcome to check and add more.
 
 | lang | set | word | sound | emoji | meaning |
@@ -79,12 +79,12 @@ English readers. A fluent reader is welcome to check and add more.
 | ta | story | காகம் கற்களைப் போட்டது | kaagam karkalaip pohttadhu | 🪨 | the crow dropped stones in |
 | ta | story | தண்ணீர் மேலே வந்தது | thanneer maelae vandhadhu | ⬆️ | the water came up |
 | ta | story | காகம் தண்ணீர் குடித்தது | kaagam thanneer kudiththadhu | 💧 | the crow drank the water |
-| ta | kural | எழுத்து | ezhuththu | 🔤 | letter |
-| ta | kural | கல்வி | kalvi | 🎓 | learning |
-| ta | kural | அறிவு | arivu | 🧠 | wisdom |
-| ta | kural | அன்பு | anbu | ❤️ | love |
-| ta | kural | நட்பு | natpu | 🤝 | friendship |
-| ta | kural | உலகு | ulagu | 🌍 | world |
+| ta | poem | எழுத்து | ezhuththu | 🔤 | letter |
+| ta | poem | கல்வி | kalvi | 🎓 | learning |
+| ta | poem | அறிவு | arivu | 🧠 | wisdom |
+| ta | poem | அன்பு | anbu | ❤️ | love |
+| ta | poem | நட்பு | natpu | 🤝 | friendship |
+| ta | poem | உலகு | ulagu | 🌍 | world |
 | hi | hello | नमस्ते | namaste | 🙏 | hello |
 | hi | hello | धन्यवाद | dhanyavaad | 💛 | thank you |
 | hi | hello | हाँ | haan | 👍 | yes |
@@ -125,6 +125,42 @@ English readers. A fluent reader is welcome to check and add more.
 | hi | talk | तुम कैसे हो? | tum kaise ho? | 🙂 | how are you? |
 | hi | talk | मुझे पानी चाहिए | mujhe paanee chaahie | 💧 | I want water |
 | hi | talk | आओ, खेलें | aao, khelen | ⚽ | come, let's play |
+| hi | actions | मैं पढ़ता हूँ | main padhtaa hoon | 📖 | I read |
+| hi | actions | मैं लिखता हूँ | main likhtaa hoon | ✍️ | I write |
+| hi | actions | मैं खाता हूँ | main khaataa hoon | 🍽️ | I eat |
+| hi | actions | मैं पीती हूँ | main peetee hoon | 🥛 | I drink |
+| hi | actions | मैं दौड़ती हूँ | main daudtee hoon | 🏃 | I run |
+| hi | actions | मैं गाती हूँ | main gaatee hoon | 🎤 | I sing |
+| hi | questions | कौन | kaun | 🧑 | who |
+| hi | questions | कहाँ | kahaan | 📍 | where |
+| hi | questions | कब | kab | ⏰ | when |
+| hi | questions | क्यों | kyon | 🤔 | why |
+| hi | questions | कितने | kitne | 🔢 | how many |
+| hi | questions | कौन सा | kaun saa | 👉 | which one |
+| hi | time | कल मैंने खेला | kal mainne khelaa | ⏪ | yesterday I played |
+| hi | time | आज मैं खेल रहा हूँ | aaj main khel rahaa hoon | ⚽ | today I am playing |
+| hi | time | कल मैं खेलूँगा | kal main kheloongaa | ⏩ | tomorrow I will play |
+| hi | time | कल मैंने पढ़ा | kal mainne padhaa | 📕 | yesterday I read |
+| hi | time | आज मैं पढ़ रही हूँ | aaj main padh rahee hoon | 📖 | today I am reading |
+| hi | time | कल मैं पढ़ूँगी | kal main padhoongee | 🔖 | tomorrow I will read |
+| hi | joining | लेकिन | lekin | ↩️ | but |
+| hi | joining | इसलिए | islie | ➡️ | so |
+| hi | joining | क्योंकि | kyonki | 💡 | because |
+| hi | joining | फिर | phir | ⏭️ | after that |
+| hi | joining | या | yaa | 🔀 | or |
+| hi | joining | शायद | shaayad | 🤷 | maybe |
+| hi | story | एक लोमड़ी भूखी थी | ek lomdee bhookhee thee | 🦊 | a fox was hungry |
+| hi | story | उसने अंगूर देखे | usne angoor dekhe | 🍇 | she saw some grapes |
+| hi | story | अंगूर बहुत ऊँचे थे | angoor bahut oonche the | ⬆️ | the grapes were very high |
+| hi | story | वह कई बार कूदी | vah kaee baar koodee | 🤸 | she jumped many times |
+| hi | story | अंगूर नहीं मिले | angoor naheen mile | ❌ | she didn't get the grapes |
+| hi | story | वह बोली, अंगूर खट्टे हैं | vah bolee, angoor khatte hain | 😖 | she said, the grapes are sour |
+| hi | poem | धीरे | dheere | 🐢 | slowly |
+| hi | poem | मन | man | 🧠 | mind |
+| hi | poem | माली | maalee | 🧑‍🌾 | gardener |
+| hi | poem | घड़ा | ghadaa | 🏺 | water pot |
+| hi | poem | ऋतु | ritu | 🍂 | season |
+| hi | poem | फल | phal | 🍎 | fruit |
 | sa | hello | नमस्ते | namaste | 🙏 | hello |
 | sa | hello | धन्यवादः | dhanyavaadah | 💛 | thank you |
 | sa | hello | आम् | aam | 👍 | yes |
@@ -165,6 +201,42 @@ English readers. A fluent reader is welcome to check and add more.
 | sa | talk | त्वं कथम् असि? | tvam katham asi? | 🙂 | how are you? |
 | sa | talk | अहं जलम् इच्छामि | aham jalam ichchhaami | 💧 | I want water |
 | sa | talk | आगच्छ, क्रीडाम | aagachchha, kreedaama | ⚽ | come, let's play |
+| sa | actions | अहं पठामि | aham pathaami | 📖 | I read |
+| sa | actions | अहं लिखामि | aham likhaami | ✍️ | I write |
+| sa | actions | अहं खादामि | aham khaadaami | 🍽️ | I eat |
+| sa | actions | अहं पिबामि | aham pibaami | 🥛 | I drink |
+| sa | actions | अहं धावामि | aham dhaavaami | 🏃 | I run |
+| sa | actions | अहं गायामि | aham gaayaami | 🎤 | I sing |
+| sa | questions | कः | kah | 🧑 | who |
+| sa | questions | कुत्र | kutra | 📍 | where |
+| sa | questions | कदा | kadaa | ⏰ | when |
+| sa | questions | किमर्थम् | kimartham | 🤔 | why |
+| sa | questions | कति | kati | 🔢 | how many |
+| sa | questions | कतमः | katamah | 👉 | which one |
+| sa | time | ह्यः अहम् अक्रीडम् | hyah aham akreedam | ⏪ | yesterday I played |
+| sa | time | अद्य अहं क्रीडामि | adya aham kreedaami | ⚽ | today I am playing |
+| sa | time | श्वः अहं क्रीडिष्यामि | shvah aham kreedishyaami | ⏩ | tomorrow I will play |
+| sa | time | ह्यः अहम् अपठम् | hyah aham apatham | 📕 | yesterday I read |
+| sa | time | अद्य अहं पठामि | adya aham pathaami | 📖 | today I am reading |
+| sa | time | श्वः अहं पठिष्यामि | shvah aham pathishyaami | 🔖 | tomorrow I will read |
+| sa | joining | किन्तु | kintu | ↩️ | but |
+| sa | joining | अतः | atah | ➡️ | so |
+| sa | joining | यतः | yatah | 💡 | because |
+| sa | joining | ततः | tatah | ⏭️ | after that |
+| sa | joining | अथवा | athavaa | 🔀 | or |
+| sa | joining | कदाचित् | kadaachit | 🤷 | maybe |
+| sa | story | सिंहः निद्राति | simhah nidraati | 😴 | the lion is sleeping |
+| sa | story | मूषकः तत्र धावति | mooshakah tatra dhaavati | 🐭 | a mouse runs there |
+| sa | story | सिंहः मूषकं गृह्णाति | simhah mooshakam grihnaati | 🐾 | the lion catches the mouse |
+| sa | story | सिंहः मूषकं मुञ्चति | simhah mooshakam munchati | 🕊️ | the lion lets the mouse go |
+| sa | story | सिंहः जाले पतति | simhah jaale patati | 🕸️ | the lion falls into a net |
+| sa | story | मूषकः जालं कृन्तति | mooshakah jaalam krintati | ✂️ | the mouse cuts the net |
+| sa | poem | विद्या | vidyaa | 🎓 | learning |
+| sa | poem | सत्यम् | satyam | ✅ | truth |
+| sa | poem | सुखम् | sukham | 😊 | happiness |
+| sa | poem | मैत्री | maitree | 🤝 | friendship |
+| sa | poem | वसुधा | vasudhaa | 🌍 | the Earth |
+| sa | poem | कुटुम्बकम् | kutumbakam | 👨‍👩‍👧 | family |
 | es | hello | hola | ola | 🙏 | hello |
 | es | hello | gracias | grasyas | 💛 | thank you |
 | es | hello | sí | see | 👍 | yes |
@@ -205,3 +277,191 @@ English readers. A fluent reader is welcome to check and add more.
 | es | talk | ¿Cómo estás? | komo estas? | 🙂 | how are you? |
 | es | talk | Quiero agua | kyero agwa | 💧 | I want water |
 | es | talk | Ven, vamos a jugar | ben, bamos a hoogar | ⚽ | come, let's play |
+| es | actions | Leo | leo | 📖 | I read |
+| es | actions | Escribo | eskreebo | ✍️ | I write |
+| es | actions | Como | komo | 🍽️ | I eat |
+| es | actions | Bebo | bebo | 🥛 | I drink |
+| es | actions | Corro | korro | 🏃 | I run |
+| es | actions | Canto | kanto | 🎤 | I sing |
+| es | questions | quién | kyen | 🧑 | who |
+| es | questions | dónde | dondeh | 📍 | where |
+| es | questions | cuándo | kwando | ⏰ | when |
+| es | questions | por qué | por keh | 🤔 | why |
+| es | questions | cuántos | kwantos | 🔢 | how many |
+| es | questions | cuál | kwal | 👉 | which one |
+| es | time | Ayer jugué | ayer hoogeh | ⏪ | yesterday I played |
+| es | time | Hoy juego | oy hwego | ⚽ | today I am playing |
+| es | time | Mañana jugaré | manyana hoogareh | ⏩ | tomorrow I will play |
+| es | time | Ayer leí | ayer leh ee | 📕 | yesterday I read |
+| es | time | Hoy leo | oy leo | 📖 | today I am reading |
+| es | time | Mañana leeré | manyana leh eh reh | 🔖 | tomorrow I will read |
+| es | joining | pero | pero | ↩️ | but |
+| es | joining | así que | asee keh | ➡️ | so |
+| es | joining | porque | porkeh | 💡 | because |
+| es | joining | después | despwes | ⏭️ | after that |
+| es | joining | o | o | 🔀 | or |
+| es | joining | quizás | keesas | 🤷 | maybe |
+| es | story | La liebre es muy rápida | la lyebreh es mooy rapeeda | 🐇 | the hare is very fast |
+| es | story | La tortuga es lenta | la tortooga es lenta | 🐢 | the tortoise is slow |
+| es | story | Las dos hacen una carrera | las dos asen oona karrera | 🏁 | the two of them have a race |
+| es | story | La liebre duerme un rato | la lyebreh dwermeh oon rato | 😴 | the hare sleeps for a while |
+| es | story | La tortuga no se para | la tortooga no seh para | 👣 | the tortoise doesn't stop |
+| es | story | Gana la tortuga | gana la tortooga | 🏆 | the tortoise wins |
+| es | poem | rosa | rosa | 🌹 | rose |
+| es | poem | cultivo | koolteebo | 🌱 | I grow |
+| es | poem | enero | enero | ❄️ | January |
+| es | poem | mano | mano | ✋ | hand |
+| es | poem | sincero | seensero | 💛 | honest |
+| es | poem | poema | poema | 📜 | poem |
+| de | hello | Hallo | halo | 🙏 | hello |
+| de | hello | danke | dankeh | 💛 | thank you |
+| de | hello | ja | yah | 👍 | yes |
+| de | hello | nein | nine | ✋ | no |
+| de | hello | Mama | mama | 👩 | mother |
+| de | hello | Papa | papa | 👨 | father |
+| de | numbers | eins | ines | 1️⃣ | one |
+| de | numbers | zwei | tsvye | 2️⃣ | two |
+| de | numbers | drei | dry | 3️⃣ | three |
+| de | numbers | vier | feer | 4️⃣ | four |
+| de | numbers | fünf | fewnf | 5️⃣ | five |
+| de | numbers | sechs | zeks | 6️⃣ | six |
+| de | numbers | sieben | zeeben | 7️⃣ | seven |
+| de | numbers | acht | akht | 8️⃣ | eight |
+| de | numbers | neun | noyn | 9️⃣ | nine |
+| de | numbers | zehn | tsehn | 🔟 | ten |
+| de | animals | Hund | hoont | 🐶 | dog |
+| de | animals | Katze | katseh | 🐱 | cat |
+| de | animals | Elefant | elefant | 🐘 | elephant |
+| de | animals | Kuh | koo | 🐄 | cow |
+| de | animals | Pfau | pfow | 🦚 | peacock |
+| de | animals | Fisch | fish | 🐟 | fish |
+| de | family | Opa | ohpa | 👴 | grandfather |
+| de | family | Oma | ohma | 👵 | grandmother |
+| de | family | großer Bruder | grohser brooder | 👦 | big brother |
+| de | family | große Schwester | grohseh shvester | 👧 | big sister |
+| de | family | Baby | behbee | 👶 | baby |
+| de | family | Freund | froynt | 🤝 | friend |
+| de | colours | rot | roht | 🔴 | red |
+| de | colours | gelb | gelp | 🟡 | yellow |
+| de | colours | grün | grewn | 🟢 | green |
+| de | colours | blau | blow | 🔵 | blue |
+| de | colours | weiß | vice | ⚪ | white |
+| de | colours | schwarz | shvarts | ⚫ | black |
+| de | talk | Was ist das? | vas ist das? | ❓ | what is this? |
+| de | talk | Das ist eine Katze | das ist ineh katseh | 🐱 | this is a cat |
+| de | talk | Ich heiße Meena | ikh hiseh meena | 🙋 | my name is Meena |
+| de | talk | Wie geht es dir? | vee geht es deer? | 🙂 | how are you? |
+| de | talk | Ich möchte Wasser | ikh murkhteh vasser | 💧 | I want water |
+| de | talk | Komm, wir spielen | kom, veer shpeelen | ⚽ | come, let's play |
+| de | actions | Ich lese | ikh lehzeh | 📖 | I read |
+| de | actions | Ich schreibe | ikh shribeh | ✍️ | I write |
+| de | actions | Ich esse | ikh esseh | 🍽️ | I eat |
+| de | actions | Ich trinke | ikh trinkeh | 🥛 | I drink |
+| de | actions | Ich renne | ikh renneh | 🏃 | I run |
+| de | actions | Ich singe | ikh zingeh | 🎤 | I sing |
+| de | questions | wer | vehr | 🧑 | who |
+| de | questions | wo | voh | 📍 | where |
+| de | questions | wann | van | ⏰ | when |
+| de | questions | warum | varoom | 🤔 | why |
+| de | questions | wie viele | vee feeleh | 🔢 | how many |
+| de | questions | welcher | velkher | 👉 | which one |
+| de | time | Gestern habe ich gespielt | gestern hahbeh ikh geshpeelt | ⏪ | yesterday I played |
+| de | time | Heute spiele ich | hoyteh shpeeleh ikh | ⚽ | today I am playing |
+| de | time | Morgen werde ich spielen | morgen vehrdeh ikh shpeelen | ⏩ | tomorrow I will play |
+| de | time | Gestern habe ich gelesen | gestern hahbeh ikh gelehzen | 📕 | yesterday I read |
+| de | time | Heute lese ich | hoyteh lehzeh ikh | 📖 | today I am reading |
+| de | time | Morgen werde ich lesen | morgen vehrdeh ikh lehzen | 🔖 | tomorrow I will read |
+| de | joining | aber | ahber | ↩️ | but |
+| de | joining | also | alzoh | ➡️ | so |
+| de | joining | weil | vile | 💡 | because |
+| de | joining | dann | dan | ⏭️ | after that |
+| de | joining | oder | ohder | 🔀 | or |
+| de | joining | vielleicht | feelykht | 🤷 | maybe |
+| de | story | Ein Mädchen hat Hunger | ine medkhen hat hoonger | 👧 | a girl is hungry |
+| de | story | Eine Frau schenkt ihr einen Topf | ineh frow shenkt eer inen topf | 🍲 | a woman gives her a pot |
+| de | story | Der Topf kocht süßen Brei | dehr topf kokht zewsen bry | 🥣 | the pot cooks sweet porridge |
+| de | story | Der Topf hört nicht auf | dehr topf hurt nikht owf | 🌊 | the pot doesn't stop |
+| de | story | Die Straße ist voll Brei | dee shtrahseh ist fol bry | 🏘️ | the street is full of porridge |
+| de | story | Das Mädchen ruft stopp | das medkhen rooft shtop | ✋ | the girl calls stop |
+| de | poem | Mond | mohnt | 🌙 | moon |
+| de | poem | Sternlein | shternline | ⭐ | little star |
+| de | poem | Himmel | himmel | 🌌 | sky |
+| de | poem | hell | hel | 💡 | bright |
+| de | poem | klar | klahr | 💧 | clear |
+| de | poem | Wald | valt | 🌲 | forest |
+| zh | hello | 你好 | nǐ hǎo | 🙏 | hello |
+| zh | hello | 谢谢 | xièxie | 💛 | thank you |
+| zh | hello | 是 | shì | 👍 | yes |
+| zh | hello | 不 | bù | ✋ | no |
+| zh | hello | 妈妈 | māma | 👩 | mother |
+| zh | hello | 爸爸 | bàba | 👨 | father |
+| zh | numbers | 一 | yī | 1️⃣ | one |
+| zh | numbers | 二 | èr | 2️⃣ | two |
+| zh | numbers | 三 | sān | 3️⃣ | three |
+| zh | numbers | 四 | sì | 4️⃣ | four |
+| zh | numbers | 五 | wǔ | 5️⃣ | five |
+| zh | numbers | 六 | liù | 6️⃣ | six |
+| zh | numbers | 七 | qī | 7️⃣ | seven |
+| zh | numbers | 八 | bā | 8️⃣ | eight |
+| zh | numbers | 九 | jiǔ | 9️⃣ | nine |
+| zh | numbers | 十 | shí | 🔟 | ten |
+| zh | animals | 狗 | gǒu | 🐶 | dog |
+| zh | animals | 猫 | māo | 🐱 | cat |
+| zh | animals | 大象 | dàxiàng | 🐘 | elephant |
+| zh | animals | 牛 | niú | 🐄 | cow |
+| zh | animals | 孔雀 | kǒngquè | 🦚 | peacock |
+| zh | animals | 鱼 | yú | 🐟 | fish |
+| zh | family | 爷爷 | yéye | 👴 | grandfather |
+| zh | family | 奶奶 | nǎinai | 👵 | grandmother |
+| zh | family | 哥哥 | gēge | 👦 | big brother |
+| zh | family | 姐姐 | jiějie | 👧 | big sister |
+| zh | family | 宝宝 | bǎobao | 👶 | baby |
+| zh | family | 朋友 | péngyou | 🤝 | friend |
+| zh | colours | 红色 | hóngsè | 🔴 | red |
+| zh | colours | 黄色 | huángsè | 🟡 | yellow |
+| zh | colours | 绿色 | lǜsè | 🟢 | green |
+| zh | colours | 蓝色 | lánsè | 🔵 | blue |
+| zh | colours | 白色 | báisè | ⚪ | white |
+| zh | colours | 黑色 | hēisè | ⚫ | black |
+| zh | talk | 这是什么？ | zhè shì shénme? | ❓ | what is this? |
+| zh | talk | 这是一只猫 | zhè shì yì zhī māo | 🐱 | this is a cat |
+| zh | talk | 我叫米娜 | wǒ jiào mǐnà | 🙋 | my name is Meena |
+| zh | talk | 你好吗？ | nǐ hǎo ma? | 🙂 | how are you? |
+| zh | talk | 我要水 | wǒ yào shuǐ | 💧 | I want water |
+| zh | talk | 来，我们一起玩 | lái, wǒmen yìqǐ wán | ⚽ | come, let's play |
+| zh | actions | 我看书 | wǒ kàn shū | 📖 | I read |
+| zh | actions | 我写字 | wǒ xiě zì | ✍️ | I write |
+| zh | actions | 我吃饭 | wǒ chī fàn | 🍽️ | I eat |
+| zh | actions | 我喝水 | wǒ hē shuǐ | 🥛 | I drink |
+| zh | actions | 我跑步 | wǒ pǎo bù | 🏃 | I run |
+| zh | actions | 我唱歌 | wǒ chàng gē | 🎤 | I sing |
+| zh | questions | 谁 | shéi | 🧑 | who |
+| zh | questions | 哪里 | nǎlǐ | 📍 | where |
+| zh | questions | 什么时候 | shénme shíhou | ⏰ | when |
+| zh | questions | 为什么 | wèi shénme | 🤔 | why |
+| zh | questions | 多少 | duōshao | 🔢 | how many |
+| zh | questions | 哪个 | nǎge | 👉 | which one |
+| zh | time | 昨天我玩了 | zuótiān wǒ wán le | ⏪ | yesterday I played |
+| zh | time | 今天我在玩 | jīntiān wǒ zài wán | ⚽ | today I am playing |
+| zh | time | 明天我要玩 | míngtiān wǒ yào wán | ⏩ | tomorrow I will play |
+| zh | time | 昨天我看了书 | zuótiān wǒ kàn le shū | 📕 | yesterday I read |
+| zh | time | 今天我在看书 | jīntiān wǒ zài kàn shū | 📖 | today I am reading |
+| zh | time | 明天我要看书 | míngtiān wǒ yào kàn shū | 🔖 | tomorrow I will read |
+| zh | joining | 但是 | dànshì | ↩️ | but |
+| zh | joining | 所以 | suǒyǐ | ➡️ | so |
+| zh | joining | 因为 | yīnwèi | 💡 | because |
+| zh | joining | 然后 | ránhòu | ⏭️ | after that |
+| zh | joining | 或者 | huòzhě | 🔀 | or |
+| zh | joining | 也许 | yěxǔ | 🤷 | maybe |
+| zh | story | 农夫种了小苗 | nóngfū zhòng le xiǎo miáo | 🌱 | a farmer planted little seedlings |
+| zh | story | 小苗长得很慢 | xiǎo miáo zhǎng de hěn màn | 🐌 | the seedlings grow very slowly |
+| zh | story | 他很着急 | tā hěn zháojí | 😟 | he is very impatient |
+| zh | story | 他把小苗拔高 | tā bǎ xiǎo miáo bá gāo | ⬆️ | he pulls the seedlings up taller |
+| zh | story | 他很累，也很高兴 | tā hěn lèi, yě hěn gāoxìng | 😊 | he is tired, and very pleased |
+| zh | story | 小苗都枯了 | xiǎo miáo dōu kū le | 🥀 | the seedlings all wilted |
+| zh | poem | 床 | chuáng | 🛏️ | bed |
+| zh | poem | 月光 | yuèguāng | 🌙 | moonlight |
+| zh | poem | 霜 | shuāng | ❄️ | frost |
+| zh | poem | 举头 | jǔ tóu | 🙆 | lift your head |
+| zh | poem | 低头 | dī tóu | 🙇 | lower your head |
+| zh | poem | 故乡 | gùxiāng | 🏡 | home town |

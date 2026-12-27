@@ -20,7 +20,13 @@
   "hiAnimals",
   "hiFamily",
   "hiColours",
-  "hiTalk"
+  "hiTalk",
+  "hiActions",
+  "hiQuestions",
+  "hiTime",
+  "hiJoining",
+  "hiStory",
+  "hiPoem"
  ],
  "characters": {
   "idly": {
@@ -354,6 +360,210 @@
     "c9q3Yes",
     "c9q3No"
    ]
+  },
+  {
+   "n": 10,
+   "title": "Action words",
+   "hub": "hindi10",
+   "ends": [
+    "c10q3Yes",
+    "c10q3No"
+   ],
+   "solved": [
+    "c10game"
+   ],
+   "secrets": [],
+   "words": [
+    "मैं पढ़ता हूँ",
+    "मैं पीती हूँ",
+    "हम दौड़ते हैं"
+   ],
+   "scenes": [
+    "hindi10",
+    "c10a",
+    "c10b",
+    "c10c",
+    "c10game",
+    "c10q1",
+    "c10q1Yes",
+    "c10q1No",
+    "c10q2",
+    "c10q2Yes",
+    "c10q2No",
+    "c10q3",
+    "c10q3Yes",
+    "c10q3No"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Question words",
+   "hub": "hindi11",
+   "ends": [
+    "c11q3Yes",
+    "c11q3No"
+   ],
+   "solved": [
+    "c11game"
+   ],
+   "secrets": [],
+   "words": [
+    "कौन",
+    "कहाँ",
+    "क्यों"
+   ],
+   "scenes": [
+    "hindi11",
+    "c11a",
+    "c11b",
+    "c11c",
+    "c11game",
+    "c11q1",
+    "c11q1Yes",
+    "c11q1No",
+    "c11q2",
+    "c11q2Yes",
+    "c11q2No",
+    "c11q3",
+    "c11q3Yes",
+    "c11q3No"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Yesterday and tomorrow",
+   "hub": "hindi12",
+   "ends": [
+    "c12q3Yes",
+    "c12q3No"
+   ],
+   "solved": [
+    "c12game"
+   ],
+   "secrets": [],
+   "words": [
+    "कल",
+    "आज",
+    "-गा"
+   ],
+   "scenes": [
+    "hindi12",
+    "c12a",
+    "c12b",
+    "c12c",
+    "c12game",
+    "c12q1",
+    "c12q1Yes",
+    "c12q1No",
+    "c12q2",
+    "c12q2Yes",
+    "c12q2No",
+    "c12q3",
+    "c12q3Yes",
+    "c12q3No"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Joining ideas",
+   "hub": "hindi13",
+   "ends": [
+    "c13q3Yes",
+    "c13q3No"
+   ],
+   "solved": [
+    "c13game"
+   ],
+   "secrets": [],
+   "words": [
+    "लेकिन",
+    "इसलिए",
+    "क्योंकि"
+   ],
+   "scenes": [
+    "hindi13",
+    "c13a",
+    "c13b",
+    "c13c",
+    "c13game",
+    "c13q1",
+    "c13q1Yes",
+    "c13q1No",
+    "c13q2",
+    "c13q2Yes",
+    "c13q2No",
+    "c13q3",
+    "c13q3Yes",
+    "c13q3No"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Read a story",
+   "hub": "hindi14",
+   "ends": [
+    "c14q3Yes",
+    "c14q3No"
+   ],
+   "solved": [
+    "c14game"
+   ],
+   "secrets": [],
+   "words": [
+    "एक लोमड़ी भूखी थी",
+    "में",
+    "पर"
+   ],
+   "scenes": [
+    "hindi14",
+    "c14a",
+    "c14b",
+    "c14c",
+    "c14game",
+    "c14q1",
+    "c14q1Yes",
+    "c14q1No",
+    "c14q2",
+    "c14q2Yes",
+    "c14q2No",
+    "c14q3",
+    "c14q3Yes",
+    "c14q3No"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "A poem by Kabir",
+   "hub": "hindi15",
+   "ends": [
+    "c15q3Yes",
+    "c15q3No"
+   ],
+   "solved": [
+    "c15game"
+   ],
+   "secrets": [],
+   "words": [
+    "धीरे",
+    "दोहा",
+    "फल"
+   ],
+   "scenes": [
+    "hindi15",
+    "c15a",
+    "c15b",
+    "c15c",
+    "c15game",
+    "c15q1",
+    "c15q1Yes",
+    "c15q1No",
+    "c15q2",
+    "c15q2Yes",
+    "c15q2No",
+    "c15q3",
+    "c15q3Yes",
+    "c15q3No"
+   ]
   }
  ],
  "scenes": {
@@ -369,7 +579,7 @@
      "to": "hindi1"
     },
     {
-     "label": "Pick a chapter",
+     "label": "Pick a level",
      "to": "menu"
     },
     {
@@ -388,7 +598,38 @@
   },
   "menu": {
    "say": [
-    "Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "🌱 Elementary",
+     "to": "menuE"
+    },
+    {
+     "label": "🌿 Middle",
+     "to": "menuM"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuE": {
+   "say": [
+    "🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9."
    ],
    "replies": [
     {
@@ -404,12 +645,66 @@
      "to": "menuC"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "🌿 Middle",
+     "to": "menuM"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuM": {
+   "say": [
+    "🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 · Action words",
+     "to": "hindi10"
+    },
+    {
+     "label": "Chapter 11 · Questions",
+     "to": "hindi11"
+    },
+    {
+     "label": "Chapter 12 · Time travel",
+     "to": "hindi12"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuH": {
+   "say": [
+    "🌳 **High**: join ideas, read a story, and meet a poem by Kabir."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 · Joining ideas",
+     "to": "hindi13"
+    },
+    {
+     "label": "Chapter 14 · Read a story",
+     "to": "hindi14"
+    },
+    {
+     "label": "Chapter 15 · A poem by Kabir",
+     "to": "hindi15"
+    },
+    {
+     "label": "🌿 Middle",
+     "to": "menuM"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
     }
    ]
   },
@@ -431,12 +726,16 @@
      "to": "hindi3"
     },
     {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
      "label": "Class 2 · Words",
      "to": "menuB"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -462,8 +761,8 @@
      "to": "menuC"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -489,8 +788,8 @@
      "to": "menuA"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -507,7 +806,7 @@
      "to": "menuA"
     },
     {
-     "label": "All classes",
+     "label": "All levels",
      "to": "menu"
     }
    ]
@@ -547,7 +846,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Hindi**, part of **Amuse**, a small hobby project for kids.",
-    "It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.",
+    "There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and a poem by Kabir. They go by what a child can read, not by age.",
+    "There's a simple sound guide but no audio, so please say it all aloud together.",
     "If you speak it better than we do, corrections are very welcome on GitHub.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
@@ -2827,7 +3127,1473 @@
   "c9q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ It waits for everybody else first. 🎓 You finished Poori's school! Say one Hindi sentence to somebody today."
+    "Correct! ✅ It waits for everybody else first. 🌱 Elementary school done! Say one Hindi sentence to somebody today. *Dadi patted the mat beside her. There was more to learn…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "hindi10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It waits politely at the end: यह बिल्ली है. 🌱 Elementary school done! Say one Hindi sentence to somebody today. *Dadi patted the mat beside her. There was more to learn…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "hindi10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi10": {
+   "say": [
+    "📖 **Chapter 10: Action words**",
+    "*Dadi's courtyard was a busy place. Somebody was always doing something, and Poori wanted to do all of it.*",
+    "Then we need action words! 🏃"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c10a"
+    },
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10a": {
+   "say": [
+    "**मैं** (*main*) means **I**. A boy says these like this:",
+    {
+     "list": [
+      "**मैं पढ़ता हूँ** (*main padhtaa hoon*) · I read 📖",
+      "**मैं लिखता हूँ** (*main likhtaa hoon*) · I write ✍️",
+      "**मैं खाता हूँ** (*main khaataa hoon*) · I eat 🍽️"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c10b"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10b": {
+   "say": [
+    "A girl says **-ती** (*-tee*) instead of **-ता** (*-taa*). Listen:",
+    {
+     "list": [
+      "**मैं पीती हूँ** (*main peetee hoon*) · I drink 🥛",
+      "**मैं दौड़ती हूँ** (*main daudtee hoon*) · I run 🏃",
+      "**मैं गाती हूँ** (*main gaatee hoon*) · I sing 🎤"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c10c"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10c": {
+   "say": [
+    "So a boy says मैं **पढ़ता** हूँ, and a girl says मैं **पढ़ती** हूँ. Same book! And everyone together: **हम दौड़ते हैं** (*ham daudte hain*), we run!",
+    "The action waits near the end: मैं आम खाता हूँ. *I mango eat!* 🥭"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10game": {
+   "say": [
+    "Read the sentence. What's happening? 🏃",
+    {
+     "widget": "hiActions"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How does a girl say *I sing*?"
+   ],
+   "replies": [
+    {
+     "label": "मैं गाती हूँ",
+     "to": "c10q1Yes"
+    },
+    {
+     "label": "मैं गाता हूँ",
+     "to": "c10q1No"
+    }
+   ]
+  },
+  "c10q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The -ती is hers."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's how a boy says it. A girl says मैं गाती हूँ."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10q2": {
+   "who": "pongal",
+   "say": [
+    "*I mango eat.* Where does the action word go?"
+   ],
+   "replies": [
+    {
+     "label": "At the start",
+     "to": "c10q2No"
+    },
+    {
+     "label": "Near the end",
+     "to": "c10q2Yes"
+    }
+   ]
+  },
+  "c10q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The mango comes first. As it should."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Hindi keeps it for near the end: मैं आम खाता हूँ."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10q3": {
+   "who": "pongal",
+   "say": [
+    "Which one means *we run*?"
+   ],
+   "replies": [
+    {
+     "label": "हम दौड़ते हैं",
+     "to": "c10q3Yes"
+    },
+    {
+     "label": "मैं दौड़ती हूँ",
+     "to": "c10q3No"
+    }
+   ]
+  },
+  "c10q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ हम is *we*, all together. *Poori ran round the courtyard twice, then stopped. The mangoes were gone! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "hindi11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! मैं is just *I*. *We run* is हम दौड़ते हैं. *Poori ran round the courtyard twice, then stopped. The mangoes were gone! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "hindi11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi11": {
+   "say": [
+    "📖 **Chapter 11: Question words**",
+    "*There had been six mangoes on the plate. Now there was a plate.*",
+    "Time to ask some questions! 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c11a"
+    },
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11a": {
+   "say": [
+    "Three words to start any case:",
+    {
+     "list": [
+      "**कौन** (*kaun*) · who 🧑",
+      "**कहाँ** (*kahaan*) · where 📍",
+      "**कब** (*kab*) · when ⏰"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c11b"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11b": {
+   "say": [
+    "And three more for the notebook:",
+    {
+     "list": [
+      "**क्यों** (*kyon*) · why 🤔",
+      "**कितने** (*kitne*) · how many 🔢",
+      "**कौन सा** (*kaun saa*) · which one 👉"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c11c"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11c": {
+   "say": [
+    "Look: they **all** begin with **क**! That makes question words easy to spot.",
+    "To ask *yes or no*, put **क्या** (*kyaa*) in front. यह बिल्ली है, this is a cat. **क्या यह बिल्ली है?** Is this a cat? 🐱"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11game": {
+   "say": [
+    "Read the question word. What is it asking? 🔎",
+    {
+     "widget": "hiQuestions"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 The mangoes are missing. How do you ask *where*?"
+   ],
+   "replies": [
+    {
+     "label": "कब",
+     "to": "c11q1No"
+    },
+    {
+     "label": "कहाँ",
+     "to": "c11q1Yes"
+    }
+   ]
+  },
+  "c11q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Where, oh where?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! कब asks *when*. *Where* is कहाँ."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11q2": {
+   "who": "pongal",
+   "say": [
+    "What does क्यों ask?"
+   ],
+   "replies": [
+    {
+     "label": "Why",
+     "to": "c11q2Yes"
+    },
+    {
+     "label": "Who",
+     "to": "c11q2No"
+    }
+   ]
+  },
+  "c11q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The question that never ends!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *Who* is कौन. क्यों asks *why*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11q3": {
+   "who": "pongal",
+   "say": [
+    "Which letter do these question words start with?"
+   ],
+   "replies": [
+    {
+     "label": "म",
+     "to": "c11q3No"
+    },
+    {
+     "label": "क",
+     "to": "c11q3Yes"
+    }
+   ]
+  },
+  "c11q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ क for questions. Easy to spot! *\"Who ate them?\" asked Poori. Dadi smiled. \"Ask me when.\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "hindi12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Look again: कौन, कहाँ, कब. They start with क. *\"Who ate them?\" asked Poori. Dadi smiled. \"Ask me when.\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "hindi12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi12": {
+   "say": [
+    "📖 **Chapter 12: Yesterday and tomorrow**",
+    "*\"Mangoes come कल,\" said Dadi. Poori was puzzled. Was that yesterday, or tomorrow?*",
+    "Both! Let's see how that works. ⏰"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c12a"
+    },
+    {
+     "label": "Chapter 12 quiz",
+     "to": "c12q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12a": {
+   "say": [
+    "**आज** (*aaj*) is today. **कल** (*kal*) is yesterday **and** tomorrow! The action word tells you which.",
+    {
+     "list": [
+      "**कल मैंने खेला** (*kal mainne khelaa*) · yesterday I played ⏪",
+      "**आज मैं खेल रहा हूँ** (*aaj main khel rahaa hoon*) · today I am playing ⚽",
+      "**कल मैं खेलूँगा** (*kal main kheloongaa*) · tomorrow I will play ⏩"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c12b"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12b": {
+   "say": [
+    "The same trick with reading:",
+    {
+     "list": [
+      "**कल मैंने पढ़ा** (*kal mainne padhaa*) · yesterday I read 📕",
+      "**आज मैं पढ़ रही हूँ** (*aaj main padh rahee hoon*) · today I am reading 📖",
+      "**कल मैं पढ़ूँगी** (*kal main padhoongee*) · tomorrow I will read 🔖"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c12c"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12c": {
+   "say": [
+    "How do you know which कल it is? Look at the end. **-गा** (*-gaa*) or **-गी** (*-gee*) says *later*. A boy says खेलूँगा, a girl says खेलूँगी.",
+    "No -गा? Then कल was yesterday. One word, two days! 🤯"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12game": {
+   "say": [
+    "Read the sentence. Past, now or later? ⏳",
+    {
+     "widget": "hiTime"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does कल mean?"
+   ],
+   "replies": [
+    {
+     "label": "Yesterday or tomorrow",
+     "to": "c12q1Yes"
+    },
+    {
+     "label": "Only today",
+     "to": "c12q1No"
+    }
+   ]
+  },
+  "c12q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Two days in one word!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Today is आज. कल can be yesterday or tomorrow."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12q2": {
+   "who": "pongal",
+   "say": [
+    "कल मैं खेलूँगा. When is that?"
+   ],
+   "replies": [
+    {
+     "label": "Yesterday",
+     "to": "c12q2No"
+    },
+    {
+     "label": "Tomorrow",
+     "to": "c12q2Yes"
+    }
+   ]
+  },
+  "c12q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The -गा says later."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! See the -गा at the end? That means later: tomorrow."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12q3": {
+   "who": "pongal",
+   "say": [
+    "What does आज mean?"
+   ],
+   "replies": [
+    {
+     "label": "Today",
+     "to": "c12q3Yes"
+    },
+    {
+     "label": "Never",
+     "to": "c12q3No"
+    }
+   ]
+  },
+  "c12q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The best day for a mango. 🎒 That's Middle school done! *And the mangoes came the very next day. Poori counted them twice. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "hindi13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Not never! आज is today. 🎒 That's Middle school done! *And the mangoes came the very next day. Poori counted them twice. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "hindi13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi13": {
+   "say": [
+    "📖 **Chapter 13: Joining ideas**",
+    "*High school! Poori was invited to sit with the grown-ups. They talked in very long sentences.*",
+    "Long sentences are just short ones, glued together. 💭"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c13a"
+    },
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13a": {
+   "say": [
+    "Glue words, part one:",
+    {
+     "list": [
+      "**लेकिन** (*lekin*) · but ↩️",
+      "**इसलिए** (*islie*) · so ➡️",
+      "**क्योंकि** (*kyonki*) · because 💡"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c13b"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13b": {
+   "say": [
+    "Glue words, part two:",
+    {
+     "list": [
+      "**फिर** (*phir*) · after that ⏭️",
+      "**या** (*yaa*) · or 🔀",
+      "**शायद** (*shaayad*) · maybe 🤷"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c13c"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13c": {
+   "say": [
+    "Now stick two ideas together:",
+    {
+     "list": [
+      "मुझे भूख लगी है, **इसलिए** मैं खा रहा हूँ. I'm hungry, **so** I'm eating.",
+      "बारिश हो रही है, **लेकिन** मैं खेल रहा हूँ. It's raining, **but** I'm playing."
+     ]
+    },
+    "Be polite, too! Say तुम (*tum*) to a friend, and **आप** (*aap*) to a grown-up: आप कैसे हैं? How are you?"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13game": {
+   "say": [
+    "Read the glue word. How does it join two ideas? 🧩",
+    {
+     "widget": "hiJoining"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 *It's raining, ___ I'm playing.* Which word fits?"
+   ],
+   "replies": [
+    {
+     "label": "क्योंकि",
+     "to": "c13q1No"
+    },
+    {
+     "label": "लेकिन",
+     "to": "c13q1Yes"
+    }
+   ]
+  },
+  "c13q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ But! A little rain never stopped anyone."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's *because*. Here we want *but*: लेकिन."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13q2": {
+   "who": "pongal",
+   "say": [
+    "What does या mean?"
+   ],
+   "replies": [
+    {
+     "label": "Or",
+     "to": "c13q2Yes"
+    },
+    {
+     "label": "So",
+     "to": "c13q2No"
+    }
+   ]
+  },
+  "c13q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Chai या lassi? Hard one."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *So* is इसलिए. या means *or*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13q3": {
+   "who": "pongal",
+   "say": [
+    "Which word for *you* is polite for a grandmother?"
+   ],
+   "replies": [
+    {
+     "label": "तुम",
+     "to": "c13q3No"
+    },
+    {
+     "label": "आप",
+     "to": "c13q3Yes"
+    }
+   ]
+  },
+  "c13q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Dadi is pleased. *\"Now,\" said Dadi, \"a story. It has a fox in it.\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "hindi14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! तुम is for friends. For Dadi, say आप. *\"Now,\" said Dadi, \"a story. It has a fox in it.\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "hindi14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi14": {
+   "say": [
+    "📖 **Chapter 14: Read a story**",
+    "*Everyone moved closer. Dadi lowered her voice. \"There was once a hungry fox…\"*",
+    "Today you read a whole story in Hindi! 📖"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c14a"
+    },
+    {
+     "label": "Chapter 14 quiz",
+     "to": "c14q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14a": {
+   "say": [
+    "Read slowly. Then read it again, faster.",
+    {
+     "list": [
+      "**एक लोमड़ी भूखी थी** (*ek lomdee bhookhee thee*) · a fox was hungry 🦊",
+      "**उसने अंगूर देखे** (*usne angoor dekhe*) · she saw some grapes 🍇",
+      "**अंगूर बहुत ऊँचे थे** (*angoor bahut oonche the*) · the grapes were very high ⬆️"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Keep reading ▶",
+     "to": "c14b"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14b": {
+   "say": [
+    "Did the fox get her grapes?",
+    {
+     "list": [
+      "**वह कई बार कूदी** (*vah kaee baar koodee*) · she jumped many times 🤸",
+      "**अंगूर नहीं मिले** (*angoor naheen mile*) · she didn't get the grapes ❌",
+      "**वह बोली, अंगूर खट्टे हैं** (*vah bolee, angoor khatte hain*) · she said, the grapes are sour 😖"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c14c"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14c": {
+   "say": [
+    "You just read a whole story! 🎉 People still say **अंगूर खट्टे हैं**, *the grapes are sour*, when someone pretends not to want what they couldn't get.",
+    "Two tiny words to know: **में** (*men*) is *in*, and **पर** (*par*) is *on*. They come **after**: घर में, in the house."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14game": {
+   "say": [
+    "Read each line of the story. What happened? 🦊",
+    {
+     "widget": "hiStory"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Why couldn't the fox get the grapes?"
+   ],
+   "replies": [
+    {
+     "label": "They were too high",
+     "to": "c14q1Yes"
+    },
+    {
+     "label": "They were asleep",
+     "to": "c14q1No"
+    }
+   ]
+  },
+  "c14q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ बहुत ऊँचे: very high!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Grapes do nap, but no. They were बहुत ऊँचे, very high."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14q2": {
+   "who": "pongal",
+   "say": [
+    "What did she say about them?"
+   ],
+   "replies": [
+    {
+     "label": "They're sweet",
+     "to": "c14q2No"
+    },
+    {
+     "label": "They're sour",
+     "to": "c14q2Yes"
+    }
+   ]
+  },
+  "c14q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ She never even tasted one!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! She said खट्टे, sour. She never tasted one!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14q3": {
+   "who": "pongal",
+   "say": [
+    "How do you say *in the house*?"
+   ],
+   "replies": [
+    {
+     "label": "घर में",
+     "to": "c14q3Yes"
+    },
+    {
+     "label": "घर पर",
+     "to": "c14q3No"
+    }
+   ]
+  },
+  "c14q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ में comes after, and means *in*. *\"That fox gave up too soon,\" said Poori. \"Then you should meet Kabir,\" said Dadi. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "hindi15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! पर is *on* or *at*. *In* is में: घर में. *\"That fox gave up too soon,\" said Poori. \"Then you should meet Kabir,\" said Dadi. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "hindi15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi15": {
+   "say": [
+    "📖 **Chapter 15: A poem by Kabir**",
+    "*Dadi opened a small book with a soft cover. She knew it by heart, but she liked holding it.*",
+    "**Kabir** was a weaver and a poet, more than 500 years ago. People still sing his words. 🧵"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c15a"
+    },
+    {
+     "label": "Chapter 15 quiz",
+     "to": "c15q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15a": {
+   "say": [
+    "Three words from one of his poems:",
+    {
+     "list": [
+      "**धीरे** (*dheere*) · slowly 🐢",
+      "**मन** (*man*) · mind 🧠",
+      "**माली** (*maalee*) · gardener 🧑‍🌾"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c15b"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15b": {
+   "say": [
+    "And three more:",
+    {
+     "list": [
+      "**घड़ा** (*ghadaa*) · water pot 🏺",
+      "**ऋतु** (*ritu*) · season 🍂",
+      "**फल** (*phal*) · fruit 🍎"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c15c"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15c": {
+   "say": [
+    "A **दोहा** (*dohaa*) is a poem of just two lines. This one is for anybody waiting for something:",
+    "*धीरे धीरे रे मना, धीरे सब कुछ होय।*",
+    "*माली सींचे सौ घड़ा, ऋतु आए फल होय॥*",
+    "Slowly, dear mind, everything happens slowly. The gardener may pour a hundred pots, but fruit comes **in its season**. 🌳"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15game": {
+   "say": [
+    "Read the word from the poem. What does it mean? 🧵",
+    {
+     "widget": "hiPoem"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How many lines does a दोहा have?"
+   ],
+   "replies": [
+    {
+     "label": "Twenty",
+     "to": "c15q1No"
+    },
+    {
+     "label": "Two",
+     "to": "c15q1Yes"
+    }
+   ]
+  },
+  "c15q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Short enough to keep in your pocket."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Much shorter! Just two."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15q2": {
+   "who": "pongal",
+   "say": [
+    "What does धीरे mean?"
+   ],
+   "replies": [
+    {
+     "label": "Slowly",
+     "to": "c15q2Yes"
+    },
+    {
+     "label": "Loudly",
+     "to": "c15q2No"
+    }
+   ]
+  },
+  "c15q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ No need to rush. 🐢"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Shh! धीरे means slowly."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15q3": {
+   "who": "pongal",
+   "say": [
+    "When does the fruit come?"
+   ],
+   "replies": [
+    {
+     "label": "Right away",
+     "to": "c15q3No"
+    },
+    {
+     "label": "In its season",
+     "to": "c15q3Yes"
+    }
+   ]
+  },
+  "c15q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Not one day sooner! 🎓 You finished Poori's whole school! *Poori sat under the mango tree and waited, very slowly.* Read one Hindi sign or book cover today."
    ],
    "replies": [
     {
@@ -2840,10 +4606,10 @@
     }
    ]
   },
-  "c9q3No": {
+  "c15q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! It waits politely at the end: यह बिल्ली है. 🎓 You finished Poori's school! Say one Hindi sentence to somebody today."
+    "Not quite! Even with a hundred pots, it waits for its season. 🎓 You finished Poori's whole school! *Poori sat under the mango tree and waited, very slowly.* Read one Hindi sign or book cover today."
    ],
    "replies": [
     {

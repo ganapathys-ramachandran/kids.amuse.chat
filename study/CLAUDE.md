@@ -4,7 +4,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
 
 ## Stories are Markdown, code is code (user, 2026-12-05: "story as configuration MD files, don't mix code and data")
-- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit,spanish}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
+- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit,spanish,german,mandarin}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
   `# Story pieces`, `# Secrets` tables, shared `# Scenes`) and `chapter-NN.md` (front matter: chapter,
   title, hub, ends, solved, secrets, words; then `## scene @speaker` blocks). Format: `content/README.md`.
 - `engine/build.py` (repo root, stdlib) validates and writes `site/js/content-<lesson>.js` (data only),
@@ -20,7 +20,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Site layout (decided 2026-12-03: room for future subjects)
 - `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
-  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit, Spanish). A subject without lessons is a "coming soon" card.
+  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit, Spanish, German, Mandarin). A subject without lessons is a "coming soon" card.
 - Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study`, `/study/ai`, `/study/coding`).
@@ -64,9 +64,11 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
-- Every one has 9 chapters, in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
+- Science has 9 chapters, Maths and each language 15. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
   - Maths (Vadai): 1 times tables as rows, 2 fractions, 3 patterns/odd/even; then one mystery (Pongal's golden spoon; a crow took it):
-    4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart.
+    4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart. Those are Beginner; since 2026-12-27
+    (user: "beginner intermediate and high") Intermediate = 10 percentages, 11 area/perimeter, 12 below zero; High = 13 x, 14 angles, 15 chance.
+    Chapters 10-15 each have a 🏠 "Do it together" scene (`c<n>home`) for the parent and child, away from the screen.
   - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,
     6 sound, 7 the body, 8 water cycle, 9 space. Home experiments carry a safety line where one is needed.
   - Game pictures (clock, shapes, bar chart, crates) are drawn in `quiz-games.js` with SVG/CSS. Square and Rectangle are never both buttons.
@@ -76,15 +78,21 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   Class 1 Letters: 1 vowels, 2 consonants, 3 joining (vowel signs). Class 2 Words: 4 first words, 5 one to ten, 6 animals.
   Class 3 Talking: 7 family, 8 colours, 9 little sentences. Letters are `content/data/language-letters.md`; a tracing card
   (`c1write`, `c2write`: SVG and finger, never marked, nothing kept; canvas is banned in Study) and letter games use it.
-- **School levels** (user, 2026-12-27: "add levels for elementary middle high"; Tamil only so far): Elementary = chapters 1-9 (the three classes),
-  Middle = 10 action words, 11 question words, 12 yesterday/today/tomorrow; High = 13 joining ideas, 14 a story (the clever crow), 15 the
-  Thirukkural. `menu` -> `menuE/M/H`. Their word sets (`actions`, `questions`, `time`, `joining`, `story`, `kural`) are in `language-words.md`;
-  the "same words in every language" test skips them. The other languages keep three classes until they get their own.
+- **School levels** (user, 2026-12-27: "add levels for elementary middle high"; Tamil first, the other three the same day): Elementary = chapters 1-9 (the three classes),
+  Middle = 10 action words, 11 question words, 12 yesterday/today/tomorrow; High = 13 joining ideas, 14 a story (Tamil clever
+  crow, Hindi sour grapes, Sanskrit lion and mouse, Spanish hare and tortoise), 15 a poem (Thirukkural, Kabir, old Sanskrit lines, José Martí). `menu` -> `menuE/M/H`. Their word sets (`actions`, `questions`, `time`, `joining`, `story`, `poem`) are in `language-words.md`;
+  the "same words in every language" test skips `story` and `poem`, which each language has its own of.
 - **Magic pencil link** (user, 2026-12-27): scene `pencil` and the tracing cards link to `games/trace/#<lang>` (fixed links in `PENCIL`, tested).
 - **One Languages card** (user, 2026-12-13: "instead of having separate chapters … one chapter called language"): `card:` in a
   `subject.md` makes the subject one lesson with a button per lesson (`cardNative:`, `cardLang:`). Pages and counters stay `/study/tamil/`...
 - Spanish (Dosai, user 2026-12-13: "also add spanish"): same words and chapters; its `joins` are letter teams (que, lla, cha), and letters
   that sound as in English skip the "which sound" round. Latin American sounds (z = s), with a note about Spain.
+- **German and Mandarin** (user, 2026-12-27: "add Chinese as well, perhaps mandarin and German"), 15 chapters each, same words and levels:
+  - German (`de`, Vadai and Brezel the pretzel): a missing-cake mystery; umlauts, ß, letter teams; Grimm's sweet porridge; Claudius' moon song.
+  - Mandarin (`zh`, Idly and Bao the steamed bun): simplified characters; "letters" are 24 picture characters (letter = word, so the game asks
+    what it means), `joins` are two pictures in one (林, 好). Sounds are real pinyin with tone marks (the only sounds not in plain a-z).
+    Mencius' farmer who pulled his seedlings; Li Bai's moon poem.
+  - Every chapter has a 🏠 "Do it together" scene (`c<n>home`) for parent and child. The older four languages don't have these yet.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.
@@ -119,6 +127,10 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - The tiffin gang (`# Characters` in each `lesson.md`, CSS-drawn faces `.face-<id>`): Idly (guide),
   Dosai (word game), Poori (AI can be confidently wrong), Vadai (safety detective, spot the fake),
   Pongal (quizmaster, grown-ups corner). Nodes set `who`; items can override with `{ who, text }`.
+- **World food friends** (user, 2026-12-27: "include vegetarian cuisines from multiple countries as characters"): Churro (Spain), Brezel
+  (Germany) and Bao (China, mushrooms and cabbage) talk in their language lessons; Taco, Falafel, Onigiri, Injera, Pieróg and Margherita
+  visit the maths fair (chapters 10-15, scene `fair`). Every food character is **vegetarian**; name the country and what's inside, no
+  stereotypes. A new one needs a row in `# Characters` and `.face-<id>` + `.who-<id>` styles (tested).
 - Copy style: quirky, humble, kid-friendly.
 
 ## Privacy promise (tested, keep it true)

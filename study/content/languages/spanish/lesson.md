@@ -3,11 +3,11 @@ lesson: spanish
 start: start
 narrator: dosa
 count: /study/spanish
-widgets: esPencil | esWrite | esVowels | esWrite2 | esConsonants | esJoins | esHello | esNumbers | esAnimals | esFamily | esColours | esTalk
+widgets: esPencil | esWrite | esVowels | esWrite2 | esConsonants | esJoins | esHello | esNumbers | esAnimals | esFamily | esColours | esTalk | esActions | esQuestions | esTime | esJoining | esStory | esPoem
 order: 4
 page: spanish
 pageTitle: Lesson 5: Spanish
-description: A little Spanish school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
+description: A little Spanish school on Amuse in three levels, Elementary, Middle and High: trace the letters, read first words, make sentences, then read a story and a poem by José Martí. Free for kids, no sign-up.
 face: dosa
 subtitle: Lesson 5 · Spanish with Dosai
 subtitleShort: Spanish
@@ -32,6 +32,7 @@ Settings, characters and the scenes every chapter shares. How to write scenes: s
 | poori | Poori | the puffer-upper |
 | vada | Vadai | the number detective |
 | pongal | Pongal | quizmaster and grown-ups' friend |
+| churro | Churro | a sugary stick, pen friend from Spain |
 
 # Scenes
 
@@ -44,20 +45,51 @@ Hundreds of millions of people speak Spanish, from Spain to Mexico to Argentina.
 Say each word out loud. Crispy is best.
 
 → [Start the story ▶](#spanish1)
-→ [Pick a chapter](#menu)
+→ [Pick a level](#menu)
 → [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
 ## menu
 
-Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+
+→ [🌱 Elementary](#menuE)
+→ [🌿 Middle](#menuM)
+→ [🌳 High](#menuH)
+→ [✨ Magic pencil](#pencil)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuE
+
+🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9.
 
 → [Class 1 · Letters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## menuM
+
+🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters.
+
+→ [Chapter 10 · Action words](#spanish10)
+→ [Chapter 11 · Questions](#spanish11)
+→ [Chapter 12 · Time travel](#spanish12)
+→ [🌳 High](#menuH)
+→ [All levels](#menu)
+
+## menuH
+
+🌳 **High**: join ideas, read a story, and meet a poem about a rose.
+
+→ [Chapter 13 · Joining ideas](#spanish13)
+→ [Chapter 14 · Read a story](#spanish14)
+→ [Chapter 15 · A white rose](#spanish15)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
 
 ## menuA
 
@@ -66,8 +98,9 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 1 · First letters](#spanish1)
 → [Chapter 2 · More letters](#spanish2)
 → [Chapter 3 · Join hands](#spanish3)
+→ [✨ Magic pencil](#pencil)
 → [Class 2 · Words](#menuB)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuB
 
@@ -77,7 +110,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 5 · One to ten](#spanish5)
 → [Chapter 6 · Animals](#spanish6)
 → [Class 3 · Talking](#menuC)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuC
 
@@ -87,7 +120,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 8 · Colours](#spanish8)
 → [Chapter 9 · Sentences](#spanish9)
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## pencil
 
@@ -96,7 +129,7 @@ Learn to write every Spanish letter, one stroke at a time. A green dot shows whe
 {{widget esPencil}}
 
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [All levels](#menu)
 
 ## friends
 
@@ -110,6 +143,8 @@ Here's my gang! 🍽️ They all came to wave me off.
 
 @pongal: **¡Hola!** I'm **Pongal**. I run the quizzes. 🥣
 
+@churro: **¡Hola!** I'm **Churro**, from Spain. Sorry about the sugar. It gets everywhere. 💌
+
 → [Start the story ▶](#spanish1)
 → [Show me the menu](#menu)
 
@@ -117,7 +152,9 @@ Here's my gang! 🍽️ They all came to wave me off.
 
 Hello, grown-up! 👋 This is **Spanish**, part of **Amuse**, a small hobby project for kids.
 
-It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.
+There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and a poem by José Martí. They go by what a child can read, not by age.
+
+There's a simple sound guide but no audio, so please say it all aloud together.
 
 If you speak it better than we do, corrections are very welcome on GitHub.
 

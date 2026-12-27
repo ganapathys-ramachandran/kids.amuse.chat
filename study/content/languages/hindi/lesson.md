@@ -3,11 +3,11 @@ lesson: hindi
 start: start
 narrator: poori
 count: /study/hindi
-widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk
+widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk | hiActions | hiQuestions | hiTime | hiJoining | hiStory | hiPoem
 order: 2
 page: hindi
 pageTitle: Lesson 5: Hindi
-description: A little Hindi school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
+description: A little Hindi school on Amuse in three levels, Elementary, Middle and High: trace the letters, read first words, make sentences, then read a story and a poem by Kabir. Free for kids, no sign-up.
 face: poori
 subtitle: Lesson 5 · Hindi with Poori
 subtitleShort: Hindi
@@ -44,20 +44,51 @@ Hundreds of millions of people speak Hindi. That's a lot of people to say hello 
 Say each word out loud. The louder, the puffier.
 
 → [Start the story ▶](#hindi1)
-→ [Pick a chapter](#menu)
+→ [Pick a level](#menu)
 → [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
 ## menu
 
-Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+
+→ [🌱 Elementary](#menuE)
+→ [🌿 Middle](#menuM)
+→ [🌳 High](#menuH)
+→ [✨ Magic pencil](#pencil)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuE
+
+🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9.
 
 → [Class 1 · Letters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## menuM
+
+🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters.
+
+→ [Chapter 10 · Action words](#hindi10)
+→ [Chapter 11 · Questions](#hindi11)
+→ [Chapter 12 · Time travel](#hindi12)
+→ [🌳 High](#menuH)
+→ [All levels](#menu)
+
+## menuH
+
+🌳 **High**: join ideas, read a story, and meet a poem by Kabir.
+
+→ [Chapter 13 · Joining ideas](#hindi13)
+→ [Chapter 14 · Read a story](#hindi14)
+→ [Chapter 15 · A poem by Kabir](#hindi15)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
 
 ## menuA
 
@@ -66,8 +97,9 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 1 · First letters](#hindi1)
 → [Chapter 2 · More letters](#hindi2)
 → [Chapter 3 · Join hands](#hindi3)
+→ [✨ Magic pencil](#pencil)
 → [Class 2 · Words](#menuB)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuB
 
@@ -77,7 +109,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 5 · One to ten](#hindi5)
 → [Chapter 6 · Animals](#hindi6)
 → [Class 3 · Talking](#menuC)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuC
 
@@ -87,7 +119,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 8 · Colours](#hindi8)
 → [Chapter 9 · Sentences](#hindi9)
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## pencil
 
@@ -96,7 +128,7 @@ Learn to write every Hindi letter, one stroke at a time. A green dot shows where
 {{widget hiPencil}}
 
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [All levels](#menu)
 
 ## friends
 
@@ -117,7 +149,9 @@ Here's my gang! 🍽️ Every one of us can say hello.
 
 Hello, grown-up! 👋 This is **Hindi**, part of **Amuse**, a small hobby project for kids.
 
-It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.
+There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and a poem by Kabir. They go by what a child can read, not by age.
+
+There's a simple sound guide but no audio, so please say it all aloud together.
 
 If you speak it better than we do, corrections are very welcome on GitHub.
 

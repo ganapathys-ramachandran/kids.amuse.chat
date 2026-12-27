@@ -681,9 +681,10 @@ def stories_for(part: Path) -> dict[Path, str]:
                              'width="1536" height="1024" decoding="async">\n')
                 else:  # a placeholder until tools/story_pictures.py makes the picture
                     cover = f'    <div class="cover placeholder book-{book["id"]}" aria-hidden="true"><span>{esc(v["meta"]["emoji"])}</span></div>\n'
-                credit = book_meta.get("credit") or f'{word("retold", code)} {book_meta["title"]}.'  # optional credit: in book.md
+                credit = v["meta"].get("credit") or book_meta.get("credit") or f'{word("retold", code)} {book_meta["title"]}.'  # optional credit: in the story or in book.md
+                by = v["meta"].get("by")  # who said it, for a saying with a known source
                 values = {**site, "credit": esc(credit), "cover": cover, "aiNote": (" " + esc(word("aiPicture", code))) if pic.exists() else "", "lang": code, "root": root, "shelf": shelf, "title": esc(v["meta"]["title"]),
-                          "emoji": esc(v["meta"]["emoji"]), "description": esc(v["meta"]["summary"]),
+                          "by": f'    <p class="said-by">{esc(by)}</p>\n' if by else "", "emoji": esc(v["meta"]["emoji"]), "description": esc(v["meta"]["summary"]),
                           "bookTitle": esc(book_meta["title"]), "moral": esc(v["meta"]["moral"]), "pages": pages,
                           "next": next_html, "count": count, "langs": lang_menu,
                           "ui": esc(json.dumps({key: word(key, code) for key in ("back", "next")}, ensure_ascii=False)),
@@ -730,7 +731,7 @@ def stories_for(part: Path) -> dict[Path, str]:
                            f'      <p class="shelf-blurb">{esc(bm["blurb"])}</p>\n      <ul class="corners">\n'
                            + "\n".join(cards) + "\n      </ul>\n    </section>")
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))
-        # 📅 Of the day: every story of the daily book, in order; the first shows without JavaScript and
+        # 📅 Of the day: every story of the daily book, sayings with a `by:` spread among the rest; the first shows without JavaScript and
         # js/of-the-day.js shows the one for today's date (the same for everyone, nothing stored).
         potd = ""
         for book in (b for b in books if b["daily"]):
@@ -738,12 +739,13 @@ def stories_for(part: Path) -> dict[Path, str]:
             if not mine:
                 continue
             items = []
-            for k, story in enumerate(mine):
+            for k, story in enumerate(spread(mine, code)):
                 v = story["versions"][code]
                 href = f'{book["id"]}/{story["id"]}/' if en else f'../{book["id"]}/{story["id"]}/{code}/'
                 items.append(f'        <li{" class=\"today\"" if k == 0 else ""}><a class="potd-card" href="{href}">'
                              f'<span class="potd-emoji" aria-hidden="true">{esc(v["meta"]["emoji"])}</span> '
                              f'<span class="potd-name">{esc(v["meta"]["title"])}</span> '
+                             + (f'<span class="potd-by">{esc(v["meta"]["by"])}</span> ' if v["meta"].get("by") else "") +
                              f'<span class="potd-desc">{esc(v["meta"]["summary"])}</span> '
                              f'<span class="potd-go">{esc(word("potdGo", code))} →</span></a></li>')
             potd = (f'    <section class="potd" id="potd" aria-labelledby="potd-h">\n      <h2 id="potd-h">{esc(word("potdHeading", code))}</h2>\n'
@@ -755,6 +757,17 @@ def stories_for(part: Path) -> dict[Path, str]:
                   "shelves": "\n".join(shelves), "backHome": esc(word("backHome", code))}
         html = re.sub(r"\{\{(\w+)\}\}", lambda mm: values[mm.group(1)], shelf_template)
         out[part / "site" / ("index.html" if en else f"{code}/index.html")] = html
+    return out
+
+
+def spread(stories: list, code: str) -> list:
+    """Sayings with a named source (`by:`) dealt out evenly among the others, so they don't all come in one week."""
+    named = [s for s in stories if s["versions"][code]["meta"].get("by")]
+    rest = [s for s in stories if s not in named]
+    out = []
+    for k, story in enumerate(rest):
+        out.append(story)
+        out += named[len(named) * k // len(rest):len(named) * (k + 1) // len(rest)]
     return out
 
 

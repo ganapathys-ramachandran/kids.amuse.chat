@@ -3,7 +3,7 @@ lesson: tamil
 start: start
 narrator: pongal
 count: /study/tamil
-widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taKural
+widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taPoem
 order: 1
 page: tamil
 pageTitle: Lesson 5: Tamil

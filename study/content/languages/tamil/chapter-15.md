@@ -58,7 +58,7 @@ Learn well what is worth learning. Then **live by it**. 🌟
 
 Read the big word. What does it mean? 📜
 
-{{widget taKural}}
+{{widget taPoem}}
 
 → [Chapter 15 quiz ▶](#c15q1)
 → [Chapter 15 start](#tamil15)

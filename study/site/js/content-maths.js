@@ -17,7 +17,13 @@
   "changeGame",
   "clockGame",
   "shapeGame",
-  "chartGame"
+  "chartGame",
+  "percentGame",
+  "areaGame",
+  "tempGame",
+  "boxGame",
+  "angleGame",
+  "chanceGame"
  ],
  "characters": {
   "idly": {
@@ -39,6 +45,30 @@
   "pongal": {
    "name": "Pongal",
    "role": "quizmaster and grown-ups' friend"
+  },
+  "taco": {
+   "name": "Taco",
+   "role": "a bean taco from Mexico"
+  },
+  "falafel": {
+   "name": "Falafel",
+   "role": "a crispy ball from Egypt"
+  },
+  "onigiri": {
+   "name": "Onigiri",
+   "role": "a rice ball from Japan"
+  },
+  "injera": {
+   "name": "Injera",
+   "role": "a soft, sour pancake from Ethiopia"
+  },
+  "pierog": {
+   "name": "Pieróg",
+   "role": "a potato dumpling from Poland"
+  },
+  "pizza": {
+   "name": "Margherita",
+   "role": "a slice of pizza from Italy"
   }
  },
  "story": null,
@@ -380,6 +410,210 @@
     "c9q3Yes",
     "c9q3No"
    ]
+  },
+  {
+   "n": 10,
+   "title": "The big sale",
+   "hub": "maths10",
+   "ends": [
+    "c10q3Yes",
+    "c10q3No"
+   ],
+   "solved": [
+    "c10game"
+   ],
+   "secrets": [],
+   "words": [
+    "per cent",
+    "half",
+    "quarter"
+   ],
+   "scenes": [
+    "maths10",
+    "c10a",
+    "c10b",
+    "c10home",
+    "c10game",
+    "c10q1",
+    "c10q1Yes",
+    "c10q1No",
+    "c10q2",
+    "c10q2Yes",
+    "c10q2No",
+    "c10q3",
+    "c10q3Yes",
+    "c10q3No"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "The dance floor",
+   "hub": "maths11",
+   "ends": [
+    "c11q3Yes",
+    "c11q3No"
+   ],
+   "solved": [
+    "c11game"
+   ],
+   "secrets": [],
+   "words": [
+    "area",
+    "perimeter",
+    "square"
+   ],
+   "scenes": [
+    "maths11",
+    "c11a",
+    "c11b",
+    "c11home",
+    "c11game",
+    "c11q1",
+    "c11q1Yes",
+    "c11q1No",
+    "c11q2",
+    "c11q2Yes",
+    "c11q2No",
+    "c11q3",
+    "c11q3Yes",
+    "c11q3No"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Colder than zero",
+   "hub": "maths12",
+   "ends": [
+    "c12q3Yes",
+    "c12q3No"
+   ],
+   "solved": [
+    "c12game"
+   ],
+   "secrets": [],
+   "words": [
+    "negative",
+    "zero",
+    "minus"
+   ],
+   "scenes": [
+    "maths12",
+    "c12a",
+    "c12b",
+    "c12home",
+    "c12game",
+    "c12q1",
+    "c12q1Yes",
+    "c12q1No",
+    "c12q2",
+    "c12q2Yes",
+    "c12q2No",
+    "c12q3",
+    "c12q3Yes",
+    "c12q3No"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "The box called x",
+   "hub": "maths13",
+   "ends": [
+    "c13q3Yes",
+    "c13q3No"
+   ],
+   "solved": [
+    "c13game"
+   ],
+   "secrets": [],
+   "words": [
+    "x",
+    "equation",
+    "balance"
+   ],
+   "scenes": [
+    "maths13",
+    "c13a",
+    "c13b",
+    "c13home",
+    "c13game",
+    "c13q1",
+    "c13q1Yes",
+    "c13q1No",
+    "c13q2",
+    "c13q2Yes",
+    "c13q2No",
+    "c13q3",
+    "c13q3Yes",
+    "c13q3No"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "The turning map",
+   "hub": "maths14",
+   "ends": [
+    "c14q3Yes",
+    "c14q3No"
+   ],
+   "solved": [
+    "c14game"
+   ],
+   "secrets": [],
+   "words": [
+    "angle",
+    "right angle",
+    "straight line"
+   ],
+   "scenes": [
+    "maths14",
+    "c14a",
+    "c14b",
+    "c14home",
+    "c14game",
+    "c14q1",
+    "c14q1Yes",
+    "c14q1No",
+    "c14q2",
+    "c14q2Yes",
+    "c14q2No",
+    "c14q3",
+    "c14q3Yes",
+    "c14q3No"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "The lucky jar",
+   "hub": "maths15",
+   "ends": [
+    "c15q3Yes",
+    "c15q3No"
+   ],
+   "solved": [
+    "c15game"
+   ],
+   "secrets": [],
+   "words": [
+    "probability",
+    "chance",
+    "certain"
+   ],
+   "scenes": [
+    "maths15",
+    "c15a",
+    "c15b",
+    "c15home",
+    "c15game",
+    "c15q1",
+    "c15q1Yes",
+    "c15q1No",
+    "c15q2",
+    "c15q2Yes",
+    "c15q2No",
+    "c15q3",
+    "c15q3Yes",
+    "c15q3No"
+   ]
   }
  ],
  "scenes": {
@@ -395,7 +629,7 @@
      "to": "maths1"
     },
     {
-     "label": "Pick a chapter",
+     "label": "Pick a level",
      "to": "menu"
     },
     {
@@ -410,7 +644,34 @@
   },
   "menu": {
    "say": [
-    "Pick a case to solve! 🔍 There are 9 chapters in all."
+    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 15 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "🌱 Beginner",
+     "to": "menuE"
+    },
+    {
+     "label": "🌿 Intermediate",
+     "to": "menuM"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuE": {
+   "say": [
+    "🌱 **Beginner**: tables, sharing, money, time and shapes. Chapters 1 to 9, with a missing golden spoon."
    ],
    "replies": [
     {
@@ -426,12 +687,70 @@
      "to": "menuC"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "🌿 Intermediate",
+     "to": "menuM"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuM": {
+   "say": [
+    "🌿 **Intermediate**: the Tiffin Town fair needs help with sales, a dance floor, and a very cold cart. 🎪"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 · The big sale",
+     "to": "maths10"
+    },
+    {
+     "label": "Chapter 11 · Dance floor",
+     "to": "maths11"
+    },
+    {
+     "label": "Chapter 12 · Below zero",
+     "to": "maths12"
+    },
+    {
+     "label": "Who's at the fair? 🎪",
+     "to": "fair"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuH": {
+   "say": [
+    "🌳 **High**: a box called x, a map full of turns, and a jar of luck. 🎁"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 · A box called x",
+     "to": "maths13"
+    },
+    {
+     "label": "Chapter 14 · Turning map",
+     "to": "maths14"
+    },
+    {
+     "label": "Chapter 15 · The lucky jar",
+     "to": "maths15"
+    },
+    {
+     "label": "🌿 Intermediate",
+     "to": "menuM"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
     }
    ]
   },
@@ -457,8 +776,8 @@
      "to": "menuB"
     },
     {
-     "label": "All chapters",
-     "to": "menu"
+     "label": "Beginner",
+     "to": "menuE"
     }
    ]
   },
@@ -484,8 +803,8 @@
      "to": "menuC"
     },
     {
-     "label": "All chapters",
-     "to": "menu"
+     "label": "Beginner",
+     "to": "menuE"
     }
    ]
   },
@@ -511,8 +830,8 @@
      "to": "menuA"
     },
     {
-     "label": "All chapters",
-     "to": "menu"
+     "label": "Beginner",
+     "to": "menuE"
     }
    ]
   },
@@ -538,8 +857,51 @@
    ],
    "replies": [
     {
+     "label": "Who's at the fair? 🎪",
+     "to": "fair"
+    },
+    {
      "label": "Start the story ▶",
      "to": "maths1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "fair": {
+   "say": [
+    "Food friends came from all over the world for the Tiffin Town fair! 🎪",
+    {
+     "who": "taco",
+     "text": "**Taco**, from Mexico. I'm full of beans! 🌮"
+    },
+    {
+     "who": "falafel",
+     "text": "**Falafel**, from Egypt. Beans and herbs, rolled up. I roll everywhere. 🧆"
+    },
+    {
+     "who": "onigiri",
+     "text": "**Onigiri**, from Japan. A rice ball, with a pickled plum in the middle. 🍙"
+    },
+    {
+     "who": "injera",
+     "text": "**Injera**, from Ethiopia. Everybody eats from me together. 🫓"
+    },
+    {
+     "who": "pierog",
+     "text": "**Pieróg**, from Poland. Potato inside, neat fold outside. 🥟"
+    },
+    {
+     "who": "pizza",
+     "text": "And I'm **Margherita**, from Italy. Tomato, cheese, basil. *Ciao!* 🍕"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Go to the fair ▶",
+     "to": "maths10"
     },
     {
      "label": "Show me the menu",
@@ -551,7 +913,9 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Maths**, part of **Amuse**, a small hobby project for kids.",
-    "It covers times tables, simple fractions, patterns, place value, division with remainders, money, telling the time, shapes and bar charts. The numbers in the games change every time.",
+    "**Beginner** covers times tables, fractions, patterns, place value, division, money, time, shapes and bar charts. **Intermediate** adds percentages, area and negative numbers. **High** adds first algebra, angles and probability.",
+    "The numbers in the games change every time. From chapter 10 on, look for 🏠 **Do it together**: a small thing to try with your child, away from the screen.",
+    "All our food friends are **vegetarian**, wherever they come from. Which one could you cook together?",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -3267,7 +3631,1515 @@
   "c9q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ One day could be just luck. The case of the golden spoon is closed. *The end.* 🎉"
+    "Correct! ✅ One day could be just luck. The case of the golden spoon is closed. 🌱 That's Beginner done! *And then, one morning, the whole town was covered in signs…* 🎪"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "maths10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q3No": {
+   "who": "pongal",
+   "say": [
+    "Ha! But really, one day could be just luck. More data gives better proof. The case of the golden spoon is closed. 🌱 That's Beginner done! *And then, one morning, the whole town was covered in signs…* 🎪"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "maths10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths10": {
+   "say": [
+    "📖 **Chapter 10: The big sale**",
+    "*Tiffin Town was getting ready for its yearly fair. Every shop had a new sign: 50% OFF! 25% OFF! 10% OFF!*",
+    {
+     "who": "poori",
+     "text": "What's a percent? Is it a kind of insect? 🐛"
+    },
+    {
+     "who": "taco",
+     "text": "I'm **Taco**, from Mexico. I'm full of beans, and I came all this way for the sale! 🌮"
+    },
+    "No legs at all, Poori. But it has two little circles, like two of me. 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c10a"
+    },
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10a": {
+   "say": [
+    "**Per cent** means *out of a hundred*. Imagine 100 tiny idlis on a tray:",
+    {
+     "list": [
+      "**50%** is 50 of them: a **half**.",
+      "**25%** is 25 of them: a **quarter**.",
+      "**10%** is 10 of them: one tenth."
+     ]
+    },
+    "So 100% is the whole tray. Poori's favourite."
+   ],
+   "replies": [
+    {
+     "label": "How do we find it? ▶",
+     "to": "c10b"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10b": {
+   "say": [
+    "Now the detective trick. To find **10%**, share by 10. To find **25%**, halve it, then halve it again!",
+    "A ₹80 kite at 25% off: half is 40, half again is 20. You save ₹20 and pay ₹60. 🪁"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10home": {
+   "say": [
+    "🏠 **Do it together:** find a *% off* sign in a shop, or on a packet. Guess what you'd save, then work it out. Closest guess picks the snack!"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10game": {
+   "say": [
+    "How much would you save? Halve it, or share by 10. 🏷️",
+    {
+     "widget": "percentGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does 50% of a dosa mean?"
+   ],
+   "replies": [
+    {
+     "label": "Half of it",
+     "to": "c10q1Yes"
+    },
+    {
+     "label": "Fifty dosas",
+     "to": "c10q1No"
+    }
+   ]
+  },
+  "c10q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And Poori wants the other half."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That would be a feast! 50% is just half."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10q2": {
+   "who": "pongal",
+   "say": [
+    "What's 10% of ₹200?"
+   ],
+   "replies": [
+    {
+     "label": "₹10",
+     "to": "c10q2No"
+    },
+    {
+     "label": "₹20",
+     "to": "c10q2Yes"
+    }
+   ]
+  },
+  "c10q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 200 shared by 10."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Share 200 by 10, and you get ₹20."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "maths10"
+    }
+   ]
+  },
+  "c10q3": {
+   "who": "pongal",
+   "say": [
+    "How do you find 25% quickly?"
+   ],
+   "replies": [
+    {
+     "label": "Halve, then halve again",
+     "to": "c10q3Yes"
+    },
+    {
+     "label": "Add 25",
+     "to": "c10q3No"
+    }
+   ]
+  },
+  "c10q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A half of a half is a quarter.",
+    "*But one shop had a sign that said \"110% OFF\". Vadai put on the detective hat. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "maths11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 25% is a quarter, so halve it twice.",
+    "*But one shop had a sign that said \"110% OFF\". Vadai put on the detective hat. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "maths11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths11": {
+   "say": [
+    "📖 **Chapter 11: The dance floor**",
+    "*The 110% shop turned out to be Poori's. (Poori was paying people to take balloons.) Now the fair needed a dance floor.*",
+    {
+     "who": "dosa",
+     "text": "I dance in long, thin places. How many tiles do we need?"
+    },
+    {
+     "who": "falafel",
+     "text": "I'm **Falafel**, from Egypt. I'm round, so I don't dance. I roll. Is there room? 🧆"
+    },
+    "Time to measure! 📏"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c11a"
+    },
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11a": {
+   "say": [
+    "Two different questions, two different answers:",
+    {
+     "list": [
+      "**Area**: how many **square** tiles cover the floor?",
+      "**Perimeter**: how far is it to walk all the way round the edge?"
+     ]
+    },
+    "Tiles inside, fairy lights around the outside. ✨"
+   ],
+   "replies": [
+    {
+     "label": "How do we find it? ▶",
+     "to": "c11b"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11b": {
+   "say": [
+    "For the area, use rows, just like the idli trays: 5 tiles across and 3 rows down is **5 × 3 = 15** tiles.",
+    "For the perimeter, add up the sides: **5 + 3 + 5 + 3 = 16** steps. Same floor, two numbers!"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11home": {
+   "say": [
+    "🏠 **Do it together:** walk round the edge of a room and count your steps. That's the perimeter, in *feet*. Your feet! Does a grown-up get the same number?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11game": {
+   "say": [
+    "Tiles to cover it, or steps around it? Read carefully! 🕺",
+    {
+     "widget": "areaGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which one tells you how many tiles to buy?"
+   ],
+   "replies": [
+    {
+     "label": "Perimeter",
+     "to": "c11q1No"
+    },
+    {
+     "label": "Area",
+     "to": "c11q1Yes"
+    }
+   ]
+  },
+  "c11q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It covers the whole floor."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Perimeter is the walk around the edge. Tiles need the area."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11q2": {
+   "who": "pongal",
+   "say": [
+    "A floor is 4 tiles by 3 tiles. What's its area?"
+   ],
+   "replies": [
+    {
+     "label": "12 tiles",
+     "to": "c11q2Yes"
+    },
+    {
+     "label": "7 tiles",
+     "to": "c11q2No"
+    }
+   ]
+  },
+  "c11q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 4 × 3 = 12."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's 4 + 3. For area, multiply: 4 × 3 = 12."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "maths11"
+    }
+   ]
+  },
+  "c11q3": {
+   "who": "pongal",
+   "say": [
+    "We're putting lights around the edge. What do we need?"
+   ],
+   "replies": [
+    {
+     "label": "Area",
+     "to": "c11q3No"
+    },
+    {
+     "label": "Perimeter",
+     "to": "c11q3Yes"
+    }
+   ]
+  },
+  "c11q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ All the way round!",
+    "*The floor was perfect. Then the ice cream cart rolled up, and its thermometer was doing something very strange. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "maths12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The area is the inside. The edge is the perimeter.",
+    "*The floor was perfect. Then the ice cream cart rolled up, and its thermometer was doing something very strange. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "maths12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths12": {
+   "say": [
+    "📖 **Chapter 12: Colder than zero**",
+    "*The thermometer on the ice cream cart said −5. Poori looked behind it, to see where the numbers had gone.*",
+    {
+     "who": "poori",
+     "text": "You can't have less than nothing! 🎈"
+    },
+    {
+     "who": "onigiri",
+     "text": "I'm **Onigiri**, from Japan. A rice ball in a seaweed jacket, and it's not warm enough! 🍙"
+    },
+    "Oh, but you can. Zip up your jacket. 🧥"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c12a"
+    },
+    {
+     "label": "Chapter 12 quiz",
+     "to": "c12q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12a": {
+   "say": [
+    "Think of a building. The ground floor is **zero**. Go up: 1, 2, 3. Go down to the basement: **−1, −2, −3**.",
+    "Numbers below zero are **negative**. The little line in front is called **minus**. The lower you go, the colder it gets! 🥶"
+   ],
+   "replies": [
+    {
+     "label": "How do we find it? ▶",
+     "to": "c12b"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12b": {
+   "say": [
+    "To find an answer, take the lift. It's **3°**, and it gets **5** colder:",
+    "3… 2, 1, 0, −1, **−2**. Five floors down!",
+    "Warmer means going up. From −4, up 6: you pass zero, and get off at **2**."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12home": {
+   "say": [
+    "🏠 **Do it together:** use the stairs! Pick one step to be zero. One person calls *up 3* or *down 5*, the other one hops and says the number. Hold the rail. 🪜"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12game": {
+   "say": [
+    "Take the lift up or down, and mind the zero. 🌡️",
+    {
+     "widget": "tempGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which is colder?"
+   ],
+   "replies": [
+    {
+     "label": "−8°",
+     "to": "c12q1Yes"
+    },
+    {
+     "label": "−2°",
+     "to": "c12q1No"
+    }
+   ]
+  },
+  "c12q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Eight floors down. Brrr!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! −2 is only two below zero. −8 is much further down."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12q2": {
+   "who": "pongal",
+   "say": [
+    "It's 2° and gets 3° colder. What is it now?"
+   ],
+   "replies": [
+    {
+     "label": "5°",
+     "to": "c12q2No"
+    },
+    {
+     "label": "−1°",
+     "to": "c12q2Yes"
+    }
+   ]
+  },
+  "c12q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 2, 1, 0, −1."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's warmer! Go down: 2, 1, 0, −1."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "maths12"
+    }
+   ]
+  },
+  "c12q3": {
+   "who": "pongal",
+   "say": [
+    "What's in between 1 and −1?"
+   ],
+   "replies": [
+    {
+     "label": "0",
+     "to": "c12q3Yes"
+    },
+    {
+     "label": "Nothing at all",
+     "to": "c12q3No"
+    }
+   ]
+  },
+  "c12q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The ground floor.",
+    "🌿 That's Intermediate done! *The ice cream was saved. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "maths13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! There's something there: zero, the ground floor!",
+    "🌿 That's Intermediate done! *The ice cream was saved. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "maths13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths13": {
+   "say": [
+    "📖 **Chapter 13: The box called x**",
+    "*The box rattled. There was a note: \"This box and 4 laddus are the same as 11 laddus.\"*",
+    {
+     "who": "idly",
+     "text": "So how many are in the box? Do we have to open it?"
+    },
+    {
+     "who": "injera",
+     "text": "I'm **Injera**, from Ethiopia. Friends share me, the same for everybody. So I love a good = sign! 🫓"
+    },
+    "A detective never needs to open the box. 🎁"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c13a"
+    },
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13a": {
+   "say": [
+    "A number you don't know yet can have a name. Mathematicians often call it **x**. It isn't scary. It's only a box with something in it.",
+    "The note says: **x + 4 = 11**. That's an **equation**, and the = means both sides are the same."
+   ],
+   "replies": [
+    {
+     "label": "How do we find it? ▶",
+     "to": "c13b"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13b": {
+   "say": [
+    "Think of a **balance** with two sides. Whatever you do to one side, do to the other, and it stays level. ⚖️",
+    "Take 4 laddus off both sides: x + 4 − 4 is just x, and 11 − 4 is **7**. So x = 7! Now put it back to check: 7 + 4 = 11. ✅"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13home": {
+   "say": [
+    "🏠 **Do it together:** hide some coins or beans in your fist, and put a few more on the table. Say how many there are all together. Can the other person work out your fist? That's algebra!"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13game": {
+   "say": [
+    "What's in the box? Do the same thing to both sides. 🎁",
+    {
+     "widget": "boxGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 In x + 3 = 10, what's x?"
+   ],
+   "replies": [
+    {
+     "label": "13",
+     "to": "c13q1No"
+    },
+    {
+     "label": "7",
+     "to": "c13q1Yes"
+    }
+   ]
+  },
+  "c13q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 10 − 3 = 7, and 7 + 3 = 10."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's adding. Take 3 off both sides: 10 − 3 = 7."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13q2": {
+   "who": "pongal",
+   "say": [
+    "What does the = sign say?"
+   ],
+   "replies": [
+    {
+     "label": "Both sides are the same",
+     "to": "c13q2Yes"
+    },
+    {
+     "label": "Here comes the answer",
+     "to": "c13q2No"
+    }
+   ]
+  },
+  "c13q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Like a balance that's level."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It says more than that! Both sides are the same."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "maths13"
+    }
+   ]
+  },
+  "c13q3": {
+   "who": "pongal",
+   "say": [
+    "How can you check your answer?"
+   ],
+   "replies": [
+    {
+     "label": "Ask the box nicely",
+     "to": "c13q3No"
+    },
+    {
+     "label": "Put it back in the box",
+     "to": "c13q3Yes"
+    }
+   ]
+  },
+  "c13q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 7 + 4 = 11. It works!",
+    "*There were exactly 7 laddus in the box, and a map with an arrow on it. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "maths14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Boxes don't talk much. Put your number in place of x and see.",
+    "*There were exactly 7 laddus in the box, and a map with an arrow on it. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "maths14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths14": {
+   "say": [
+    "📖 **Chapter 14: The turning map**",
+    "*\"Face the well,\" said the map. \"Turn 90, then turn 180.\" Poori turned round and round, and fell over.*",
+    {
+     "who": "poori",
+     "text": "I turned 1,000! 🎈"
+    },
+    {
+     "who": "pierog",
+     "text": "I'm **Pieróg**, from Poland. A circle folded in half! My straight side is no accident. 🥟"
+    },
+    "Let's learn to turn like a detective. 🧭"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c14a"
+    },
+    {
+     "label": "Chapter 14 quiz",
+     "to": "c14q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14a": {
+   "say": [
+    "An **angle** is how much you turn. We measure it in degrees, with a tiny circle: °",
+    {
+     "list": [
+      "A square corner is **90°**. That's a **right angle**.",
+      "A **straight line**, like turning to face the other way, is **180°**.",
+      "All the way round is **360°**, and you're back!"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "How do we find it? ▶",
+     "to": "c14b"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14b": {
+   "say": [
+    "So if you know one piece, you can find the other. Two pieces that make a straight line add up to **180°**.",
+    "One piece is 110°? The other must be 180 − 110 = **70°**. No measuring needed!",
+    "Here's a wonder: the three corners of **any** flat triangle make 180° too."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14home": {
+   "say": [
+    "🏠 **Do it together:** cut out any paper triangle and tear off its three corners (a grown-up can help with the scissors). Put the points together. They make a straight line, every single time! 📐"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14game": {
+   "say": [
+    "Find the missing piece of the turn. 🧭",
+    {
+     "widget": "angleGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How many degrees in a square corner?"
+   ],
+   "replies": [
+    {
+     "label": "90°",
+     "to": "c14q1Yes"
+    },
+    {
+     "label": "180°",
+     "to": "c14q1No"
+    }
+   ]
+  },
+  "c14q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A right angle. The right one, too!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! 180° is a straight line. A square corner is 90°."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14q2": {
+   "who": "pongal",
+   "say": [
+    "Two pieces make a straight line. One is 100°. The other?"
+   ],
+   "replies": [
+    {
+     "label": "260°",
+     "to": "c14q2No"
+    },
+    {
+     "label": "80°",
+     "to": "c14q2Yes"
+    }
+   ]
+  },
+  "c14q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 180 − 100 = 80."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's too big! 180 − 100 = 80."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "maths14"
+    }
+   ]
+  },
+  "c14q3": {
+   "who": "pongal",
+   "say": [
+    "You turn 360°. Where are you looking?"
+   ],
+   "replies": [
+    {
+     "label": "Where you started",
+     "to": "c14q3Yes"
+    },
+    {
+     "label": "Behind you",
+     "to": "c14q3No"
+    }
+   ]
+  },
+  "c14q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Once around, and a bit dizzy.",
+    "*They turned 90, then 180, and there it was: the Lucky Jar, and a very long queue. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "maths15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Behind you is 180°. After 360° you're back where you started.",
+    "*They turned 90, then 180, and there it was: the Lucky Jar, and a very long queue. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "maths15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths15": {
+   "say": [
+    "📖 **Chapter 15: The lucky jar**",
+    "*\"Pick a red marble, win a laddu!\" said the sign. The jar had lots of blue ones, and only a few reds.*",
+    {
+     "who": "dosa",
+     "text": "Is it a trick?"
+    },
+    {
+     "who": "pizza",
+     "text": "I'm **Margherita**, from Italy. One slice in eight. I know all about luck! 🍕"
+    },
+    "No. But a detective looks at the jar *before* joining the queue. 🫙"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c15a"
+    },
+    {
+     "label": "Chapter 15 quiz",
+     "to": "c15q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15a": {
+   "say": [
+    "**Probability** is a big word for a small question: how likely is it?",
+    "If something is **certain**, it will happen. If it's impossible, it won't. Most things are in between. A **chance** can be written as a fraction!"
+   ],
+   "replies": [
+    {
+     "label": "How do we find it? ▶",
+     "to": "c15b"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15b": {
+   "say": [
+    "Count the ones you want, then count them all. **2** reds in a jar of **8** marbles: the chance is **2/8**.",
+    "That doesn't mean you'll win twice in eight tries. Marbles don't take turns! But if you try hundreds of times, it comes out very close."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15home": {
+   "say": [
+    "🏠 **Do it together:** throw a coin 20 times and count the heads. Everybody guesses first! Then try 20 more. Does it get closer to half? 🪙"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15game": {
+   "say": [
+    "Look at the jar. How likely is it? 🫙",
+    {
+     "widget": "chanceGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 3 reds in a jar of 10. What's the chance of red?"
+   ],
+   "replies": [
+    {
+     "label": "10/3",
+     "to": "c15q1No"
+    },
+    {
+     "label": "3/10",
+     "to": "c15q1Yes"
+    }
+   ]
+  },
+  "c15q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 3 you want, out of 10."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Turn it over! 3 you want, out of 10: 3/10."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15q2": {
+   "who": "pongal",
+   "say": [
+    "A jar has only blue marbles. Picking blue is…"
+   ],
+   "replies": [
+    {
+     "label": "Certain",
+     "to": "c15q2Yes"
+    },
+    {
+     "label": "Impossible",
+     "to": "c15q2No"
+    }
+   ]
+  },
+  "c15q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ There's nothing else in there!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! There's nothing but blue in there, so it's certain."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "maths15"
+    }
+   ]
+  },
+  "c15q3": {
+   "who": "pongal",
+   "say": [
+    "Heads three times in a row! What comes next?"
+   ],
+   "replies": [
+    {
+     "label": "It must be tails",
+     "to": "c15q3No"
+    },
+    {
+     "label": "Could be either",
+     "to": "c15q3Yes"
+    }
+   ]
+  },
+  "c15q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The coin doesn't remember.",
+    "🎓 You solved every case in Tiffin Town! *Vadai picked one marble. Red! \"Luck,\" said Vadai, sharing the laddu. \"But I did count first.\"* **The end.** 🎉"
    ],
    "replies": [
     {
@@ -3280,10 +5152,11 @@
     }
    ]
   },
-  "c9q3No": {
+  "c15q3No": {
    "who": "pongal",
    "say": [
-    "Ha! But really, one day could be just luck. More data gives better proof. The case of the golden spoon is closed. *The end.* 🎉"
+    "Not quite! The coin has no memory! It's still half and half.",
+    "🎓 You solved every case in Tiffin Town! *Vadai picked one marble. Red! \"Luck,\" said Vadai, sharing the laddu. \"But I did count first.\"* **The end.** 🎉"
    ],
    "replies": [
     {

@@ -110,14 +110,14 @@ You're thirsty. What do you say?
 
 ## c9q3Yes @pongal
 
-Correct! ✅ Water, please! 💧 🎓 You finished Dosai's school! Say one Spanish sentence to somebody today. **¡Adiós!** 👋
+Correct! ✅ Water, please! 💧 🌱 Elementary school done! Say one Spanish sentence to somebody today. *Churro was already making plans for tomorrow…*
 
+→ [Chapter 10 ▶](#spanish10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c9q3No @pongal
 
-Not quite! That asks *how are you?* For water, say Quiero agua. 🎓 You finished Dosai's school! Say one Spanish sentence to somebody today. **¡Adiós!** 👋
+Not quite! That asks *how are you?* For water, say Quiero agua. 🌱 Elementary school done! Say one Spanish sentence to somebody today. *Churro was already making plans for tomorrow…*
 
+→ [Chapter 10 ▶](#spanish10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

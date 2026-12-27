@@ -110,14 +110,14 @@ What does इच्छामि (ichchhaami) mean?
 
 ## c9q3Yes @pongal
 
-Correct! ✅ Water, mangoes, one more story… 🎓 The old book is full of *your* words now. Say one Sanskrit sentence to somebody today.
+Correct! ✅ Water, mangoes, one more story… 🌱 Elementary school done! The old book is full of *your* words now. Say one to somebody today. *But what was that, behind the last page?*
 
+→ [Chapter 10 ▶](#sanskrit10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c9q3No @pongal
 
-Not quite! It means *I want*, as in अहं जलम् इच्छामि: I want water. 🎓 The old book is full of *your* words now. Say one Sanskrit sentence to somebody today.
+Not quite! It means *I want*, as in अहं जलम् इच्छामि: I want water. 🌱 Elementary school done! The old book is full of *your* words now. Say one to somebody today. *But what was that, behind the last page?*
 
+→ [Chapter 10 ▶](#sanskrit10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

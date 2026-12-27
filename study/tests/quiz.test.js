@@ -12,8 +12,10 @@ function seeded(seed) {
   let s = seed % 2147483647 || 1;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
-const SCRIPT = { ta: "\\u0B80-\\u0BFF", hi: "\\u0900-\\u097F", sa: "\\u0900-\\u097F", es: "A-Za-zÁÉÍÓÚáéíóúüñ" };
-const LESSONS = [["tamil", "ta"], ["hindi", "hi"], ["sanskrit", "sa"], ["spanish", "es"]];
+const SCRIPT = { ta: "\\u0B80-\\u0BFF", hi: "\\u0900-\\u097F", sa: "\\u0900-\\u097F", es: "A-Za-zÁÉÍÓÚáéíóúüñ", de: "A-Za-zÄÖÜäöüß", zh: "\\u4E00-\\u9FFF" };
+// How sounds are written: plain letters, or pinyin with its tone marks for Mandarin.
+const SOUND = (l) => (l === "zh" ? "a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ" : "a-z");
+const LESSONS = [["tamil", "ta"], ["hindi", "hi"], ["sanskrit", "sa"], ["spanish", "es"], ["german", "de"], ["mandarin", "zh"]];
 const right = (r) => r.options[r.answer];
 function wellFormed(rounds, n, options = 3) {
   assert.equal(rounds.length, n);
@@ -93,6 +95,53 @@ test("maths 4-9: the marked answer is right, and the only right one, in hundreds
   }
 });
 
+test("maths 10-15: the marked answer is right, and the only right one, in hundreds of games", () => {
+  const num = (t) => Number(t.replace("−", "-").replace(/[^\d.-]/g, ""));
+  const only = (r, want) => assert.deepEqual(r.options.filter((o) => num(o) === want), [right(r)], r.ask);
+  for (let seed = 1; seed < 400; seed++) {
+    const percents = Q.percents(seeded(seed));
+    wellFormed(percents, 4);
+    for (const r of percents) {
+      const [price, off] = r.ask.match(/\d+/g).map(Number);
+      assert.ok(Number.isInteger((price * off) / 100));
+      only(r, (price * off) / 100);
+    }
+    const areas = Q.areas(seeded(seed));
+    wellFormed(areas, 4);
+    for (const r of areas) only(r, /edge/.test(r.ask) ? 2 * (r.floor[0] + r.floor[1]) : r.floor[0] * r.floor[1]);
+    const temps = Q.temps(seeded(seed));
+    wellFormed(temps, 4);
+    for (const r of temps) {
+      const [, from, by, way] = r.ask.match(/It's (−?\d+)°.*gets (\d+)° (\w+)/);
+      const to = num(from) + (way === "warmer" ? 1 : -1) * Number(by);
+      assert.ok(num(from) * to < 0, "passes zero");
+      only(r, to);
+    }
+    const boxes = Q.boxes(seeded(seed));
+    wellFormed(boxes, 4);
+    for (const r of boxes) {
+      const [left, total] = r.big.label.split(" = ");
+      const value = (x) => Function(`return ${left.replace("x", x).replace("×", "*").replace("−", "-")}`)();
+      assert.deepEqual(r.options.filter((o) => value(o) === Number(total)), [right(r)], r.big.label);
+    }
+    const angles = Q.angles(seeded(seed));
+    wellFormed(angles, 4);
+    for (const r of angles) {
+      assert.ok(r.angle[0] >= 20 && r.angle[1] - r.angle[0] >= 10, String(r.angle));
+      only(r, r.angle[1] - r.angle[0]);
+    }
+    const chances = Q.chances(seeded(seed));
+    wellFormed(chances, 4);
+    const jar = (r) => Object.fromEntries(r.big.label.match(/\d+ \w+/g).map((x) => x.split(" ").reverse()));
+    const [first, ...rest] = chances;
+    assert.equal(right(first).split(" ")[1], Object.entries(jar(first)).sort((a, b) => b[1] - a[1])[0][0]);
+    for (const r of rest) {
+      const all = Object.values(jar(r)).reduce((a, b) => a + Number(b), 0);
+      assert.equal(right(r), `${jar(r)[r.ask.match(/it's (\w+)/)[1]]}/${all}`);
+    }
+  }
+});
+
 test("maths: the clock says the time in words, and quarter to 1 comes after 12", () => {
   const said = {};
   for (let seed = 1; seed < 400; seed++) for (const r of Q.clocks(seeded(seed))) said[right(r)] = r.why;
@@ -121,20 +170,20 @@ test("science: every thing has its group; every game has something from each gro
 test("languages: the same words in each, no duplicates, in their own script", () => {
   const langs = [...new Set(WORDS.map((w) => w.lang))];
   assert.deepEqual(langs.sort(), Object.keys(SCRIPT).sort());
-  const HIGHER = ["actions", "questions", "time", "joining", "story", "kural"]; // Middle and High: only Tamil so far
-  const meanings = (l) => WORDS.filter((w) => w.lang === l && !HIGHER.includes(w.set)).map((w) => `${w.set}:${w.meaning}`);
+  const OWN = ["story", "poem"]; // each language has its own
+  const meanings = (l) => WORDS.filter((w) => w.lang === l && !OWN.includes(w.set)).map((w) => `${w.set}:${w.meaning}`);
   for (const l of langs) {
     assert.deepEqual(meanings(l), meanings("ta"), `${l} teaches the same words`);
     const own = WORDS.filter((w) => w.lang === l);
     assert.equal(new Set(own.map((w) => w.word)).size, own.length, `${l}: no word twice`);
     for (const w of own) {
       // Some names are two words; sentences may also have commas and question marks.
-      const extra = w.set === "talk" ? " ,?¿" : " ";
+      const extra = Q.SENTENCES.includes(w.set) ? " ,?¿，？" : " ";
       assert.match(w.word, new RegExp(`^[${SCRIPT[l]}${extra}]+$`), `${l}: ${w.word}`);
-      assert.match(w.sound, new RegExp(`^[a-z${extra}]+$`), `${l}: ${w.sound}`);
+      assert.match(w.sound, new RegExp(`^[${SOUND(l)}${extra}]+$`), `${l}: ${w.sound}`);
     }
     const sets = new Set(own.map((w) => w.set));
-    assert.deepEqual(HIGHER.filter((s) => sets.has(s)), l === "ta" ? HIGHER : [], `${l}: levels`);
+    for (const s of OWN) assert.equal(own.filter((w) => w.set === s).length, 6, `${l}: ${s}`);
     for (const set of sets) {
       for (let seed = 1; seed < 40; seed++) {
         const rounds = Q.words(WORDS, l, set, seeded(seed));
@@ -164,13 +213,16 @@ test("letters: the full alphabet, each word has its letter, all in the right scr
   }
   assert.equal(order("es", "vowels"), "aeiou");
   assert.equal(order("es", "consonants"), "bcdfghjklmnñpqrstvwxyz");
+  assert.equal(order("de", "vowels"), "aeiouäöü");
+  assert.equal(order("de", "consonants"), "bcdfghjklmnpqrsßtvwxyz");
+  assert.equal(order("zh", "vowels") + order("zh", "consonants"), "人口日月山水火木大小上下天土田手目女子门马鱼雨牛");
   for (const r of LETTERS) {
     assert.match(r.letter, new RegExp(`^[${SCRIPT[r.lang]}]+$`), r.letter);
-    assert.match(r.sound, /^[a-z]+$/, r.letter);
+    assert.match(r.sound, new RegExp(`^[${SOUND(r.lang)}]+$`), r.letter);
     if (r.word === "-") continue;
     assert.ok(r.word.includes(r.letter), `${r.word} has ${r.letter}`);
     assert.match(r.word, new RegExp(`^[${SCRIPT[r.lang]}]+$`), r.word);
-    assert.match(r.wordsound, /^[a-z]+$/, r.word);
+    assert.match(r.wordsound, new RegExp(`^[${SOUND(r.lang)}]+$`), r.word);
   }
   for (const [, l] of LESSONS) {
     const joins = LETTERS.filter((r) => r.lang === l && r.set === "joins");
@@ -186,7 +238,7 @@ test("letters: every game has exactly one right button", () => {
         wellFormed(rounds, l === "es" && set === "vowels" ? 5 : 6); // Spanish has five vowels
         for (const r of rounds) {
           const row = LETTERS.find((x) => x.lang === l && x.set === set && x.letter === r.word.text);
-          const fits = r.optionLang ? r.options.filter((o) => o.includes(row.letter)) : r.options.filter((o) => o === row.sound);
+          const fits = /mean/.test(r.ask) ? r.options.filter((o) => o === `${row.emoji} ${row.meaning}`) : r.optionLang ? r.options.filter((o) => o.includes(row.letter)) : r.options.filter((o) => o === row.sound);
           assert.deepEqual(fits, [right(r)], `${l} ${row.letter}`);
         }
       }

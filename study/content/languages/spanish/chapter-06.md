@@ -36,7 +36,7 @@ Purr with your tongue for *perrrro*!
 - **pavo real** (*pabo real*) · peacock 🦚
 - **pez** (*pes*) · fish 🐟
 
-The elephant was only a painting on the barn. But a very good one.
+@churro: The elephant is only a painting on the barn. But a very good one, no? 🎨
 
 → [Did you know? ▶](#c6c)
 → [Chapter 6 start](#spanish6)

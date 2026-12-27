@@ -3,11 +3,11 @@ lesson: sanskrit
 start: start
 narrator: idly
 count: /study/sanskrit
-widgets: saPencil | saWrite | saVowels | saWrite2 | saConsonants | saJoins | saHello | saNumbers | saAnimals | saFamily | saColours | saTalk
+widgets: saPencil | saWrite | saVowels | saWrite2 | saConsonants | saJoins | saHello | saNumbers | saAnimals | saFamily | saColours | saTalk | saActions | saQuestions | saTime | saJoining | saStory | saPoem
 order: 3
 page: sanskrit
 pageTitle: Lesson 5: Sanskrit
-description: A little Sanskrit school for beginners on Amuse: learn and trace the letters, read first words, count to ten, and say small sentences. Free for kids, no sign-up.
+description: A little Sanskrit school on Amuse in three levels, Elementary, Middle and High: trace the letters, read first words, make sentences, then read a story and some wise old lines. Free for kids, no sign-up.
 face: idly
 subtitle: Lesson 5 · Sanskrit with Idly
 subtitleShort: Sanskrit
@@ -44,20 +44,51 @@ The Ramayana and the Mahabharata were told in it, and people still use it for pr
 Say each word slowly. Sanskrit likes to be said clearly.
 
 → [Start the story ▶](#sanskrit1)
-→ [Pick a chapter](#menu)
+→ [Pick a level](#menu)
 → [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
 ## menu
 
-Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+
+→ [🌱 Elementary](#menuE)
+→ [🌿 Middle](#menuM)
+→ [🌳 High](#menuH)
+→ [✨ Magic pencil](#pencil)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuE
+
+🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9.
 
 → [Class 1 · Letters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## menuM
+
+🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters.
+
+→ [Chapter 10 · Action words](#sanskrit10)
+→ [Chapter 11 · Questions](#sanskrit11)
+→ [Chapter 12 · Time travel](#sanskrit12)
+→ [🌳 High](#menuH)
+→ [All levels](#menu)
+
+## menuH
+
+🌳 **High**: join ideas, read a story, and meet some wise old lines.
+
+→ [Chapter 13 · Joining ideas](#sanskrit13)
+→ [Chapter 14 · Read a story](#sanskrit14)
+→ [Chapter 15 · Wise old lines](#sanskrit15)
+→ [🌿 Middle](#menuM)
+→ [All levels](#menu)
 
 ## menuA
 
@@ -66,8 +97,9 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 1 · First letters](#sanskrit1)
 → [Chapter 2 · More letters](#sanskrit2)
 → [Chapter 3 · Join hands](#sanskrit3)
+→ [✨ Magic pencil](#pencil)
 → [Class 2 · Words](#menuB)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuB
 
@@ -77,7 +109,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 5 · One to ten](#sanskrit5)
 → [Chapter 6 · Animals](#sanskrit6)
 → [Class 3 · Talking](#menuC)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## menuC
 
@@ -87,7 +119,7 @@ Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all.
 → [Chapter 8 · Colours](#sanskrit8)
 → [Chapter 9 · Sentences](#sanskrit9)
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [Elementary](#menuE)
 
 ## pencil
 
@@ -96,7 +128,7 @@ Learn to write every Sanskrit letter, one stroke at a time. A green dot shows wh
 {{widget saPencil}}
 
 → [Class 1 · Letters](#menuA)
-→ [All classes](#menu)
+→ [All levels](#menu)
 
 ## friends
 
@@ -117,7 +149,9 @@ My friends are helping me read the old book. 🍽️
 
 Hello, grown-up! 👋 This is **Sanskrit**, part of **Amuse**, a small hobby project for kids.
 
-It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.
+There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and two famous old lines. They go by what a child can read, not by age.
+
+There's a simple sound guide but no audio, so please say it all aloud together.
 
 If you speak it better than we do, corrections are very welcome on GitHub.
 

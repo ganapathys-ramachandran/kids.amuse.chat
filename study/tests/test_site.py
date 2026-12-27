@@ -24,7 +24,7 @@ DOMAIN = "kids.amuse.chat"  # this part is published at https://kids.amuse.chat/
 COUNTER_HOST = "amusechat.goatcounter.com"
 # Every page and the fixed path its counter pixel reports. Add new lessons here.
 PAGES = {"index.html": "/study", "ai/index.html": "/study/ai", "coding/index.html": "/study/coding",
-         **{f"{page}/index.html": f"/study/{page}" for page in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish")}}
+         **{f"{page}/index.html": f"/study/{page}" for page in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish", "german", "mandarin")}}
 CHAT = "ai/index.html"
 CODING = "coding/index.html"
 COUNTER_URLS = {f"https://{COUNTER_HOST}/count?p={path}" for path in PAGES.values()}
@@ -127,7 +127,7 @@ class HubTests(unittest.TestCase):
         lessons = [a for a in self.page.links if "lesson" in a.get("class", "").split()]
         self.assertEqual([a["href"] for a in lessons], ["ai/", "coding/", "maths/", "science/"])
         picks = [a["href"] for a in self.page.links if "lesson-pick" in a.get("class", "").split()]
-        self.assertEqual(picks, ["tamil/", "hindi/", "sanskrit/", "spanish/"], "the languages share one card")
+        self.assertEqual(picks, ["tamil/", "hindi/", "sanskrit/", "spanish/", "german/", "mandarin/"], "the languages share one card")
         self.assertIn("Lesson 1", read(SITE / "index.html"))
         self.assertIn("Lesson 2", read(SITE / "index.html"))
 
@@ -284,7 +284,7 @@ class QuizLessonPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         data = {"maths": [], "science": ["science-things", "science-steps"]}
-        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish"):
+        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish", "german", "mandarin"):
             words = data.get(lesson, ["language-letters", "language-words"])
             order = [s.get("src") for s in parse_page(f"{lesson}/index.html").scripts]
             self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
@@ -296,9 +296,19 @@ class QuizLessonPageTests(unittest.TestCase):
         links = dict(re.findall(r'<a class="lesson" href="([a-z]+)/">\s*<span class="lesson-num">(Lesson \d+)<', read(SITE / "index.html")))
         for number, card in cards:
             links.update({page: number for page in re.findall(r'class="lesson-pick" href="([a-z]+)/"', card)})
-        self.assertEqual(len(links), 8)
+        self.assertEqual(len(links), 10)
         for lesson, number in list(links.items())[1:]:
             self.assertIn(f"<title>{number}: ", read(SITE / lesson / "index.html"), lesson)
+
+
+class CharacterTests(unittest.TestCase):
+    def test_every_character_has_a_drawn_face_and_a_name_colour(self):
+        css = read(SITE / "styles.css")
+        for lesson in sorted((SITE.parent / "content").glob("*/*/lesson.md")):
+            people = re.findall(r"^\| ([a-z]+) \| ", read(lesson).split("# Characters")[1].split("\n# ")[0], re.M)
+            for who in (w for w in people if w != "id"):
+                self.assertRegex(css, rf"\.face-{who}\b", f"{lesson.parent.name}: {who}")
+                self.assertRegex(css, rf"\.who-{who}\b", f"{lesson.parent.name}: {who}")
 
 
 class PrivacyTests(unittest.TestCase):
@@ -365,7 +375,7 @@ class PrivacyTests(unittest.TestCase):
 
     def test_js_never_sets_a_url_from_data(self):
         # The only URLs JS ever creates are constants: Ko-fi, and the Magic pencil on this same site (four fixed links).
-        self.assertIn('const PENCIL = { ' + ", ".join(f'{c}: "../../games/trace/#{c}"' for c in ("ta", "hi", "sa", "es")) + " };", self.js["quiz-games.js"])
+        self.assertIn('const PENCIL = { ' + ", ".join(f'{c}: "../../games/trace/#{c}"' for c in ("ta", "hi", "sa", "es", "de", "zh")) + " };", self.js["quiz-games.js"])
         for name, src in self.js.items():
             code = strip_js_comments(src)
             if name == COUNTER_JS:

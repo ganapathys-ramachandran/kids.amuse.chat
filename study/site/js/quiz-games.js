@@ -82,6 +82,31 @@
       ...[[h, "hundred"], [t, "ten"], [o, "one"]].filter(([n]) => n).map(([n, cls]) => group(n, cls)));
   }
 
+  // A tiled floor, w tiles across and h down.
+  function tiledFloor([w, h]) {
+    const box = svg("svg", { viewBox: `-3 -3 ${w * 40 + 6} ${h * 40 + 6}`, class: "quiz-svg", role: "img", "aria-label": `A floor ${w} tiles across and ${h} tiles down` });
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) box.append(svg("rect", { x: x * 40, y: y * 40, width: 40, height: 40, class: `floor-tile tile-${(x + y) % 2}` }));
+    box.append(svg("rect", { x: 0, y: 0, width: w * 40, height: h * 40, class: "floor-edge" }));
+    return box;
+  }
+
+  // Two pieces of a turn: the one we know (coloured, with its size) and the one we don't.
+  function turnPieces([known, all]) {
+    const box = svg("svg", { viewBox: all === 180 ? "0 0 200 112" : "0 0 200 200", class: "quiz-svg", role: "img", "aria-label": `A turn of ${all} degrees in two pieces. One piece is ${known} degrees.` });
+    const piece = (from, to, cls) => {
+      const [x1, y1] = around(100, 100, 88, from);
+      const [x2, y2] = around(100, 100, 88, to);
+      return svg("path", { d: `M100 100L${x1} ${y1}A88 88 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2}Z`, class: cls });
+    };
+    const start = all === 180 ? 270 : 0;
+    const label = (deg, text) => {
+      const [x, y] = around(100, 100, 56, start + deg);
+      return svg("text", { x, y, class: "angle-num" }, text);
+    };
+    box.append(piece(start, start + known, "angle-known"), piece(start + known, start + all, "angle-rest"), label(known / 2, `${known}°`), label((known + all) / 2, "?"));
+    return box;
+  }
+
   // Whatever there is to look at in a round.
   function picture(round) {
     if (round.tray) {
@@ -102,6 +127,8 @@
     if (round.blocks) return crates(round.blocks);
     if (round.clock) return clockFace(round.clock);
     if (round.shape) return flatShape(round.shape);
+    if (round.floor) return tiledFloor(round.floor);
+    if (round.angle) return turnPieces(round.angle);
     if (round.chart) return barChart(round.chart);
     if (round.big) return el("p", { className: `quiz-big${round.big.small ? " quiz-pile" : ""}`, role: "img", "aria-label": round.big.label, textContent: round.big.text });
     if (round.trail) return el("p", { className: "quiz-big", textContent: `${round.trail.join("  →  ")}  →  ❓` });
@@ -264,7 +291,7 @@
   }
 
   // Magic pencil, in the Games corner, teaches each letter stroke by stroke. It opens on this lesson's alphabet.
-  const PENCIL = { ta: "../../games/trace/#ta", hi: "../../games/trace/#hi", sa: "../../games/trace/#sa", es: "../../games/trace/#es" };
+  const PENCIL = { ta: "../../games/trace/#ta", hi: "../../games/trace/#hi", sa: "../../games/trace/#sa", es: "../../games/trace/#es", de: "../../games/trace/#de", zh: "../../games/trace/#zh" };
   const pencilLink = (lang) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang], textContent: "✨ Magic pencil: follow the arrows" }));
   const pencilCard = (lang) => () => el("div", { className: "widget quiz" }, el("h3", { textContent: "Magic pencil ✍️" }),
     el("p", { className: "hint", textContent: "Every letter lights up when you write it. Wobbly is fine!" }), pencilLink(lang));
@@ -286,6 +313,12 @@
     clockGame: quiz("What's the time? 🕰️", "Short hand for the hour, long hand for the minutes.", (rand) => Q.clocks(rand), "Right on time! 🎉"),
     shapeGame: quiz("Shape detective 📐", "Count the sides. Tilting doesn't change a shape!", (rand) => Q.shapes(rand), "You're in great shape! 🎉"),
     chartGame: quiz("Who came to the window? 📊", "Look at the top of each bar, then across to the number.", (rand) => Q.charts(rand), "That's proof! 🎉"),
+    percentGame: quiz("Sale day 🏷️", "10%: share by 10. 50%: halve it. 25%: halve it twice.", (rand) => Q.percents(rand), "Bargain hunter! 🎉"),
+    areaGame: quiz("The dance floor 🕺", "Tiles inside, or steps around the edge? Read carefully!", (rand) => Q.areas(rand), "Let's dance! 🎉"),
+    tempGame: quiz("Take the lift 🌡️", "Colder goes down, warmer goes up. Mind the zero!", (rand) => Q.temps(rand), "Cool work! 🎉"),
+    boxGame: quiz("What's in the box? 🎁", "Do the same thing to both sides.", (rand) => Q.boxes(rand), "Case closed, box still shut! 🎉"),
+    angleGame: quiz("The missing turn 🧭", "Corner 90°, straight line 180°, all the way round 360°.", (rand) => Q.angles(rand), "You turned out brilliant! 🎉"),
+    chanceGame: quiz("The lucky jar 🫙", "Count the ones you want, then count them all.", (rand) => Q.chances(rand), "What are the chances? You did it! 🎉"),
     magnetGame: quiz("Magnet test 🧲", "Guess first. Not every metal sticks!", things("magnet", "what will a magnet do?"), "Click! You've got it! 🎉"),
     lightGame: quiz("Light test 💡", "How much light gets through?", things("light", "how much light gets through?"), "Bright thinking! 🎉"),
     soundGame: quiz("High or low? 🎵", "Fast shaking is high. Slow shaking is low.", things("sound", "high or low?"), "What sharp ears! 🎉"),
@@ -295,13 +328,13 @@
       { first: "Which planet is nearest the Sun?", early: "Not yet! Another planet comes before that one. 🔭", next: "Yes! ✅ And the next one out?" }),
   };
   const letterGame = (lang, set, title) =>
-    quiz(title, "Look closely at the letter, then tap.", (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");
-  for (const lang of ["ta", "hi", "sa", "es"]) {
+    quiz(title, `Look closely at the ${lang === "zh" ? "picture" : "letter"}, then tap.`, (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");
+  for (const lang of ["ta", "hi", "sa", "es", "de", "zh"]) {
     games[`${lang}Pencil`] = pencilCard(lang);
     games[`${lang}Write`] = tracing(lang, "vowels");
     games[`${lang}Write2`] = tracing(lang, "consonants");
-    games[`${lang}Vowels`] = letterGame(lang, "vowels", "First letters 🔤");
-    games[`${lang}Consonants`] = letterGame(lang, "consonants", "Letter detective 🕵️");
+    games[`${lang}Vowels`] = letterGame(lang, "vowels", lang === "zh" ? "First pictures 🖼️" : "First letters 🔤");
+    games[`${lang}Consonants`] = letterGame(lang, "consonants", lang === "zh" ? "Picture detective 🕵️" : "Letter detective 🕵️");
     games[`${lang}Joins`] = quiz("Find the sound 👂", "Say the sound out loud, then find its letter.", (rand) => Q.joins(data["language-letters"], lang, rand), "You can read! 🎉");
     games[`${lang}Hello`] = wordGame(lang, "hello", "First words 👋");
     games[`${lang}Numbers`] = wordGame(lang, "numbers", "Number match 🔢");
@@ -309,13 +342,13 @@
     games[`${lang}Family`] = wordGame(lang, "family", "Who is who? 👨‍👩‍👧");
     games[`${lang}Colours`] = wordGame(lang, "colours", "Colour match 🌈");
     games[`${lang}Talk`] = wordGame(lang, "talk", "Talk time 💬");
+    // Middle and High levels
+    games[`${lang}Actions`] = wordGame(lang, "actions", "Action time 🏃");
+    games[`${lang}Questions`] = wordGame(lang, "questions", "Question detective 🕵️");
+    games[`${lang}Time`] = wordGame(lang, "time", "Time travel ⏰");
+    games[`${lang}Joining`] = wordGame(lang, "joining", "Glue words 🧩");
+    games[`${lang}Story`] = wordGame(lang, "story", "What happened? 📖");
+    games[`${lang}Poem`] = wordGame(lang, "poem", "Words from the poem 📜");
   }
-  // Tamil's Middle and High levels.
-  games.taActions = wordGame("ta", "actions", "Action time 🏃");
-  games.taQuestions = wordGame("ta", "questions", "Question detective 🕵️");
-  games.taTime = wordGame("ta", "time", "Time travel ⏰");
-  games.taJoining = wordGame("ta", "joining", "Glue words 🧩");
-  games.taStory = wordGame("ta", "story", "The clever crow 🐦");
-  games.taKural = wordGame("ta", "kural", "Big words 📜");
   root.IdlyGames = games;
 })(typeof window !== "undefined" ? window : undefined);

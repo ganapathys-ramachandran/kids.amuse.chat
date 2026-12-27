@@ -221,7 +221,7 @@
 
   // The alphabets to choose from, each a list of { letter, say } in order.
   const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-  const LANGS = [["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"]];
+  const LANGS = [["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
   function alphabets(words, letters, spell) {
     const english = (which) => words.map((r) => ({ letter: r[which], say: `${r[which]} is for ${r.word} ${r.picture}` }));
     const list = [
@@ -239,6 +239,7 @@
     return list;
   }
   function sound(r) {
+    if (r.word === r.letter) return `${r.letter} is “${r.sound}”, ${r.meaning} ${r.emoji}`; // a Chinese character is a whole word
     const says = r.sound === "silent" ? `${r.letter} is silent` : `${r.letter} says “${r.sound}”`;
     return r.word === "-" ? says : `${says}, as in ${r.word} (${r.wordsound}) ${r.emoji}, ${r.meaning}`;
   }

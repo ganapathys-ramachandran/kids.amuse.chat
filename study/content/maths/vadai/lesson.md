@@ -3,11 +3,11 @@ lesson: maths
 start: start
 narrator: vada
 count: /study/maths
-widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame
+widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame
 order: 1
 page: maths
 pageTitle: Lesson 3: Maths
-description: Maths detective stories on Amuse: times tables, fractions, big numbers, sharing, money, time, shapes and charts with Vadai. Tap-only games for kids, free, no sign-up.
+description: Maths detective stories on Amuse: times tables, fractions, big numbers, sharing, money, time, shapes and charts, then percentages, area, algebra, angles and chance, with Vadai. Tap-only games for kids, free, no sign-up.
 face: vada
 subtitle: Lesson 3 · maths with Vadai
 subtitleShort: Maths
@@ -15,7 +15,7 @@ heading: Amuse: learn Maths with Vadai
 chatWith: Vadai
 games: quiz-logic.js | quiz-games.js
 cardName: Maths
-card: Nine detective chapters with Vadai: find the missing idlis with **times tables** and **fractions**, then solve the case of the golden spoon with **money**, **time**, **shapes** and **charts**. Fresh games every time.
+card: Fifteen detective chapters with Vadai, in three levels: find the missing idlis with **times tables** and **fractions**, then solve the case of the golden spoon with **money**, **time**, **shapes** and **charts**. Older sleuths meet **percentages**, **angles** and a box called **x**. Fresh games every time.
 cardGo: Start the story →
 ---
 
@@ -32,6 +32,12 @@ Settings, characters and the scenes every chapter shares. How to write scenes: s
 | poori | Poori | the puffer-upper |
 | vada | Vadai | the number detective |
 | pongal | Pongal | quizmaster and grown-ups' friend |
+| taco | Taco | a bean taco from Mexico |
+| falafel | Falafel | a crispy ball from Egypt |
+| onigiri | Onigiri | a rice ball from Japan |
+| injera | Injera | a soft, sour pancake from Ethiopia |
+| pierog | Pieróg | a potato dumpling from Poland |
+| pizza | Margherita | a slice of pizza from Italy |
 
 # Scenes
 
@@ -44,19 +50,50 @@ Something strange is going on in **Tiffin Town**. Idlis are missing, a dosa must
 No scary sums here. Just clues, snacks and *you*.
 
 → [Start the story ▶](#maths1)
-→ [Pick a chapter](#menu)
+→ [Pick a level](#menu)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
 ## menu
 
-Pick a case to solve! 🔍 There are 9 chapters in all.
+Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 15 chapters in all.
+
+→ [🌱 Beginner](#menuE)
+→ [🌿 Intermediate](#menuM)
+→ [🌳 High](#menuH)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuE
+
+🌱 **Beginner**: tables, sharing, money, time and shapes. Chapters 1 to 9, with a missing golden spoon.
 
 → [Part 1 · Missing idlis](#menuA)
 → [Part 2 · Golden spoon](#menuB)
 → [Part 3 · Who did it?](#menuC)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [🌿 Intermediate](#menuM)
+→ [All levels](#menu)
+
+## menuM
+
+🌿 **Intermediate**: the Tiffin Town fair needs help with sales, a dance floor, and a very cold cart. 🎪
+
+→ [Chapter 10 · The big sale](#maths10)
+→ [Chapter 11 · Dance floor](#maths11)
+→ [Chapter 12 · Below zero](#maths12)
+→ [Who's at the fair? 🎪](#fair)
+→ [🌳 High](#menuH)
+→ [All levels](#menu)
+
+## menuH
+
+🌳 **High**: a box called x, a map full of turns, and a jar of luck. 🎁
+
+→ [Chapter 13 · A box called x](#maths13)
+→ [Chapter 14 · Turning map](#maths14)
+→ [Chapter 15 · The lucky jar](#maths15)
+→ [🌿 Intermediate](#menuM)
+→ [All levels](#menu)
 
 ## menuA
 
@@ -66,7 +103,7 @@ Pick a case to solve! 🔍 There are 9 chapters in all.
 → [Chapter 2 · Fair shares](#maths2)
 → [Chapter 3 · The number trail](#maths3)
 → [Part 2 · Golden spoon](#menuB)
-→ [All chapters](#menu)
+→ [Beginner](#menuE)
 
 ## menuB
 
@@ -76,7 +113,7 @@ Pick a case to solve! 🔍 There are 9 chapters in all.
 → [Chapter 5 · The last laddu](#maths5)
 → [Chapter 6 · The shiny coin](#maths6)
 → [Part 3 · Who did it?](#menuC)
-→ [All chapters](#menu)
+→ [Beginner](#menuE)
 
 ## menuC
 
@@ -86,7 +123,7 @@ Pick a case to solve! 🔍 There are 9 chapters in all.
 → [Chapter 8 · Muddy shapes](#maths8)
 → [Chapter 9 · The proof](#maths9)
 → [Part 1 · Missing idlis](#menuA)
-→ [All chapters](#menu)
+→ [Beginner](#menuE)
 
 ## friends
 
@@ -100,14 +137,38 @@ Here's my detective team! 🍽️
 
 @pongal: And I'm **Pongal**. I run the quizzes, nice and calm. 🥣
 
+→ [Who's at the fair? 🎪](#fair)
 → [Start the story ▶](#maths1)
+→ [Show me the menu](#menu)
+
+## fair
+
+Food friends came from all over the world for the Tiffin Town fair! 🎪
+
+@taco: **Taco**, from Mexico. I'm full of beans! 🌮
+
+@falafel: **Falafel**, from Egypt. Beans and herbs, rolled up. I roll everywhere. 🧆
+
+@onigiri: **Onigiri**, from Japan. A rice ball, with a pickled plum in the middle. 🍙
+
+@injera: **Injera**, from Ethiopia. Everybody eats from me together. 🫓
+
+@pierog: **Pieróg**, from Poland. Potato inside, neat fold outside. 🥟
+
+@pizza: And I'm **Margherita**, from Italy. Tomato, cheese, basil. *Ciao!* 🍕
+
+→ [Go to the fair ▶](#maths10)
 → [Show me the menu](#menu)
 
 ## grownups @pongal
 
 Hello, grown-up! 👋 This is **Maths**, part of **Amuse**, a small hobby project for kids.
 
-It covers times tables, simple fractions, patterns, place value, division with remainders, money, telling the time, shapes and bar charts. The numbers in the games change every time.
+**Beginner** covers times tables, fractions, patterns, place value, division, money, time, shapes and bar charts. **Intermediate** adds percentages, area and negative numbers. **High** adds first algebra, angles and probability.
+
+The numbers in the games change every time. From chapter 10 on, look for 🏠 **Do it together**: a small thing to try with your child, away from the screen.
+
+All our food friends are **vegetarian**, wherever they come from. Which one could you cook together?
 
 It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
 

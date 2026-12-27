@@ -146,14 +146,14 @@ Why did Vadai count for five days, and not just one?
 
 ## c9q3Yes @pongal
 
-Correct! ✅ One day could be just luck. The case of the golden spoon is closed. *The end.* 🎉
+Correct! ✅ One day could be just luck. The case of the golden spoon is closed. 🌱 That's Beginner done! *And then, one morning, the whole town was covered in signs…* 🎪
 
+→ [Chapter 10 ▶](#maths10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c9q3No @pongal
 
-Ha! But really, one day could be just luck. More data gives better proof. The case of the golden spoon is closed. *The end.* 🎉
+Ha! But really, one day could be just luck. More data gives better proof. The case of the golden spoon is closed. 🌱 That's Beginner done! *And then, one morning, the whole town was covered in signs…* 🎪
 
+→ [Chapter 10 ▶](#maths10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

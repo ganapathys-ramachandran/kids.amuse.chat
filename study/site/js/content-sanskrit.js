@@ -20,7 +20,13 @@
   "saAnimals",
   "saFamily",
   "saColours",
-  "saTalk"
+  "saTalk",
+  "saActions",
+  "saQuestions",
+  "saTime",
+  "saJoining",
+  "saStory",
+  "saPoem"
  ],
  "characters": {
   "idly": {
@@ -354,6 +360,210 @@
     "c9q3Yes",
     "c9q3No"
    ]
+  },
+  {
+   "n": 10,
+   "title": "Action words",
+   "hub": "sanskrit10",
+   "ends": [
+    "c10q3Yes",
+    "c10q3No"
+   ],
+   "solved": [
+    "c10game"
+   ],
+   "secrets": [],
+   "words": [
+    "अहं पठामि",
+    "पठसि",
+    "धावामः"
+   ],
+   "scenes": [
+    "sanskrit10",
+    "c10a",
+    "c10b",
+    "c10c",
+    "c10game",
+    "c10q1",
+    "c10q1Yes",
+    "c10q1No",
+    "c10q2",
+    "c10q2Yes",
+    "c10q2No",
+    "c10q3",
+    "c10q3Yes",
+    "c10q3No"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Question words",
+   "hub": "sanskrit11",
+   "ends": [
+    "c11q3Yes",
+    "c11q3No"
+   ],
+   "solved": [
+    "c11game"
+   ],
+   "secrets": [],
+   "words": [
+    "कः",
+    "कुत्र",
+    "कदा"
+   ],
+   "scenes": [
+    "sanskrit11",
+    "c11a",
+    "c11b",
+    "c11c",
+    "c11game",
+    "c11q1",
+    "c11q1Yes",
+    "c11q1No",
+    "c11q2",
+    "c11q2Yes",
+    "c11q2No",
+    "c11q3",
+    "c11q3Yes",
+    "c11q3No"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Yesterday and tomorrow",
+   "hub": "sanskrit12",
+   "ends": [
+    "c12q3Yes",
+    "c12q3No"
+   ],
+   "solved": [
+    "c12game"
+   ],
+   "secrets": [],
+   "words": [
+    "ह्यः",
+    "अद्य",
+    "श्वः"
+   ],
+   "scenes": [
+    "sanskrit12",
+    "c12a",
+    "c12b",
+    "c12c",
+    "c12game",
+    "c12q1",
+    "c12q1Yes",
+    "c12q1No",
+    "c12q2",
+    "c12q2Yes",
+    "c12q2No",
+    "c12q3",
+    "c12q3Yes",
+    "c12q3No"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Joining ideas",
+   "hub": "sanskrit13",
+   "ends": [
+    "c13q3Yes",
+    "c13q3No"
+   ],
+   "solved": [
+    "c13game"
+   ],
+   "secrets": [],
+   "words": [
+    "किन्तु",
+    "अतः",
+    "यतः"
+   ],
+   "scenes": [
+    "sanskrit13",
+    "c13a",
+    "c13b",
+    "c13c",
+    "c13game",
+    "c13q1",
+    "c13q1Yes",
+    "c13q1No",
+    "c13q2",
+    "c13q2Yes",
+    "c13q2No",
+    "c13q3",
+    "c13q3Yes",
+    "c13q3No"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Read a story",
+   "hub": "sanskrit14",
+   "ends": [
+    "c14q3Yes",
+    "c14q3No"
+   ],
+   "solved": [
+    "c14game"
+   ],
+   "secrets": [],
+   "words": [
+    "सिंहः निद्राति",
+    "मूषकः",
+    "जाले"
+   ],
+   "scenes": [
+    "sanskrit14",
+    "c14a",
+    "c14b",
+    "c14c",
+    "c14game",
+    "c14q1",
+    "c14q1Yes",
+    "c14q1No",
+    "c14q2",
+    "c14q2Yes",
+    "c14q2No",
+    "c14q3",
+    "c14q3Yes",
+    "c14q3No"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Wise old lines",
+   "hub": "sanskrit15",
+   "ends": [
+    "c15q3Yes",
+    "c15q3No"
+   ],
+   "solved": [
+    "c15game"
+   ],
+   "secrets": [],
+   "words": [
+    "सत्यमेव जयते",
+    "वसुधैव कुटुम्बकम्",
+    "श्लोकः"
+   ],
+   "scenes": [
+    "sanskrit15",
+    "c15a",
+    "c15b",
+    "c15c",
+    "c15game",
+    "c15q1",
+    "c15q1Yes",
+    "c15q1No",
+    "c15q2",
+    "c15q2Yes",
+    "c15q2No",
+    "c15q3",
+    "c15q3Yes",
+    "c15q3No"
+   ]
   }
  ],
  "scenes": {
@@ -369,7 +579,7 @@
      "to": "sanskrit1"
     },
     {
-     "label": "Pick a chapter",
+     "label": "Pick a level",
      "to": "menu"
     },
     {
@@ -388,7 +598,38 @@
   },
   "menu": {
    "say": [
-    "Pick a class! 🎒 Start at Class 1 if you're new. There are 9 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "🌱 Elementary",
+     "to": "menuE"
+    },
+    {
+     "label": "🌿 Middle",
+     "to": "menuM"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuE": {
+   "say": [
+    "🌱 **Elementary**: letters, first words and little sentences. Chapters 1 to 9."
    ],
    "replies": [
     {
@@ -404,12 +645,66 @@
      "to": "menuC"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "🌿 Middle",
+     "to": "menuM"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuM": {
+   "say": [
+    "🌿 **Middle**: do things, ask things, and travel in time. For when you can read the letters."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 · Action words",
+     "to": "sanskrit10"
+    },
+    {
+     "label": "Chapter 11 · Questions",
+     "to": "sanskrit11"
+    },
+    {
+     "label": "Chapter 12 · Time travel",
+     "to": "sanskrit12"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuH": {
+   "say": [
+    "🌳 **High**: join ideas, read a story, and meet some wise old lines."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 · Joining ideas",
+     "to": "sanskrit13"
+    },
+    {
+     "label": "Chapter 14 · Read a story",
+     "to": "sanskrit14"
+    },
+    {
+     "label": "Chapter 15 · Wise old lines",
+     "to": "sanskrit15"
+    },
+    {
+     "label": "🌿 Middle",
+     "to": "menuM"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
     }
    ]
   },
@@ -431,12 +726,16 @@
      "to": "sanskrit3"
     },
     {
+     "label": "✨ Magic pencil",
+     "to": "pencil"
+    },
+    {
      "label": "Class 2 · Words",
      "to": "menuB"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -462,8 +761,8 @@
      "to": "menuC"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -489,8 +788,8 @@
      "to": "menuA"
     },
     {
-     "label": "All classes",
-     "to": "menu"
+     "label": "Elementary",
+     "to": "menuE"
     }
    ]
   },
@@ -507,7 +806,7 @@
      "to": "menuA"
     },
     {
-     "label": "All classes",
+     "label": "All levels",
      "to": "menu"
     }
    ]
@@ -547,7 +846,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Sanskrit**, part of **Amuse**, a small hobby project for kids.",
-    "It's a beginners' course: the letters, how they join, everyday words, and a few sentences, with a simple sound guide. There is no audio, so please say it all aloud together.",
+    "There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and two famous old lines. They go by what a child can read, not by age.",
+    "There's a simple sound guide but no audio, so please say it all aloud together.",
     "If you speak it better than we do, corrections are very welcome on GitHub.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
@@ -2837,7 +3137,1477 @@
   "c9q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Water, mangoes, one more story… 🎓 The old book is full of *your* words now. Say one Sanskrit sentence to somebody today."
+    "Correct! ✅ Water, mangoes, one more story… 🌱 Elementary school done! The old book is full of *your* words now. Say one to somebody today. *But what was that, behind the last page?*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "sanskrit10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It means *I want*, as in अहं जलम् इच्छामि: I want water. 🌱 Elementary school done! The old book is full of *your* words now. Say one to somebody today. *But what was that, behind the last page?*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "sanskrit10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit10": {
+   "say": [
+    "📖 **Chapter 10: Action words**",
+    "*Behind the last page there was a pocket. In the pocket there was another, thinner book. It would not sit still.*",
+    "This one is all about doing things! 🏃"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c10a"
+    },
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10a": {
+   "say": [
+    "**अहम्** (*aham*) means **I**. Now act these out:",
+    {
+     "list": [
+      "**अहं पठामि** (*aham pathaami*) · I read 📖",
+      "**अहं लिखामि** (*aham likhaami*) · I write ✍️",
+      "**अहं खादामि** (*aham khaadaami*) · I eat 🍽️"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c10b"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10b": {
+   "say": [
+    "Three more. The book is wriggling:",
+    {
+     "list": [
+      "**अहं पिबामि** (*aham pibaami*) · I drink 🥛",
+      "**अहं धावामि** (*aham dhaavaami*) · I run 🏃",
+      "**अहं गायामि** (*aham gaayaami*) · I sing 🎤"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c10c"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10c": {
+   "say": [
+    "Look at the endings. **-आमि** (*-aami*) says **I** do it. **पठसि** (*pathasi*): **you** read. **पठति** (*pathati*): **he** or **she** reads. And **धावामः** (*dhaavaamah*): **we** run!",
+    "The ending says who, so you can even leave out अहम्. Just पठामि is a whole sentence! ✨"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10game": {
+   "say": [
+    "Read the sentence. What's happening? 🏃",
+    {
+     "widget": "saActions"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 How do you say *I write*?"
+   ],
+   "replies": [
+    {
+     "label": "लिखामि",
+     "to": "c10q1Yes"
+    },
+    {
+     "label": "गायामि",
+     "to": "c10q1No"
+    }
+   ]
+  },
+  "c10q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And you left out अहम्. Clever!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That means *I sing*. *I write* is लिखामि."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10q2": {
+   "who": "pongal",
+   "say": [
+    "What does the ending -आमि tell you?"
+   ],
+   "replies": [
+    {
+     "label": "It's raining",
+     "to": "c10q2No"
+    },
+    {
+     "label": "I do it",
+     "to": "c10q2Yes"
+    }
+   ]
+  },
+  "c10q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ I, me, myself!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! No rain here. -आमि says *I* do it."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10q3": {
+   "who": "pongal",
+   "say": [
+    "Which one means *we run*?"
+   ],
+   "replies": [
+    {
+     "label": "धावामः",
+     "to": "c10q3Yes"
+    },
+    {
+     "label": "धावामि",
+     "to": "c10q3No"
+    }
+   ]
+  },
+  "c10q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ All of us together! *The thin book jumped off the table and ran. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "sanskrit11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's just *I run*. For *we*, say धावामः. *The thin book jumped off the table and ran. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "sanskrit11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit11": {
+   "say": [
+    "📖 **Chapter 11: Question words**",
+    "*Idly looked under the table. Dosai looked behind the pickle jar. No book.*",
+    "Better ask some questions! 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c11a"
+    },
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11a": {
+   "say": [
+    "Three words to start any case:",
+    {
+     "list": [
+      "**कः** (*kah*) · who 🧑",
+      "**कुत्र** (*kutra*) · where 📍",
+      "**कदा** (*kadaa*) · when ⏰"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c11b"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11b": {
+   "say": [
+    "And three more for the notebook:",
+    {
+     "list": [
+      "**किमर्थम्** (*kimartham*) · why 🤔",
+      "**कति** (*kati*) · how many 🔢",
+      "**कतमः** (*katamah*) · which one 👉"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c11c"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11c": {
+   "say": [
+    "Do you see it? They **all** begin with **क**! Hindi question words do that too. The two languages are family.",
+    "To ask *yes or no*, put **किम्** (*kim*) in front. एषः बिडालः, this is a cat. **किम् एषः बिडालः?** Is this a cat? 🐱"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11game": {
+   "say": [
+    "Read the question word. What is it asking? 🔎",
+    {
+     "widget": "saQuestions"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 The book ran away. How do you ask *where*?"
+   ],
+   "replies": [
+    {
+     "label": "कदा",
+     "to": "c11q1No"
+    },
+    {
+     "label": "कुत्र",
+     "to": "c11q1Yes"
+    }
+   ]
+  },
+  "c11q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Where, oh where?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! कदा asks *when*. *Where* is कुत्र."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11q2": {
+   "who": "pongal",
+   "say": [
+    "What does कति ask?"
+   ],
+   "replies": [
+    {
+     "label": "How many",
+     "to": "c11q2Yes"
+    },
+    {
+     "label": "Who",
+     "to": "c11q2No"
+    }
+   ]
+  },
+  "c11q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ For counting things. Or idlis."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *Who* is कः. कति asks *how many*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11q3": {
+   "who": "pongal",
+   "say": [
+    "How do you ask *is this a cat?*"
+   ],
+   "replies": [
+    {
+     "label": "एषः बिडालः",
+     "to": "c11q3No"
+    },
+    {
+     "label": "किम् एषः बिडालः?",
+     "to": "c11q3Yes"
+    }
+   ]
+  },
+  "c11q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ One little किम् and it's a question. *They found it inside the clock. It was reading the time. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "sanskrit12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That says *this is a cat*. Put किम् in front to ask. *They found it inside the clock. It was reading the time. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "sanskrit12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit12": {
+   "say": [
+    "📖 **Chapter 12: Yesterday and tomorrow**",
+    "*The book had spent all night in the clock. Now its words kept slipping into yesterday.*",
+    "Let's sort them out. ⏰"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c12a"
+    },
+    {
+     "label": "Chapter 12 quiz",
+     "to": "c12q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12a": {
+   "say": [
+    "**ह्यः** is yesterday, **अद्य** is today, **श्वः** is tomorrow. Watch the action word change!",
+    {
+     "list": [
+      "**ह्यः अहम् अक्रीडम्** (*hyah aham akreedam*) · yesterday I played ⏪",
+      "**अद्य अहं क्रीडामि** (*adya aham kreedaami*) · today I am playing ⚽",
+      "**श्वः अहं क्रीडिष्यामि** (*shvah aham kreedishyaami*) · tomorrow I will play ⏩"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c12b"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12b": {
+   "say": [
+    "The same trick with reading:",
+    {
+     "list": [
+      "**ह्यः अहम् अपठम्** (*hyah aham apatham*) · yesterday I read 📕",
+      "**अद्य अहं पठामि** (*adya aham pathaami*) · today I am reading 📖",
+      "**श्वः अहं पठिष्यामि** (*shvah aham pathishyaami*) · tomorrow I will read 🔖"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c12c"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12c": {
+   "say": [
+    "Two secret signs! An **अ** at the **front** says it's over: **अपठम्**, I read, yesterday.",
+    "An **इष्य** (*ishya*) in the **middle** says it's still to come: **पठिष्यामि**, I will read. Neither? Then it's happening now. 🔮"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12game": {
+   "say": [
+    "Read the sentence. Past, now or later? ⏳",
+    {
+     "widget": "saTime"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which word means *tomorrow*?"
+   ],
+   "replies": [
+    {
+     "label": "श्वः",
+     "to": "c12q1Yes"
+    },
+    {
+     "label": "ह्यः",
+     "to": "c12q1No"
+    }
+   ]
+  },
+  "c12q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ See you श्वः!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! ह्यः was yesterday. Tomorrow is श्वः."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12q2": {
+   "who": "pongal",
+   "say": [
+    "What does the अ at the front of अपठम् say?"
+   ],
+   "replies": [
+    {
+     "label": "It's a question",
+     "to": "c12q2No"
+    },
+    {
+     "label": "It's already over",
+     "to": "c12q2Yes"
+    }
+   ]
+  },
+  "c12q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Done and dusted."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! No question there. It says the reading is over."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12q3": {
+   "who": "pongal",
+   "say": [
+    "How do you say *I will play*?"
+   ],
+   "replies": [
+    {
+     "label": "क्रीडिष्यामि",
+     "to": "c12q3Yes"
+    },
+    {
+     "label": "क्रीडामि",
+     "to": "c12q3No"
+    }
+   ]
+  },
+  "c12q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The इष्य says later. 🎒 That's Middle school done! *The thin book yawned, and out fell a much thicker one. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "sanskrit13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's happening now. Later is क्रीडिष्यामि. 🎒 That's Middle school done! *The thin book yawned, and out fell a much thicker one. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "sanskrit13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit13": {
+   "say": [
+    "📖 **Chapter 13: Joining ideas**",
+    "*High school! The thick book spoke in long, long lines. Idly had to breathe in the middle.*",
+    "Long lines are only short ones, joined. 💭"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c13a"
+    },
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13a": {
+   "say": [
+    "Glue words, part one:",
+    {
+     "list": [
+      "**किन्तु** (*kintu*) · but ↩️",
+      "**अतः** (*atah*) · so ➡️",
+      "**यतः** (*yatah*) · because 💡"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c13b"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13b": {
+   "say": [
+    "Glue words, part two:",
+    {
+     "list": [
+      "**ततः** (*tatah*) · after that ⏭️",
+      "**अथवा** (*athavaa*) · or 🔀",
+      "**कदाचित्** (*kadaachit*) · maybe 🤷"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c13c"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13c": {
+   "say": [
+    "Now stick two ideas together:",
+    {
+     "list": [
+      "मम बुभुक्षा अस्ति, **अतः** खादामि. I'm hungry, **so** I'm eating.",
+      "वर्षा भवति, **किन्तु** क्रीडामि. It's raining, **but** I'm playing."
+     ]
+    },
+    "Even words join up! सूर्य (sun) + उदय (rising) = **सूर्योदय** (*sooryodaya*), sunrise. That's called **सन्धि** (*sandhi*). 🌅"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13game": {
+   "say": [
+    "Read the glue word. How does it join two ideas? 🧩",
+    {
+     "widget": "saJoining"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 *It's raining, ___ I'm playing.* Which word fits?"
+   ],
+   "replies": [
+    {
+     "label": "यतः",
+     "to": "c13q1No"
+    },
+    {
+     "label": "किन्तु",
+     "to": "c13q1Yes"
+    }
+   ]
+  },
+  "c13q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ But! A little rain never stopped anyone."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's *because*. Here we want *but*: किन्तु."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13q2": {
+   "who": "pongal",
+   "say": [
+    "What does अथवा mean?"
+   ],
+   "replies": [
+    {
+     "label": "Or",
+     "to": "c13q2Yes"
+    },
+    {
+     "label": "So",
+     "to": "c13q2No"
+    }
+   ]
+  },
+  "c13q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ This one, or that one?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! *So* is अतः. अथवा means *or*."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13q3": {
+   "who": "pongal",
+   "say": [
+    "What do सूर्य and उदय make together?"
+   ],
+   "replies": [
+    {
+     "label": "A sandwich",
+     "to": "c13q3No"
+    },
+    {
+     "label": "सूर्योदय, sunrise",
+     "to": "c13q3Yes"
+    }
+   ]
+  },
+  "c13q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Two words holding hands. 🌅 *From deep inside the thick book came a sound. It was a snore. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "sanskrit14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Tasty, but no! They join into सूर्योदय, sunrise. *From deep inside the thick book came a sound. It was a snore. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "sanskrit14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit14": {
+   "say": [
+    "📖 **Chapter 14: Read a story**",
+    "*Idly turned the page very, very softly. There lay a lion, fast asleep.*",
+    "Today you read a whole story in Sanskrit! 📖"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c14a"
+    },
+    {
+     "label": "Chapter 14 quiz",
+     "to": "c14q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14a": {
+   "say": [
+    "Read slowly. Then read it again, faster. Shh!",
+    {
+     "list": [
+      "**सिंहः निद्राति** (*simhah nidraati*) · the lion is sleeping 😴",
+      "**मूषकः तत्र धावति** (*mooshakah tatra dhaavati*) · a mouse runs there 🐭",
+      "**सिंहः मूषकं गृह्णाति** (*simhah mooshakam grihnaati*) · the lion catches the mouse 🐾"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Keep reading ▶",
+     "to": "c14b"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14b": {
+   "say": [
+    "What happens to the lion next?",
+    {
+     "list": [
+      "**सिंहः मूषकं मुञ्चति** (*simhah mooshakam munchati*) · the lion lets the mouse go 🕊️",
+      "**सिंहः जाले पतति** (*simhah jaale patati*) · the lion falls into a net 🕸️",
+      "**मूषकः जालं कृन्तति** (*mooshakah jaalam krintati*) · the mouse cuts the net ✂️"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c14c"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14c": {
+   "say": [
+    "You just read a whole story! 🎉 Even a small friend can be a big help.",
+    "The endings show who does what. **मूषकः** (*mooshakah*) is a mouse **doing** something. **मूषकम्** (*mooshakam*) is a mouse having something done to it! And **जाले** (*jaale*) means *in the net*."
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14game": {
+   "say": [
+    "Read each line of the story. What happened? 🦁",
+    {
+     "widget": "saStory"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What did the lion do with the mouse?"
+   ],
+   "replies": [
+    {
+     "label": "Let it go",
+     "to": "c14q1Yes"
+    },
+    {
+     "label": "Took it to school",
+     "to": "c14q1No"
+    }
+   ]
+  },
+  "c14q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And he was glad of it later!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! No school run for this lion. He let it go: मुञ्चति."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14q2": {
+   "who": "pongal",
+   "say": [
+    "Who cut the net?"
+   ],
+   "replies": [
+    {
+     "label": "The moon",
+     "to": "c14q2No"
+    },
+    {
+     "label": "The mouse",
+     "to": "c14q2Yes"
+    }
+   ]
+  },
+  "c14q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Tiny teeth, big rescue."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It was the mouse: मूषकः जालं कृन्तति."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14q3": {
+   "who": "pongal",
+   "say": [
+    "What does जाले mean?"
+   ],
+   "replies": [
+    {
+     "label": "In the net",
+     "to": "c14q3Yes"
+    },
+    {
+     "label": "Under the bed",
+     "to": "c14q3No"
+    }
+   ]
+  },
+  "c14q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ One small ending says *in*. *The lion shook the last bit of net from his mane, and pointed a paw at the final page. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "sanskrit15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It means *in the net*. The ending does the work. *The lion shook the last bit of net from his mane, and pointed a paw at the final page. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "sanskrit15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit15": {
+   "say": [
+    "📖 **Chapter 15: Wise old lines**",
+    "*The final page was painted in gold. Even Poori was quiet.*",
+    "It held a few lines that people have remembered for hundreds and hundreds of years. ✨"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c15a"
+    },
+    {
+     "label": "Chapter 15 quiz",
+     "to": "c15q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15a": {
+   "say": [
+    "Three big words first:",
+    {
+     "list": [
+      "**विद्या** (*vidyaa*) · learning 🎓",
+      "**सत्यम्** (*satyam*) · truth ✅",
+      "**सुखम्** (*sukham*) · happiness 😊"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c15b"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15b": {
+   "say": [
+    "And three more:",
+    {
+     "list": [
+      "**मैत्री** (*maitree*) · friendship 🤝",
+      "**वसुधा** (*vasudhaa*) · the Earth 🌍",
+      "**कुटुम्बकम्** (*kutumbakam*) · family 👨‍👩‍👧"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c15c"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15c": {
+   "say": [
+    "Two famous lines you can read now:",
+    {
+     "list": [
+      "**सत्यमेव जयते** (*satyameva jayate*) · truth always wins. It's on India's national emblem!",
+      "**वसुधैव कुटुम्बकम्** (*vasudhaiva kutumbakam*) · the whole Earth is one family. 🌍"
+     ]
+    },
+    "Many old verses are a **श्लोकः** (*shlokah*): four parts, with eight sounds in each. Count them on your fingers when you hear one!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15game": {
+   "say": [
+    "Read the big word. What does it mean? ✨",
+    {
+     "widget": "saPoem"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does वसुधैव कुटुम्बकम् say about the Earth?"
+   ],
+   "replies": [
+    {
+     "label": "It's one pancake",
+     "to": "c15q1No"
+    },
+    {
+     "label": "It's one family",
+     "to": "c15q1Yes"
+    }
+   ]
+  },
+  "c15q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ That's all of us. You too!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Poori wishes! It says the whole Earth is one family."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15q2": {
+   "who": "pongal",
+   "say": [
+    "What does सत्यम् mean?"
+   ],
+   "replies": [
+    {
+     "label": "Truth",
+     "to": "c15q2Yes"
+    },
+    {
+     "label": "Lunch",
+     "to": "c15q2No"
+    }
+   ]
+  },
+  "c15q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And it always wins."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Lunch wins often, but सत्यम् is truth."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15q3": {
+   "who": "pongal",
+   "say": [
+    "How many parts does a श्लोकः have?"
+   ],
+   "replies": [
+    {
+     "label": "Forty",
+     "to": "c15q3No"
+    },
+    {
+     "label": "Four",
+     "to": "c15q3Yes"
+    }
+   ]
+  },
+  "c15q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Four parts, eight sounds in each. 🎓 You finished Idly's whole school! *The gold page shone, and the book closed by itself.* Tell somebody your favourite line today."
    ],
    "replies": [
     {
@@ -2850,10 +4620,10 @@
     }
    ]
   },
-  "c9q3No": {
+  "c15q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! It means *I want*, as in अहं जलम् इच्छामि: I want water. 🎓 The old book is full of *your* words now. Say one Sanskrit sentence to somebody today."
+    "Not quite! Not so long! Four parts, eight sounds in each. 🎓 You finished Idly's whole school! *The gold page shone, and the book closed by itself.* Tell somebody your favourite line today."
    ],
    "replies": [
     {

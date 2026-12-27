@@ -9,13 +9,14 @@ A stroke is a row of points `x,y` joined by straight lines. `~x,y` joins with a 
 `@cx,cy,rx,ry,from,to` is part of an oval, in degrees, where 0 is the right, 90 the bottom, 180 the left and -90 the top
 (so counting down goes anticlockwise). One point alone is a dot.
 
-English and Spanish: capitals run from 0 (top) to 100 (the line); small letters start at 45 and tails reach 140.
+English, Spanish and German: capitals run from 0 (top) to 100 (the line); small letters start at 45 and tails reach 140.
 Tamil, Hindi and Sanskrit letters also stand between 0 and 100. We drew every line ourselves; the **order** follows:
 
 - Tamil: Sankaran Radhakrishnan, *Tamil Script Learners Manual*, University of Texas at Austin,
   "Step-by-step Guide to Letters" (https://sites.la.utexas.edu/tamilscript/handwriting).
 - Hindi and Sanskrit: *A Practical Guide to Hindi Script*, Indiana University
   (https://iu.pressbooks.pub/hindiscript/), and the Wikimedia Commons stroke animations it links to. The line on top comes last.
+- Chinese characters (simplified): the order taught in mainland schools (top before bottom, left before right, outside before inside, close the box last).
 
 | letter | strokes |
 |---|---|
@@ -156,3 +157,31 @@ Tamil, Hindi and Sanskrit letters also stand between 0 and 100. We drew every li
 | ष | 23,0 23,46 ~28,60 ~42,65 ~58,58 71,42 ; 71,0 71,100 ; 24,6 64,50 ; 0,0 96,0 |
 | स | 46,0 46,34 ~40,50 ~28,52 14,46 50,98 ; 44,46 ~64,53 ~88,48 ; 88,0 88,100 ; 0,0 112,0 |
 | ह | 65,0 65,31 36,31 ~23,38 ~25,52 ~34,60 ~50,58 ~66,64 ~69,76 ~60,86 ; 34,60 ~23,76 ~28,96 ~44,106 ~66,108 ; 0,0 86,0 |
+| ä | @27,72,27,28,-45,-360 54,45 54,100 ; 16,22 ; 38,22 |
+| ö | @27,72,27,28,-90,-450 ; 16,22 ; 38,22 |
+| ü | 0,45 0,76 @24,76,24,24,180,0 48,45 48,100 ; 13,22 ; 35,22 |
+| ß | 0,100 0,24 @19,24,19,22,180,360 ~34,40 ~24,50 ~40,64 ~45,82 ~33,99 ~16,98 |
+| 人 | 50,5 ~46,42 ~8,95 ; 49,34 ~64,68 ~95,95 |
+| 口 | 20,22 22,85 ; 20,22 82,22 80,85 ; 22,82 80,82 |
+| 日 | 25,8 25,95 ; 25,8 75,8 75,95 ; 25,50 75,50 ; 25,92 75,92 |
+| 月 | 30,8 30,55 ~26,80 ~12,97 ; 30,8 76,8 76,94 64,88 ; 30,36 76,36 ; 30,62 76,62 |
+| 山 | 50,8 50,88 ; 14,38 14,88 86,88 ; 86,38 86,92 |
+| 水 | 50,5 50,94 38,86 ; 12,34 40,34 ~30,62 ~8,84 ; 82,22 ~70,36 ~54,46 ; 54,46 ~70,70 ~94,88 |
+| 火 | 22,30 32,50 ; 80,26 70,46 ; 50,5 50,35 ~42,68 ~10,95 ; 50,45 ~65,75 ~92,95 |
+| 木 | 8,30 92,30 ; 50,4 50,97 ; 50,32 ~32,60 ~8,78 ; 50,32 ~68,60 ~92,78 |
+| 大 | 8,36 92,36 ; 50,5 50,36 ~42,68 ~8,95 ; 50,38 ~66,72 ~94,95 |
+| 小 | 50,5 50,93 38,85 ; 24,40 ~18,56 ~6,72 ; 74,40 ~84,54 ~94,72 |
+| 上 | 48,6 48,92 ; 48,42 80,42 ; 6,92 94,92 |
+| 下 | 6,10 94,10 ; 48,10 48,96 ; 52,34 78,54 |
+| 天 | 18,14 82,14 ; 8,46 92,46 ; 50,14 50,46 ~42,74 ~8,96 ; 50,48 ~66,78 ~94,96 |
+| 土 | 18,38 82,38 ; 50,8 50,90 ; 6,90 94,90 |
+| 田 | 16,14 16,90 ; 16,14 84,14 84,90 ; 16,51 84,51 ; 50,14 50,88 ; 16,88 84,88 |
+| 手 | 74,6 ~50,13 ~22,16 ; 18,34 82,34 ; 6,56 94,56 ; 50,13 ~55,50 ~52,93 40,86 |
+| 目 | 26,6 26,95 ; 26,6 74,6 74,95 ; 26,35 74,35 ; 26,63 74,63 ; 26,92 74,92 |
+| 女 | 44,5 ~34,32 ~20,56 82,94 ; 70,33 ~56,68 ~14,95 ; 6,33 94,33 |
+| 子 | 20,12 78,12 ~66,26 ~50,38 ; 50,38 ~56,64 ~52,93 38,86 ; 6,54 94,54 |
+| 门 | 20,5 30,17 ; 14,26 14,95 ; 40,14 86,14 86,93 74,87 |
+| 马 | 22,12 68,12 64,50 ; 30,26 26,50 84,50 ~82,76 ~74,94 62,86 ; 8,72 66,72 |
+| 鱼 | 38,4 ~28,20 ~12,34 ; 34,14 64,14 ~58,24 ~50,32 ; 22,32 22,78 ; 22,32 78,32 78,78 ; 22,55 78,55 ; 50,32 50,76 ; 22,76 78,76 ; 6,95 94,95 |
+| 雨 | 8,10 92,10 ; 14,32 14,95 ; 14,32 86,32 86,94 75,88 ; 50,10 50,94 ; 28,46 36,56 ; 28,68 36,78 ; 62,46 70,56 ; 62,68 70,78 |
+| 牛 | 28,8 ~22,26 ~10,42 ; 22,28 82,28 ; 6,58 94,58 ; 50,4 50,97 |

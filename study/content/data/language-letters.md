@@ -5,8 +5,10 @@ name: language-letters
 # Letters for the language lessons
 
 Used by the letter games and the tracing card in the Tamil (`ta`), Hindi (`hi`),
-Sanskrit (`sa`) and Spanish (`es`) lessons. Sets:
-`vowels`, `consonants` and `joins` (a consonant with each vowel sign; in Spanish, letter teams). Each word has the letter in it; `-` means no
+Sanskrit (`sa`), Spanish (`es`), German (`de`) and Mandarin (`zh`) lessons. Sets:
+`vowels`, `consonants` and `joins` (a consonant with each vowel sign; in Spanish and German, letter teams; in Mandarin,
+two pictures in one character). Mandarin has characters, not letters: `vowels` are the first eight, `consonants` the next sixteen, sounds are
+pinyin, and the word is the character itself). Each word has the letter in it; `-` means no
 easy word. `sound` is a simple guide for English readers, so two letters can share one (ट and त are both "ta").
 A fluent reader is welcome to check and fix.
 
@@ -200,3 +202,81 @@ A fluent reader is welcome to check and fix.
 | es | joins | ña | nyah | - | - | - | - |
 | es | joins | lla | yah | - | - | - | - |
 | es | joins | cha | chah | - | - | - | - |
+| de | vowels | a | ah | Ball | bal | ⚽ | ball |
+| de | vowels | e | eh | Bett | bet | 🛏️ | bed |
+| de | vowels | i | ee | Tiger | teeger | 🐯 | tiger |
+| de | vowels | o | oh | Brot | broht | 🍞 | bread |
+| de | vowels | u | oo | Blume | bloomeh | 🌸 | flower |
+| de | vowels | ä | air | Bär | bair | 🐻 | bear |
+| de | vowels | ö | ur | Löwe | lurveh | 🦁 | lion |
+| de | vowels | ü | ew | Tür | tewr | 🚪 | door |
+| de | consonants | b | b | Gabel | gahbel | 🍴 | fork |
+| de | consonants | c | k | Comic | komik | 📚 | comic |
+| de | consonants | d | d | Nudel | noodel | 🍝 | noodle |
+| de | consonants | f | f | Schaf | shahf | 🐑 | sheep |
+| de | consonants | g | g | Auge | owgeh | 👁️ | eye |
+| de | consonants | h | h | Uhu | oohoo | 🦉 | owl |
+| de | consonants | j | y | Kajak | kahyak | 🛶 | kayak |
+| de | consonants | k | k | Wolke | volkeh | ☁️ | cloud |
+| de | consonants | l | l | Vogel | fohgel | 🐦 | bird |
+| de | consonants | m | m | Baum | bowm | 🌳 | tree |
+| de | consonants | n | n | Sonne | zonneh | ☀️ | sun |
+| de | consonants | p | p | Lampe | lampeh | 💡 | lamp |
+| de | consonants | q | kv | Aquarium | akvahrium | 🐠 | fish tank |
+| de | consonants | r | r | Birne | birneh | 🍐 | pear |
+| de | consonants | s | z | Nase | nahzeh | 👃 | nose |
+| de | consonants | ß | s | Fuß | foos | 🦶 | foot |
+| de | consonants | t | t | Torte | torteh | 🎂 | cake |
+| de | consonants | v | f | vier | feer | 4️⃣ | four |
+| de | consonants | w | v | Schwein | shvine | 🐷 | pig |
+| de | consonants | x | ks | Taxi | taksee | 🚕 | taxi |
+| de | consonants | y | ee | Pony | ponee | 🐴 | pony |
+| de | consonants | z | ts | Pilz | pilts | 🍄 | mushroom |
+| de | joins | ei | eye | - | - | - | - |
+| de | joins | ie | ee | - | - | - | - |
+| de | joins | au | ow | - | - | - | - |
+| de | joins | eu | oy | - | - | - | - |
+| de | joins | sch | sh | - | - | - | - |
+| de | joins | ch | kh | - | - | - | - |
+| de | joins | st | sht | - | - | - | - |
+| de | joins | sp | shp | - | - | - | - |
+| de | joins | qu | kv | - | - | - | - |
+| de | joins | tz | ts | - | - | - | - |
+| de | joins | zw | tsv | - | - | - | - |
+| de | joins | tsch | ch | - | - | - | - |
+| zh | vowels | 人 | rén | 人 | rén | 🧑 | person |
+| zh | vowels | 口 | kǒu | 口 | kǒu | 👄 | mouth |
+| zh | vowels | 日 | rì | 日 | rì | ☀️ | sun |
+| zh | vowels | 月 | yuè | 月 | yuè | 🌙 | moon |
+| zh | vowels | 山 | shān | 山 | shān | ⛰️ | mountain |
+| zh | vowels | 水 | shuǐ | 水 | shuǐ | 💧 | water |
+| zh | vowels | 火 | huǒ | 火 | huǒ | 🔥 | fire |
+| zh | vowels | 木 | mù | 木 | mù | 🌳 | tree |
+| zh | consonants | 大 | dà | 大 | dà | 🐘 | big |
+| zh | consonants | 小 | xiǎo | 小 | xiǎo | 🐜 | small |
+| zh | consonants | 上 | shàng | 上 | shàng | ⬆️ | up |
+| zh | consonants | 下 | xià | 下 | xià | ⬇️ | down |
+| zh | consonants | 天 | tiān | 天 | tiān | 🌌 | sky |
+| zh | consonants | 土 | tǔ | 土 | tǔ | 🪴 | soil |
+| zh | consonants | 田 | tián | 田 | tián | 🌾 | field |
+| zh | consonants | 手 | shǒu | 手 | shǒu | ✋ | hand |
+| zh | consonants | 目 | mù | 目 | mù | 👁️ | eye |
+| zh | consonants | 女 | nǚ | 女 | nǚ | 👩 | woman |
+| zh | consonants | 子 | zǐ | 子 | zǐ | 👶 | child |
+| zh | consonants | 门 | mén | 门 | mén | 🚪 | door |
+| zh | consonants | 马 | mǎ | 马 | mǎ | 🐴 | horse |
+| zh | consonants | 鱼 | yú | 鱼 | yú | 🐟 | fish |
+| zh | consonants | 雨 | yǔ | 雨 | yǔ | 🌧️ | rain |
+| zh | consonants | 牛 | niú | 牛 | niú | 🐄 | cow |
+| zh | joins | 林 | lín | - | - | - | - |
+| zh | joins | 森 | sēn | - | - | - | - |
+| zh | joins | 从 | cóng | - | - | - | - |
+| zh | joins | 众 | zhòng | - | - | - | - |
+| zh | joins | 炎 | yán | - | - | - | - |
+| zh | joins | 明 | míng | - | - | - | - |
+| zh | joins | 好 | hǎo | - | - | - | - |
+| zh | joins | 休 | xiū | - | - | - | - |
+| zh | joins | 看 | kàn | - | - | - | - |
+| zh | joins | 尖 | jiān | - | - | - | - |
+| zh | joins | 妈 | mā | - | - | - | - |
+| zh | joins | 问 | wèn | - | - | - | - |

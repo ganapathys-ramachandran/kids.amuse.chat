@@ -141,6 +141,8 @@ a.corner:hover { border-color: var(--accent); }
 a.potd-card:hover { border-color: var(--accent); }
 .potd-emoji { font-size: 2.2rem; line-height: 1; }
 .potd-name { font-size: 1.35rem; font-weight: 800; }
+.potd-by, .said-by { font-weight: 700; color: var(--accent); }
+.said-by { margin: -0.3rem 0 0.8rem; }
 .potd-desc { color: var(--muted); }
 .potd-go { font-weight: 700; color: var(--accent); }
 

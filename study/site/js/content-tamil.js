@@ -26,7 +26,7 @@
   "taTime",
   "taJoining",
   "taStory",
-  "taKural"
+  "taPoem"
  ],
  "characters": {
   "idly": {
@@ -4444,7 +4444,7 @@
    "say": [
     "Read the big word. What does it mean? 📜",
     {
-     "widget": "taKural"
+     "widget": "taPoem"
     }
    ],
    "replies": [

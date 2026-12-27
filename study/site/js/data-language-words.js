@@ -565,7 +565,7 @@
  },
  {
   "lang": "ta",
-  "set": "kural",
+  "set": "poem",
   "word": "எழுத்து",
   "sound": "ezhuththu",
   "emoji": "🔤",
@@ -573,7 +573,7 @@
  },
  {
   "lang": "ta",
-  "set": "kural",
+  "set": "poem",
   "word": "கல்வி",
   "sound": "kalvi",
   "emoji": "🎓",
@@ -581,7 +581,7 @@
  },
  {
   "lang": "ta",
-  "set": "kural",
+  "set": "poem",
   "word": "அறிவு",
   "sound": "arivu",
   "emoji": "🧠",
@@ -589,7 +589,7 @@
  },
  {
   "lang": "ta",
-  "set": "kural",
+  "set": "poem",
   "word": "அன்பு",
   "sound": "anbu",
   "emoji": "❤️",
@@ -597,7 +597,7 @@
  },
  {
   "lang": "ta",
-  "set": "kural",
+  "set": "poem",
   "word": "நட்பு",
   "sound": "natpu",
   "emoji": "🤝",
@@ -605,7 +605,7 @@
  },
  {
   "lang": "ta",
-  "set": "kural",
+  "set": "poem",
   "word": "உலகு",
   "sound": "ulagu",
   "emoji": "🌍",
@@ -932,6 +932,294 @@
   "meaning": "come, let's play"
  },
  {
+  "lang": "hi",
+  "set": "actions",
+  "word": "मैं पढ़ता हूँ",
+  "sound": "main padhtaa hoon",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "hi",
+  "set": "actions",
+  "word": "मैं लिखता हूँ",
+  "sound": "main likhtaa hoon",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "hi",
+  "set": "actions",
+  "word": "मैं खाता हूँ",
+  "sound": "main khaataa hoon",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "hi",
+  "set": "actions",
+  "word": "मैं पीती हूँ",
+  "sound": "main peetee hoon",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "hi",
+  "set": "actions",
+  "word": "मैं दौड़ती हूँ",
+  "sound": "main daudtee hoon",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "hi",
+  "set": "actions",
+  "word": "मैं गाती हूँ",
+  "sound": "main gaatee hoon",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "hi",
+  "set": "questions",
+  "word": "कौन",
+  "sound": "kaun",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "hi",
+  "set": "questions",
+  "word": "कहाँ",
+  "sound": "kahaan",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "hi",
+  "set": "questions",
+  "word": "कब",
+  "sound": "kab",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "hi",
+  "set": "questions",
+  "word": "क्यों",
+  "sound": "kyon",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "hi",
+  "set": "questions",
+  "word": "कितने",
+  "sound": "kitne",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "hi",
+  "set": "questions",
+  "word": "कौन सा",
+  "sound": "kaun saa",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "hi",
+  "set": "time",
+  "word": "कल मैंने खेला",
+  "sound": "kal mainne khelaa",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "hi",
+  "set": "time",
+  "word": "आज मैं खेल रहा हूँ",
+  "sound": "aaj main khel rahaa hoon",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "hi",
+  "set": "time",
+  "word": "कल मैं खेलूँगा",
+  "sound": "kal main kheloongaa",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "hi",
+  "set": "time",
+  "word": "कल मैंने पढ़ा",
+  "sound": "kal mainne padhaa",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "hi",
+  "set": "time",
+  "word": "आज मैं पढ़ रही हूँ",
+  "sound": "aaj main padh rahee hoon",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "hi",
+  "set": "time",
+  "word": "कल मैं पढ़ूँगी",
+  "sound": "kal main padhoongee",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "hi",
+  "set": "joining",
+  "word": "लेकिन",
+  "sound": "lekin",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "hi",
+  "set": "joining",
+  "word": "इसलिए",
+  "sound": "islie",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "hi",
+  "set": "joining",
+  "word": "क्योंकि",
+  "sound": "kyonki",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "hi",
+  "set": "joining",
+  "word": "फिर",
+  "sound": "phir",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "hi",
+  "set": "joining",
+  "word": "या",
+  "sound": "yaa",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "hi",
+  "set": "joining",
+  "word": "शायद",
+  "sound": "shaayad",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "hi",
+  "set": "story",
+  "word": "एक लोमड़ी भूखी थी",
+  "sound": "ek lomdee bhookhee thee",
+  "emoji": "🦊",
+  "meaning": "a fox was hungry"
+ },
+ {
+  "lang": "hi",
+  "set": "story",
+  "word": "उसने अंगूर देखे",
+  "sound": "usne angoor dekhe",
+  "emoji": "🍇",
+  "meaning": "she saw some grapes"
+ },
+ {
+  "lang": "hi",
+  "set": "story",
+  "word": "अंगूर बहुत ऊँचे थे",
+  "sound": "angoor bahut oonche the",
+  "emoji": "⬆️",
+  "meaning": "the grapes were very high"
+ },
+ {
+  "lang": "hi",
+  "set": "story",
+  "word": "वह कई बार कूदी",
+  "sound": "vah kaee baar koodee",
+  "emoji": "🤸",
+  "meaning": "she jumped many times"
+ },
+ {
+  "lang": "hi",
+  "set": "story",
+  "word": "अंगूर नहीं मिले",
+  "sound": "angoor naheen mile",
+  "emoji": "❌",
+  "meaning": "she didn't get the grapes"
+ },
+ {
+  "lang": "hi",
+  "set": "story",
+  "word": "वह बोली, अंगूर खट्टे हैं",
+  "sound": "vah bolee, angoor khatte hain",
+  "emoji": "😖",
+  "meaning": "she said, the grapes are sour"
+ },
+ {
+  "lang": "hi",
+  "set": "poem",
+  "word": "धीरे",
+  "sound": "dheere",
+  "emoji": "🐢",
+  "meaning": "slowly"
+ },
+ {
+  "lang": "hi",
+  "set": "poem",
+  "word": "मन",
+  "sound": "man",
+  "emoji": "🧠",
+  "meaning": "mind"
+ },
+ {
+  "lang": "hi",
+  "set": "poem",
+  "word": "माली",
+  "sound": "maalee",
+  "emoji": "🧑‍🌾",
+  "meaning": "gardener"
+ },
+ {
+  "lang": "hi",
+  "set": "poem",
+  "word": "घड़ा",
+  "sound": "ghadaa",
+  "emoji": "🏺",
+  "meaning": "water pot"
+ },
+ {
+  "lang": "hi",
+  "set": "poem",
+  "word": "ऋतु",
+  "sound": "ritu",
+  "emoji": "🍂",
+  "meaning": "season"
+ },
+ {
+  "lang": "hi",
+  "set": "poem",
+  "word": "फल",
+  "sound": "phal",
+  "emoji": "🍎",
+  "meaning": "fruit"
+ },
+ {
   "lang": "sa",
   "set": "hello",
   "word": "नमस्ते",
@@ -1252,6 +1540,294 @@
   "meaning": "come, let's play"
  },
  {
+  "lang": "sa",
+  "set": "actions",
+  "word": "अहं पठामि",
+  "sound": "aham pathaami",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "sa",
+  "set": "actions",
+  "word": "अहं लिखामि",
+  "sound": "aham likhaami",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "sa",
+  "set": "actions",
+  "word": "अहं खादामि",
+  "sound": "aham khaadaami",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "sa",
+  "set": "actions",
+  "word": "अहं पिबामि",
+  "sound": "aham pibaami",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "sa",
+  "set": "actions",
+  "word": "अहं धावामि",
+  "sound": "aham dhaavaami",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "sa",
+  "set": "actions",
+  "word": "अहं गायामि",
+  "sound": "aham gaayaami",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "sa",
+  "set": "questions",
+  "word": "कः",
+  "sound": "kah",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "sa",
+  "set": "questions",
+  "word": "कुत्र",
+  "sound": "kutra",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "sa",
+  "set": "questions",
+  "word": "कदा",
+  "sound": "kadaa",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "sa",
+  "set": "questions",
+  "word": "किमर्थम्",
+  "sound": "kimartham",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "sa",
+  "set": "questions",
+  "word": "कति",
+  "sound": "kati",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "sa",
+  "set": "questions",
+  "word": "कतमः",
+  "sound": "katamah",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "sa",
+  "set": "time",
+  "word": "ह्यः अहम् अक्रीडम्",
+  "sound": "hyah aham akreedam",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "sa",
+  "set": "time",
+  "word": "अद्य अहं क्रीडामि",
+  "sound": "adya aham kreedaami",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "sa",
+  "set": "time",
+  "word": "श्वः अहं क्रीडिष्यामि",
+  "sound": "shvah aham kreedishyaami",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "sa",
+  "set": "time",
+  "word": "ह्यः अहम् अपठम्",
+  "sound": "hyah aham apatham",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "sa",
+  "set": "time",
+  "word": "अद्य अहं पठामि",
+  "sound": "adya aham pathaami",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "sa",
+  "set": "time",
+  "word": "श्वः अहं पठिष्यामि",
+  "sound": "shvah aham pathishyaami",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "sa",
+  "set": "joining",
+  "word": "किन्तु",
+  "sound": "kintu",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "sa",
+  "set": "joining",
+  "word": "अतः",
+  "sound": "atah",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "sa",
+  "set": "joining",
+  "word": "यतः",
+  "sound": "yatah",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "sa",
+  "set": "joining",
+  "word": "ततः",
+  "sound": "tatah",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "sa",
+  "set": "joining",
+  "word": "अथवा",
+  "sound": "athavaa",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "sa",
+  "set": "joining",
+  "word": "कदाचित्",
+  "sound": "kadaachit",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "sa",
+  "set": "story",
+  "word": "सिंहः निद्राति",
+  "sound": "simhah nidraati",
+  "emoji": "😴",
+  "meaning": "the lion is sleeping"
+ },
+ {
+  "lang": "sa",
+  "set": "story",
+  "word": "मूषकः तत्र धावति",
+  "sound": "mooshakah tatra dhaavati",
+  "emoji": "🐭",
+  "meaning": "a mouse runs there"
+ },
+ {
+  "lang": "sa",
+  "set": "story",
+  "word": "सिंहः मूषकं गृह्णाति",
+  "sound": "simhah mooshakam grihnaati",
+  "emoji": "🐾",
+  "meaning": "the lion catches the mouse"
+ },
+ {
+  "lang": "sa",
+  "set": "story",
+  "word": "सिंहः मूषकं मुञ्चति",
+  "sound": "simhah mooshakam munchati",
+  "emoji": "🕊️",
+  "meaning": "the lion lets the mouse go"
+ },
+ {
+  "lang": "sa",
+  "set": "story",
+  "word": "सिंहः जाले पतति",
+  "sound": "simhah jaale patati",
+  "emoji": "🕸️",
+  "meaning": "the lion falls into a net"
+ },
+ {
+  "lang": "sa",
+  "set": "story",
+  "word": "मूषकः जालं कृन्तति",
+  "sound": "mooshakah jaalam krintati",
+  "emoji": "✂️",
+  "meaning": "the mouse cuts the net"
+ },
+ {
+  "lang": "sa",
+  "set": "poem",
+  "word": "विद्या",
+  "sound": "vidyaa",
+  "emoji": "🎓",
+  "meaning": "learning"
+ },
+ {
+  "lang": "sa",
+  "set": "poem",
+  "word": "सत्यम्",
+  "sound": "satyam",
+  "emoji": "✅",
+  "meaning": "truth"
+ },
+ {
+  "lang": "sa",
+  "set": "poem",
+  "word": "सुखम्",
+  "sound": "sukham",
+  "emoji": "😊",
+  "meaning": "happiness"
+ },
+ {
+  "lang": "sa",
+  "set": "poem",
+  "word": "मैत्री",
+  "sound": "maitree",
+  "emoji": "🤝",
+  "meaning": "friendship"
+ },
+ {
+  "lang": "sa",
+  "set": "poem",
+  "word": "वसुधा",
+  "sound": "vasudhaa",
+  "emoji": "🌍",
+  "meaning": "the Earth"
+ },
+ {
+  "lang": "sa",
+  "set": "poem",
+  "word": "कुटुम्बकम्",
+  "sound": "kutumbakam",
+  "emoji": "👨‍👩‍👧",
+  "meaning": "family"
+ },
+ {
   "lang": "es",
   "set": "hello",
   "word": "hola",
@@ -1570,6 +2146,1510 @@
   "sound": "ben, bamos a hoogar",
   "emoji": "⚽",
   "meaning": "come, let's play"
+ },
+ {
+  "lang": "es",
+  "set": "actions",
+  "word": "Leo",
+  "sound": "leo",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "es",
+  "set": "actions",
+  "word": "Escribo",
+  "sound": "eskreebo",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "es",
+  "set": "actions",
+  "word": "Como",
+  "sound": "komo",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "es",
+  "set": "actions",
+  "word": "Bebo",
+  "sound": "bebo",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "es",
+  "set": "actions",
+  "word": "Corro",
+  "sound": "korro",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "es",
+  "set": "actions",
+  "word": "Canto",
+  "sound": "kanto",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "es",
+  "set": "questions",
+  "word": "quién",
+  "sound": "kyen",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "es",
+  "set": "questions",
+  "word": "dónde",
+  "sound": "dondeh",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "es",
+  "set": "questions",
+  "word": "cuándo",
+  "sound": "kwando",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "es",
+  "set": "questions",
+  "word": "por qué",
+  "sound": "por keh",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "es",
+  "set": "questions",
+  "word": "cuántos",
+  "sound": "kwantos",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "es",
+  "set": "questions",
+  "word": "cuál",
+  "sound": "kwal",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "es",
+  "set": "time",
+  "word": "Ayer jugué",
+  "sound": "ayer hoogeh",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "es",
+  "set": "time",
+  "word": "Hoy juego",
+  "sound": "oy hwego",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "es",
+  "set": "time",
+  "word": "Mañana jugaré",
+  "sound": "manyana hoogareh",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "es",
+  "set": "time",
+  "word": "Ayer leí",
+  "sound": "ayer leh ee",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "es",
+  "set": "time",
+  "word": "Hoy leo",
+  "sound": "oy leo",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "es",
+  "set": "time",
+  "word": "Mañana leeré",
+  "sound": "manyana leh eh reh",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "es",
+  "set": "joining",
+  "word": "pero",
+  "sound": "pero",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "es",
+  "set": "joining",
+  "word": "así que",
+  "sound": "asee keh",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "es",
+  "set": "joining",
+  "word": "porque",
+  "sound": "porkeh",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "es",
+  "set": "joining",
+  "word": "después",
+  "sound": "despwes",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "es",
+  "set": "joining",
+  "word": "o",
+  "sound": "o",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "es",
+  "set": "joining",
+  "word": "quizás",
+  "sound": "keesas",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "es",
+  "set": "story",
+  "word": "La liebre es muy rápida",
+  "sound": "la lyebreh es mooy rapeeda",
+  "emoji": "🐇",
+  "meaning": "the hare is very fast"
+ },
+ {
+  "lang": "es",
+  "set": "story",
+  "word": "La tortuga es lenta",
+  "sound": "la tortooga es lenta",
+  "emoji": "🐢",
+  "meaning": "the tortoise is slow"
+ },
+ {
+  "lang": "es",
+  "set": "story",
+  "word": "Las dos hacen una carrera",
+  "sound": "las dos asen oona karrera",
+  "emoji": "🏁",
+  "meaning": "the two of them have a race"
+ },
+ {
+  "lang": "es",
+  "set": "story",
+  "word": "La liebre duerme un rato",
+  "sound": "la lyebreh dwermeh oon rato",
+  "emoji": "😴",
+  "meaning": "the hare sleeps for a while"
+ },
+ {
+  "lang": "es",
+  "set": "story",
+  "word": "La tortuga no se para",
+  "sound": "la tortooga no seh para",
+  "emoji": "👣",
+  "meaning": "the tortoise doesn't stop"
+ },
+ {
+  "lang": "es",
+  "set": "story",
+  "word": "Gana la tortuga",
+  "sound": "gana la tortooga",
+  "emoji": "🏆",
+  "meaning": "the tortoise wins"
+ },
+ {
+  "lang": "es",
+  "set": "poem",
+  "word": "rosa",
+  "sound": "rosa",
+  "emoji": "🌹",
+  "meaning": "rose"
+ },
+ {
+  "lang": "es",
+  "set": "poem",
+  "word": "cultivo",
+  "sound": "koolteebo",
+  "emoji": "🌱",
+  "meaning": "I grow"
+ },
+ {
+  "lang": "es",
+  "set": "poem",
+  "word": "enero",
+  "sound": "enero",
+  "emoji": "❄️",
+  "meaning": "January"
+ },
+ {
+  "lang": "es",
+  "set": "poem",
+  "word": "mano",
+  "sound": "mano",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "es",
+  "set": "poem",
+  "word": "sincero",
+  "sound": "seensero",
+  "emoji": "💛",
+  "meaning": "honest"
+ },
+ {
+  "lang": "es",
+  "set": "poem",
+  "word": "poema",
+  "sound": "poema",
+  "emoji": "📜",
+  "meaning": "poem"
+ },
+ {
+  "lang": "de",
+  "set": "hello",
+  "word": "Hallo",
+  "sound": "halo",
+  "emoji": "🙏",
+  "meaning": "hello"
+ },
+ {
+  "lang": "de",
+  "set": "hello",
+  "word": "danke",
+  "sound": "dankeh",
+  "emoji": "💛",
+  "meaning": "thank you"
+ },
+ {
+  "lang": "de",
+  "set": "hello",
+  "word": "ja",
+  "sound": "yah",
+  "emoji": "👍",
+  "meaning": "yes"
+ },
+ {
+  "lang": "de",
+  "set": "hello",
+  "word": "nein",
+  "sound": "nine",
+  "emoji": "✋",
+  "meaning": "no"
+ },
+ {
+  "lang": "de",
+  "set": "hello",
+  "word": "Mama",
+  "sound": "mama",
+  "emoji": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "de",
+  "set": "hello",
+  "word": "Papa",
+  "sound": "papa",
+  "emoji": "👨",
+  "meaning": "father"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "eins",
+  "sound": "ines",
+  "emoji": "1️⃣",
+  "meaning": "one"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "zwei",
+  "sound": "tsvye",
+  "emoji": "2️⃣",
+  "meaning": "two"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "drei",
+  "sound": "dry",
+  "emoji": "3️⃣",
+  "meaning": "three"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "vier",
+  "sound": "feer",
+  "emoji": "4️⃣",
+  "meaning": "four"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "fünf",
+  "sound": "fewnf",
+  "emoji": "5️⃣",
+  "meaning": "five"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "sechs",
+  "sound": "zeks",
+  "emoji": "6️⃣",
+  "meaning": "six"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "sieben",
+  "sound": "zeeben",
+  "emoji": "7️⃣",
+  "meaning": "seven"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "acht",
+  "sound": "akht",
+  "emoji": "8️⃣",
+  "meaning": "eight"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "neun",
+  "sound": "noyn",
+  "emoji": "9️⃣",
+  "meaning": "nine"
+ },
+ {
+  "lang": "de",
+  "set": "numbers",
+  "word": "zehn",
+  "sound": "tsehn",
+  "emoji": "🔟",
+  "meaning": "ten"
+ },
+ {
+  "lang": "de",
+  "set": "animals",
+  "word": "Hund",
+  "sound": "hoont",
+  "emoji": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "de",
+  "set": "animals",
+  "word": "Katze",
+  "sound": "katseh",
+  "emoji": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "de",
+  "set": "animals",
+  "word": "Elefant",
+  "sound": "elefant",
+  "emoji": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "de",
+  "set": "animals",
+  "word": "Kuh",
+  "sound": "koo",
+  "emoji": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "de",
+  "set": "animals",
+  "word": "Pfau",
+  "sound": "pfow",
+  "emoji": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "de",
+  "set": "animals",
+  "word": "Fisch",
+  "sound": "fish",
+  "emoji": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "de",
+  "set": "family",
+  "word": "Opa",
+  "sound": "ohpa",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "de",
+  "set": "family",
+  "word": "Oma",
+  "sound": "ohma",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "de",
+  "set": "family",
+  "word": "großer Bruder",
+  "sound": "grohser brooder",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "de",
+  "set": "family",
+  "word": "große Schwester",
+  "sound": "grohseh shvester",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "de",
+  "set": "family",
+  "word": "Baby",
+  "sound": "behbee",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "de",
+  "set": "family",
+  "word": "Freund",
+  "sound": "froynt",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "de",
+  "set": "colours",
+  "word": "rot",
+  "sound": "roht",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "de",
+  "set": "colours",
+  "word": "gelb",
+  "sound": "gelp",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "de",
+  "set": "colours",
+  "word": "grün",
+  "sound": "grewn",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "de",
+  "set": "colours",
+  "word": "blau",
+  "sound": "blow",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "de",
+  "set": "colours",
+  "word": "weiß",
+  "sound": "vice",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "de",
+  "set": "colours",
+  "word": "schwarz",
+  "sound": "shvarts",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "de",
+  "set": "talk",
+  "word": "Was ist das?",
+  "sound": "vas ist das?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "de",
+  "set": "talk",
+  "word": "Das ist eine Katze",
+  "sound": "das ist ineh katseh",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "de",
+  "set": "talk",
+  "word": "Ich heiße Meena",
+  "sound": "ikh hiseh meena",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "de",
+  "set": "talk",
+  "word": "Wie geht es dir?",
+  "sound": "vee geht es deer?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "de",
+  "set": "talk",
+  "word": "Ich möchte Wasser",
+  "sound": "ikh murkhteh vasser",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "de",
+  "set": "talk",
+  "word": "Komm, wir spielen",
+  "sound": "kom, veer shpeelen",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
+ },
+ {
+  "lang": "de",
+  "set": "actions",
+  "word": "Ich lese",
+  "sound": "ikh lehzeh",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "de",
+  "set": "actions",
+  "word": "Ich schreibe",
+  "sound": "ikh shribeh",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "de",
+  "set": "actions",
+  "word": "Ich esse",
+  "sound": "ikh esseh",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "de",
+  "set": "actions",
+  "word": "Ich trinke",
+  "sound": "ikh trinkeh",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "de",
+  "set": "actions",
+  "word": "Ich renne",
+  "sound": "ikh renneh",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "de",
+  "set": "actions",
+  "word": "Ich singe",
+  "sound": "ikh zingeh",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "de",
+  "set": "questions",
+  "word": "wer",
+  "sound": "vehr",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "de",
+  "set": "questions",
+  "word": "wo",
+  "sound": "voh",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "de",
+  "set": "questions",
+  "word": "wann",
+  "sound": "van",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "de",
+  "set": "questions",
+  "word": "warum",
+  "sound": "varoom",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "de",
+  "set": "questions",
+  "word": "wie viele",
+  "sound": "vee feeleh",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "de",
+  "set": "questions",
+  "word": "welcher",
+  "sound": "velkher",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "de",
+  "set": "time",
+  "word": "Gestern habe ich gespielt",
+  "sound": "gestern hahbeh ikh geshpeelt",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "de",
+  "set": "time",
+  "word": "Heute spiele ich",
+  "sound": "hoyteh shpeeleh ikh",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "de",
+  "set": "time",
+  "word": "Morgen werde ich spielen",
+  "sound": "morgen vehrdeh ikh shpeelen",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "de",
+  "set": "time",
+  "word": "Gestern habe ich gelesen",
+  "sound": "gestern hahbeh ikh gelehzen",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "de",
+  "set": "time",
+  "word": "Heute lese ich",
+  "sound": "hoyteh lehzeh ikh",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "de",
+  "set": "time",
+  "word": "Morgen werde ich lesen",
+  "sound": "morgen vehrdeh ikh lehzen",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "de",
+  "set": "joining",
+  "word": "aber",
+  "sound": "ahber",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "de",
+  "set": "joining",
+  "word": "also",
+  "sound": "alzoh",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "de",
+  "set": "joining",
+  "word": "weil",
+  "sound": "vile",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "de",
+  "set": "joining",
+  "word": "dann",
+  "sound": "dan",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "de",
+  "set": "joining",
+  "word": "oder",
+  "sound": "ohder",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "de",
+  "set": "joining",
+  "word": "vielleicht",
+  "sound": "feelykht",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "de",
+  "set": "story",
+  "word": "Ein Mädchen hat Hunger",
+  "sound": "ine medkhen hat hoonger",
+  "emoji": "👧",
+  "meaning": "a girl is hungry"
+ },
+ {
+  "lang": "de",
+  "set": "story",
+  "word": "Eine Frau schenkt ihr einen Topf",
+  "sound": "ineh frow shenkt eer inen topf",
+  "emoji": "🍲",
+  "meaning": "a woman gives her a pot"
+ },
+ {
+  "lang": "de",
+  "set": "story",
+  "word": "Der Topf kocht süßen Brei",
+  "sound": "dehr topf kokht zewsen bry",
+  "emoji": "🥣",
+  "meaning": "the pot cooks sweet porridge"
+ },
+ {
+  "lang": "de",
+  "set": "story",
+  "word": "Der Topf hört nicht auf",
+  "sound": "dehr topf hurt nikht owf",
+  "emoji": "🌊",
+  "meaning": "the pot doesn't stop"
+ },
+ {
+  "lang": "de",
+  "set": "story",
+  "word": "Die Straße ist voll Brei",
+  "sound": "dee shtrahseh ist fol bry",
+  "emoji": "🏘️",
+  "meaning": "the street is full of porridge"
+ },
+ {
+  "lang": "de",
+  "set": "story",
+  "word": "Das Mädchen ruft stopp",
+  "sound": "das medkhen rooft shtop",
+  "emoji": "✋",
+  "meaning": "the girl calls stop"
+ },
+ {
+  "lang": "de",
+  "set": "poem",
+  "word": "Mond",
+  "sound": "mohnt",
+  "emoji": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "de",
+  "set": "poem",
+  "word": "Sternlein",
+  "sound": "shternline",
+  "emoji": "⭐",
+  "meaning": "little star"
+ },
+ {
+  "lang": "de",
+  "set": "poem",
+  "word": "Himmel",
+  "sound": "himmel",
+  "emoji": "🌌",
+  "meaning": "sky"
+ },
+ {
+  "lang": "de",
+  "set": "poem",
+  "word": "hell",
+  "sound": "hel",
+  "emoji": "💡",
+  "meaning": "bright"
+ },
+ {
+  "lang": "de",
+  "set": "poem",
+  "word": "klar",
+  "sound": "klahr",
+  "emoji": "💧",
+  "meaning": "clear"
+ },
+ {
+  "lang": "de",
+  "set": "poem",
+  "word": "Wald",
+  "sound": "valt",
+  "emoji": "🌲",
+  "meaning": "forest"
+ },
+ {
+  "lang": "zh",
+  "set": "hello",
+  "word": "你好",
+  "sound": "nǐ hǎo",
+  "emoji": "🙏",
+  "meaning": "hello"
+ },
+ {
+  "lang": "zh",
+  "set": "hello",
+  "word": "谢谢",
+  "sound": "xièxie",
+  "emoji": "💛",
+  "meaning": "thank you"
+ },
+ {
+  "lang": "zh",
+  "set": "hello",
+  "word": "是",
+  "sound": "shì",
+  "emoji": "👍",
+  "meaning": "yes"
+ },
+ {
+  "lang": "zh",
+  "set": "hello",
+  "word": "不",
+  "sound": "bù",
+  "emoji": "✋",
+  "meaning": "no"
+ },
+ {
+  "lang": "zh",
+  "set": "hello",
+  "word": "妈妈",
+  "sound": "māma",
+  "emoji": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "zh",
+  "set": "hello",
+  "word": "爸爸",
+  "sound": "bàba",
+  "emoji": "👨",
+  "meaning": "father"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "一",
+  "sound": "yī",
+  "emoji": "1️⃣",
+  "meaning": "one"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "二",
+  "sound": "èr",
+  "emoji": "2️⃣",
+  "meaning": "two"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "三",
+  "sound": "sān",
+  "emoji": "3️⃣",
+  "meaning": "three"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "四",
+  "sound": "sì",
+  "emoji": "4️⃣",
+  "meaning": "four"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "五",
+  "sound": "wǔ",
+  "emoji": "5️⃣",
+  "meaning": "five"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "六",
+  "sound": "liù",
+  "emoji": "6️⃣",
+  "meaning": "six"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "七",
+  "sound": "qī",
+  "emoji": "7️⃣",
+  "meaning": "seven"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "八",
+  "sound": "bā",
+  "emoji": "8️⃣",
+  "meaning": "eight"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "九",
+  "sound": "jiǔ",
+  "emoji": "9️⃣",
+  "meaning": "nine"
+ },
+ {
+  "lang": "zh",
+  "set": "numbers",
+  "word": "十",
+  "sound": "shí",
+  "emoji": "🔟",
+  "meaning": "ten"
+ },
+ {
+  "lang": "zh",
+  "set": "animals",
+  "word": "狗",
+  "sound": "gǒu",
+  "emoji": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "zh",
+  "set": "animals",
+  "word": "猫",
+  "sound": "māo",
+  "emoji": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "zh",
+  "set": "animals",
+  "word": "大象",
+  "sound": "dàxiàng",
+  "emoji": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "zh",
+  "set": "animals",
+  "word": "牛",
+  "sound": "niú",
+  "emoji": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "zh",
+  "set": "animals",
+  "word": "孔雀",
+  "sound": "kǒngquè",
+  "emoji": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "zh",
+  "set": "animals",
+  "word": "鱼",
+  "sound": "yú",
+  "emoji": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "zh",
+  "set": "family",
+  "word": "爷爷",
+  "sound": "yéye",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "zh",
+  "set": "family",
+  "word": "奶奶",
+  "sound": "nǎinai",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "zh",
+  "set": "family",
+  "word": "哥哥",
+  "sound": "gēge",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "zh",
+  "set": "family",
+  "word": "姐姐",
+  "sound": "jiějie",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "zh",
+  "set": "family",
+  "word": "宝宝",
+  "sound": "bǎobao",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "zh",
+  "set": "family",
+  "word": "朋友",
+  "sound": "péngyou",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "zh",
+  "set": "colours",
+  "word": "红色",
+  "sound": "hóngsè",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "zh",
+  "set": "colours",
+  "word": "黄色",
+  "sound": "huángsè",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "zh",
+  "set": "colours",
+  "word": "绿色",
+  "sound": "lǜsè",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "zh",
+  "set": "colours",
+  "word": "蓝色",
+  "sound": "lánsè",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "zh",
+  "set": "colours",
+  "word": "白色",
+  "sound": "báisè",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "zh",
+  "set": "colours",
+  "word": "黑色",
+  "sound": "hēisè",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "zh",
+  "set": "talk",
+  "word": "这是什么？",
+  "sound": "zhè shì shénme?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "zh",
+  "set": "talk",
+  "word": "这是一只猫",
+  "sound": "zhè shì yì zhī māo",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "zh",
+  "set": "talk",
+  "word": "我叫米娜",
+  "sound": "wǒ jiào mǐnà",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "zh",
+  "set": "talk",
+  "word": "你好吗？",
+  "sound": "nǐ hǎo ma?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "zh",
+  "set": "talk",
+  "word": "我要水",
+  "sound": "wǒ yào shuǐ",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "zh",
+  "set": "talk",
+  "word": "来，我们一起玩",
+  "sound": "lái, wǒmen yìqǐ wán",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
+ },
+ {
+  "lang": "zh",
+  "set": "actions",
+  "word": "我看书",
+  "sound": "wǒ kàn shū",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "zh",
+  "set": "actions",
+  "word": "我写字",
+  "sound": "wǒ xiě zì",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "zh",
+  "set": "actions",
+  "word": "我吃饭",
+  "sound": "wǒ chī fàn",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "zh",
+  "set": "actions",
+  "word": "我喝水",
+  "sound": "wǒ hē shuǐ",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "zh",
+  "set": "actions",
+  "word": "我跑步",
+  "sound": "wǒ pǎo bù",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "zh",
+  "set": "actions",
+  "word": "我唱歌",
+  "sound": "wǒ chàng gē",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "zh",
+  "set": "questions",
+  "word": "谁",
+  "sound": "shéi",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "zh",
+  "set": "questions",
+  "word": "哪里",
+  "sound": "nǎlǐ",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "zh",
+  "set": "questions",
+  "word": "什么时候",
+  "sound": "shénme shíhou",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "zh",
+  "set": "questions",
+  "word": "为什么",
+  "sound": "wèi shénme",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "zh",
+  "set": "questions",
+  "word": "多少",
+  "sound": "duōshao",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "zh",
+  "set": "questions",
+  "word": "哪个",
+  "sound": "nǎge",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "zh",
+  "set": "time",
+  "word": "昨天我玩了",
+  "sound": "zuótiān wǒ wán le",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "zh",
+  "set": "time",
+  "word": "今天我在玩",
+  "sound": "jīntiān wǒ zài wán",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "zh",
+  "set": "time",
+  "word": "明天我要玩",
+  "sound": "míngtiān wǒ yào wán",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "zh",
+  "set": "time",
+  "word": "昨天我看了书",
+  "sound": "zuótiān wǒ kàn le shū",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "zh",
+  "set": "time",
+  "word": "今天我在看书",
+  "sound": "jīntiān wǒ zài kàn shū",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "zh",
+  "set": "time",
+  "word": "明天我要看书",
+  "sound": "míngtiān wǒ yào kàn shū",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "zh",
+  "set": "joining",
+  "word": "但是",
+  "sound": "dànshì",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "zh",
+  "set": "joining",
+  "word": "所以",
+  "sound": "suǒyǐ",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "zh",
+  "set": "joining",
+  "word": "因为",
+  "sound": "yīnwèi",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "zh",
+  "set": "joining",
+  "word": "然后",
+  "sound": "ránhòu",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "zh",
+  "set": "joining",
+  "word": "或者",
+  "sound": "huòzhě",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "zh",
+  "set": "joining",
+  "word": "也许",
+  "sound": "yěxǔ",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "zh",
+  "set": "story",
+  "word": "农夫种了小苗",
+  "sound": "nóngfū zhòng le xiǎo miáo",
+  "emoji": "🌱",
+  "meaning": "a farmer planted little seedlings"
+ },
+ {
+  "lang": "zh",
+  "set": "story",
+  "word": "小苗长得很慢",
+  "sound": "xiǎo miáo zhǎng de hěn màn",
+  "emoji": "🐌",
+  "meaning": "the seedlings grow very slowly"
+ },
+ {
+  "lang": "zh",
+  "set": "story",
+  "word": "他很着急",
+  "sound": "tā hěn zháojí",
+  "emoji": "😟",
+  "meaning": "he is very impatient"
+ },
+ {
+  "lang": "zh",
+  "set": "story",
+  "word": "他把小苗拔高",
+  "sound": "tā bǎ xiǎo miáo bá gāo",
+  "emoji": "⬆️",
+  "meaning": "he pulls the seedlings up taller"
+ },
+ {
+  "lang": "zh",
+  "set": "story",
+  "word": "他很累，也很高兴",
+  "sound": "tā hěn lèi, yě hěn gāoxìng",
+  "emoji": "😊",
+  "meaning": "he is tired, and very pleased"
+ },
+ {
+  "lang": "zh",
+  "set": "story",
+  "word": "小苗都枯了",
+  "sound": "xiǎo miáo dōu kū le",
+  "emoji": "🥀",
+  "meaning": "the seedlings all wilted"
+ },
+ {
+  "lang": "zh",
+  "set": "poem",
+  "word": "床",
+  "sound": "chuáng",
+  "emoji": "🛏️",
+  "meaning": "bed"
+ },
+ {
+  "lang": "zh",
+  "set": "poem",
+  "word": "月光",
+  "sound": "yuèguāng",
+  "emoji": "🌙",
+  "meaning": "moonlight"
+ },
+ {
+  "lang": "zh",
+  "set": "poem",
+  "word": "霜",
+  "sound": "shuāng",
+  "emoji": "❄️",
+  "meaning": "frost"
+ },
+ {
+  "lang": "zh",
+  "set": "poem",
+  "word": "举头",
+  "sound": "jǔ tóu",
+  "emoji": "🙆",
+  "meaning": "lift your head"
+ },
+ {
+  "lang": "zh",
+  "set": "poem",
+  "word": "低头",
+  "sound": "dī tóu",
+  "emoji": "🙇",
+  "meaning": "lower your head"
+ },
+ {
+  "lang": "zh",
+  "set": "poem",
+  "word": "故乡",
+  "sound": "gùxiāng",
+  "emoji": "🏡",
+  "meaning": "home town"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

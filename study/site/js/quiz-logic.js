@@ -155,6 +155,88 @@
     ];
   }
 
+  /* Maths 10: how much do you save? Prices are chosen so the answer is a whole number of rupees. */
+  function percents(rand, n = 4) {
+    return different(n, () => [[10, 25, 50][pick(rand, 3)], 20 * (2 + pick(rand, 9))], String).map(([off, price]) => {
+      const [emoji, name] = GOODS[pick(rand, GOODS.length)];
+      const save = (price * off) / 100;
+      const how = { 10: `${price} ÷ 10`, 25: `half of ${price} is ${price / 2}, and half again`, 50: `half of ${price}` }[off];
+      return withOptions({ ask: `${name} costs ₹${price}. It's ${off}% off! How much do you save?`, big: { text: `${emoji} ₹${price}   🏷️ −${off}%`, label: `Price ₹${price}, ${off} percent off` }, why: `${how} = ₹${save}` },
+        `₹${save}`, [save * 2, price - save, save + 5].map((x) => `₹${x}`), rand);
+    });
+  }
+
+  /* Maths 11: tiles to cover the floor, or steps around it, turn about. The two answers always differ. */
+  function areas(rand, n = 4) {
+    const draw = () => {
+      for (;;) {
+        const f = [2 + pick(rand, 6), 2 + pick(rand, 4)];
+        if (f[0] * f[1] !== 2 * (f[0] + f[1])) return f;
+      }
+    };
+    return different(n, draw, String).map(([w, h], i) => {
+      const [area, edge] = [w * h, 2 * (w + h)];
+      return i % 2
+        ? withOptions({ ask: "How many steps is it around the edge?", floor: [w, h], why: `${w} + ${h} + ${w} + ${h} = ${edge}` }, String(edge), [area, w + h, edge + 1].map(String), rand)
+        : withOptions({ ask: "How many tiles cover the whole floor?", floor: [w, h], why: `${w} × ${h} = ${area}` }, String(area), [edge, area + w, w + h].map(String), rand);
+    });
+  }
+
+  /* Maths 12: warmer or colder, always passing zero. */
+  const degrees = (t) => `${t < 0 ? "−" : ""}${Math.abs(t)}°`;
+  function temps(rand, n = 4) {
+    return different(n, () => [1 + pick(rand, 6), 1 + pick(rand, 6)], String).map(([a, b], i) => {
+      const [from, to] = i % 2 ? [-a, b] : [a, -b];
+      const by = a + b;
+      return withOptions({ ask: `It's ${degrees(from)}. It gets ${by}° ${i % 2 ? "warmer" : "colder"}. What is it now?`, big: { text: `🌡️ ${degrees(from)}   ${i % 2 ? "🔺" : "🔻"} ${by}`, label: `${degrees(from)}, ${by} degrees ${i % 2 ? "up" : "down"}` }, why: `${a} steps to zero, then ${b} more: ${degrees(to)}` },
+        degrees(to), [degrees(-to), degrees(i % 2 ? from - by : from + by), degrees(to + (to > 0 ? 1 : -1))], rand);
+    });
+  }
+
+  /* Maths 13: what's in the box? x + a = b, x − a = b, a × x = b and a × x + 1 = b, one of each. */
+  function boxes(rand) {
+    const make = [
+      (x, a) => ({ says: `x + ${a} = ${x + a}`, why: `Take ${a} off both sides: x = ${x + a} − ${a} = ${x}`, trap: x + a + a }),
+      (x, a) => ({ says: `x − ${a} = ${x}`, x: x + a, why: `Add ${a} to both sides: x = ${x} + ${a} = ${x + a}`, trap: Math.abs(x - a) }),
+      (x, a) => ({ says: `${a} × x = ${a * x}`, why: `Share both sides by ${a}: x = ${a * x} ÷ ${a} = ${x}`, trap: a * x - a }),
+      (x, a) => ({ says: `${a} × x + 1 = ${a * x + 1}`, why: `Take off 1, then share by ${a}: x = ${a * x} ÷ ${a} = ${x}`, trap: x + 1 }),
+    ];
+    return make.map((f) => {
+      const x = 3 + pick(rand, 7);
+      const r = f(x, 2 + pick(rand, 4));
+      const box = r.x || x;
+      return withOptions({ ask: "How many are in the box called x?", big: { text: `🎁  ${r.says}`, label: r.says }, why: r.why }, String(box), [r.trap, box + 1, box - 1, box + 2].map(String), rand);
+    });
+  }
+
+  /* Maths 14: the missing piece of a square corner, a straight line or a whole turn. */
+  function angles(rand) {
+    return shuffle([[90, "square corner"], [180, "straight line"], [180, "straight line"], [360, "whole turn"]], rand).map(([all, name], i) => {
+      const known = 10 * (2 + i + pick(rand, all / 10 - 7));
+      const rest = all - known;
+      const wrongs = [rest + 10, rest > 10 ? rest - 10 : rest + 20, all === 180 ? 360 - known : 180 + rest].filter((w) => w > 0);
+      return withOptions({ ask: `The two pieces make a ${name}. How big is the other piece?`, angle: [known, all], why: `${all} − ${known} = ${rest}` }, `${rest}°`, wrongs.map((w) => `${w}°`), rand);
+    });
+  }
+
+  /* Maths 15: a jar of marbles, a different number of each colour. */
+  const MARBLES = Object.freeze([["🔴", "red"], ["🔵", "blue"], ["🟢", "green"]]);
+  function chances(rand, n = 4) {
+    return different(n, () => shuffle([1, 2, 3, 4, 5], rand).slice(0, 3), String).map((counts, i) => {
+      const all = counts.reduce((a, b) => a + b, 0);
+      const jar = shuffle(MARBLES.flatMap(([emoji], k) => Array(counts[k]).fill(emoji)), rand).join("");
+      const big = { text: jar, label: `A jar with ${MARBLES.map(([, name], k) => `${counts[k]} ${name}`).join(", ")}`, small: true };
+      if (i === 0) {
+        const most = counts.indexOf(Math.max(...counts));
+        const label = ([emoji, name]) => `${emoji} ${name}`;
+        return withOptions({ ask: "Close your eyes and pick one. Which colour is most likely?", big, why: `There are more ${MARBLES[most][1]} ones than any other: ${counts[most]} of ${all}.` }, label(MARBLES[most]), MARBLES.map(label), rand);
+      }
+      const k = pick(rand, 3);
+      return withOptions({ ask: `Pick one without looking. What's the chance it's ${MARBLES[k][1]}?`, big, why: `${counts[k]} ${MARBLES[k][1]}, out of ${all} marbles: ${counts[k]}/${all}` },
+        `${counts[k]}/${all}`, counts.map((c) => `${c}/${all}`), rand);
+    });
+  }
+
   /* Science: which group does each thing belong to? Rows: { set, emoji, name, group, why }. */
   function groups(rows, set, ask, rand, n = 6) {
     const own = rows.filter((r) => r.set === set);
@@ -179,14 +261,19 @@
 
   /* Letters. Rows: { lang, set, letter, sound, word, wordsound, emoji, meaning }; word "-" means none. Two kinds
      of round, turn about: which sound does it make (unless the letter gives it away, like b = b), and which word
-     has this letter in it? */
+     has this letter in it? A Chinese character is a whole word (word = letter), so there it's: what does it mean? */
   function letters(rows, lang, set, rand, n = 6) {
     const own = rows.filter((r) => r.lang === lang && r.set === set);
     const label = (r) => `${r.emoji} ${r.word}`;
     return shuffle(own, rand).slice(0, n).map((r, i) => {
       if (r.word === "-" || (i % 2 === 0 && r.sound !== r.letter)) {
-        return withOptions({ ask: "What sound does this letter make?", word: { text: r.letter, lang }, why: `${r.letter} = ${r.sound}` },
+        return withOptions({ ask: r.word === r.letter ? "How do you say this one?" : "What sound does this letter make?", word: { text: r.letter, lang }, why: `${r.letter} = ${r.sound}` },
           r.sound, own.map((o) => o.sound), rand);
+      }
+      if (r.word === r.letter) {
+        const means = (o) => `${o.emoji} ${o.meaning}`;
+        return withOptions({ ask: "What does this one mean?", word: { text: r.letter, lang, sound: r.sound }, why: `${r.letter} (${r.sound}) = ${r.meaning}` },
+          means(r), own.map(means), rand);
       }
       const others = own.filter((o) => o.word !== "-" && !o.word.includes(r.letter));
       return withOptions({ ask: "Which word has this letter in it?", word: { text: r.letter, lang, sound: r.sound }, optionLang: lang, why: `${r.word} (${r.wordsound}) = ${r.meaning}` },
@@ -202,7 +289,7 @@
         r.letter, own.map((o) => o.letter), rand));
   }
 
-  const api = { SENTENCES, shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, groups, words, letters, joins, FRACTIONS };
+  const api = { SENTENCES, shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, percents, areas, temps, boxes, angles, chances, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

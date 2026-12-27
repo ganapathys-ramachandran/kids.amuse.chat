@@ -66,13 +66,15 @@ test("a wander costs a star, a big scribble costs two, but both still pass", () 
   assert.ok(s.look().done && s.look().stars === 1, JSON.stringify(s.look()));
 });
 
-test("seven alphabets and a shelf of words, each once and with something to say", () => {
+test("nine alphabets and a shelf of words, each once and with something to say", () => {
   const sets = L.alphabets(WORDS, LETTERS, SPELL);
-  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "words", "ta", "hi", "sa", "es"]);
+  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "words", "ta", "hi", "sa", "es", "de", "zh"]);
   assert.equal(sets[0].letters.map((r) => r.letter).join(""), "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   assert.equal(sets[1].letters.map((r) => r.letter).join(""), "abcdefghijklmnopqrstuvwxyz");
   assert.equal(sets[2].letters.map((r) => r.letter).join(""), "0123456789");
   assert.equal(sets[7].letters.length, 27, "Spanish has 27 letters");
+  assert.equal(sets[8].letters.length, 30, "German has 30: 26, three with dots, and ß");
+  assert.equal(sets[9].letters.length, 24, "the first 24 Chinese characters");
   for (const s of sets) {
     assert.ok(s.letters.length >= 10, s.key);
     assert.equal(new Set(s.letters.map((r) => r.letter)).size, s.letters.length, `${s.key}: no repeats`);

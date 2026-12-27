@@ -89,13 +89,39 @@ a { color: var(--accent); }
 /* Pongal: a cosy bowl */
 .face-pongal { --body: #fff1b8; --edge: #d4a017; width: 2em; height: 1.3em; border-radius: 0.3em 0.3em 1.1em 1.1em; }
 
+/* Vegetarian food friends from other countries. */
+/* Churro, Spain: a ridged, sugary stick */
+.face-churro { --edge: #9a5a1c; width: 2.6em; height: 0.95em; border-radius: 0.3em; transform: rotate(8deg); background: repeating-linear-gradient(0deg, #d99a4e 0 0.14em, #e8b36c 0.14em 0.28em); }
+/* Brezel, Germany: eyes in the two big holes */
+.face-brezel {
+  --edge: #6b3810; width: 2.1em; height: 1.7em; gap: 0.62em; border-radius: 50% 50% 45% 45% / 45% 45% 55% 55%; padding-bottom: 0.25em;
+  background: radial-gradient(circle at 29% 42%, #fff3dc 0 0.3em, transparent 0.33em), radial-gradient(circle at 71% 42%, #fff3dc 0 0.3em, transparent 0.33em),
+    radial-gradient(circle at 50% 84%, #fff3dc 0 0.17em, transparent 0.2em), #b0682c;
+}
+/* Bao, China: a steamed bun with a twist on top */
+.face-bao { --edge: #b9a27f; width: 1.9em; height: 1.55em; border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%; padding-top: 0.25em; background: repeating-conic-gradient(from 126deg at 50% 0, #fffaf0 0 15deg, #e3d3b8 15deg 18deg); }
+/* Taco, Mexico: a folded shell with green on top */
+.face-taco { --edge: #a86a12; width: 2.2em; height: 1.35em; border-radius: 1.1em 1.1em 0.25em 0.25em; background: radial-gradient(ellipse at 50% 115%, #f2c14e 0 76%, #6aa92f 78%); }
+/* Falafel, Egypt: crispy, with green specks */
+.face-falafel { --edge: #5f3d14; width: 1.7em; height: 1.6em; background: radial-gradient(circle at 25% 28%, #6b8e23 0 0.09em, transparent 0.11em), radial-gradient(circle at 72% 78%, #6b8e23 0 0.09em, transparent 0.11em), radial-gradient(circle at 35% 80%, #6b8e23 0 0.08em, transparent 0.1em), #b98238; }
+/* Onigiri, Japan: a rounded triangle in a seaweed jacket */
+.face-onigiri { --edge: #8d8f86; width: 1.9em; height: 1.75em; border-radius: 50% 50% 28% 28% / 80% 80% 22% 22%; background: linear-gradient(#fffefa 66%, #2f4a35 68%); }
+/* Injera, Ethiopia: big, soft and full of tiny holes */
+.face-injera { --edge: #94744a; width: 2.4em; height: 1.5em; background: radial-gradient(circle, #b8966a 0 0.045em, transparent 0.06em) 0 0 / 0.32em 0.32em, #dfc6a0; }
+/* Pieróg, Poland: half a circle with a crimped edge */
+.face-pierog { --edge: #c08f3c; width: 2.2em; height: 1.3em; border-radius: 0.2em 0.2em 1.1em 1.1em; border-style: dashed; border-top-style: solid; background: #fbe9bd; }
+/* Margherita, Italy: a slice, crust up */
+.face-pizza { --edge: #b5651d; width: 1.9em; height: 1.75em; border-width: 0.3em 0.1em 0.1em; border-radius: 28% 28% 50% 50% / 16% 16% 84% 84%; background: radial-gradient(circle at 24% 22%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 56% 78%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 74% 20%, #3f8f2f 0 0.1em, transparent 0.12em), #ffd76a; }
+
 .who-idly { --c: #c77d0e; }
+.who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #8a5312; }
 .who-dosa { --c: #a5651a; }
 .who-poori { --c: #c2410c; }
 .who-vada { --c: #7c4a14; }
 .who-pongal { --c: #a17a00; }
 @media (prefers-color-scheme: dark) {
   .who-idly { --c: #f2b94b; }
+  .who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #e9b872; }
   .who-dosa { --c: #f4c66d; }
   .who-poori { --c: #ff9a5c; }
   .who-vada { --c: #e0a865; }
@@ -373,6 +399,13 @@ body { word-spacing: 0.06em; }
 .trace-guide { font-size: 130px; font-weight: 400; text-anchor: middle; fill: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
 .trace-ink polyline { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
 .trace-sound { text-align: center; }
+.floor-tile { stroke: #7a4a10; stroke-width: 1.5; }
+.tile-0 { fill: #f4c66d; }
+.tile-1 { fill: #ffe3a8; }
+.floor-edge { fill: none; stroke: #2f9e44; stroke-width: 5; }
+.angle-known { fill: #f4c66d; stroke: #7a4a10; stroke-width: 2.5; stroke-linejoin: round; }
+.angle-rest { fill: #d8f0de; stroke: #7a4a10; stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linejoin: round; }
+.angle-num { font-size: 20px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: #2b2118; }
 .pencil-link { text-align: center; margin: 0.9rem 0 0.2rem; }
 .pencil-link a { display: inline-block; padding: 0.6rem 1rem; border: 2px solid var(--accent); border-radius: 999px; font-weight: 700; text-decoration: none; }
 .trace-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }

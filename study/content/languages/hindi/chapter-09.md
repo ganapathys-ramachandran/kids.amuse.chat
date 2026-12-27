@@ -110,14 +110,14 @@ Where does है (hai) go?
 
 ## c9q3Yes @pongal
 
-Correct! ✅ It waits for everybody else first. 🎓 You finished Poori's school! Say one Hindi sentence to somebody today.
+Correct! ✅ It waits for everybody else first. 🌱 Elementary school done! Say one Hindi sentence to somebody today. *Dadi patted the mat beside her. There was more to learn…*
 
+→ [Chapter 10 ▶](#hindi10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c9q3No @pongal
 
-Not quite! It waits politely at the end: यह बिल्ली है. 🎓 You finished Poori's school! Say one Hindi sentence to somebody today.
+Not quite! It waits politely at the end: यह बिल्ली है. 🌱 Elementary school done! Say one Hindi sentence to somebody today. *Dadi patted the mat beside her. There was more to learn…*
 
+→ [Chapter 10 ▶](#hindi10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
