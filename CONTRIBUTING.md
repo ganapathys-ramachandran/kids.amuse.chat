@@ -11,7 +11,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 | `study/` | [kids.amuse.chat/study](https://kids.amuse.chat/study/) | Story lessons (AI, coding, maths, science, languages). Stories are Markdown in `study/content/` |
 | `games/` | [kids.amuse.chat/games](https://kids.amuse.chat/games/) | Little games. Spot the AI rounds are Markdown in `games/content/data/` |
 | `fun/` | [kids.amuse.chat/fun](https://kids.amuse.chat/fun/) | Small chats: jokes, riddles, trivia, twisters, a story maker, recipes, feelings, festivals, screen-off games, experiments. Every word is in a table in `fun/content/data/` |
-| `art/` | [kids.amuse.chat/art](https://kids.amuse.chat/art/) | Draw pad and colouring pages. New colouring pages go in `art/site/js/scenes.js` |
+| `art/` | [kids.amuse.chat/art](https://kids.amuse.chat/art/) | Draw pad and colouring pages. New colouring pages go in `art/site/js/scenes.js`, new drawing ideas in `art/site/js/ideas.js` |
 | `stories/` | [kids.amuse.chat/stories](https://kids.amuse.chat/stories/) | Stories to read or hear. Each story is one Markdown file in `stories/content/stories/<book>/`: retell it in your own words (see `shelf.md`) |
 | `music/` | [kids.amuse.chat/music](https://kids.amuse.chat/music/) | A little instrument in the browser |
 

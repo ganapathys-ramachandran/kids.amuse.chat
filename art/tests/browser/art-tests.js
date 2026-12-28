@@ -68,6 +68,22 @@
       button("↩️ Undo").click();
       assert(!inked(w * 0.72, h * 0.8), "undone");
     });
+    test("🎲 Idea says what to draw, right above the paper, and leaves the drawing alone", async () => {
+      const [w, h] = D.size();
+      const line = $(".art-line");
+      assert(/dice/.test(line.textContent), line.textContent);
+      assert(line.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING, "the words come before the paper");
+      stroke([[w * 0.4, h * 0.9], [w * 0.45, h * 0.9]]);
+      const strokes = D.strokes();
+      const heard = new Set();
+      for (let i = 0; i < window.ArtIdeas.IDEAS.length; i++) {
+        button("🎲 Idea").click();
+        heard.add(line.textContent);
+      }
+      eq([...heard].sort(), window.ArtIdeas.IDEAS.slice().sort(), "every idea once, before any comes again");
+      assert(inked(w * 0.42, h * 0.9) && D.strokes() === strokes, "the drawing is still there");
+      button("↩️ Undo").click();
+    });
     test("drawing puts ink where the finger goes", async () => {
       const [w, h] = D.size();
       stroke([[w * 0.2, h * 0.3], [w * 0.25, h * 0.3], [w * 0.3, h * 0.3]]);

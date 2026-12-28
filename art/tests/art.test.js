@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const A = require("../site/js/art-logic.js");
+const { IDEAS, dealer } = require("../site/js/ideas.js");
 
 function seeded(seed) {
   let s = seed % 2147483647 || 1;
@@ -94,4 +95,26 @@ test("patterned and rainbow paints", () => {
   for (const [name, p] of Object.entries(A.PATTERNS)) assert.ok(p.size > 0 && p.marks.length > 0, name);
   assert.equal(new Set(A.RAINBOW).size, 7);
   assert.ok(!A.RAINBOW.includes("#ffffff"), "a rainbow tap always colours the shape");
+});
+
+test("🎲 ideas are short, all different, and dealt once each before any comes again", () => {
+  assert.ok(IDEAS.length >= 40, `${IDEAS.length} ideas`);
+  assert.equal(new Set(IDEAS.map((i) => i.toLowerCase())).size, IDEAS.length);
+  for (const idea of IDEAS) {
+    assert.ok(idea.length <= 60 && idea === idea.trim() && !/[<>]|https?:/.test(idea), idea);
+    assert.ok(!/\b(gun|knife|sword|blood|kill|dead|fat|ugly|stupid|meat|chicken|sausage|burger|egg)\b/i.test(idea), idea);
+  }
+  for (let seed = 1; seed < 40; seed++) {
+    const next = dealer(IDEAS, seeded(seed));
+    let last = null;
+    for (let round = 0; round < 3; round++) {
+      const seen = new Set();
+      for (let i = 0; i < IDEAS.length; i++) {
+        const idea = next();
+        assert.notEqual(idea, last);
+        seen.add((last = idea));
+      }
+      assert.equal(seen.size, IDEAS.length);
+    }
+  }
 });

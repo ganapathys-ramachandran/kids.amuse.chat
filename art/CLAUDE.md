@@ -19,6 +19,8 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
   one tap colours that very one. "🖼️ All pictures" goes back without losing anything. Before, five rows of word buttons pushed the picture off a small phone.
 - **📖 From the stories, 🎵 Music** (2026-12-28): eight pictures tied to our stories and the Music page (monkey's ride, clever crow, flying tortoise, bridge squirrel,
   butter pot, veena, mridangam, piano). Look at each picture large before committing; keep shapes at least about 9 units thick, or a small finger can't hit them.
+- **🎲 Idea** (2026-12-28): 50 silly things to draw, in `js/ideas.js` (only the Draw pad loads it), said above the paper; a blank page gave a stuck child no help.
+  The feedback line lives there too, and colours and brushes take three rows, so the paper is higher on a small phone. New idea = one line.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or

@@ -118,6 +118,10 @@ a.corner:hover { border-color: var(--accent); }
 /* Art studio */
 .art-page h1 { margin-bottom: 0.4rem; }
 .art-line { text-align: center; font-weight: 700; min-height: 1.5em; margin: 0.5rem 0; }
+/* 🎲 The idea sits above the paper. Room for two lines, so the paper stays put when the words change */
+.idea { display: flex; align-items: center; gap: 0.7rem; min-height: 3.2rem; margin: 0.4rem 0; }
+.idea .btn { flex: none; }
+.idea .art-line { text-align: left; margin: 0; line-height: 1.35; }
 .swatches { display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin: 0.4rem 0; }
 .swatch { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--rule); background: var(--c); cursor: pointer; padding: 0; font-size: 1rem; }
 .swatch.eraser, .swatch.white { box-shadow: 0 0 0 2px #adb5bd; }
@@ -126,6 +130,14 @@ a.corner:hover { border-color: var(--accent); }
 .stickers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
 .sticker { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }
 .sticker[aria-pressed="true"] { border-color: var(--accent); }
+@media (max-width: 30rem) { /* colours, brushes and the paper on one small screen */
+  .swatches:has(+ .brushes) { flex-wrap: nowrap; gap: 0.25rem; align-items: center; }
+  .swatches:has(+ .brushes) .swatch { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; line-height: 1; font-size: 0.8rem; }
+  .pad + .stickers { flex-wrap: nowrap; gap: 0.15rem; }
+  .pad + .stickers .sticker { flex: 1 1 0; min-width: 0; padding: 0.1rem 0; font-size: 1.35rem; }
+  .brushes { gap: 0.3rem; margin: 0.45rem 0; }
+  .brushes .btn { padding: 0.3em 0.55em; font-size: 0.82rem; white-space: nowrap; }
+}
 .colour-page { width: 100%; max-width: 30rem; margin: 0.5rem auto; background: #fff; border: 3px solid var(--rule); border-radius: 14px; overflow: hidden; }
 .colour-svg { display: block; width: 100%; height: auto; }
 .colour-svg [role="button"] { cursor: pointer; }

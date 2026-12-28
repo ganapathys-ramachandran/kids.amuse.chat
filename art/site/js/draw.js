@@ -1,6 +1,6 @@
 // Draw pad: draw with a finger or mouse. Pick a colour and a brush, or stamp stickers. 🪞 Mirror draws on
 // both sides at once; ✳️ Kaleidoscope draws 8 ways around the middle. ✨ Magic pattern makes one for you.
-// ↩️ Undo, 🧹 Clear, 💾 Save picture (a PNG, saved on this device). Nothing else is kept.
+// 🎲 Idea says what you could draw (js/ideas.js). ↩️ Undo, 🧹 Clear, 💾 Save picture (a PNG, saved on this device). Nothing else is kept.
 (function (root) {
   "use strict";
   const A = root.ArtLogic;
@@ -57,8 +57,8 @@
     b.addEventListener("click", () => {
       mode = k;
       sync();
-      line.textContent = k === "mirror" ? "Mirror: whatever you draw on one side appears on the other!"
-        : k === "kaleido" ? "Kaleidoscope: every line is drawn 8 ways around the middle. Try little squiggles!" : "Plain drawing.";
+      line.textContent = k === "mirror" ? "Draw on one side, and look at the other!"
+        : k === "kaleido" ? "Every line is drawn 8 ways. Try little squiggles!" : "Plain drawing.";
     });
     return [k, b];
   });
@@ -71,6 +71,9 @@
     });
     return [s, b];
   });
+  const nextIdea = root.ArtIdeas.dealer(root.ArtIdeas.IDEAS, Math.random);
+  const idea = el("button", { type: "button", className: "btn small", textContent: "🎲 Idea" });
+  idea.addEventListener("click", () => (line.textContent = nextIdea()));
   const magic = el("button", { type: "button", className: "btn small", textContent: "✨ Magic pattern" });
   const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
   const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
@@ -212,15 +215,15 @@
 
   stage.replaceChildren(
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches),
-    el("div", { className: "row-buttons" }, ...sizes.map((x) => x[1])),
-    el("div", { className: "row-buttons" }, ...modes.map((x) => x[1])),
+    el("div", { className: "row-buttons brushes" }, ...sizes.map((x) => x[1])),
+    el("div", { className: "row-buttons brushes" }, ...modes.map((x) => x[1])),
+    el("div", { className: "idea" }, idea, line), // above the paper, where it is seen
     canvas,
     el("div", { className: "stickers", role: "group", "aria-label": "Stickers" }, ...stickers.map((x) => x[1])),
-    el("div", { className: "row-buttons" }, magic, undoBtn, clear, save),
-    line
+    el("div", { className: "row-buttons" }, undoBtn, clear, magic, save)
   );
   fit();
   sync();
-  line.textContent = "Pick a colour and draw! Try 🪞 Mirror or ✳️ Kaleidoscope for magic.";
+  line.textContent = "Nothing in your head? Roll the dice for an idea!";
   root.DrawPad = { canvas, mode: () => mode, colour: () => colour, strokes: () => strokes, undo: () => undo.length, size: () => [W, H] }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);
