@@ -33,7 +33,7 @@ Purr with your tongue for *perrrro*!
 ## c6b
 
 - **elefante** (*elefanteh*) · elephant 🐘
-- **pavo real** (*pabo real*) · peacock 🦚
+- **pavo real** (*pabo reh al*) · peacock 🦚
 - **pez** (*pes*) · fish 🐟
 
 @churro: The elephant is only a painting on the barn. But a very good one, no? 🎨
@@ -43,7 +43,7 @@ Purr with your tongue for *perrrro*!
 
 ## c6c
 
-Animals speak Spanish too! A dog says **guau** (*gwow*), and a rooster says **kikirikí**. 🐓
+Animals speak Spanish too! A dog says **guau** (*gwow*), and a rooster says **kikirikí** (*keekeereekee*). 🐓
 
 And **pavo real**, the peacock, means *royal turkey*. Don't tell the peacock.
 

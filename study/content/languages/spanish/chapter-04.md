@@ -23,12 +23,14 @@ Quick, what do I say? 🚪
 
 Wave and say it. Remember, the h is silent!
 
-- **hola** (*ola*) · hello 🙏
+- **hola** (*ola*) · hello 👋
 - **gracias** (*grasyas*) · thank you 💛
 
 @churro: **¡Hola, Dosai!** I'm **Churro**: flour, water, and a lot of sugar. Have some!
 
-Gracias, Churro!
+@churro: Where I live, we say it *grathyas*. In Mexico, *grasyas*. Both are right!
+
+@dosa: Then I'll say it both ways. Gracias, gracias!
 
 → [More words ▶](#c4b)
 → [Chapter 4 start](#spanish4)

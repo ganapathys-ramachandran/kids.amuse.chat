@@ -23,7 +23,7 @@ Three holes! I only have one. I'm impressed. 🥨
 
 Say it with a smile:
 
-- **Hallo** (*halo*) · hello 🙏
+- **Hallo** (*halo*) · hello 👋
 - **danke** (*dankeh*) · thank you 💛
 
 Danke for meeting me!

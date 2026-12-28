@@ -49,7 +49,7 @@ Cinco! One whole hand. ✋
 
 @vada: A clue! Say *dos*, *tres*, *siete*. In Sanskrit they are *dve*, *treeni*, *sapta*. Do you hear it? 🕵️
 
-Spanish grew out of Latin, and Latin and Sanskrit are distant cousins. Spain and India, one big old family of words!
+Spanish grew out of Latin, and Latin and Sanskrit are distant cousins. English and Hindi are in that big old family, too!
 
 → [Play the word game ▶](#c5game)
 → [Chapter 5 start](#spanish5)

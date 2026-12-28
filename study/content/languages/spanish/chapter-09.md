@@ -34,7 +34,7 @@ Point at things and ask!
 
 And three more to use every day:
 
-- **¿Cómo estás?** (*komo estas?*) · how are you? 🙂
+- **¿Cómo estás?** (*komo estahs?*) · how are you? 🙂
 - **Quiero agua** (*kyero agwa*) · I want water 💧
 - **Ven, vamos a jugar** (*ben, bamos a hoogar*) · come, let's play ⚽
 

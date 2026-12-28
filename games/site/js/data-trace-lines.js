@@ -174,7 +174,7 @@
  {
   "lang": "es",
   "word": "¿Cómo estás?",
-  "sound": "komo estas?",
+  "sound": "komo estahs?",
   "picture": "🙂",
   "meaning": "how are you?"
  },

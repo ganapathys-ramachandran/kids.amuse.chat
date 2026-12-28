@@ -23,7 +23,7 @@ Action words! Shoes on, everybody. 🏃
 
 Each of these is a whole sentence. Act them out!
 
-- **Leo** (*leo*) · I read 📖
+- **Leo** (*leh o*) · I read 📖
 - **Escribo** (*eskreebo*) · I write ✍️
 - **Como** (*komo*) · I eat 🍽️
 

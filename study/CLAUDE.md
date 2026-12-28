@@ -112,6 +112,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   (`isLong`), or it broke in the middle on a phone.
 - **Hindi and Sanskrit read** (2026-12-28): यह is *yeh* and वह *voh* (how people say them), कैसे/कैसी for a boy/girl, आप and भवान्/भवती for elders in chapter 9,
   Kabir's couplet spelt out in sounds, and a line of a real verse to count to eight (सर्वे भवन्तु सुखिनः). एषः बिडालः is kept without sandhi (एष), as beginners learn it.
+- **Spanish read** (2026-12-28): sounds an English reader would get wrong are split (*mah yor*, *leh o*, *reh al*), and a stressed last *a* is *ah* (*estahs*). `no para`, not
+  `no se para` (in much of Latin America that is "doesn't stand up"). Martí's line is "en julio como en enero" (some reprints say junio). Churro says *grathyas*, Mexico *grasyas*.
+  Hello is 👋 where people wave (Spanish, German, Mandarin) and 🙏 where they join hands.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

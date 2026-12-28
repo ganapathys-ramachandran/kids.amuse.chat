@@ -237,7 +237,7 @@ English readers. A fluent reader is welcome to check and add more.
 | sa | poem | मैत्री | maitree | 🤝 | friendship |
 | sa | poem | वसुधा | vasudhaa | 🌍 | the Earth |
 | sa | poem | कुटुम्बकम् | kutumbakam | 👨‍👩‍👧 | family |
-| es | hello | hola | ola | 🙏 | hello |
+| es | hello | hola | ola | 👋 | hello |
 | es | hello | gracias | grasyas | 💛 | thank you |
 | es | hello | sí | see | 👍 | yes |
 | es | hello | no | no | ✋ | no |
@@ -257,12 +257,12 @@ English readers. A fluent reader is welcome to check and add more.
 | es | animals | gato | gato | 🐱 | cat |
 | es | animals | elefante | elefanteh | 🐘 | elephant |
 | es | animals | vaca | baka | 🐄 | cow |
-| es | animals | pavo real | pabo real | 🦚 | peacock |
+| es | animals | pavo real | pabo reh al | 🦚 | peacock |
 | es | animals | pez | pes | 🐟 | fish |
 | es | family | abuelo | abwelo | 👴 | grandfather |
 | es | family | abuela | abwela | 👵 | grandmother |
-| es | family | hermano mayor | ermano mayor | 👦 | big brother |
-| es | family | hermana mayor | ermana mayor | 👧 | big sister |
+| es | family | hermano mayor | ermano mah yor | 👦 | big brother |
+| es | family | hermana mayor | ermana mah yor | 👧 | big sister |
 | es | family | bebé | bebeh | 👶 | baby |
 | es | family | amigo | ameego | 🤝 | friend |
 | es | colours | rojo | roho | 🔴 | red |
@@ -274,10 +274,10 @@ English readers. A fluent reader is welcome to check and add more.
 | es | talk | ¿Qué es esto? | keh es esto? | ❓ | what is this? |
 | es | talk | Esto es un gato | esto es oon gato | 🐱 | this is a cat |
 | es | talk | Me llamo Meena | meh yamo meena | 🙋 | my name is Meena |
-| es | talk | ¿Cómo estás? | komo estas? | 🙂 | how are you? |
+| es | talk | ¿Cómo estás? | komo estahs? | 🙂 | how are you? |
 | es | talk | Quiero agua | kyero agwa | 💧 | I want water |
 | es | talk | Ven, vamos a jugar | ben, bamos a hoogar | ⚽ | come, let's play |
-| es | actions | Leo | leo | 📖 | I read |
+| es | actions | Leo | leh o | 📖 | I read |
 | es | actions | Escribo | eskreebo | ✍️ | I write |
 | es | actions | Como | komo | 🍽️ | I eat |
 | es | actions | Bebo | bebo | 🥛 | I drink |
@@ -289,23 +289,23 @@ English readers. A fluent reader is welcome to check and add more.
 | es | questions | por qué | por keh | 🤔 | why |
 | es | questions | cuántos | kwantos | 🔢 | how many |
 | es | questions | cuál | kwal | 👉 | which one |
-| es | time | Ayer jugué | ayer hoogeh | ⏪ | yesterday I played |
+| es | time | Ayer jugué | ah yer hoogeh | ⏪ | yesterday I played |
 | es | time | Hoy juego | oy hwego | ⚽ | today I am playing |
 | es | time | Mañana jugaré | manyana hoogareh | ⏩ | tomorrow I will play |
-| es | time | Ayer leí | ayer leh ee | 📕 | yesterday I read |
-| es | time | Hoy leo | oy leo | 📖 | today I am reading |
+| es | time | Ayer leí | ah yer leh ee | 📕 | yesterday I read |
+| es | time | Hoy leh o | oy leh o | 📖 | today I am reading |
 | es | time | Mañana leeré | manyana leh eh reh | 🔖 | tomorrow I will read |
 | es | joining | pero | pero | ↩️ | but |
 | es | joining | así que | asee keh | ➡️ | so |
 | es | joining | porque | porkeh | 💡 | because |
 | es | joining | después | despwes | ⏭️ | after that |
 | es | joining | o | o | 🔀 | or |
-| es | joining | quizás | keesas | 🤷 | maybe |
+| es | joining | quizás | keesahs | 🤷 | maybe |
 | es | story | La liebre es muy rápida | la lyebreh es mooy rapeeda | 🐇 | the hare is very fast |
 | es | story | La tortuga es lenta | la tortooga es lenta | 🐢 | the tortoise is slow |
 | es | story | Las dos hacen una carrera | las dos asen oona karrera | 🏁 | the two of them have a race |
 | es | story | La liebre duerme un rato | la lyebreh dwermeh oon rato | 😴 | the hare sleeps for a while |
-| es | story | La tortuga no se para | la tortooga no seh para | 👣 | the tortoise doesn't stop |
+| es | story | La tortuga no para | la tortooga no para | 👣 | the tortoise doesn't stop |
 | es | story | Gana la tortuga | gana la tortooga | 🏆 | the tortoise wins |
 | es | poem | rosa | rosa | 🌹 | rose |
 | es | poem | cultivo | koolteebo | 🌱 | I grow |
@@ -313,7 +313,7 @@ English readers. A fluent reader is welcome to check and add more.
 | es | poem | mano | mano | ✋ | hand |
 | es | poem | sincero | seensero | 💛 | honest |
 | es | poem | poema | poema | 📜 | poem |
-| de | hello | Hallo | halo | 🙏 | hello |
+| de | hello | Hallo | halo | 👋 | hello |
 | de | hello | danke | dankeh | 💛 | thank you |
 | de | hello | ja | yah | 👍 | yes |
 | de | hello | nein | nine | ✋ | no |
@@ -389,7 +389,7 @@ English readers. A fluent reader is welcome to check and add more.
 | de | poem | hell | hel | 💡 | bright |
 | de | poem | klar | klahr | 💧 | clear |
 | de | poem | Wald | valt | 🌲 | forest |
-| zh | hello | 你好 | nǐ hǎo | 🙏 | hello |
+| zh | hello | 你好 | nǐ hǎo | 👋 | hello |
 | zh | hello | 谢谢 | xièxie | 💛 | thank you |
 | zh | hello | 是 | shì | 👍 | yes |
 | zh | hello | 不 | bù | ✋ | no |

@@ -45,11 +45,13 @@ And three more:
 
 His poem begins like this:
 
-**Cultivo una rosa blanca** (*koolteebo oona rosa blanka*).
+**Cultivo una rosa blanca** (*koolteebo oona rosa blanka*),
 
-*I grow a white rose.* He grows it all year long, for the honest friend who gives him a hand. Then he says he grows one for people who are unkind to him, too. 🤍
+**en julio como en enero** (*en hoolyo komo en enero*).
 
-Count the beats: every line has **eight**!
+*I grow a white rose, in July as in January.* It's for the honest friend who gives him a hand. Then he says he grows one for people who are unkind to him, too. 🤍
+
+Clap the first line, **eight** beats: *kool-tee-bo oo-na ro-sa blan-ka*! The others have eight, too.
 
 → [Play the word game ▶](#c15game)
 → [Chapter 15 start](#spanish15)
@@ -122,14 +124,14 @@ What does mano mean?
 
 ## c15q3Yes @pongal
 
-Correct! ✅ The one you hold out to a friend. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** 👋
+Correct! ✅ The one you hold out to a friend. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋
 
 → [Show me the menu](#menu)
 → [Back to the start](#start)
 
 ## c15q3No @pongal
 
-Not quite! So close! Mango is mango. Mano is hand. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** 👋
+Not quite! So close! Mango is mango. Mano is hand. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋
 
 → [Show me the menu](#menu)
 → [Back to the start](#start)

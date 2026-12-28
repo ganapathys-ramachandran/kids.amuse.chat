@@ -1834,7 +1834,7 @@
     "Say it with a smile:",
     {
      "list": [
-      "**Hallo** (*halo*) · hello 🙏",
+      "**Hallo** (*halo*) · hello 👋",
       "**danke** (*dankeh*) · thank you 💛"
      ]
     },

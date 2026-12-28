@@ -36,7 +36,7 @@ Glue words, part two:
 
 - **después** (*despwes*) · after that ⏭️
 - **o** (*o*) · or 🔀
-- **quizás** (*keesas*) · maybe 🤷
+- **quizás** (*keesahs*) · maybe 🤷
 
 → [Did you know? ▶](#c13c)
 → [Chapter 13 start](#spanish13)
@@ -48,7 +48,7 @@ Now stick two ideas together:
 - Tengo hambre, **así que** como. I'm hungry, **so** I'm eating.
 - Llueve, **pero** juego. It's raining, **but** I'm playing.
 
-Be polite, too! In many places you say **tú** (*too*) to a friend, and **usted** (*oosted*) to a grown-up you don't know well.
+Be polite, too! In many places you say **tú** (*too*) to a friend, and **usted** (*oosted*) to a grown-up you don't know well: **¿Cómo está usted?** (*komo estah oosted?*)
 
 → [Play the word game ▶](#c13game)
 → [Chapter 13 start](#spanish13)

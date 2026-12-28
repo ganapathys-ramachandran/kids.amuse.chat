@@ -23,7 +23,7 @@ Words can travel in time, too. ⏰
 
 **Ayer** is yesterday, **Hoy** is today, **Mañana** is tomorrow. Watch the end of the word!
 
-- **Ayer jugué** (*ayer hoogeh*) · yesterday I played ⏪
+- **Ayer jugué** (*ah yer hoogeh*) · yesterday I played ⏪
 - **Hoy juego** (*oy hwego*) · today I am playing ⚽
 - **Mañana jugaré** (*manyana hoogareh*) · tomorrow I will play ⏩
 
@@ -34,8 +34,8 @@ Words can travel in time, too. ⏰
 
 The same trick with reading:
 
-- **Ayer leí** (*ayer leh ee*) · yesterday I read 📕
-- **Hoy leo** (*oy leo*) · today I am reading 📖
+- **Ayer leí** (*ah yer leh ee*) · yesterday I read 📕
+- **Hoy leh o** (*oy leh o*) · today I am reading 📖
 - **Mañana leeré** (*manyana leh eh reh*) · tomorrow I will read 🔖
 
 → [Did you know? ▶](#c12c)

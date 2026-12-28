@@ -33,7 +33,7 @@ question in `trace-book.md`. Real, friendly things a child might say.
 | es | Esta es mi casa. | esta es mee kasa | 🏠 | this is my house |
 | es | Me llamo Meena. | meh yamo meena | 🙋 | my name is Meena |
 | es | Quiero agua. | kyero agwa | 💧 | I want water |
-| es | ¿Cómo estás? | komo estas? | 🙂 | how are you? |
+| es | ¿Cómo estás? | komo estahs? | 🙂 | how are you? |
 | de | Das ist eine Katze. | das ist ineh katseh | 🐱 | this is a cat |
 | de | Das ist mein Haus. | das ist mine house | 🏠 | this is my house |
 | de | Ich heiße Meena. | ikh hiseh meena | 🙋 | my name is Meena |

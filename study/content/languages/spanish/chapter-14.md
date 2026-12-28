@@ -35,7 +35,7 @@ Read slowly. Then read it again, faster.
 Now the race is on!
 
 - **La liebre duerme un rato** (*la lyebreh dwermeh oon rato*) · the hare sleeps for a while 😴
-- **La tortuga no se para** (*la tortooga no seh para*) · the tortoise doesn't stop 👣
+- **La tortuga no para** (*la tortooga no para*) · the tortoise doesn't stop 👣
 - **Gana la tortuga** (*gana la tortooga*) · the tortoise wins 🏆
 
 → [Did you know? ▶](#c14c)
@@ -45,7 +45,7 @@ Now the race is on!
 
 You just read a whole story! 🎉 Slow and steady, just like learning a language.
 
-Spanish has two words for *the*: **la** (*la*) and **el** (*el*). It's **la** tortuga, but **el** gato. Learn the little word along with the big one, and you'll always get it right.
+When there's only one of something, Spanish has two words for *the*: **la** (*la*) and **el** (*el*). It's **la** tortuga, but **el** gato. Learn the little word along with the big one, and you'll always get it right.
 
 → [Play the word game ▶](#c14game)
 → [Chapter 14 start](#spanish14)
@@ -97,14 +97,14 @@ What did the tortoise do?
 
 ## c14q2Yes @pongal
 
-Correct! ✅ No se para. Step, step, step.
+Correct! ✅ No para. Step, step, step.
 
 → [Next question ▶](#c14q3)
 → [Chapter 14 start](#spanish14)
 
 ## c14q2No @pongal
 
-Not quite! No taxis in this story! No se para: she didn't stop.
+Not quite! No taxis in this story! No para: she didn't stop.
 
 → [Next question ▶](#c14q3)
 → [Chapter 14 start](#spanish14)

@@ -23,7 +23,7 @@ It's like looking in a mirror! What do I say? 🤍
 
 @bao: **你好！** I'm **Bao**, a steamed bun. Mushrooms and cabbage inside, and a lot of warm air. 🥟
 
-- **你好** (*nǐ hǎo*) · hello 🙏
+- **你好** (*nǐ hǎo*) · hello 👋
 - **谢谢** (*xièxie*) · thank you 💛
 
 **你** is *you* and **好** is *good*. You good! In 你好, the first word goes up instead of dipping: *ní hǎo*.

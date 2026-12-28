@@ -11,7 +11,7 @@ words: rojo | verde | azul
 
 📖 **Chapter 8: Colours**
 
-*It was a piñata, full of sweets, with paper in every colour. Dosai wanted to look at it for ever.*
+*It was a piñata (say* peenyata*), full of sweets, with paper in every colour. Dosai wanted to look at it for ever.*
 
 Before it bursts, let's name the colours! 🪅
 

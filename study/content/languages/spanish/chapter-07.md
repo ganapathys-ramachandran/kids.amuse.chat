@@ -25,7 +25,7 @@ At this end of the table:
 
 - **abuelo** (*abwelo*) · grandfather 👴
 - **abuela** (*abwela*) · grandmother 👵
-- **hermano mayor** (*ermano mayor*) · big brother 👦
+- **hermano mayor** (*ermano mah yor*) · big brother 👦
 
 → [More words ▶](#c7b)
 → [Chapter 7 start](#spanish7)
@@ -34,7 +34,7 @@ At this end of the table:
 
 And at the other end:
 
-- **hermana mayor** (*ermana mayor*) · big sister 👧
+- **hermana mayor** (*ermana mah yor*) · big sister 👧
 - **bebé** (*bebeh*) · baby 👶
 - **amigo** (*ameego*) · friend 🤝
 

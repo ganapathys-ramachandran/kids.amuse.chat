@@ -78,7 +78,7 @@ And the next row:
 
 Spanish has 27 letters: the 26 you know, and **ñ**. Long ago, people wrote two n's. To save space, they put one on top of the other, and it became a little wave! 🌊
 
-For **rr**, let your tongue purr like a tiny motor: *perrrro*!
+For **rr**, let your tongue purr like a tiny motor: *perrrro*! An **r** at the start of a word purrs too: *rrrosa*.
 
 → [Trace the letters ▶](#c2write)
 → [Chapter 2 start](#spanish2)

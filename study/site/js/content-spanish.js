@@ -1304,7 +1304,7 @@
   "c2d": {
    "say": [
     "Spanish has 27 letters: the 26 you know, and **ñ**. Long ago, people wrote two n's. To save space, they put one on top of the other, and it became a little wave! 🌊",
-    "For **rr**, let your tongue purr like a tiny motor: *perrrro*!"
+    "For **rr**, let your tongue purr like a tiny motor: *perrrro*! An **r** at the start of a word purrs too: *rrrosa*."
    ],
    "replies": [
     {
@@ -1819,7 +1819,7 @@
     "Wave and say it. Remember, the h is silent!",
     {
      "list": [
-      "**hola** (*ola*) · hello 🙏",
+      "**hola** (*ola*) · hello 👋",
       "**gracias** (*grasyas*) · thank you 💛"
      ]
     },
@@ -1827,7 +1827,14 @@
      "who": "churro",
      "text": "**¡Hola, Dosai!** I'm **Churro**: flour, water, and a lot of sugar. Have some!"
     },
-    "Gracias, Churro!"
+    {
+     "who": "churro",
+     "text": "Where I live, we say it *grathyas*. In Mexico, *grasyas*. Both are right!"
+    },
+    {
+     "who": "dosa",
+     "text": "Then I'll say it both ways. Gracias, gracias!"
+    }
    ],
    "replies": [
     {
@@ -2138,7 +2145,7 @@
      "who": "vada",
      "text": "A clue! Say *dos*, *tres*, *siete*. In Sanskrit they are *dve*, *treeni*, *sapta*. Do you hear it? 🕵️"
     },
-    "Spanish grew out of Latin, and Latin and Sanskrit are distant cousins. Spain and India, one big old family of words!"
+    "Spanish grew out of Latin, and Latin and Sanskrit are distant cousins. English and Hindi are in that big old family, too!"
    ],
    "replies": [
     {
@@ -2380,7 +2387,7 @@
     {
      "list": [
       "**elefante** (*elefanteh*) · elephant 🐘",
-      "**pavo real** (*pabo real*) · peacock 🦚",
+      "**pavo real** (*pabo reh al*) · peacock 🦚",
       "**pez** (*pes*) · fish 🐟"
      ]
     },
@@ -2402,7 +2409,7 @@
   },
   "c6c": {
    "say": [
-    "Animals speak Spanish too! A dog says **guau** (*gwow*), and a rooster says **kikirikí**. 🐓",
+    "Animals speak Spanish too! A dog says **guau** (*gwow*), and a rooster says **kikirikí** (*keekeereekee*). 🐓",
     "And **pavo real**, the peacock, means *royal turkey*. Don't tell the peacock."
    ],
    "replies": [
@@ -2625,7 +2632,7 @@
      "list": [
       "**abuelo** (*abwelo*) · grandfather 👴",
       "**abuela** (*abwela*) · grandmother 👵",
-      "**hermano mayor** (*ermano mayor*) · big brother 👦"
+      "**hermano mayor** (*ermano mah yor*) · big brother 👦"
      ]
     }
    ],
@@ -2645,7 +2652,7 @@
     "And at the other end:",
     {
      "list": [
-      "**hermana mayor** (*ermana mayor*) · big sister 👧",
+      "**hermana mayor** (*ermana mah yor*) · big sister 👧",
       "**bebé** (*bebeh*) · baby 👶",
       "**amigo** (*ameego*) · friend 🤝"
      ]
@@ -2862,7 +2869,7 @@
   "spanish8": {
    "say": [
     "📖 **Chapter 8: Colours**",
-    "*It was a piñata, full of sweets, with paper in every colour. Dosai wanted to look at it for ever.*",
+    "*It was a piñata (say* peenyata*), full of sweets, with paper in every colour. Dosai wanted to look at it for ever.*",
     "Before it bursts, let's name the colours! 🪅"
    ],
    "replies": [
@@ -3169,7 +3176,7 @@
     "And three more to use every day:",
     {
      "list": [
-      "**¿Cómo estás?** (*komo estas?*) · how are you? 🙂",
+      "**¿Cómo estás?** (*komo estahs?*) · how are you? 🙂",
       "**Quiero agua** (*kyero agwa*) · I want water 💧",
       "**Ven, vamos a jugar** (*ben, bamos a hoogar*) · come, let's play ⚽"
      ]
@@ -3409,7 +3416,7 @@
     "Each of these is a whole sentence. Act them out!",
     {
      "list": [
-      "**Leo** (*leo*) · I read 📖",
+      "**Leo** (*leh o*) · I read 📖",
       "**Escribo** (*eskreebo*) · I write ✍️",
       "**Como** (*komo*) · I eat 🍽️"
      ]
@@ -3933,7 +3940,7 @@
     "**Ayer** is yesterday, **Hoy** is today, **Mañana** is tomorrow. Watch the end of the word!",
     {
      "list": [
-      "**Ayer jugué** (*ayer hoogeh*) · yesterday I played ⏪",
+      "**Ayer jugué** (*ah yer hoogeh*) · yesterday I played ⏪",
       "**Hoy juego** (*oy hwego*) · today I am playing ⚽",
       "**Mañana jugaré** (*manyana hoogareh*) · tomorrow I will play ⏩"
      ]
@@ -3955,8 +3962,8 @@
     "The same trick with reading:",
     {
      "list": [
-      "**Ayer leí** (*ayer leh ee*) · yesterday I read 📕",
-      "**Hoy leo** (*oy leo*) · today I am reading 📖",
+      "**Ayer leí** (*ah yer leh ee*) · yesterday I read 📕",
+      "**Hoy leh o** (*oy leh o*) · today I am reading 📖",
       "**Mañana leeré** (*manyana leh eh reh*) · tomorrow I will read 🔖"
      ]
     }
@@ -4219,7 +4226,7 @@
      "list": [
       "**después** (*despwes*) · after that ⏭️",
       "**o** (*o*) · or 🔀",
-      "**quizás** (*keesas*) · maybe 🤷"
+      "**quizás** (*keesahs*) · maybe 🤷"
      ]
     }
    ],
@@ -4243,7 +4250,7 @@
       "Llueve, **pero** juego. It's raining, **but** I'm playing."
      ]
     },
-    "Be polite, too! In many places you say **tú** (*too*) to a friend, and **usted** (*oosted*) to a grown-up you don't know well."
+    "Be polite, too! In many places you say **tú** (*too*) to a friend, and **usted** (*oosted*) to a grown-up you don't know well: **¿Cómo está usted?** (*komo estah oosted?*)"
    ],
    "replies": [
     {
@@ -4486,7 +4493,7 @@
     {
      "list": [
       "**La liebre duerme un rato** (*la lyebreh dwermeh oon rato*) · the hare sleeps for a while 😴",
-      "**La tortuga no se para** (*la tortooga no seh para*) · the tortoise doesn't stop 👣",
+      "**La tortuga no para** (*la tortooga no para*) · the tortoise doesn't stop 👣",
       "**Gana la tortuga** (*gana la tortooga*) · the tortoise wins 🏆"
      ]
     }
@@ -4505,7 +4512,7 @@
   "c14c": {
    "say": [
     "You just read a whole story! 🎉 Slow and steady, just like learning a language.",
-    "Spanish has two words for *the*: **la** (*la*) and **el** (*el*). It's **la** tortuga, but **el** gato. Learn the little word along with the big one, and you'll always get it right."
+    "When there's only one of something, Spanish has two words for *the*: **la** (*la*) and **el** (*el*). It's **la** tortuga, but **el** gato. Learn the little word along with the big one, and you'll always get it right."
    ],
    "replies": [
     {
@@ -4622,7 +4629,7 @@
   "c14q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ No se para. Step, step, step."
+    "Correct! ✅ No para. Step, step, step."
    ],
    "replies": [
     {
@@ -4638,7 +4645,7 @@
   "c14q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! No taxis in this story! No se para: she didn't stop."
+    "Not quite! No taxis in this story! No para: she didn't stop."
    ],
    "replies": [
     {
@@ -4767,9 +4774,10 @@
   "c15c": {
    "say": [
     "His poem begins like this:",
-    "**Cultivo una rosa blanca** (*koolteebo oona rosa blanka*).",
-    "*I grow a white rose.* He grows it all year long, for the honest friend who gives him a hand. Then he says he grows one for people who are unkind to him, too. 🤍",
-    "Count the beats: every line has **eight**!"
+    "**Cultivo una rosa blanca** (*koolteebo oona rosa blanka*),",
+    "**en julio como en enero** (*en hoolyo komo en enero*).",
+    "*I grow a white rose, in July as in January.* It's for the honest friend who gives him a hand. Then he says he grows one for people who are unkind to him, too. 🤍",
+    "Clap the first line, **eight** beats: *kool-tee-bo oo-na ro-sa blan-ka*! The others have eight, too."
    ],
    "replies": [
     {
@@ -4934,7 +4942,7 @@
   "c15q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The one you hold out to a friend. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** 👋"
+    "Correct! ✅ The one you hold out to a friend. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋"
    ],
    "replies": [
     {
@@ -4950,7 +4958,7 @@
   "c15q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! So close! Mango is mango. Mano is hand. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** 👋"
+    "Not quite! So close! Mango is mango. Mano is hand. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋"
    ],
    "replies": [
     {

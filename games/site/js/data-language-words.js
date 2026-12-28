@@ -1832,7 +1832,7 @@
   "set": "hello",
   "word": "hola",
   "sound": "ola",
-  "emoji": "🙏",
+  "emoji": "👋",
   "meaning": "hello"
  },
  {
@@ -1991,7 +1991,7 @@
   "lang": "es",
   "set": "animals",
   "word": "pavo real",
-  "sound": "pabo real",
+  "sound": "pabo reh al",
   "emoji": "🦚",
   "meaning": "peacock"
  },
@@ -2023,7 +2023,7 @@
   "lang": "es",
   "set": "family",
   "word": "hermano mayor",
-  "sound": "ermano mayor",
+  "sound": "ermano mah yor",
   "emoji": "👦",
   "meaning": "big brother"
  },
@@ -2031,7 +2031,7 @@
   "lang": "es",
   "set": "family",
   "word": "hermana mayor",
-  "sound": "ermana mayor",
+  "sound": "ermana mah yor",
   "emoji": "👧",
   "meaning": "big sister"
  },
@@ -2127,7 +2127,7 @@
   "lang": "es",
   "set": "talk",
   "word": "¿Cómo estás?",
-  "sound": "komo estas?",
+  "sound": "komo estahs?",
   "emoji": "🙂",
   "meaning": "how are you?"
  },
@@ -2151,7 +2151,7 @@
   "lang": "es",
   "set": "actions",
   "word": "Leo",
-  "sound": "leo",
+  "sound": "leh o",
   "emoji": "📖",
   "meaning": "I read"
  },
@@ -2247,7 +2247,7 @@
   "lang": "es",
   "set": "time",
   "word": "Ayer jugué",
-  "sound": "ayer hoogeh",
+  "sound": "ah yer hoogeh",
   "emoji": "⏪",
   "meaning": "yesterday I played"
  },
@@ -2271,15 +2271,15 @@
   "lang": "es",
   "set": "time",
   "word": "Ayer leí",
-  "sound": "ayer leh ee",
+  "sound": "ah yer leh ee",
   "emoji": "📕",
   "meaning": "yesterday I read"
  },
  {
   "lang": "es",
   "set": "time",
-  "word": "Hoy leo",
-  "sound": "oy leo",
+  "word": "Hoy leh o",
+  "sound": "oy leh o",
   "emoji": "📖",
   "meaning": "today I am reading"
  },
@@ -2335,7 +2335,7 @@
   "lang": "es",
   "set": "joining",
   "word": "quizás",
-  "sound": "keesas",
+  "sound": "keesahs",
   "emoji": "🤷",
   "meaning": "maybe"
  },
@@ -2374,8 +2374,8 @@
  {
   "lang": "es",
   "set": "story",
-  "word": "La tortuga no se para",
-  "sound": "la tortooga no seh para",
+  "word": "La tortuga no para",
+  "sound": "la tortooga no para",
   "emoji": "👣",
   "meaning": "the tortoise doesn't stop"
  },
@@ -2440,7 +2440,7 @@
   "set": "hello",
   "word": "Hallo",
   "sound": "halo",
-  "emoji": "🙏",
+  "emoji": "👋",
   "meaning": "hello"
  },
  {
@@ -3048,7 +3048,7 @@
   "set": "hello",
   "word": "你好",
   "sound": "nǐ hǎo",
-  "emoji": "🙏",
+  "emoji": "👋",
   "meaning": "hello"
  },
  {
