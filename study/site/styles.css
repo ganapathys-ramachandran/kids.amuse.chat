@@ -256,7 +256,7 @@ a { color: var(--accent); }
 .seen .not-cat .tag { background: var(--bad); color: #fff; }
 
 /* How Idly sees pictures */
-.pixels { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; width: 100%; max-width: 19rem; margin: 0.3rem 0 0.4rem; }
+.pixels { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 19rem; margin: 0.3rem 0 0.4rem; }
 .px {
   aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid var(--rule); border-radius: 5px; cursor: pointer;
   background: var(--bg); color: var(--muted); font: inherit; font-size: 0.85rem; font-weight: 700;
@@ -313,7 +313,7 @@ a.lesson:hover { border-color: var(--accent); }
 /* ---------- Coding lesson: recipe and Botty the robot ---------- */
 .recipe-done { margin: 0.4rem 0; padding-left: 1.4rem; }
 .recipe-done li { margin: 0.15rem 0; font-weight: 700; }
-.robot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; max-width: 17rem; margin: 0.4rem 0 0.6rem; }
+.robot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 17rem; margin: 0.4rem 0 0.6rem; }
 /* On a short phone, leave room for the arrows under the board. */
 @media (max-height: 700px) and (max-width: 480px) { .robot-grid { max-width: 13.5rem; } }
 .robot .bot-line.above { min-height: 3.4rem; }
@@ -322,7 +322,7 @@ a.lesson:hover { border-color: var(--accent); }
   background: var(--bg); border: 2px solid var(--rule); border-radius: 10px; transition: background-color 0.15s;
 }
 .robot-grid .cell.wall { background: var(--rule); }
-.robot-grid.big { grid-template-columns: repeat(6, 1fr); max-width: 19rem; }
+.robot-grid.big { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 19rem; }
 .robot-grid.big .cell { font-size: 1.25rem; }
 .robot-grid .cell.trail { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); border-color: var(--accent); }
 .robot-grid .cell.bot { border-color: var(--accent); }

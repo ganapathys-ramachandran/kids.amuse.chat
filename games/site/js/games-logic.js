@@ -78,6 +78,24 @@
     return 1;
   }
 
+  // Playing together: people pass one phone, each with an animal (the same ones as in Snakes & Ladders). `pairs` is how
+  // many each has found. A pair means another go; a miss passes the turn on. `first` starts.
+  const PEOPLE = Object.freeze([["🐘", "Elephant"], ["🦚", "Peacock"], ["🐒", "Monkey"]].map(([token, name]) => Object.freeze({ token, name })));
+
+  function newTeam(count, first = 0) {
+    const n = Math.max(1, Math.min(PEOPLE.length, Math.floor(count) || 1));
+    return Object.freeze({ turn: first % n, pairs: Object.freeze(Array(n).fill(0)) });
+  }
+
+  function teamAfter(team, event) {
+    if (event === "miss") return Object.freeze({ ...team, turn: (team.turn + 1) % team.pairs.length });
+    if (event !== "match" && event !== "done") return team;
+    return Object.freeze({ ...team, pairs: Object.freeze(team.pairs.map((p, i) => (i === team.turn ? p + 1 : p))) });
+  }
+
+  // Everyone with the most pairs (more than one of them when it's a draw).
+  const leaders = (team) => team.pairs.map((p, i) => (p === Math.max(...team.pairs) ? i : -1)).filter((i) => i >= 0);
+
   /* ---------- Spot the AI ---------- */
 
   const SPOT_ANSWERS = Object.freeze(["real", "ai", "check"]);
@@ -115,7 +133,7 @@
   const api = {
     seeded, shuffle,
     mazeKind, mazeStars,
-    MEMORY_FACES, MEMORY_NAMES, newMemory, flip, closeMiss, memoryStars,
+    MEMORY_FACES, MEMORY_NAMES, newMemory, flip, closeMiss, memoryStars, PEOPLE, newTeam, teamAfter, leaders,
     SPOT_ANSWERS, spotRounds, spotRight,
     PADS, MAX_BEATS, beatsFor, rhythmPattern, checkTaps,
   };

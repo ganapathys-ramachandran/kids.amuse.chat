@@ -1,5 +1,6 @@
 """No page of the assembled site slides sideways on the narrowest phones (320 px). Long words, above all Tamil ones, are what breaks it.
-Letters are wider on some devices, so every page is measured with wide ones (Verdana, or DejaVu on Linux). Every page is loaded in an iframe in headless Chrome, with the network off. Skipped locally without Chrome, required in CI.
+Letters are wider on some devices, so every page is measured with wide ones (Verdana, or DejaVu on Linux).
+A game's biggest board (its Advanced button) is opened too, and no box may hide something cut off at its side: Snakes & Ladders once lost its tenth column that way. Every page is loaded in an iframe in headless Chrome, with the network off. Skipped locally without Chrome, required in CI.
 """
 
 import html
@@ -24,6 +25,21 @@ CANDIDATES = [os.environ.get("CHROME", ""), "/Applications/Google Chrome.app/Con
               "/Applications/Chromium.app/Contents/MacOS/Chromium", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 SCRIPT = """
 const pages = PAGES, found = [];
+// Boxes that hide what sticks out at their side (a page that only looks as if it fits). Drawings and decoration may.
+function cut(d) {
+  const w = d.defaultView, out = [];
+  for (const box of d.querySelectorAll("main *")) {
+    if (box.closest("svg, [aria-hidden=true], .face") || box.clientWidth < 2 /* words for screen readers */ || !/hidden|clip/.test(w.getComputedStyle(box).overflowX)) continue;
+    if (box.scrollWidth > box.clientWidth + 1) out.push(`${box.className || box.tagName} hides ${box.scrollWidth - box.clientWidth} px`);
+  }
+  const game = d.querySelector("#game"); // and nothing in a game sticks out of its card
+  const wide = game && game.querySelector(".rangoli, .chess, .word-grid"); // these boards use the page's margins, too
+  const edge = wide ? d.documentElement.clientWidth - 1 : game ? game.getBoundingClientRect().right + 1 : 0;
+  for (const e of game ? game.querySelectorAll("button, .sqr, [role=group], p") : []) {
+    if (e.offsetWidth > 1 && e.getBoundingClientRect().right > edge) out.push(`${e.className || e.tagName} sticks out of the game`);
+  }
+  return out;
+}
 let i = 0, open = 0;
 function next() {
   if (i >= pages.length) {
@@ -33,11 +49,14 @@ function next() {
   const page = pages[i++];
   const f = document.createElement("iframe");
   open++;
-  f.style.cssText = "width:WIDTHpx;height:640px;border:0";
+  f.style.cssText = "width:WIDTHpx;height:700px;border:0";
   f.onload = () => setTimeout(() => {
     const de = f.contentDocument.documentElement;
+    const cuts = cut(f.contentDocument);
+    for (const b of f.contentDocument.querySelectorAll("main button")) if (/Advanced/.test(b.textContent) && !b.disabled) { b.click(); break; }
+    cuts.push(...cut(f.contentDocument));
     found.push([page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length,
-      Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999)]);
+      Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999), [...new Set(cuts)]]);
     f.remove(); open--; next();
   }, 900);
   f.src = page;
@@ -86,7 +105,8 @@ class NarrowPhoneTests(unittest.TestCase):
         self.assertEqual(sorted(f[0] for f in found), pages, "every page was measured")
         self.assertEqual([f[0] for f in found if f[1] != WIDTH or not f[3]], [], "each page had its width and its styles")
         self.assertEqual([f"{page} by {over} px" for page, _, over, *_ in found if over > 0], [], "pages wider than the phone")
-        boards = {page: small for page, *_, small in found if small < 999}
+        self.assertEqual({page: cuts for page, *_, cuts in found if cuts}, {}, "something is cut off at the side of a box")
+        boards = {page: small for page, *_, small, _ in found if small < 999}
         self.assertEqual(sorted(boards), [f"games/{g}/index.html" for g in ("chess", "rangoli", "words")])
         self.assertEqual({p: w for p, w in boards.items() if w < 24}, {}, "squares too small for a finger")
 

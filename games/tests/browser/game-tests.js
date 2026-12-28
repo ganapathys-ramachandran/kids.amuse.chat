@@ -147,6 +147,47 @@
       assert(!shown(button("Play again 🔄")), "hidden again");
       noNull();
     });
+
+    test("on a narrow phone every open card stays in the box", async () => {
+      stage.style.width = "270px";
+      button("🧒").click();
+      for (const [a, b] of pairsOf()) {
+        cards()[a].click();
+        cards()[b].click();
+      }
+      const edge = $(".memory", stage).getBoundingClientRect().right + 1;
+      assert(cards().every((c) => c.getBoundingClientRect().right <= edge), "no card is cut off");
+      stage.style.width = "";
+      button("🧒").click();
+    });
+
+    test("two people: a pair is another go, a miss passes the phone, and everyone is cheered", async () => {
+      assert(!shown($(".players", stage)), "no scores when alone");
+      button("🐘🦚").click();
+      const team = () => window.MemoryGame.team();
+      const now = () => $(".players .now", stage).textContent;
+      eq(now(), "🐘 0");
+      const p = pairsOf();
+      cards()[p[0][0]].click();
+      cards()[p[0][1]].click();
+      eq(now(), "🐘 1");
+      assert(/another go/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      cards()[p[1][0]].click();
+      cards()[p[2][0]].click();
+      eq(now(), "🐘 1", "the turn passes once the cards are back");
+      await waitFor(() => team().turn === 1, "the peacock's turn");
+      eq(now(), "🦚 0");
+      for (const [a, b] of p.slice(1)) {
+        cards()[a].click();
+        cards()[b].click();
+      }
+      eq($(".bot-line").textContent, "🦚 Peacock found 5 pairs! 🎉 Well played, everyone.");
+      button("Play again 🔄").click();
+      eq(now(), "🦚 0", "the next one starts");
+      button("🧒").click();
+      assert(!shown($(".players", stage)));
+      noNull();
+    });
   }
 
   /* ---------- Spot the AI ---------- */

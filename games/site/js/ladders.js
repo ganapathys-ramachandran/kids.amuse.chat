@@ -182,7 +182,7 @@
 
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...Object.values(boards)),
-    el("div", { className: "row-buttons ladders-teams", role: "group", "aria-label": "Who is playing?" }, ...Object.values(teams)),
+    el("div", { className: "row-buttons teams", role: "group", "aria-label": "Who is playing?" }, ...Object.values(teams)),
     grid,
     el("div", { className: "row-buttons ladders-controls" }, die, roll, again),
     line

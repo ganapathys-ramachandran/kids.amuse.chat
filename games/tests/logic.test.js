@@ -82,6 +82,24 @@ test("memory stars", () => {
   assert.equal(G.memoryStars(5, 6), 0, "can't finish in fewer moves than pairs");
 });
 
+test("playing together: a pair is another go, a miss passes the turn, and draws are shared", () => {
+  let t = G.newTeam(3, 4);
+  assert.deepEqual([t.turn, t.pairs], [1, [0, 0, 0]], "the second one starts");
+  t = G.teamAfter(t, "flip");
+  assert.equal(t.turn, 1);
+  t = G.teamAfter(t, "match");
+  assert.deepEqual([t.turn, t.pairs], [1, [0, 1, 0]]);
+  t = G.teamAfter(G.teamAfter(t, "miss"), "miss");
+  assert.equal(t.turn, 0, "round to the first again");
+  assert.deepEqual(G.leaders(t), [1]);
+  t = G.teamAfter(t, "done");
+  assert.deepEqual(G.leaders(t), [0, 1]);
+  for (const odd of [0, -2, NaN, "x"]) assert.equal(G.newTeam(odd).pairs.length, 1);
+  assert.equal(G.newTeam(99).pairs.length, G.PEOPLE.length);
+  const { PLAYERS, TEAMS } = require("../site/js/ladders-logic.js");
+  assert.deepEqual(G.PEOPLE.map((p) => ({ ...p })), TEAMS.three.map((p) => ({ ...PLAYERS[p] })), "the same animals as in Snakes & Ladders");
+});
+
 /* ---------- Spot the AI ---------- */
 
 test("spot data: real, ai or check answers, short clear text, plenty of both kinds, no duplicates", () => {
