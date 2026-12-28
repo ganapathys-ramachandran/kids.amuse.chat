@@ -15,7 +15,7 @@
   "true1": "Honeybees dance to tell each other where the flowers are.",
   "true2": "Some ants look after tiny insects, like farmers with cows.",
   "fib": "A spider is an insect.",
-  "why": "Insects have six legs. Spiders have eight, so they're in a different family."
+  "why": "Insects have six legs. Spiders have eight, so they're in a different group."
  },
  {
   "topic": "animals",
@@ -176,7 +176,7 @@
   "true1": "A tomato is a fruit, to a plant scientist.",
   "true2": "Honey keeps for years, if the lid stays on.",
   "fib": "Mice make the holes in Swiss cheese.",
-  "why": "They're bubbles of gas, made by tiny living things in the cheese. The mice would like an apology."
+  "why": "They're bubbles of gas from tiny living things. The bubbles start at teeny bits of hay in the milk! The mice would like an apology."
  },
  {
   "topic": "nature",

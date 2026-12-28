@@ -9,7 +9,7 @@ The chat at /fun/fib/. Vadai says three things; one is made up. `why` says what'
 | topic | true1 | true2 | fib | why |
 |---|---|---|---|---|
 | animals | Flamingos in a group are called a flamboyance. | Sea otters sometimes hold hands while they sleep. | Penguins can fly for a minute or two. | Penguins can't fly in the air at all. But under water, they look as if they're flying! |
-| animals | Honeybees dance to tell each other where the flowers are. | Some ants look after tiny insects, like farmers with cows. | A spider is an insect. | Insects have six legs. Spiders have eight, so they're in a different family. |
+| animals | Honeybees dance to tell each other where the flowers are. | Some ants look after tiny insects, like farmers with cows. | A spider is an insect. | Insects have six legs. Spiders have eight, so they're in a different group. |
 | animals | An owl can turn its head almost all the way round. | Elephants can feel far-away rumbles through their feet. | Bats are blind. | Bats can see! Many use echoes as well, to find their way in the dark. |
 | animals | Crows can remember people's faces. | Only the peacock has the big shiny tail. The peahen doesn't. | Ostriches hide their heads in the sand. | They don't! They put their heads down low to look after their eggs, and from far away it looks like hiding. |
 | animals | Cows have best friends. | Dolphins have their own whistles, a bit like names. | A goldfish forgets everything after three seconds. | Goldfish can remember things for months. They probably remember this rumour. |
@@ -32,5 +32,5 @@ The chat at /fun/fib/. Vadai says three things; one is made up. `why` says what'
 | space | We always see the same side of the Moon. | Astronauts get a little bit taller in space. | It's summer when the Earth is closest to the Sun. | The Earth is closest in January! We have seasons because the Earth leans a little to one side. |
 | body | Babies have more bones than grown-ups. | Your fingernails grow faster than your toenails. | The blood inside you is blue. | It's always red. Veins only *look* blue through your skin. |
 | body | Your ears help you keep your balance. | Smell is a big part of how food tastes. | You can only taste sweet things with the tip of your tongue. | You can taste sweet all over your tongue. Go on, test it with a mango! |
-| food | A tomato is a fruit, to a plant scientist. | Honey keeps for years, if the lid stays on. | Mice make the holes in Swiss cheese. | They're bubbles of gas, made by tiny living things in the cheese. The mice would like an apology. |
+| food | A tomato is a fruit, to a plant scientist. | Honey keeps for years, if the lid stays on. | Mice make the holes in Swiss cheese. | They're bubbles of gas from tiny living things. The bubbles start at teeny bits of hay in the milk! The mice would like an apology. |
 | nature | Some mushrooms glow in the dark. | Sound travels faster through water than through air. | Moss only grows on the north side of trees. | Moss grows wherever it's damp and shady, on any side. |

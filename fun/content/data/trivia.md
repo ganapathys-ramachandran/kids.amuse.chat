@@ -24,7 +24,7 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🚀 Space | What are Saturn's rings made of? | Ice and rock | Gold | Clouds | Some bits are as small as sand, and some are as big as a house. |
 | 🚀 Space | Where does the Moon's light come from? | The Sun | A big lamp | Fires on the Moon | The Moon is a giant mirror. A rather dusty one. |
 | 🥭 Food | Which one is a berry, to a plant scientist? | A banana | A strawberry | A raspberry | And so is a tomato! Strawberries aren't. Nobody told the strawberries. |
-| 🥭 Food | Where do peanuts grow? | Under the ground | In tall trees | In the sea | The flower bends down and pushes into the soil. Then the peanut grows. |
+| 🥭 Food | Where do peanuts grow? | Under the ground | In tall trees | In the sea | After the flower fades, a little stalk grows down into the soil. The peanut grows at its tip. |
 | 🥭 Food | What is chocolate made from? | Cocoa beans | Brown sugar cane | Roasted mushrooms | They grow in big pods, straight out of the tree trunk. |
 | 🥭 Food | What makes popcorn pop? | Steam inside | A tiny drum | Loud music | A drop of water inside turns to steam, and pushes until… POP! |
 | 🥭 Food | What makes idli batter puff up overnight? | Tiny living things | Balloons | Magic beans | Friendly microbes eat, and make bubbles. That's why I'm so soft, says Idly. |
@@ -39,7 +39,7 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🌍 The world | Which is the festival of lights in India? | Diwali | Holi | Onam | Holi is the one with the colours. Dress in old clothes! |
 | 🦴 Your body | How many bones does a grown-up have? | About 206 | About 26 | About 2,006 | A baby has more, around 300. Some of them join up as you grow. |
 | 🦴 Your body | What's the biggest organ of your body? | Your skin | Your nose | Your tummy | It covers all of you. How thoughtful. |
-| 🦴 Your body | Where is the smallest bone in your body? | In your ear | In your little toe | In your nose | It's about as long as a grain of rice, and it helps you hear. |
+| 🦴 Your body | Where is the smallest bone in your body? | In your ear | In your little toe | In your nose | It's only about 3 millimetres long, shorter than a grain of rice, and it helps you hear. |
 | 🦴 Your body | What are your fingernails made of? | The same as your hair | Bone | Plastic | It's called keratin. Horns, hooves and feathers have it, too. |
 | 🦴 Your body | Why can't you tickle yourself? | Your brain expects it | Your arms are short | It's not allowed | Your brain knows what your fingers are up to. No surprise, no tickle! |
 | 🦴 Your body | How many teeth do most grown-ups have? | Up to 32 | Up to 12 | Up to 100 | Children have 20 first. Then the wobbly ones begin. |

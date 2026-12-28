@@ -129,7 +129,7 @@
   "right": "Under the ground",
   "wrong1": "In tall trees",
   "wrong2": "In the sea",
-  "why": "The flower bends down and pushes into the soil. Then the peanut grows."
+  "why": "After the flower fades, a little stalk grows down into the soil. The peanut grows at its tip."
  },
  {
   "topic": "🥭 Food",
@@ -249,7 +249,7 @@
   "right": "In your ear",
   "wrong1": "In your little toe",
   "wrong2": "In your nose",
-  "why": "It's about as long as a grain of rice, and it helps you hear."
+  "why": "It's only about 3 millimetres long, shorter than a grain of rice, and it helps you hear."
  },
  {
   "topic": "🦴 Your body",
