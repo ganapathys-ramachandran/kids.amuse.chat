@@ -285,6 +285,7 @@ So always double-check what AI says, with a book or a grown-up.
 
 If anything online asks for your secrets, tell a grown-up. Case closed! 🔍
 
+→ [Is a chatbot my friend?](#l8friend)
 → [Quiz me!](#quiz1)
 → [Show me the menu](#menu)
 

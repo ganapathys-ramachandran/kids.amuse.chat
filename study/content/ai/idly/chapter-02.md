@@ -145,7 +145,9 @@ Each token becomes a **number**, because computers only do maths. Then the chatb
 
 Only a bit! A chatbot can look back at a limited number of tokens. That's its **context window**, like a short-term memory. 🧠
 
-In a very long chat, it can forget what you said at the start. And a brand-new chat usually starts with a blank memory.
+In a very long chat, it can lose track of what you said at the start.
+
+But some apps also keep **notes about you** from one chat to the next. That can be handy, or a bit nosy! A grown-up can look at the notes in the settings, and switch them off. 🔒
 
 @idly: So if a chatbot "forgets" something, it isn't being rude. It's just a full plate! 🍽️
 

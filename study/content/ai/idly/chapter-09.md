@@ -69,7 +69,7 @@ Self-driving cars sense the world with cameras, radar and **lidar** (lasers that
 
 AI combines them to spot people, bikes and traffic lights, guesses what they'll do next, and decides: speed up, slow down or stop.
 
-Rain, snow and surprises are still hard. That's why they're tested for millions of kilometres.
+In some cities, taxis with nobody at the wheel already carry people! But snow, heavy rain and surprises are still hard, so they keep being tested. 🌧️
 
 → [Robots](#l9robots)
 → [Chapter 9 start](#level9)
@@ -78,7 +78,7 @@ Rain, snow and surprises are still hard. That's why they're tested for millions 
 
 Robots are AI with a body. They're great at repeating jobs in factories and warehouses. 🏭
 
-But things you find easy, like folding laundry or tying shoelaces, are super hard for robots! Your hands are amazing. 👐
+But things you find easy are hard for them. Some robots can fold a T-shirt now, but slowly, and now and then a person has to help. Your hands are amazing. 👐
 
 → [Chapter 9 quiz](#l9q1)
 → [Chapter 9 start](#level9)
@@ -131,7 +131,7 @@ Last one! **Robots find folding laundry super easy.** True or false?
 
 ## l9q3Yes @pongal
 
-Correct! ✅ Floppy, crumpled things are very hard for robots.
+Correct! ✅ Some are learning it, but floppy, crumpled things are still hard for robots.
 
 You finished **Chapter 9**! 🏅
 
@@ -143,7 +143,7 @@ You finished **Chapter 9**! 🏅
 
 ## l9q3No @pongal
 
-Not quite! Floppy, crumpled things are very **hard** for robots.
+Not quite! Some are learning it, but floppy, crumpled things are still **hard** for robots.
 
 You finished **Chapter 9**! 🏅
 

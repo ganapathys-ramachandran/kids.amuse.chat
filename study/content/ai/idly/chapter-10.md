@@ -79,7 +79,7 @@ Not quite! Things keep changing, so learning new things matters more than ever. 
 
 ## l10laws @vada
 
-Countries are writing **laws** for AI: rules about safety, privacy, and saying when something was made by AI. ⚖️
+Many countries are writing **laws** for AI, and some already have them: rules about safety, privacy, and saying when something was made by AI. ⚖️
 
 Companies, scientists and everyday people (yes, kids too!) all get a say in what's fair. 🗳️
 

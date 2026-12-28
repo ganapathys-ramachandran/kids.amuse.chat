@@ -75,7 +75,7 @@ Not quite! 😄 Sunny days cause both. Things that move together are **correlate
 
 ## l7cause @idly
 
-AI finds things that move together, but it can't tell *why*. One AI learned to spot wolves… by looking for snow in the background! 🐺❄️
+AI finds things that move together, but it often can't tell *why*. One AI learned to spot wolves… by looking for snow in the background! 🐺❄️
 
 So a good data detective always asks: what clue is the AI *really* using?
 

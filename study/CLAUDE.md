@@ -121,6 +121,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   I: what is AI, where it's used, mistakes jar. D: teach the robot, fair or unfair (bias),
   how Idly sees pictures (pixel grid). L: talk like a chatbot, can AI be wrong, mistakes jar.
   Y: be AI-smart, spot the fake, quiz.
+- **Facts that age** (checked 2026-12-28, look again each year): chat memory between chats (ch 2), robotaxis and laundry robots (ch 9), AI laws (ch 10),
+  clues in AI pictures (ch 1). `l8friend` (is a chatbot my friend?) follows UNICEF and Common Sense Media: tell a person, keep no secrets.
 - **Story** (user, 2026-12-05: "make the AI lesson a story too"): "Idly's Big Brain Adventure". Idly wakes
   up knowing nothing and learns chapter by chapter. Each level is a chapter: hub opens with a
   `📖 **Chapter n: Title**` card (chat.js styles lines starting with 📖) and *italic* narration; each

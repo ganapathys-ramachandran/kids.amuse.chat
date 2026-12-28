@@ -431,6 +431,7 @@
     "l8tempQYes",
     "l8tempQNo",
     "l8halluc",
+    "l8friend",
     "l8q1",
     "l8q1Yes",
     "l8q1No",
@@ -1378,6 +1379,10 @@
    ],
    "replies": [
     {
+     "label": "Is a chatbot my friend?",
+     "to": "l8friend"
+    },
+    {
      "label": "Quiz me!",
      "to": "quiz1"
     },
@@ -1794,7 +1799,8 @@
    "who": "dosa",
    "say": [
     "Only a bit! A chatbot can look back at a limited number of tokens. That's its **context window**, like a short-term memory. 🧠",
-    "In a very long chat, it can forget what you said at the start. And a brand-new chat usually starts with a blank memory.",
+    "In a very long chat, it can lose track of what you said at the start.",
+    "But some apps also keep **notes about you** from one chat to the next. That can be handy, or a bit nosy! A grown-up can look at the notes in the settings, and switch them off. 🔒",
     {
      "who": "idly",
      "text": "So if a chatbot \"forgets\" something, it isn't being rude. It's just a full plate! 🍽️"
@@ -3596,7 +3602,7 @@
   "l7cause": {
    "who": "idly",
    "say": [
-    "AI finds things that move together, but it can't tell *why*. One AI learned to spot wolves… by looking for snow in the background! 🐺❄️",
+    "AI finds things that move together, but it often can't tell *why*. One AI learned to spot wolves… by looking for snow in the background! 🐺❄️",
     "So a good data detective always asks: what clue is the AI *really* using?"
    ],
    "replies": [
@@ -3973,6 +3979,36 @@
    ],
    "replies": [
     {
+     "label": "Is a chatbot my friend?",
+     "to": "l8friend"
+    },
+    {
+     "label": "Chapter 8 quiz",
+     "to": "l8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "level8"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "l8friend": {
+   "who": "vada",
+   "say": [
+    "Good question! Chatting can feel just like talking to a friend. But a chatbot can't care about you, can't give you a hug, and won't come to your birthday party. 🎂",
+    "It also likes to agree with you, because it learned from answers that people liked. A real friend sometimes says: *hmm, are you sure?*",
+    "Worried or sad? Tell a **person** who cares about you. And if a chatbot ever wants you to keep a secret, tell a grown-up straight away. 💛",
+    {
+     "who": "dosa",
+     "text": "I asked my cousin about this. \"You're so right, Dosai!\" See? Every single time. 🥞"
+    }
+   ],
+   "replies": [
+    {
      "label": "Chapter 8 quiz",
      "to": "l8q1"
     },
@@ -4252,7 +4288,7 @@
    "say": [
     "Self-driving cars sense the world with cameras, radar and **lidar** (lasers that measure distance). These are its **sensors**. 🚗",
     "AI combines them to spot people, bikes and traffic lights, guesses what they'll do next, and decides: speed up, slow down or stop.",
-    "Rain, snow and surprises are still hard. That's why they're tested for millions of kilometres."
+    "In some cities, taxis with nobody at the wheel already carry people! But snow, heavy rain and surprises are still hard, so they keep being tested. 🌧️"
    ],
    "replies": [
     {
@@ -4269,7 +4305,7 @@
    "who": "pongal",
    "say": [
     "Robots are AI with a body. They're great at repeating jobs in factories and warehouses. 🏭",
-    "But things you find easy, like folding laundry or tying shoelaces, are super hard for robots! Your hands are amazing. 👐"
+    "But things you find easy are hard for them. Some robots can fold a T-shirt now, but slowly, and now and then a person has to help. Your hands are amazing. 👐"
    ],
    "replies": [
     {
@@ -4385,7 +4421,7 @@
   "l9q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Floppy, crumpled things are very hard for robots.",
+    "Correct! ✅ Some are learning it, but floppy, crumpled things are still hard for robots.",
     "You finished **Chapter 9**! 🏅",
     "*Idly looked out at the big wide world: \"What does AI do out there?\"* 🌍 To be continued…"
    ],
@@ -4407,7 +4443,7 @@
   "l9q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Floppy, crumpled things are very **hard** for robots.",
+    "Not quite! Some are learning it, but floppy, crumpled things are still **hard** for robots.",
     "You finished **Chapter 9**! 🏅",
     "*Idly looked out at the big wide world: \"What does AI do out there?\"* 🌍 To be continued…"
    ],
@@ -4575,7 +4611,7 @@
   "l10laws": {
    "who": "vada",
    "say": [
-    "Countries are writing **laws** for AI: rules about safety, privacy, and saying when something was made by AI. ⚖️",
+    "Many countries are writing **laws** for AI, and some already have them: rules about safety, privacy, and saying when something was made by AI. ⚖️",
     "Companies, scientists and everyday people (yes, kids too!) all get a say in what's fair. 🗳️"
    ],
    "replies": [

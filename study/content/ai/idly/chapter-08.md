@@ -79,6 +79,21 @@ It happens because it predicts what *sounds* right, not what *is* right.
 
 Makers add **guardrails**: rules that block harmful answers and help it say "I'm not sure". They're not perfect, so you still double-check.
 
+→ [Is a chatbot my friend?](#l8friend)
+→ [Chapter 8 quiz](#l8q1)
+→ [Chapter 8 start](#level8)
+→ [Show me the menu](#menu)
+
+## l8friend @vada
+
+Good question! Chatting can feel just like talking to a friend. But a chatbot can't care about you, can't give you a hug, and won't come to your birthday party. 🎂
+
+It also likes to agree with you, because it learned from answers that people liked. A real friend sometimes says: *hmm, are you sure?*
+
+Worried or sad? Tell a **person** who cares about you. And if a chatbot ever wants you to keep a secret, tell a grown-up straight away. 💛
+
+@dosa: I asked my cousin about this. "You're so right, Dosai!" See? Every single time. 🥞
+
 → [Chapter 8 quiz](#l8q1)
 → [Chapter 8 start](#level8)
 → [Show me the menu](#menu)
