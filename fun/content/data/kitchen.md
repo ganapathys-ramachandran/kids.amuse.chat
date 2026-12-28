@@ -6,48 +6,21 @@ name: kitchen
 
 The chat at /fun/kitchen/ (shown by `site/js/guide.js`). Rows with the same `topic` are one recipe, told one step at a time; `tap` is the button that goes on.
 `hello` is said first and `bye` after every recipe. Everything is vegetarian. 🧑‍🍳 marks a step for a grown-up: anything hot or sharp.
-The last `hello` row and the `bye` row offer the topics as buttons, so their `tap` is `-`. Recipes that cook something come first, then 🍋 and the ones with no stove (`hello` says so). A new topic needs no code: add its rows.
+The last `hello` row and the `bye` row offer the topics as buttons, so their `tap` is `-`. The first eight need no stove, because the chat shows eight at a time and `hello` promises it (tested); the ones that cook come after them, under 🔽 More of them. A new topic needs no code: add its rows.
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | pongal | Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: hot or sharp. A food you can't eat? Swap it. No time for the stove? Pick 🍋 or anything after it. | - |
-| 🍥 Idlis with a face | idly | Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands. | Washed! 🧼 |
-| 🍥 Idlis with a face | idly | Rub a drop of oil into each hollow of the idli plate. A finger is the best tool for this job. | All shiny ✨ |
-| 🍥 Idlis with a face | idly | Spoon in the batter, but not up to the top. We puff up! It's the bubbles. | Filled |
-| 🍥 Idlis with a face | idly | 🧑‍🍳 Steam them for about 10 to 12 minutes. A clean stick should come out dry. Then let them cool a bit. *Steam is very hot, so watch from a step back.* | They're puffy! |
-| 🍥 Idlis with a face | idly | Now give everybody a face: pea eyes, a carrot smile, coconut hair. Who does yours look like? | It's looking at me |
-| 🍥 Idlis with a face | idly | Eat it with chutney or sambar. Don't worry, idlis love it. It's our favourite ending. | Yum! 😋 |
-| 🌮 Build-your-own tacos | taco | ¡Hola! You need: soft corn tortillas, cooked beans, sweetcorn, a tomato, an avocado, half a lime. Wash your hands first. | Washed! 🧼 |
-| 🌮 Build-your-own tacos | taco | Mash the beans with a fork, until they're half smooth and half lumpy. Think of somebody who's late, and mash. | Mashed |
-| 🌮 Build-your-own tacos | taco | 🧑‍🍳 Cut up the tomato and avocado, and warm the tortillas in a dry pan, about half a minute on each side. | Warm and cut |
-| 🌮 Build-your-own tacos | taco | The tortillas should be warm, not hot. Now everybody builds their own: beans, corn, tomato, avocado, a squeeze of lime. Not too full! | Mine's too full |
-| 🌮 Build-your-own tacos | taco | They always are. In Mexico, you lean forward and tip your head to one side, not the taco. Try it! | It works! 😋 |
-| 🍙 Onigiri triangles | onigiri | Konnichiwa! You need: warm cooked rice (the short, sticky kind), a pinch of salt, a piece of cucumber and strips of nori seaweed. Wash your hands. | Washed! 🧼 |
-| 🍙 Onigiri triangles | onigiri | 🧑‍🍳 Cut the cucumber into thin sticks, and check the rice: it should be warm, not hot. Now you wet your hands and rub a little salt on them. Wet hands don't stick. | Wet and salty |
-| 🍙 Onigiri triangles | onigiri | Take a handful of rice, push a small piece of cucumber into the middle, and close it up. A secret! | Hidden 🤫 |
-| 🍙 Onigiri triangles | onigiri | Press it into a triangle: one hand flat, the other like a little roof. Turn, press. Turn, press. Not too hard. | It's a… shape |
-| 🍙 Onigiri triangles | onigiri | Every shape is right. Wrap a strip of nori round the bottom, so you have something to hold. In Japan, we go along on picnics. Where will you take yours? | To the sofa! 😋 |
-| 🍕 Bread pizzas | pizza | Ciao! You need: slices of bread, tomato sauce, cheese, and things to put on top: sweetcorn, peppers, basil. 🧑‍🍳 Slice the peppers. Wash your hands. | Washed! 🧼 |
-| 🍕 Bread pizzas | pizza | Spread the sauce with the back of a spoon, round and round, nearly to the edge. | Round and round |
-| 🍕 Bread pizzas | pizza | Sprinkle the cheese. One piece for the pizza, one for the cook. That's the rule. | Delicious rule |
-| 🍕 Bread pizzas | pizza | Make a picture on top! A face, a flag, a flower. Red, white and green are the colours of Italy. They're also tomato, cheese and basil. | Done! 🎨 |
-| 🍕 Bread pizzas | pizza | 🧑‍🍳 Bake or grill them until the cheese bubbles, about 5 to 10 minutes. Let them cool: melted cheese stays hot for longer than you think. | Blowing on it |
-| 🍕 Bread pizzas | pizza | 🧑‍🍳 Cut them up. Then you share them out. If yours is a face, who gets the nose? | Me! 😋 |
-| 🍞 Cinnamon stars | churro | ¡Hola! I'm fried, and that's tricky. This tastes like me, and it's easy. You need: bread, soft butter, sugar and cinnamon. Wash your hands. | Washed! 🧼 |
-| 🍞 Cinnamon stars | churro | Mix three spoons of sugar with one small spoon of cinnamon. Smell it! Don't sneeze. | Achoo! |
-| 🍞 Cinnamon stars | churro | Press shapes out of the bread with a cookie cutter or a cup. Keep the edges for the cook. | Stars! ⭐ |
-| 🍞 Cinnamon stars | churro | Spread butter on both sides. 🧑‍🍳 Toast them in a warm pan until they're golden, and take them out. | Golden |
-| 🍞 Cinnamon stars | churro | While they're still warm, dip them in the sugar. Flip. Now they look a bit like me! | Yum! 😋 |
+| hello | pongal | Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: hot or sharp. A food you can't eat? Swap it. These need no stove. The ones you cook are under 🔽. | - |
 | 🍋 Lemon water | poori | My favourite in summer: nimbu paani! You need: a lemon, a jug of cold water, sugar and a tiny pinch of salt. Wash your hands. | Washed! 🧼 |
 | 🍋 Lemon water | poori | Roll the lemon on the table and push down on it. It gets softer, and gives more juice. | Rolled |
 | 🍋 Lemon water | poori | 🧑‍🍳 Cut the lemon in half. Then you squeeze! Catch the pips. They're trying to escape. | Got them! |
 | 🍋 Lemon water | poori | Stir in the water, two spoons of sugar and the pinch of salt. Taste. Too sour? More sugar. Too sweet? More lemon. You're the boss. | Just right |
 | 🍋 Lemon water | poori | Pour a glass for somebody who's been working hard. Watch their face when they drink it. | Cheers! 😋 |
-| 🧆 Hummus, no stove | falafel | Marhaba! My cousin hummus needs no stove. You need: a tin of chickpeas, two spoons of tahini (that's sesame), half a lemon, a little olive oil and salt. Wash your hands. | Washed! 🧼 |
-| 🧆 Hummus, no stove | falafel | 🧑‍🍳 Open the tin: the edge of the lid is sharp. Then you rinse the chickpeas in a sieve, until the bubbles are gone. | No more bubbles |
-| 🧆 Hummus, no stove | falafel | Squeeze the lemon, and put everything into a big bowl. Keep three chickpeas for later. They're the audience. | They're watching |
-| 🧆 Hummus, no stove | falafel | Now mash! A fork or a potato masher makes it lumpy. 🧑‍🍳 A blender makes it smooth, and that's a job for the grown-up. Too thick? Add a spoon of water. | Mash, mash, mash |
-| 🧆 Hummus, no stove | falafel | Spread it on a plate, make a swirl with a spoon, and pour a little oil into the swirl. The audience sits in the middle. Dip in bread or cucumber! | Yum! 😋 |
+| 🧆 Hummus swirl | falafel | Marhaba! My cousin hummus needs no stove. You need: a tin of chickpeas, two spoons of tahini (that's sesame), half a lemon, a little olive oil and salt. Wash your hands. | Washed! 🧼 |
+| 🧆 Hummus swirl | falafel | 🧑‍🍳 Open the tin: the edge of the lid is sharp. Then you rinse the chickpeas in a sieve, until the bubbles are gone. | No more bubbles |
+| 🧆 Hummus swirl | falafel | Squeeze the lemon, and put everything into a big bowl. Keep three chickpeas for later. They're the audience. | They're watching |
+| 🧆 Hummus swirl | falafel | Now mash! A fork or a potato masher makes it lumpy. 🧑‍🍳 A blender makes it smooth, and that's a job for the grown-up. Too thick? Add a spoon of water. | Mash, mash, mash |
+| 🧆 Hummus swirl | falafel | Spread it on a plate, make a swirl with a spoon, and pour a little oil into the swirl. The audience sits in the middle. Dip in bread or cucumber! | Yum! 😋 |
 | 🍉 Fruit chaat | vada | A detective salad from India: sweet, sour and salty, all at once. You need: soft fruit you like, half a lemon, a pinch of salt and a pinch of roasted cumin powder. Wash your hands, and the fruit. | All washed! 🧼 |
 | 🍉 Fruit chaat | vada | You can cut a banana with a butter knife. 🧑‍🍳 The grown-up cuts anything hard, and cuts grapes the long way, into quarters. | Chop, chop |
 | 🍉 Fruit chaat | vada | Everything goes into a bowl. Squeeze the lemon over it. It also keeps the banana from turning brown. *Case closed.* | Clever lemon |
@@ -78,4 +51,31 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🍏 Sleepy muesli | brezel | Good morning! Look into the bowl. What happened to the milk? The oats drank it, and now they're soft and fat. | Thirsty oats |
 | 🍏 Sleepy muesli | brezel | 🧑‍🍳 Grate the apple together. The grown-up does the last bit, near the fingers. Then you squeeze the lemon over it at once, so the apple doesn't turn brown. | Still white |
 | 🍏 Sleepy muesli | brezel | Stir in the apple and the yoghurt. Put some soft fruit on top. A Swiss doctor thought of this more than a hundred years ago, and for him the apple was the most important part. What's yours? | The top bit! 😋 |
+| 🍥 Idlis with a face | idly | Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands. | Washed! 🧼 |
+| 🍥 Idlis with a face | idly | Rub a drop of oil into each hollow of the idli plate. A finger is the best tool for this job. | All shiny ✨ |
+| 🍥 Idlis with a face | idly | Spoon in the batter, but not up to the top. We puff up! It's the bubbles. | Filled |
+| 🍥 Idlis with a face | idly | 🧑‍🍳 Steam them for about 10 to 12 minutes. A clean stick should come out dry. Then let them cool a bit. *Steam is very hot, so watch from a step back.* | They're puffy! |
+| 🍥 Idlis with a face | idly | Now give everybody a face: pea eyes, a carrot smile, coconut hair. Who does yours look like? | It's looking at me |
+| 🍥 Idlis with a face | idly | Eat it with chutney or sambar. Don't worry, idlis love it. It's our favourite ending. | Yum! 😋 |
+| 🌮 Build-your-own tacos | taco | ¡Hola! You need: soft corn tortillas, cooked beans, sweetcorn, a tomato, an avocado, half a lime. Wash your hands first. | Washed! 🧼 |
+| 🌮 Build-your-own tacos | taco | Mash the beans with a fork, until they're half smooth and half lumpy. Think of somebody who's late, and mash. | Mashed |
+| 🌮 Build-your-own tacos | taco | 🧑‍🍳 Cut up the tomato and avocado, and warm the tortillas in a dry pan, about half a minute on each side. | Warm and cut |
+| 🌮 Build-your-own tacos | taco | The tortillas should be warm, not hot. Now everybody builds their own: beans, corn, tomato, avocado, a squeeze of lime. Not too full! | Mine's too full |
+| 🌮 Build-your-own tacos | taco | They always are. In Mexico, you lean forward and tip your head to one side, not the taco. Try it! | It works! 😋 |
+| 🍙 Onigiri triangles | onigiri | Konnichiwa! You need: warm cooked rice (the short, sticky kind), a pinch of salt, a piece of cucumber and strips of nori seaweed. Wash your hands. | Washed! 🧼 |
+| 🍙 Onigiri triangles | onigiri | 🧑‍🍳 Cut the cucumber into thin sticks, and check the rice: it should be warm, not hot. Now you wet your hands and rub a little salt on them. Wet hands don't stick. | Wet and salty |
+| 🍙 Onigiri triangles | onigiri | Take a handful of rice, push a small piece of cucumber into the middle, and close it up. A secret! | Hidden 🤫 |
+| 🍙 Onigiri triangles | onigiri | Press it into a triangle: one hand flat, the other like a little roof. Turn, press. Turn, press. Not too hard. | It's a… shape |
+| 🍙 Onigiri triangles | onigiri | Every shape is right. Wrap a strip of nori round the bottom, so you have something to hold. In Japan, we go along on picnics. Where will you take yours? | To the sofa! 😋 |
+| 🍕 Bread pizzas | pizza | Ciao! You need: slices of bread, tomato sauce, cheese, and things to put on top: sweetcorn, peppers, basil. 🧑‍🍳 Slice the peppers. Wash your hands. | Washed! 🧼 |
+| 🍕 Bread pizzas | pizza | Spread the sauce with the back of a spoon, round and round, nearly to the edge. | Round and round |
+| 🍕 Bread pizzas | pizza | Sprinkle the cheese. One piece for the pizza, one for the cook. That's the rule. | Delicious rule |
+| 🍕 Bread pizzas | pizza | Make a picture on top! A face, a flag, a flower. Red, white and green are the colours of Italy. They're also tomato, cheese and basil. | Done! 🎨 |
+| 🍕 Bread pizzas | pizza | 🧑‍🍳 Bake or grill them until the cheese bubbles, about 5 to 10 minutes. Let them cool: melted cheese stays hot for longer than you think. | Blowing on it |
+| 🍕 Bread pizzas | pizza | 🧑‍🍳 Cut them up. Then you share them out. If yours is a face, who gets the nose? | Me! 😋 |
+| 🍞 Cinnamon stars | churro | ¡Hola! I'm fried, and that's tricky. This tastes like me, and it's easy. You need: bread, soft butter, sugar and cinnamon. Wash your hands. | Washed! 🧼 |
+| 🍞 Cinnamon stars | churro | Mix three spoons of sugar with one small spoon of cinnamon. Smell it! Don't sneeze. | Achoo! |
+| 🍞 Cinnamon stars | churro | Press shapes out of the bread with a cookie cutter or a cup. Keep the edges for the cook. | Stars! ⭐ |
+| 🍞 Cinnamon stars | churro | Spread butter on both sides. 🧑‍🍳 Toast them in a warm pan until they're golden, and take them out. | Golden |
+| 🍞 Cinnamon stars | churro | While they're still warm, dip them in the sugar. Flip. Now they look a bit like me! | Yum! 😋 |
 | bye | pongal | And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next? | - |

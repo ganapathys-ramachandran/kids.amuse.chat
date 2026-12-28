@@ -6,170 +6,8 @@
  {
   "topic": "hello",
   "who": "pongal",
-  "say": "Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: hot or sharp. A food you can't eat? Swap it. No time for the stove? Pick 🍋 or anything after it.",
+  "say": "Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: hot or sharp. A food you can't eat? Swap it. These need no stove. The ones you cook are under 🔽.",
   "tap": "-"
- },
- {
-  "topic": "🍥 Idlis with a face",
-  "who": "idly",
-  "say": "Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands.",
-  "tap": "Washed! 🧼"
- },
- {
-  "topic": "🍥 Idlis with a face",
-  "who": "idly",
-  "say": "Rub a drop of oil into each hollow of the idli plate. A finger is the best tool for this job.",
-  "tap": "All shiny ✨"
- },
- {
-  "topic": "🍥 Idlis with a face",
-  "who": "idly",
-  "say": "Spoon in the batter, but not up to the top. We puff up! It's the bubbles.",
-  "tap": "Filled"
- },
- {
-  "topic": "🍥 Idlis with a face",
-  "who": "idly",
-  "say": "🧑‍🍳 Steam them for about 10 to 12 minutes. A clean stick should come out dry. Then let them cool a bit. *Steam is very hot, so watch from a step back.*",
-  "tap": "They're puffy!"
- },
- {
-  "topic": "🍥 Idlis with a face",
-  "who": "idly",
-  "say": "Now give everybody a face: pea eyes, a carrot smile, coconut hair. Who does yours look like?",
-  "tap": "It's looking at me"
- },
- {
-  "topic": "🍥 Idlis with a face",
-  "who": "idly",
-  "say": "Eat it with chutney or sambar. Don't worry, idlis love it. It's our favourite ending.",
-  "tap": "Yum! 😋"
- },
- {
-  "topic": "🌮 Build-your-own tacos",
-  "who": "taco",
-  "say": "¡Hola! You need: soft corn tortillas, cooked beans, sweetcorn, a tomato, an avocado, half a lime. Wash your hands first.",
-  "tap": "Washed! 🧼"
- },
- {
-  "topic": "🌮 Build-your-own tacos",
-  "who": "taco",
-  "say": "Mash the beans with a fork, until they're half smooth and half lumpy. Think of somebody who's late, and mash.",
-  "tap": "Mashed"
- },
- {
-  "topic": "🌮 Build-your-own tacos",
-  "who": "taco",
-  "say": "🧑‍🍳 Cut up the tomato and avocado, and warm the tortillas in a dry pan, about half a minute on each side.",
-  "tap": "Warm and cut"
- },
- {
-  "topic": "🌮 Build-your-own tacos",
-  "who": "taco",
-  "say": "The tortillas should be warm, not hot. Now everybody builds their own: beans, corn, tomato, avocado, a squeeze of lime. Not too full!",
-  "tap": "Mine's too full"
- },
- {
-  "topic": "🌮 Build-your-own tacos",
-  "who": "taco",
-  "say": "They always are. In Mexico, you lean forward and tip your head to one side, not the taco. Try it!",
-  "tap": "It works! 😋"
- },
- {
-  "topic": "🍙 Onigiri triangles",
-  "who": "onigiri",
-  "say": "Konnichiwa! You need: warm cooked rice (the short, sticky kind), a pinch of salt, a piece of cucumber and strips of nori seaweed. Wash your hands.",
-  "tap": "Washed! 🧼"
- },
- {
-  "topic": "🍙 Onigiri triangles",
-  "who": "onigiri",
-  "say": "🧑‍🍳 Cut the cucumber into thin sticks, and check the rice: it should be warm, not hot. Now you wet your hands and rub a little salt on them. Wet hands don't stick.",
-  "tap": "Wet and salty"
- },
- {
-  "topic": "🍙 Onigiri triangles",
-  "who": "onigiri",
-  "say": "Take a handful of rice, push a small piece of cucumber into the middle, and close it up. A secret!",
-  "tap": "Hidden 🤫"
- },
- {
-  "topic": "🍙 Onigiri triangles",
-  "who": "onigiri",
-  "say": "Press it into a triangle: one hand flat, the other like a little roof. Turn, press. Turn, press. Not too hard.",
-  "tap": "It's a… shape"
- },
- {
-  "topic": "🍙 Onigiri triangles",
-  "who": "onigiri",
-  "say": "Every shape is right. Wrap a strip of nori round the bottom, so you have something to hold. In Japan, we go along on picnics. Where will you take yours?",
-  "tap": "To the sofa! 😋"
- },
- {
-  "topic": "🍕 Bread pizzas",
-  "who": "pizza",
-  "say": "Ciao! You need: slices of bread, tomato sauce, cheese, and things to put on top: sweetcorn, peppers, basil. 🧑‍🍳 Slice the peppers. Wash your hands.",
-  "tap": "Washed! 🧼"
- },
- {
-  "topic": "🍕 Bread pizzas",
-  "who": "pizza",
-  "say": "Spread the sauce with the back of a spoon, round and round, nearly to the edge.",
-  "tap": "Round and round"
- },
- {
-  "topic": "🍕 Bread pizzas",
-  "who": "pizza",
-  "say": "Sprinkle the cheese. One piece for the pizza, one for the cook. That's the rule.",
-  "tap": "Delicious rule"
- },
- {
-  "topic": "🍕 Bread pizzas",
-  "who": "pizza",
-  "say": "Make a picture on top! A face, a flag, a flower. Red, white and green are the colours of Italy. They're also tomato, cheese and basil.",
-  "tap": "Done! 🎨"
- },
- {
-  "topic": "🍕 Bread pizzas",
-  "who": "pizza",
-  "say": "🧑‍🍳 Bake or grill them until the cheese bubbles, about 5 to 10 minutes. Let them cool: melted cheese stays hot for longer than you think.",
-  "tap": "Blowing on it"
- },
- {
-  "topic": "🍕 Bread pizzas",
-  "who": "pizza",
-  "say": "🧑‍🍳 Cut them up. Then you share them out. If yours is a face, who gets the nose?",
-  "tap": "Me! 😋"
- },
- {
-  "topic": "🍞 Cinnamon stars",
-  "who": "churro",
-  "say": "¡Hola! I'm fried, and that's tricky. This tastes like me, and it's easy. You need: bread, soft butter, sugar and cinnamon. Wash your hands.",
-  "tap": "Washed! 🧼"
- },
- {
-  "topic": "🍞 Cinnamon stars",
-  "who": "churro",
-  "say": "Mix three spoons of sugar with one small spoon of cinnamon. Smell it! Don't sneeze.",
-  "tap": "Achoo!"
- },
- {
-  "topic": "🍞 Cinnamon stars",
-  "who": "churro",
-  "say": "Press shapes out of the bread with a cookie cutter or a cup. Keep the edges for the cook.",
-  "tap": "Stars! ⭐"
- },
- {
-  "topic": "🍞 Cinnamon stars",
-  "who": "churro",
-  "say": "Spread butter on both sides. 🧑‍🍳 Toast them in a warm pan until they're golden, and take them out.",
-  "tap": "Golden"
- },
- {
-  "topic": "🍞 Cinnamon stars",
-  "who": "churro",
-  "say": "While they're still warm, dip them in the sugar. Flip. Now they look a bit like me!",
-  "tap": "Yum! 😋"
  },
  {
   "topic": "🍋 Lemon water",
@@ -202,31 +40,31 @@
   "tap": "Cheers! 😋"
  },
  {
-  "topic": "🧆 Hummus, no stove",
+  "topic": "🧆 Hummus swirl",
   "who": "falafel",
   "say": "Marhaba! My cousin hummus needs no stove. You need: a tin of chickpeas, two spoons of tahini (that's sesame), half a lemon, a little olive oil and salt. Wash your hands.",
   "tap": "Washed! 🧼"
  },
  {
-  "topic": "🧆 Hummus, no stove",
+  "topic": "🧆 Hummus swirl",
   "who": "falafel",
   "say": "🧑‍🍳 Open the tin: the edge of the lid is sharp. Then you rinse the chickpeas in a sieve, until the bubbles are gone.",
   "tap": "No more bubbles"
  },
  {
-  "topic": "🧆 Hummus, no stove",
+  "topic": "🧆 Hummus swirl",
   "who": "falafel",
   "say": "Squeeze the lemon, and put everything into a big bowl. Keep three chickpeas for later. They're the audience.",
   "tap": "They're watching"
  },
  {
-  "topic": "🧆 Hummus, no stove",
+  "topic": "🧆 Hummus swirl",
   "who": "falafel",
   "say": "Now mash! A fork or a potato masher makes it lumpy. 🧑‍🍳 A blender makes it smooth, and that's a job for the grown-up. Too thick? Add a spoon of water.",
   "tap": "Mash, mash, mash"
  },
  {
-  "topic": "🧆 Hummus, no stove",
+  "topic": "🧆 Hummus swirl",
   "who": "falafel",
   "say": "Spread it on a plate, make a swirl with a spoon, and pour a little oil into the swirl. The audience sits in the middle. Dip in bread or cucumber!",
   "tap": "Yum! 😋"
@@ -410,6 +248,168 @@
   "who": "brezel",
   "say": "Stir in the apple and the yoghurt. Put some soft fruit on top. A Swiss doctor thought of this more than a hundred years ago, and for him the apple was the most important part. What's yours?",
   "tap": "The top bit! 😋"
+ },
+ {
+  "topic": "🍥 Idlis with a face",
+  "who": "idly",
+  "say": "Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍥 Idlis with a face",
+  "who": "idly",
+  "say": "Rub a drop of oil into each hollow of the idli plate. A finger is the best tool for this job.",
+  "tap": "All shiny ✨"
+ },
+ {
+  "topic": "🍥 Idlis with a face",
+  "who": "idly",
+  "say": "Spoon in the batter, but not up to the top. We puff up! It's the bubbles.",
+  "tap": "Filled"
+ },
+ {
+  "topic": "🍥 Idlis with a face",
+  "who": "idly",
+  "say": "🧑‍🍳 Steam them for about 10 to 12 minutes. A clean stick should come out dry. Then let them cool a bit. *Steam is very hot, so watch from a step back.*",
+  "tap": "They're puffy!"
+ },
+ {
+  "topic": "🍥 Idlis with a face",
+  "who": "idly",
+  "say": "Now give everybody a face: pea eyes, a carrot smile, coconut hair. Who does yours look like?",
+  "tap": "It's looking at me"
+ },
+ {
+  "topic": "🍥 Idlis with a face",
+  "who": "idly",
+  "say": "Eat it with chutney or sambar. Don't worry, idlis love it. It's our favourite ending.",
+  "tap": "Yum! 😋"
+ },
+ {
+  "topic": "🌮 Build-your-own tacos",
+  "who": "taco",
+  "say": "¡Hola! You need: soft corn tortillas, cooked beans, sweetcorn, a tomato, an avocado, half a lime. Wash your hands first.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🌮 Build-your-own tacos",
+  "who": "taco",
+  "say": "Mash the beans with a fork, until they're half smooth and half lumpy. Think of somebody who's late, and mash.",
+  "tap": "Mashed"
+ },
+ {
+  "topic": "🌮 Build-your-own tacos",
+  "who": "taco",
+  "say": "🧑‍🍳 Cut up the tomato and avocado, and warm the tortillas in a dry pan, about half a minute on each side.",
+  "tap": "Warm and cut"
+ },
+ {
+  "topic": "🌮 Build-your-own tacos",
+  "who": "taco",
+  "say": "The tortillas should be warm, not hot. Now everybody builds their own: beans, corn, tomato, avocado, a squeeze of lime. Not too full!",
+  "tap": "Mine's too full"
+ },
+ {
+  "topic": "🌮 Build-your-own tacos",
+  "who": "taco",
+  "say": "They always are. In Mexico, you lean forward and tip your head to one side, not the taco. Try it!",
+  "tap": "It works! 😋"
+ },
+ {
+  "topic": "🍙 Onigiri triangles",
+  "who": "onigiri",
+  "say": "Konnichiwa! You need: warm cooked rice (the short, sticky kind), a pinch of salt, a piece of cucumber and strips of nori seaweed. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍙 Onigiri triangles",
+  "who": "onigiri",
+  "say": "🧑‍🍳 Cut the cucumber into thin sticks, and check the rice: it should be warm, not hot. Now you wet your hands and rub a little salt on them. Wet hands don't stick.",
+  "tap": "Wet and salty"
+ },
+ {
+  "topic": "🍙 Onigiri triangles",
+  "who": "onigiri",
+  "say": "Take a handful of rice, push a small piece of cucumber into the middle, and close it up. A secret!",
+  "tap": "Hidden 🤫"
+ },
+ {
+  "topic": "🍙 Onigiri triangles",
+  "who": "onigiri",
+  "say": "Press it into a triangle: one hand flat, the other like a little roof. Turn, press. Turn, press. Not too hard.",
+  "tap": "It's a… shape"
+ },
+ {
+  "topic": "🍙 Onigiri triangles",
+  "who": "onigiri",
+  "say": "Every shape is right. Wrap a strip of nori round the bottom, so you have something to hold. In Japan, we go along on picnics. Where will you take yours?",
+  "tap": "To the sofa! 😋"
+ },
+ {
+  "topic": "🍕 Bread pizzas",
+  "who": "pizza",
+  "say": "Ciao! You need: slices of bread, tomato sauce, cheese, and things to put on top: sweetcorn, peppers, basil. 🧑‍🍳 Slice the peppers. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍕 Bread pizzas",
+  "who": "pizza",
+  "say": "Spread the sauce with the back of a spoon, round and round, nearly to the edge.",
+  "tap": "Round and round"
+ },
+ {
+  "topic": "🍕 Bread pizzas",
+  "who": "pizza",
+  "say": "Sprinkle the cheese. One piece for the pizza, one for the cook. That's the rule.",
+  "tap": "Delicious rule"
+ },
+ {
+  "topic": "🍕 Bread pizzas",
+  "who": "pizza",
+  "say": "Make a picture on top! A face, a flag, a flower. Red, white and green are the colours of Italy. They're also tomato, cheese and basil.",
+  "tap": "Done! 🎨"
+ },
+ {
+  "topic": "🍕 Bread pizzas",
+  "who": "pizza",
+  "say": "🧑‍🍳 Bake or grill them until the cheese bubbles, about 5 to 10 minutes. Let them cool: melted cheese stays hot for longer than you think.",
+  "tap": "Blowing on it"
+ },
+ {
+  "topic": "🍕 Bread pizzas",
+  "who": "pizza",
+  "say": "🧑‍🍳 Cut them up. Then you share them out. If yours is a face, who gets the nose?",
+  "tap": "Me! 😋"
+ },
+ {
+  "topic": "🍞 Cinnamon stars",
+  "who": "churro",
+  "say": "¡Hola! I'm fried, and that's tricky. This tastes like me, and it's easy. You need: bread, soft butter, sugar and cinnamon. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍞 Cinnamon stars",
+  "who": "churro",
+  "say": "Mix three spoons of sugar with one small spoon of cinnamon. Smell it! Don't sneeze.",
+  "tap": "Achoo!"
+ },
+ {
+  "topic": "🍞 Cinnamon stars",
+  "who": "churro",
+  "say": "Press shapes out of the bread with a cookie cutter or a cup. Keep the edges for the cook.",
+  "tap": "Stars! ⭐"
+ },
+ {
+  "topic": "🍞 Cinnamon stars",
+  "who": "churro",
+  "say": "Spread butter on both sides. 🧑‍🍳 Toast them in a warm pan until they're golden, and take them out.",
+  "tap": "Golden"
+ },
+ {
+  "topic": "🍞 Cinnamon stars",
+  "who": "churro",
+  "say": "While they're still warm, dip them in the sugar. Flip. Now they look a bit like me!",
+  "tap": "Yum! 😋"
  },
  {
   "topic": "bye",

@@ -27,7 +27,7 @@ Served at https://kids.amuse.chat/fun/.
   NIDDK, Scientific American); falling off the Earth is textbook science. Thunder is counted from inside the house.
 - Jokes: kind, never about looks, countries, families or being clever. 70 jokes and 60 riddles (2026-12-28). No jokes about keeping secrets, and none that
   need a grown-up's words (Nobel, salad dressing went). Trivia and fibs: easy to check, won't change soon.
-- Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Nothing small, hard and raw (idli faces use boiled carrot and peas). Recipes with no stove come last, from 🍋 on. Feelings: every feeling is allowed; its `bye` always says to tell a
+- Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Nothing small, hard and raw (idli faces use boiled carrot and peas). The first eight recipes need no stove (2026-12-28; "pick 🍋 or anything after it" was a puzzle for a hurried parent); the ones that cook are under 🔽. Feelings: every feeling is allowed; its `bye` always says to tell a
   grown-up you trust. 11 feelings (2026-12-28): lonely, embarrassed, somebody was mean and missing somebody (away, or died) follow Child Mind Institute,
   Understood, StopBullying.gov, the NHS and Winston's Wish. A child can stop halfway, so the hard ones say "tell a grown-up" inside, too. 13 festivals and 13 recipes (2026-12-28; muesli read against House of Switzerland and Wikipedia; Vaisakhi, Day of the Dead and Tanabata read against Wikipedia;
   recipes not cooked by us). Festivals: as a respectful guest, "many families", never "everybody".

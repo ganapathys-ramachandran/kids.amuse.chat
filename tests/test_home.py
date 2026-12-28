@@ -80,6 +80,12 @@ class HomeTests(unittest.TestCase):
             if place:
                 self.assertIn(f'id="{place}"', page.read_text(encoding="utf-8"), f"{href}: that place is on the page")
 
+    def test_the_line_under_each_section_name_is_short(self):
+        # "games for curious kids" took two rows beside the coffee button, so the Games header was taller than the others.
+        for part in ("art", "fun", "games", "music", "stories", "study"):
+            line = re.search(r"Amuse <small>([^<]*)</small>", (ROOT / part / "site" / "index.html").read_text(encoding="utf-8")).group(1)
+            self.assertLessEqual(len(line), 17, f"{part}: {line}")
+
     def test_only_the_visit_total_script_nothing_to_type_strict_csp(self):
         tags = {t for t, _ in self.page.tags}
         for banned in ("input", "textarea", "select", "form", "iframe", "object", "embed"):

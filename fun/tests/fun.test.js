@@ -112,3 +112,12 @@ test("a hand of cards: all different, in the table's order, and everything turns
   assert.equal(new Set(hands.flat()).size, 13, "the last one comes in the third");
   assert.deepEqual(L.hand(["a", "b"], 6, rand)(), ["a", "b"], "a short list is all there is");
 });
+
+test("the kitchen keeps its promise: the eight recipes on the first screen need no stove, and the ones that cook come after", () => {
+  const KITCHEN = require("../site/js/data-kitchen.js");
+  assert.match(KITCHEN[0].say, /These need no stove\. The ones you cook are under 🔽/);
+  const PAGE = +/const PAGE = (\d+);/.exec(require("node:fs").readFileSync(require("node:path").join(__dirname, "../site/js/guide.js"), "utf8"))[1];
+  const topics = L.groups(KITCHEN, "topic").filter((t) => t !== "hello" && t !== "bye");
+  const cooks = (t) => KITCHEN.some((r) => r.topic === t && /🧑‍🍳[^|]*\b(steam|bake|oven|pan|grill|fry|toast|toaster)\b/i.test(r.say));
+  assert.deepEqual(topics.map(cooks), topics.map((_, i) => i >= PAGE && !/Onigiri/.test(topics[i])), "onigiri starts with rice that's cooked already, but it must be warm");
+});
