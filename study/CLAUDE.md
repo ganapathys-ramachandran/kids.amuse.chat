@@ -246,3 +246,5 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Preview
 - `study-amuse` in `ai-lab/.claude/launch.json` (port 8010).
+- **A game's answer is always in sight** (2026-12-28): in `shared/js/coding-games.js` "Hmm, not yet!" was below the screen on a small phone, so a tap seemed to do nothing. `say()` now
+  brings its line into view, as in the quiz games. `tests/test_narrow.py` plays the recipe and the weather rule at 375x553.

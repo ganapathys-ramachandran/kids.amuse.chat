@@ -19,8 +19,12 @@
     return node;
   }
 
+  // Move the page only as far as it takes to see this (chat.js keeps it clear of the header and the replies).
+  const reveal = (node) => node.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+
   function say(line, text) {
     line.textContent = text;
+    reveal(line);
     line.classList.remove("pop");
     void line.offsetWidth; // restart the animation
     line.classList.add("pop");
@@ -59,6 +63,7 @@
             if (done === L.RECIPE.length) {
               say(line, "Perfect dosa! 🥞 Five steps in the right order. That's a program!");
               again.hidden = false;
+              reveal(again);
               solved();
             } else {
               say(line, `Yes! Step ${done} done. What's next?`);
@@ -206,7 +211,7 @@
       const result = L.run(puzzle, program);
       running = true;
       line.textContent = "Botty is off! 🤖";
-      line.scrollIntoView({ block: "nearest" }); // on a phone, ▶ Run is below the board
+      reveal(line); // on a phone, ▶ Run is below the board
       sync();
       for (let i = 0; i < result.path.length; i++) {
         draw(result.path[i], result.path.slice(0, i));
@@ -448,6 +453,7 @@
       busy = true;
       testBtn.disabled = true;
       newBtn.disabled = true;
+      reveal(show); // what Botty does is shown at the bottom, what it says at the top
       const order = L.eventOrder(puzzle.events, rand);
       const result = L.fireEvents(puzzle.handlers, order);
       let firstWrong = null;
@@ -579,6 +585,7 @@
         onTap(b);
         results.replaceChildren();
         line.textContent = "Rule changed. Press ▶ Test the rule!";
+        reveal(line);
       });
       parts.push(b);
       return b;
@@ -619,6 +626,7 @@
       for (let i = 0; i < days.length; i++) {
         const d = days[i];
         results.append(el("li", { className: d.ok ? "ok" : "bad", textContent: `Day ${i + 1}: ${weatherText(d.weather)} → Botty takes ${itemText(d.take)} ${d.ok ? "✅" : "❌ " + d.oops}` }));
+        reveal(results);
         await sleep(350);
       }
       running = false;

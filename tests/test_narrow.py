@@ -148,6 +148,28 @@ function next() {
         if (e.hidden || r.top < top - 1 || r.bottom > 554) cuts.push(`won: ${what} off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (page === "study/coding/index.html") { // a game inside a lesson: what it says after a tap is between the header and the replies, on a small phone
+      f.style.width = "375px"; f.style.height = "553px";
+      const d = f.contentDocument, w = f.contentWindow, { FLOW, START } = w.IdlyFlow, rest = (ms) => new Promise((r) => setTimeout(r, ms));
+      const scroll = w.Element.prototype.scrollIntoView;
+      w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };
+      const chips = async () => { for (let k = 0; k < 200 && !d.querySelector(".chip"); k++) await rest(100); return [...d.querySelectorAll(".chip")]; };
+      const walk = async (from, to) => {
+        const way = { [from]: [] }, queue = [from];
+        for (const id of queue) for (const r of FLOW[id].replies) if (!r.when && !way[r.to]) { way[r.to] = [...way[id], r.label]; queue.push(r.to); }
+        for (const label of way[to]) { (await chips()).find((c) => c.textContent === label).click(); }
+        await chips(); await rest(800);
+      };
+      const says = (what, words) => {
+        const line = [...d.querySelectorAll(".msg.wide")].at(-1).querySelector(".bot-line"), r = line.getBoundingClientRect();
+        if (!words.test(line.textContent)) cuts.push(`${what}: it says "${line.textContent}"`);
+        if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > d.querySelector(".more").parentElement.getBoundingClientRect().top) cuts.push(`${what}: its words are off the screen`);
+      };
+      const press = (words) => [...[...d.querySelectorAll(".msg.wide")].at(-1).querySelectorAll("button")].find((b) => words.test(b.textContent) && !b.disabled).click();
+      await walk(START, "c1recipe"); press(/^Spread it round/); await rest(300); says("the recipe", /Hmm, not yet/);
+      await walk("c1recipe", "c4rule"); press(/rainy|sunny/); await rest(300); says("the rule", /Rule changed/);
+      press(/Test the rule/); await rest(3000); says("the rule tested", /Perfect rule|wrong/);
+    }
     found.push([...row, [...new Set(cuts)]]);
     f.remove(); open--; next();
   }, 900);
