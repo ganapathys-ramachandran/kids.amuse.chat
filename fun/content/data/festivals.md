@@ -32,7 +32,7 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🎄 Christmas | brezel | Christians celebrate that Jesus was born. The story says there was no room at the inn, so his first bed was a manger, a box for the animals' hay. A star showed the way. | A bed of hay |
 | 🎄 Christmas | brezel | There are songs and lights and presents, and in some places a tree in the living room. In the Philippines, the songs start in September! | September?! |
 | 🎄 Christmas | brezel | **Make it:** a paper star for the window. **Ask at home:** what present could we give that costs nothing at all? | Next festival |
-| 🕎 Hanukkah | pierog | **Hanukkah sameach!** (*kha-noo-kah sa-may-akh*) Happy Hanukkah! It's a Jewish festival in November or December, and it lasts for eight nights. | Hanukkah sameach! |
+| 🕎 Hanukkah | pierog | **Hanukkah sameach!** (*kha-noo-kah sa-may-akh*) Happy Hanukkah! It's a Jewish festival that starts in November or December and lasts for eight nights. | Hanukkah sameach! |
 | 🕎 Hanukkah | pierog | Long ago in Jerusalem, the temple lamp had only enough oil for one day. The story says it burned for eight. So, each night, families light one more candle. | Eight days! |
 | 🕎 Hanukkah | pierog | They eat things fried in oil, like potato pancakes and doughnuts. My cousins, the potatoes, are *very* proud. And they play with a spinning top, the dreidel. | Spin it! |
 | 🕎 Hanukkah | pierog | **Make it:** a spinning top out of a square of card and a short pencil. **Ask at home:** when did a little of something last longer than we thought? | Next festival |

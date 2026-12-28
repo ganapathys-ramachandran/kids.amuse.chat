@@ -191,7 +191,7 @@ body { word-spacing: 0.06em; }
 /* Colouring pages on a phone: small buttons, and the pictures in one row to swipe, so the drawing stays in sight */
 @media (max-width: 40rem) {
   .kinds { gap: 0.4rem; }
-  .kinds .btn { padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+  .kinds .btn { min-height: 44px; padding: 0.4rem 0.7rem; font-size: 0.9rem; }
   .pages { flex-wrap: nowrap; overflow-x: auto; padding: 0.3rem 0.2rem; }
-  .pages .btn { flex: none; }
+  .pages .btn { flex: none; min-height: 44px; }
 }

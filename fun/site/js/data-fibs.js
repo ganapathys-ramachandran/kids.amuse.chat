@@ -47,10 +47,10 @@
  },
  {
   "topic": "space",
-  "true1": "Jupiter has a storm that's wider than the Earth.",
+  "true1": "Jupiter has a storm that's been blowing for more than 100 years.",
   "true2": "The Sun is a star.",
   "fib": "The Sun is the biggest star there is.",
-  "why": "It's a middle-sized one. It looks big because it's close to us."
+  "why": "It looks big because it's close to us. Some stars are hundreds of times wider!"
  },
  {
   "topic": "space",

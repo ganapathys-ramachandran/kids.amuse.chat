@@ -24,3 +24,6 @@ Served at https://kids.amuse.chat/fun/.
 - `python3 -m unittest discover tests`: privacy and links for every row of `chats.md`; `test_browser.py` opens every chat in Chrome, taps 250 random
   replies, and runs the tests written for that chat (`browser/fun-tests.js`). `node --test tests/fun.test.js`: the logic, and all 3,000+ stories.
 - Faces in `site/styles.css` are copied from Study; a test keeps them the same. A new friend needs a face there and a name in `fun-chat.js`.
+- **Facts** (2026-12-27): the ones most open to doubt in trivia, fibs and festivals were looked up (NASA, National Geographic, Guinness, Wikipedia) and
+  five lines softened. Avoid facts that expire (Jupiter's storm is shrinking) and absolutes (a few penguins live on the equator). No fluent
+  speaker has read the tongue twisters yet.

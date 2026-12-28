@@ -78,6 +78,7 @@
     });
     return [g, b];
   });
+  const pageRow = el("div", { className: "row-buttons pages", role: "group", "aria-label": "Pictures" }, ...pages.map((x) => x[1]));
   const surprise = el("button", { type: "button", className: "btn ghost small", textContent: "🎲 Surprise" });
   surprise.addEventListener("click", () => {
     const others = A.PAGES.filter((p) => p !== name);
@@ -191,14 +192,24 @@
     name = p;
     group = A.PAGE_LIST.find((x) => x.id === p).group;
     page = A.page(p, Math.random);
+    clear();
+    const chosen = pages.find((x) => x[0] === p)[1];
+    pageRow.scrollLeft = chosen.offsetLeft - pageRow.offsetLeft - 40; // on a phone the row is wider than the screen
+    line.textContent = group === "new" ? `${page.name}: a brand-new one, just for you. Tap its button again for another!` : "Tap the shapes to colour them!";
+  }
+
+  // The same picture, all white again (a monster stays the same monster).
+  function clear() {
     fills = page.shapes.map(() => WHITE);
     undo = [];
     sync();
     draw();
-    line.textContent = group === "new" ? `${page.name}: a brand-new one, just for you. Tap the shapes to colour them!` : "Tap the shapes to colour them!";
   }
 
-  fresh.addEventListener("click", () => showPage(name));
+  fresh.addEventListener("click", () => {
+    clear();
+    line.textContent = "All clean! The same picture, ready for new colours.";
+  });
   undoBtn.addEventListener("click", () => {
     const step = undo.pop();
     if (!step) return;
@@ -223,7 +234,7 @@
 
   stage.replaceChildren(
     el("div", { className: "row-buttons kinds", role: "group", "aria-label": "Kinds of picture" }, ...groups.map((x) => x[1]), surprise),
-    el("div", { className: "row-buttons pages", role: "group", "aria-label": "Pictures" }, ...pages.map((x) => x[1])),
+    pageRow,
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow),
     el("div", { className: "row-buttons paints", role: "group", "aria-label": "Paints" }, ...paints.map((x) => x[1])),
     holder,

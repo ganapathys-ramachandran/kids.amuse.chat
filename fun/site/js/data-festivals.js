@@ -138,7 +138,7 @@
  {
   "topic": "🕎 Hanukkah",
   "who": "pierog",
-  "say": "**Hanukkah sameach!** (*kha-noo-kah sa-may-akh*) Happy Hanukkah! It's a Jewish festival in November or December, and it lasts for eight nights.",
+  "say": "**Hanukkah sameach!** (*kha-noo-kah sa-may-akh*) Happy Hanukkah! It's a Jewish festival that starts in November or December and lasts for eight nights.",
   "tap": "Hanukkah sameach!"
  },
  {

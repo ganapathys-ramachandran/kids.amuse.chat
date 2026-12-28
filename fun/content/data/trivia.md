@@ -16,7 +16,7 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🐘 Animals | How many bones are in an elephant's trunk? | None | Ten | One hundred | It's all muscle. It can lift a log, or pick up a peanut. |
 | 🐘 Animals | Which is the fastest animal on land? | The cheetah | The lion | The horse | But only for a short sprint. Then it needs a long rest. |
 | 🐘 Animals | What does a butterfly taste with? | Its feet | Its wings | Its ears | It lands on a leaf and knows at once if it's tasty. |
-| 🐘 Animals | What shape is a wombat's poo? | Cubes | Stars | Spaghetti | Really! Wombats leave them on rocks as messages, and cubes don't roll off so easily. |
+| 🐘 Animals | What shape is a wombat's poo? | Cubes | Stars | Spaghetti | Really! Wombats leave them on rocks as messages. Scientists think cubes don't roll off so easily. |
 | 🚀 Space | On which planet is a day longer than a year? | Venus | Mars | Jupiter | Venus spins so slowly that it gets round the Sun first. |
 | 🚀 Space | How long does sunlight take to reach us? | About 8 minutes | One second | A whole year | So we always see the Sun as it was 8 minutes ago! |
 | 🚀 Space | Which is the biggest planet near our Sun? | Jupiter | Earth | Mercury | More than 1,000 Earths would fit inside it. |
@@ -31,7 +31,7 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🥭 Food | Which spice makes food yellow? | Turmeric | Black pepper | Cinnamon | It's a root, like ginger. It turns fingers yellow, too. |
 | 🥭 Food | What colour were many carrots, long ago? | Purple | Blue | Pink | Yellow ones were common, too. Orange came later. |
 | 🌍 The world | Which country has a flag that isn't a rectangle? | Nepal | Japan | Kenya | It's two triangles, one on top of the other, like mountains. |
-| 🌍 The world | Do polar bears eat penguins? | No, they never meet | Yes, every day | Only on Sundays | Polar bears live in the far north. Wild penguins live in the south. |
+| 🌍 The world | Do polar bears eat penguins? | No, they never meet | Yes, every day | Only on Sundays | Polar bears live in the far north. Nearly all wild penguins live in the south. |
 | 🌍 The world | Which is the biggest ocean? | The Pacific | The Atlantic | The Indian Ocean | All the land in the world would fit inside it. |
 | 🌍 The world | Where was the oldest cousin of chess played? | India | Brazil | Canada | It was called chaturanga, and it had elephants. |
 | 🌍 The world | Which continent has no countries? | Antarctica | Africa | Europe | Scientists visit. The penguins stay. |
@@ -39,7 +39,7 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🌍 The world | Which is the festival of lights in India? | Diwali | Holi | Onam | Holi is the one with the colours. Dress in old clothes! |
 | 🦴 Your body | How many bones does a grown-up have? | About 206 | About 26 | About 2,006 | A baby has more, around 300. Some of them join up as you grow. |
 | 🦴 Your body | What's the biggest organ of your body? | Your skin | Your nose | Your tummy | It covers all of you. How thoughtful. |
-| 🦴 Your body | Where is the smallest bone in your body? | In your ear | In your little toe | In your nose | It's about as big as a grain of rice, and it helps you hear. |
+| 🦴 Your body | Where is the smallest bone in your body? | In your ear | In your little toe | In your nose | It's about as long as a grain of rice, and it helps you hear. |
 | 🦴 Your body | What are your fingernails made of? | The same as your hair | Bone | Plastic | It's called keratin. Horns, hooves and feathers have it, too. |
 | 🦴 Your body | Why can't you tickle yourself? | Your brain expects it | Your arms are short | It's not allowed | Your brain knows what your fingers are up to. No surprise, no tickle! |
 | 🦴 Your body | How many teeth do most grown-ups have? | Up to 32 | Up to 12 | Up to 100 | Children have 20 first. Then the wobbly ones begin. |

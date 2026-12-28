@@ -65,7 +65,7 @@
   "right": "Cubes",
   "wrong1": "Stars",
   "wrong2": "Spaghetti",
-  "why": "Really! Wombats leave them on rocks as messages, and cubes don't roll off so easily."
+  "why": "Really! Wombats leave them on rocks as messages. Scientists think cubes don't roll off so easily."
  },
  {
   "topic": "🚀 Space",
@@ -185,7 +185,7 @@
   "right": "No, they never meet",
   "wrong1": "Yes, every day",
   "wrong2": "Only on Sundays",
-  "why": "Polar bears live in the far north. Wild penguins live in the south."
+  "why": "Polar bears live in the far north. Nearly all wild penguins live in the south."
  },
  {
   "topic": "🌍 The world",
@@ -249,7 +249,7 @@
   "right": "In your ear",
   "wrong1": "In your little toe",
   "wrong2": "In your nose",
-  "why": "It's about as big as a grain of rice, and it helps you hear."
+  "why": "It's about as long as a grain of rice, and it helps you hear."
  },
  {
   "topic": "🦴 Your body",

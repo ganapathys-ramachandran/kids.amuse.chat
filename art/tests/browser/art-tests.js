@@ -176,6 +176,21 @@
       button("Blue").click();
       noNull();
     });
+    test("🧹 Start again keeps the same monster; its own button makes another", async () => {
+      const look = () => JSON.stringify(P.page().shapes);
+      button("👾 Silly monster").click();
+      const mine = look();
+      $$(".colour-svg [data-id]")[4].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button("🧹 Start again").click();
+      eq(look(), mine, "the same monster");
+      assert(P.fills().every((f) => f === "#ffffff") && button("↩️ Undo").disabled, "all white, nothing to undo");
+      const seen = new Set();
+      for (let k = 0; k < 12; k++) {
+        button("👾 Silly monster").click();
+        seen.add(look());
+      }
+      assert(seen.size > 3, `${seen.size} different monsters in 12 taps`);
+    });
     test("other pages, and colouring everything", async () => {
       button("🚀 Rocket").click();
       const shapes = $$(".colour-svg [data-id]");
