@@ -105,6 +105,10 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - No audio (the user turned down the computer voice for stories): sounds are written out. Ask a fluent reader to check each language.
 - Add a language: copy a lesson folder, add rows to `language-words.md` and `language-letters.md`, its code to `quiz-games.js`, its page to `PAGES`.
 
+- **The first minute** (2026-12-28): Science and Maths had 7 taps and about 260 words before the first game. Science now opens with a guess (magic? breath?
+  a push?) and sorts things before the water clue; Maths counts trays before the turning trick. `every-lesson.test.js` keeps every lesson's first
+  game within 6 taps and 260 words. Prefer a guess or a game early; explain after.
+
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.
 - IDLY = **Intelligence, Data, Learning & You**. The menu is those four letters, 3 lessons each:

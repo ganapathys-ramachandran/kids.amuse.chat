@@ -94,11 +94,11 @@
     "maths1",
     "c1rows",
     "c1add",
+    "c1game",
     "c1turn",
     "c1ask",
     "c1askYes",
     "c1askNo",
-    "c1game",
     "c1found",
     "c1q1",
     "c1q1Yes",
@@ -987,8 +987,8 @@
    ],
    "replies": [
     {
-     "label": "Turn the tray! ▶",
-     "to": "c1turn"
+     "label": "Count some trays ▶",
+     "to": "c1game"
     },
     {
      "label": "Chapter 1 start",
@@ -996,9 +996,27 @@
     }
    ]
   },
+  "c1game": {
+   "say": [
+    "Here are Pongal's trays. Use the rows! 🕵️",
+    {
+     "widget": "trayGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "A detective trick ▶",
+     "to": "c1turn"
+    },
+    {
+     "label": "Chapter 1 quiz",
+     "to": "c1q1"
+    }
+   ]
+  },
   "c1turn": {
    "say": [
-    "Now a detective trick. Turn the tray sideways. ↪️",
+    "Now a detective trick. Take a tray with 3 rows of 4, and turn it sideways. ↪️",
     "Three rows of 4 become four rows of 3. Did any idli run away? No! So 3 × 4 and 4 × 3 are both 12.",
     "That means when you learn one times fact, you get another one free."
    ],
@@ -1036,8 +1054,8 @@
    ],
    "replies": [
     {
-     "label": "Count some trays ▶",
-     "to": "c1game"
+     "label": "What did we find? ▶",
+     "to": "c1found"
     },
     {
      "label": "Chapter 1 start",
@@ -1052,30 +1070,12 @@
    ],
    "replies": [
     {
-     "label": "Count some trays ▶",
-     "to": "c1game"
-    },
-    {
-     "label": "Chapter 1 start",
-     "to": "maths1"
-    }
-   ]
-  },
-  "c1game": {
-   "say": [
-    "Here are Pongal's trays. Use the rows! 🕵️",
-    {
-     "widget": "trayGame"
-    }
-   ],
-   "replies": [
-    {
      "label": "What did we find? ▶",
      "to": "c1found"
     },
     {
-     "label": "Chapter 1 quiz",
-     "to": "c1q1"
+     "label": "Chapter 1 start",
+     "to": "maths1"
     }
    ]
   },

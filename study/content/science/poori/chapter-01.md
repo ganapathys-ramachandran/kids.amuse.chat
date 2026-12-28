@@ -13,11 +13,34 @@ words: solid | liquid | gas
 
 *Flat. That's how Poori starts every day: a small, flat circle of dough. And then… PUFF!*
 
-But *why?* Is it magic? Is it because I'm so excited? 🎈
+But *why?* What's your guess? 🎈
 
-→ [Let's find out ▶](#c1three)
+→ [It's magic! ✨](#c1magic)
+→ [You hold your breath](#c1breath)
+→ [Something pushes inside](#c1push)
 → [Chapter 1 quiz](#c1q1)
 → [Show me the menu](#menu)
+
+## c1magic
+
+I'd *love* to be magic! I tried saying "abracadabra" to a spoon. Nothing. Let's look for clues instead. 🔬
+
+→ [First clue ▶](#c1three)
+→ [Guess again](#science1)
+
+## c1breath
+
+*Hhhhmmmpf!* …No. I've tried. I only went cross-eyed. 😵 Let's look for clues instead. 🔬
+
+→ [First clue ▶](#c1three)
+→ [Guess again](#science1)
+
+## c1push
+
+Ooh, a scientist's guess! But *what* could be pushing in there? I haven't eaten a balloon. I think. Let's look for clues. 🔬
+
+→ [First clue ▶](#c1three)
+→ [Guess again](#science1)
 
 ## c1three
 
@@ -29,12 +52,12 @@ But *why?* Is it magic? Is it because I'm so excited? 🎈
 
 Spoon, milk, air. Got it!
 
-→ [Water can be all three! ▶](#c1water)
+→ [Sort some things ▶](#c1game)
 → [Chapter 1 start](#science1)
 
 ## c1water
 
-Here's the amazing bit. Water can be all three!
+Here's the next clue, and it's an amazing one. Water can be **all three**!
 
 Very cold water turns into ice, a solid. 🧊 Warm it up and it's liquid again. 💧 Make it very hot and it turns into a gas called **steam**.
 
@@ -66,13 +89,13 @@ Ice needs cold, and the pan is hot! The water turns into steam, and steam needs 
 
 ## c1puff
 
-So **that's** why I puff! The water in my dough turns into steam. The steam pushes out and out, and I blow up like a balloon! 🎈
+So it isn't magic, and I'm not holding my breath. It's **steam**! The water in my dough turns into steam. The steam pushes out and out, and I blow up like a balloon! 🎈
 
 I'm full of steam. I always knew I was special.
 
 @pongal: Hot oil and steam can burn you, so frying is a job for grown-ups. Scientists watch from far back. 🧑‍🍳
 
-→ [Sort some things ▶](#c1game)
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#science1)
 
 ## c1game
@@ -81,7 +104,8 @@ Solid, liquid or gas? Help me sort them! 🧊💧🌬️
 
 {{widget stateGame}}
 
-→ [Chapter 1 quiz ▶](#c1q1)
+→ [Next clue: water! ▶](#c1water)
+→ [Chapter 1 quiz](#c1q1)
 → [Chapter 1 start](#science1)
 
 ## c1q1 @pongal

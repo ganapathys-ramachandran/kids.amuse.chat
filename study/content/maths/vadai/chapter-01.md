@@ -38,12 +38,21 @@ Or we can say it the short way: 3 **times** 4 is 12. We write it **3 × 4 = 12**
 
 Adding the same number again and again has a name: we **multiply**.
 
-→ [Turn the tray! ▶](#c1turn)
+→ [Count some trays ▶](#c1game)
 → [Chapter 1 start](#maths1)
+
+## c1game
+
+Here are Pongal's trays. Use the rows! 🕵️
+
+{{widget trayGame}}
+
+→ [A detective trick ▶](#c1turn)
+→ [Chapter 1 quiz](#c1q1)
 
 ## c1turn
 
-Now a detective trick. Turn the tray sideways. ↪️
+Now a detective trick. Take a tray with 3 rows of 4, and turn it sideways. ↪️
 
 Three rows of 4 become four rows of 3. Did any idli run away? No! So 3 × 4 and 4 × 3 are both 12.
 
@@ -63,24 +72,15 @@ Pongal has 2 trays with 5 idlis on each. What's the quick way to count them?
 
 Correct! ✅ Two lots of five make ten.
 
-→ [Count some trays ▶](#c1game)
+→ [What did we find? ▶](#c1found)
 → [Chapter 1 start](#maths1)
 
 ## c1askNo @vada
 
 Not quite! 2 + 5 counts trays and idlis together. We want two lots of five: 2 × 5 = 10.
 
-→ [Count some trays ▶](#c1game)
-→ [Chapter 1 start](#maths1)
-
-## c1game
-
-Here are Pongal's trays. Use the rows! 🕵️
-
-{{widget trayGame}}
-
 → [What did we find? ▶](#c1found)
-→ [Chapter 1 quiz](#c1q1)
+→ [Chapter 1 start](#maths1)
 
 ## c1found
 

@@ -68,6 +68,9 @@
    ],
    "scenes": [
     "science1",
+    "c1magic",
+    "c1breath",
+    "c1push",
     "c1three",
     "c1water",
     "c1ask",
@@ -880,12 +883,20 @@
    "say": [
     "📖 **Chapter 1: Why Poori puffs**",
     "*Flat. That's how Poori starts every day: a small, flat circle of dough. And then… PUFF!*",
-    "But *why?* Is it magic? Is it because I'm so excited? 🎈"
+    "But *why?* What's your guess? 🎈"
    ],
    "replies": [
     {
-     "label": "Let's find out ▶",
-     "to": "c1three"
+     "label": "It's magic! ✨",
+     "to": "c1magic"
+    },
+    {
+     "label": "You hold your breath",
+     "to": "c1breath"
+    },
+    {
+     "label": "Something pushes inside",
+     "to": "c1push"
     },
     {
      "label": "Chapter 1 quiz",
@@ -894,6 +905,51 @@
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c1magic": {
+   "say": [
+    "I'd *love* to be magic! I tried saying \"abracadabra\" to a spoon. Nothing. Let's look for clues instead. 🔬"
+   ],
+   "replies": [
+    {
+     "label": "First clue ▶",
+     "to": "c1three"
+    },
+    {
+     "label": "Guess again",
+     "to": "science1"
+    }
+   ]
+  },
+  "c1breath": {
+   "say": [
+    "*Hhhhmmmpf!* …No. I've tried. I only went cross-eyed. 😵 Let's look for clues instead. 🔬"
+   ],
+   "replies": [
+    {
+     "label": "First clue ▶",
+     "to": "c1three"
+    },
+    {
+     "label": "Guess again",
+     "to": "science1"
+    }
+   ]
+  },
+  "c1push": {
+   "say": [
+    "Ooh, a scientist's guess! But *what* could be pushing in there? I haven't eaten a balloon. I think. Let's look for clues. 🔬"
+   ],
+   "replies": [
+    {
+     "label": "First clue ▶",
+     "to": "c1three"
+    },
+    {
+     "label": "Guess again",
+     "to": "science1"
     }
    ]
   },
@@ -914,8 +970,8 @@
    ],
    "replies": [
     {
-     "label": "Water can be all three! ▶",
-     "to": "c1water"
+     "label": "Sort some things ▶",
+     "to": "c1game"
     },
     {
      "label": "Chapter 1 start",
@@ -925,7 +981,7 @@
   },
   "c1water": {
    "say": [
-    "Here's the amazing bit. Water can be all three!",
+    "Here's the next clue, and it's an amazing one. Water can be **all three**!",
     "Very cold water turns into ice, a solid. 🧊 Warm it up and it's liquid again. 💧 Make it very hot and it turns into a gas called **steam**.",
     "Steam takes up *much* more room than water does. Remember that. It's a big clue!"
    ],
@@ -990,7 +1046,7 @@
   },
   "c1puff": {
    "say": [
-    "So **that's** why I puff! The water in my dough turns into steam. The steam pushes out and out, and I blow up like a balloon! 🎈",
+    "So it isn't magic, and I'm not holding my breath. It's **steam**! The water in my dough turns into steam. The steam pushes out and out, and I blow up like a balloon! 🎈",
     "I'm full of steam. I always knew I was special.",
     {
      "who": "pongal",
@@ -999,8 +1055,8 @@
    ],
    "replies": [
     {
-     "label": "Sort some things ▶",
-     "to": "c1game"
+     "label": "Chapter 1 quiz ▶",
+     "to": "c1q1"
     },
     {
      "label": "Chapter 1 start",
@@ -1017,7 +1073,11 @@
    ],
    "replies": [
     {
-     "label": "Chapter 1 quiz ▶",
+     "label": "Next clue: water! ▶",
+     "to": "c1water"
+    },
+    {
+     "label": "Chapter 1 quiz",
      "to": "c1q1"
     },
     {

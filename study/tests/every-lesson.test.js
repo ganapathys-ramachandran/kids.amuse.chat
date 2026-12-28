@@ -45,6 +45,23 @@ for (const L of lessons) {
     }
   });
 
+  test(`${name} a child who only taps the first button plays a game soon, not after a wall of talk`, () => {
+    const seen = new Set();
+    let [id, taps, words] = [START, 0, 0];
+    for (;;) {
+      assert.ok(!seen.has(id), `${id}: went round in a circle before any game`);
+      seen.add(id);
+      const { say, replies } = FLOW[id];
+      const game = say.findIndex((i) => i.widget);
+      const before = game < 0 ? say : say.slice(0, game);
+      words += before.flatMap(itemTexts).join(" ").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+      if (game >= 0) break;
+      id = replies.find((r) => !r.when).to;
+      taps++;
+    }
+    assert.ok(taps <= 6 && words <= 260, `${taps} taps and ${words} words before the first game (at most 6 and 260)`);
+  });
+
   test(`${name} every scene can be reached from the start`, () => {
     const seen = new Set([START]);
     const queue = [START];
