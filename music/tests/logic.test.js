@@ -442,6 +442,24 @@ test("every song parses, fits on the keys at its octave, and has a credit", () =
   }
 });
 
+test("songs come in groups, the easy ones first, and an easy one is short on notes and leaps", () => {
+  const groups = L.SONGS.map((s) => s.group);
+  assert.deepEqual([...new Set(groups)], Object.keys(L.SONG_GROUPS));
+  assert.deepEqual(groups, groups.slice().sort((a, b) => Object.keys(L.SONG_GROUPS).indexOf(a) - Object.keys(L.SONG_GROUPS).indexOf(b)), "each group in one piece");
+  for (const song of L.SONGS.filter((s) => s.group === "start")) {
+    const midi = L.parseSong(song.notes).map((n) => n.midi);
+    assert.ok(Math.max(...midi) - Math.min(...midi) <= 9 && !song.notes.includes("#"), `${song.id} is easy to reach`);
+  }
+});
+
+test("the newer tunes fill whole bars, so Listen keeps time", () => {
+  // [beats in a bar, beats before the first full bar when the last bar is a full one]
+  for (const [id, bar, before] of [["haenschen", 8, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0]]) {
+    const beats = L.parseSong(L.songById(id).notes).reduce((n, x) => n + x.beats, 0);
+    assert.equal(beats % bar, before, `${id}: ${beats} beats`);
+  }
+});
+
 test("Sarali varisai 1 goes up the scale and back down", () => {
   const names = L.parseSong(L.songById("sarali1").notes).map((n) => L.sargamName(n.midi));
   assert.deepEqual(names, ["Sa", "Ri", "Ga", "Ma", "Pa", "Da", "Ni", "Sa", "Sa", "Ni", "Da", "Pa", "Ma", "Ga", "Ri", "Sa"]);

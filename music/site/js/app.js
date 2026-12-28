@@ -391,7 +391,15 @@
 
   function buildSongs() {
     const box = $("songs");
+    let group = "";
     for (const song of L.SONGS) {
+      if (song.group !== group) {
+        group = song.group;
+        const name = document.createElement("span");
+        name.className = "chips-group";
+        name.textContent = L.SONG_GROUPS[group];
+        box.append(name);
+      }
       const b = button("chip", song.title, "song-" + song.id);
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => startLesson(song.id));
