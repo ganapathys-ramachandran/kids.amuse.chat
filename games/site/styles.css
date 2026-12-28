@@ -450,3 +450,15 @@ body { word-spacing: 0.06em; }
 .sections a[aria-current] { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
 .sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
 /* end of the sections bar */
+
+/* Magic pencil's practice sheet: on paper only, and then nothing else */
+.print-sheet { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  body:has(.print-sheet) { background: #fff; }
+  body:has(.print-sheet) > :not(main), main:has(.print-sheet) > :not(#game), #game:has(.print-sheet) > :not(.print-sheet) { display: none !important; }
+  main:has(.print-sheet), #game:has(.print-sheet) { max-width: none; margin: 0; padding: 0; border: 0; background: none; }
+  .print-sheet { display: block; color: #000; }
+  .print-sheet p { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .print-sheet svg { display: block; width: 100%; max-height: 84vh; }
+}

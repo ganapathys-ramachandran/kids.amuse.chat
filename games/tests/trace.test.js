@@ -235,3 +235,29 @@ test("whole words: short, no repeats, big enough for a finger, letters never tou
     }
   }
 });
+
+test("🖨️ a practice sheet for every letter and word stays on the paper, with a dot and number for each stroke", () => {
+  const S = require("../site/js/trace-sheet.js");
+  const sets = L.alphabets(WORDS, LETTERS, SPELL);
+  let sheets = 0;
+  for (const set of sets) {
+    for (const { letter } of set.letters) {
+      const strokes = L.strokesOf(letter, STROKES);
+      const p = S.plan(strokes);
+      sheets++;
+      const [w, h] = p.size;
+      const inside = (q, m, what) => assert.ok(q[0] >= m && q[0] <= w - m && q[1] >= m && q[1] <= h - m, `${set.key} ${letter}: ${what} at ${q}`);
+      p.model.strokes.flat().forEach((q) => inside(q, p.model.width / 2, "the big letter"));
+      assert.deepEqual(p.model.signs.map((s) => s.n), strokes.map((_, i) => i + 1));
+      for (const s of p.model.signs) inside(s.dot, 13, "a dot");
+      assert.ok(["pale", "dots", "empty"].every((k) => p.boxes.some((b) => b.look === k)), `${letter}: trace, join, and do it alone`);
+      for (const b of p.boxes) {
+        inside([b.x + b.w, b.y + b.h], 0, "a box");
+        for (const q of b.strokes.flat()) assert.ok(q[0] > b.x && q[0] < b.x + b.w && q[1] > b.y && q[1] < b.y + b.h, `${letter} leaves its box`);
+      }
+    }
+  }
+  assert.ok(sheets > 250, `${sheets} sheets`);
+  const a = S.plan(L.strokesOf("A", STROKES)).model.signs;
+  assert.ok(Math.hypot(a[0].dot[0] - a[1].dot[0], a[0].dot[1] - a[1].dot[1]) >= 26, "both strokes of A start at the top, but their dots don't hide each other");
+});

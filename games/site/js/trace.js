@@ -27,6 +27,21 @@
   const peek = button("👀 Peek", () => { hidden = false; draw(); });
   const show = button("▶ Show me", () => demo());
   const next = button("Skip ▶", () => start(after()), "btn small");
+  // 🖨️ A practice sheet of this letter or word, on paper only (styles.css). Also made if a grown-up prints from the menu.
+  const sheet = el("div", { className: "print-sheet" });
+  const print = button("🖨️ Print", () => {
+    line.textContent = "A practice sheet for your pencil. Ask a grown-up about the printer! 🖨️";
+    fillSheet();
+    root.print();
+  });
+  print.hidden = typeof root.print !== "function";
+  function fillSheet() {
+    const now = set.letters[at];
+    const title = el("p", { className: "sheet-title", textContent: `${now.say}` });
+    title.lang = "en";
+    sheet.replaceChildren(el("p", { className: "sheet-name", textContent: "Name: ____________________" }), title, root.TraceSheet.draw(document, L.strokesOf(now.letter, STROKES)));
+  }
+  root.addEventListener("beforeprint", fillSheet);
   const setButtons = SETS.map((s) => {
     const b = button(s.label, () => pickSet(s));
     b.lang = s.lang;
@@ -324,7 +339,7 @@
   stage.replaceChildren(
     el("div", { className: "row-buttons", role: "group", "aria-label": "What to write" }, ...setButtons),
     el("div", { className: "row-buttons", role: "group", "aria-label": "Level" }, ...levelButtons),
-    pad, bar, line, el("div", { className: "row-buttons trace-buttons" }, show, rub, peek, next), tally, shelf);
+    pad, bar, line, el("div", { className: "row-buttons trace-buttons" }, show, rub, peek, print, next), tally, shelf, sheet);
   mark(levelButtons, level);
   pickSet(SETS.find((s) => `#${s.key}` === root.location.hash) || set); // trace/#ta opens on Tamil
   // Read-only hooks for the browser tests.

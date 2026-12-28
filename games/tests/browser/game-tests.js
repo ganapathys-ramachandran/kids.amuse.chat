@@ -357,6 +357,20 @@
       assert(T.showing(), "running for Tamil");
       button("ABC").click();
     });
+    test("🖨️ Print opens the print box with a practice sheet of this letter", async () => {
+      const real = window.print;
+      let times = 0;
+      window.print = () => times++;
+      button("ABC").click();
+      $$(".trace-tile", stage)[1].click();
+      button("🖨️ Print").click();
+      window.print = real;
+      eq(times, 1);
+      const sheet = $(".print-sheet", stage);
+      eq(getComputedStyle(sheet).display, "none", "only on paper");
+      assert(/Name: _+/.test(sheet.textContent) && $$("svg circle", sheet).length === T.strokes().length, "a dot for each stroke");
+      assert(!/undefined|null/.test(sheet.textContent), sheet.textContent);
+    });
     test("every whole word can be written, at every level", async () => {
       button("🐱 Words").click();
       const n = $$(".trace-tile", stage).length;

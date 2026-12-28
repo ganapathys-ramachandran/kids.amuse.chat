@@ -53,3 +53,6 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   which plays each game in headless Chrome (`tests/browser/<game>.html` + `game-tests.js`, privacy spy).
 - `node --test tests/`: logic, data, maze solvability, unique Sudoku solutions, word grids, snake moves.
 - Ideas for later: puzzle of the day (same for everyone that day, from the date), more Spot the AI rounds.
+- **Practice sheets** (loop round 3, 2026-12-28): 🖨️ Print in Magic pencil puts one letter or word on one page of paper: big with numbered dots and
+  arrows, pale to trace, dotted to join, empty boxes. `js/trace-sheet.js` (`plan()` pure and tested for every letter and word), print styles at
+  the end of `styles.css`, `window.print()` only. Look at a sample with headless Chrome's `--print-to-pdf` and `trace/index.html#ta`.
