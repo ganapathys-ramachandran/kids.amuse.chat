@@ -15,8 +15,8 @@ heading: Amuse: learn to code with Dosai
 chatWith: Dosai
 games: shared/coding-logic.js | shared/coding-games.js
 cardName: Coding
-card: A story that's different every time: help Botty the robot with a big day in Tiffin Town with exact instructions, steps in order, loops, if/else, bug hunting, variables, functions, events, sorting and a grand finale. Fresh mazes, secrets and 3 endings.
-cardGo: Start the story →
+card: Botty the robot does **exactly** what you say. Oh dear.
+cardGo: Help Botty →
 ---
 
 # Botty's Big Day (Lesson 2: Coding)

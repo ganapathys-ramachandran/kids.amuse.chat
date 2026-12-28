@@ -15,8 +15,8 @@ heading: Amuse: learn Science with Poori
 chatWith: Poori
 games: data-science-things.js | data-science-steps.js | quiz-logic.js | quiz-games.js
 cardName: Science
-card: Poori has a big question: **why do I puff up?** Find out in fifteen chapters, in three levels. Play with **magnets**, **shadows** and **sounds**, meet your own **heart**, follow the **rain**, fly past the **planets**, and light up a **dark kitchen**. Older scientists meet **atoms** and twinkling **stars**.
-cardGo: Start the story →
+card: Poori's big question: **why do I puff up?**
+cardGo: Find out →
 ---
 
 # Science

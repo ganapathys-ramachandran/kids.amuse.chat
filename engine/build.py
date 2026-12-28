@@ -67,6 +67,7 @@ PATH_RX = re.compile(r"^/[a-z]{2,20}/[a-z][a-z0-9-]{1,30}$")
 LESSON_ID_RX = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
 PAGE_KEYS = ("page", "pageTitle", "description", "face", "subtitle", "subtitleShort", "heading", "chatWith", "cardName")
 CARD_KEYS = ("card", "cardGo")  # a lesson with its own card; lessons in a `card:` subject share that one
+CARD_MAX = 90  # letters in a card's text
 SHARED_CARD_KEYS = ("cardNative", "cardLang")
 SITE_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor", "icon")
 
@@ -390,6 +391,13 @@ def page_html(site: dict, meta: dict, where: str) -> str:
     return html
 
 
+def card_text(text: str, where: str) -> str:
+    """A card is chosen in a glance, on a phone: long ones hid the lessons below them."""
+    if len(text.replace("**", "")) > CARD_MAX:
+        fail(where, f"card: keep it under {CARD_MAX} letters, so the lessons fit on a phone")
+    return inline_md(text)
+
+
 def card_html(n: int, meta: dict | None, subject: dict) -> str:
     if meta is None:
         return (f'      <li>\n        <div class="lesson soon">\n          <span class="lesson-num">Lesson {n}</span>\n'
@@ -398,7 +406,7 @@ def card_html(n: int, meta: dict | None, subject: dict) -> str:
                 f'          <span class="lesson-go">Coming soon</span>\n        </div>\n      </li>\n')
     return (f'      <li>\n        <a class="lesson" href="{esc(meta["page"])}/">\n          <span class="lesson-num">Lesson {n}</span>\n'
             f'          <span class="lesson-name"><span class="face face-{esc(meta["face"])}" aria-hidden="true"><span></span><span></span></span> {esc(meta["cardName"])}</span>\n'
-            f'          <span class="lesson-desc">{inline_md(meta["card"])}</span>\n'
+            f'          <span class="lesson-desc">{card_text(meta["card"], "lesson " + meta["lesson"])}</span>\n'
             f'          <span class="lesson-go">{esc(meta["cardGo"])}</span>\n        </a>\n      </li>\n')
 
 
@@ -416,7 +424,7 @@ def shared_card_html(n: int, subject: dict, lessons: list[dict], where: str) -> 
                      f'<span>{esc(meta["cardName"])} <small lang="{meta["cardLang"]}">{esc(meta["cardNative"])}</small></span></a></li>\n')
     return (f'      <li>\n        <div class="lesson shared">\n          <span class="lesson-num">Lesson {n}</span>\n'
             f'          <span class="lesson-name">{esc(subject["name"])}</span>\n'
-            f'          <span class="lesson-desc">{inline_md(subject["card"])}</span>\n'
+            f'          <span class="lesson-desc">{card_text(subject["card"], where)}</span>\n'
             f'          <ul class="lesson-picks">\n{"".join(picks)}          </ul>\n        </div>\n      </li>\n')
 
 

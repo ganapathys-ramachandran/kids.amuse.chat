@@ -16,8 +16,8 @@ heading: Amuse: chat with Idly and learn how AI works
 chatWith: Idly
 games: logic.js | games.js
 cardName: AI
-card: A story that changes a little every play: Idly, a rice cake with a brain made of numbers, wakes up knowing nothing and learns how AI works: **I**ntelligence, **D**ata, **L**earning & **Y**ou. 12 chapters, hidden secrets and 3 endings.
-cardGo: Start the story →
+card: Idly wakes up knowing **nothing**. Help a rice cake learn to think!
+cardGo: Wake Idly up →
 ---
 
 # Idly's Big Brain Adventure (Lesson 1: AI)

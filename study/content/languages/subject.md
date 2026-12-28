@@ -2,7 +2,7 @@
 subject: languages
 name: Languages
 order: 5
-card: A little **language school** for beginners. Trace your first letters, read your first words, count to ten, and say whole sentences. Then go on to **Middle** and **High**, up to a story and a poem. Which one shall we learn?
+card: First letters, first words, and later a story and a poem. Which one shall we learn?
 ---
 
 # Languages

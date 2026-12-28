@@ -15,8 +15,8 @@ heading: Amuse: learn Maths with Vadai
 chatWith: Vadai
 games: quiz-logic.js | quiz-games.js
 cardName: Maths
-card: Fifteen detective chapters with Vadai, in three levels: find the missing idlis with **times tables** and **fractions**, then solve the case of the golden spoon with **money**, **time**, **shapes** and **charts**. Older sleuths meet **percentages**, **angles** and a box called **x**. Fresh games every time.
-cardGo: Start the story →
+card: The idlis are missing! Count, share and **solve the case**.
+cardGo: Find a clue →
 ---
 
 # Maths

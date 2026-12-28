@@ -19,6 +19,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   builder (19 broken-Markdown cases) and checks no story line is copied into code.
 
 ## Site layout (decided 2026-12-03: room for future subjects)
+- **Cards are chosen in a glance** (2026-12-28): `card:` is at most 90 letters (the builder checks), one hook, not a list of topics; two in a row on a phone.
+  "New here?" says any lesson can come first, because the numbers looked like steps.
 - `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
   Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit, Spanish, German, Mandarin). A subject without lessons is a "coming soon" card.
 - Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.

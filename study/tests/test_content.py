@@ -146,6 +146,13 @@ class GeneratedFilesTests(unittest.TestCase):
         self.assertEqual(re.findall(r'<span class="lesson-num">([^<]+)</span>', index), [f"Lesson {n}" for n in range(1, 6)])
         self.assertEqual(index.count('class="lesson soon"'), 0, "nothing is still in the kitchen")
 
+    def test_lesson_cards_are_short_and_say_where_to_begin(self):
+        with self.assertRaises(build.ContentError):
+            build.card_text("word " * 30, "a lesson")
+        self.assertEqual(build.card_text("**Hi** there", "a lesson"), "<strong>Hi</strong> there")
+        index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertLess(index.index("New here?"), index.index('<ol class="lessons">'), "before the lessons")
+
     def test_engine_copies_match_the_engine(self):
         for src in (REPO / "engine" / "js").glob("*.js"):
             copy = ROOT / "site" / "js" / "engine" / src.name
