@@ -209,7 +209,8 @@ a.potd-card:hover { border-color: var(--accent); }
 .riddle-answer { font-size: 1.4rem; font-weight: 700; }
 .colour-it { margin: 0.8rem 0 0; }
 .reading { scroll-margin-top: 4rem; }
-.reading .book { display: block; touch-action: pan-y; } /* a sideways swipe turns the page */
+.reading .book { display: block; }
+.reading :is(.book, .cover) { touch-action: pan-y; } /* a sideways swipe turns the page */
 .reading .page { min-height: 20rem; }
 .reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0 0 0.8rem; padding: 0.4rem 0; position: sticky; bottom: 0; z-index: 2; background: var(--bg); } /* always in reach, however long the page */
 .page-count { font-weight: 800; min-width: 4.5rem; text-align: center; }

@@ -52,6 +52,27 @@
     eq(getComputedStyle($(".reader-bar")).position, "sticky", "the buttons stay in reach");
   });
 
+  test("a sideways swipe turns the page, on the words and on the picture", async () => {
+    const swipe = (node, from, to, end = "pointerup") => {
+      node.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: from }));
+      node.dispatchEvent(new PointerEvent(end, { bubbles: true, clientX: to }));
+    };
+    for (const what of [".book", ".cover"]) { // on page 1 the picture is most of a phone's screen
+      R.show(0);
+      swipe($(what), 300, 100);
+      eq(R.page(), 1, `${what}: a swipe to the left is the next page`);
+      swipe($(what), 100, 300);
+      eq(R.page(), 0, `${what}: a swipe to the right goes back`);
+      swipe($(what), 200, 180);
+      eq(R.page(), 0, `${what}: a tap is not a swipe`);
+      swipe($(what), 300, 100, "pointercancel");
+      $(what).dispatchEvent(new PointerEvent("pointerup", { bubbles: true, clientX: 100 }));
+      eq(R.page(), 0, `${what}: scrolling is not a swipe`);
+      eq(getComputedStyle($(what)).touchAction, "pan-y", `${what}: the browser leaves sideways to us`);
+    }
+    if ($(".cover").tagName === "IMG") eq($(".cover").draggable, false, "a mouse doesn't carry the picture away");
+  });
+
   test("a keyboard keeps its place at the first and last page, and the new page is announced", async () => {
     const [back, next] = [button(L.back), button(L.next)];
     eq($(".book").getAttribute("aria-live"), "polite");

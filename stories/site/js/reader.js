@@ -53,14 +53,20 @@
       if (e.key === "ArrowRight") turn(1);
       else if (e.key === "ArrowLeft") turn(-1);
     });
+    // A swipe works on the words and on the picture, which is most of a phone's screen on page 1.
+    const cover = main.querySelector(".cover");
+    if (cover) cover.draggable = false; // or a mouse would carry the picture away
     let x0 = null;
-    book.addEventListener("pointerdown", (e) => (x0 = e.clientX));
-    book.addEventListener("pointerup", (e) => {
-      if (x0 === null) return;
-      const dx = e.clientX - x0;
-      x0 = null;
-      if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1);
-    });
+    for (const part of [book, cover].filter(Boolean)) {
+      part.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+      part.addEventListener("pointercancel", () => (x0 = null)); // it was scrolling
+      part.addEventListener("pointerup", (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1);
+      });
+    }
     show(0);
     return { show, page: () => at, pages: pages.length };
   }
