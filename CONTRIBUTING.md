@@ -56,7 +56,7 @@ Every story is one Markdown file in `stories/content/stories/<book>/`. Drop a fi
   `language: हिन्दी` to the front matter so the menu shows its name. Optional `book.<code>.md` gives the
   book's title and blurb in that language.
 - A **new book** is a folder with a `book.md` (title, emoji, order, blurb, and `category:` from
-  `stories/content/stories/categories.md`, like `sacred` or `fables`). Sacred stories are told with care:
+  `stories/content/stories/categories.md`, like `itihasas`, `puranas` or `fables`). Sacred stories are told with care:
   gently, respectfully, and true to the tradition (please say which telling you followed).
 - Run `python3 engine/build.py`, then the stories tests (below). Please keep stories gentle and sentences short.
 

@@ -96,13 +96,27 @@ class StoriesSiteTests(unittest.TestCase):
             want = sorted(prefix + r.removesuffix("index.html") for r in PAGES if LANG.get(r) == code and r not in SHELVES)
             self.assertEqual(sorted(links), want, f"{rel}: every {code} story, once")
             self.assertIn(f'<html lang="{code}">', page.html, rel)
-            self.assertIn('<h3 id="book-panchatantra">', page.html, rel)
-            self.assertIn('<h3 id="book-ramayana">', page.html, rel)
             # Books sit under their category: Sacred stories first, then Animal fables.
             self.assertLess(page.html.index('id="cat-sacred"'), page.html.index('id="book-ramayana"'), rel)
             self.assertLess(page.html.index('id="book-ramayana"'), page.html.index('id="cat-fables"'), rel)
             self.assertLess(page.html.index('id="cat-fables"'), page.html.index('id="book-panchatantra"'), rel)
             self.assertIn('<details class="lang-menu">', page.html, f"{rel}: the language menu")
+
+    def test_books_fold_and_the_sacred_ones_are_itihasas_and_puranas(self):
+        # User, 2026-12-27: "Sacred stories can be folded like Ramayana Mahabharata. Ithihasa puranangal"; "Book shelf is good idea".
+        books = sorted(p.parent.name for p in CONTENT.glob("*/book.md"))
+        for rel in SHELVES:
+            html = self.pages[rel].html
+            order = re.findall(r'id="((?:cat|book)-[a-z-]+)"', html)
+            self.assertEqual(order[:7], ["cat-sacred", "cat-itihasas", "book-ramayana", "book-mahabharata",
+                                         "cat-puranas", "book-thiruvilaiyadal", "book-little-gods"], rel)
+            self.assertEqual(sorted(o[5:] for o in order if o.startswith("book-")), books, rel)
+            folded = re.findall(r'<details class="shelf book-([a-z-]+)">\s*<summary>(.*?)</summary>(.*?)</details>', html, re.S)
+            self.assertEqual(sorted(f[0] for f in folded), books, f"{rel}: every book starts closed")
+            for book, cover, inside in folded:
+                self.assertIn(f'id="book-{book}"', inside, "the link back points inside, so the browser opens the book")
+                self.assertIn(str(inside.count('class="corner"')), cover, f"{book}: the cover says how many stories")
+            self.assertEqual(html.count('<div class="bookcase">'), 5, rel)
 
     def test_proverb_of_the_day_lists_every_proverb_with_one_showing(self):
         # User, 2026-12-07: "proverb of the day through Thenkachi Ko. Swaminathan stories" (our own stories in
@@ -149,9 +163,9 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertEqual(html.count('<article class="page moral">'), 1, rel)
             self.assertLess(html.rindex('<article class="page">'), html.index('<article class="page moral">'), rel)
             root = "../" * (rel.count("/"))
-            shelf = root if code == "en" else f"{root}{code}/"
+            shelf = (root if code == "en" else f"{root}{code}/") + f"#book-{rel.split('/')[0]}"
             self.assertIn(shelf, [a.get("href") for a in page.all("a")], f"{rel} links back to the {code} shelf")
-            self.assertRegex(html, r'<p class="next-story"><a href="(\.\./)+([a-z-]+/)*">', rel)
+            self.assertRegex(html, r'<p class="next-story"><a href="(\.\./)+([a-z-]+/)*(#book-[a-z-]+)?">', rel)
             self.assertIn(f'<html lang="{code}">', html, rel)
             self.assertIn('<details class="lang-menu">', html, f"{rel}: a language menu")
             self.assertIn(f'<span class="on" lang="{code}" aria-current="true">', html, f"{rel}: the current language is marked")

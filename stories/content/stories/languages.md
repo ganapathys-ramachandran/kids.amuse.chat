@@ -17,6 +17,7 @@ for it is added here, its pages use the English words. {n} is a number.
 | lastOne | That was the last one in this book. Pick another story → | இந்தப் புத்தகத்தின் கடைசிக் கதை இது. வேறு கதையைத் தேர்ந்தெடுங்கள் → |
 | retold | Retold in our own words from the | எங்கள் சொந்த வார்த்தைகளில் மீண்டும் சொல்லப்பட்ட கதை: |
 | pages | {n} pages | {n} பக்கங்கள் |
+| stories | {n} stories | {n} கதைகள் |
 | readStory | Read the story | கதையைப் படி |
 | heading | Story time! 📖 | கதை நேரம்! 📖 |
 | lead | Old stories, told new, with a big picture on every page. Pick a language from the 🌐 menu. | பழைய கதைகள், புதிய முறையில், ஒவ்வொரு பக்கத்திலும் ஒரு பெரிய படத்துடன். 🌐 பட்டியலில் மொழியைத் தேர்ந்தெடுங்கள். |

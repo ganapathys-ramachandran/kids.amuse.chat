@@ -15,7 +15,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - **Sayings from known people** (user, 2026-12-27: "just proverb instead of Tamil… if it's from Buddha or Confucius mention them… with a
   story"): the card says "Proverb of the day"; a story may have `by:` (who said it, shown on the card and page) and its own `credit:`
   (with the source text). Only sayings with a real source: name the book and verse, never an internet quote. The builder spreads them
-  among the Tamil ones. 42-51 are the first ten, in English and Tamil; no pictures yet.
+  among the Tamil ones. 42-51 are the first ten, in English and Tamil; pictures drawn on the Mac the same day.
 
 ## No reading aloud (user, 2026-12-07: "Voice is not right. Remove voice option for stories")
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the
@@ -55,6 +55,10 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
    user chose the name "Sacred stories" and "Ramayana first")
 - `content/stories/categories.md`: key, emoji, name per language (🕉️ sacred "Sacred stories", 🦁 fables). Each
   book.md has `category:`; shelves show category headings (h2) with books (h3) under them, in table order.
+- **Foldable bookshelf** (user, 2026-12-27: "Sacred stories can be folded… Ithihasa puranangal", "Book shelf is good idea"): a category
+  row can sit `under` another: 📜 Itihasas (Ramayana, Mahabharata) and 🪷 Puranas (Thiruvilaiyadal, Little Stories) are under sacred.
+  Each book is a `<details>` cover on a wooden shelf, closed at first, no JavaScript. "← All stories" links to `#book-<id>`, which is
+  *inside* the details, so the browser opens that book. A new book gets a default cover colour; add its own in `styles.css`.
 - 🕉️ Ramayana (`ramayana/`, 8 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
   words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Hanuman's leap,
   the bridge (squirrel), coming home (lamps).

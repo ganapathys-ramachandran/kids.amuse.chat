@@ -43,7 +43,7 @@ TEMPLATE = ROOT / "engine" / "templates" / "lesson.html"
 STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
-UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "retold", "pages", "readStory", "aiPicture",
+UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "retold", "pages", "stories", "readStory", "aiPicture",
            "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
@@ -623,6 +623,9 @@ def stories_for(part: Path) -> dict[Path, str]:
     for key, row in categories.items():
         if not re.fullmatch(r"[a-z][a-z0-9-]{1,30}", key) or not row.get("emoji") or not row.get("en"):
             fail(rel(cat_md), f"category {key!r} needs a short lowercase key, an emoji and an English name")
+        above = list(categories)[:list(categories).index(key)]
+        if row.get("under") != "-" and (row.get("under") not in above or categories[row["under"]]["under"] != "-"):
+            fail(rel(cat_md), f"category {key!r}: under is - or a main category in a row above it")
 
     def read_story(md: Path) -> dict:
         meta, body = front_matter(md.read_text(encoding="utf-8"), rel(md))
@@ -707,7 +710,7 @@ def stories_for(part: Path) -> dict[Path, str]:
             for code, v in story["versions"].items():
                 en = code == "en"
                 root = "../../" if en else "../../../"
-                shelf = root if en else f"{root}{code}/"
+                shelf = (root if en else f"{root}{code}/") + f"#book-{book['id']}"  # the browser opens the book, since the link points inside it
                 count = f"/{site['part']}/{book['id']}/{story['id']}" + ("" if en else f"/{code}")
                 pages = "\n".join(
                     f'      <article class="page">\n        <div class="art" aria-hidden="true">{esc(p["art"])}</div>\n'
@@ -746,16 +749,23 @@ def stories_for(part: Path) -> dict[Path, str]:
         root = "" if en else "../"
         shelves = []
         total = 0
-        last_cat = None
+        shown, last_cat = set(), None
         for book in sorted(books, key=lambda bk: list(categories).index(bk["meta"]["en"]["category"])):
             mine = [s for s in book["stories"] if code in s["versions"]]
             if not mine:
                 continue
             cat = book["meta"]["en"]["category"]
+            group = categories[cat]["under"] != "-"
+            if last_cat and cat != last_cat:
+                shelves.append("    </div>")
+            for key in ([categories[cat]["under"]] if group else []) + [cat]:  # a group's main category comes first
+                if key not in shown:
+                    shown.add(key)
+                    row, tag, cls = categories[key], *(("h3", "group") if categories[key]["under"] != "-" else ("h2", "category"))
+                    shelves.append(f'    <{tag} class="{cls}" id="cat-{key}"><span aria-hidden="true">{esc(row["emoji"])}</span> '
+                                   f'{esc(row.get(code) or row["en"])}</{tag}>')
             if cat != last_cat:
-                row = categories[cat]
-                shelves.append(f'    <h2 class="category" id="cat-{cat}"><span aria-hidden="true">{esc(row["emoji"])}</span> '
-                               f'{esc(row.get(code) or row["en"])}</h2>')
+                shelves.append('    <div class="bookcase">')
                 last_cat = cat
             bm = book["meta"].get(code, book["meta"]["en"])
             cards = []
@@ -773,10 +783,13 @@ def stories_for(part: Path) -> dict[Path, str]:
                              f'            <span class="corner-desc">{esc(v["meta"]["summary"])}</span>\n'
                              f'            <span class="corner-go">{esc(word("readStory", code))} · {esc(word("pages", code).replace("{n}", str(n)))} →</span>\n'
                              "          </a>\n        </li>")
-            shelves.append(f'    <section class="shelf" aria-labelledby="book-{book["id"]}">\n'
-                           f'      <h3 id="book-{book["id"]}"><span aria-hidden="true">{esc(book["meta"]["en"]["emoji"])}</span> {esc(bm["title"])}</h3>\n'
-                           f'      <p class="shelf-blurb">{esc(bm["blurb"])}</p>\n      <ul class="corners">\n'
-                           + "\n".join(cards) + "\n      </ul>\n    </section>")
+            h = "h4" if group else "h3"
+            shelves.append(f'    <details class="shelf book-{book["id"]}">\n'  # folds without JavaScript
+                           f'      <summary><span class="shelf-emoji" aria-hidden="true">{esc(book["meta"]["en"]["emoji"])}</span> <{h}>{esc(bm["title"])}</{h}> '
+                           f'<span class="shelf-count">{esc(word("stories", code).replace("{n}", str(len(mine))))}</span></summary>\n'
+                           f'      <p class="shelf-blurb" id="book-{book["id"]}">{esc(bm["blurb"])}</p>\n      <ul class="corners">\n'
+                           + "\n".join(cards) + "\n      </ul>\n    </details>")
+        shelves.append("    </div>")
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))
         # 📅 Of the day: every story of the daily book, sayings with a `by:` spread among the rest; the first shows without JavaScript and
         # js/of-the-day.js shows the one for today's date (the same for everyone, nothing stored).
