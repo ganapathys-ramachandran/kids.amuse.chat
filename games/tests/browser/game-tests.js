@@ -504,7 +504,7 @@
       const onShelf = () => $$(".trace-tile", stage).filter((tile) => !tile.hidden).length;
       eq(onShelf(), 8, "the Ramayana's stories");
       $$('[aria-label="Pick a book"] button', stage).find((b) => /பஞ்சதந்திரம்/.test(b.textContent)).click();
-      eq([onShelf(), /குரங்கும் முதலையும்/.test(text())], [13, true], "one book at a time");
+      eq([onShelf(), /குரங்கும் முதலையும்/.test(text())], [AmuseData["trace-tales"].filter((s) => s.book === "panchatantra" && s.lang === "ta").length, true], "one book at a time");
       for (const name of ["தமிழ்", "English"]) {
         button(name).click();
         $$(".trace-tile", stage).forEach((tile) => { tile.click(); noNull(); button("🔑 Show the answer").click(); noNull(); });

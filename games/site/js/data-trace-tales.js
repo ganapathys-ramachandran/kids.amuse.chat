@@ -577,6 +577,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "mice-that-ate-iron",
+  "title": "The Mice That Ate Iron",
+  "picture": "🐭⚖️",
+  "riddle": "Who ate the iron, if you believe the shopkeeper?",
+  "hint": "They are small, they squeak, and they are always after the grain.",
+  "answer": "mice"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "mice-that-ate-iron",
+  "title": "இரும்பைத் தின்ற எலிகள்",
+  "picture": "🐭⚖️",
+  "riddle": "கடைக்காரர் சொன்னபடி, இரும்பைத் தின்றது யார்?",
+  "hint": "சின்னதாக இருக்கும், கீச் கீச் என்று கத்தும், எப்போதும் தானியத்தைத் தேடும்.",
+  "answer": "எலிகள்"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
