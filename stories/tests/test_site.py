@@ -138,6 +138,13 @@ class StoriesSiteTests(unittest.TestCase):
             if rel.startswith("proverbs/"):
                 self.assertIn("Thenkachi" if LANG.get(rel) == "en" else "தென்கச்சி", self.pages[rel].html, f"{rel}: credits him")
 
+    def test_the_small_print_names_a_real_book(self):
+        # "Retold in our own words from the Tenali Raman": he is a person, and Little Stories of the Gods is our own name. Such a book needs `credit:`.
+        books = {"the Ramayana", "the Mahabharata", "the Panchatantra", "the Thiruvilaiyadal"}
+        for rel, page in self.pages.items():
+            for source in re.findall(r"Retold in our own words from ([^.<]*)\.", page.html):
+                self.assertIn(source, books, f"{rel}: give its book.md a credit: line")
+
     def test_a_story_for_tonight(self):
         # For a tired parent: one gentle story a night (`bedtime: yes`), the first without JavaScript. No danger, fights or hunters before lights out.
         folder = SITE.parent / "content" / "stories"
