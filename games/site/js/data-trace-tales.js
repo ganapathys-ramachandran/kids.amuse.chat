@@ -379,6 +379,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "kings-face",
+  "title": "The King's Face at the Market",
+  "picture": "💰👑",
+  "riddle": "The king's face was at the market all day. What was it on?",
+  "hint": "It is small, round and shiny, and it jingles in a bag.",
+  "answer": "coin"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "kings-face",
+  "title": "சந்தையில் அரசர் முகம்",
+  "picture": "💰👑",
+  "riddle": "அரசர் முகம் நாள் முழுவதும் சந்தையில் இருந்தது. எதன் மேல்?",
+  "hint": "சின்னது, வட்டமானது, பளபளப்பானது. பையில் கலகல என்று சத்தம் போடும்.",
+  "answer": "காசு"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
