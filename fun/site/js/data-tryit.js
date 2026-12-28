@@ -10,25 +10,25 @@
   "tap": "-"
  },
  {
-  "topic": "🌶️ The running pepper",
+  "topic": "🌶️ Running pepper",
   "who": "vada",
   "say": "You need: a plate with a little water, ground pepper, and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled.",
   "tap": "Freckled!"
  },
  {
-  "topic": "🌶️ The running pepper",
+  "topic": "🌶️ Running pepper",
   "who": "vada",
   "say": "**Guess first:** what will the pepper do when a soapy finger touches the water? Will it sink, swim over to you, or run away?",
   "tap": "I've got a guess"
  },
  {
-  "topic": "🌶️ The running pepper",
+  "topic": "🌶️ Running pepper",
   "who": "vada",
   "say": "Now dip a finger in the soap, and touch the middle of the water.",
   "tap": "Whoa! 😮"
  },
  {
-  "topic": "🌶️ The running pepper",
+  "topic": "🌶️ Running pepper",
   "who": "vada",
   "say": "Water holds on to itself at the top, like a very thin skin. Soap makes that skin weak in the middle, so the rest pulls away, and takes the pepper with it. *Case solved.* Now wash that finger, so it doesn't end up in your eye.",
   "tap": "All washed 🧼"
@@ -82,76 +82,172 @@
   "tap": "Green! 💚"
  },
  {
-  "topic": "🥚 The floating egg",
+  "topic": "🥚 Floating egg",
   "who": "idly",
   "say": "You need: two tall glasses of water, salt, a spoon, and an egg. Stir about six big spoons of salt into *one* of the glasses, until most of it is gone.",
   "tap": "Stirred"
  },
  {
-  "topic": "🥚 The floating egg",
+  "topic": "🥚 Floating egg",
   "who": "idly",
   "say": "**Guess first:** put the egg into the plain water, then into the salty water. What will it do in each?",
   "tap": "I've got a guess"
  },
  {
-  "topic": "🥚 The floating egg",
+  "topic": "🥚 Floating egg",
   "who": "idly",
   "say": "Let it in gently, with the spoon. We don't want an omelette.",
   "tap": "It floats!"
  },
  {
-  "topic": "🥚 The floating egg",
+  "topic": "🥚 Floating egg",
   "who": "idly",
   "say": "A glass of salty water is heavier than a glass of plain water, and it pushes up harder. That's why it's easier to float in the sea. Wash your hands after touching the egg.",
   "tap": "Washed! 🧼"
  },
  {
-  "topic": "🌉 The paper bridge",
+  "topic": "🌉 Paper bridge",
   "who": "brezel",
   "say": "You need: two sheets of paper, a few coins, and two piles of books with a gap between them, about as wide as your hand is long.",
   "tap": "Bridge site ready"
  },
  {
-  "topic": "🌉 The paper bridge",
+  "topic": "🌉 Paper bridge",
   "who": "brezel",
   "say": "Lay one flat sheet over the gap, and put coins in the middle, one at a time. How many can it carry?",
   "tap": "Not many!"
  },
  {
-  "topic": "🌉 The paper bridge",
+  "topic": "🌉 Paper bridge",
   "who": "brezel",
   "say": "Now fold the other sheet like a fan: forwards, backwards, forwards, backwards. **Guess first:** how many coins will this one carry?",
   "tap": "I've got a guess"
  },
  {
-  "topic": "🌉 The paper bridge",
+  "topic": "🌉 Paper bridge",
   "who": "brezel",
   "say": "Same paper, new shape, and it's so much stronger! The folds stand up like little walls. Look inside the edge of a cardboard box: it's hiding the same trick. *I know a bit about folding.*",
   "tap": "Clever box"
  },
  {
-  "topic": "🖍️ The secret message",
+  "topic": "🖍️ Secret message",
   "who": "pierog",
   "say": "You need: white paper, a white crayon, and watery paint. Write something nice to somebody with the crayon. White on white! Shhh.",
   "tap": "Written 🤫"
  },
  {
-  "topic": "🖍️ The secret message",
+  "topic": "🖍️ Secret message",
   "who": "pierog",
   "say": "**Guess first:** what will happen when they paint over it?",
   "tap": "I've got a guess"
  },
  {
-  "topic": "🖍️ The secret message",
+  "topic": "🖍️ Secret message",
   "who": "pierog",
   "say": "Give them the paper and a brush, and say: *paint this*.",
   "tap": "There it is!"
  },
  {
-  "topic": "🖍️ The secret message",
+  "topic": "🖍️ Secret message",
   "who": "pierog",
   "say": "Crayon is made of wax, and wax and water don't mix. The paint stays off the letters. Raindrops roll off some leaves for the same reason: they have a thin coat of wax!",
   "tap": "Clever leaves"
+ },
+ {
+  "topic": "🧻 Dry paper",
+  "who": "onigiri",
+  "say": "You need: a glass, a deep bowl of water, and a paper tissue. Push the tissue into the bottom of the glass, tight enough to stay there upside down.",
+  "tap": "Stuck in"
+ },
+ {
+  "topic": "🧻 Dry paper",
+  "who": "onigiri",
+  "say": "Now we'll push the glass under the water, upside down and very straight. **Guess first:** what will happen to the tissue?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "🧻 Dry paper",
+  "who": "onigiri",
+  "say": "Down it goes, straight as a lift, right to the bottom. Count to five. Then straight up again, and feel the tissue.",
+  "tap": "It's dry! 😮"
+ },
+ {
+  "topic": "🧻 Dry paper",
+  "who": "onigiri",
+  "say": "The glass was never empty. It was full of air, and the air kept the water out. Do it again, but tip the glass a little. *Blub!* That's the air moving out. And now the tissue needs a holiday.",
+  "tap": "Blub blub"
+ },
+ {
+  "topic": "🔔 Singing spoon",
+  "who": "churro",
+  "say": "You need: a metal spoon and a string about as long as you are. Tie the spoon to the middle of the string. The string is for hands and ears, never for necks.",
+  "tap": "Tied on"
+ },
+ {
+  "topic": "🔔 Singing spoon",
+  "who": "churro",
+  "say": "Hold both ends, let the spoon swing against a table, and listen. *Ting.* A small, ordinary spoon. **Guess first:** will it change if the string touches your ears?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "🔔 Singing spoon",
+  "who": "churro",
+  "say": "Wind each end round a pointing finger. Press those fingers on the little flaps in front of your ears, not inside. Lean forward, and swing the spoon against the table again.",
+  "tap": "It's a big bell! 🔔"
+ },
+ {
+  "topic": "🔔 Singing spoon",
+  "who": "churro",
+  "say": "Sound is a wobble. In the air it spreads out all over the room. Along the string it comes almost straight to you, deep notes and all. Try a big spoon next. *Bonnnng.*",
+  "tap": "Ding dong"
+ },
+ {
+  "topic": "🎨 Secret in black",
+  "who": "bao",
+  "say": "You need: a strip of kitchen paper, a black felt pen that washes off, and a glass with a little water. Draw a thick line across the strip, two fingers from the bottom.",
+  "tap": "Line drawn"
+ },
+ {
+  "topic": "🎨 Secret in black",
+  "who": "bao",
+  "say": "Hang the strip so only its tip is in the water. The line stays above it. **Guess first:** what will happen to the black line when the water climbs up?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "🎨 Secret in black",
+  "who": "bao",
+  "say": "Wait a few minutes. No poking.",
+  "tap": "Colours! 🌈"
+ },
+ {
+  "topic": "🎨 Secret in black",
+  "who": "bao",
+  "say": "Many black inks are a mix of colours. The water carries some of them further than others, so they come apart. Did yours stay black? Then try a different pen. *I've got a secret in the middle, too. It's mushrooms.*",
+  "tap": "Hello, mushrooms"
+ },
+ {
+  "topic": "📄 Paper race",
+  "who": "injera",
+  "say": "You need: two sheets of the same paper. That's all! Scrunch one into a tight ball. Leave the other one flat.",
+  "tap": "Scrunched"
+ },
+ {
+  "topic": "📄 Paper race",
+  "who": "injera",
+  "say": "Hold them up high, one in each hand, the flat one lying down like a tray. **Guess first:** if you let go together, which one lands first?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "📄 Paper race",
+  "who": "injera",
+  "say": "Three, two, one… drop!",
+  "tap": "The ball won!"
+ },
+ {
+  "topic": "📄 Paper race",
+  "who": "injera",
+  "say": "Both weigh the same. But the flat one has to push a lot more air out of the way. *I'm flat, so I know.* There's no air on the Moon: an astronaut dropped a hammer and a feather there, and they landed together!",
+  "tap": "A feather! 🪶"
  },
  {
   "topic": "bye",

@@ -34,4 +34,16 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 🌙 Before bed | pongal | **Three good things.** Lie down. Say three good things about today. Very small ones count: *the soup was warm.* | One more, please |
 | 🌙 Before bed | pongal | **Cloud trip.** Close your eyes. We're sitting on a cloud. Where is it going? You say one thing we see, then I say one. Slowly… | One more, please |
 | 🌙 Before bed | pongal | **Sleepy toes.** Say good night to your toes, then your knees, then your tummy… all the way up. Not many people get to the ears. | Good night, toes |
+| 👋 Friends are here | churro | **Don't laugh.** Sit in a circle, with very serious faces. The first one says *ha*. The next one says *ha ha*. Then *ha ha ha*. Who can stay serious the longest? | Another one |
+| 👋 Friends are here | churro | **Museum at night.** One of you is the guard. The others are statues. When the guard looks away, the statues move. When the guard turns round… nobody moved. *Honestly.* | Another one |
+| 👋 Friends are here | churro | **Robot friend.** A robot does exactly what you say, and nothing else. *Two steps. Turn left. Lift your arm.* Can you get your robot to sit on a chair? | Another one |
+| 👋 Friends are here | churro | **Secret handshake.** Everybody adds one move: a clap, a wiggle, a bump. Do it all from the start, faster each time. | Clap, wiggle, bump! |
+| 👵 With grandparents | pizza | **When you were small.** Ask them: what did you play? What did a sweet cost? Were you ever naughty? *Ask that one twice.* | Another one |
+| 👵 With grandparents | pizza | **Swap a song.** They teach you one from long ago. You teach them one from school, with all the moves. | Another one |
+| 👵 With grandparents | pizza | **Teach me!** Everybody shows the others one thing their hands can do: a knot, a whistle, a fold, a silly shadow. Mine is stretching. | Another one |
+| 👵 With grandparents | pizza | **Same time.** *Mango or banana? Beach or hills?* Count to three, and both say your answer together. How often do you match? | One, two, three! |
+| 🔦 The power's out | bao | **Cat and mouse.** You need two torches. One spot of light on the ceiling is the mouse, the other is the cat. Catch it! Shine at the ceiling, never in anybody's eyes. | Another one |
+| 🔦 The power's out | bao | **Who said that?** Close your eyes. Somebody says *good evening* in a very silly voice. Who was it? The neighbours may be wondering, too. | Another one |
+| 🔦 The power's out | bao | **Story with noises.** One of you tells a story. The others make the sounds: rain with fingertips, horses with hands on knees, and a door that goes *eeeek*. | Another one |
+| 🔦 The power's out | bao | **What's this?** Somebody puts a small, soft or round thing in your hands. No looking! Is it a sock? An onion? *Is it me?* | The lights are back! |
 | bye | taco | That's the lot! Now put me away and play. I'll be right here, keeping the beans warm. Or do you want some more? | - |
