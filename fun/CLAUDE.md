@@ -29,3 +29,4 @@ Served at https://kids.amuse.chat/fun/.
   five lines softened. Avoid facts that expire (Jupiter's storm is shrinking) and absolutes (a few penguins live on the equator). No fluent
   speaker has read the tongue twisters yet; the 2026-12-28 ones (Italian and Polish are new) were looked up, though
   sources differ on small words; the four English ones are well known and were not.
+  2026-12-28: nine more fibs (33). Every line was looked up except the thunder one (plain physics). Napoleon's height was left out: historians disagree.

@@ -184,6 +184,69 @@
   "true2": "Sound travels faster through water than through air.",
   "fib": "Moss only grows on the north side of trees.",
   "why": "Moss grows wherever it's damp and shady, on any side."
+ },
+ {
+  "topic": "animals",
+  "true1": "An octopus has blue blood.",
+  "true2": "A starfish has no brain.",
+  "fib": "Every shark has to keep swimming, or it can't breathe.",
+  "why": "Some do, like the great white. But a nurse shark can lie on the sea floor and pump water with its cheeks."
+ },
+ {
+  "topic": "animals",
+  "true1": "Rats make tiny, high chirps when they're tickled, a bit like giggling.",
+  "true2": "The shine inside a reindeer's eyes is gold in summer and blue in winter.",
+  "fib": "Porcupines can shoot their quills like arrows.",
+  "why": "They can't. The quills are just loose, and come off when somebody bumps into them. So nobody bumps twice."
+ },
+ {
+  "topic": "space",
+  "true1": "Astronauts on the Space Station see about 16 sunrises a day.",
+  "true2": "Venus is hotter than Mercury, although it's further from the Sun.",
+  "fib": "There's no gravity on the Space Station.",
+  "why": "There's nearly as much as here! The Station is always falling *around* the Earth, and everybody inside falls with it. That feels like floating."
+ },
+ {
+  "topic": "body",
+  "true1": "Your left lung is a bit smaller, to make room for your heart.",
+  "true2": "Just reading about yawning can make you yawn.",
+  "fib": "Chewing gum you swallow stays inside you for seven years.",
+  "why": "It comes out in a few days, like other food. Still, gum is for chewing, not for swallowing. (Did you yawn?)"
+ },
+ {
+  "topic": "food",
+  "true1": "It takes about 150 flowers to make one gram of saffron.",
+  "true2": "A banana plant isn't a tree. It has no wood at all.",
+  "fib": "The seeds are the hottest part of a chilli.",
+  "why": "It's the pale part that holds the seeds. The seeds only sit next to it, and get the blame."
+ },
+ {
+  "topic": "food",
+  "true1": "Tomato ketchup was once sold as a medicine.",
+  "true2": "Before rubber erasers, people rubbed out pencil with bread.",
+  "fib": "Eating lots of carrots lets you see in the dark.",
+  "why": "Carrots help keep eyes healthy, but nobody gets night eyes. The story spread in Britain during a war, when there were lots of carrots to eat up."
+ },
+ {
+  "topic": "world",
+  "true1": "There's a lake in Australia that's as pink as bubble gum.",
+  "true2": "The city of Istanbul is on two continents.",
+  "fib": "Deserts are always hot.",
+  "why": "A desert is a *dry* place. The Gobi Desert gets freezing winters, and sometimes snow on its sand."
+ },
+ {
+  "topic": "world",
+  "true1": "The first computer mouse was made of wood.",
+  "true2": "Cleopatra lived closer in time to the first Moon landing than to the building of the Great Pyramid.",
+  "fib": "Einstein was bad at maths at school.",
+  "why": "He was very good at it! But he did fail an entrance exam once, because of the other subjects."
+ },
+ {
+  "topic": "nature",
+  "true1": "A big fluffy cloud can weigh as much as 100 elephants.",
+  "true2": "Fog is a cloud that touches the ground.",
+  "fib": "Thunder starts a few seconds after the lightning.",
+  "why": "They happen together! Light is much faster than sound, so you see it first. If you can hear thunder, go indoors."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
