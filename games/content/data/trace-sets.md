@@ -13,11 +13,11 @@ Its address is `games/trace/#ta-words/numbers`: that is what the chapter's game 
 |---|---|---|---|
 | words | hello | 👋 First words | ta hi sa es de zh |
 | words | numbers | 🔢 Numbers | ta hi sa es de zh |
-| words | animals | 🐾 Animals | ta hi sa es de |
-| words | family | 👵 Family | ta hi sa es de |
-| words | colours | 🌈 Colours | ta hi sa es de |
-| words | questions | ❓ Questions | ta hi sa es de |
-| words | joining | 🧩 Glue words | ta hi sa es de |
-| lines | talk | 💬 Talk time | ta hi sa es de |
-| lines | actions | 🏃 Action time | ta hi sa es de |
-| lines | time | ⏰ Time travel | ta hi sa es de |
+| words | animals | 🐾 Animals | ta hi sa es de zh |
+| words | family | 👵 Family | ta hi sa es de zh |
+| words | colours | 🌈 Colours | ta hi sa es de zh |
+| words | questions | ❓ Questions | ta hi sa es de zh |
+| words | joining | 🧩 Glue words | ta hi sa es de zh |
+| lines | talk | 💬 Talk time | ta hi sa es de zh |
+| lines | actions | 🏃 Action time | ta hi sa es de zh |
+| lines | time | ⏰ Time travel | ta hi sa es de zh |

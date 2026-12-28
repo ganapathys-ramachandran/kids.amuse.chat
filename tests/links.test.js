@@ -10,13 +10,11 @@ const data = (name) => require(from(`games/site/js/data-${name}.js`));
 test("each Study word game links to the Magic pencil shelf that holds exactly its words", () => {
   const code = fs.readFileSync(from("study/site/js/quiz-games.js"), "utf8");
   const WRITE = Object.fromEntries([...code.match(/const WRITE = \{(.*?)\};/)[1].matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  const chinese = JSON.parse(code.match(/const WRITE_ZH = (\[.*?\]);/)[1]);
   const words = require(from("study/site/js/data-language-words.js"));
   const sets = L.sets({ words: data("trace-words"), letters: data("language-letters"), spell: data("trace-spell"), lines: data("trace-lines"), book: data("trace-book"), shelves: data("trace-sets"), taught: data("language-words") });
   const linked = [];
   for (const lang of ["ta", "hi", "sa", "es", "de", "zh"]) {
     for (const [set, to] of Object.entries(WRITE)) {
-      if (lang === "zh" && !chinese.includes(set)) continue;
       const key = lang + to;
       const home = sets.find((s) => s.letters.some((r) => r.key === key));
       assert.ok(home, `nothing at games/trace/#${key}`);

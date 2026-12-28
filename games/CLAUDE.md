@@ -61,7 +61,10 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   📖 Book) x seven languages; links: `trace/#ta`, `#ta-words`, `#ta-lines`, `#ta-book`.
   - **A shelf for each Study chapter** (loop, 2026-12-28): `trace-sets.md` lists them; the words are Study's own `language-words.md`, so they can't
     drift apart. `#ta-words/numbers` is what the chapter's game in Study links to (`WRITE` in `quiz-games.js`; `tests/links.test.js` checks both
-    ways). Mandarin has only First words and Numbers: draw the characters in `trace-strokes.md`, then add `zh` to `langs` and to `WRITE_ZH`.
+    ways). All six Study languages have every shelf (Mandarin's 66 extra characters: 2026-12-28). New characters: draw them over a real font on a
+    10-unit grid. Sentences are split by word (`hanBits`, the browser's
+    `Intl.Segmenter`), two or three characters at a time. Stroke order was checked against the stroke-keyboard table in macOS (`Stroke.dictionary`), which lists 67 of our 109; the rest
+    (mostly four strokes or fewer) follow the usual rules. Still ask a fluent reader.
   - Tables: `trace-spell.md` (words), `trace-lines.md` (sentences), `trace-book.md` (one riddle and hint per *meaning*, shared by all languages),
     `trace-signs.md` (Tamil and Devanagari vowel signs and how they join on). `join()` in `trace-logic.js` puts a cluster together; a joined
     letter that changes shape (பூ, து) has its own row in `trace-strokes.md`. The tests name any letter that still needs drawing.

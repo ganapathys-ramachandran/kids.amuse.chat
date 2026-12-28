@@ -295,8 +295,6 @@
   const pencilLink = (lang) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang], textContent: "✨ Magic pencil: follow the arrows" }));
   // It also has a shelf with each word chapter's own words (games/content/data/trace-sets.md; tests/links.test.js checks both agree).
   const WRITE = { hello: "-words/hello", numbers: "-words/numbers", animals: "-words/animals", family: "-words/family", colours: "-words/colours", questions: "-words/questions", joining: "-words/joining", talk: "-lines/talk", actions: "-lines/actions", time: "-lines/time" };
-  const WRITE_ZH = ["hello", "numbers"]; // the characters drawn so far
-  const canWrite = (lang, set) => set in WRITE && (lang !== "zh" || WRITE_ZH.includes(set));
   const writeLink = (lang, set) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang] + WRITE[set], textContent: `✍️ Now write ${set === "numbers" ? "the numbers" : WRITE[set].startsWith("-lines") ? "these sentences" : "these words"}` }));
   const pencilCard = (lang) => () => el("div", { className: "widget quiz" }, el("h3", { textContent: "Magic pencil ✍️" }),
     el("p", { className: "hint", textContent: "Every letter lights up when you write it. Wobbly is fine!" }), pencilLink(lang));
@@ -307,7 +305,7 @@
 
   const wordGame = (lang, set, title) => (opts) => {
     const card = wordQuiz(lang, set, title)(opts);
-    if (canWrite(lang, set)) card.append(writeLink(lang, set));
+    if (set in WRITE) card.append(writeLink(lang, set));
     return card;
   };
 

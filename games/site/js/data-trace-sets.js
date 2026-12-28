@@ -19,49 +19,49 @@
   "kind": "words",
   "set": "animals",
   "name": "🐾 Animals",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "words",
   "set": "family",
   "name": "👵 Family",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "words",
   "set": "colours",
   "name": "🌈 Colours",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "words",
   "set": "questions",
   "name": "❓ Questions",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "words",
   "set": "joining",
   "name": "🧩 Glue words",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "lines",
   "set": "talk",
   "name": "💬 Talk time",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "lines",
   "set": "actions",
   "name": "🏃 Action time",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "lines",
   "set": "time",
   "name": "⏰ Time travel",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

@@ -211,6 +211,16 @@ test("on rails: a tiny stroke is done once it is started in the right place", ()
   assert.equal(g.stroke(), 1, "a long stroke needs more than a tap");
 });
 
+test("on rails: a short stroke may stop a wobble short, but a tap or half of it is not enough", () => {
+  const short = [[300, 50], [300, 126]]; // six points, a third of the reach apart
+  for (const [to, done] of [[50, 0], [80, 0], [100, 1]]) {
+    const g = L.follower([short, [[100, 50], [500, 50]]], RAILS);
+    write(g, [[300, 50], [300, to]]);
+    g.lift();
+    assert.equal(g.stroke(), done, `stopped at ${to}`);
+  }
+});
+
 test("on rails: the wrong place gets nowhere, most of a stroke is enough, a short try is not", () => {
   const down = [[300, 50], [300, 390]];
   const g = L.follower([down, [[100, 50], [500, 50]]], RAILS);
@@ -366,6 +376,28 @@ test("words and sentences come in bits a finger can write, and the bits make the
     const all = L.fitStrokes(L.rowsOf(word, STROKES, SIGNS), 600, 440, 50, 1.6);
     assert.ok(all.scale >= 0.33, `${word}: ${all.scale} on the finished page`); // only to look at: long Tamil sentences are small here
   }
+});
+
+test("Chinese sentences come a word or two at a time, big enough for all those strokes", () => {
+  const cut = (t) => L.bits(t, STROKES, SIGNS).join(" | ");
+  assert.equal(cut("今天我在看书"), "今天 | 我在 | 看书");
+  assert.equal(cut("来，我们一起玩"), "来， | 我们 | 一起 | 玩");
+  assert.equal(cut("这是什么？"), "这是 | 什么？");
+  const { Segmenter } = Intl;
+  const check = () => {
+    for (const { word } of TEXTS.filter((r) => /[\u4e00-\u9fff]/.test(r.word))) {
+      for (const b of L.bits(word, STROKES, SIGNS)) {
+        assert.ok(L.fitStrokes(L.strokesOf(b, STROKES, SIGNS), 600, 440, 62, 3.2).scale >= 1.4, `${word}, ${b}: too small`);
+        assert.ok(/[\u4e00-\u9fff]/.test(b) && b.match(/[\u4e00-\u9fff]/g).length <= 3, `${word}: ${b}`);
+      }
+    }
+  };
+  check();
+  try {
+    delete Intl.Segmenter; // a browser that doesn't know Chinese words
+    check();
+    assert.equal(cut("我看书"), "我看 | 书");
+  } finally { Intl.Segmenter = Segmenter; }
 });
 
 test("the Stories book: a page and an address for every riddle, an answer we can draw, and a way back to the story", () => {

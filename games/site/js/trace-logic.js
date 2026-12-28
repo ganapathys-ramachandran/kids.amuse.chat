@@ -275,6 +275,7 @@
       const [x0, x1] = across(strokesOf(t, table, signs));
       return x1 - x0;
     };
+    if (/[\u4e00-\u9fff]/.test(text)) return hanBits(text);
     const out = [];
     for (const word of text.split(" ")) {
       const last = out[out.length - 1];
@@ -283,6 +284,20 @@
       else out.push(...evenBits(clusters(word), wide).map((t) => ({ text: t, split: true })));
     }
     return out.map((b) => b.text);
+  }
+  // Chinese has no spaces, and one character can have a dozen strokes: a word at a time, or two little words together.
+  // The browser knows where words end; an old one that doesn't gets two characters at a time.
+  function hanBits(text) {
+    const words = typeof Intl !== "undefined" && Intl.Segmenter ? [...new Intl.Segmenter("zh", { granularity: "word" }).segment(text)].map((s) => s.segment) : [...text];
+    const size = (t) => (t.match(/[\u4e00-\u9fff]/g) || []).length;
+    const out = [];
+    for (const word of words.flatMap((w) => (size(w) > 3 ? [...w] : [w]))) {
+      const last = out.length - 1;
+      const stopped = last >= 0 && /[，。！？]$/.test(out[last]);
+      if (last >= 0 && (!size(word) || (!stopped && size(out[last]) + size(word) <= 2))) out[last] += word;
+      else out.push(word);
+    }
+    return out;
   }
   function evenBits(parts, wide) {
     for (let n = 2; n < parts.length; n++) {
@@ -338,6 +353,7 @@
   // fine, wobbling is fine, and the wrong end or the wrong stroke simply gets nowhere.
   const AHEAD = 7; // how many points further on the ink may run to in one step
   const TINY = 4; // points on a path, each a third of the finger's reach apart
+  const WOBBLE = 2; // points a finger may stop short by: on a short stroke that is more than the usual fifth
   function follower(strokes, reach) {
     const paths = strokes.map((s) => evenly(s, reach / 3));
     const total = paths.reduce((n, p) => n + p.length, 0);
@@ -359,7 +375,9 @@
     // The finger is up: a stroke that is nearly finished counts as finished. So does a tiny one, like a dot, that was
     // started in the right place: it is shorter than a finger's own wobble.
     function lift() {
-      if (paths[k] && i >= 0 && ((i + 1) / paths[k].length >= PASS || paths[k].length <= TINY)) [k, i] = [k + 1, -1];
+      if (!paths[k] || i < 0) return;
+      const n = paths[k].length;
+      if (n <= TINY || n - (i + 1) <= Math.max(WOBBLE, n * (1 - PASS))) [k, i] = [k + 1, -1];
     }
     // Is this a sensible place to put the pencil down?
     const starts = (p) => k >= paths.length || apart(paths[k][Math.max(0, i)], p) <= reach * 1.5;
