@@ -51,7 +51,10 @@
   const steps = D.STEPS.map((s) => [s, small(`${s} ${s * 2} ${s * 3}`, () => { step = s; start(picture); })]);
   for (const [s, b] of steps) b.setAttribute("aria-label", `Count in ${{ 1: "ones", 2: "twos", 5: "fives", 10: "tens" }[s]}`);
   const next = el("button", { type: "button", className: "btn" });
-  next.addEventListener("click", another);
+  next.addEventListener("click", (e) => {
+    another();
+    if (!e.detail) nodes[0].focus({ preventScroll: true }); // by key: straight to the first dot
+  });
   const again = small("🔄 Again", () => start(picture));
   const print = small("🖨️ Print", () => root.print());
   print.hidden = typeof root.print !== "function";
@@ -90,7 +93,7 @@
         if (e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
         join();
-        if (!finished()) nodes[joined].focus();
+        (finished() ? next : nodes[joined]).focus();
       });
       return g;
     });

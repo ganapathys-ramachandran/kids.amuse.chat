@@ -86,6 +86,10 @@ class ArtSiteTests(unittest.TestCase):
                 self.assertIn("defer", s, f"{rel}: {src}")
                 self.assertTrue(((SITE / rel).parent / src).resolve().is_file(), f"{rel}: missing {src}")
 
+    def test_only_the_words_are_read_out_not_the_whole_picture(self):
+        for rel, page in self.pages.items():
+            self.assertNotRegex(page.html, r"<(section|main|div)[^>]*aria-live", rel)
+
     def test_nothing_to_type(self):
         for rel, page in self.pages.items():
             for tag, a in page.tags:

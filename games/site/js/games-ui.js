@@ -99,6 +99,46 @@
     };
   }
 
+  // Played with keys or a screen reader, a pressed button often goes away or is switched off (a used letter, Start, an answer).
+  // Then the browser forgets the place and starts again from the top of the page. So after a press by key (such a click has no
+  // `detail`) the focus goes to: the same button if it is back, a neighbour, a button that has just come, or whatever is near.
+  function keepPlace(stage) {
+    let watching = 0;
+    const ready = (root) => [...root.querySelectorAll("button")].filter((b) => !b.disabled && b.getClientRects().length);
+    stage.addEventListener("click", (e) => {
+      const pressed = e.target.closest && e.target.closest("button");
+      clearInterval(watching);
+      if (!pressed || e.detail) return;
+      const name = pressed.textContent;
+      const start = !!pressed.closest(".play-cover"); // Start: the arrow keys play now, and Start gets the focus back at the end
+      const around = [];
+      for (let n = pressed.parentElement; n && stage.contains(n); n = n.parentElement) around.push(n);
+      const at = [...around[0].querySelectorAll("button")].indexOf(pressed);
+      const before = new Set(ready(stage));
+      let ticks = 0;
+      const look = () => {
+        const now = document.activeElement;
+        ticks++;
+        if (now === pressed && ready(stage).includes(pressed)) return ticks > 10 ? clearInterval(watching) : undefined; // still there; it may yet go
+        if (now && now !== document.body && now !== pressed) return clearInterval(watching); // somebody has moved on
+        if (ready(stage).includes(pressed)) return pressed.focus({ preventScroll: true });
+        if (start) return undefined;
+        const beside = ready(around[0]);
+        const fresh = ready(stage).filter((b) => !before.has(b));
+        const all = [...around[0].querySelectorAll("button")];
+        const next = beside.find((b) => b.textContent === name) || beside.find((b) => all.indexOf(b) >= at) || beside[0]
+          || fresh.find((b) => b.textContent === name) || fresh[0]
+          || (ticks > 10 ? around.filter((n) => n.isConnected).map(ready).find((list) => list.length) || [] : [])[0];
+        if (next) next.focus({ preventScroll: true });
+        return undefined;
+      };
+      watching = setInterval(look, 150);
+      setTimeout(look, 0);
+    }, true);
+  }
+  const stage = root.document && root.document.getElementById("game");
+  if (stage) keepPlace(stage);
+
   // Puzzle of the day: the same puzzle for everyone on the same day (from the date on this device; no
   // accounts, nothing sent). Each game and size gets its own puzzle; a new one comes at midnight.
   const today = () => {

@@ -1320,6 +1320,28 @@
     noNull();
   });
 
+  /* ---------- Keyboard (every game) ---------- */
+
+  // b.click() is what a key press on a button does: a click with no `detail`.
+  test("KEYBOARD: pressing buttons never throws you back to the top of the page", async () => {
+    const usable = () => $$("button", stage).filter((b) => !b.disabled && b.getClientRects().length && !b.closest(".play-cover"));
+    const pressed = new Set();
+    let checked = 0;
+    for (let i = 0; i < 10; i++) {
+      const b = usable().find((x) => !pressed.has(x.textContent) && !/Print/.test(x.textContent));
+      if (!b) break;
+      pressed.add(b.textContent);
+      b.focus();
+      if (document.activeElement !== b) continue;
+      b.click();
+      if (!usable().length) await waitFor(() => usable().length, "something to press");
+      await waitFor(() => usable().includes(document.activeElement), `the focus after "${b.textContent}"`, 6000);
+      checked++;
+    }
+    assert(checked || !usable().length, "nothing was checked");
+    document.activeElement.blur();
+  });
+
   /* ---------- Privacy (every game, last) ---------- */
 
   test("PRIVACY: nothing was stored, sent, loaded or put in the address bar", async () => {

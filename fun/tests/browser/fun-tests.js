@@ -247,6 +247,22 @@
     assert(labels().includes(BYE) && lastBubble().startsWith(`That's ${before + 1} `), `one more means one: ${lastBubble()}`);
   });
 
+  test("a keyboard keeps its place: after an answer the first new reply has the focus, but a tap moves nothing", async () => {
+    await ready();
+    const first = () => $$(".reply")[0];
+    for (let i = 0; i < 3; i++) {
+      const b = first();
+      b.focus();
+      b.click();
+      await ready();
+      assert(first() !== b && document.activeElement === first(), `the focus is on ${document.activeElement.outerHTML.slice(0, 60)}`);
+    }
+    first().blur();
+    first().dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+    await ready();
+    assert(document.activeElement === document.body, "a tap doesn't move the focus");
+  });
+
   // For every chat, including ones nobody has written a test for: tap about, and see that it never gets stuck.
   test("a long random walk never gets stuck, empty or too long for a phone", async () => {
     let seed = 42;

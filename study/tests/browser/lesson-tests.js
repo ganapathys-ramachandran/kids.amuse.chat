@@ -52,6 +52,17 @@
     assert(!/\bnull\b|\bundefined\b|\*\*/.test(document.getElementById("log").textContent), "stray text");
   });
 
+  test("a keyboard keeps its place: after an answer the first new reply has the focus", async () => {
+    window.IdlyChat.startOver();
+    await waitChips();
+    const first = () => document.querySelector("#replies button");
+    const b = first();
+    b.focus();
+    b.click();
+    await waitChips();
+    assert(first() !== b && document.activeElement === first(), `the focus is on ${document.activeElement.outerHTML.slice(0, 60)}`);
+  });
+
   test("a long answer is read from its start, and More goes to the rest of it", async () => {
     const header = document.querySelector(".site-header");
     const more = document.querySelector(".more");

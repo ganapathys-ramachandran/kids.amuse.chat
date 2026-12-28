@@ -388,6 +388,9 @@
       J.start("cat");
       for (let i = 0; i < J.dots().length; i++) $('.dots-dot[role="button"]').dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
       assert(/A cat!/.test(said()), said());
+      eq(document.activeElement.textContent, "Next one ▶", "the keyboard keeps its place");
+      document.activeElement.click();
+      assert(document.activeElement.classList.contains("next"), "and goes on to the first dot of the next picture");
     });
     test("counting in twos, fives and tens", async () => {
       button("Count in fives").click();

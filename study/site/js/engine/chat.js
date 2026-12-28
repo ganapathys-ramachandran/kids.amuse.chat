@@ -144,6 +144,7 @@
       const who = speakerOf(item, node);
       const dots = el("span", { className: "dots", "aria-label": `${CHARACTERS[who].name} is typing` }, el("i"), el("i"), el("i"));
       const typing = botMessage(dots, who, "typing");
+      typing.setAttribute("aria-hidden", "true"); // the words are read out when they come, not the waiting
       log.append(typing);
       groupWithPrevious(typing);
       const first = !readFrom;
@@ -161,21 +162,27 @@
     showReplies(S.visibleReplies(node.replies, story.flags), token);
   }
 
+  // Answered with a key (such a click has no `detail`), the button that had the focus is gone. The first new reply gets it,
+  // or a keyboard or screen reader would start again from the top of the page after every answer.
+  let byKey = false;
   function showReplies(replies, token) {
     if (token !== run) return;
     let answered = false; // a fast double tap must only answer once
     const buttons = replies.map((r) => {
       const label = fill(r.label);
       const b = el("button", { type: "button", className: "chip" + (r.when ? " secret" : ""), textContent: label });
-      b.addEventListener("click", () => {
+      b.addEventListener("click", (e) => {
         if (answered || token !== run) return;
         answered = true;
+        byKey = !e.detail;
         log.append(el("div", { className: "msg me" }, el("div", { className: "bubble", textContent: label })));
         play(r.to);
       });
       return b;
     });
     bar.replaceChildren(...buttons);
+    if (byKey && buttons.length && (!document.activeElement || document.activeElement === document.body)) buttons[0].focus({ preventScroll: true });
+    byKey = false;
     fitBetween();
     scrollToNewest();
   }

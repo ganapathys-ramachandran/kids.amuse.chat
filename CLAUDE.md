@@ -63,6 +63,10 @@ together); private, free, no ads.
   more try if it never answered. A page that answers with failing tests is never tried again.
 - **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
   the top. Keep each corner's description to about ten words. Twelve moments since the same day, so no row is left half empty (keep it a multiple of four).
+- **Keyboard and screen readers** (2026-12-28): a pressed button that goes away or is switched off must hand its focus on, or the next Tab starts at the top of the
+  page. A click by key has no `detail`; only then is the focus moved (chats: the first new reply; games: `keepPlace` in `games-ui.js`; stories: Back or Next).
+  Only the line of words is `aria-live`, never the section round a game or picture (all tested). Not done: letter grids, sudoku and chess take
+  one Tab a square (arrow keys would be better), and drawing and tracing need a finger or mouse.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").

@@ -26,6 +26,7 @@
     box.append(log, replies);
     let turn = 0; // a new tap makes any bubble still on its way give up
     let lastWho = null;
+    let byKey = false; // answered with a key: the next first reply gets the focus, or a keyboard starts again from the top of the page
     let newest = null; // the first bubble of the latest answer
 
     function add(node) {
@@ -69,14 +70,18 @@
       replies.replaceChildren(...buttons.map(([label, go]) => {
         const b = el("button", "reply", label);
         b.type = "button";
-        b.addEventListener("click", () => {
+        b.addEventListener("click", (e) => {
           if (b.disabled) return;
+          byKey = !e.detail;
           for (const other of replies.children) other.disabled = true;
           me(label);
           go();
         });
         return b;
       }));
+      const lost = !document.activeElement || document.activeElement === document.body;
+      if (byKey && lost && replies.firstChild) replies.firstChild.focus({ preventScroll: true });
+      byKey = false;
       settle();
     }
     // A question with one right answer. A wrong guess is never scolded: it goes away, and you guess again.

@@ -52,6 +52,19 @@
     eq(getComputedStyle($(".reader-bar")).position, "sticky", "the buttons stay in reach");
   });
 
+  test("a keyboard keeps its place at the first and last page, and the new page is announced", async () => {
+    const [back, next] = [button(L.back), button(L.next)];
+    eq($(".book").getAttribute("aria-live"), "polite");
+    R.show(R.pages - 2);
+    next.focus();
+    next.click();
+    assert(next.disabled && document.activeElement === back, "at the end: Back");
+    R.show(1);
+    back.focus();
+    back.click();
+    assert(back.disabled && document.activeElement === next, "at the start: Next");
+  });
+
   test("no reading aloud: no listen buttons, and the speech engine is never used", async () => {
     eq($$("button").length, 2, "just Back and Next");
     assert(!/🔊|Read to me|படித்துக் காட்டு/.test(document.body.textContent), "no listen words");

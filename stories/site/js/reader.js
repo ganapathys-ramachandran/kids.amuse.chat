@@ -23,6 +23,7 @@
     bar.append(back, count, next);
     book.after(bar);
     main.classList.add("reading");
+    book.setAttribute("aria-live", "polite"); // a screen reader reads the new page when it is turned
 
     let at = 0;
     function show(n) {
@@ -41,8 +42,13 @@
       if (book.getBoundingClientRect().top < (header ? header.getBoundingClientRect().bottom : 0)) main.scrollIntoView();
     }
 
-    back.addEventListener("click", () => turn(-1));
-    next.addEventListener("click", () => turn(1));
+    // At the first or last page the button just pressed is switched off, so a keyboard moves to the other one.
+    function press(by, other) {
+      turn(by);
+      if (back.disabled || next.disabled) other.focus({ preventScroll: true });
+    }
+    back.addEventListener("click", () => press(-1, next));
+    next.addEventListener("click", () => press(1, back));
     doc.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight") turn(1);
       else if (e.key === "ArrowLeft") turn(-1);

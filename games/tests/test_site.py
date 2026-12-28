@@ -91,6 +91,11 @@ class GamesSiteTests(unittest.TestCase):
         for game in set(links):
             self.assertIn("../", [a.get("href") for a in self.pages[f"{game}index.html"].all("a")], f"{game} links back")
 
+    def test_only_the_words_are_read_out_not_the_whole_board(self):
+        # A live region round the whole game made a screen reader say everything twice. Each game has its own line for that.
+        for rel, page in self.pages.items():
+            self.assertNotRegex(page.html, r"<(section|main|div)[^>]*aria-live", rel)
+
     def test_strict_csp_and_no_inline_code(self):
         for rel, page in self.pages.items():
             d = csp(page)
