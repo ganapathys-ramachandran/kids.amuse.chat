@@ -144,7 +144,7 @@
   });
   fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 4));
   stage.replaceChildren(
-    el("div", { className: "row-buttons" }, ...T.SIZES.map((n) => sizes[n])),
+    el("div", { className: "row-buttons levels sizes" }, ...T.SIZES.map((n) => sizes[n])),
     line,
     board,
     el("div", { className: "row-buttons" }, undo, clear, hint, fresh, daily)

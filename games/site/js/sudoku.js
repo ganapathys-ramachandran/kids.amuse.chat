@@ -120,7 +120,7 @@
     say(line, root.GamesUI.DAILY_NOTE);
   });
   fresh.addEventListener("click", () => start(game ? game.size : 4));
-  stage.replaceChildren(el("div", { className: "row-buttons" }, ...S.SIZES.map((n) => sizes[n])), line, board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily));
+  stage.replaceChildren(el("div", { className: "row-buttons levels sizes" }, ...S.SIZES.map((n) => sizes[n])), line, board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily));
   start(4);
   root.SudokuGame = { game: () => game, grid: () => grid.slice(), hints: () => hints }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

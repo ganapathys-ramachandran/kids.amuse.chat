@@ -229,12 +229,18 @@ a.corner:hover { border-color: var(--accent); }
 .trace-pad { display: block; width: 100%; max-width: 26rem; margin: 0.4rem auto; border-radius: 16px; border: 3px solid var(--idly-edge); background: #fffdf7; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
 .trace-bar { max-width: 26rem; height: 0.7rem; margin: 0.3rem auto; border-radius: 999px; background: var(--rule); overflow: hidden; }
 .trace-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--good); transition: width 0.2s; }
-.trace-buttons { justify-content: center; }
+.trace-buttons, .trace-levels { justify-content: center; }
 .trace-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.35rem; }
 .trace-kinds { display: grid; grid-template-columns: repeat(5, auto); gap: 0.25rem; }
 .trace-kinds .btn { padding: 0.35rem 0.1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.25; }
 .trace-kinds .btn::first-letter { font-size: 1.2rem; }
-@media (max-width: 24rem) { .trace-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 26rem) { .trace-kinds .btn { font-size: 0.72rem; word-spacing: 100vw; } } /* the picture above its word: five in one row */
+@media (max-width: 22.5rem) { .trace-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { /* ▶ Show me, 💡 Hint and Next stay on a phone's screen while a finger writes */
+  .trace-buttons { position: sticky; bottom: 0; z-index: 2; gap: 0.25rem; margin: 0 -0.6rem; padding: 0.45rem 0; background: var(--card); }
+  .trace-buttons .btn { padding-inline: 0.45rem; font-size: 0.78rem; word-spacing: 0; }
+  #game > .trace-pad ~ .bot-line { margin: 0.4rem 0 0.2rem; }
+}
 .trace-sets { gap: 0.3rem; }
 .trace-sets .btn { padding-left: 0.65rem; padding-right: 0.65rem; }
 .trace-shelf.lines { grid-template-columns: 1fr; }
@@ -263,6 +269,10 @@ a.corner:hover { border-color: var(--accent); }
 .letter.starts { border: 2px solid var(--idly-edge); background: color-mix(in srgb, var(--idly-edge) 45%, var(--bg)); }
 .levels { gap: 0.3rem; }
 .levels .btn { padding-left: 0.4rem; padding-right: 0.5rem; font-size: 0.8rem; } /* three in one row on a phone */
+@media (max-width: 34rem) {
+  .levels .btn { padding-inline: 0.35rem; font-size: 0.74rem; }
+  .levels.sizes .btn { flex: 1 1 auto; width: min-content; padding: 0.3rem; font-size: 0.78rem; line-height: 1.25; border-radius: 14px; }
+}
 .word-list { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; list-style: none; padding: 0; margin: 0.5rem 0; font-weight: 700; }
 .word-list li.found { color: var(--good); text-decoration: line-through; }
 .clue { font-size: 1.1rem; font-weight: 700; }
@@ -542,6 +552,12 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .game > .robot { display: grid; grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 1.4rem; align-items: start; }
   .game > .robot > :not(.robot-grid) { grid-column: 2; }
   .game > .robot > .robot-grid { grid-column: 1; grid-row: 1 / -1; }
+}
+/* Sudoku on a wide screen: the numbers beside the grid */
+@media screen and (min-width: 56rem) {
+  #game:has(> .sudoku) { display: grid; grid-template-columns: 24rem minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 1.4rem; align-items: start; }
+  #game:has(> .sudoku) > * { grid-column: 2; min-width: 0; }
+  #game:has(> .sudoku) > .sudoku { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 13rem); }
 }
 /* Snakes & Ladders and chess on a low, wide screen (a car): the whole board, and what to tap, in sight */
 @media (min-width: 34.01rem) and (max-height: 56rem) {

@@ -36,7 +36,7 @@
   // The page above the pad: the word or sentence, with the bit you're on marked; in the book, the question first.
   const page = el("div", { className: "trace-page", "aria-live": "polite" });
   const hintButton = button("💡 Hint", () => { hinted = true; showPage(); });
-  const answer = button("🔑 Show the answer", () => { step = "trace"; startBit(0); });
+  const answer = button("🔑 Answer", () => { step = "trace"; startBit(0); });
   const alone = button("✍️ Now on my own", () => blank("alone"));
   // 🖨️ A practice sheet of this letter or word, on paper only (styles.css). Also made if a grown-up prints from the menu.
   const sheet = el("div", { className: "print-sheet" });
@@ -58,7 +58,7 @@
   // and the shelf below shows one at a time.
   const bookRow = el("div", { className: "row-buttons trace-sets", role: "group", "aria-label": "Pick a book" });
   const levelButtons = Object.keys(L.LEVELS).map((name) => button(name, () => pickLevel(name)));
-  const levelRow = el("div", { className: "row-buttons trace-buttons", role: "group", "aria-label": "Level" }, ...levelButtons);
+  const levelRow = el("div", { className: "row-buttons levels trace-levels", role: "group", "aria-label": "Level" }, ...levelButtons);
 
   const lit = Object.fromEntries(SETS.map((s) => [s.key, new Map()])); // alphabet -> letter number -> best stars
   let set = SETS[0];
@@ -308,7 +308,7 @@
     peek.hidden = !tracing || done || !rules().memory;
     print.hidden = typeof root.print !== "function" || step === "ask";
     bar.hidden = !tracing;
-    next.textContent = book ? "Next page ▶" : done ? "Next ▶" : "Skip ▶";
+    next.textContent = book || done ? "Next ▶" : "Skip ▶";
   }
 
   function finish(got) {

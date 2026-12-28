@@ -91,5 +91,6 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - **Games page** (2026-12-28, seen as a new parent on a phone): small cards, two in a row as in Fun, and jump links to each category (tested). It was 18 full-width cards in one long scroll.
 - **What a child taps next is on the screen** (loop, 2026-12-28; measured at 375x667, 375x553 and 1180x720, the car): the maze's ▶ Run row sticks to the
   bottom, the maze sits beside its buttons on a wide screen, "Next maze" scrolls into view, and the ladders and chess boards follow the screen's height.
-  `tests/test_narrow.py` checks all three. Bike and Tiffin Tumble scroll their buttons into view when play starts. `.trail` is the snail's board, and
+  `tests/test_narrow.py` checks them. Magic pencil's buttons stick to the bottom of a phone, too (one row: keep their names short), its five kinds
+  and sudoku's, the snail's and the quilt's levels fit one row, and sudoku's numbers sit beside the grid on a wide screen. Bike and Tiffin Tumble scroll their buttons into view when play starts. `.trail` is the snail's board, and
   `.cell.trail` Botty's path: the first once pushed the second's squares out of line.

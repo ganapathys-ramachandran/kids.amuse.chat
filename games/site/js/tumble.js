@@ -152,7 +152,7 @@
   });
 
   stage.replaceChildren(
-    el("div", { className: "row-buttons" }, ...Object.values(levels)),
+    el("div", { className: "row-buttons levels" }, ...Object.values(levels)),
     hud,
     board.box,
     keys

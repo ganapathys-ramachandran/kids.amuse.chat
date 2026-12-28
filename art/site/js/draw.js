@@ -117,7 +117,9 @@
   function fit() {
     const wide = root.matchMedia("(min-width: 56rem)").matches; // the pad sits beside its buttons
     W = Math.round(Math.min(wide ? 720 : 560, Math.max(260, stage.clientWidth || 320)));
-    H = Math.round(W * 0.8);
+    // On a short phone the paper is a little lower, so the stickers and ↩️ Undo are on the screen with it.
+    const room = root.innerHeight - 385;
+    H = Math.round(wide ? W * 0.8 : Math.min(W * 0.8, Math.max(W * 0.6, room)));
     const dpr = Math.min(2, root.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);

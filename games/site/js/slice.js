@@ -167,7 +167,7 @@
     start();
   });
 
-  stage.replaceChildren(el("div", { className: "row-buttons" }, ...Object.values(levels)), rule, hud, board.box);
+  stage.replaceChildren(el("div", { className: "row-buttons levels" }, ...Object.values(levels)), rule, hud, board.box);
   board.show();
   sync();
   draw();

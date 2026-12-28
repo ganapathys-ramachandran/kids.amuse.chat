@@ -518,7 +518,7 @@
       eq([T.ink(), T.step()], [0, "ask"]);
       button("💡 Hint").click();
       assert(/moo.*“ப”/.test(text()) && !shown(button("💡 Hint")), text());
-      button("🔑 Show the answer").click();
+      button("🔑 Answer").click();
       assert(T.step() === "trace" && /பசு.*pasu · cow/.test(text()), text());
       await writeAll();
       eq(T.lit(), [0]);
@@ -526,7 +526,7 @@
       eq([T.step(), T.ink()], ["alone", 0]);
       swipe([100, 100], [200, 200]);
       eq(T.ink(), 1);
-      button("Next page ▶").click();
+      button("Next ▶").click();
       assert(T.at() === 1 && T.step() === "ask" && /Page 2/.test(text()) && !/💡/.test(text()), text());
       for (const name of LANGUAGES) {
         button(name).click();
@@ -545,12 +545,12 @@
       eq($(".trace-page a", stage).getAttribute("href"), "../../stories/ramayana/four-princes/ta/");
       button("💡 Hint").click();
       assert(/“நா”/.test(text()), text());
-      button("🔑 Show the answer").click();
+      button("🔑 Answer").click();
       assert(/அயோத்தியின் நான்கு/.test(text()), "now the whole title");
       await writeAll();
       eq(T.lit(), [0]);
       assert(/நான்கு!/.test(says()) && !button("✍️ Now on my own").hidden, says());
-      button("Next page ▶").click();
+      button("Next ▶").click();
       eq([T.at(), T.step()], [1, "ask"]);
       const onShelf = () => $$(".trace-tile", stage).filter((tile) => !tile.hidden).length;
       eq(onShelf(), 8, "the Ramayana's stories");
@@ -558,7 +558,7 @@
       eq([onShelf(), /குரங்கும் முதலையும்/.test(text())], [AmuseData["trace-tales"].filter((s) => s.book === "panchatantra" && s.lang === "ta").length, true], "one book at a time");
       for (const name of ["தமிழ்", "English"]) {
         button(name).click();
-        $$(".trace-tile", stage).forEach((tile) => { tile.click(); noNull(); button("🔑 Show the answer").click(); noNull(); });
+        $$(".trace-tile", stage).forEach((tile) => { tile.click(); noNull(); button("🔑 Answer").click(); noNull(); });
       }
       button("🔤 Letters").click();
     });

@@ -299,7 +299,7 @@
   root.addEventListener("resize", draw);
 
   stage.replaceChildren(
-    el("div", { className: "row-buttons" }, ...Object.values(levels)),
+    el("div", { className: "row-buttons levels" }, ...Object.values(levels)),
     el("div", { className: "row-buttons" }, modeButtons.race, modeButtons.maths),
     hud,
     ask,
