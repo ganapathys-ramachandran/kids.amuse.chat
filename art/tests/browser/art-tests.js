@@ -346,6 +346,75 @@
     });
   }
 
+  if (TOOL === "dots") {
+    const J = window.JoinDots;
+    const board = $(".dots-pad");
+    const said = () => $(".dots-line").textContent;
+    const point = (type, [x, y]) => {
+      const r = board.getBoundingClientRect();
+      board.dispatchEvent(new PointerEvent(type, { clientX: r.left + (x / 400) * r.width, clientY: r.top + (y / 400) * r.height, bubbles: true }));
+    };
+    const tap = (at) => { point("pointerdown", at); window.dispatchEvent(new PointerEvent("pointerup")); };
+    const fill = () => $(".dots-path").getAttribute("fill");
+    test("opens on a small picture, with a green dot and no name given away", async () => {
+      assert(J.dots().length <= 10 && J.joined() === 0);
+      eq([$$(".dots-dot").length, $$(".dots-dot.next").length], [J.dots().length, 1]);
+      assert(/Find 1\b/.test(said()), said());
+      noNull();
+    });
+    test("tapping the dots in order joins them; any other dot is only named", async () => {
+      J.start("star");
+      tap(J.dots()[4]);
+      eq(J.joined(), 0);
+      assert(/That's 5\. Can you find 1\?/.test(said()) && $(".dots-dot.wave"), said());
+      J.dots().forEach((at, i) => { tap(at); eq(J.joined(), i + 1); });
+      assert(/A star!/.test(said()) && board.classList.contains("done") && $(".dots-more"), said());
+      eq(fill(), "#ffd43b");
+      tap([200, 200]);
+      assert(fill() !== "#ffd43b", "a tap gives another colour");
+      button("🔄 Again").click();
+      eq([J.joined(), J.picture(), fill()], [0, "star", "none"]);
+    });
+    test("one long slide joins them, too, and only while the finger is down", async () => {
+      J.start("fish");
+      point("pointermove", J.dots()[0]);
+      eq(J.joined(), 0);
+      point("pointerdown", J.dots()[0]);
+      J.dots().slice(1).forEach((at) => point("pointermove", at));
+      assert(/A fish!/.test(said()), said());
+    });
+    test("Enter joins the next dot, for a keyboard", async () => {
+      J.start("cat");
+      for (let i = 0; i < J.dots().length; i++) $('.dots-dot[role="button"]').dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      assert(/A cat!/.test(said()), said());
+    });
+    test("counting in twos, fives and tens", async () => {
+      button("Count in fives").click();
+      assert(/Find 5\b/.test(said()), said());
+      tap(J.dots()[0]);
+      assert(/5! Now find 10\./.test(said()), said());
+      eq($$(".dots-dot text").slice(0, 3).map((t) => t.textContent), ["5", "10", "15"]);
+      button("Count in ones").click();
+    });
+    test("every level brings all of its pictures before one comes again, and each can be finished", async () => {
+      for (const [level, label] of window.DotsPictures.LEVELS) {
+        const all = window.DotsPictures.PICTURES.filter((p) => p.level === level).map((p) => p.id);
+        const got = [];
+        button(label).click();
+        if (level === "small") for (let i = 0; i < all.length && J.picture() !== all.at(-1); i++) button("🎲 Another one").click(); // some were seen above
+        for (let i = 0; i < all.length * 2; i++) {
+          got.push(J.picture());
+          J.dots().forEach(tap);
+          assert(board.classList.contains("done"), `${J.picture()} finished`);
+          button("Next one ▶").click();
+        }
+        eq([...new Set(got)].sort(), all.slice().sort(), level);
+        assert(got.every((id, i) => id !== got[i + 1]), "never the same one twice in a row");
+      }
+      noNull();
+    });
+  }
+
   test("PRIVACY: nothing stored or sent; the only file made is the saved picture", async () => {
     const spy = window.__spy;
     const other = spy.calls.filter((x) => !(x.what === "createObjectURL" && /^image\/(png|svg\+xml)$/.test(x.detail)) && x.what !== "a.click");

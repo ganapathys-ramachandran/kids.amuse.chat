@@ -94,6 +94,9 @@ class BrowserTests(unittest.TestCase):
     def test_colour(self):
         self.check("colour", 7)
 
+    def test_dots(self):
+        self.check("dots", 6)
+
 
 if __name__ == "__main__":
     unittest.main()

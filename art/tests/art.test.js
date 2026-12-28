@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const A = require("../site/js/art-logic.js");
 const { IDEAS, dealer } = require("../site/js/ideas.js");
+const Dots = require("../site/js/dots-pictures.js");
 
 function seeded(seed) {
   let s = seed % 2147483647 || 1;
@@ -142,4 +143,26 @@ test("🎲 ideas are short, all different, and dealt once each before any comes 
       assert.equal(seen.size, IDEAS.length);
     }
   }
+});
+
+test("join the dots: the right number of dots, far enough apart for a finger, with numbers that can be read", () => {
+  const most = { small: 10, middle: 20, big: 25 };
+  const gap = ([a, b], [c, d]) => Math.hypot(a - c, b - d);
+  assert.equal(new Set(Dots.PICTURES.map((p) => p.id)).size, Dots.PICTURES.length);
+  for (const [level] of Dots.LEVELS) assert.ok(Dots.PICTURES.filter((p) => p.level === level).length >= 3, level);
+  for (const p of Dots.PICTURES) {
+    assert.ok(p.dots.length >= 6 && p.dots.length <= most[p.level], `${p.id}: ${p.dots.length} dots`);
+    assert.ok(p.say && p.more.length && /^#[0-9a-f]{6}$/.test(p.fill), p.id);
+    const labels = p.dots.map((_, i) => Dots.labelAt(p.dots, i));
+    p.dots.forEach((a, i) => {
+      assert.ok(a.every((v) => v >= 20 && v <= 392), `${p.id}: dot ${i + 1} is on the paper`);
+      p.dots.slice(i + 1).forEach((b, k) => {
+        assert.ok(gap(a, b) >= 32, `${p.id}: dots ${i + 1} and ${i + k + 2} are too close`);
+        assert.ok(gap(labels[i], labels[i + k + 1]) >= 22, `${p.id}: the numbers ${i + 1} and ${i + k + 2} touch`);
+      });
+      p.dots.forEach((b, k) => assert.ok(k === i || gap(labels[i], b) >= 15, `${p.id}: the number ${i + 1} lies on dot ${k + 1}`));
+      assert.equal(Dots.dotNear(p.dots, a[0] + 3, a[1] - 3, 30), i);
+    });
+  }
+  assert.equal(Dots.dotNear(Dots.PICTURES[0].dots, 1, 1, 30), -1);
 });

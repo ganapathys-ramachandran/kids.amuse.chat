@@ -242,6 +242,29 @@ body { word-spacing: 0.06em; }
   #art.choosing:has(> .colour-page) { display: block; }
 }
 
+/* Join the dots: a square of paper that leaves room for its buttons (svh: what a phone's own bars leave) */
+.dots-pad { width: 100%; max-width: min(100%, max(14rem, 100vh - 20rem), 34rem); max-width: min(100%, max(14rem, 100svh - 20rem), 34rem); aspect-ratio: 1; background: #fffdf7; user-select: none; -webkit-user-select: none; }
+.dots-line { font-size: 1.1rem; margin: 0.3rem 0; }
+@media (max-width: 34rem) { .dots-line { display: grid; place-items: center; min-height: 2.9rem; margin: 0; line-height: 1.3; } } /* room for two lines, so the paper never moves */
+.dots-buttons { justify-content: center; margin: 0.4rem 0; }
+.dots-path { stroke: #2b2622; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.dots-dot circle { fill: #2b2622; }
+.dots-dot text { font-size: 22px; font-weight: 800; fill: #5c3d2e; text-anchor: middle; dominant-baseline: central; }
+.dots-dot text.long { font-size: 17px; }
+.dots-dot.joined text { fill: #adb5bd; }
+.dots-dot.next circle { fill: #2f9e44; stroke: #b2f2bb; stroke-width: 9; paint-order: stroke; }
+.dots-dot.next text { fill: #2b8a3e; }
+.dots-dot:focus-visible { outline: none; }
+.dots-dot:focus-visible circle { stroke: var(--accent); }
+.dots-dot.wave circle { animation: dots-wave 0.5s 2; }
+.done .dots-dot { display: none; }
+.done.dots-pad { cursor: pointer; }
+.dots-more { animation: dots-show 0.6s; }
+@keyframes dots-wave { 50% { r: 15px; } }
+@keyframes dots-show { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dots-dot.wave circle, .dots-more { animation: none; } }
+@media screen and (min-width: 56rem) { #art > .dots-pad { max-width: min(100%, 100vh - 11rem); } }
+
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
 .brand, .brand > span:last-child { min-width: 0; }
 .brand small { overflow-wrap: anywhere; }

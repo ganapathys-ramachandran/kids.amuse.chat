@@ -6,9 +6,10 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 ## Pages
 | Page | What | Code |
 |---|---|---|
-| `site/index.html` | Two cards (Draw pad, Colouring pages) and a link to the Rangoli maker in Games | |
+| `site/index.html` | Three cards (Draw pad, Colouring pages, Join the dots) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours, 🌈 rainbow + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
 | `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 42 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
+| `site/dots/` | Join the dots (2026-12-28): 12 hidden pictures in three sizes (up to 10, 20, 25 dots), counted in ones, twos, fives or tens; tap or slide; 🖨️ Print | `js/dots.js`, `js/dots-pictures.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
   scenes as shape data. A shape's `move` (from `MOVES`) + optional `at` pivot pick its `.mv-*` animation in `styles.css`.
@@ -24,6 +25,9 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - **🎬 Watch it again, 🌈 rainbow** (2026-12-28): the pad had no ending, while a coloured picture comes alive. Every mark is a step (`mark` in `draw.js`), kept in
   memory only; `replayPlan` paces them (1.5 to 9 s) and the finished pixels are put back at the end. ↩️ goes back to the steps of that moment too. New ways to draw must
   go through `mark`, or 🎬 will miss them.
+- **🔢 Join the dots** (2026-12-28; chosen over a greeting card, which needs a printer, and count-and-find, which Maths has): the next dot is always green, a wrong one
+  is only named, and the picture's name comes at the end. A new picture is one entry in `dots-pictures.js`: dots at least 32 apart, numbers that don't touch
+  (tested); look at it finished and unjoined. A tap on the finished picture changes its colour.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or
@@ -31,7 +35,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 
 ## Privacy (tested)
 - Nothing typed, stored or sent; pictures stay on the device unless the child saves one. One counter pixel per page
-  (`/art`, `/art/draw`, `/art/colour`) and the shared visit total. The browser privacy test allows only
+  (`/art`, `/art/draw`, `/art/colour`, `/art/dots`) and the shared visit total. The browser privacy test allows only
   `createObjectURL` of image/png or image/svg+xml and the download click.
 
 ## Tests

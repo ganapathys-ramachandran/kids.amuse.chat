@@ -1,0 +1,89 @@
+// Join the dots: the pictures, and the little bit of maths behind them. Pure, tested by Node.
+// One entry per picture, on a 400 x 400 page: `dots` in the order they are joined (the last one joins the first), `fill` for the
+// inside, and `more`: what appears when it is finished, as [svg tag, its attributes]. `say` is said then, so the picture stays a surprise until the end.
+(function (root) {
+  "use strict";
+  const round = (n) => Math.round(n * 10) / 10;
+  const at = (cx, cy, r, deg) => [round(cx + r * Math.cos((deg * Math.PI) / 180)), round(cy + r * Math.sin((deg * Math.PI) / 180))];
+  const dot = (cx, cy, r, fill = "#2b2622") => ["circle", { cx, cy, r, fill }];
+  const line = (d, stroke = "#2b2622", width = 6) => ["path", { d, fill: "none", stroke, "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round" }];
+  const shape = (d, fill) => ["path", { d, fill }];
+  const smile = (x, y, w) => line(`M ${x - w} ${y} Q ${x} ${y + w} ${x + w} ${y}`);
+
+  const star = Array.from({ length: 10 }, (_, i) => at(200, 210, i % 2 ? 78 : 175, -90 + i * 36));
+  const fan = Array.from({ length: 15 }, (_, i) => at(200, 235, i % 2 ? 134 : 166, 170 + (i * 200) / 14)); // the peacock's tail, spread out
+
+  const PICTURES = [
+    { id: "star", level: "small", fill: "#ffd43b", say: "⭐ A star! It was hiding in the dots.", dots: star, more: [dot(172, 195, 10), dot(228, 195, 10), smile(200, 225, 26)] },
+    { id: "house", level: "small", fill: "#ffa8a8", say: "🏠 A house! Knock, knock. Who lives here?",
+      dots: [[90, 350], [90, 195], [45, 195], [120, 125], [200, 50], [280, 125], [355, 195], [310, 195], [310, 350]],
+      more: [shape("M 45 195 L 200 50 L 355 195 Z", "#e8590c"), shape("M 170 350 V 260 H 230 V 350 Z", "#5c3d2e"), shape("M 110 225 H 155 V 270 H 110 Z M 245 225 H 290 V 270 H 245 Z", "#74c0fc"), dot(218, 308, 5, "#ffd43b")] },
+    { id: "fish", level: "small", fill: "#ffa94d", say: "🐟 A fish! Glub, glub.",
+      dots: [[45, 205], [115, 130], [205, 110], [275, 165], [350, 105], [330, 205], [350, 300], [275, 245], [205, 300], [115, 275]],
+      more: [line("M 165 125 Q 200 205 165 288", "#e8590c", 12), line("M 225 135 Q 255 205 225 275", "#e8590c", 12), dot(110, 185, 16, "#ffffff"), dot(107, 187, 8), smile(82, 222, 14)] },
+    { id: "boat", level: "small", fill: "#74c0fc", say: "⛵ A sailing boat! Where shall we go?",
+      dots: [[50, 285], [110, 355], [290, 355], [350, 285], [215, 285], [330, 238], [197, 45]],
+      more: [shape("M 50 285 L 110 355 H 290 L 350 285 Z", "#e03131"), line("M 197 48 V 285", "#5c3d2e", 9), line("M 30 375 q 28 -20 56 0 t 56 0 t 56 0 t 56 0 t 56 0 t 56 0", "#1c7ed6", 9)] },
+    { id: "rocket", level: "middle", fill: "#dee2e6", say: "🚀 A rocket! 3, 2, 1… whoosh!",
+      dots: [[200, 30], [240, 85], [258, 150], [260, 240], [312, 300], [312, 350], [250, 325], [150, 325], [88, 350], [88, 300], [140, 240], [142, 150], [160, 85]],
+      more: [shape("M 200 30 L 240 85 L 160 85 Z", "#e03131"), shape("M 260 240 L 312 300 V 350 L 250 325 Z M 140 240 L 88 300 V 350 L 150 325 Z", "#e03131"), dot(200, 155, 32, "#1c7ed6"), dot(200, 155, 22, "#d0ebff"), shape("M 170 340 Q 200 430 230 340 Z", "#fd7e14")] },
+    { id: "cat", level: "middle", fill: "#ffc078", say: "🐱 A cat! Miaow. Is it dinner time?",
+      dots: [[90, 45], [145, 100], [200, 90], [255, 100], [310, 45], [328, 140], [340, 215], [310, 290], [260, 335], [200, 352], [140, 335], [90, 290], [60, 215], [72, 140]],
+      more: [dot(145, 195, 17), dot(255, 195, 17), dot(150, 189, 5, "#ffffff"), dot(260, 189, 5, "#ffffff"), shape("M 184 236 H 216 L 200 256 Z", "#e64980"), line("M 200 256 Q 178 288 158 266 M 200 256 Q 222 288 242 266"), line("M 110 240 L 38 228 M 110 256 L 40 266 M 290 240 L 362 228 M 290 256 L 360 266", "#5c3d2e", 4)] },
+    { id: "tree", level: "middle", fill: "#51cf66", say: "🥭 A mango tree! Who will reach the top one?",
+      dots: [[165, 365], [175, 280], [110, 292], [55, 245], [50, 180], [92, 135], [110, 75], [170, 38], [235, 38], [292, 75], [308, 135], [350, 180], [345, 245], [290, 292], [225, 280], [235, 365]],
+      more: [shape("M 165 365 L 175 270 H 225 L 235 365 Z", "#8d5a2b"), ...[[120, 200], [185, 110], [245, 180], [268, 130], [185, 230], [300, 235]].map(([cx, cy]) => ["ellipse", { cx, cy, rx: 15, ry: 20, fill: "#ffa94d" }])] },
+    { id: "butterfly", level: "middle", fill: "#b197fc", say: "🦋 A butterfly! Shh… it might land on your nose.",
+      dots: [[200, 145], [235, 80], [300, 45], [355, 75], [355, 145], [290, 200], [335, 245], [325, 315], [260, 335], [200, 265], [140, 335], [75, 315], [65, 245], [110, 200], [45, 145], [45, 75], [100, 45], [165, 80]],
+      more: [dot(300, 110, 24, "#ffd43b"), dot(100, 110, 24, "#ffd43b"), dot(280, 272, 18, "#ff8787"), dot(120, 272, 18, "#ff8787"), line("M 200 130 Q 185 80 165 55 M 200 130 Q 215 80 235 55", "#2b2622", 5), ["ellipse", { cx: 200, cy: 205, rx: 15, ry: 80, fill: "#2b2622" }]] },
+    { id: "van", level: "middle", fill: "#2f9e44", say: "🚐 A little van! Beep beep! Who is coming along?",
+      dots: [[45, 300], [48, 235], [85, 205], [120, 115], [155, 72], [235, 62], [310, 72], [345, 110], [352, 200], [358, 300], [285, 300], [120, 300]],
+      more: [shape("M 120 115 L 155 72 L 235 62 L 310 72 L 345 110 L 346 128 H 115 Z", "#fcc419"), shape("M 135 140 H 200 V 215 H 105 Z M 218 140 H 330 V 215 H 218 Z", "#d0ebff"), dot(120, 303, 30), dot(120, 303, 13, "#ced4da"), dot(285, 303, 30), dot(285, 303, 13, "#ced4da"), dot(60, 250, 10, "#fff3bf")] },
+    { id: "elephant", level: "big", fill: "#adb5bd", say: "🐘 An elephant! That long bit was the trunk.",
+      dots: [[45, 325], [40, 270], [42, 205], [50, 140], [90, 95], [140, 80], [185, 105], [245, 92], [305, 108], [348, 150], [356, 205], [362, 268], [350, 300], [350, 360], [295, 360], [288, 295], [240, 288], [195, 295], [192, 360], [137, 360], [130, 285], [105, 240], [80, 325]],
+      more: [shape("M 150 110 Q 215 120 205 185 Q 190 240 150 215 Q 130 165 150 110 Z", "#868e96"), dot(98, 155, 9), line("M 92 222 Q 78 240 100 262", "#ffffff", 11), line("M 142 356 h 8 M 162 356 h 8 M 302 356 h 8 M 324 356 h 8", "#f1f3f5", 8)] },
+    { id: "dinosaur", level: "big", fill: "#69db7c", say: "🦕 A dinosaur! It only ate leaves. Phew.",
+      dots: [[35, 95], [60, 60], [105, 55], [135, 85], [142, 140], [165, 185], [215, 168], [270, 175], [315, 210], [350, 262], [374, 326], [305, 290], [308, 360], [262, 360], [230, 308], [198, 360], [152, 360], [146, 295], [115, 245], [98, 185], [90, 125]],
+      more: [dot(88, 82, 8), smile(56, 98, 10), ...[[195, 215, 16], [245, 210, 20], [290, 240, 15], [215, 260, 14], [265, 265, 12]].map(([cx, cy, r]) => dot(cx, cy, r, "#2b8a3e"))] },
+    { id: "peacock", level: "big", fill: "#38d9a9", say: "🦚 A peacock! It opens its tail when the rain is near.",
+      dots: [...fan, [275, 300], [240, 335], [225, 370], [175, 370], [160, 335], [125, 300]],
+      more: [...fan.filter((_, i) => i % 2 === 0).flatMap(([x, y]) => [[200 + (x - 200) * 0.74, 235 + (y - 235) * 0.74]]).flatMap(([x, y]) => [dot(round(x), round(y), 17, "#ffd43b"), dot(round(x), round(y), 9, "#1864ab")]),
+        shape("M 200 135 Q 232 135 228 172 Q 218 225 240 270 Q 252 330 200 350 Q 148 330 160 270 Q 182 225 172 172 Q 168 135 200 135 Z", "#1c7ed6"), dot(188, 168, 6, "#ffffff"), dot(212, 168, 6, "#ffffff"), shape("M 191 182 H 209 L 200 200 Z", "#ffa94d"), line("M 200 135 V 112 M 192 137 L 180 116 M 208 137 L 220 116", "#1864ab", 5)] },
+  ];
+  const LEVELS = [["small", "🌱 Up to 10"], ["middle", "🌿 Up to 20"], ["big", "🌳 Up to 25"]];
+  const STEPS = [1, 2, 5, 10];
+
+  // Where the number sits: beside its dot, on the outside of the picture, so the lines don't cross it.
+  function labelAt(dots, i, away = 21) {
+    const n = dots.length;
+    const [x, y] = dots[i];
+    const unit = ([px, py]) => { const d = Math.hypot(px - x, py - y) || 1; return [(px - x) / d, (py - y) / d]; };
+    const [a, b] = [unit(dots[(i + n - 1) % n]), unit(dots[(i + 1) % n])];
+    let [ux, uy] = [-(a[0] + b[0]), -(a[1] + b[1])]; // away from both neighbours
+    if (Math.hypot(ux, uy) < 0.35) [ux, uy] = [b[1], -b[0]]; // on a straight piece: to one side
+    const size = Math.hypot(ux, uy);
+    [ux, uy] = [ux / size, uy / size];
+    if (inside(dots, [x + ux * 6, y + uy * 6])) [ux, uy] = [-ux, -uy];
+    const keep = (v) => Math.min(386, Math.max(14, v));
+    return [round(keep(x + ux * away)), round(keep(y + uy * away))];
+  }
+  function inside(dots, [x, y]) {
+    let yes = false;
+    dots.forEach(([x1, y1], i) => {
+      const [x2, y2] = dots[(i + 1) % dots.length];
+      if (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) yes = !yes;
+    });
+    return yes;
+  }
+  // The nearest dot a finger could mean, or -1.
+  function dotNear(dots, x, y, reach) {
+    let best = -1;
+    let how = reach;
+    dots.forEach(([a, b], i) => { const d = Math.hypot(a - x, b - y); if (d <= how) [best, how] = [i, d]; });
+    return best;
+  }
+
+  const api = { PICTURES, LEVELS, STEPS, labelAt, dotNear };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.DotsPictures = api;
+})(typeof window !== "undefined" ? window : undefined);
