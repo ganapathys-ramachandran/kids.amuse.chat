@@ -32,6 +32,15 @@
     const top = mine.nextElementSibling.getBoundingClientRect().top;
     assert(top >= (header ? header.getBoundingClientRect().bottom : 0), `"${text}": the answer starts off the screen (${top})`);
   }
+  const BYE = "👋 Bye for now";
+  // Asks for another one, and says "more" whenever Pongal takes a rest. Returns true if he did.
+  async function another(text) {
+    await tap(text);
+    if (!labels().includes(BYE)) return false;
+    assert(labels().length === 2 && /^That's \d+ /.test(lastBubble()), lastBubble());
+    await tap("More");
+    return true;
+  }
   const plain = (t) => t.replaceAll("*", "");
 
   if (TOOL === "jokes") {
@@ -67,7 +76,7 @@
         heard.add(row);
         const face = $$(".msg-body .msg-name").pop();
         assert(face && face.textContent && face.textContent !== "undefined");
-        await tap("Another");
+        await another("Another");
       }
       while (labels().length === 1) await tap(labels()[0]);
       assert(heard.size === rows.length, `${heard.size} of ${rows.length}`);
@@ -185,7 +194,7 @@
         assert(/it's true/.test(lastBubble()) && labels().length === 2, lastBubble());
         await tap(`Number ${right}`);
         assert(lastBubble() === plain(r.why), lastBubble());
-        await tap("Another");
+        await another("Another");
       }
     });
   } else if (TOOL === "today") {
@@ -204,6 +213,36 @@
       assert(/come back tomorrow/.test(lastBubble()));
     });
   }
+
+  const RESTS = { jokes: [6, "Another"], riddles: [5, "Another riddle"], rather: [5, "Next one"], fib: [5, "Another one"], twisters: [4, "Another one"] };
+  if (RESTS[TOOL]) test("after a few there's a good place to stop, with the right count, and a goodbye that lets you back in", async () => {
+    const [every, next] = RESTS[TOOL];
+    // From one "another?" to the next, always by the first reply (in Spot the fib, until the fib is caught).
+    const finish = async () => {
+      for (let i = 0; i < 12 && !labels().some((l) => l.includes(next)); i++) await tap(labels()[0]);
+    };
+    await ready();
+    let rests = 0;
+    let since = 0;
+    let before = 0;
+    for (let i = 0; i < every * 4 && rests < 2; i++) {
+      await finish();
+      await tap(next);
+      since++;
+      if (!labels().includes(BYE)) continue;
+      const n = Number(lastBubble().match(/^That's (\d+) /)[1]);
+      if (rests) assert(since === every && n === before + every, `${n} after ${before}, ${since} later`);
+      before = n;
+      rests++;
+      since = 0;
+      if (rests === 1) await tap("More");
+    }
+    assert(rests === 2, `${rests} rests`);
+    await tap(BYE);
+    assert(/^Bye! 👋/.test(lastBubble()) && labels().length === 1, String(labels()));
+    await tap("Just one more");
+    assert(!labels().includes(BYE), "and off we go again");
+  });
 
   // For every chat, including ones nobody has written a test for: tap about, and see that it never gets stuck.
   test("a long random walk never gets stuck, empty or too long for a phone", async () => {

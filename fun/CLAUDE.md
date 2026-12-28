@@ -15,6 +15,8 @@ Served at https://kids.amuse.chat/fun/.
   `settle()` in `fun-chat.js` never slides the start of the newest answer under the header (tested).
 - `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
+- **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every
+  4 to 6, Pongal counts them, suggests something to do with somebody near, and offers more or "👋 Bye for now" (`rests` in `fun-chat.js`; Trivia has its round of five).
 - `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
 
 ## Words
