@@ -21,7 +21,8 @@ Served at https://kids.amuse.chat/fun/.
 - **Why, why, why?** (2026-12-28; the home page's "But why?" used to open the whole Study page): the reply to each answer is the next why; say "nobody knows"
   when nobody does; end with something to look at together. Sky, sea, leaves, yawns, teeth, onions, cats and sleep were looked up (NASA, NOAA, Library of
   Congress…); Moon, bubbles, ice and sweets are textbook science. Not called "But Why": that's a well-known kids' radio show.
-- Jokes: kind, never about looks, countries, families or being clever. Trivia and fibs: easy to check, won't change soon.
+- Jokes: kind, never about looks, countries, families or being clever. 70 jokes and 60 riddles (2026-12-28). No jokes about keeping secrets, and none that
+  need a grown-up's words (Nobel, salad dressing went). Trivia and fibs: easy to check, won't change soon.
 - Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Feelings: every feeling is allowed; its `bye` always says to tell a
   grown-up you trust. 13 festivals and 12 recipes (2026-12-28; Vaisakhi, Day of the Dead and Tanabata read against Wikipedia;
   recipes not cooked by us). Festivals: as a respectful guest, "many families", never "everybody".

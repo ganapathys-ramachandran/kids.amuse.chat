@@ -162,7 +162,7 @@
   "riddle": "What has ears, but can't hear a thing?",
   "hint": "It's yellow, and it pops.",
   "answer": "Corn!",
-  "why": "You can tell it secrets."
+  "why": "Popcorn is just corn that got too excited."
  },
  {
   "who": "falafel",
@@ -317,6 +317,111 @@
   "hint": "Ding-dong!",
   "answer": "A doorbell!",
   "why": "The dog answers first."
+ },
+ {
+  "who": "idly",
+  "riddle": "I'm white, round and soft. I have a steam bath with my brothers, then a swim in the sambar. Who am I?",
+  "hint": "You're talking to one.",
+  "answer": "An idly!",
+  "why": "It was me all along!"
+ },
+ {
+  "who": "poori",
+  "riddle": "I went into the pan flat, and I came out fat. What's inside me? Nothing but hot air! Who am I?",
+  "hint": "Puff!",
+  "answer": "A poori!",
+  "why": "Poke me gently, please. I go *pfff*."
+ },
+ {
+  "who": "dosa",
+  "riddle": "Two mothers and two daughters share three dosais, and each gets a whole one. How?",
+  "hint": "How many people are really at the table?",
+  "answer": "Grandma, Mum and daughter!",
+  "why": "Mum is a mother *and* a daughter. Greedy!"
+ },
+ {
+  "who": "taco",
+  "riddle": "What tastes better than it smells?",
+  "hint": "It's in your mouth right now.",
+  "answer": "Your tongue!",
+  "why": "Go on, stick it out. We won't look."
+ },
+ {
+  "who": "brezel",
+  "riddle": "What kind of band never plays any music?",
+  "hint": "It's stretchy.",
+  "answer": "A rubber band!",
+  "why": "Well, it does go *twang*."
+ },
+ {
+  "who": "pierog",
+  "riddle": "What has a bark, but never bites?",
+  "hint": "It's tall, and birds live in it.",
+  "answer": "A tree!",
+  "why": "It doesn't chase cats either. Cats climb it."
+ },
+ {
+  "who": "onigiri",
+  "riddle": "I fall all winter long, and I never get hurt. What am I?",
+  "hint": "I'm cold, white and very soft.",
+  "answer": "Snow!",
+  "why": "Roll me up and I turn into a snowman."
+ },
+ {
+  "who": "vada",
+  "riddle": "What can you give to somebody, and still have to keep?",
+  "hint": "You say it, and then you do it.",
+  "answer": "A promise!",
+  "why": "The best ones are easy to keep."
+ },
+ {
+  "who": "pongal",
+  "riddle": "What two things can you never eat for breakfast?",
+  "hint": "Think about the rest of the day.",
+  "answer": "Lunch and dinner!",
+  "why": "Eat them in the morning, and they're breakfast."
+ },
+ {
+  "who": "churro",
+  "riddle": "Smile at me, and I smile back. Drop me, and I crack. What am I?",
+  "hint": "You look at me when you brush your teeth.",
+  "answer": "A mirror!",
+  "why": "It copies everybody, and nobody tells it off."
+ },
+ {
+  "who": "vada",
+  "riddle": "Where does today come before yesterday?",
+  "hint": "It's a book, and A comes first in it.",
+  "answer": "In a dictionary!",
+  "why": "T comes before Y."
+ },
+ {
+  "who": "bao",
+  "riddle": "What lets you see right through a wall?",
+  "hint": "You can open it when it's hot.",
+  "answer": "A window!",
+  "why": "Best invention ever, say the cats."
+ },
+ {
+  "who": "injera",
+  "riddle": "Who carries a house everywhere, and never has to pack?",
+  "hint": "Very, very slow.",
+  "answer": "A snail!",
+  "why": "And it's always home in time for dinner."
+ },
+ {
+  "who": "falafel",
+  "riddle": "A farmer has 17 sheep. All but 9 run off to play. How many are left?",
+  "hint": "Listen again: *all but 9*.",
+  "answer": "Nine!",
+  "why": "All but 9 means all of them except 9."
+ },
+ {
+  "who": "pizza",
+  "riddle": "How many letters are there in *the alphabet*?",
+  "hint": "Don't say 26! Count the letters in those two words.",
+  "answer": "Eleven!",
+  "why": "T, h, e is 3, and *alphabet* is 8."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

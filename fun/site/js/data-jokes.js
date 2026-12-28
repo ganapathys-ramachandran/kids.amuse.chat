@@ -27,9 +27,9 @@
  {
   "kind": "🥞 Food",
   "who": "vada",
-  "ask": "Why can't I keep a secret?",
-  "reply": "Why not?",
-  "punch": "There's a hole in everything I say."
+  "ask": "What do I say when I meet a doughnut?",
+  "reply": "What?",
+  "punch": "Hello, cousin! I'd know that hole anywhere."
  },
  {
   "kind": "🥞 Food",
@@ -90,9 +90,9 @@
  {
   "kind": "🥞 Food",
   "who": "injera",
-  "ask": "Why am I never lonely at dinner?",
-  "reply": "Why?",
-  "punch": "Everybody wants a piece of me."
+  "ask": "What did one plate say to the other plate?",
+  "reply": "What?",
+  "punch": "Lunch is on me!"
  },
  {
   "kind": "🥞 Food",
@@ -111,9 +111,9 @@
  {
   "kind": "🥞 Food",
   "who": "pizza",
-  "ask": "Why did the tomato turn red?",
-  "reply": "Why?",
-  "punch": "It saw the salad dressing!"
+  "ask": "What did the fast tomato say to the slow tomato?",
+  "reply": "What?",
+  "punch": "Ketchup!"
  },
  {
   "kind": "🥞 Food",
@@ -121,6 +121,34 @@
   "ask": "What do you call a sad strawberry?",
   "reply": "What?",
   "punch": "A blueberry."
+ },
+ {
+  "kind": "🥞 Food",
+  "who": "vada",
+  "ask": "What's my favourite day of the week?",
+  "reply": "Which?",
+  "punch": "Fry-day!"
+ },
+ {
+  "kind": "🥞 Food",
+  "who": "falafel",
+  "ask": "What do you give a lemon that isn't feeling well?",
+  "reply": "What?",
+  "punch": "Lemon-aid."
+ },
+ {
+  "kind": "🥞 Food",
+  "who": "pizza",
+  "ask": "What do you call pasta that's only pretending?",
+  "reply": "What?",
+  "punch": "An im-pasta!"
+ },
+ {
+  "kind": "🥞 Food",
+  "who": "brezel",
+  "ask": "Why did the biscuit go to the nurse?",
+  "reply": "Why?",
+  "punch": "It was feeling crumby."
  },
  {
   "kind": "🐘 Animals",
@@ -207,6 +235,41 @@
   "punch": "At the quack of dawn."
  },
  {
+  "kind": "🐘 Animals",
+  "who": "pierog",
+  "ask": "Where do cows go on a Saturday night?",
+  "reply": "Where?",
+  "punch": "To the moo-vies."
+ },
+ {
+  "kind": "🐘 Animals",
+  "who": "injera",
+  "ask": "What do you call a bull that's fast asleep?",
+  "reply": "What?",
+  "punch": "A bull-dozer. *Zzzz.*"
+ },
+ {
+  "kind": "🐘 Animals",
+  "who": "dosa",
+  "ask": "Where do sheep get their hair cut?",
+  "reply": "Where?",
+  "punch": "At the baa-baa's shop."
+ },
+ {
+  "kind": "🐘 Animals",
+  "who": "churro",
+  "ask": "How do bees get to school?",
+  "reply": "How?",
+  "punch": "On the school buzz."
+ },
+ {
+  "kind": "🐘 Animals",
+  "who": "vada",
+  "ask": "What do you call an alligator in a vest?",
+  "reply": "What?",
+  "punch": "An in-vest-igator! I'd hire him."
+ },
+ {
   "kind": "🎒 School and space",
   "who": "vada",
   "ask": "Why was 6 afraid of 7?",
@@ -291,6 +354,27 @@
   "punch": "You planet!"
  },
  {
+  "kind": "🎒 School and space",
+  "who": "idly",
+  "ask": "How do you know when the Moon has had enough supper?",
+  "reply": "How?",
+  "punch": "It's full."
+ },
+ {
+  "kind": "🎒 School and space",
+  "who": "pierog",
+  "ask": "What did the pencil say to the sharpener?",
+  "reply": "What?",
+  "punch": "Stop going round in circles and get to the point!"
+ },
+ {
+  "kind": "🎒 School and space",
+  "who": "dosa",
+  "ask": "Why did the girl bring a ladder to class?",
+  "reply": "Why?",
+  "punch": "She wanted to go to high school."
+ },
+ {
   "kind": "🚪 Knock knock",
   "who": "bao",
   "ask": "Lettuce",
@@ -356,9 +440,9 @@
  {
   "kind": "🚪 Knock knock",
   "who": "onigiri",
-  "ask": "Nobel",
-  "reply": "Nobel who?",
-  "punch": "Nobel, so I knocked."
+  "ask": "Needle",
+  "reply": "Needle who?",
+  "punch": "Needle little help with this door!"
  },
  {
   "kind": "🚪 Knock knock",
@@ -373,6 +457,41 @@
   "ask": "Justin",
   "reply": "Justin who?",
   "punch": "Justin time for dinner!"
+ },
+ {
+  "kind": "🚪 Knock knock",
+  "who": "bao",
+  "ask": "Bao",
+  "reply": "Bao who?",
+  "punch": "Bao-t time you opened the door!"
+ },
+ {
+  "kind": "🚪 Knock knock",
+  "who": "poori",
+  "ask": "Poori",
+  "reply": "Poori who?",
+  "punch": "Poori-ty please, let me in!"
+ },
+ {
+  "kind": "🚪 Knock knock",
+  "who": "injera",
+  "ask": "Water",
+  "reply": "Water who?",
+  "punch": "Water you waiting for? Let's play!"
+ },
+ {
+  "kind": "🚪 Knock knock",
+  "who": "pongal",
+  "ask": "Ice cream",
+  "reply": "Ice cream who?",
+  "punch": "Ice cream every time I see a spider!"
+ },
+ {
+  "kind": "🚪 Knock knock",
+  "who": "brezel",
+  "ask": "Cash",
+  "reply": "Cash who?",
+  "punch": "No thanks, I'd rather have a peanut."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

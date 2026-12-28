@@ -30,7 +30,7 @@ Asked in the chat at /fun/riddles/. The child guesses out loud, so there's nothi
 | vada | What comes once in a minute, twice in a moment, and never in a day? | Look at the letters. | The letter M! | Mmm. Clever. |
 | vada | Which word gets shorter when you add two letters to it? | Add *e* and *r*. | Short! | Short + er = shorter. |
 | taco | Which month has 28 days? | Check every one of them. | All of them! | Most of them just have a few more. |
-| taco | What has ears, but can't hear a thing? | It's yellow, and it pops. | Corn! | You can tell it secrets. |
+| taco | What has ears, but can't hear a thing? | It's yellow, and it pops. | Corn! | Popcorn is just corn that got too excited. |
 | falafel | A thousand red jewels in a round red house, and no door. What is it? | Break it open and eat the jewels. | A pomegranate! | People ask riddles like this one in many countries. |
 | idly | I'm thin, then half, then round, then thin again, and I never eat a thing. Who am I? | Look up tonight. | The Moon! | Maybe it had too many idlis. |
 | injera | I have every colour, but no paint. I need sun and rain at the same time. What am I? | Look up after a shower. | A rainbow! | You can't touch it, but you can point. |
@@ -53,3 +53,18 @@ Asked in the chat at /fun/riddles/. The child guesses out loud, so there's nothi
 | brezel | What breaks as soon as you say its name? | … | Silence! | Shhh. There, it's fixed. |
 | injera | What can you hold in your right hand, but never in your left? | It's a part of you, and it bends. | Your left elbow! | Everybody tries. We saw you. |
 | poori | I never ask a question, but people run to answer me. What am I? | Ding-dong! | A doorbell! | The dog answers first. |
+| idly | I'm white, round and soft. I have a steam bath with my brothers, then a swim in the sambar. Who am I? | You're talking to one. | An idly! | It was me all along! |
+| poori | I went into the pan flat, and I came out fat. What's inside me? Nothing but hot air! Who am I? | Puff! | A poori! | Poke me gently, please. I go *pfff*. |
+| dosa | Two mothers and two daughters share three dosais, and each gets a whole one. How? | How many people are really at the table? | Grandma, Mum and daughter! | Mum is a mother *and* a daughter. Greedy! |
+| taco | What tastes better than it smells? | It's in your mouth right now. | Your tongue! | Go on, stick it out. We won't look. |
+| brezel | What kind of band never plays any music? | It's stretchy. | A rubber band! | Well, it does go *twang*. |
+| pierog | What has a bark, but never bites? | It's tall, and birds live in it. | A tree! | It doesn't chase cats either. Cats climb it. |
+| onigiri | I fall all winter long, and I never get hurt. What am I? | I'm cold, white and very soft. | Snow! | Roll me up and I turn into a snowman. |
+| vada | What can you give to somebody, and still have to keep? | You say it, and then you do it. | A promise! | The best ones are easy to keep. |
+| pongal | What two things can you never eat for breakfast? | Think about the rest of the day. | Lunch and dinner! | Eat them in the morning, and they're breakfast. |
+| churro | Smile at me, and I smile back. Drop me, and I crack. What am I? | You look at me when you brush your teeth. | A mirror! | It copies everybody, and nobody tells it off. |
+| vada | Where does today come before yesterday? | It's a book, and A comes first in it. | In a dictionary! | T comes before Y. |
+| bao | What lets you see right through a wall? | You can open it when it's hot. | A window! | Best invention ever, say the cats. |
+| injera | Who carries a house everywhere, and never has to pack? | Very, very slow. | A snail! | And it's always home in time for dinner. |
+| falafel | A farmer has 17 sheep. All but 9 run off to play. How many are left? | Listen again: *all but 9*. | Nine! | All but 9 means all of them except 9. |
+| pizza | How many letters are there in *the alphabet*? | Don't say 26! Count the letters in those two words. | Eleven! | T, h, e is 3, and *alphabet* is 8. |
