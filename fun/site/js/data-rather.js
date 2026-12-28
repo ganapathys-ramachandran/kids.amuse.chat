@@ -194,6 +194,102 @@
   "ifa": "Then you get to lick the spoon, too.",
   "ifb": "A very serious job. Somebody has to do it.",
   "ask": "What shall we cook together?"
+ },
+ {
+  "who": "injera",
+  "a": "Have a pocket-sized elephant",
+  "b": "Have a cat as big as a bus",
+  "ifa": "It could water your plants!",
+  "ifb": "Who's going to tell it to get off the sofa?",
+  "ask": "Where would it sleep?"
+ },
+ {
+  "who": "falafel",
+  "a": "Jump as high as a house",
+  "b": "Run as fast as a train",
+  "ifa": "You'd never lose a ball on the roof again.",
+  "ifb": "You'd be home before you left!",
+  "ask": "What would you use it for?"
+ },
+ {
+  "who": "brezel",
+  "a": "Wear your clothes backwards",
+  "b": "Wear shoes on your hands",
+  "ifa": "Are you coming or going?",
+  "ifb": "Clap! Clap! Stomp! Stomp!",
+  "ask": "Who dares to try it now?"
+ },
+ {
+  "who": "pierog",
+  "a": "Have snow every day",
+  "b": "Have sunshine every day",
+  "ifa": "Snowmen need friends, too.",
+  "ifb": "The puddles would miss you.",
+  "ask": "What's the weather like in your favourite story?"
+ },
+ {
+  "who": "idly",
+  "a": "Know every song",
+  "b": "Know every story",
+  "ifa": "You'd be a radio with legs!",
+  "ifb": "Bedtime would take all night.",
+  "ask": "Can you hum one now?"
+ },
+ {
+  "who": "dosa",
+  "a": "Have a bed made of clouds",
+  "b": "Have a bed made of leaves",
+  "ifa": "Don't roll off!",
+  "ifb": "A caterpillar might eat your pillow.",
+  "ask": "What's the best place you ever slept?"
+ },
+ {
+  "who": "vada",
+  "a": "Find a treasure map",
+  "b": "Find a secret door",
+  "ifa": "X marks the spot! Which way is up?",
+  "ifb": "Knock first. It's polite.",
+  "ask": "What would you hope to find?"
+ },
+ {
+  "who": "churro",
+  "a": "Dance when you hear a bell",
+  "b": "Bow when you say hello",
+  "ifa": "The school would be one big party!",
+  "ifb": "Very elegant. Mind your nose.",
+  "ask": "Shall we do it for five minutes?"
+ },
+ {
+  "who": "pongal",
+  "a": "Be the teacher for a day",
+  "b": "Be the parent for a day",
+  "ifa": "What's the first lesson? Snacks?",
+  "ifb": "Now *you* have to find everybody's socks.",
+  "ask": "What would your first rule be?"
+ },
+ {
+  "who": "taco",
+  "a": "Have a talking tree",
+  "b": "Have a talking spoon",
+  "ifa": "It would know everything about birds.",
+  "ifb": "*Open wide! Here I come!*",
+  "ask": "What would it complain about?"
+ },
+ {
+  "who": "bao",
+  "a": "Paint the sky a new colour",
+  "b": "Paint the sea a new colour",
+  "ifa": "The birds will need a day to get used to it.",
+  "ifb": "The fish have asked for stripes.",
+  "ask": "Which colour?"
+ },
+ {
+  "who": "pizza",
+  "a": "Have a party on a boat",
+  "b": "Have a party on a train",
+  "ifa": "Hold on to the balloons!",
+  "ifb": "Next stop: cake!",
+  "ask": "Who would you invite?"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

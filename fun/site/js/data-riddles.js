@@ -212,6 +212,111 @@
   "hint": "Kites love me.",
   "answer": "The wind!",
   "why": "It's very bad at staying still."
+ },
+ {
+  "who": "taco",
+  "riddle": "What has a head and a tail, but no body?",
+  "hint": "You can flip it.",
+  "answer": "A coin!",
+  "why": "Heads! No, tails! No, heads!"
+ },
+ {
+  "who": "idly",
+  "riddle": "Which building has the most stories?",
+  "hint": "Shhh. People are reading.",
+  "answer": "A library!",
+  "why": "And you may take some of them home."
+ },
+ {
+  "who": "poori",
+  "riddle": "I'm full of holes, but I can hold lots of water. What am I?",
+  "hint": "I help with the washing-up.",
+  "answer": "A sponge!",
+  "why": "Give it a squeeze. It likes that."
+ },
+ {
+  "who": "dosa",
+  "riddle": "I have three eyes and a hairy brown shell, and there's a drink inside me. What am I?",
+  "hint": "I fall from a very tall tree.",
+  "answer": "A coconut!",
+  "why": "It turns into chutney. *My favourite.*"
+ },
+ {
+  "who": "pongal",
+  "riddle": "Which question can you never answer with a true *yes*?",
+  "hint": "Somebody whispers it at bedtime.",
+  "answer": "Are you asleep?",
+  "why": "Say yes, and you've told a fib!"
+ },
+ {
+  "who": "churro",
+  "riddle": "I have four fingers and a thumb, but I'm not a hand. What am I?",
+  "hint": "You need me when it snows.",
+  "answer": "A glove!",
+  "why": "It's lost without the other one."
+ },
+ {
+  "who": "pierog",
+  "riddle": "Which room has no doors, no windows and no walls?",
+  "hint": "It grows in the forest after rain.",
+  "answer": "A mushroom!",
+  "why": "It's inside me too, sometimes."
+ },
+ {
+  "who": "onigiri",
+  "riddle": "What goes up, and never comes down?",
+  "hint": "It goes up on your birthday.",
+  "answer": "Your age!",
+  "why": "There's cake, so nobody minds."
+ },
+ {
+  "who": "bao",
+  "riddle": "What starts with T, ends with T, and is full of T?",
+  "hint": "Pour me a cup!",
+  "answer": "A teapot!",
+  "why": "Say it out loud: full of *tea*."
+ },
+ {
+  "who": "pizza",
+  "riddle": "What can fill a whole room, but takes up no space?",
+  "hint": "Click!",
+  "answer": "Light!",
+  "why": "And it never leaves a mess."
+ },
+ {
+  "who": "vada",
+  "riddle": "Which word is spelled *wrong* in every dictionary?",
+  "hint": "You've just heard it.",
+  "answer": "The word “wrong”!",
+  "why": "W, r, o, n, g. Quite right, too."
+ },
+ {
+  "who": "falafel",
+  "riddle": "A green house. Inside it, a white house. Inside that, a red house, full of black seeds. What is it?",
+  "hint": "It's summer, and your chin is dripping.",
+  "answer": "A watermelon!",
+  "why": "People ask this one in many countries, too."
+ },
+ {
+  "who": "brezel",
+  "riddle": "What breaks as soon as you say its name?",
+  "hint": "…",
+  "answer": "Silence!",
+  "why": "Shhh. There, it's fixed."
+ },
+ {
+  "who": "injera",
+  "riddle": "What can you hold in your right hand, but never in your left?",
+  "hint": "It's a part of you, and it bends.",
+  "answer": "Your left elbow!",
+  "why": "Everybody tries. We saw you."
+ },
+ {
+  "who": "poori",
+  "riddle": "I never ask a question, but people run to answer me. What am I?",
+  "hint": "Ding-dong!",
+  "answer": "A doorbell!",
+  "why": "The dog answers first."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

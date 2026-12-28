@@ -128,6 +128,62 @@
   "true2": "Young sunflowers turn to follow the Sun.",
   "fib": "Plants eat soil.",
   "why": "They make their own food from sunlight, water and air. From the soil, they only take water and tiny bits of minerals."
+ },
+ {
+  "topic": "animals",
+  "true1": "A group of owls is called a parliament.",
+  "true2": "A giraffe has seven bones in its neck, just like you.",
+  "fib": "Bulls get angry when they see red.",
+  "why": "Bulls can't even see red well. It's the waving cape that bothers them."
+ },
+ {
+  "topic": "animals",
+  "true1": "Koalas have fingerprints, a lot like ours.",
+  "true2": "Seahorse dads carry the babies.",
+  "fib": "Camels keep water in their humps.",
+  "why": "The hump is fat: a packed lunch for a long walk."
+ },
+ {
+  "topic": "animals",
+  "true1": "A baby kangaroo rides in its mum's pouch.",
+  "true2": "Tigers have stripes on their skin, not just on their fur.",
+  "fib": "A chameleon can turn any colour, to match anything.",
+  "why": "It only has some colours. Mostly, they show its mood, or help it warm up and cool down."
+ },
+ {
+  "topic": "space",
+  "true1": "We always see the same side of the Moon.",
+  "true2": "Astronauts get a little bit taller in space.",
+  "fib": "It's summer when the Earth is closest to the Sun.",
+  "why": "The Earth is closest in January! We have seasons because the Earth leans a little to one side."
+ },
+ {
+  "topic": "body",
+  "true1": "Babies have more bones than grown-ups.",
+  "true2": "Your fingernails grow faster than your toenails.",
+  "fib": "The blood inside you is blue.",
+  "why": "It's always red. Veins only *look* blue through your skin."
+ },
+ {
+  "topic": "body",
+  "true1": "Your ears help you keep your balance.",
+  "true2": "Smell is a big part of how food tastes.",
+  "fib": "You can only taste sweet things with the tip of your tongue.",
+  "why": "You can taste sweet all over your tongue. Go on, test it with a mango!"
+ },
+ {
+  "topic": "food",
+  "true1": "A tomato is a fruit, to a plant scientist.",
+  "true2": "Honey keeps for years, if the lid stays on.",
+  "fib": "Mice make the holes in Swiss cheese.",
+  "why": "They're bubbles of gas, made by tiny living things in the cheese. The mice would like an apology."
+ },
+ {
+  "topic": "nature",
+  "true1": "Some mushrooms glow in the dark.",
+  "true2": "Sound travels faster through water than through air.",
+  "fib": "Moss only grows on the north side of trees.",
+  "why": "Moss grows wherever it's damp and shady, on any side."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

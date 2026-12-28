@@ -33,3 +33,15 @@ No answer is wrong, and nothing here is mean, scary or about money.
 | bao | Laugh when you're sad | Sneeze when you're happy | People might be a bit confused. | *Achoo!* Best day ever! | What makes you laugh the most? |
 | onigiri | Have a garden on the roof | Have a slide in the kitchen | Tomatoes with a view! | Mind the soup! | What else should every house have? |
 | pizza | Be the cook | Be the taster | Then you get to lick the spoon, too. | A very serious job. Somebody has to do it. | What shall we cook together? |
+| injera | Have a pocket-sized elephant | Have a cat as big as a bus | It could water your plants! | Who's going to tell it to get off the sofa? | Where would it sleep? |
+| falafel | Jump as high as a house | Run as fast as a train | You'd never lose a ball on the roof again. | You'd be home before you left! | What would you use it for? |
+| brezel | Wear your clothes backwards | Wear shoes on your hands | Are you coming or going? | Clap! Clap! Stomp! Stomp! | Who dares to try it now? |
+| pierog | Have snow every day | Have sunshine every day | Snowmen need friends, too. | The puddles would miss you. | What's the weather like in your favourite story? |
+| idly | Know every song | Know every story | You'd be a radio with legs! | Bedtime would take all night. | Can you hum one now? |
+| dosa | Have a bed made of clouds | Have a bed made of leaves | Don't roll off! | A caterpillar might eat your pillow. | What's the best place you ever slept? |
+| vada | Find a treasure map | Find a secret door | X marks the spot! Which way is up? | Knock first. It's polite. | What would you hope to find? |
+| churro | Dance when you hear a bell | Bow when you say hello | The school would be one big party! | Very elegant. Mind your nose. | Shall we do it for five minutes? |
+| pongal | Be the teacher for a day | Be the parent for a day | What's the first lesson? Snacks? | Now *you* have to find everybody's socks. | What would your first rule be? |
+| taco | Have a talking tree | Have a talking spoon | It would know everything about birds. | *Open wide! Here I come!* | What would it complain about? |
+| bao | Paint the sky a new colour | Paint the sea a new colour | The birds will need a day to get used to it. | The fish have asked for stripes. | Which colour? |
+| pizza | Have a party on a boat | Have a party on a train | Hold on to the balloons! | Next stop: cake! | Who would you invite? |

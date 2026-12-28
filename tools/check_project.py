@@ -104,6 +104,9 @@ def check_table(file: str, text: str, rule: dict, faces: set[str]) -> list[Probl
                     out.append(error(file, line, f"{name} must be one of: {', '.join(want)}"))
             elif len(value) > want:
                 out.append(error(file, line, f"{name} is {len(value)} letters long; {want} is the most that reads well on a phone"))
+        for name in rule.get("plain", []):  # shown on a button, or already in bold
+            if "*" in row[name]:
+                out.append(error(file, line, f"{name} can't have *slanted* or **bold** words: the stars would show"))
         out += check_words(file, line, " ".join(cells))
         if (key := rule.get("unique")) and (first := seen.setdefault(row[key].lower(), line)) != line:
             out.append(error(file, line, f"the same {key} is already in line {first}"))

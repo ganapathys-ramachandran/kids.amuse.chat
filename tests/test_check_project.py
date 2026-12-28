@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import check_project as c  # noqa: E402
 
-RULE = {"min_rows": 2, "unique": "q", "columns": {"who": "face", "q": 40, "a": 20, "b": 20}, "different": ["a", "b"]}
+RULE = {"min_rows": 2, "unique": "q", "columns": {"who": "face", "q": 40, "a": 20, "b": 20}, "different": ["a", "b"], "plain": ["a"]}
 GOOD = ["| idly | How are you? | Fine | Hungry |", "| dosa | Who is there? | Me | *You* |"]
 
 
@@ -37,6 +37,7 @@ class TableTests(unittest.TestCase):
             ("| idly | Write to me@x.com | a | b |", "no links"), ("| idly | What is your surname | a | b |", "personal information"),
             ("| idly | You are stupid | a | b |", "kinder"), ("| idly | Hm? | bacon | b |", "vegetarian"),
             ("| idly | <b>Hm</b> | a | b |", "no HTML"), ("| idly | Hm *so | a | b |", "* is missing"),
+            ("| idly | Hm? | an *a* | b |", "stars would show"),
         ):
             with self.subTest(bad=bad):
                 found = self.check(*GOOD, bad)

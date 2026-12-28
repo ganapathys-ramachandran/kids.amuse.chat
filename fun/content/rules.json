@@ -1,8 +1,8 @@
 {
- "jokes": {"min_rows": 50, "unique": "ask", "columns": {"kind": 24, "who": "face", "ask": 120, "reply": 28, "punch": 120}},
- "trivia": {"min_rows": 30, "unique": "question", "group": "topic", "min_group": 5, "columns": {"topic": 24, "question": 120, "right": 28, "wrong1": 28, "wrong2": 28, "why": 160}, "different": ["right", "wrong1", "wrong2"]},
- "riddles": {"min_rows": 25, "unique": "riddle", "columns": {"who": "face", "riddle": 160, "hint": 100, "answer": 40, "why": 120}},
- "rather": {"min_rows": 20, "unique": "a", "columns": {"who": "face", "a": 28, "b": 28, "ifa": 120, "ifb": 120, "ask": 100}, "different": ["a", "b"]},
+ "jokes": {"min_rows": 50, "unique": "ask", "columns": {"kind": 24, "who": "face", "ask": 120, "reply": 28, "punch": 120}, "plain": ["reply"]},
+ "trivia": {"min_rows": 30, "unique": "question", "group": "topic", "min_group": 5, "columns": {"topic": 24, "question": 120, "right": 28, "wrong1": 28, "wrong2": 28, "why": 160}, "different": ["right", "wrong1", "wrong2"], "plain": ["right", "wrong1", "wrong2"]},
+ "riddles": {"min_rows": 25, "unique": "riddle", "columns": {"who": "face", "riddle": 160, "hint": 100, "answer": 40, "why": 120}, "plain": ["answer"]},
+ "rather": {"min_rows": 20, "unique": "a", "columns": {"who": "face", "a": 28, "b": 28, "ifa": 120, "ifb": 120, "ask": 100}, "different": ["a", "b"], "plain": ["a", "b"]},
  "twisters": {"min_rows": 18, "unique": "line", "columns": {"lang": 24, "who": "face", "line": 160, "sound": 200, "meaning": 200}},
  "fibs": {"min_rows": 15, "unique": "fib", "columns": {"topic": 24, "true1": 120, "true2": 120, "fib": 120, "why": 200}, "different": ["true1", "true2", "fib"]},
  "story-pieces": {"min_rows": 18, "unique": "id", "columns": {"kind": ["hero", "place", "trouble", "helper", "ending"], "id": 20, "label": 28, "name": 30, "text": 300}},

@@ -38,3 +38,18 @@ Asked in the chat at /fun/riddles/. The child guesses out loud, so there's nothi
 | brezel | What has four legs, but can't walk? | You're probably sitting on it. | A chair! | Just as well, really. |
 | pierog | What has a neck, but no head? | It holds your water. | A bottle! | It doesn't need a scarf. |
 | bao | I can fly without wings and whistle without lips. What am I? | Kites love me. | The wind! | It's very bad at staying still. |
+| taco | What has a head and a tail, but no body? | You can flip it. | A coin! | Heads! No, tails! No, heads! |
+| idly | Which building has the most stories? | Shhh. People are reading. | A library! | And you may take some of them home. |
+| poori | I'm full of holes, but I can hold lots of water. What am I? | I help with the washing-up. | A sponge! | Give it a squeeze. It likes that. |
+| dosa | I have three eyes and a hairy brown shell, and there's a drink inside me. What am I? | I fall from a very tall tree. | A coconut! | It turns into chutney. *My favourite.* |
+| pongal | Which question can you never answer with a true *yes*? | Somebody whispers it at bedtime. | Are you asleep? | Say yes, and you've told a fib! |
+| churro | I have four fingers and a thumb, but I'm not a hand. What am I? | You need me when it snows. | A glove! | It's lost without the other one. |
+| pierog | Which room has no doors, no windows and no walls? | It grows in the forest after rain. | A mushroom! | It's inside me too, sometimes. |
+| onigiri | What goes up, and never comes down? | It goes up on your birthday. | Your age! | There's cake, so nobody minds. |
+| bao | What starts with T, ends with T, and is full of T? | Pour me a cup! | A teapot! | Say it out loud: full of *tea*. |
+| pizza | What can fill a whole room, but takes up no space? | Click! | Light! | And it never leaves a mess. |
+| vada | Which word is spelled *wrong* in every dictionary? | You've just heard it. | The word “wrong”! | W, r, o, n, g. Quite right, too. |
+| falafel | A green house. Inside it, a white house. Inside that, a red house, full of black seeds. What is it? | It's summer, and your chin is dripping. | A watermelon! | People ask this one in many countries, too. |
+| brezel | What breaks as soon as you say its name? | … | Silence! | Shhh. There, it's fixed. |
+| injera | What can you hold in your right hand, but never in your left? | It's a part of you, and it bends. | Your left elbow! | Everybody tries. We saw you. |
+| poori | I never ask a question, but people run to answer me. What am I? | Ding-dong! | A doorbell! | The dog answers first. |
