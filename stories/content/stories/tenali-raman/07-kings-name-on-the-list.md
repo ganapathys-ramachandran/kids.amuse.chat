@@ -7,6 +7,7 @@ ask: What is a silly mistake you can laugh about now?
 riddle: The king paid for something he hadn't seen yet. What was he waiting for?
 hint: They have four legs, and they love to gallop.
 answer: horses
+colour: kingslist
 ---
 
 ## 🐎👑

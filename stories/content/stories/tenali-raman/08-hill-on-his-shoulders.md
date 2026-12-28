@@ -7,6 +7,7 @@ ask: Which promise was easy for you to keep? Which one was hard?
 riddle: Raman said he could carry something enormous. What was it?
 hint: You can climb it, but you can't put it in your pocket.
 answer: hill
+colour: ramanhill
 ---
 
 ## 🏋️👏

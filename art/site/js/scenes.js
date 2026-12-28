@@ -579,6 +579,37 @@
       for (const x of [40, 260]) out.push(t.ellipse(x, 284, 38, 9), t.circle(x - 16, 268, 14), t.circle(x + 16, 268, 14), ...t.move("rise", null, t.circle(x, 246, 14)));
       return out;
     } },
+    ramanhill: { label: "⛰️ Raman's hill", group: "stories", story: "tenali-raman/hill-on-his-shoulders", draw: (t) => {
+      const out = [t.sky(), t.ground(250), t.circle(258, 34, 20)];
+      out.push(t.path("M 150 126 L 206 44 Q 216 34 226 46 L 286 126 Z")); // a smaller peak behind
+      out.push(t.path("M 14 126 Q 48 96 66 66 L 100 18 Q 112 4 124 18 L 160 72 Q 178 104 214 126 Z")); // the hill
+      out.push(t.path("M 78 48 L 100 18 Q 112 4 124 18 L 144 48 L 128 42 L 118 56 L 106 42 L 94 56 Z")); // its white cap
+      out.push(t.path("M 14 126 L 286 126 L 268 146 L 248 138 L 230 158 L 204 140 L 178 154 L 150 142 L 122 154 L 96 140 L 70 158 L 52 138 L 32 146 Z")); // torn-off earth and rocks
+      out.push(t.path("M 100 126 Q 96 108 112 100 Q 124 92 112 78 L 122 74 Q 142 92 126 106 Q 116 114 122 126 Z")); // the path up
+      out.push(...[[56, 104], [158, 106], [236, 104]].flatMap(([x, y]) => t.move("sway", [x, y + 16], t.rect(x - 5, y + 2, 10, 18), t.path(`M ${x} ${y - 34} L ${x + 17} ${y + 4} L ${x - 17} ${y + 4} Z`)))); // fir trees
+      out.push(t.path("M 128 268 L 126 286 Q 108 284 106 292 L 144 292 L 146 268 Z"), t.path("M 172 268 L 174 286 Q 192 284 194 292 L 156 292 L 154 268 Z")); // feet
+      out.push(t.path("M 122 216 L 178 216 L 176 252 L 124 252 Z"), t.path("M 118 246 L 182 246 L 192 274 L 154 274 L 150 262 L 146 274 L 108 274 Z")); // tummy, dhoti
+      out.push(t.path("M 124 236 Q 74 226 74 160 L 92 160 Q 94 206 130 214 Z"), t.path("M 176 236 Q 226 226 226 160 L 208 160 Q 206 206 170 214 Z")); // arms
+      out.push(t.circle(82, 152, 13), t.circle(218, 152, 13), t.path("M 112 212 Q 150 236 188 212 L 194 226 Q 150 252 106 226 Z")); // hands, the folded cloth
+      out.push(t.circle(116, 190, 8), t.circle(184, 190, 8), t.ellipse(150, 188, 34, 32), ...t.move("wag", [150, 160], t.path("M 142 162 Q 128 150 144 142 Q 150 150 158 142 Q 172 150 158 162 Z")));
+      out.push(...t.move("bob", null, t.circle(137, 184, 8), t.circle(163, 184, 8), t.circle(137, 182, 3.5), t.circle(163, 182, 3.5)), t.path("M 130 199 Q 150 206 170 199 Q 166 215 150 215 Q 134 215 130 199 Z"));
+      return out;
+    } },
+    kingslist: { label: "📜 The king's list", group: "stories", story: "tenali-raman/kings-name-on-the-list", draw: (t) => {
+      const out = [t.sky(), t.path("M 0 0 L 58 0 Q 54 60 10 96 L 0 96 Z"), t.path("M 300 0 L 242 0 Q 246 60 290 96 L 300 96 Z"), t.ground(262)];
+      out.push(t.path("M 50 262 Q 54 176 118 164 L 182 164 Q 246 176 250 262 Z")); // robe
+      out.push(t.path("M 104 74 Q 82 140 100 164 Q 110 172 122 164 L 178 164 Q 190 172 200 164 Q 218 140 196 74 Z"), t.circle(98, 120, 11), t.circle(202, 120, 11), t.ellipse(150, 112, 46, 48)); // hair, ears, face
+      out.push(t.path("M 105 122 Q 108 176 150 180 Q 192 176 195 122 Q 184 142 150 140 Q 116 142 105 122 Z")); // beard
+      out.push(...t.move("bob", null, t.path("M 96 76 L 88 28 L 116 48 L 150 14 L 184 48 L 212 28 L 204 76 Q 150 60 96 76 Z"), t.circle(88, 26, 7), t.circle(150, 13, 8), t.circle(212, 26, 7), t.circle(150, 50, 9))); // crown
+      out.push(t.path("M 112 88 Q 126 74 140 86 L 138 93 Q 126 84 115 95 Z"), t.path("M 188 88 Q 174 74 160 86 L 162 93 Q 174 84 185 95 Z"));
+      out.push(...t.move("bob", null, t.circle(129, 106, 12), t.circle(171, 106, 12), t.circle(130, 109, 5), t.circle(170, 109, 5)), t.ellipse(150, 120, 7, 9));
+      out.push(t.path("M 150 134 Q 128 122 108 136 Q 128 150 150 142 Q 172 150 192 136 Q 172 122 150 134 Z"), t.ellipse(150, 154, 10, 9)); // moustache, oh!
+      out.push(t.rect(46, 192, 208, 86), t.ellipse(46, 235, 12, 50), t.ellipse(254, 235, 12, 50)); // the list
+      out.push(t.star(80, 212, 13), t.rect(102, 206, 66, 11), t.rect(70, 232, 98, 11), t.rect(70, 256, 80, 11)); // his name comes first
+      out.push(...t.move("wag", [214, 262], t.path("M 182 268 Q 188 240 204 226 L 206 206 L 216 216 Q 236 222 242 242 Q 240 254 228 250 L 216 246 Q 218 258 226 268 Z"), t.path("M 204 208 Q 184 218 180 250 L 188 252 Q 192 234 206 224 Z")), t.circle(218, 230, 4)); // the horse
+      out.push(t.ellipse(42, 226, 16, 13), t.ellipse(258, 226, 16, 13)); // his hands
+      return out;
+    } },
 
     veena: { label: "🪕 Veena", group: "music", draw: (t) => [
       t.sky(), t.ellipse(150, 268, 142, 26), t.ellipse(150, 266, 112, 16), // a mat
