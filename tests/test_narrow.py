@@ -148,6 +148,25 @@ function next() {
         if (e.hidden || r.top < top - 1 || r.bottom > 554) cuts.push(`won: ${what} off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (page === "art/colour/index.html") { // a small phone: colours, words and the whole picture together, while colouring and when it's done
+      f.style.width = "375px"; f.style.height = "553px";
+      const d = f.contentDocument, w = f.contentWindow, frame = () => new Promise((r) => setTimeout(r, 50));
+      const look = (when) => {
+        const top = d.querySelector(".site-header").getBoundingClientRect().bottom;
+        for (const what of [".swatches", ".paints", ".art-line", ".colour-svg"]) {
+          const r = d.querySelector(what).getBoundingClientRect();
+          if (r.top < top - 1 || r.bottom > 554) cuts.push(`${when}: ${what} is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
+        }
+        return d.querySelector(".colour-svg").getBoundingClientRect().top;
+      };
+      d.querySelectorAll(".thumb")[4].click(); await frame();
+      const at = look("a new picture");
+      d.querySelector(".rainbow").click();
+      for (const n of d.querySelectorAll(".colour-svg [data-id]")) n.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+      await frame();
+      if (!/Every shape/.test(d.querySelector(".art-line").textContent)) cuts.push("the picture was not finished");
+      if (Math.abs(look("finished") - at) > 1) cuts.push("the picture jumped when it was finished");
+    }
     if (page === "study/coding/index.html") { // a game inside a lesson: what it says after a tap is between the header and the replies, on a small phone
       f.style.width = "375px"; f.style.height = "553px";
       const d = f.contentDocument, w = f.contentWindow, { FLOW, START } = w.IdlyFlow, rest = (ms) => new Promise((r) => setTimeout(r, ms));

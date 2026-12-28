@@ -54,6 +54,7 @@
     sync();
     line.textContent = "🌈 Rainbow! Every tap is a new colour.";
   });
+  const palette = el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow);
   const paints = Object.keys(PAINT_LABELS).map((k) => {
     const b = el("button", { type: "button", className: "btn ghost small", textContent: PAINT_LABELS[k] });
     b.addEventListener("click", () => {
@@ -104,6 +105,8 @@
     pictures.hidden = on && !page;
     another.hidden = on || !isNew(name);
     root.scrollTo(0, 0);
+    const box = holder.getBoundingClientRect(); // a small phone: from the colours down, so the whole picture shows (on a wide screen they are side by side)
+    if (!on && box.bottom > root.innerHeight && palette.getBoundingClientRect().bottom <= box.top) palette.scrollIntoView({ block: "start" });
   }
   const surprise = el("button", { type: "button", className: "btn ghost small", textContent: "🎲 Surprise" });
   surprise.addEventListener("click", () => {
@@ -263,12 +266,12 @@
   stage.replaceChildren(
     el("div", { className: "row-buttons picks" }, pictures, surprise, another),
     gallery,
-    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow),
+    palette,
     el("div", { className: "row-buttons paints", role: "group", "aria-label": "Paints" }, ...paints.map((x) => x[1])),
+    line,
     holder,
     el("div", { className: "row-buttons" }, again, undoBtn, fresh, save, print),
     caption,
-    line,
     storyLine
   );
   if (A.PAGES.includes(asked)) showPage(asked); // from a story: straight to its picture
