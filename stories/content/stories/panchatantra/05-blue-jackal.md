@@ -7,6 +7,7 @@ ask: What do you like about being you?
 riddle: What colour was the jackal when he became king?
 hint: Look up at the sky on a sunny day.
 answer: blue
+colour: bluejackal
 ---
 
 ## 🌙🦊🏘️

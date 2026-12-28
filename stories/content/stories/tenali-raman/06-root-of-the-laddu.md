@@ -7,6 +7,7 @@ ask: Think of something you ate today. Where did it begin?
 riddle: The visitor looked under his laddu. What was he hoping to find?
 hint: Every plant has one, and it hides under the ground.
 answer: root
+colour: laddubowl
 bedtime: yes
 ---
 
@@ -26,7 +27,7 @@ Raman's eyes sparkled. "What a good question! I will bring the root tomorrow. I 
 Next day Raman walked in with muddy feet and a cloth over his bowl. "Here is the root of the laddu!" The visitor lifted the cloth. Inside lay juicy pieces of sugarcane.
 
 ## 🎋🍯
-"A laddu is sweet because of jaggery," said Raman. "Jaggery is made from the juice of sugarcane. And sugarcane grows out of the ground. Follow the sweetness all the way down, and there is your root!"
+"A laddu is sweet because of jaggery," said Raman. "Jaggery is made from the juice of sugarcane. And sugarcane grows out of the ground. Follow the sweetness all the way down: there is your root!"
 
 ## 😂🍬
 The visitor laughed until his turban slipped. Then he ate his laddu, and another. "I must be sure about this root," he said, and reached for a third.

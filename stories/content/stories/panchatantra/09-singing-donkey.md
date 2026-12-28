@@ -7,6 +7,7 @@ ask: Where can you be as loud as you like? Where is it better to whisper?
 riddle: What did the donkey want to share with the moon?
 hint: It comes out of your mouth, with a tune.
 answer: song
+colour: donkeysong
 ---
 
 ## 🫏🦊
