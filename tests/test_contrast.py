@@ -41,6 +41,36 @@ class ContrastTests(unittest.TestCase):
                     faint.append(f"{sheet.relative_to(ROOT)} {mode}: white on --kofi is {contrast('#fff', t['kofi']):.2f}")
         self.assertEqual(faint, [])
 
+    def test_a_colour_that_changes_in_the_dark_never_meets_one_that_does_not(self):
+        """White on a green that turns pale at night, or a number that turns white on a spot that stays pale (both happened)."""
+        value = r"(?:var\(--([\w-]+)\)|(#[0-9a-fA-F]{3,6}))"
+        faint = []
+        for sheet in SHEETS:
+            css = re.sub(r"/\*.*?\*/", "", sheet.read_text(encoding="utf-8"), flags=re.S)
+            for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                ink = re.search(rf"(?:^|[;\s])color: {value}", body)
+                back = re.search(rf"background: (?:radial-gradient\(circle, )?{value}", body)
+                if not ink or not back or bool(ink[1]) == bool(back[1]):
+                    continue
+                for mode, t in tokens(css).items():
+                    a, b = ink[2] or t.get(ink[1]), back[2] or t.get(back[1])
+                    if a and b and contrast(a, b) < 4.5:
+                        faint.append(f"{sheet.relative_to(ROOT)} {mode}: {selector.strip()} is {contrast(a, b):.2f}")
+        self.assertEqual(faint, [])
+
+    def test_dark_colours_are_for_screens_and_paper_is_white(self):
+        for sheet in SHEETS:
+            css = sheet.read_text(encoding="utf-8")
+            self.assertEqual(css.count("prefers-color-scheme: dark"), css.count("@media screen and (prefers-color-scheme: dark)"), sheet)
+        stories = (ROOT / "stories" / "site" / "styles.css").read_text(encoding="utf-8").split("@media print")[1]
+        self.assertIn(".story .page[hidden] { display: block !important;", stories)  # the whole story, not only the open page
+
+    def test_the_snail_s_numbers(self):
+        css = (ROOT / "games" / "site" / "styles.css").read_text(encoding="utf-8")
+        ink = re.search(r"\.tc\.mark \{ color: (#[0-9a-f]{6});", css)[1]  # a fixed colour: the spots stay pale
+        spot = re.search(r"\.tc\.mark:not\(\.on\) \{ background: radial-gradient\(circle, (#[0-9a-f]{6})", css)[1]
+        self.assertGreater(contrast(ink, spot), 4.5)
+
     def test_every_friend_s_name(self):
         faint = []
         for part in ("fun", "study"):

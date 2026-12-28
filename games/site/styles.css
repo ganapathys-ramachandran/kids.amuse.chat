@@ -24,7 +24,7 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1916;
     --card: #2c2722;
@@ -350,7 +350,7 @@ a.corner:hover { border-color: var(--accent); }
 .tc.to-d { --d: linear-gradient(var(--trail), var(--trail)) center bottom / 42% 50% no-repeat; }
 .tc.to-l { --l: linear-gradient(var(--trail), var(--trail)) left center / 50% 42% no-repeat; }
 .tc.to-r { --r: linear-gradient(var(--trail), var(--trail)) right center / 50% 42% no-repeat; }
-.tc.mark { color: var(--fg); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.tc.mark { color: #2b2622; /* its spot is pale in dark mode too */ text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
 .tc.mark:not(.on) { background: radial-gradient(circle, #fff3bf 0 36%, transparent 38%), var(--card); }
 .tc.head { outline: 3px solid var(--accent); outline-offset: -3px; }
 .trail:has(.won) { --trail: #f08c00; }

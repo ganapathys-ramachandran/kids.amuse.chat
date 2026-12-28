@@ -21,7 +21,7 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1916;
     --card: #2c2722;

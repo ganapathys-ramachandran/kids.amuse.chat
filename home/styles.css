@@ -16,7 +16,7 @@
   --max: 44rem;
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root { --bg: #1b1916; --card: #2c2722; --fg: #f3ede4; --muted: #bdb2a6; --accent: #ff8a4c; --rule: #3d362e; }
 }
 * { box-sizing: border-box; }

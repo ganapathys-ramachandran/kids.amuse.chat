@@ -19,7 +19,7 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1916;
     --card: #2c2722;
@@ -224,6 +224,7 @@ body { word-spacing: 0.06em; }
   body { background: #fff; }
   body:has(.art-page) > :not(main), .art-page > :not(#art), #art > :not(.colour-page, .pad, .print-only) { display: none !important; }
   .art-page, #art { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  .dots-pad { background: #fff; }
   .colour-page { max-width: min(100%, 80vh); border: 0; break-inside: avoid; }
   .print-only { display: block; margin: 1rem 0 0; color: #000; font-size: 1.2rem; text-align: center; }
 }

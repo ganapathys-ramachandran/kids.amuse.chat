@@ -23,7 +23,7 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1916;
     --card: #2c2722;
@@ -163,7 +163,7 @@ a.corner:hover { border-color: var(--accent); }
 .who-poori { --c: #c2410c; }
 .who-vada { --c: #7c4a14; }
 .who-pongal { --c: #846400; }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   .who-idly { --c: #f2b94b; }
   .who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #e9b872; }
   .who-dosa { --c: #f4c66d; }

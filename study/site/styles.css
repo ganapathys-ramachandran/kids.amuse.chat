@@ -22,7 +22,7 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --bg: #1b1916;
     --card: #2c2722;
@@ -124,7 +124,7 @@ a { color: var(--accent); }
 .who-poori { --c: #c2410c; }
 .who-vada { --c: #7c4a14; }
 .who-pongal { --c: #846400; }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   .who-idly { --c: #f2b94b; }
   .who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #e9b872; }
   .who-dosa { --c: #f4c66d; }
@@ -212,8 +212,8 @@ a { color: var(--accent); }
   font: inherit; cursor: pointer; border-radius: 999px; border: 2px solid var(--rule);
   background: var(--bg); color: var(--fg); padding: 0.3em 0.8em; min-height: 40px;
 }
-.pick button[aria-pressed="true"].yes { background: var(--good); border-color: var(--good); color: #fff; }
-.pick button[aria-pressed="true"].no { background: var(--bad); border-color: var(--bad); color: #fff; }
+.pick button[aria-pressed="true"].yes { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+.pick button[aria-pressed="true"].no { background: var(--bad); border-color: var(--bad); color: var(--accent-ink); }
 
 .test-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .test-row button { display: inline-flex; align-items: center; gap: 0.25rem; }
@@ -252,8 +252,8 @@ a { color: var(--accent); }
 .seen .who { font-size: 1.3rem; line-height: 1.35; }
 .seen .name { flex: 1; font-weight: 600; }
 .seen .tag { font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 0.1em 0.65em; }
-.seen .is-cat .tag { background: var(--good); color: #fff; }
-.seen .not-cat .tag { background: var(--bad); color: #fff; }
+.seen .is-cat .tag { background: var(--good); color: var(--accent-ink); }
+.seen .not-cat .tag { background: var(--bad); color: var(--accent-ink); }
 
 /* How Idly sees pictures */
 .pixels { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 19rem; margin: 0.3rem 0 0.4rem; }
