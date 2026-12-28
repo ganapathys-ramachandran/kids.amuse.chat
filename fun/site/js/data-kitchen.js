@@ -292,6 +292,96 @@
   "tap": "Yum! 😋"
  },
  {
+  "topic": "🥥 Coconut laddus",
+  "who": "vada",
+  "say": "No stove, and gone in a minute. *I'm still looking for the thief.* You need: two cups of dried grated coconut, half a small tin of sweet condensed milk, and a plate. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🥥 Coconut laddus",
+  "who": "vada",
+  "say": "🧑‍🍳 Open the tin: the edge of the lid is sharp. Put a spoonful of coconut on the plate for later. The rest goes into a bowl.",
+  "tap": "Plate ready"
+ },
+ {
+  "topic": "🥥 Coconut laddus",
+  "who": "vada",
+  "say": "Pour in the milk, a little at a time, and stir. Stop when it holds together like damp sand. Too sticky? More coconut.",
+  "tap": "Like a sandcastle"
+ },
+ {
+  "topic": "🥥 Coconut laddus",
+  "who": "vada",
+  "say": "Wet your hands, take a spoonful, and roll it into a ball. Round and round, not too hard. Then roll it in the coconut on the plate. Snowballs!",
+  "tap": "Snowballs! ☃️"
+ },
+ {
+  "topic": "🥥 Coconut laddus",
+  "who": "vada",
+  "say": "Put them in the fridge for half an hour. Count them first, and count them again when they come out. *That's detective work.*",
+  "tap": "One is missing 😋"
+ },
+ {
+  "topic": "🍿 Bhel puri",
+  "who": "poori",
+  "say": "A crunchy snack from the beaches of Mumbai. You need: puffed rice, a boiled potato, a tomato, sweet tamarind chutney from a jar, and sev, those thin crispy noodles. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍿 Bhel puri",
+  "who": "poori",
+  "say": "🧑‍🍳 Cut up the tomato. The boiled potato should be cold by now, so you can break it into small bits with your fingers.",
+  "tap": "Potato crumbs"
+ },
+ {
+  "topic": "🍿 Bhel puri",
+  "who": "poori",
+  "say": "Put the potato, the tomato and three spoons of chutney into a big bowl, and stir. The puffed rice waits outside. It isn't its turn yet!",
+  "tap": "Wait, rice…"
+ },
+ {
+  "topic": "🍿 Bhel puri",
+  "who": "poori",
+  "say": "Now be quick! Puffed rice in, toss it, sev on top. Hold your ear close to the bowl. Can you hear it?",
+  "tap": "It crackles!"
+ },
+ {
+  "topic": "🍿 Bhel puri",
+  "who": "poori",
+  "say": "Eat it at once. In ten minutes the crunch is gone. Try it: leave one spoonful in the bowl and taste it later. That's science, and it's soggy.",
+  "tap": "Crunch! 😋"
+ },
+ {
+  "topic": "🥬 Summer rolls",
+  "who": "bao",
+  "say": "My cousins from Vietnam wear see-through coats! You need: round sheets of rice paper, a plate of warm water, lettuce, carrot, cucumber, mint, and cooked rice noodles. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🥬 Summer rolls",
+  "who": "bao",
+  "say": "🧑‍🍳 Cut the carrot and cucumber into thin sticks. You tear the lettuce and pick the mint leaves. Put everything in rows, like paints.",
+  "tap": "All in rows"
+ },
+ {
+  "topic": "🥬 Summer rolls",
+  "who": "bao",
+  "say": "Slide a sheet of rice paper through the warm water and lay it on a damp board. It's stiff now, but wait a moment. Magic! It goes soft.",
+  "tap": "It's stretchy!"
+ },
+ {
+  "topic": "🥬 Summer rolls",
+  "who": "bao",
+  "say": "Lay a small heap near the edge that's closest to you. The prettiest leaf goes in first, face down. Then fold: bottom up, sides in, and roll it away from you.",
+  "tap": "It has a coat on"
+ },
+ {
+  "topic": "🥬 Summer rolls",
+  "who": "bao",
+  "say": "Did it tear? Put a second coat on. Dip it in a little soy sauce mixed with lime. Hold it up to the window first. What can you see inside?",
+  "tap": "A mint leaf! 😋"
+ },
+ {
   "topic": "bye",
   "who": "pongal",
   "say": "And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next?",

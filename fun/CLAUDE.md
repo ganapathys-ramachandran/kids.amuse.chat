@@ -23,7 +23,8 @@ Served at https://kids.amuse.chat/fun/.
   Congress…); Moon, bubbles, ice and sweets are textbook science. Not called "But Why": that's a well-known kids' radio show.
 - Jokes: kind, never about looks, countries, families or being clever. Trivia and fibs: easy to check, won't change soon.
 - Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Feelings: every feeling is allowed; its `bye` always says to tell a
-  grown-up you trust. Festivals: as a respectful guest, "many families", never "everybody".
+  grown-up you trust. 13 festivals and 12 recipes (2026-12-28; Vaisakhi, Day of the Dead and Tanabata read against Wikipedia;
+  recipes not cooked by us). Festivals: as a respectful guest, "many families", never "everybody".
 - Something for the parent in every chat: my turn, ask somebody near you, do it together. Nothing is kept, stored or sent.
 
 ## Tests

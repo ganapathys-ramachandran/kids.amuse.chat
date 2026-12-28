@@ -250,6 +250,78 @@
   "tap": "Next festival"
  },
  {
+  "topic": "🥁 Vaisakhi",
+  "who": "poori",
+  "say": "**Vaisakhi diyan vadhaiyan!** (*vy-saa-khee dee-yaan vuh-dhy-yaan*) That's *Happy Vaisakhi* in Punjabi. It comes in the middle of April, when the wheat is golden. I'm made of wheat, so I'm very excited.",
+  "tap": "Happy Vaisakhi!"
+ },
+ {
+  "topic": "🥁 Vaisakhi",
+  "who": "poori",
+  "say": "For Sikhs it's the birthday of the Khalsa. In 1699 Guru Gobind Singh asked a huge crowd who would be brave enough to stand up for what is right. Five people stepped forward, one after another.",
+  "tap": "Five brave people"
+ },
+ {
+  "topic": "🥁 Vaisakhi",
+  "who": "poori",
+  "say": "Now there are parades with singing, and a kitchen where everybody sits down together, and anybody may come and eat. In other parts of India the same days are New Year, too. In Tamil Nadu it's called Puthandu!",
+  "tap": "Room for one more?"
+ },
+ {
+  "topic": "🥁 Vaisakhi",
+  "who": "poori",
+  "say": "Always room! **Make it:** a drum from an empty tin or box, and dance to it with your hands in the air. **Ask at home:** when did somebody in our family do something brave?",
+  "tap": "Next festival"
+ },
+ {
+  "topic": "💐 Day of the Dead",
+  "who": "taco",
+  "say": "**¡Feliz Día de Muertos!** (*feh-lees dee-ah deh mwer-tos*) On 1 and 2 November, families in Mexico remember the people they love who have died. The name sounds sad, but it's full of flowers, music and funny stories.",
+  "tap": "Tell me more"
+ },
+ {
+  "topic": "💐 Day of the Dead",
+  "who": "taco",
+  "say": "At home they set a special table with photos, candles, and the food that Grandpa or Great-Aunt Rosa liked best. For two days, many families say, those people come to visit.",
+  "tap": "What did she like?"
+ },
+ {
+  "topic": "💐 Day of the Dead",
+  "who": "taco",
+  "say": "How do they find the way? Marigolds! The orange flowers are so bright and smell so strong that they show the path home. And there's a soft, sweet bread, just for these days.",
+  "tap": "Follow the flowers"
+ },
+ {
+  "topic": "💐 Day of the Dead",
+  "who": "taco",
+  "say": "**Make it:** scrunch orange paper into marigolds, and lay a little path with them. **Ask at home:** tell me something funny about somebody you miss. *It's fine to laugh, and it's fine to cry.*",
+  "tap": "Next festival"
+ },
+ {
+  "topic": "🎋 Tanabata",
+  "who": "onigiri",
+  "say": "**Tanabata!** (*tah-nah-bah-tah*) It's Japan's star festival, on 7 July, or in August in some towns. You only need a pen, some paper and one good wish.",
+  "tap": "I've got a wish!"
+ },
+ {
+  "topic": "🎋 Tanabata",
+  "who": "onigiri",
+  "say": "The story lives in the sky. Orihime weaves cloth, and Hikoboshi looks after cows. They love each other, but the Milky Way flows between them like a river. They may meet on one night a year.",
+  "tap": "One night?!"
+ },
+ {
+  "topic": "🎋 Tanabata",
+  "who": "onigiri",
+  "say": "And there's no bridge! So a flock of magpies comes, wing to wing, and *they* are the bridge. If it rains, the river is too high, so everybody hopes for a clear sky. The two are real stars: Vega and Altair.",
+  "tap": "Clever birds!"
+ },
+ {
+  "topic": "🎋 Tanabata",
+  "who": "onigiri",
+  "say": "**Make it:** everybody writes a wish on a strip of paper, and ties it to a branch or a plant. In Japan it's bamboo. **Ask at home:** what do you wish for somebody else?",
+  "tap": "Next festival"
+ },
+ {
   "topic": "bye",
   "who": "idly",
   "say": "What a journey! Do you know a festival that isn't here? Ask your grandparents or a friend about theirs, and be the storyteller tonight.",

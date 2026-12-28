@@ -58,4 +58,19 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🥒 Cool cucumber raita | dosa | Take the grated cucumber in your hands and squeeze it over the sink. So much water! Now you know why it's so refreshing. | Squeeeeze |
 | 🥒 Cool cucumber raita | dosa | Stir it into the yoghurt with the salt. Tear the mint with your fingers, and smell them. Better than any perfume. | Mmm, minty |
 | 🥒 Cool cucumber raita | dosa | Eat it with rice, or with me. In Greece they make something very like it, with garlic, and call it *tzatziki*. Good ideas travel. | Yum! 😋 |
+| 🥥 Coconut laddus | vada | No stove, and gone in a minute. *I'm still looking for the thief.* You need: two cups of dried grated coconut, half a small tin of sweet condensed milk, and a plate. Wash your hands. | Washed! 🧼 |
+| 🥥 Coconut laddus | vada | 🧑‍🍳 Open the tin: the edge of the lid is sharp. Put a spoonful of coconut on the plate for later. The rest goes into a bowl. | Plate ready |
+| 🥥 Coconut laddus | vada | Pour in the milk, a little at a time, and stir. Stop when it holds together like damp sand. Too sticky? More coconut. | Like a sandcastle |
+| 🥥 Coconut laddus | vada | Wet your hands, take a spoonful, and roll it into a ball. Round and round, not too hard. Then roll it in the coconut on the plate. Snowballs! | Snowballs! ☃️ |
+| 🥥 Coconut laddus | vada | Put them in the fridge for half an hour. Count them first, and count them again when they come out. *That's detective work.* | One is missing 😋 |
+| 🍿 Bhel puri | poori | A crunchy snack from the beaches of Mumbai. You need: puffed rice, a boiled potato, a tomato, sweet tamarind chutney from a jar, and sev, those thin crispy noodles. Wash your hands. | Washed! 🧼 |
+| 🍿 Bhel puri | poori | 🧑‍🍳 Cut up the tomato. The boiled potato should be cold by now, so you can break it into small bits with your fingers. | Potato crumbs |
+| 🍿 Bhel puri | poori | Put the potato, the tomato and three spoons of chutney into a big bowl, and stir. The puffed rice waits outside. It isn't its turn yet! | Wait, rice… |
+| 🍿 Bhel puri | poori | Now be quick! Puffed rice in, toss it, sev on top. Hold your ear close to the bowl. Can you hear it? | It crackles! |
+| 🍿 Bhel puri | poori | Eat it at once. In ten minutes the crunch is gone. Try it: leave one spoonful in the bowl and taste it later. That's science, and it's soggy. | Crunch! 😋 |
+| 🥬 Summer rolls | bao | My cousins from Vietnam wear see-through coats! You need: round sheets of rice paper, a plate of warm water, lettuce, carrot, cucumber, mint, and cooked rice noodles. Wash your hands. | Washed! 🧼 |
+| 🥬 Summer rolls | bao | 🧑‍🍳 Cut the carrot and cucumber into thin sticks. You tear the lettuce and pick the mint leaves. Put everything in rows, like paints. | All in rows |
+| 🥬 Summer rolls | bao | Slide a sheet of rice paper through the warm water and lay it on a damp board. It's stiff now, but wait a moment. Magic! It goes soft. | It's stretchy! |
+| 🥬 Summer rolls | bao | Lay a small heap near the edge that's closest to you. The prettiest leaf goes in first, face down. Then fold: bottom up, sides in, and roll it away from you. | It has a coat on |
+| 🥬 Summer rolls | bao | Did it tear? Put a second coat on. Dip it in a little soy sauce mixed with lime. Hold it up to the window first. What can you see inside? | A mint leaf! 😋 |
 | bye | pongal | And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next? | - |
