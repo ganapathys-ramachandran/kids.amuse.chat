@@ -11,7 +11,7 @@ Served at https://kids.amuse.chat/fun/.
   button itself, emoji and all, so a new group needs no code. `content/rules.json` has each table's rules, enforced by `tools/check_project.py`.
 - `js/fun-chat.js` draws the chat: `FunChat.start()` gives a script its tables, `say(lines, buttons)` and `guess(...)` (a wrong guess is never
   scolded). `js/fun-logic.js` is pure (dealing without repeats, story filling, of the day). One small script per kind of chat.
-- `js/guide.js` runs any step-by-step table (kitchen, feelings, festivals): `hello` rows, topics, `bye`. New ones need no code.
+- `js/guide.js` runs any step-by-step table (kitchen, feelings, festivals, screenoff): `hello` rows, topics, `bye`. New ones need no code.
 - `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
 
 ## Words

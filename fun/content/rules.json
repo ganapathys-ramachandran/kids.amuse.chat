@@ -9,5 +9,6 @@
  "story-plans": {"min_rows": 12, "unique": "label", "group": "trouble", "min_group": 3, "columns": {"trouble": 20, "label": 28, "text": 300}},
  "kitchen": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 240, "tap": 28}},
  "feelings": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
+ "screenoff": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "festivals": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}}
 }
