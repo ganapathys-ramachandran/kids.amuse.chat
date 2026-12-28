@@ -116,7 +116,7 @@
   function clocks(rand, n = 4) {
     return different(n, () => [1 + pick(rand, 12), 15 * pick(rand, 4)], String).map(([h, m]) => {
       const mixed = digital(m / 5 || 12, (h % 12) * 5);
-      return withOptions({ ask: "What time is it?", clock: [h, m], why: `It's ${spoken(h, m)}.` },
+      return withOptions({ ask: "What time is it?", clock: [h, m], why: `It's ${digital(h, m)}, or ${spoken(h, m)}.` },
         digital(h, m), [mixed, digital(h + 1, m), digital(h, (m + 30) % 60)], rand);
     });
   }
@@ -188,7 +188,7 @@
     return different(n, () => [1 + pick(rand, 6), 1 + pick(rand, 6)], String).map(([a, b], i) => {
       const [from, to] = i % 2 ? [-a, b] : [a, -b];
       const by = a + b;
-      return withOptions({ ask: `It's ${degrees(from)}. It gets ${by}° ${i % 2 ? "warmer" : "colder"}. What is it now?`, big: { text: `🌡️ ${degrees(from)}   ${i % 2 ? "🔺" : "🔻"} ${by}`, label: `${degrees(from)}, ${by} degrees ${i % 2 ? "up" : "down"}` }, why: `${a} steps to zero, then ${b} more: ${degrees(to)}` },
+      return withOptions({ ask: `It's ${degrees(from)}. It gets ${by}° ${i % 2 ? "warmer" : "colder"}. What is it now?`, big: { text: `🌡️ ${degrees(from)}   ${i % 2 ? "🔺" : "🔻"} ${by}`, label: `${degrees(from)}, ${by} degrees ${i % 2 ? "up" : "down"}` }, why: `${a} ${a === 1 ? "step" : "steps"} to zero, then ${b} more: ${degrees(to)}` },
         degrees(to), [degrees(-to), degrees(i % 2 ? from - by : from + by), degrees(to + (to > 0 ? 1 : -1))], rand);
     });
   }
@@ -214,7 +214,7 @@
     return shuffle([[90, "square corner"], [180, "straight line"], [180, "straight line"], [360, "whole turn"]], rand).map(([all, name], i) => {
       const known = 10 * (2 + i + pick(rand, all / 10 - 7));
       const rest = all - known;
-      const wrongs = [rest + 10, rest > 10 ? rest - 10 : rest + 20, all === 180 ? 360 - known : 180 + rest].filter((w) => w > 0);
+      const wrongs = [rest + 10, rest > 10 ? rest - 10 : rest + 20, all === 180 ? 360 - known : Math.abs(180 - known)].filter((w) => w > 0);
       return withOptions({ ask: `The two pieces make a ${name}. How big is the other piece?`, angle: [known, all], why: `${all} − ${known} = ${rest}` }, `${rest}°`, wrongs.map((w) => `${w}°`), rand);
     });
   }

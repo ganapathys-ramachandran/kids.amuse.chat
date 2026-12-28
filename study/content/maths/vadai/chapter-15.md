@@ -17,7 +17,7 @@ words: probability | chance | certain
 
 @pizza: I'm **Margherita**, from Italy. One slice in eight. I know all about luck! 🍕
 
-No. But a detective looks at the jar *before* joining the queue. 🫙
+No trick, Dosai. But a detective looks at the jar *before* joining the queue. 🫙
 
 → [Let's go ▶](#c15a)
 → [Chapter 15 quiz](#c15q1)
@@ -36,7 +36,7 @@ If something is **certain**, it will happen. If it's impossible, it won't. Most 
 
 Count the ones you want, then count them all. **2** reds in a jar of **8** marbles: the chance is **2/8**.
 
-That doesn't mean you'll win twice in eight tries. Marbles don't take turns! But if you try hundreds of times, it comes out very close.
+That doesn't mean you'll win twice in eight tries. Marbles don't take turns! But put the marble back and try hundreds of times, and it comes out very close.
 
 → [Play the game ▶](#c15game)
 → [Try it at home 🏠](#c15home)

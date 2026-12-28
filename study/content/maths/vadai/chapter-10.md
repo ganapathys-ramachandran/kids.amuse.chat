@@ -15,9 +15,9 @@ words: per cent | half | quarter
 
 @poori: What's a percent? Is it a kind of insect? 🐛
 
-@taco: I'm **Taco**, from Mexico. I'm full of beans, and I came all this way for the sale! 🌮
+No legs at all, Poori! But it has two little circles, like two of me. 🕵️
 
-No legs at all, Poori. But it has two little circles, like two of me. 🕵️
+@taco: I'm **Taco**, from Mexico. I'm full of beans, and I came all this way for the sale! 🌮
 
 → [Let's go ▶](#c10a)
 → [Chapter 10 quiz](#c10q1)

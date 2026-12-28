@@ -146,9 +146,9 @@ test("maths: the clock says the time in words, and quarter to 1 comes after 12",
   const said = {};
   for (let seed = 1; seed < 400; seed++) for (const r of Q.clocks(seeded(seed))) said[right(r)] = r.why;
   assert.equal(Object.keys(said).length, 48);
-  assert.equal(said["4:30"], "It's half past 4.");
-  assert.equal(said["12:45"], "It's quarter to 1.");
-  assert.equal(said["9:00"], "It's 9 o'clock.");
+  assert.equal(said["4:30"], "It's 4:30, or half past 4.");
+  assert.equal(said["12:45"], "It's 12:45, or quarter to 1.");
+  assert.equal(said["9:00"], "It's 9:00, or 9 o'clock.");
 });
 
 test("science: every thing has its group; every game has something from each group", () => {
@@ -257,5 +257,12 @@ test("letters: each one is taught in the lesson, with its sound, before the game
   for (const [lesson, lang] of LESSONS) {
     const text = JSON.stringify(require(`../site/js/content-${lesson}.js`).scenes);
     for (const r of LETTERS.filter((x) => x.lang === lang)) assert.ok(text.includes(`**${r.letter}** (*${r.sound}*)`), `${lesson}: ${r.letter}`);
+  }
+});
+
+test("maths: the reasons read well, and no angle is bigger than a whole turn", () => {
+  for (let seed = 1; seed < 400; seed++) {
+    for (const r of Q.temps(seeded(seed))) assert.doesNotMatch(r.why, /^1 steps|(?!^1 )\b[2-9] step /, r.why);
+    for (const r of Q.angles(seeded(seed))) for (const o of r.options) assert.ok(parseInt(o, 10) > 0 && parseInt(o, 10) <= 360, `${r.ask} ${o}`);
   }
 });

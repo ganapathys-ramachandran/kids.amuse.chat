@@ -102,6 +102,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
     what it means), `joins` are two pictures in one (林, 好). Sounds are real pinyin with tone marks (the only sounds not in plain a-z).
     Mencius' farmer who pulled his seedlings; Li Bai's moon poem.
   - Every chapter has a 🏠 "Do it together" scene (`c<n>home`) for parent and child. Since the same day, so do all chapters of Tamil, Hindi, Sanskrit and Spanish.
+- **Maths read and checked** (2026-12-28): every written sum recalculated, every game's answers worked out a second way by `quiz.test.js`.
+  A clock's reason gives both ways to say it (9:45, or quarter to 10). Vadai's untagged reply must come straight after the line it answers, before a fair
+  friend says hello. Idlis are steamed, never baked. No jumping on the stairs.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

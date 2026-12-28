@@ -11,7 +11,7 @@ words: rows | multiply | times
 
 📖 **Chapter 1: The missing idlis**
 
-*It's breakfast time in Tiffin Town. Pongal baked idlis for the whole street, and now he's worried.*
+*It's breakfast time in Tiffin Town. Pongal steamed idlis for the whole street, and now he's worried.*
 
 @pongal: Detective! I think some idlis are missing. But there are so many, I keep losing count! 😰
 

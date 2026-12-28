@@ -17,7 +17,7 @@ words: negative | zero | minus
 
 @onigiri: I'm **Onigiri**, from Japan. A rice ball in a seaweed jacket, and it's not warm enough! 🍙
 
-Oh, but you can. Zip up your jacket. 🧥
+Oh, but you can, Poori. And Onigiri, zip up that jacket! 🧥
 
 → [Let's go ▶](#c12a)
 → [Chapter 12 quiz](#c12q1)
@@ -46,7 +46,7 @@ Warmer means going up. From −4, up 6: you pass zero, and get off at **2**.
 
 ## c12home
 
-🏠 **Do it together:** use the stairs! Pick one step to be zero. One person calls *up 3* or *down 5*, the other one hops and says the number. Hold the rail. 🪜
+🏠 **Do it together:** use the stairs! Pick one step to be zero. One person calls *up 3* or *down 5*, the other one walks there and says the number. Hold the rail, and no jumping! 🪜
 
 → [Play the game ▶](#c12game)
 → [Chapter 12 start](#maths12)
@@ -114,7 +114,7 @@ What's in between 1 and −1?
 
 Correct! ✅ The ground floor.
 
-🌿 That's Intermediate done! *The ice cream was saved. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*
+🌿 That's Intermediate done! *The ice cream stayed nice and frozen. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*
 
 → [Chapter 13 ▶](#maths13)
 → [Show me the menu](#menu)
@@ -123,7 +123,7 @@ Correct! ✅ The ground floor.
 
 Not quite! There's something there: zero, the ground floor!
 
-🌿 That's Intermediate done! *The ice cream was saved. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*
+🌿 That's Intermediate done! *The ice cream stayed nice and frozen. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*
 
 → [Chapter 13 ▶](#maths13)
 → [Show me the menu](#menu)

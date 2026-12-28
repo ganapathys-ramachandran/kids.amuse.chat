@@ -39,7 +39,7 @@ One hour is 60 minutes. When the long hand points straight up at 12, it's exactl
 
 When the long hand has gone half way round, it points at 6. That's **half past**, or 30 minutes.
 
-A quarter of the way, at 3, is **quarter past**: 15 minutes. At 9, it's **quarter to** the next hour.
+A quarter of the way, at 3, is **quarter past**: 15 minutes. At 9, it's **quarter to** the next hour: 45 minutes gone.
 
 → [What does ours say? ▶](#c7ask)
 → [Chapter 7 start](#maths7)

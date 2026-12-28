@@ -954,7 +954,7 @@
   "maths1": {
    "say": [
     "📖 **Chapter 1: The missing idlis**",
-    "*It's breakfast time in Tiffin Town. Pongal baked idlis for the whole street, and now he's worried.*",
+    "*It's breakfast time in Tiffin Town. Pongal steamed idlis for the whole street, and now he's worried.*",
     {
      "who": "pongal",
      "text": "Detective! I think some idlis are missing. But there are so many, I keep losing count! 😰"
@@ -2825,7 +2825,7 @@
      "text": "A clock is just like me. Cut it in half! 🥞"
     },
     "When the long hand has gone half way round, it points at 6. That's **half past**, or 30 minutes.",
-    "A quarter of the way, at 3, is **quarter past**: 15 minutes. At 9, it's **quarter to** the next hour."
+    "A quarter of the way, at 3, is **quarter past**: 15 minutes. At 9, it's **quarter to** the next hour: 45 minutes gone."
    ],
    "replies": [
     {
@@ -3499,7 +3499,7 @@
      "who": "pongal",
      "text": "A **crow**! And look, in its nest! My golden spoon! 🥄"
     },
-    "*A kind neighbour fetched it with a long ladder. The crow looked sad. So Pongal left a murukku there, and a shiny bottle cap.*"
+    "*A kind neighbour fetched it with a long ladder. The crow looked sad. So Pongal left it a murukku, and all its shiny coins.*"
    ],
    "replies": [
     {
@@ -3684,11 +3684,11 @@
      "who": "poori",
      "text": "What's a percent? Is it a kind of insect? 🐛"
     },
+    "No legs at all, Poori! But it has two little circles, like two of me. 🕵️",
     {
      "who": "taco",
      "text": "I'm **Taco**, from Mexico. I'm full of beans, and I came all this way for the sale! 🌮"
-    },
-    "No legs at all, Poori. But it has two little circles, like two of me. 🕵️"
+    }
    ],
    "replies": [
     {
@@ -4197,7 +4197,7 @@
      "who": "onigiri",
      "text": "I'm **Onigiri**, from Japan. A rice ball in a seaweed jacket, and it's not warm enough! 🍙"
     },
-    "Oh, but you can. Zip up your jacket. 🧥"
+    "Oh, but you can, Poori. And Onigiri, zip up that jacket! 🧥"
    ],
    "replies": [
     {
@@ -4253,7 +4253,7 @@
   },
   "c12home": {
    "say": [
-    "🏠 **Do it together:** use the stairs! Pick one step to be zero. One person calls *up 3* or *down 5*, the other one hops and says the number. Hold the rail. 🪜"
+    "🏠 **Do it together:** use the stairs! Pick one step to be zero. One person calls *up 3* or *down 5*, the other one walks there and says the number. Hold the rail, and no jumping! 🪜"
    ],
    "replies": [
     {
@@ -4404,7 +4404,7 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ The ground floor.",
-    "🌿 That's Intermediate done! *The ice cream was saved. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*"
+    "🌿 That's Intermediate done! *The ice cream stayed nice and frozen. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*"
    ],
    "replies": [
     {
@@ -4421,7 +4421,7 @@
    "who": "pongal",
    "say": [
     "Not quite! There's something there: zero, the ground floor!",
-    "🌿 That's Intermediate done! *The ice cream was saved. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*"
+    "🌿 That's Intermediate done! *The ice cream stayed nice and frozen. But under the cart somebody had left a box, tied with string, with one letter on it: x. To be continued…*"
    ],
    "replies": [
     {
@@ -4949,7 +4949,7 @@
      "who": "pizza",
      "text": "I'm **Margherita**, from Italy. One slice in eight. I know all about luck! 🍕"
     },
-    "No. But a detective looks at the jar *before* joining the queue. 🫙"
+    "No trick, Dosai. But a detective looks at the jar *before* joining the queue. 🫙"
    ],
    "replies": [
     {
@@ -4985,7 +4985,7 @@
   "c15b": {
    "say": [
     "Count the ones you want, then count them all. **2** reds in a jar of **8** marbles: the chance is **2/8**.",
-    "That doesn't mean you'll win twice in eight tries. Marbles don't take turns! But if you try hundreds of times, it comes out very close."
+    "That doesn't mean you'll win twice in eight tries. Marbles don't take turns! But put the marble back and try hundreds of times, and it comes out very close."
    ],
    "replies": [
     {

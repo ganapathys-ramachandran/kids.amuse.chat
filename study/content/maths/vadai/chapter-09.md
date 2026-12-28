@@ -79,7 +79,7 @@ Here are some days from my notebook. What do the bars say? 📊
 
 @pongal: A **crow**! And look, in its nest! My golden spoon! 🥄
 
-*A kind neighbour fetched it with a long ladder. The crow looked sad. So Pongal left a murukku there, and a shiny bottle cap.*
+*A kind neighbour fetched it with a long ladder. The crow looked sad. So Pongal left it a murukku, and all its shiny coins.*
 
 → [Case closed! ▶](#c9medal)
 → [Chapter 9 start](#maths9)
