@@ -2315,6 +2315,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "fruit-seller",
+  "title": "Krishna and the Fruit Seller",
+  "picture": "🥭🍌",
+  "riddle": "What did little Krishna carry in his hands to pay for the fruit?",
+  "hint": "Small white grains. Idlis are made from them.",
+  "answer": "rice"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "fruit-seller",
+  "title": "கண்ணனும் பழக்காரப் பாட்டியும்",
+  "picture": "🥭🍌",
+  "riddle": "பழம் வாங்கக் கண்ணன் கைகளில் என்ன கொண்டு போனான்?",
+  "hint": "சின்னச் சின்ன வெள்ளை மணிகள். இட்லி செய்ய இது வேண்டும்.",
+  "answer": "அரிசி"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
