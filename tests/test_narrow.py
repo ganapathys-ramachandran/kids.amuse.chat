@@ -84,8 +84,13 @@ function next() {
       }
       if (page.includes("trace")) { // a small phone with its browser's bars showing: a page's question and all of its paper
         f.style.width = "375px"; f.style.height = "553px";
-        const pad = d.querySelector(".trace-pad"), card = d.querySelector(".trace-page"), bar = press("Skip ▶").parentElement, head = d.querySelector(".site-header");
-        const whole = (what) => { if (pad.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 2 || card.getBoundingClientRect().top < head.getBoundingClientRect().bottom) cuts.push(`${what}: the question or the paper is off the screen`); };
+        const pad = d.querySelector(".trace-pad"), card = d.querySelector(".trace-page"), buttons = press("Skip ▶").parentElement, bar = d.querySelector(".trace-foot") || buttons, says = d.querySelector("#game .bot-line"), head = d.querySelector(".site-header");
+        const whole = (what) => { if (pad.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 2 || (!card.hidden && card.getBoundingClientRect().top < head.getBoundingClientRect().bottom)) cuts.push(`${what}: the question or the paper is off the screen (${[card, pad, bar].map((n) => Math.round(n.getBoundingClientRect().top))}, ${Math.round(pad.getBoundingClientRect().bottom)})`);
+          const r = says.getBoundingClientRect(), low = buttons.getBoundingClientRect(); // the words, too, or nobody sees "Now the next green dot"
+          if (r.top < pad.getBoundingClientRect().bottom - 2 || r.bottom > low.top + 1 || low.bottom > 554) cuts.push(`${what}: the pencil's words are off the screen`); };
+        press("🔤 Letters").click(); whole("Letters");
+        press("🐱 Words").click(); whole("Words");
+        press("💬 Sentences").click(); whole("Sentences");
         press("📚 Stories").click(); whole("Stories");
         press("Next ▶").click(); whole("the next page");
         d.defaultView.scrollTo(0, 9999); d.querySelector(".trace-tile:not([hidden])").click(); whole("a page picked below the paper");

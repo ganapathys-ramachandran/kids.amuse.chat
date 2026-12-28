@@ -240,9 +240,10 @@ a.corner:hover { border-color: var(--accent); }
 @media (max-width: 26rem) { .trace-kinds .btn { font-size: 0.72rem; word-spacing: 100vw; } } /* the picture above its word: five in one row */
 @media (max-width: 22.5rem) { .trace-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 34rem) { /* ▶ Show me, 💡 Hint and Next stay on a phone's screen while a finger writes */
-  .trace-buttons { position: sticky; bottom: 0; z-index: 2; gap: 0.25rem; margin: 0 -0.6rem; padding: 0.45rem 0; background: var(--card); }
+  .trace-foot { position: sticky; bottom: 0; z-index: 2; margin: 0 -0.6rem; padding: 0.2rem 0 0.45rem; background: var(--card); }
+  .trace-buttons { gap: 0.25rem; margin: 0; }
   .trace-buttons .btn { padding-inline: 0.45rem; font-size: 0.78rem; word-spacing: 0; }
-  #game > .trace-pad ~ .bot-line { margin: 0.4rem 0 0.2rem; }
+  .trace-foot .bot-line { display: grid; place-items: center; min-height: 2.5em; margin: 0 0 0.25rem; padding: 0 0.5rem; border: 0; background: none; text-align: center; font-size: 0.9rem; line-height: 1.25; } /* two lines, so nothing jumps */
 }
 .trace-sets { gap: 0.3rem; }
 .trace-sets .btn { padding-left: 0.65rem; padding-right: 0.65rem; }
@@ -251,6 +252,11 @@ a.corner:hover { border-color: var(--accent); }
 .trace-page { max-width: 26rem; margin: 0.6rem auto 0.2rem; text-align: center; }
 .trace-page p { margin: 0.2rem 0; }
 .trace-page.book { padding: 0.7rem 1rem; border: 2px solid var(--idly-edge); border-left-width: 10px; border-radius: 6px 16px 16px 6px; background: var(--bg); }
+@media (max-width: 34rem) and (max-height: 40rem) { /* a small phone: the question, all of the paper, the words and the buttons together */
+  .trace-page.book { padding: 0.3rem 0.8rem; margin-bottom: 0; }
+  .trace-page.book p { margin: 0.1rem 0; }
+  .trace-page.book + .trace-pad { max-width: 18rem; margin-top: 0.3rem; }
+}
 .page-number, .page-about { color: var(--muted); font-size: 0.9rem; }
 .page-ask { font-size: 1.15rem; font-weight: 700; }
 .page-words { font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
