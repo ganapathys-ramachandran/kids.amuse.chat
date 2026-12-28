@@ -610,6 +610,53 @@
       out.push(t.ellipse(42, 226, 16, 13), t.ellipse(258, 226, 16, 13)); // his hands
       return out;
     } },
+    berrybasket: { label: "🧺 Shabari's basket", group: "stories", story: "ramayana/shabari", draw: (t) => [
+      t.sky(), ...t.move("twinkle", null, t.circle(238, 40, 22)), t.ground(186),
+      t.path("M 66 190 L 100 190 Q 104 244 132 300 L 14 300 Q 58 244 66 190 Z"), // the swept path
+      t.rect(34, 108, 98, 82), t.path("M 66 190 L 66 150 Q 66 134 83 134 Q 100 134 100 150 L 100 190 Z"), // her hut, its door
+      t.path("M 8 118 Q 46 88 76 32 L 90 32 Q 120 88 158 118 L 140 126 L 124 116 L 106 128 L 84 116 L 62 128 L 44 116 L 26 126 Z"), // straw roof
+      t.path("M 276 74 L 286 75 L 280 186 L 270 186 Z"), t.path("M 266 184 L 284 184 L 296 250 L 254 250 Z"), t.rect(262, 184, 26, 11), // her broom
+      t.path("M 116 212 Q 118 118 190 116 Q 262 118 264 212 L 250 212 Q 248 132 190 130 Q 132 132 130 212 Z"), // the basket's handle
+      t.ellipse(190, 212, 78, 20),
+      ...[[150, 190], [176, 182], [204, 182], [230, 190], [163, 166], [190, 158], [217, 166]].map(([x, y]) => t.circle(x, y, 14)),
+      ...t.move("bob", null, t.circle(136, 208, 14), t.circle(163, 206, 14), t.circle(190, 204, 14), t.circle(217, 206, 14), t.circle(244, 208, 14)),
+      t.path("M 112 212 Q 118 280 156 290 L 224 290 Q 262 280 268 212 Q 230 234 190 234 Q 150 234 112 212 Z"), // the basket
+      t.path("M 116 238 Q 150 256 190 256 Q 230 256 264 238 L 260 252 Q 226 270 190 270 Q 154 270 120 252 Z"),
+      ...[[38, 262], [96, 274]].flatMap(([x, y]) => t.move("sway", [x, y], ...[0, 1, 2, 3, 4].map((k) => t.circle(+(x + 11 * Math.cos(k * 1.257)).toFixed(1), +(y + 11 * Math.sin(k * 1.257)).toFixed(1), 7)), t.circle(x, y, 6))), // flowers by the path
+    ] },
+    jungledrum: { label: "🪘 Jackal's drum", group: "stories", story: "panchatantra/jackal-and-drum", draw: (t) => [
+      t.sky(), t.ground(222),
+      t.path("M 300 0 L 300 228 L 268 228 Q 284 110 262 0 Z"), // the tree
+      ...t.move("wag", [272, 62], t.path("M 274 52 Q 224 58 196 128 L 206 132 Q 232 76 276 70 Z"), t.ellipse(226, 66, 17, 10), t.ellipse(190, 116, 11, 16), t.ellipse(236, 104, 10, 16)), // the branch that taps
+      t.ellipse(206, 156, 62, 20), t.path("M 144 156 L 156 250 Q 206 274 256 250 L 268 156 Q 206 196 144 156 Z"), // the drum
+      t.path("M 149 176 L 164 184 L 158 222 Z M 170 187 L 198 191 L 184 246 Z M 206 191 L 236 186 L 224 246 Z M 244 184 L 263 176 L 250 226 Z"), // its ropes
+      t.path("M 155 238 Q 206 262 257 238 L 256 250 Q 206 274 156 250 Z"),
+      ...t.move("wag", [44, 250], t.path("M 50 256 Q 2 250 8 196 Q 12 176 26 190 Q 30 220 58 232 Z"), t.path("M 8 196 Q 12 176 26 190 L 27 204 L 17 200 L 9 208 Z")), // tail, its tip
+      t.path("M 54 158 Q 32 226 44 270 L 108 270 Q 120 226 98 158 Z"), t.path("M 62 210 Q 54 244 62 268 L 88 268 Q 96 244 88 210 Z"), // sitting, his tummy
+      t.ellipse(54, 272, 20, 10), t.ellipse(98, 272, 20, 10),
+      t.path("M 94 202 Q 116 208 142 196 L 146 210 Q 116 226 96 220 Z"), // one careful paw
+      t.path("M 38 122 L 32 70 L 68 98 Z"), t.path("M 114 122 L 120 70 L 84 98 Z"), t.path("M 42 108 L 40 84 L 56 98 Z"), t.path("M 110 108 L 112 84 L 96 98 Z"), // ears
+      t.path("M 34 126 Q 36 92 76 92 Q 116 92 118 126 Q 116 158 92 170 Q 76 184 60 170 Q 36 158 34 126 Z"),
+      t.path("M 76 134 Q 100 138 98 158 Q 90 182 76 182 Q 62 182 54 158 Q 52 138 76 134 Z"), t.ellipse(76, 144, 11, 8), t.ellipse(76, 166, 8, 9), // muzzle, nose, oh!
+      ...t.move("bob", null, t.circle(57, 120, 12), t.circle(95, 120, 12), t.circle(60, 121, 5.5), t.circle(98, 121, 5.5)),
+      ...note(t, 146, 100), ...note(t, 170, 50), ...note(t, 118, 48),
+    ] },
+    goldendeer: { label: "🦌 Golden deer", group: "stories", story: "ramayana/golden-deer", draw: (t) => [
+      t.sky(), ...[42, 258].flatMap((x) => [t.rect(x - 9, 130, 18, 96), t.circle(x, 104, 38), t.circle(x - 16, 130, 22), t.circle(x + 18, 128, 20)]), // forest
+      t.ground(220),
+      t.path("M 112 194 L 98 238 L 104 274 L 118 274 L 114 240 L 134 204 Z"), t.path("M 186 200 L 206 232 L 232 246 L 226 258 L 194 244 L 170 206 Z"), // far legs
+      t.path("M 90 184 L 74 234 L 62 268 L 76 272 L 90 240 L 116 200 Z"), t.path("M 166 200 L 172 238 L 164 274 L 178 274 L 188 238 L 190 194 Z"), // near legs
+      ...t.move("wag", [84, 160], t.path("M 88 164 Q 62 158 60 134 Q 80 134 96 152 Z")),
+      t.path("M 82 170 Q 84 144 120 146 Q 156 150 172 134 Q 186 116 184 88 L 214 92 Q 216 140 204 172 Q 194 208 150 208 Q 88 212 82 170 Z"), // body and neck
+      t.path("M 96 192 Q 140 206 190 190 Q 180 208 150 208 Q 110 210 96 192 Z"),
+      ...t.move("twinkle", null, t.circle(104, 168, 8), t.circle(126, 164, 8), t.circle(148, 172, 8), t.circle(116, 184, 7), t.circle(138, 187, 7), t.circle(170, 162, 8), t.circle(186, 140, 7)), // silver spots
+      t.path("M 188 66 Q 170 44 176 14 L 186 14 Q 184 32 192 44 Q 196 34 194 22 L 204 22 Q 206 44 200 66 Z"), t.path("M 206 66 Q 214 46 212 30 L 222 30 Q 222 42 220 48 Q 232 42 236 28 L 246 32 Q 238 58 218 68 Z"), // antlers
+      t.path("M 186 74 Q 164 62 152 76 Q 166 92 188 88 Z"), // ear
+      t.path("M 180 84 Q 180 58 204 58 Q 222 58 232 76 L 252 90 Q 258 102 246 106 L 212 110 Q 182 108 180 84 Z"), t.circle(249, 95, 7), // head, nose
+      ...t.move("bob", null, t.circle(212, 80, 8), t.circle(214, 81, 4)),
+      ...t.move("twinkle", null, t.star(128, 108, 14), t.star(146, 44, 11), t.star(94, 44, 10), t.star(274, 38, 12)),
+      ...[[34, 256], [272, 268], [138, 262]].flatMap(([x, y]) => t.move("sway", [x, y], ...[0, 1, 2, 3, 4].map((k) => t.circle(+(x + 11 * Math.cos(k * 1.257)).toFixed(1), +(y + 11 * Math.sin(k * 1.257)).toFixed(1), 7)), t.circle(x, y, 6))),
+    ] },
 
     veena: { label: "🪕 Veena", group: "music", draw: (t) => [
       t.sky(), t.ellipse(150, 268, 142, 26), t.ellipse(150, 266, 112, 16), // a mat

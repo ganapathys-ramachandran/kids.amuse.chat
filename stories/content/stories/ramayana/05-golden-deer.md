@@ -7,6 +7,7 @@ ask: Has something ever looked wonderful, but turned out to be a trick? Who can 
 riddle: What shone like gold and danced near the hut?
 hint: It has thin legs, and it runs very fast.
 answer: deer
+colour: goldendeer
 ---
 
 ## 🌲🛖

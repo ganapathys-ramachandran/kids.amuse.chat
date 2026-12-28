@@ -7,6 +7,7 @@ ask: What sounded scary once, but turned out to be nothing much?
 riddle: What was making the terrible BOOM in the forest?
 hint: You tap it, and people start to dance.
 answer: drum
+colour: jungledrum
 ---
 
 ## 🦊🍂

@@ -7,6 +7,7 @@ ask: What could you share that would make somebody feel welcome?
 riddle: What did Shabari sweep every morning?
 hint: You walk on it to reach somebody's door.
 answer: path
+colour: berrybasket
 credit: Shabari's welcome is told in Valmiki's Ramayana. The berries she tasted first come from later tellings, loved all over India.
 ---
 
