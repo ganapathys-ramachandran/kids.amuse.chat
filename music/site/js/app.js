@@ -447,7 +447,7 @@
     stopListening();
     lesson = L.createRhythmLesson(rhythm, byHeart);
     markPicked("rhythm-" + id);
-    openLesson(byHeart ? ASLEEP : `${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad (or keys 1 to 4); it waits for you. Listen first to hear the beat.`, $("drums"));
+    openLesson(byHeart ? ASLEEP : [`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad`, onComputer(" (or keys 1 to 4)"), "; it waits for you. Listen first to hear the beat."], $("drums"));
     setKit("mridangam"); // after the strip exists: switching kits redraws the lesson
   }
 
@@ -456,7 +456,7 @@
     if (instrument.previousElementSibling !== $("lesson")) instrument.before($("lesson"));
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
-    $("lesson-from").textContent = from;
+    $("lesson-from").replaceChildren(...[].concat(from));
     const strip = $("lesson-notes");
     strip.replaceChildren();
     lessonNotes = lesson.notes.map((n, i) => {
@@ -468,6 +468,9 @@
     renderLesson();
     jumpTo($("lesson"));
   }
+
+  /** Words about a computer's keys. The stylesheet hides them on a device that has only a touch screen. */
+  const onComputer = (text) => el("span", "on-computer", text);
 
   function jumpTo(node) {
     node.scrollIntoView({ behavior: root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -575,7 +578,7 @@
     } else {
       const i = guideIndex();
       const key = i == null ? "" : ` (computer key ${L.codeLabel(L.PIANO_CODES[i])})`;
-      $("lesson-status").textContent = `Note ${lesson.index + 1} of ${lesson.notes.length}: ${L.nameOf(target.midi, state.naming)}${key}`;
+      $("lesson-status").replaceChildren(`Note ${lesson.index + 1} of ${lesson.notes.length}: ${L.nameOf(target.midi, state.naming)}`, onComputer(key));
     }
     showGuide();
   }
@@ -593,8 +596,8 @@
     } else {
       const d = L.drumById(target.drum);
       const away = state.kit === d.kit ? "" : " Switch the drums to Mridangam to play along.";
-      const what = lessonHides(lesson.index) ? "what comes next?" : `${d.name} (${d.hint}, computer key ${L.codeLabel(d.code)}).`;
-      $("lesson-status").textContent = `Stroke ${lesson.index + 1} of ${lesson.notes.length}: ${what}${away}`;
+      const what = lessonHides(lesson.index) ? ["what comes next?"] : [`${d.name} (${d.hint}`, onComputer(`, computer key ${L.codeLabel(d.code)}`), ")."];
+      $("lesson-status").replaceChildren(`Stroke ${lesson.index + 1} of ${lesson.notes.length}: `, ...what, away);
     }
     showGuide();
   }

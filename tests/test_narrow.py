@@ -224,6 +224,52 @@ class NarrowPhoneTests(unittest.TestCase):
         self.assertEqual(sorted(boards), [f"games/{g}/index.html" for g in ("chess", "rangoli", "words")])
         self.assertEqual({p: w for p, w in boards.items() if w < 24}, {}, "squares too small for a finger")
 
+    def test_music_on_a_small_phone(self):
+        # Only touch: no words about a computer's keys. While a song or rhythm is learnt, all of what a child plays is on the screen;
+        # the recording bar waits, unless there is something in it.
+        chrome = find_chrome()
+        if not chrome:
+            self.skipTest("Chrome not found; set CHROME=/path/to/chrome")  # the test above fails in CI without it
+        script = """
+const f = document.createElement("iframe"), out = [];
+f.style.cssText = "width:375px;height:553px;border:0";
+f.onload = async () => {
+  const d = f.contentDocument, w = f.contentWindow, rest = (ms) => new Promise((r) => setTimeout(r, ms));
+  const scroll = w.Element.prototype.scrollIntoView;
+  w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };
+  const press = (id) => d.getElementById(id).click(), seen = (e) => e && e.getClientRects().length > 0;
+  if (!w.matchMedia("(hover: none) and (pointer: coarse)").matches) out.push("this browser does not pretend to be a phone");
+  const computer = (when) => { if (/computer|keys 1 to 4/.test(d.querySelector("main").innerText)) out.push(`${when}: words about a computer`); if ([...d.querySelectorAll(".key-code")].some(seen)) out.push(`${when}: a computer's key names`); };
+  const whole = (what, e) => {
+    const bar = d.querySelector(".loop-bar"), low = seen(bar) ? bar.getBoundingClientRect().top : 553, r = e.getBoundingClientRect();
+    if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > low + 1) out.push(`${what} is cut off: ${Math.round(r.top)} to ${Math.round(r.bottom)}, the screen ends at ${Math.round(low)}`);
+  };
+  computer("at first");
+  if (!seen(d.querySelector(".loop-bar"))) out.push("no recording bar at first");
+  d.querySelector("#songs button").click(); await rest(300);
+  computer("a song"); whole("the song's title", d.getElementById("lesson-title")); whole("the piano", d.getElementById("keyboard"));
+  press("lesson-stop"); if (!seen(d.querySelector(".loop-bar"))) out.push("the recording bar did not come back");
+  d.querySelector("#rhythms button").click(); await rest(300);
+  computer("a rhythm"); whole("the drum pads", d.querySelector("#drums .drum:not([hidden]) .pad.guide"));
+  const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify(out); document.body.append(o);
+};
+f.src = "music/index.html"; document.body.append(f);
+"""
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            site = (Path(tmp) / "site").resolve()
+            assemble_site.assemble(site)
+            harness = site / "_music.html"
+            harness.write_text(f"<!doctype html><body><script>{script}</script>", encoding="utf-8")
+            touch = "--blink-settings=primaryPointerType=2,availablePointerTypes=2,primaryHoverType=1,availableHoverTypes=1"
+            args = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--host-resolver-rules=MAP * 127.0.0.1:9", touch,
+                    f"--user-data-dir={tmp}/profile", "--virtual-time-budget=20000", "--dump-dom", harness.as_uri()]
+            if os.environ.get("CI"):
+                args.insert(1, "--no-sandbox")
+            dom = headless.run(args, 170).stdout
+        out = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
+        self.assertTrue(out, "the harness did not finish")
+        self.assertEqual(json.loads(html.unescape(out.group(1))), [])
+
 
 if __name__ == "__main__":
     unittest.main()

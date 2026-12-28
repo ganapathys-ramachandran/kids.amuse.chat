@@ -336,6 +336,13 @@ button { font: inherit; color: inherit; }
 /* A small phone: slightly shorter keys during a lesson, so its words and whole keys fit on one screen */
 @media (max-width: 34rem) and (max-height: 46rem) { .lesson:not([hidden]) + .keyboard { height: 11.5rem; } }
 
+/* …and the recording bar steps aside while a lesson is open, unless something is recorded or playing (it took a quarter of the screen) */
+@media (max-width: 34rem) and (max-height: 46rem) {
+  body:has(.lesson:not([hidden])):not(:has(#loop-play:enabled, #loop-stop:enabled)) .loop-bar { display: none; }
+}
+/* A phone or tablet has no computer keys, so nothing about them */
+@media (hover: none) and (pointer: coarse) { .key-code, .on-computer { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .key.down, .pad.hit, .lesson-note.now { transform: none; }
