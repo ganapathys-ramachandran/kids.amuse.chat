@@ -8,16 +8,16 @@
   --card: #ffffff;
   --fg: #2b2622;
   --muted: #6b6159;
-  --accent: #d9480f;
+  --accent: #c2410c;
   --accent-ink: #ffffff;
-  --me: #d9480f;
+  --me: #c2410c;
   --me-ink: #ffffff;
   --good: #2b8a3e;
   --bad: #c92a2a;
   --rule: #efdcbc;
   --idly: #fffdf7;
   --idly-edge: #e0a43a;
-  --kofi: #ff5e5b;
+  --kofi: #d3302c;
   --max: 44rem;
   color-scheme: light dark;
 }
@@ -118,12 +118,12 @@ a { color: var(--accent); }
 /* Margherita, Italy: a slice, crust up */
 .face-pizza { --edge: #b5651d; width: 1.9em; height: 1.75em; border-width: 0.3em 0.1em 0.1em; border-radius: 28% 28% 50% 50% / 16% 16% 84% 84%; background: radial-gradient(circle at 24% 22%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 56% 78%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 74% 20%, #3f8f2f 0 0.1em, transparent 0.12em), #ffd76a; }
 
-.who-idly { --c: #c77d0e; }
+.who-idly { --c: #99600a; }
 .who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #8a5312; }
 .who-dosa { --c: #a5651a; }
 .who-poori { --c: #c2410c; }
 .who-vada { --c: #7c4a14; }
-.who-pongal { --c: #a17a00; }
+.who-pongal { --c: #846400; }
 @media (prefers-color-scheme: dark) {
   .who-idly { --c: #f2b94b; }
   .who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #e9b872; }
