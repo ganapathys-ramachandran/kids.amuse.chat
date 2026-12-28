@@ -7,7 +7,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -16,6 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import assemble_site  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
+import headless  # noqa: E402
 
 WIDTH = 305  # a 320 px phone, less a scrollbar
 CANDIDATES = [os.environ.get("CHROME", ""), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -77,7 +79,7 @@ class NarrowPhoneTests(unittest.TestCase):
                     f"--user-data-dir={tmp}/profile", "--virtual-time-budget=300000", "--dump-dom", harness.as_uri()]
             if os.environ.get("CI"):
                 args.insert(1, "--no-sandbox")
-            dom = subprocess.run(args, capture_output=True, text=True, timeout=170).stdout
+            dom = headless.run(args, 170).stdout
         out = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
         self.assertTrue(out, "the harness did not finish")
         found = json.loads(html.unescape(out.group(1)))

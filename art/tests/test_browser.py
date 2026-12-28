@@ -12,10 +12,13 @@ import json
 import os
 import re
 import shutil
-import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "engine"))
+import headless  # noqa: E402
 
 BROWSER = Path(__file__).resolve().parent / "browser"
 HARNESS = BROWSER / "draw.html"
@@ -58,7 +61,7 @@ def run_harness(chrome, harness=HARNESS):
         ]
         if os.environ.get("CI"):
             cmd.insert(1, "--no-sandbox")  # CI containers lack the user namespaces Chrome's sandbox needs
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        proc = headless.run(cmd)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
     m = re.search(r'<pre id="results" data-status="(\w+)">(.*?)</pre>', proc.stdout, re.S)

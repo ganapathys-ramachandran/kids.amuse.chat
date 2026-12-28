@@ -59,6 +59,8 @@ together); private, free, no ads.
   `styles.css` (tested; not Music). Colouring, the Draw pad and Magic pencil put the picture beside its buttons. Look at 1180x820 and 1366x650 after a layout change.
   Small screens: `tests/test_narrow.py` opens every page 320 px wide; none may slide sideways (Tamil words are long). It uses wide
   letters, as on Linux and some phones. The header's narrow block is the same in every part (tested).
+- **Test browsers** (2026-12-28): Chrome sometimes hangs while starting on a busy computer. `engine/headless.py` starts it for every suite: 100 seconds, then one
+  more try if it never answered. A page that answers with failing tests is never tried again.
 - **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
   the top. Keep each corner's description to about ten words.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
