@@ -39,6 +39,20 @@
   "text": "Once there was a very small idli called Mini. All the others were soft and round. Mini was soft and round *and brave*."
  },
  {
+  "kind": "hero",
+  "id": "tiger",
+  "label": "🐯 A tiger scared of mice",
+  "name": "Tara",
+  "text": "Once there was a big, stripy tiger called Tara. Tara wasn't afraid of storms, or the dark, or the dentist. Only of mice."
+ },
+ {
+  "kind": "hero",
+  "id": "boy",
+  "label": "🥾 A boy who's always late",
+  "name": "Sami",
+  "text": "Once there was a boy called Sami, who was late for everything. He was even late for his own birthday. By two days."
+ },
+ {
   "kind": "place",
   "id": "hill",
   "label": "🌾 A windy hill",
@@ -74,6 +88,20 @@
   "text": "{hero} lived in a library. At night the books woke up, stretched, and told each other jokes."
  },
  {
+  "kind": "place",
+  "id": "clouds",
+  "label": "☁️ A town in the clouds",
+  "name": "the town in the clouds",
+  "text": "{hero} lived in a town in the clouds. The beds there were very soft, and you had to hold on to your soup."
+ },
+ {
+  "kind": "place",
+  "id": "train",
+  "label": "🚂 A train that never stops",
+  "name": "the train",
+  "text": "{hero} lived on a train that never stopped. There was a new window every minute, and a goat who checked the tickets."
+ },
+ {
   "kind": "trouble",
   "id": "sound",
   "label": "🔇 All the sounds are gone",
@@ -100,6 +128,13 @@
   "label": "🚪 A door from nowhere",
   "name": "the strange door",
   "text": "One morning, there was a door. No wall, no house: only a door, standing there. And somebody was knocking from the other side."
+ },
+ {
+  "kind": "trouble",
+  "id": "clock",
+  "label": "⏰ Clocks running backwards",
+  "name": "the backwards clocks",
+  "text": "One morning, all the clocks were running backwards. Supper came before lunch. The soup climbed back into the pot. And {hero} woke up before going to bed."
  },
  {
   "kind": "helper",
@@ -130,6 +165,20 @@
   "text": "A granny came by with an enormous bag. There was an umbrella in it, a ladder, some soup, and a smaller granny."
  },
  {
+  "kind": "helper",
+  "id": "octopus",
+  "label": "🐙 An octopus with 8 ideas",
+  "name": "the octopus",
+  "text": "\"I've got eight ideas,\" said an octopus, \"and one of them is good.\" It put on four pairs of gloves."
+ },
+ {
+  "kind": "helper",
+  "id": "dinosaur",
+  "label": "🦕 A very polite dinosaur",
+  "name": "the dinosaur",
+  "text": "The ground shook. *Boom. Boom.* \"Excuse me,\" said a dinosaur, wiping its feet. \"May I help? I'll be ever so careful.\""
+ },
+ {
   "kind": "ending",
   "id": "party",
   "label": "🎉 With a big party",
@@ -149,6 +198,13 @@
   "label": "😴 With a cosy bed",
   "name": "-",
   "text": "Then {hero} went home, climbed into bed and pulled the blanket up. Outside, {helper} said good night to the Moon. Good night, {hero}. *The end.*"
+ },
+ {
+  "kind": "ending",
+  "id": "map",
+  "label": "🗺️ With a secret map",
+  "name": "-",
+  "text": "Before they said goodbye, {helper} gave {hero} an old map. In one corner was a small red star. \"What's there?\" asked {hero}. \"Tomorrow,\" said {helper}. *The end.*"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

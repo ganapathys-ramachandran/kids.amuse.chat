@@ -62,6 +62,21 @@
   "trouble": "door",
   "label": "✊ Knock back",
   "text": "*Knock, knock,* went the door. *Knock, knock,* went {hero}. *Knock-knock-KNOCK!* went {helper}. It was a drum band! They'd been looking for new players for a hundred years."
+ },
+ {
+  "trouble": "clock",
+  "label": "🔄 Do it all backwards",
+  "text": "{hero} and {helper} walked backwards, sang backwards, and said \"Night good!\" to everybody. The clocks got so muddled that they turned round. Backwards twice is forwards!"
+ },
+ {
+  "trouble": "clock",
+  "label": "🔧 Look inside the clock",
+  "text": "They climbed up to the biggest clock of all. Something was stuck in it. A sandwich! {hero} pulled, and {helper} pulled {hero}. *Tick. Tock.* It was still quite a good sandwich, too."
+ },
+ {
+  "trouble": "clock",
+  "label": "🥱 Let the clock have a nap",
+  "text": "The oldest clock yawned. \"I've worked for three hundred years,\" it said, \"without one nap.\" {hero} sang it a lullaby, and {helper} closed the curtains. Ten minutes later, it was as good as new."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

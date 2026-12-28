@@ -20,3 +20,6 @@ Three plans for each `trouble` in `story-pieces.md`. `label` is the button; `{he
 | door | 🚪 Open it, politely | "Who's there?" asked {hero}. "Me!" said a small voice. {helper} opened the door. It was somebody exactly like {hero}, but the other way round. They had tea together, and drank it upside down. |
 | door | 👀 Look through the keyhole | {hero} looked through the keyhole. An eye looked back! They both screamed, and then they both laughed. It was a lost little dragon. {helper} showed it the way home. |
 | door | ✊ Knock back | *Knock, knock,* went the door. *Knock, knock,* went {hero}. *Knock-knock-KNOCK!* went {helper}. It was a drum band! They'd been looking for new players for a hundred years. |
+| clock | 🔄 Do it all backwards | {hero} and {helper} walked backwards, sang backwards, and said "Night good!" to everybody. The clocks got so muddled that they turned round. Backwards twice is forwards! |
+| clock | 🔧 Look inside the clock | They climbed up to the biggest clock of all. Something was stuck in it. A sandwich! {hero} pulled, and {helper} pulled {hero}. *Tick. Tock.* It was still quite a good sandwich, too. |
+| clock | 🥱 Let the clock have a nap | The oldest clock yawned. "I've worked for three hundred years," it said, "without one nap." {hero} sang it a lullaby, and {helper} closed the curtains. Ten minutes later, it was as good as new. |
