@@ -5,6 +5,9 @@ Part of the Amuse family of playful learning sites for kids (about 8 to 13), nex
 a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Started 2026-12-02.
 
 ## What's on the page (v2, 2026-12-05)
+- **Keys first** (2026-12-28): a small phone's first screen was twelve settings and no key at all. Now the keyboard comes first, then "Change the sound".
+  A lesson moves right above the keys (or the pads, for a rhythm) and scrolls into sight: before, a child read the words in one place while the glowing key was
+  off the screen. Its notes are one line that follows the tune. Check a lesson at 375x667 after a layout change: words and whole keys must fit together.
 - **Layouts** (`#layout-standard` / `#layout-advanced`, top of the page, in memory only): Standard is
   the kid-sized set. Advanced unhides every `.adv-only` element (they start `hidden` in the HTML, so
   no-JS shows Standard): 4 more knobs, grown-up names under each knob ("filter cutoff", "release"…),

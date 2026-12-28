@@ -754,6 +754,28 @@
     assert(callsOf("noteOn").every((c) => c.voice === "veena"));
   });
 
+  test("the keys come before the settings, and a lesson sits right above what it is played on", () => {
+    fresh();
+    const before = (a, b) => !!($(a).compareDocumentPosition($(b)) & Node.DOCUMENT_POSITION_FOLLOWING);
+    assert(before("#keyboard", "#instruments") && before("#instruments", "#songs"), "keys, then sounds, then songs");
+    $("#song-twinkle").click();
+    eq($("#lesson").nextElementSibling.id, "keyboard");
+    const strip = $("#lesson-notes");
+    const inside = () => {
+      const [n, s] = [$("#lesson-notes .now").getBoundingClientRect(), strip.getBoundingClientRect()];
+      return n.left >= s.left - 1 && n.right <= s.right + 1;
+    };
+    for (let i = 0, n = app.lesson.notes.length; i < n; i++) {
+      assert(inside(), `note ${i + 1} is in sight on the strip`);
+      $("#keyboard .key.guide").click();
+    }
+    assert(app.lesson.done);
+    $$("#rhythms .chip")[0].click();
+    eq($("#lesson").nextElementSibling.id, "drums");
+    $("#lesson-stop").click();
+    assert($("#lesson").hidden);
+  });
+
   test("long notes show dashes in the lesson strip", () => {
     fresh();
     $("#song-twinkle").click();

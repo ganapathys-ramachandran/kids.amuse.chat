@@ -67,7 +67,7 @@
     for (const node of doc.querySelectorAll(".adv-only")) node.hidden = !adv;
     $("layout-note").textContent = adv
       ? "Advanced is on. Everything marked ADV is new: grown-up names under the knobs, 4 more knobs, a beat maker, and note + Hz when you play."
-      : "Standard: the friendly set. Advanced adds 4 more knobs, a beat maker with tempo and a step grid, and grown-up names.";
+      : "Advanced adds 4 knobs and a beat maker.";
   }
 
   /* ---------- Playing notes (from any source) ---------- */
@@ -424,7 +424,7 @@
     lesson = L.createLesson(song);
     markPicked("song-" + id);
     setOctave(L.octaveForSong(lesson.notes));
-    openLesson(`From ${song.from}. Play the glowing key; take your time, it waits for you.`);
+    openLesson(`From ${song.from}. Play the glowing key; take your time, it waits for you.`, $("keyboard"));
   }
 
   /** A mridangam rhythm: same lesson box, but the pads glow instead of the keys. */
@@ -434,11 +434,13 @@
     stopListening();
     lesson = L.createRhythmLesson(rhythm);
     markPicked("rhythm-" + id);
-    openLesson(`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad (or keys 1 to 4); it waits for you. Listen first to hear the beat.`);
+    openLesson(`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad (or keys 1 to 4); it waits for you. Listen first to hear the beat.`, $("drums"));
     setKit("mridangam"); // after the strip exists: switching kits redraws the lesson
   }
 
-  function openLesson(from) {
+  /** The lesson sits right above what it is played on, so a child sees the words and the glow together. */
+  function openLesson(from, instrument) {
+    if (instrument.previousElementSibling !== $("lesson")) instrument.before($("lesson"));
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
     $("lesson-from").textContent = from;
@@ -451,6 +453,18 @@
       return chip;
     });
     renderLesson();
+    jumpTo($("lesson"));
+  }
+
+  function jumpTo(node) {
+    node.scrollIntoView({ behavior: root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  /** The strip is one line to swipe; it keeps the note to play in the middle. */
+  function followStrip() {
+    const now = lessonNotes[Math.min(lesson.index, lessonNotes.length - 1)];
+    const strip = $("lesson-notes");
+    strip.scrollLeft = now.offsetLeft - strip.offsetLeft - (strip.clientWidth - now.offsetWidth) / 2;
   }
 
   function stopLesson() {
@@ -502,7 +516,12 @@
 
   function renderLesson() {
     if (!lesson) return;
-    if (lesson.kind === "rhythm") return renderRhythm();
+    if (lesson.kind === "rhythm") renderRhythm();
+    else renderSong();
+    followStrip();
+  }
+
+  function renderSong() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
       chip.textContent = L.nameOf(n.midi, state.naming) + (n.beats > 1 ? " " + "–".repeat(n.beats - 1) : "");
@@ -877,9 +896,8 @@
     setLayout("standard");
     for (const name of ["standard", "advanced"]) $("layout-" + name).addEventListener("click", () => setLayout(name));
     // Jump to what Advanced added. Scrolling only: no #anchors, so the address never changes.
-    const jump = (node) => node.scrollIntoView({ behavior: root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    $("jump-knobs").addEventListener("click", () => jump($("knobs-title")));
-    $("jump-groove").addEventListener("click", () => jump($("groove-title")));
+    $("jump-knobs").addEventListener("click", () => jumpTo($("knobs-title")));
+    $("jump-groove").addEventListener("click", () => jumpTo($("groove-title")));
     for (const name of L.NAMINGS) $("names-" + name).addEventListener("click", () => setNaming(name));
     $("octave-down").addEventListener("click", () => setOctave(state.octave - 1));
     $("octave-up").addEventListener("click", () => setOctave(state.octave + 1));

@@ -50,7 +50,7 @@
         <button type="button" class="seg-btn" id="layout-standard" aria-pressed="true">Standard</button>
         <button type="button" class="seg-btn" id="layout-advanced" aria-pressed="false">Advanced</button>
       </div>
-      <p class="hint" id="layout-note">Standard: the friendly set.</p>
+      <p class="hint" id="layout-note">Advanced adds 4 knobs and a beat maker.</p>
       <div class="adv-jumps adv-only" id="adv-jumps" role="group" aria-label="New in Advanced" hidden>
         <button type="button" class="chip chip-adv" id="jump-knobs">4 more knobs ↓</button>
         <button type="button" class="chip chip-adv" id="jump-groove">Beat maker ↓</button>
@@ -58,11 +58,8 @@
     </div>
 
     <section class="panel" aria-labelledby="keys-title">
-      <div class="panel-head">
+      <div class="panel-head keys-head">
         <h2 id="keys-title">Keys</h2>
-        <div class="families" id="instruments" role="group" aria-label="Instrument"></div>
-      </div>
-      <div class="panel-head">
         <div class="seg seg-small" role="group" aria-label="Note names">
           <button type="button" class="seg-btn" id="names-letters" aria-pressed="true">C D E</button>
           <button type="button" class="seg-btn" id="names-sargam" aria-pressed="false">Sa Ri Ga</button>
@@ -75,6 +72,8 @@
       </div>
       <div class="keyboard" id="keyboard" role="group" aria-label="Piano keys"></div>
       <p class="now-playing" id="now-playing">Tap a key, or type A S D F G H J K on a computer.</p>
+      <h3 class="sound-title">Change the sound</h3>
+      <div class="families" id="instruments" role="group" aria-label="Instrument"></div>
       <p class="about" id="instrument-about"></p>
     </section>
 

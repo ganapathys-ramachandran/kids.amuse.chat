@@ -223,24 +223,27 @@ button { font: inherit; color: inherit; }
   min-height: 36px; cursor: pointer; font-size: 0.9rem; font-weight: 700;
 }
 .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
-.lesson { margin-top: 0.7rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+/* The lesson moves right above the keys or the pads it is played on (app.js). Its notes are one line that follows the tune,
+   and its words always take two lines, so the keys never shift under a finger. */
+.lesson { margin: 0 0 0.6rem; scroll-margin-top: 7.5rem; }
+.sound-title { margin: 0.8rem 0 0.4rem; font-size: 0.95rem; }
 .lesson-title { margin: 0; font-size: 1rem; }
 .lesson-from { margin: 0.1rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; }
-.lesson-notes { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.lesson-notes { display: flex; gap: 0.3rem; overflow-x: auto; padding: 0.3rem 0.2rem; scrollbar-width: none; }
 .lesson-note {
-  min-width: 2.2em; text-align: center; padding: 0.1em 0.4em; border-radius: 0.5rem;
+  flex: none; min-width: 2.2em; text-align: center; padding: 0.1em 0.4em; border-radius: 0.5rem;
   background: var(--bg); border: 1.5px solid var(--rule); font-weight: 700; font-size: 0.9rem;
 }
 .lesson-note.done { color: var(--muted); border-color: transparent; text-decoration: line-through; text-decoration-color: var(--accent); }
 .lesson-note.now { background: var(--lit); border-color: var(--lit); color: #2b2622; transform: scale(1.12); }
-.phrase-break { flex-basis: 100%; height: 0; }
+.phrase-break { flex: none; width: 0.6rem; }
 .chips-label { margin: 0.7rem 0 0.35rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
 .lesson-note.stroke { border-left-width: 5px; }
 .stroke-thom { border-left-color: #7a4a2a; }
 .stroke-tha { border-left-color: #a5521b; }
 .stroke-dhi { border-left-color: #2f6f73; }
 .stroke-nam { border-left-color: #8a5a8c; }
-.lesson-status { margin: 0.5rem 0; font-weight: 700; }
+.lesson-status { margin: 0.3rem 0; min-height: 2.8em; line-height: 1.4; font-weight: 700; }
 .lesson-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .small-btn {
   min-height: 38px; border-radius: 0.8rem; border: 2px solid var(--accent); background: var(--card);
@@ -313,7 +316,9 @@ button { font: inherit; color: inherit; }
   .knob { width: 56px; height: 56px; }
   .pad-says { font-size: 1rem; }
   .drums, .knobs { gap: 0.45rem; }
-  .octave { margin-left: 0; }
+  .keys-head h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* the keys say it themselves */
+  .lesson-buttons { flex-wrap: nowrap; }
+  .lesson-buttons .small-btn { flex: auto; padding-left: 0.4rem; padding-right: 0.4rem; font-size: 0.82rem; }
   .panel-head .hint { width: 100%; }
   .advanced .key.extra { display: flex; }
   .advanced .key-note { font-size: 0.95rem; }
@@ -324,6 +329,9 @@ button { font: inherit; color: inherit; }
   .loop-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; min-height: 50px; }
   .loop-btn span { font-size: 0.95rem; }
 }
+
+/* A small phone: slightly shorter keys during a lesson, so its words and whole keys fit on one screen */
+@media (max-width: 34rem) and (max-height: 46rem) { .lesson:not([hidden]) + .keyboard { height: 11.5rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
