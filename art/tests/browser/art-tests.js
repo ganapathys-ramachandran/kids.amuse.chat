@@ -118,13 +118,32 @@
 
   if (TOOL === "colour") {
     const P = window.ColourPage;
-    test("a fresh mandala, all white, with colours and pages", async () => {
+    test("first a gallery: every picture is drawn small, and one tap starts colouring that very one", async () => {
+      const L = window.ArtLogic;
+      const seen = (n) => n.getClientRects().length > 0;
+      const thumbs = $$(".thumb");
+      eq(thumbs.map((b) => b.textContent).sort(), L.PAGE_LIST.map((p) => p.label).sort());
+      assert(thumbs.every((b) => seen(b) && b.querySelectorAll("svg > *").length >= 5), "a drawing on every button");
+      assert(!seen($(".swatches")) && !seen(button("🖼️ All pictures") || $(".swatches")), "only the choosing, at first");
+      const shapesOf = (svg) => [...svg.children].filter((n) => n.tagName !== "defs").map((n) => ["d", "cx", "cy", "r", "rx", "x", "y"].map((a) => n.getAttribute(a)).join());
+      const monster = button("👾 Silly monster");
+      const small = shapesOf(monster.querySelector("svg"));
+      monster.click();
+      eq(shapesOf($(".colour-svg")), small, "the monster that was tapped, not another");
+      assert(!seen($(".gallery")) && seen($(".swatches")) && seen(button("✨ Another one")), "the gallery folds away");
+      $$(".colour-svg [data-id]")[0].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button("🖼️ All pictures").click();
+      assert(seen($(".gallery")) && !seen($(".colour-svg")));
+      button("🖍️ Back to my picture").click();
+      assert(seen($(".colour-svg")) && P.fills()[0] !== "#ffffff", "looking round loses nothing");
+      button("🌸 Mandala").click();
+    });
+    test("a fresh mandala, all white, with colours", async () => {
       const shapes = $$(".colour-svg [data-id]");
       assert(shapes.length >= 8, `${shapes.length} shapes`);
       assert(shapes.every((s) => s.getAttribute("fill") === "#ffffff"), "all white to start");
       eq($$(".swatch").length, 11);
       assert(button("↩️ Undo").disabled, "nothing to undo yet");
-      eq(button("🌸 Mandala").getAttribute("aria-pressed"), "true");
       noNull();
     });
     test("tapping a shape fills it; Enter works too", async () => {
@@ -167,18 +186,12 @@
       button("🖍️ Plain").click();
       button("Blue").click();
     });
-    test("the buttons show one kind of picture at a time, and every picture can be finished", async () => {
+    test("every picture can be finished", async () => {
       const L = window.ArtLogic;
-      const showing = () => $$(".pages button").filter((b) => !b.hidden).map((b) => b.textContent);
-      for (const [g, label] of Object.entries(L.GROUPS)) {
-        button(label).click();
-        eq(showing(), L.PAGE_LIST.filter((p) => p.group === g).map((p) => p.label), label);
-        eq(button(label).getAttribute("aria-pressed"), "true");
-      }
       button("Red").click();
       for (const p of L.PAGE_LIST) {
         button(p.label).click();
-        assert(showing().includes(p.label), `${p.label}: its own group is open`);
+        eq(!button("✨ Another one").hidden, p.group === "new", `${p.label}: only a new kind has another`);
         for (const s of $$(".colour-svg [data-id]")) s.dispatchEvent(new MouseEvent("click", { bubbles: true }));
         assert(/Every shape is coloured/.test($(".art-line").textContent), p.label);
       }
@@ -190,7 +203,7 @@
       button("Blue").click();
       noNull();
     });
-    test("🧹 Start again keeps the same monster; its own button makes another", async () => {
+    test("🧹 Start again keeps the same monster; Another one makes another", async () => {
       const look = () => JSON.stringify(P.page().shapes);
       button("👾 Silly monster").click();
       const mine = look();
@@ -200,7 +213,7 @@
       assert(P.fills().every((f) => f === "#ffffff") && button("↩️ Undo").disabled, "all white, nothing to undo");
       const seen = new Set();
       for (let k = 0; k < 12; k++) {
-        button("👾 Silly monster").click();
+        button("✨ Another one").click();
         seen.add(look());
       }
       assert(seen.size > 3, `${seen.size} different monsters in 12 taps`);

@@ -1,4 +1,4 @@
-// Colouring pages: pick a colour (or 🌈, which changes on every tap) and a paint (plain, dots, stripes or
+// Colouring pages: first a gallery of the real drawings, so nobody has to read to choose; then pick a colour (or 🌈, which changes on every tap) and a paint (plain, dots, stripes or
 // stars), then tap a shape to fill it. A new mandala every time, or a scene. When every shape is coloured the
 // picture comes alive; 🎬 plays it again. Shapes are buttons too (Tab, then Enter or Space). ↩️ Undo goes back
 // one tap. 💾 Save picture saves an SVG on this device; 🖨️ Print opens the browser's own print box.
@@ -33,9 +33,8 @@
   let paint = "plain";
   let rainbowAt = 0;
   let undo = []; // [shape id, the fill it had before], newest last
-  let name = "mandala";
-  let group = "new"; // which kind of picture the buttons show
-  let page = null;
+  let name = null;
+  let page = null; // nothing until a picture is chosen
   let fills = [];
   let picture = null;
 
@@ -65,20 +64,42 @@
     });
     return [k, b];
   });
-  const pages = A.PAGE_LIST.map((p) => {
-    const b = el("button", { type: "button", className: "btn ghost small", textContent: p.label });
-    b.addEventListener("click", () => showPage(p.id));
-    return [p.id, b, p.group];
-  });
-  const groups = Object.entries(A.GROUPS).map(([g, label]) => {
-    const b = el("button", { type: "button", className: "btn ghost small", textContent: label });
-    b.addEventListener("click", () => {
-      group = g;
-      sync();
+  // The gallery: a small copy of every picture. A new one (mandala, monster…) is coloured just as its small copy looks.
+  const isNew = (id) => A.PAGE_LIST.find((p) => p.id === id).group === "new";
+  const thumbs = A.PAGE_LIST.map((p) => {
+    const thumb = { id: p.id, page: null, frame: el("span", { className: "thumb-frame", "aria-hidden": "true" }) };
+    thumb.button = el("button", { type: "button", className: "thumb" }, thumb.frame, el("span", { className: "thumb-name", textContent: p.label }));
+    thumb.button.addEventListener("click", () => {
+      showPage(p.id, thumb.page);
+      renew(thumb);
     });
-    return [g, b];
+    renew(thumb);
+    return thumb;
   });
-  const pageRow = el("div", { className: "row-buttons pages", role: "group", "aria-label": "Pictures" }, ...pages.map((x) => x[1]));
+  function renew(thumb) {
+    if (thumb.page && !isNew(thumb.id)) return; // the others never change
+    thumb.page = A.page(thumb.id, Math.random);
+    const [w, h] = thumb.page.viewBox;
+    const small = svg("svg", { viewBox: `0 0 ${w} ${h}` });
+    for (const s of thumb.page.shapes) small.append(shapeNode(s, { fill: WHITE, stroke: "#343a40", "stroke-width": 3, "stroke-linejoin": "round" }));
+    thumb.frame.replaceChildren(small);
+  }
+  const gallery = el("div", { className: "gallery" }, ...Object.entries(A.GROUPS).map(([g, label]) =>
+    el("section", { "aria-label": label }, el("h2", { textContent: label }),
+      el("div", { className: "thumbs" }, ...thumbs.filter((t) => A.PAGE_LIST.find((p) => p.id === t.id).group === g).map((t) => t.button)))));
+  const pictures = el("button", { type: "button", className: "btn small" });
+  pictures.addEventListener("click", () => choose(!stage.classList.contains("choosing")));
+  const another = el("button", { type: "button", className: "btn ghost small", textContent: "✨ Another one", hidden: true });
+  another.addEventListener("click", () => showPage(name));
+
+  // Looking at the gallery, or colouring. Going to look loses nothing: the picture waits until another is chosen.
+  function choose(on) {
+    stage.classList.toggle("choosing", on);
+    pictures.textContent = on ? "🖍️ Back to my picture" : "🖼️ All pictures";
+    pictures.hidden = on && !page;
+    another.hidden = on || !isNew(name);
+    root.scrollTo(0, 0);
+  }
   const surprise = el("button", { type: "button", className: "btn ghost small", textContent: "🎲 Surprise" });
   surprise.addEventListener("click", () => {
     const others = A.PAGES.filter((p) => p !== name);
@@ -104,15 +125,6 @@
     }
     undoBtn.disabled = !undo.length;
     again.hidden = !finished() || calm();
-    for (const [g, b] of groups) {
-      b.className = "btn small" + (g === group ? "" : " ghost");
-      b.setAttribute("aria-pressed", String(g === group));
-    }
-    for (const [p, b, g] of pages) {
-      b.hidden = g !== group;
-      b.className = "btn small" + (p === name ? "" : " ghost");
-      b.setAttribute("aria-pressed", String(p === name));
-    }
   }
 
   function shapeNode(s, common) {
@@ -191,15 +203,13 @@
     holder.replaceChildren(picture);
   }
 
-  function showPage(p) {
+  function showPage(p, ready) {
     name = p;
-    group = A.PAGE_LIST.find((x) => x.id === p).group;
-    page = A.page(p, Math.random);
+    page = ready || A.page(p, Math.random);
     caption.textContent = `${page.name}, coloured by: ______________________`;
     clear();
-    const chosen = pages.find((x) => x[0] === p)[1];
-    pageRow.scrollLeft = chosen.offsetLeft - pageRow.offsetLeft - 40; // on a phone the row is wider than the screen
-    line.textContent = group === "new" ? `${page.name}: a brand-new one, just for you. Tap its button again for another!` : "Tap the shapes to colour them!";
+    choose(false);
+    line.textContent = isNew(p) ? `${page.name}: a brand-new one, just for you!` : "Tap the shapes to colour them!";
   }
 
   // The same picture, all white again (a monster stays the same monster).
@@ -243,8 +253,8 @@
   });
 
   stage.replaceChildren(
-    el("div", { className: "row-buttons kinds", role: "group", "aria-label": "Kinds of picture" }, ...groups.map((x) => x[1]), surprise),
-    pageRow,
+    el("div", { className: "row-buttons picks" }, pictures, surprise, another),
+    gallery,
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow),
     el("div", { className: "row-buttons paints", role: "group", "aria-label": "Paints" }, ...paints.map((x) => x[1])),
     holder,
@@ -252,6 +262,6 @@
     caption,
     line
   );
-  showPage("mandala");
+  choose(true);
   root.ColourPage = { page: () => page, fills: () => fills.slice(), showPage }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

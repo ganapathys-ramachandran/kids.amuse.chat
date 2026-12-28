@@ -15,6 +15,8 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - `js/scenes.js` (user, 2026-12-27: "add more options for art as it is same fish rocket elephant kite peacock"): every picture, one entry each
   (`label`, `group`, `draw(t, any)`), the only file to touch to add one. The `new` group (monster, robot, butterfly) differs every time;
   the others never change (tested). Only the colour page loads it. After changing a drawing, look at it.
+- **Gallery first** (2026-12-28): `site/colour/` opens on small copies of all the pictures (made from the same shapes), so a child who can't read can choose;
+  one tap colours that very one. "🖼️ All pictures" goes back without losing anything. Before, five rows of word buttons pushed the picture off a small phone.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or

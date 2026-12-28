@@ -188,13 +188,19 @@ body { word-spacing: 0.06em; }
 .sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
 /* end of the sections bar */
 
-/* Colouring pages on a phone: small buttons, and the pictures in one row to swipe, so the drawing stays in sight */
-@media (max-width: 40rem) {
-  .kinds { gap: 0.4rem; }
-  .kinds .btn { min-height: 44px; padding: 0.4rem 0.7rem; font-size: 0.9rem; }
-  .pages { flex-wrap: nowrap; overflow-x: auto; padding: 0.3rem 0.2rem; }
-  .pages .btn { flex: none; min-height: 44px; }
-}
+/* Colouring pages: the gallery of small pictures first; it folds away while a picture is being coloured */
+.picks { gap: 0.4rem; }
+.picks .btn { min-height: 44px; }
+.gallery { display: none; }
+.choosing > .gallery { display: block; }
+.choosing > :not(.gallery, .picks) { display: none; }
+.gallery h2 { margin: 1rem 0 0.5rem; font-size: 1.1rem; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: 0.6rem; }
+.thumb { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border: 2px solid var(--rule); border-radius: 14px; background: var(--card); color: var(--fg); font: inherit; cursor: pointer; }
+.thumb:hover, .thumb:focus-visible { border-color: var(--accent); }
+.thumb-frame { display: block; background: #fff; }
+.thumb-frame svg { display: block; width: 100%; aspect-ratio: 1; }
+.thumb-name { flex: 1; padding: 0.35rem 0.3rem; font-size: 0.8rem; font-weight: 700; line-height: 1.25; }
 
 /* On paper: just the picture, as big as fits, and a line for the artist's name */
 .print-only { display: none; }
@@ -218,6 +224,7 @@ body { word-spacing: 0.06em; }
   #art > :not(.colour-page, .pad) { grid-column: 2; min-width: 0; }
   #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
   #art > .pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 125vh - 14rem); margin-top: 0; }
+  #art.choosing:has(> .colour-page) { display: block; }
 }
 
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
