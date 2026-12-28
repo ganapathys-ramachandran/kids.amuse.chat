@@ -12,7 +12,7 @@
     b.addEventListener("click", () => start(n));
     sizes[n] = b;
   }
-  const board = el("div", { className: "sudoku", role: "group", "aria-label": "Sudoku grid" });
+  const board = root.GamesUI.boardKeys(el("div", { className: "sudoku", role: "group", "aria-label": "Sudoku grid" }));
   const pad = el("div", { className: "numpad", role: "group", "aria-label": "Numbers" });
   const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });

@@ -1322,6 +1322,41 @@
 
   /* ---------- Keyboard (every game) ---------- */
 
+  if (["sudoku", "chess", "words", "trail", "quilt", "memory"].includes(GAME)) {
+    test("KEYBOARD: the board is one stop for Tab, and the arrow keys reach every square", async () => {
+      const search = GAME === "words" && $$("button", stage).find((b) => /Word search/.test(b.textContent));
+      if (search) search.click();
+      await sleep(50);
+      const board = $("[data-keys]", stage);
+      const squares = $$("button", board);
+      const open = squares.filter((b) => !b.disabled);
+      const stops = () => squares.filter((b) => b.tabIndex === 0);
+      const press = (key) => document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+      if (!open.length) return; // memory: every pair found
+      eq(stops().length, 1, "one stop for Tab");
+      assert(squares.every((b) => /\d/.test(b.getAttribute("aria-label"))), "every square says where it is");
+      open[0].focus();
+      const seen = new Set([document.activeElement]);
+      for (let i = 1; i < open.length; i++) {
+        press("ArrowRight");
+        seen.add(document.activeElement);
+      }
+      eq(seen.size, open.length, "→ goes through them all");
+      eq(stops().length, 1, "still one stop");
+      assert(stops()[0] === document.activeElement, "Tab comes back to where you were");
+      press("ArrowRight");
+      assert(document.activeElement === open[open.length - 1], "and stops at the last");
+      const left = (b) => Math.round(b.getBoundingClientRect().left);
+      const from = document.activeElement;
+      press("ArrowUp");
+      const up = document.activeElement;
+      assert(up === from || (left(up) === left(from) && up.offsetTop < from.offsetTop), "↑ is straight up");
+      press("ArrowDown");
+      assert(document.activeElement === from, "↓ comes back");
+      from.blur();
+    });
+  }
+
   // b.click() is what a key press on a button does: a click with no `detail`.
   test("KEYBOARD: pressing buttons never throws you back to the top of the page", async () => {
     const usable = () => $$("button", stage).filter((b) => !b.disabled && b.getClientRects().length && !b.closest(".play-cover"));

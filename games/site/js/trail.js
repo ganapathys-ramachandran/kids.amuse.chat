@@ -13,7 +13,7 @@
     b.addEventListener("click", () => start(n));
     sizes[n] = b;
   }
-  const board = el("div", { className: "trail", role: "group", "aria-label": "Snail trail grid" });
+  const board = root.GamesUI.boardKeys(el("div", { className: "trail", role: "group", "aria-label": "Snail trail grid" }));
   const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
   const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Back" });

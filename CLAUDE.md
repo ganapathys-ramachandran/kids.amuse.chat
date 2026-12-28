@@ -65,8 +65,10 @@ together); private, free, no ads.
   the top. Keep each corner's description to about ten words. Twelve moments since the same day, so no row is left half empty (keep it a multiple of four).
 - **Keyboard and screen readers** (2026-12-28): a pressed button that goes away or is switched off must hand its focus on, or the next Tab starts at the top of the
   page. A click by key has no `detail`; only then is the focus moved (chats: the first new reply; games: `keepPlace` in `games-ui.js`; stories: Back or Next).
-  Only the line of words is `aria-live`, never the section round a game or picture (all tested). Not done: letter grids, sudoku and chess take
-  one Tab a square (arrow keys would be better), and drawing and tracing need a finger or mouse.
+  Only the line of words is `aria-live`, never the section round a game or picture (all tested). A board of squares is one stop
+  for Tab, with arrow keys inside (`boardKeys` in `games-ui.js`: use it for any new board). Drawing and tracing need a finger or mouse.
+- **Weight** (measured 2026-12-28, compressed): a story page is at most 130 KB, nearly all its picture; Magic pencil 97 KB, a lesson 66 KB, the bookshelf 32 KB
+  (its 158 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").

@@ -139,6 +139,43 @@
   const stage = root.document && root.document.getElementById("game");
   if (stage) keepPlace(stage);
 
+  // Arrow keys on a board of squares: the whole board is one stop for Tab, and the arrows, Home and End move inside it. Squares
+  // that are switched off are stepped over. If there is nothing more that way, ← and → go on along the next row, so every square
+  // can be reached. Works out the rows from where the squares are, and starts afresh when a new board is drawn.
+  function boardKeys(board) {
+    const squares = () => [...board.querySelectorAll("button")];
+    const usable = (b) => b && !b.disabled;
+    function oneStop(at) {
+      const all = squares();
+      const stop = usable(at) ? at : all.find((b) => b.tabIndex === 0 && usable(b)) || all.find(usable);
+      for (const b of all) b.tabIndex = b === stop ? 0 : -1;
+    }
+    board.addEventListener("focusin", (e) => oneStop(e.target));
+    board.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const all = squares();
+      const at = all.indexOf(e.target);
+      const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2, Home: 0, End: 0 }[e.key];
+      if (at < 0 || by === undefined) return;
+      e.preventDefault();
+      const wide = all.filter((b) => b.offsetTop === all[0].offsetTop).length;
+      const row = Math.floor(at / wide) * wide;
+      let to;
+      if (e.key === "Home") to = all.slice(row, row + wide).find(usable);
+      else if (e.key === "End") to = all.slice(row, row + wide).reverse().find(usable);
+      else {
+        const step = by % 2 ? by : (by / 2) * wide;
+        for (let i = at + step; i >= 0 && i < all.length && !to; i += step) if (usable(all[i])) to = all[i];
+      }
+      if (to) to.focus();
+    });
+    new MutationObserver(() => oneStop(board.contains(document.activeElement) ? document.activeElement : null))
+      .observe(board, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
+    board.setAttribute("data-keys", "arrows");
+    oneStop();
+    return board;
+  }
+
   // Puzzle of the day: the same puzzle for everyone on the same day (from the date on this device; no
   // accounts, nothing sent). Each game and size gets its own puzzle; a new one comes at midnight.
   const today = () => {
@@ -148,5 +185,5 @@
   const dailyRand = (game, size) => root.GamesLogic.seeded(today() * 97 + [...String(game)].reduce((n, ch) => n * 31 + ch.charCodeAt(0), size) % 1000003);
   const DAILY_NOTE = "📅 Today's puzzle! Everyone gets this same one, so compare with friends. A new one comes tomorrow.";
 
-  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, playBox, today, dailyRand, DAILY_NOTE };
+  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, playBox, boardKeys, today, dailyRand, DAILY_NOTE };
 })(typeof window !== "undefined" ? window : undefined);

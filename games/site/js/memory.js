@@ -5,7 +5,7 @@
   const { el, rand, sleep, starsText, say } = root.GamesUI;
 
   const stage = document.getElementById("game");
-  const board = el("div", { className: "memory", role: "group", "aria-label": "Memory cards" });
+  const board = root.GamesUI.boardKeys(el("div", { className: "memory", role: "group", "aria-label": "Memory cards" }));
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const again = el("button", { type: "button", className: "btn", textContent: "Play again 🔄", hidden: true });
   let state;

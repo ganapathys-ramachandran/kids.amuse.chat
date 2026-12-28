@@ -17,7 +17,7 @@
     modeButtons[k] = b;
   }
   const options = el("div", { className: "row-buttons chess-options" });
-  const board = el("div", { className: "chess", role: "grid", "aria-label": "Chess board" });
+  const board = root.GamesUI.boardKeys(el("div", { className: "chess", role: "group", "aria-label": "Chess board" }));
   const squares = Array.from({ length: 64 }, (_, i) => {
     const b = el("button", { type: "button", className: `cb ${(Math.floor(i / 8) + (i % 8)) % 2 ? "dark" : "light"}`, "data-i": String(i) });
     b.addEventListener("click", () => tap(i));

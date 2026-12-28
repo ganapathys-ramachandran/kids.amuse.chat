@@ -58,6 +58,8 @@ a { color: var(--accent); }
 .noscript { padding: 1rem; background: var(--card); border: 2px solid var(--rule); border-radius: 12px; }
 
 /* Header */
+[data-keys] > button { scroll-margin: 5rem 0 1rem; } /* the arrow keys never bring a square behind the header */
+[data-keys] > button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; box-shadow: inset 0 0 0 3px #1c1917; } /* dark and white, inside the square: seen on any colour, never under a neighbour */
 .site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
 .brand { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--fg); text-decoration: none; }
@@ -476,6 +478,8 @@ a.corner:hover { border-color: var(--accent); }
 .cb.last { background-image: linear-gradient(rgba(255, 212, 59, 0.45), rgba(255, 212, 59, 0.45)); }
 .cb.dot::after { content: ""; width: 30%; height: 30%; border-radius: 50%; background: rgba(0, 0, 0, 0.28); position: absolute; }
 .cb.hit { box-shadow: inset 0 0 0 4px rgba(224, 49, 49, 0.75); }
+.chess > .cb.sel:focus-visible { box-shadow: inset 0 0 0 3px #1c1917, inset 0 0 0 9px var(--accent); }
+.chess > .cb.hit:focus-visible { box-shadow: inset 0 0 0 3px #1c1917, inset 0 0 0 9px rgb(224, 49, 49); }
 .cb.check { background: radial-gradient(circle, #ff6b6b 0 45%, transparent 70%), #b58863; }
 .cb.star { font-size: clamp(1.1rem, 6vw, 1.7rem); }
 .cb.hint { animation: glow 0.8s ease-in-out infinite alternate; }

@@ -35,7 +35,7 @@
       return b;
     });
     const next = el("button", { type: "button", className: "btn", textContent: "New grid 🔄" });
-    const grid = el("div", { className: "word-grid" + (SIZE === 6 ? " six" : ""), role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` });
+    const grid = root.GamesUI.boardKeys(el("div", { className: "word-grid" + (SIZE === 6 ? " six" : ""), role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` }));
     const cells = [];
     for (let y = 0; y < SIZE; y++) {
       for (let x = 0; x < SIZE; x++) {
@@ -62,7 +62,10 @@
       first = null;
       if (word && !found.has(word)) {
         found.add(word);
-        for (const c of ws.placed.find((p) => p.word === word).cells) cell(c).classList.add("found");
+        for (const c of ws.placed.find((p) => p.word === word).cells) {
+          cell(c).classList.add("found");
+          cell(c).setAttribute("aria-label", `Row ${c[1] + 1}, column ${c[0] + 1}: ${ws.grid[c[1]][c[0]]}, found`);
+        }
         drawList();
         if (found.size === ws.placed.length) {
           hint.disabled = true;
