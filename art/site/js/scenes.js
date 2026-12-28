@@ -529,6 +529,26 @@
       t.path("M 10 220 L 82 220 L 74 282 L 18 282 Z"), t.path("M 12 238 L 80 238 L 78 252 L 14 252 Z"), t.ellipse(46, 220, 38, 11), t.ellipse(46, 220, 28, 6), // the dyer's tub
       ...t.move("rise", null, t.circle(34, 196, 6), t.circle(56, 184, 8)), t.ellipse(110, 282, 13, 6), t.ellipse(146, 286, 10, 5),
     ] },
+    talkingcave: { label: "🦁 Talking cave", group: "stories", story: "panchatantra/cave-that-talked", draw: (t) => {
+      const print = (x, y) => t.path(`M ${x - 11} ${y + 3} Q ${x} ${y - 9} ${x + 11} ${y + 3} Q ${x + 9} ${y + 12} ${x} ${y + 9} Q ${x - 9} ${y + 12} ${x - 11} ${y + 3} Z` // one shape, toes and all
+        + [[-13, -6], [0, -12], [13, -6]].map(([a, b]) => ` M ${x + a - 6} ${y + b} Q ${x + a} ${y + b - 13} ${x + a + 6} ${y + b} Q ${x + a} ${y + b + 8} ${x + a - 6} ${y + b} Z`).join(""));
+      return [
+        t.sky(), ...t.move("twinkle", null, t.circle(28, 32, 20)), ...t.move("drift", null, t.ellipse(112, 34, 30, 12)), t.ground(200),
+        t.path("M 116 222 Q 104 166 134 128 Q 136 84 178 72 Q 206 36 250 50 Q 300 52 300 100 L 300 222 Z"), t.path("M 150 222 Q 146 100 218 96 Q 290 100 288 222 Z"), // the rock and the way in
+        ...t.move("bob", null,
+          t.path("M 184 222 Q 182 190 220 186 Q 258 190 256 222 Z"), t.ellipse(200, 220, 16, 10), t.ellipse(240, 220, 16, 10), // chest and paws
+          t.path("M 220 108 Q 236 100 244 114 Q 262 114 262 132 Q 276 144 266 158 Q 270 176 254 182 Q 246 198 230 192 Q 220 202 210 192 Q 194 198 186 182 Q 170 176 174 158 Q 164 144 178 132 Q 178 114 196 114 Q 204 100 220 108 Z"), // mane
+          t.circle(194, 130, 10), t.circle(246, 130, 10), t.ellipse(220, 154, 32, 30), t.circle(207, 146, 8), t.circle(233, 146, 8), t.circle(203, 147, 3.5), t.circle(229, 147, 3.5),
+          t.ellipse(220, 168, 17, 12), t.path("M 211 158 L 229 158 L 220 168 Z")),
+        ...t.move("twinkle", null, print(144, 282), print(176, 266), print(208, 250)), // going in, not coming out
+        ...t.move("wag", [48, 262], t.path("M 46 274 Q 2 274 5 226 Q 7 204 20 192 Q 36 210 35 230 Q 38 246 54 248 Z"), t.path("M 20 192 Q 7 204 5 226 Q 13 219 19 226 Q 27 219 35 227 Q 34 208 20 192 Z")), // tail, dipped in curd
+        t.path("M 60 164 Q 34 206 38 278 L 106 278 Q 112 214 100 168 Z"), t.path("M 86 172 Q 72 212 88 250 L 107 250 Q 111 210 100 170 Z"), // body and chest
+        t.path("M 90 216 L 107 216 L 110 272 L 93 272 Z"), t.ellipse(106, 277, 17, 9), t.ellipse(58, 254, 22, 24), t.ellipse(68, 281, 23, 9),
+        t.path("M 53 134 Q 32 92 46 58 Q 76 74 88 114 Z"), t.path("M 76 116 Q 76 76 98 52 Q 118 84 110 130 Z"), t.path("M 60 122 Q 46 94 52 74 Q 70 88 78 114 Z"), t.path("M 85 114 Q 86 86 98 70 Q 109 92 103 120 Z"), // ears
+        t.path("M 50 138 Q 54 108 84 108 Q 106 110 114 132 L 138 144 Q 144 153 134 160 Q 106 172 80 170 Q 52 166 50 138 Z"), t.path("M 138 144 Q 144 153 134 160 Q 106 172 80 170 Q 90 150 114 147 Z"),
+        ...t.move("bob", null, t.circle(94, 132, 9), t.circle(97, 132, 4)), t.circle(138, 147, 7),
+      ];
+    } },
     donkeysong: { label: "🎶 Singing donkey", group: "stories", story: "panchatantra/singing-donkey", draw: (t) => [
       t.sky(), ...t.move("twinkle", null, t.circle(248, 54, 32), t.circle(238, 46, 7), t.circle(258, 64, 8), t.star(196, 26, 11), t.star(286, 116, 10)), t.ground(232),
       ...t.move("wag", [246, 160], t.path("M 240 146 Q 272 156 268 200 L 260 200 Q 260 170 238 162 Z"), t.ellipse(264, 208, 10, 16)), // tail

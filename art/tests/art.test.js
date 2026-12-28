@@ -58,7 +58,8 @@ test("every colouring page has numbered, drawable shapes inside the picture", ()
       page.shapes.forEach((s, i) => {
         assert.equal(s.id, i);
         assert.ok(["path", "circle", "rect", "ellipse"].includes(s.kind), s.kind);
-        if (s.kind === "path") assert.match(s.d, /^M [\d.\s LQAZ-]+$/, `${name} path ${i}`);
+        // One shape may have several outlines (a paw print): one tap colours them all.
+        if (s.kind === "path") assert.match(s.d, /^M [\d.\s MLQAZ-]+$/, `${name} path ${i}`);
         if (s.kind === "path") for (const v of s.d.match(/-?[\d.]+/g)) assert.ok(+v >= -5 && +v <= 330, `${name} path ${i} leaves the page: ${v}`);
         if (s.kind === "circle") assert.ok(s.r > 0 && s.cx - s.r >= -1 && s.cx + s.r <= 301, `${name} circle ${i}`);
       });

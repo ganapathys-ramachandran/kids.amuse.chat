@@ -7,6 +7,7 @@ ask: When did something feel a bit odd to you? Who could you tell?
 riddle: They went into the cave, but they never came out. What did the jackal see on the ground?
 hint: A lion leaves them behind with every step.
 answer: footprints
+colour: talkingcave
 ---
 
 ## 🦊🥣
