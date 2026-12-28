@@ -23,7 +23,7 @@ Hey! That's our grass! Is there anybody who eats only *light*? 🦗
 
 ## c12a
 
-@vada: Yes, there is. You're standing on it!
+@vada: Yes, there is. It's what the grasshopper is chewing!
 
 @vada: Grass makes its own food, from sunlight, water and air. So we call it a **producer**. All green plants do it! ☀️🌿
 
@@ -70,7 +70,7 @@ So *everything* in the garden is somebody's friend. Even the munching.
 
 🏠 **Do it together:** pick one thing on your plate and follow it back. Rice? A plant, and then the Sun! Cheese? Milk, a cow, grass… and the Sun!
 
-Can you find any food that *doesn't* go back to the Sun? (Look closely at the salt.)
+Can you find anything that never came from a plant or an animal? (Look closely at the salt.)
 
 → [Play the game ▶](#c12game)
 → [Chapter 12 start](#science12)

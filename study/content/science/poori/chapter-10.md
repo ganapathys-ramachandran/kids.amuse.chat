@@ -49,7 +49,7 @@ I want to be dough again, just for one day! How do I go back?
 
 I know a hard one! Salt in water is *gone*. So that's irreversible!
 
-@vada: Taste the water, detective. It's salty! The salt is still there, in bits too small to see. Let the water dry up, and the salt stays behind. **Reversible**! 🧂
+@vada: Taste the water, scientist. It's salty! The salt is still there, in bits too small to see. Let the water dry up, and the salt stays behind. **Reversible**! 🧂
 
 @pongal: Kitchen salt is fine. But never taste anything unless a grown-up says it's food.
 

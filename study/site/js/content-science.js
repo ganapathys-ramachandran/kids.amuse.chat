@@ -3900,7 +3900,7 @@
     "I know a hard one! Salt in water is *gone*. So that's irreversible!",
     {
      "who": "vada",
-     "text": "Taste the water, detective. It's salty! The salt is still there, in bits too small to see. Let the water dry up, and the salt stays behind. **Reversible**! 🧂"
+     "text": "Taste the water, scientist. It's salty! The salt is still there, in bits too small to see. Let the water dry up, and the salt stays behind. **Reversible**! 🧂"
     },
     {
      "who": "pongal",
@@ -4117,7 +4117,7 @@
     "Who turned off the light? I can't see my own puff! 🌑",
     {
      "who": "dosa",
-     "text": "I have a torch. But it doesn't work either. Somebody took it apart. 🔦"
+     "text": "It's a power cut! I have a torch, but it doesn't work either. Somebody took it apart. 🔦"
     }
    ],
    "replies": [
@@ -4443,7 +4443,7 @@
    "say": [
     {
      "who": "vada",
-     "text": "Yes, there is. You're standing on it!"
+     "text": "Yes, there is. It's what the grasshopper is chewing!"
     },
     {
      "who": "vada",
@@ -4544,7 +4544,7 @@
   "c12home": {
    "say": [
     "🏠 **Do it together:** pick one thing on your plate and follow it back. Rice? A plant, and then the Sun! Cheese? Milk, a cow, grass… and the Sun!",
-    "Can you find any food that *doesn't* go back to the Sun? (Look closely at the salt.)"
+    "Can you find anything that never came from a plant or an animal? (Look closely at the salt.)"
    ],
    "replies": [
     {
@@ -5274,7 +5274,7 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ One kind only.",
-    "*\"I'm made of atoms,\" Poori told everybody. \"Prove it!\" said Dosai. \"And prove that my paper plane isn't the best!\" Hmm. How do you prove a thing? To be continued…*"
+    "*\"I'm made of atoms,\" Poori told everybody. \"Prove it!\" said Dosai. \"And prove that round is better than flat!\" Hmm. How do you prove a thing? To be continued…*"
    ],
    "replies": [
     {
@@ -5291,7 +5291,7 @@
    "who": "pongal",
    "say": [
     "Not quite! One kind of atom only: that's called an element.",
-    "*\"I'm made of atoms,\" Poori told everybody. \"Prove it!\" said Dosai. \"And prove that my paper plane isn't the best!\" Hmm. How do you prove a thing? To be continued…*"
+    "*\"I'm made of atoms,\" Poori told everybody. \"Prove it!\" said Dosai. \"And prove that round is better than flat!\" Hmm. How do you prove a thing? To be continued…*"
    ],
    "replies": [
     {

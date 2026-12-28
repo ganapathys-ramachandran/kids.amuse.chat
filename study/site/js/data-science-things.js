@@ -67,6 +67,27 @@
   "why": "Wind is air on the move."
  },
  {
+  "set": "state",
+  "emoji": "🪵",
+  "name": "A log",
+  "group": "Solid",
+  "why": "A log keeps its shape, however you roll it."
+ },
+ {
+  "set": "state",
+  "emoji": "🫗",
+  "name": "Cooking oil",
+  "group": "Liquid",
+  "why": "Oil pours. It's just thicker than water."
+ },
+ {
+  "set": "state",
+  "emoji": "😮‍💨",
+  "name": "The breath you blow out",
+  "group": "Gas",
+  "why": "You can feel it on your hand, but it has no shape of its own."
+ },
+ {
   "set": "sink",
   "emoji": "🪨",
   "name": "A stone",
@@ -121,6 +142,27 @@
   "name": "A ball full of air",
   "group": "Float",
   "why": "Air is very light for its size."
+ },
+ {
+  "set": "sink",
+  "emoji": "🥄",
+  "name": "A steel spoon",
+  "group": "Sink",
+  "why": "Steel is heavy for its size."
+ },
+ {
+  "set": "sink",
+  "emoji": "🍊",
+  "name": "An orange with its peel on",
+  "group": "Float",
+  "why": "The thick peel is full of tiny air pockets, like a life jacket."
+ },
+ {
+  "set": "sink",
+  "emoji": "🍉",
+  "name": "A whole watermelon",
+  "group": "Float",
+  "why": "It's big and heavy, but a little lighter than the same amount of water."
  },
  {
   "set": "magnet",
@@ -186,6 +228,20 @@
   "why": "Cotton isn't iron. Your feet are safe!"
  },
  {
+  "set": "magnet",
+  "emoji": "🔨",
+  "name": "A steel hammer",
+  "group": "Sticks",
+  "why": "The head is steel, and steel is mostly iron."
+ },
+ {
+  "set": "magnet",
+  "emoji": "🥈",
+  "name": "A silver bangle",
+  "group": "Doesn't stick",
+  "why": "Silver is a metal, but magnets don't pull it."
+ },
+ {
   "set": "light",
   "emoji": "🪟",
   "name": "A clean window",
@@ -249,6 +305,20 @@
   "why": "A coconut is opaque."
  },
  {
+  "set": "light",
+  "emoji": "🌫️",
+  "name": "Thick fog",
+  "group": "Some of it",
+  "why": "Light gets in, but you can't see clearly. It's translucent."
+ },
+ {
+  "set": "light",
+  "emoji": "🚪",
+  "name": "A wooden door",
+  "group": "None of it",
+  "why": "Wood is opaque."
+ },
+ {
   "set": "sound",
   "emoji": "🦟",
   "name": "A mosquito",
@@ -305,6 +375,20 @@
   "why": "So low that people can't hear all of it!"
  },
  {
+  "set": "sound",
+  "emoji": "😗",
+  "name": "A whistle",
+  "group": "High",
+  "why": "Tweet! The air shakes very fast."
+ },
+ {
+  "set": "sound",
+  "emoji": "🚌",
+  "name": "A big bus engine",
+  "group": "Low",
+  "why": "A deep, slow rumble you can feel in your seat."
+ },
+ {
   "set": "body",
   "emoji": "🩸",
   "name": "Pumps blood all around you",
@@ -359,6 +443,20 @@
   "name": "Make a hard hat for your brain",
   "group": "Bones",
   "why": "Your skull is made of bone."
+ },
+ {
+  "set": "body",
+  "emoji": "💪",
+  "name": "Pull on your bones to move you",
+  "group": "Muscles",
+  "why": "They pull, and your arms and legs move."
+ },
+ {
+  "set": "body",
+  "emoji": "😀",
+  "name": "Pull your face into a smile",
+  "group": "Muscles",
+  "why": "Even a smile needs muscles!"
  },
  {
   "set": "change",
@@ -424,6 +522,20 @@
   "why": "Ash can't turn back into wood."
  },
  {
+  "set": "change",
+  "emoji": "🕯️",
+  "name": "Melted candle wax",
+  "group": "Can go back",
+  "why": "Let it cool, and it's solid wax again."
+ },
+ {
+  "set": "change",
+  "emoji": "🍿",
+  "name": "Popcorn",
+  "group": "Can't go back",
+  "why": "Once it's popped, it's popped!"
+ },
+ {
   "set": "wire",
   "emoji": "🥄",
   "name": "A steel spoon",
@@ -487,6 +599,20 @@
   "why": "Dry cloth is an insulator."
  },
  {
+  "set": "wire",
+  "emoji": "🍴",
+  "name": "A steel fork",
+  "group": "Lights up",
+  "why": "Steel is a metal, so it's a conductor."
+ },
+ {
+  "set": "wire",
+  "emoji": "📄",
+  "name": "Dry paper",
+  "group": "Stays dark",
+  "why": "Dry paper is an insulator."
+ },
+ {
   "set": "bend",
   "emoji": "🪞",
   "name": "A mirror",
@@ -543,6 +669,20 @@
   "why": "Moving air bends its light, this way and that."
  },
  {
+  "set": "bend",
+  "emoji": "🌕",
+  "name": "Moonlight",
+  "group": "Bounces off",
+  "why": "The Moon's rock bounces sunlight down to us."
+ },
+ {
+  "set": "bend",
+  "emoji": "👁️",
+  "name": "Light going into your eye",
+  "group": "Bends",
+  "why": "A tiny lens in your eye bends it, to make a sharp picture."
+ },
+ {
   "set": "atoms",
   "emoji": "🥇",
   "name": "Pure gold",
@@ -597,6 +737,20 @@
   "name": "Rust",
   "group": "More than one",
   "why": "Iron with oxygen and a bit of water."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🥈",
+  "name": "Pure silver",
+  "group": "One kind",
+  "why": "Only silver atoms. It's an element."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🌬️",
+  "name": "The air",
+  "group": "More than one",
+  "why": "Mostly nitrogen and oxygen, all mixed up."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

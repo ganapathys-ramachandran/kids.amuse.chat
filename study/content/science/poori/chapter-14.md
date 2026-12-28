@@ -127,7 +127,7 @@ Gold is made of one kind of atom. So it's…
 
 Correct! ✅ One kind only.
 
-*"I'm made of atoms," Poori told everybody. "Prove it!" said Dosai. "And prove that my paper plane isn't the best!" Hmm. How do you prove a thing? To be continued…*
+*"I'm made of atoms," Poori told everybody. "Prove it!" said Dosai. "And prove that round is better than flat!" Hmm. How do you prove a thing? To be continued…*
 
 → [Chapter 15 ▶](#science15)
 → [Show me the menu](#menu)
@@ -136,7 +136,7 @@ Correct! ✅ One kind only.
 
 Not quite! One kind of atom only: that's called an element.
 
-*"I'm made of atoms," Poori told everybody. "Prove it!" said Dosai. "And prove that my paper plane isn't the best!" Hmm. How do you prove a thing? To be continued…*
+*"I'm made of atoms," Poori told everybody. "Prove it!" said Dosai. "And prove that round is better than flat!" Hmm. How do you prove a thing? To be continued…*
 
 → [Chapter 15 ▶](#science15)
 → [Show me the menu](#menu)

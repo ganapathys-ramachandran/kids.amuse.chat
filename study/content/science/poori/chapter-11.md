@@ -15,7 +15,7 @@ words: circuit | conductor | insulator
 
 Who turned off the light? I can't see my own puff! 🌑
 
-@dosa: I have a torch. But it doesn't work either. Somebody took it apart. 🔦
+@dosa: It's a power cut! I have a torch, but it doesn't work either. Somebody took it apart. 🔦
 
 → [Let's find out ▶](#c11a)
 → [Chapter 11 quiz](#c11q1)
