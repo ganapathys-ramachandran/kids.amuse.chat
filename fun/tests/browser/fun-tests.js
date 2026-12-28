@@ -84,7 +84,8 @@
     const row = () => rows.find((r) => $$(".bubble").some((b) => b === $$(".bubble").pop() && b.textContent === r.question));
     test("Vadai says hello, and offers every topic", async () => {
       await ready();
-      assert(labels().length === 7, String(labels()));
+      const topics = [...new Set(rows.map((r) => r.topic))];
+      assert(labels().slice(1).join() === topics.join(), String(labels()));
     });
     test("a wrong guess is never scolded: it goes away and you guess again", async () => {
       await tap("Space");

@@ -45,3 +45,18 @@ No answer is wrong, and nothing here is mean, scary or about money.
 | taco | Have a talking tree | Have a talking spoon | It would know everything about birds. | *Open wide! Here I come!* | What would it complain about? |
 | bao | Paint the sky a new colour | Paint the sea a new colour | The birds will need a day to get used to it. | The fish have asked for stripes. | Which colour? |
 | pizza | Have a party on a boat | Have a party on a train | Hold on to the balloons! | Next stop: cake! | Who would you invite? |
+| idly | Have a nose that lights up | Have ears that flap | You'd never need a torch! | Very handy on a hot day. | What would your family say? |
+| poori | Sleep in a giant shoe | Sleep in a giant teacup | Let's hope it's a clean one. | Careful, somebody might add milk. | Who would sleep in the other one? |
+| dosa | Have a kangaroo as a taxi | Have a whale as a boat | Seat belts on. And hold your lunch! | Mind the fountain! | Where should it take you? |
+| vada | Solve a mystery | Be the mystery | I'll lend you my magnifying glass. | *Who ate the last vadai?* Nobody will ever know. | Is there a mystery in your house? |
+| churro | Have shoes that sing | Have a hat that tells jokes | Every step is a new song! | Your head would shake from laughing. | What's the first song, or the first joke? |
+| bao | Live inside a cloud | Live inside a mountain | It's soft, and a little damp. I know the feeling. | Very quiet neighbours. | What would you see from your window? |
+| pizza | Have only square food | Have only blue food | Square peas! They won't roll away. | Blue rice, blue mango, blue pizza… | What would be the strangest one? |
+| falafel | Be friends with a giant | Be friends with a tiny fairy | You'd always have a good view. | She could borrow your doll's teacups. | What would you two play? |
+| onigiri | Have a door to the beach | Have a door to the snow | Sand in every sock. Worth it! | A snowball before school! | Where in your house would the door be? |
+| injera | Have colour-changing hair | Have a shadow that waves | Then everybody can see your mood! | It's only being friendly. | What would you do with it first? |
+| brezel | Win a race of snails | Win a contest of yawning | It takes all day, but what a finish! | You'd be asleep before you got the prize. | Shall we try the yawning one? |
+| pierog | Have a zoo of socks | Have an orchestra of spoons | The striped one is a tiger. | Ting, tang, clonk! Beautiful. | Can you make one now? |
+| taco | Have rain that tickles | Have wind that whistles | Nobody would want an umbrella! | The trees could dance to it. | Which weather makes you happy? |
+| pongal | Bake a cake as big as a car | Cook soup in a swimming pool | We'll need a very long candle. | Who brought the giant spoon? | Who would you share it with? |
+| dosa | Have a birthday every month | Have a holiday every Monday | You'd be a hundred in no time! | Poor Tuesday. Now it has to be Monday. | What would you do on the first one? |

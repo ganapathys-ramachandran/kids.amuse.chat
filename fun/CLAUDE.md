@@ -35,4 +35,6 @@ Served at https://kids.amuse.chat/fun/.
   five lines softened. Avoid facts that expire (Jupiter's storm is shrinking) and absolutes (a few penguins live on the equator). No fluent
   speaker has read the tongue twisters yet; the 2026-12-28 ones (Italian and Polish are new) were looked up, though
   sources differ on small words; the four English ones are well known and were not.
+  2026-12-28: 18 more trivia (57, with a Music topic) and 15 more would-you-rathers (50). Looked up: bee eyes, otters (paw-holding is rare, so it's the
+  seaweed), Sweden's islands, root bridges, the 1913 film (historians argue about "first"), maple syrup, tummy noises, veena strings.
   2026-12-28: nine more fibs (33). Every line was looked up except the thunder one (plain physics). Napoleon's height was left out: historians disagree.

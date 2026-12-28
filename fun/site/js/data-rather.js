@@ -290,6 +290,126 @@
   "ifa": "Hold on to the balloons!",
   "ifb": "Next stop: cake!",
   "ask": "Who would you invite?"
+ },
+ {
+  "who": "idly",
+  "a": "Have a nose that lights up",
+  "b": "Have ears that flap",
+  "ifa": "You'd never need a torch!",
+  "ifb": "Very handy on a hot day.",
+  "ask": "What would your family say?"
+ },
+ {
+  "who": "poori",
+  "a": "Sleep in a giant shoe",
+  "b": "Sleep in a giant teacup",
+  "ifa": "Let's hope it's a clean one.",
+  "ifb": "Careful, somebody might add milk.",
+  "ask": "Who would sleep in the other one?"
+ },
+ {
+  "who": "dosa",
+  "a": "Have a kangaroo as a taxi",
+  "b": "Have a whale as a boat",
+  "ifa": "Seat belts on. And hold your lunch!",
+  "ifb": "Mind the fountain!",
+  "ask": "Where should it take you?"
+ },
+ {
+  "who": "vada",
+  "a": "Solve a mystery",
+  "b": "Be the mystery",
+  "ifa": "I'll lend you my magnifying glass.",
+  "ifb": "*Who ate the last vadai?* Nobody will ever know.",
+  "ask": "Is there a mystery in your house?"
+ },
+ {
+  "who": "churro",
+  "a": "Have shoes that sing",
+  "b": "Have a hat that tells jokes",
+  "ifa": "Every step is a new song!",
+  "ifb": "Your head would shake from laughing.",
+  "ask": "What's the first song, or the first joke?"
+ },
+ {
+  "who": "bao",
+  "a": "Live inside a cloud",
+  "b": "Live inside a mountain",
+  "ifa": "It's soft, and a little damp. I know the feeling.",
+  "ifb": "Very quiet neighbours.",
+  "ask": "What would you see from your window?"
+ },
+ {
+  "who": "pizza",
+  "a": "Have only square food",
+  "b": "Have only blue food",
+  "ifa": "Square peas! They won't roll away.",
+  "ifb": "Blue rice, blue mango, blue pizza…",
+  "ask": "What would be the strangest one?"
+ },
+ {
+  "who": "falafel",
+  "a": "Be friends with a giant",
+  "b": "Be friends with a tiny fairy",
+  "ifa": "You'd always have a good view.",
+  "ifb": "She could borrow your doll's teacups.",
+  "ask": "What would you two play?"
+ },
+ {
+  "who": "onigiri",
+  "a": "Have a door to the beach",
+  "b": "Have a door to the snow",
+  "ifa": "Sand in every sock. Worth it!",
+  "ifb": "A snowball before school!",
+  "ask": "Where in your house would the door be?"
+ },
+ {
+  "who": "injera",
+  "a": "Have colour-changing hair",
+  "b": "Have a shadow that waves",
+  "ifa": "Then everybody can see your mood!",
+  "ifb": "It's only being friendly.",
+  "ask": "What would you do with it first?"
+ },
+ {
+  "who": "brezel",
+  "a": "Win a race of snails",
+  "b": "Win a contest of yawning",
+  "ifa": "It takes all day, but what a finish!",
+  "ifb": "You'd be asleep before you got the prize.",
+  "ask": "Shall we try the yawning one?"
+ },
+ {
+  "who": "pierog",
+  "a": "Have a zoo of socks",
+  "b": "Have an orchestra of spoons",
+  "ifa": "The striped one is a tiger.",
+  "ifb": "Ting, tang, clonk! Beautiful.",
+  "ask": "Can you make one now?"
+ },
+ {
+  "who": "taco",
+  "a": "Have rain that tickles",
+  "b": "Have wind that whistles",
+  "ifa": "Nobody would want an umbrella!",
+  "ifb": "The trees could dance to it.",
+  "ask": "Which weather makes you happy?"
+ },
+ {
+  "who": "pongal",
+  "a": "Bake a cake as big as a car",
+  "b": "Cook soup in a swimming pool",
+  "ifa": "We'll need a very long candle.",
+  "ifb": "Who brought the giant spoon?",
+  "ask": "Who would you share it with?"
+ },
+ {
+  "who": "dosa",
+  "a": "Have a birthday every month",
+  "b": "Have a holiday every Monday",
+  "ifa": "You'd be a hundred in no time!",
+  "ifb": "Poor Tuesday. Now it has to be Monday.",
+  "ask": "What would you do on the first one?"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

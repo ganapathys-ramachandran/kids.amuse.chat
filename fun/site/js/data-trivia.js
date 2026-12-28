@@ -68,6 +68,22 @@
   "why": "Really! Wombats leave them on rocks as messages. Scientists think cubes don't roll off so easily."
  },
  {
+  "topic": "🐘 Animals",
+  "question": "How many eyes does a honeybee have?",
+  "right": "Five",
+  "wrong1": "Two",
+  "wrong2": "Fifty",
+  "why": "Two big ones at the sides, and three tiny ones on top of its head. Imagine buying it glasses."
+ },
+ {
+  "topic": "🐘 Animals",
+  "question": "What does a sea otter use as a blanket?",
+  "right": "Seaweed",
+  "wrong1": "A big fish",
+  "wrong2": "A beach towel",
+  "why": "It wraps itself up before a nap, so the sea can't carry it away. Good night!"
+ },
+ {
   "topic": "🚀 Space",
   "question": "On which planet is a day longer than a year?",
   "right": "Venus",
@@ -114,6 +130,22 @@
   "wrong1": "A big lamp",
   "wrong2": "Fires on the Moon",
   "why": "The Moon is a giant mirror. A rather dusty one."
+ },
+ {
+  "topic": "🚀 Space",
+  "question": "Which planet rolls round the Sun on its side?",
+  "right": "Uranus",
+  "wrong1": "Mars",
+  "wrong2": "Earth",
+  "why": "Something huge may have bumped into it, long ago. It never got up again."
+ },
+ {
+  "topic": "🚀 Space",
+  "question": "How many moons does Mars have?",
+  "right": "Two",
+  "wrong1": "None",
+  "wrong2": "Twenty",
+  "why": "Phobos and Deimos. They're small and lumpy, a bit like potatoes."
  },
  {
   "topic": "🥭 Food",
@@ -172,6 +204,22 @@
   "why": "Yellow ones were common, too. Orange came later."
  },
  {
+  "topic": "🥭 Food",
+  "question": "Where does maple syrup come from?",
+  "right": "Inside a tree",
+  "wrong1": "Bees",
+  "wrong2": "A sweet river",
+  "why": "It takes about 40 litres of watery tree juice to make one litre. Then come the pancakes."
+ },
+ {
+  "topic": "🥭 Food",
+  "question": "What part of the plant is broccoli?",
+  "right": "Flower buds",
+  "wrong1": "Roots",
+  "wrong2": "Seeds",
+  "why": "If nobody picks it, it opens into little yellow flowers. So you can eat a bunch of flowers!"
+ },
+ {
   "topic": "🌍 The world",
   "question": "Which country has a flag that isn't a rectangle?",
   "right": "Nepal",
@@ -228,6 +276,22 @@
   "why": "Holi is the one with the colours. Dress in old clothes!"
  },
  {
+  "topic": "🌍 The world",
+  "question": "Which country has more than 200,000 islands?",
+  "right": "Sweden",
+  "wrong1": "Nepal",
+  "wrong2": "Egypt",
+  "why": "Most of them are tiny, and nobody lives there. Except the birds."
+ },
+ {
+  "topic": "🌍 The world",
+  "question": "In Meghalaya, in India, some bridges are…",
+  "right": "Alive",
+  "wrong1": "Made of cheese",
+  "wrong2": "Invisible",
+  "why": "People guide the roots of rubber fig trees over a river. It takes many years, and the bridge gets stronger as it grows."
+ },
+ {
   "topic": "🦴 Your body",
   "question": "How many bones does a grown-up have?",
   "right": "About 206",
@@ -276,6 +340,22 @@
   "why": "Children have 20 first. Then the wobbly ones begin."
  },
  {
+  "topic": "🦴 Your body",
+  "question": "What makes your tummy rumble?",
+  "right": "Air and food juice moving",
+  "wrong1": "A small bear",
+  "wrong2": "Your bones",
+  "why": "It gurgles all day. When your tummy is empty, there's nothing to muffle the noise."
+ },
+ {
+  "topic": "🦴 Your body",
+  "question": "Which is the longest bone in your body?",
+  "right": "The thigh bone",
+  "wrong1": "The nose bone",
+  "wrong2": "The thumb bone",
+  "why": "It's about a quarter as long as you are tall. Go on, measure!"
+ },
+ {
   "topic": "🎬 Movies",
   "question": "What is a movie really made of?",
   "right": "Lots of still pictures",
@@ -322,6 +402,70 @@
   "wrong1": "A sleepy film",
   "wrong2": "A shy film",
   "why": "Somebody often played the piano in the cinema while it ran."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "Why do film people clap a stripy board?",
+  "right": "To match sound and picture",
+  "wrong1": "To scare the birds",
+  "wrong2": "To call for lunch",
+  "why": "The *clap!* is easy to see and easy to hear, so the two can be lined up later. It's called a clapperboard."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "In an Indian film of 1913, who played the queen?",
+  "right": "A man",
+  "wrong1": "A parrot",
+  "wrong2": "A robot",
+  "why": "The director couldn't find a woman to act in it. So Anna Salunke, a man, put on the sari. Later he played Rama *and* Sita in one film!"
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "How many strings does a veena have?",
+  "right": "Seven",
+  "wrong1": "One",
+  "wrong2": "Fifty",
+  "why": "Four are for the tune. The other three hum along and help to keep the beat."
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "How many keys does a big piano have?",
+  "right": "88",
+  "wrong1": "Eight",
+  "wrong2": "A thousand",
+  "why": "52 white ones and 36 black ones. And only ten fingers! No wonder they hurry."
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "What wobbles inside a flute to make its sound?",
+  "right": "The air",
+  "wrong1": "A string",
+  "wrong2": "A tiny bee",
+  "why": "You blow across the hole, and the air inside starts to shake. Try it with an empty bottle: *hoooo*."
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "Which animal sings long songs under the sea?",
+  "right": "The humpback whale",
+  "wrong1": "The crab",
+  "wrong2": "The seahorse",
+  "why": "One song can last more than ten minutes. Then he starts again from the beginning."
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "What does a conductor often wave?",
+  "right": "A little stick",
+  "wrong1": "A flag",
+  "wrong2": "A big spoon",
+  "why": "It's called a baton. It's the quietest thing in the orchestra, and everybody follows it."
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "Which one do you play with your bare hands?",
+  "right": "The mridangam",
+  "wrong1": "The triangle",
+  "wrong2": "The xylophone",
+  "why": "It's a drum with two ends: one for the high sounds, one for the low ones."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

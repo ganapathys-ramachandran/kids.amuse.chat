@@ -17,12 +17,16 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🐘 Animals | Which is the fastest animal on land? | The cheetah | The lion | The horse | But only for a short sprint. Then it needs a long rest. |
 | 🐘 Animals | What does a butterfly taste with? | Its feet | Its wings | Its ears | It lands on a leaf and knows at once if it's tasty. |
 | 🐘 Animals | What shape is a wombat's poo? | Cubes | Stars | Spaghetti | Really! Wombats leave them on rocks as messages. Scientists think cubes don't roll off so easily. |
+| 🐘 Animals | How many eyes does a honeybee have? | Five | Two | Fifty | Two big ones at the sides, and three tiny ones on top of its head. Imagine buying it glasses. |
+| 🐘 Animals | What does a sea otter use as a blanket? | Seaweed | A big fish | A beach towel | It wraps itself up before a nap, so the sea can't carry it away. Good night! |
 | 🚀 Space | On which planet is a day longer than a year? | Venus | Mars | Jupiter | Venus spins so slowly that it gets round the Sun first. |
 | 🚀 Space | How long does sunlight take to reach us? | About 8 minutes | One second | A whole year | So we always see the Sun as it was 8 minutes ago! |
 | 🚀 Space | Which is the biggest planet near our Sun? | Jupiter | Earth | Mercury | More than 1,000 Earths would fit inside it. |
 | 🚀 Space | What colour is the sky around a sunset on Mars? | Blue | Green | Purple | It's the other way round there: a dusty sky by day, and blue at sunset. |
 | 🚀 Space | What are Saturn's rings made of? | Ice and rock | Gold | Clouds | Some bits are as small as sand, and some are as big as a house. |
 | 🚀 Space | Where does the Moon's light come from? | The Sun | A big lamp | Fires on the Moon | The Moon is a giant mirror. A rather dusty one. |
+| 🚀 Space | Which planet rolls round the Sun on its side? | Uranus | Mars | Earth | Something huge may have bumped into it, long ago. It never got up again. |
+| 🚀 Space | How many moons does Mars have? | Two | None | Twenty | Phobos and Deimos. They're small and lumpy, a bit like potatoes. |
 | 🥭 Food | Which one is a berry, to a plant scientist? | A banana | A strawberry | A raspberry | And so is a tomato! Strawberries aren't. Nobody told the strawberries. |
 | 🥭 Food | Where do peanuts grow? | Under the ground | In tall trees | In the sea | After the flower fades, a little stalk grows down into the soil. The peanut grows at its tip. |
 | 🥭 Food | What is chocolate made from? | Cocoa beans | Brown sugar cane | Roasted mushrooms | They grow in big pods, straight out of the tree trunk. |
@@ -30,6 +34,8 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🥭 Food | What makes idli batter puff up overnight? | Tiny living things | Balloons | Magic beans | Friendly microbes eat, and make bubbles. That's why I'm so soft, says Idly. |
 | 🥭 Food | Which spice makes food yellow? | Turmeric | Black pepper | Cinnamon | It's a root, like ginger. It turns fingers yellow, too. |
 | 🥭 Food | What colour were many carrots, long ago? | Purple | Blue | Pink | Yellow ones were common, too. Orange came later. |
+| 🥭 Food | Where does maple syrup come from? | Inside a tree | Bees | A sweet river | It takes about 40 litres of watery tree juice to make one litre. Then come the pancakes. |
+| 🥭 Food | What part of the plant is broccoli? | Flower buds | Roots | Seeds | If nobody picks it, it opens into little yellow flowers. So you can eat a bunch of flowers! |
 | 🌍 The world | Which country has a flag that isn't a rectangle? | Nepal | Japan | Kenya | It's two triangles, one on top of the other, like mountains. |
 | 🌍 The world | Do polar bears eat penguins? | No, they never meet | Yes, every day | Only on Sundays | Polar bears live in the far north. Nearly all wild penguins live in the south. |
 | 🌍 The world | Which is the biggest ocean? | The Pacific | The Atlantic | The Indian Ocean | All the land in the world would fit inside it. |
@@ -37,15 +43,27 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🌍 The world | Which continent has no countries? | Antarctica | Africa | Europe | Scientists visit. The penguins stay. |
 | 🌍 The world | Which is the highest mountain above the sea? | Mount Everest | Mount Fuji | Kilimanjaro | And it's still growing, by a few millimetres a year. |
 | 🌍 The world | Which is the festival of lights in India? | Diwali | Holi | Onam | Holi is the one with the colours. Dress in old clothes! |
+| 🌍 The world | Which country has more than 200,000 islands? | Sweden | Nepal | Egypt | Most of them are tiny, and nobody lives there. Except the birds. |
+| 🌍 The world | In Meghalaya, in India, some bridges are… | Alive | Made of cheese | Invisible | People guide the roots of rubber fig trees over a river. It takes many years, and the bridge gets stronger as it grows. |
 | 🦴 Your body | How many bones does a grown-up have? | About 206 | About 26 | About 2,006 | A baby has more, around 300. Some of them join up as you grow. |
 | 🦴 Your body | What's the biggest organ of your body? | Your skin | Your nose | Your tummy | It covers all of you. How thoughtful. |
 | 🦴 Your body | Where is the smallest bone in your body? | In your ear | In your little toe | In your nose | It's only about 3 millimetres long, shorter than a grain of rice, and it helps you hear. |
 | 🦴 Your body | What are your fingernails made of? | The same as your hair | Bone | Plastic | It's called keratin. Horns, hooves and feathers have it, too. |
 | 🦴 Your body | Why can't you tickle yourself? | Your brain expects it | Your arms are short | It's not allowed | Your brain knows what your fingers are up to. No surprise, no tickle! |
 | 🦴 Your body | How many teeth do most grown-ups have? | Up to 32 | Up to 12 | Up to 100 | Children have 20 first. Then the wobbly ones begin. |
+| 🦴 Your body | What makes your tummy rumble? | Air and food juice moving | A small bear | Your bones | It gurgles all day. When your tummy is empty, there's nothing to muffle the noise. |
+| 🦴 Your body | Which is the longest bone in your body? | The thigh bone | The nose bone | The thumb bone | It's about a quarter as long as you are tall. Go on, measure! |
 | 🎬 Movies | What is a movie really made of? | Lots of still pictures | One long picture | Tiny actors | They go by so fast, often 24 every second, that your eyes see them move. |
 | 🎬 Movies | What does the director shout to start a scene? | Action! | Dinner! | Hurry up! | And to stop? *Cut!* Try it at home when somebody dances. |
 | 🎬 Movies | Which was the first long film made all on computers? | Toy Story | Snow White | The Jungle Book | It came out in 1995. The other two were drawn by hand. |
 | 🎬 Movies | Which nutshell can make the sound of a horse in a film? | A coconut's | A peanut's | A walnut's | Knock two empty halves together: clip, clop! Sound makers are called Foley artists. |
 | 🎬 Movies | Who does the dangerous jumps in many films? | A stunt performer | The popcorn seller | The camera | They train for years, with mats and helpers. Never copy a stunt at home! |
 | 🎬 Movies | What is a film with no talking called? | A silent film | A sleepy film | A shy film | Somebody often played the piano in the cinema while it ran. |
+| 🎬 Movies | Why do film people clap a stripy board? | To match sound and picture | To scare the birds | To call for lunch | The *clap!* is easy to see and easy to hear, so the two can be lined up later. It's called a clapperboard. |
+| 🎬 Movies | In an Indian film of 1913, who played the queen? | A man | A parrot | A robot | The director couldn't find a woman to act in it. So Anna Salunke, a man, put on the sari. Later he played Rama *and* Sita in one film! |
+| 🎵 Music | How many strings does a veena have? | Seven | One | Fifty | Four are for the tune. The other three hum along and help to keep the beat. |
+| 🎵 Music | How many keys does a big piano have? | 88 | Eight | A thousand | 52 white ones and 36 black ones. And only ten fingers! No wonder they hurry. |
+| 🎵 Music | What wobbles inside a flute to make its sound? | The air | A string | A tiny bee | You blow across the hole, and the air inside starts to shake. Try it with an empty bottle: *hoooo*. |
+| 🎵 Music | Which animal sings long songs under the sea? | The humpback whale | The crab | The seahorse | One song can last more than ten minutes. Then he starts again from the beginning. |
+| 🎵 Music | What does a conductor often wave? | A little stick | A flag | A big spoon | It's called a baton. It's the quietest thing in the orchestra, and everybody follows it. |
+| 🎵 Music | Which one do you play with your bare hands? | The mridangam | The triangle | The xylophone | It's a drum with two ends: one for the high sounds, one for the low ones. |
