@@ -85,6 +85,8 @@ class GamesSiteTests(unittest.TestCase):
         html = self.pages["index.html"].html
         self.assertEqual(re.findall(r'<h2 id="cat-[a-z]+">([^<]+)</h2>', html),
                          ["🧩 Puzzles", "🔤 Words and letters", "🏁 Arcade", "🎨 Make and explore"])
+        jumps = [a["href"] for a in self.pages["index.html"].all("a") if a.get("href", "").startswith("#cat-")]
+        self.assertEqual(jumps, ["#" + i for i in re.findall(r'<h2 id="(cat-[a-z]+)">', html)], "a jump link to every kind of game, in order")
         self.assertNotRegex(html, r"(?i)\bages?\s*\d", "no ages: levels are Beginner, Intermediate and Advanced")
         for game in set(links):
             self.assertIn("../", [a.get("href") for a in self.pages[f"{game}index.html"].all("a")], f"{game} links back")

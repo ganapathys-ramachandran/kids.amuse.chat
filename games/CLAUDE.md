@@ -75,3 +75,4 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
     (`stories/content/stories` in `shared.txt` -> `data-trace-tales.js`). `#ta-tales`, or `#ta-tales/<story>` for one page; "📖 Read this story" goes back. A button per book; the shelf shows one book at a time. A title that
     holds the answer shows a blank while the riddle is open (`blankOut`).
   - Check new shapes against the real font on a grid before trusting them. A fluent reader's check is still welcome.
+- **Games page** (2026-12-28, seen as a new parent on a phone): small cards, two in a row as in Fun, and jump links to each category (tested). It was 18 full-width cards in one long scroll.

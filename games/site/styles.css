@@ -191,7 +191,15 @@ a.corner:hover { border-color: var(--accent); }
 
 /* Age groups on the Games index */
 .game-group { margin: 0 0 1.4rem; }
-.game-group h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+.game-group h2 { font-size: 1.15rem; margin: 0 0 0.6rem; scroll-margin-top: 8rem; } /* clear of the sticky header */
+/* Small cards, two in a row on a phone, as in Fun; and links down to each kind of game */
+.game-group .corners { grid-template-columns: repeat(auto-fill, minmax(9.8rem, 1fr)); }
+.game-group .corner { padding: 0.8rem 0.9rem; }
+.game-group .corner-icon { font-size: 1.7rem; }
+.game-group .corner-name { font-size: 1.12rem; line-height: 1.2; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.3rem; }
+.jump a { padding: 0.5rem 0.8rem; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+.jump a:hover { background: var(--accent); color: var(--bg); }
 
 /* ABC train */
 .abc-picture { font-size: 3rem; text-align: center; margin: 0.2rem 0; min-height: 1em; }
