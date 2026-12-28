@@ -24,8 +24,8 @@ Now for whole sentences! 🕵️
 Point at things and ask!
 
 - **Was ist das?** (*vas ist das?*) · what is this? ❓
-- **Das ist eine Katze** (*das ist ineh katseh*) · this is a cat 🐱
-- **Ich heiße Meena** (*ikh hiseh meena*) · my name is Meena 🙋
+- **Das ist eine Katze** (*das ist eye neh katseh*) · this is a cat 🐱
+- **Ich heiße Meena** (*ikh high seh meena*) · my name is Meena 🙋
 
 → [More sentences ▶](#c9b)
 → [Chapter 9 start](#german9)
@@ -34,9 +34,11 @@ Point at things and ask!
 
 And three more to use every day:
 
-- **Wie geht es dir?** (*vee geht es deer?*) · how are you? 🙂
+- **Wie geht es dir?** (*vee gayt es deer?*) · how are you? 🙂
 - **Ich möchte Wasser** (*ikh murkhteh vasser*) · I want water 💧
 - **Komm, wir spielen** (*kom, veer shpeelen*) · come, let's play ⚽
+
+**möchte** is the polite way to want something: *I would like*. Add **bitte**, please, and the water comes faster. 💧
 
 → [Did you know? ▶](#c9c)
 → [Chapter 9 start](#german9)

@@ -34,11 +34,11 @@ question in `trace-book.md`. Real, friendly things a child might say.
 | es | Me llamo Meena. | meh yamo meena | 🙋 | my name is Meena |
 | es | Quiero agua. | kyero agwa | 💧 | I want water |
 | es | ¿Cómo estás? | komo estahs? | 🙂 | how are you? |
-| de | Das ist eine Katze. | das ist ineh katseh | 🐱 | this is a cat |
+| de | Das ist eine Katze. | das ist eye neh katseh | 🐱 | this is a cat |
 | de | Das ist mein Haus. | das ist mine house | 🏠 | this is my house |
-| de | Ich heiße Meena. | ikh hiseh meena | 🙋 | my name is Meena |
+| de | Ich heiße Meena. | ikh high seh meena | 🙋 | my name is Meena |
 | de | Ich möchte Wasser. | ikh murkhteh vasser | 💧 | I want water |
-| de | Wie geht es dir? | vee geht es deer? | 🙂 | how are you? |
+| de | Wie geht es dir? | vee gayt es deer? | 🙂 | how are you? |
 | zh | 你好！ | nǐ hǎo | 👋 | hello |
 | zh | 我是小鱼。 | wǒ shì xiǎoyú | 🐟 | I am a little fish |
 | zh | 你是小马。 | nǐ shì xiǎomǎ | 🐴 | you are a little horse |

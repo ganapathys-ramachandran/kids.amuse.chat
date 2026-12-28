@@ -313,13 +313,13 @@ English readers. A fluent reader is welcome to check and add more.
 | es | poem | mano | mano | ✋ | hand |
 | es | poem | sincero | seensero | 💛 | honest |
 | es | poem | poema | poema | 📜 | poem |
-| de | hello | Hallo | halo | 👋 | hello |
+| de | hello | Hallo | hah loh | 👋 | hello |
 | de | hello | danke | dankeh | 💛 | thank you |
 | de | hello | ja | yah | 👍 | yes |
 | de | hello | nein | nine | ✋ | no |
 | de | hello | Mama | mama | 👩 | mother |
 | de | hello | Papa | papa | 👨 | father |
-| de | numbers | eins | ines | 1️⃣ | one |
+| de | numbers | eins | eyns | 1️⃣ | one |
 | de | numbers | zwei | tsvye | 2️⃣ | two |
 | de | numbers | drei | dry | 3️⃣ | three |
 | de | numbers | vier | feer | 4️⃣ | four |
@@ -331,7 +331,7 @@ English readers. A fluent reader is welcome to check and add more.
 | de | numbers | zehn | tsehn | 🔟 | ten |
 | de | animals | Hund | hoont | 🐶 | dog |
 | de | animals | Katze | katseh | 🐱 | cat |
-| de | animals | Elefant | elefant | 🐘 | elephant |
+| de | animals | Elefant | elefahnt | 🐘 | elephant |
 | de | animals | Kuh | koo | 🐄 | cow |
 | de | animals | Pfau | pfow | 🦚 | peacock |
 | de | animals | Fisch | fish | 🐟 | fish |
@@ -348,20 +348,20 @@ English readers. A fluent reader is welcome to check and add more.
 | de | colours | weiß | vice | ⚪ | white |
 | de | colours | schwarz | shvarts | ⚫ | black |
 | de | talk | Was ist das? | vas ist das? | ❓ | what is this? |
-| de | talk | Das ist eine Katze | das ist ineh katseh | 🐱 | this is a cat |
-| de | talk | Ich heiße Meena | ikh hiseh meena | 🙋 | my name is Meena |
-| de | talk | Wie geht es dir? | vee geht es deer? | 🙂 | how are you? |
+| de | talk | Das ist eine Katze | das ist eye neh katseh | 🐱 | this is a cat |
+| de | talk | Ich heiße Meena | ikh high seh meena | 🙋 | my name is Meena |
+| de | talk | Wie geht es dir? | vee gayt es deer? | 🙂 | how are you? |
 | de | talk | Ich möchte Wasser | ikh murkhteh vasser | 💧 | I want water |
 | de | talk | Komm, wir spielen | kom, veer shpeelen | ⚽ | come, let's play |
 | de | actions | Ich lese | ikh lehzeh | 📖 | I read |
-| de | actions | Ich schreibe | ikh shribeh | ✍️ | I write |
+| de | actions | Ich schreibe | ikh shry beh | ✍️ | I write |
 | de | actions | Ich esse | ikh esseh | 🍽️ | I eat |
 | de | actions | Ich trinke | ikh trinkeh | 🥛 | I drink |
 | de | actions | Ich renne | ikh renneh | 🏃 | I run |
 | de | actions | Ich singe | ikh zingeh | 🎤 | I sing |
 | de | questions | wer | vehr | 🧑 | who |
 | de | questions | wo | voh | 📍 | where |
-| de | questions | wann | van | ⏰ | when |
+| de | questions | wann | vahn | ⏰ | when |
 | de | questions | warum | varoom | 🤔 | why |
 | de | questions | wie viele | vee feeleh | 🔢 | how many |
 | de | questions | welcher | velkher | 👉 | which one |
@@ -374,15 +374,15 @@ English readers. A fluent reader is welcome to check and add more.
 | de | joining | aber | ahber | ↩️ | but |
 | de | joining | also | alzoh | ➡️ | so |
 | de | joining | weil | vile | 💡 | because |
-| de | joining | dann | dan | ⏭️ | after that |
+| de | joining | dann | dahn | ⏭️ | after that |
 | de | joining | oder | ohder | 🔀 | or |
-| de | joining | vielleicht | feelykht | 🤷 | maybe |
+| de | joining | vielleicht | fee lykht | 🤷 | maybe |
 | de | story | Ein Mädchen hat Hunger | ine medkhen hat hoonger | 👧 | a girl is hungry |
-| de | story | Eine Frau schenkt ihr einen Topf | ineh frow shenkt eer inen topf | 🍲 | a woman gives her a pot |
+| de | story | Eine Frau schenkt ihr einen Topf | eye neh frow shenkt eer eye nen topf | 🍲 | a woman gives her a pot |
 | de | story | Der Topf kocht süßen Brei | dehr topf kokht zewsen bry | 🥣 | the pot cooks sweet porridge |
 | de | story | Der Topf hört nicht auf | dehr topf hurt nikht owf | 🌊 | the pot doesn't stop |
 | de | story | Die Straße ist voll Brei | dee shtrahseh ist fol bry | 🏘️ | the street is full of porridge |
-| de | story | Das Mädchen ruft stopp | das medkhen rooft shtop | ✋ | the girl calls stop |
+| de | story | Das Mädchen ruft: Stopp! | das medkhen rooft shtop | ✋ | the girl calls stop |
 | de | poem | Mond | mohnt | 🌙 | moon |
 | de | poem | Sternlein | shternline | ⭐ | little star |
 | de | poem | Himmel | himmel | 🌌 | sky |

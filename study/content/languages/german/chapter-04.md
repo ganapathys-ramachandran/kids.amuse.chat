@@ -23,7 +23,7 @@ Three holes! I only have one. I'm impressed. 🥨
 
 Say it with a smile:
 
-- **Hallo** (*halo*) · hello 👋
+- **Hallo** (*hah loh*) · hello 👋
 - **danke** (*dankeh*) · thank you 💛
 
 Danke for meeting me!
@@ -50,6 +50,8 @@ Careful! **nein** sounds just like the number nine. If someone offers you cakes,
 ## c4c
 
 English and German are close cousins. Listen: *Hand, Arm, Finger, Ball, Garten, Wasser*. You could guess every one!
+
+One more to keep in your pocket: **bitte** (*bitteh*). It means *please*, and *you're welcome*, too!
 
 And **Kindergarten** is a German word. It means *children's garden*. 🌱
 

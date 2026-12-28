@@ -25,7 +25,7 @@ Three words to start any case. Careful, two of them are tricksters!
 
 - **wer** (*vehr*) · who 🧑
 - **wo** (*voh*) · where 📍
-- **wann** (*van*) · when ⏰
+- **wann** (*vahn*) · when ⏰
 
 → [More ▶](#c11b)
 → [Chapter 11 start](#german11)

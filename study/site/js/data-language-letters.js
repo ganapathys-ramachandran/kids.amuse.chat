@@ -2297,7 +2297,7 @@
   "lang": "de",
   "set": "joins",
   "letter": "tsch",
-  "sound": "ch",
+  "sound": "tch",
   "word": "-",
   "wordsound": "-",
   "emoji": "-",

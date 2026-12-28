@@ -41,7 +41,9 @@ Now the noisy teams:
 - **ch** (*kh*) · as in Buch, book 📕
 - **st** (*sht*) · as in Stern, star ⭐
 
-For **ch**, breathe out like a sleepy cat. Then these:
+For **ch**, breathe out like a sleepy cat. After **i** and **e** it's softer, like the start of *huge*: **ich** (*ikh*), I.
+
+**st** and **sp** hide their *sh* only at the start of a word. Then these:
 
 - **sp** (*shp*) · as in Spiel, game 🎲
 - **qu** (*kv*) · as in Quatsch, nonsense 🤪
@@ -55,7 +57,7 @@ For **ch**, breathe out like a sleepy cat. Then these:
 Two more, and you've met them all:
 
 - **zw** (*tsv*) · as in zwei, two ✌️
-- **tsch** (*ch*) · as in Tschüss, bye 👋
+- **tsch** (*tch*) · as in Tschüss, bye 👋
 
 Now I can read the whole note!
 

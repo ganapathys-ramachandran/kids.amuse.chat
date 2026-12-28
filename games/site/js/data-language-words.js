@@ -2439,7 +2439,7 @@
   "lang": "de",
   "set": "hello",
   "word": "Hallo",
-  "sound": "halo",
+  "sound": "hah loh",
   "emoji": "👋",
   "meaning": "hello"
  },
@@ -2487,7 +2487,7 @@
   "lang": "de",
   "set": "numbers",
   "word": "eins",
-  "sound": "ines",
+  "sound": "eyns",
   "emoji": "1️⃣",
   "meaning": "one"
  },
@@ -2583,7 +2583,7 @@
   "lang": "de",
   "set": "animals",
   "word": "Elefant",
-  "sound": "elefant",
+  "sound": "elefahnt",
   "emoji": "🐘",
   "meaning": "elephant"
  },
@@ -2719,7 +2719,7 @@
   "lang": "de",
   "set": "talk",
   "word": "Das ist eine Katze",
-  "sound": "das ist ineh katseh",
+  "sound": "das ist eye neh katseh",
   "emoji": "🐱",
   "meaning": "this is a cat"
  },
@@ -2727,7 +2727,7 @@
   "lang": "de",
   "set": "talk",
   "word": "Ich heiße Meena",
-  "sound": "ikh hiseh meena",
+  "sound": "ikh high seh meena",
   "emoji": "🙋",
   "meaning": "my name is Meena"
  },
@@ -2735,7 +2735,7 @@
   "lang": "de",
   "set": "talk",
   "word": "Wie geht es dir?",
-  "sound": "vee geht es deer?",
+  "sound": "vee gayt es deer?",
   "emoji": "🙂",
   "meaning": "how are you?"
  },
@@ -2767,7 +2767,7 @@
   "lang": "de",
   "set": "actions",
   "word": "Ich schreibe",
-  "sound": "ikh shribeh",
+  "sound": "ikh shry beh",
   "emoji": "✍️",
   "meaning": "I write"
  },
@@ -2823,7 +2823,7 @@
   "lang": "de",
   "set": "questions",
   "word": "wann",
-  "sound": "van",
+  "sound": "vahn",
   "emoji": "⏰",
   "meaning": "when"
  },
@@ -2927,7 +2927,7 @@
   "lang": "de",
   "set": "joining",
   "word": "dann",
-  "sound": "dan",
+  "sound": "dahn",
   "emoji": "⏭️",
   "meaning": "after that"
  },
@@ -2943,7 +2943,7 @@
   "lang": "de",
   "set": "joining",
   "word": "vielleicht",
-  "sound": "feelykht",
+  "sound": "fee lykht",
   "emoji": "🤷",
   "meaning": "maybe"
  },
@@ -2959,7 +2959,7 @@
   "lang": "de",
   "set": "story",
   "word": "Eine Frau schenkt ihr einen Topf",
-  "sound": "ineh frow shenkt eer inen topf",
+  "sound": "eye neh frow shenkt eer eye nen topf",
   "emoji": "🍲",
   "meaning": "a woman gives her a pot"
  },
@@ -2990,7 +2990,7 @@
  {
   "lang": "de",
   "set": "story",
-  "word": "Das Mädchen ruft stopp",
+  "word": "Das Mädchen ruft: Stopp!",
   "sound": "das medkhen rooft shtop",
   "emoji": "✋",
   "meaning": "the girl calls stop"

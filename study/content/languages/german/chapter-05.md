@@ -23,7 +23,7 @@ In German, please! 🔢
 
 The first five:
 
-- 1 · **eins** (*ines*)
+- 1 · **eins** (*eyns*)
 - 2 · **zwei** (*tsvye*)
 - 3 · **drei** (*dry*)
 - 4 · **vier** (*feer*)
@@ -51,7 +51,7 @@ And the next five:
 
 ## c5c
 
-Big numbers go backwards! 21 is **einundzwanzig**: *one-and-twenty*. German children say the small number first, all the way to 99.
+Big numbers go backwards! 21 is **einundzwanzig** (*eyn-oont-tsvantsikh*): *one-and-twenty*. German children say the small number first, all the way to 99.
 
 English used to do it too. Remember *four and twenty blackbirds*? 🐦
 
@@ -135,7 +135,7 @@ Correct! ✅ Small number first!
 
 ## c5q3No @pongal
 
-Not quite! Not quite so vague! It's one-and-twenty, small number first.
+Not quite! It's one-and-twenty, small number first.
 
 *The crumbs went out of the back door, across the yard, and in through a gate. Something behind it said* **wau!** *To be continued…*
 

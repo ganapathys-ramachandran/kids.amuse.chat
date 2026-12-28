@@ -24,7 +24,7 @@ A detective writes down what people *do*. 📝
 @brezel: This is my school! Say **ich** (*ikh*) for **I**. It isn't a capital, unless it starts the sentence.
 
 - **Ich lese** (*ikh lehzeh*) · I read 📖
-- **Ich schreibe** (*ikh shribeh*) · I write ✍️
+- **Ich schreibe** (*ikh shry beh*) · I write ✍️
 - **Ich esse** (*ikh esseh*) · I eat 🍽️
 
 → [More ▶](#c10b)

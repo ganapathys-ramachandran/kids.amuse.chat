@@ -963,7 +963,7 @@
       "**ü** (*ew*) · Tür, door 🚪"
      ]
     },
-    "The **ö** is a bit like the *ur* in *fur*."
+    "The **ö** is a bit like the *ur* in *fur*, but stop before the r!"
    ],
    "replies": [
     {
@@ -978,7 +978,7 @@
   },
   "c1c": {
    "say": [
-    "Those two dots are called an **Umlaut** (*oomlowt*). Long ago, people wrote a tiny **e** above the letter. They wrote it faster and faster, until only two dots were left! ✍️"
+    "Those two dots are called an **Umlaut** (*oom-lout*). Long ago, people wrote a tiny **e** above the letter. They wrote it faster and faster, until only two dots were left! ✍️"
    ],
    "replies": [
     {
@@ -1178,7 +1178,7 @@
   "c1q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Nearly! Say ee, and make your lips round.",
+    "Not quite! Say ee, and make your lips round.",
     "*Vadai could read four words of the note now. The first one was* **Komm** *: come! To be continued…*"
    ],
    "replies": [
@@ -1228,7 +1228,7 @@
     {
      "list": [
       "**g** (*g*) · Auge, eye 👁️",
-      "**h** (*h*) · Uhu, owl 🦉",
+      "**h** (*h*) · Uhu, a very big owl 🦉",
       "**j** (*y*) · Kajak, kayak 🛶",
       "**k** (*k*) · Wolke, cloud ☁️"
      ]
@@ -1309,7 +1309,7 @@
   },
   "c2d": {
    "say": [
-    "**ß** isn't a B at all! It's called **Eszett** (*es-tset*), and it says *s*. Hardly any other language has it.",
+    "**ß** isn't a B at all! It's called **Eszett** (*es-tset*), and it says *s*. No other language uses it today.",
     "And every naming word gets a capital letter in German, even in the middle of a sentence: der **Ball**, die **Nase**. Very polite."
    ],
    "replies": [
@@ -1579,7 +1579,8 @@
       "**st** (*sht*) · as in Stern, star ⭐"
      ]
     },
-    "For **ch**, breathe out like a sleepy cat. Then these:",
+    "For **ch**, breathe out like a sleepy cat. After **i** and **e** it's softer, like the start of *huge*: **ich** (*ikh*), I.",
+    "**st** and **sp** hide their *sh* only at the start of a word. Then these:",
     {
      "list": [
       "**sp** (*shp*) · as in Spiel, game 🎲",
@@ -1605,7 +1606,7 @@
     {
      "list": [
       "**zw** (*tsv*) · as in zwei, two ✌️",
-      "**tsch** (*ch*) · as in Tschüss, bye 👋"
+      "**tsch** (*tch*) · as in Tschüss, bye 👋"
      ]
     },
     "Now I can read the whole note!",
@@ -1834,7 +1835,7 @@
     "Say it with a smile:",
     {
      "list": [
-      "**Hallo** (*halo*) · hello 👋",
+      "**Hallo** (*hah loh*) · hello 👋",
       "**danke** (*dankeh*) · thank you 💛"
      ]
     },
@@ -1882,6 +1883,7 @@
   "c4c": {
    "say": [
     "English and German are close cousins. Listen: *Hand, Arm, Finger, Ball, Garten, Wasser*. You could guess every one!",
+    "One more to keep in your pocket: **bitte** (*bitteh*). It means *please*, and *you're welcome*, too!",
     "And **Kindergarten** is a German word. It means *children's garden*. 🌱"
    ],
    "replies": [
@@ -2104,7 +2106,7 @@
     "The first five:",
     {
      "list": [
-      "1 · **eins** (*ines*)",
+      "1 · **eins** (*eyns*)",
       "2 · **zwei** (*tsvye*)",
       "3 · **drei** (*dry*)",
       "4 · **vier** (*feer*)",
@@ -2154,7 +2156,7 @@
   },
   "c5c": {
    "say": [
-    "Big numbers go backwards! 21 is **einundzwanzig**: *one-and-twenty*. German children say the small number first, all the way to 99.",
+    "Big numbers go backwards! 21 is **einundzwanzig** (*eyn-oont-tsvantsikh*): *one-and-twenty*. German children say the small number first, all the way to 99.",
     "English used to do it too. Remember *four and twenty blackbirds*? 🐦"
    ],
    "replies": [
@@ -2337,7 +2339,7 @@
   "c5q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Not quite so vague! It's one-and-twenty, small number first.",
+    "Not quite! It's one-and-twenty, small number first.",
     "*The crumbs went out of the back door, across the yard, and in through a gate. Something behind it said* **wau!** *To be continued…*"
    ],
    "replies": [
@@ -2379,7 +2381,7 @@
      "list": [
       "**Hund** (*hoont*) · dog 🐶",
       "**Katze** (*katseh*) · cat 🐱",
-      "**Elefant** (*elefant*) · elephant 🐘"
+      "**Elefant** (*elefahnt*) · elephant 🐘"
      ]
     },
     "The elephant was on a poster for the circus. Vadai questioned it anyway."
@@ -2423,7 +2425,8 @@
   },
   "c6c": {
    "say": [
-    "A German dog says **wau wau** (*vow vow*), and a rooster says **kikeriki**! 🐓",
+    "A German dog says **wau wau** (*vow vow*), and a rooster says **kikeriki** (*kee-keh-ree-kee*)! 🐓",
+    "Every naming word has its own little hat, one of three words for *the*: **der** Hund, **die** Katze, **das** Schwein. Even on the table: **der** Löffel, the spoon, **die** Gabel, the fork, **das** Messer, the knife. Why? Nobody knows!",
     "Some animal names are little jokes: a tortoise is a **Schildkröte**, a *shield toad*. And a slug is a **Nacktschnecke**: a *naked snail*!"
    ],
    "replies": [
@@ -2688,7 +2691,7 @@
   },
   "c7c": {
    "say": [
-    "Add **-chen** and anything becomes small and dear. A **Hund** is a dog, and a **Hündchen** is a little puppy. A **Brot** is bread, and a **Brötchen** is a roll. 🥖",
+    "Add **-chen** (*khen*) and anything becomes small and dear. A **Hund** is a dog, and a **Hündchen** is a little puppy. A **Brot** is bread, and a **Brötchen** is a roll. 🥖",
     "It works on people as well. Even on detectives."
    ],
    "replies": [
@@ -2953,7 +2956,7 @@
   },
   "c8c": {
    "say": [
-    "In November, German children walk through the dark with lanterns they made themselves, singing. It's called **Laternenumzug**, a lantern parade! 🏮",
+    "In November, German children walk through the dark with lanterns they made themselves, singing. It's called **Laternenumzug** (*latehrnen-oom-tsook*), a lantern parade! 🏮",
     "Dark blue is **dunkelblau**, and light blue is **hellblau**: *bright blue*."
    ],
    "replies": [
@@ -3071,7 +3074,7 @@
   "c8q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ A blaue Kuh. Now there's a thought. 🐄"
+    "Correct! ✅ Eine blaue Kuh! Now there's a thought. 🐄"
    ],
    "replies": [
     {
@@ -3177,8 +3180,8 @@
     {
      "list": [
       "**Was ist das?** (*vas ist das?*) · what is this? ❓",
-      "**Das ist eine Katze** (*das ist ineh katseh*) · this is a cat 🐱",
-      "**Ich heiße Meena** (*ikh hiseh meena*) · my name is Meena 🙋"
+      "**Das ist eine Katze** (*das ist eye neh katseh*) · this is a cat 🐱",
+      "**Ich heiße Meena** (*ikh high seh meena*) · my name is Meena 🙋"
      ]
     }
    ],
@@ -3198,11 +3201,12 @@
     "And three more to use every day:",
     {
      "list": [
-      "**Wie geht es dir?** (*vee geht es deer?*) · how are you? 🙂",
+      "**Wie geht es dir?** (*vee gayt es deer?*) · how are you? 🙂",
       "**Ich möchte Wasser** (*ikh murkhteh vasser*) · I want water 💧",
       "**Komm, wir spielen** (*kom, veer shpeelen*) · come, let's play ⚽"
      ]
-    }
+    },
+    "**möchte** is the polite way to want something: *I would like*. Add **bitte**, please, and the water comes faster. 💧"
    ],
    "replies": [
     {
@@ -3451,7 +3455,7 @@
     {
      "list": [
       "**Ich lese** (*ikh lehzeh*) · I read 📖",
-      "**Ich schreibe** (*ikh shribeh*) · I write ✍️",
+      "**Ich schreibe** (*ikh shry beh*) · I write ✍️",
       "**Ich esse** (*ikh esseh*) · I eat 🍽️"
      ]
     }
@@ -3716,7 +3720,7 @@
      "list": [
       "**wer** (*vehr*) · who 🧑",
       "**wo** (*voh*) · where 📍",
-      "**wann** (*van*) · when ⏰"
+      "**wann** (*vahn*) · when ⏰"
      ]
     }
    ],
@@ -4020,7 +4024,7 @@
   "c12c": {
    "say": [
     "Yesterday's action word waits at the very **end**: Gestern habe ich Fußball **gespielt**. You have to listen all the way through to find out what happened. Like a detective story!",
-    "And **Morgen** means *morning* as well. Tomorrow morning is **morgen früh**."
+    "And **der Morgen** is *the morning*. Tomorrow morning is **morgen früh**."
    ],
    "replies": [
     {
@@ -4246,7 +4250,8 @@
       "**also** (*alzoh*) · so ➡️",
       "**weil** (*vile*) · because 💡"
      ]
-    }
+    },
+    "**also** is a trickster! It never means *also*. That's **auch** (*owkh*)."
    ],
    "replies": [
     {
@@ -4264,9 +4269,9 @@
     "Glue words, part two:",
     {
      "list": [
-      "**dann** (*dan*) · after that ⏭️",
+      "**dann** (*dahn*) · after that ⏭️",
       "**oder** (*ohder*) · or 🔀",
-      "**vielleicht** (*feelykht*) · maybe 🤷"
+      "**vielleicht** (*fee lykht*) · maybe 🤷"
      ]
     }
    ],
@@ -4290,7 +4295,7 @@
       "Es regnet, **aber** ich spiele. It's raining, but I'm playing."
      ]
     },
-    "Say **du** to a friend, and **Sie** (*zee*) to a grown-up you don't know."
+    "Say **du** to friends and family, and **Sie** (*zee*) to a grown-up you don't know. *How are you?* becomes **Wie geht es Ihnen?** (*vee gayt es eenen*). Very polite!"
    ],
    "replies": [
     {
@@ -4513,7 +4518,7 @@
     {
      "list": [
       "**Ein Mädchen hat Hunger** (*ine medkhen hat hoonger*) · a girl is hungry 👧",
-      "**Eine Frau schenkt ihr einen Topf** (*ineh frow shenkt eer inen topf*) · a woman gives her a pot 🍲",
+      "**Eine Frau schenkt ihr einen Topf** (*eye neh frow shenkt eer eye nen topf*) · a woman gives her a pot 🍲",
       "**Der Topf kocht süßen Brei** (*dehr topf kokht zewsen bry*) · the pot cooks sweet porridge 🥣"
      ]
     }
@@ -4531,12 +4536,12 @@
   },
   "c14b": {
    "say": [
-    "Uh-oh. Nobody knows the magic word!",
+    "Uh-oh. The girl goes out, and nobody at home knows the magic words!",
     {
      "list": [
       "**Der Topf hört nicht auf** (*dehr topf hurt nikht owf*) · the pot doesn't stop 🌊",
       "**Die Straße ist voll Brei** (*dee shtrahseh ist fol bry*) · the street is full of porridge 🏘️",
-      "**Das Mädchen ruft stopp** (*das medkhen rooft shtop*) · the girl calls stop ✋"
+      "**Das Mädchen ruft: Stopp!** (*das medkhen rooft shtop*) · the girl calls stop ✋"
      ]
     }
    ],
@@ -4553,7 +4558,7 @@
   },
   "c14c": {
    "say": [
-    "You just read a whole story! 🎉 To start the pot, you say **Töpfchen, koche!** *Little pot, cook!* To stop it: **Töpfchen, steh!** *Little pot, stand still!*",
+    "You just read a whole story! 🎉 To start the pot, you say **Töpfchen, koche!** (*turpf-khen, kokheh*) *Little pot, cook!* To stop it: **Töpfchen, steh!** (*turpf-khen, shteh*) *Little pot, stand still!*",
     "And people coming home had to eat their way through the street."
    ],
    "replies": [
@@ -4821,6 +4826,7 @@
     "*Der Mond ist aufgegangen,*",
     "*die goldnen Sternlein prangen*",
     "*am Himmel hell und klar.*",
+    "Sing it softly: *dehr mohnt ist owf-gegangen, dee goldnen shternline prangen, am himmel hel oont klahr.* 🌙",
     "The moon has risen. The little golden stars shine in the sky, bright and clear. Hear the rhyme? **-angen, -angen**. 🌟"
    ],
    "replies": [

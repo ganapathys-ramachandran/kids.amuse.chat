@@ -45,7 +45,7 @@ The same trick with reading:
 
 Yesterday's action word waits at the very **end**: Gestern habe ich Fußball **gespielt**. You have to listen all the way through to find out what happened. Like a detective story!
 
-And **Morgen** means *morning* as well. Tomorrow morning is **morgen früh**.
+And **der Morgen** is *the morning*. Tomorrow morning is **morgen früh**.
 
 → [Play the word game ▶](#c12game)
 → [Chapter 12 start](#german12)

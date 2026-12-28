@@ -27,6 +27,8 @@ Glue words, part one:
 - **also** (*alzoh*) · so ➡️
 - **weil** (*vile*) · because 💡
 
+**also** is a trickster! It never means *also*. That's **auch** (*owkh*).
+
 → [More ▶](#c13b)
 → [Chapter 13 start](#german13)
 
@@ -34,9 +36,9 @@ Glue words, part one:
 
 Glue words, part two:
 
-- **dann** (*dan*) · after that ⏭️
+- **dann** (*dahn*) · after that ⏭️
 - **oder** (*ohder*) · or 🔀
-- **vielleicht** (*feelykht*) · maybe 🤷
+- **vielleicht** (*fee lykht*) · maybe 🤷
 
 → [Did you know? ▶](#c13c)
 → [Chapter 13 start](#german13)
@@ -48,7 +50,7 @@ Stick two ideas together. Look what **weil** does! It sends the action word to t
 - Ich esse, **weil** ich Hunger **habe**. I'm eating because I'm hungry.
 - Es regnet, **aber** ich spiele. It's raining, but I'm playing.
 
-Say **du** to a friend, and **Sie** (*zee*) to a grown-up you don't know.
+Say **du** to friends and family, and **Sie** (*zee*) to a grown-up you don't know. *How are you?* becomes **Wie geht es Ihnen?** (*vee gayt es eenen*). Very polite!
 
 → [Play the word game ▶](#c13game)
 → [Chapter 13 start](#german13)

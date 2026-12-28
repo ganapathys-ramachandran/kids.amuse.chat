@@ -181,7 +181,7 @@
  {
   "lang": "de",
   "word": "Das ist eine Katze.",
-  "sound": "das ist ineh katseh",
+  "sound": "das ist eye neh katseh",
   "picture": "🐱",
   "meaning": "this is a cat"
  },
@@ -195,7 +195,7 @@
  {
   "lang": "de",
   "word": "Ich heiße Meena.",
-  "sound": "ikh hiseh meena",
+  "sound": "ikh high seh meena",
   "picture": "🙋",
   "meaning": "my name is Meena"
  },
@@ -209,7 +209,7 @@
  {
   "lang": "de",
   "word": "Wie geht es dir?",
-  "sound": "vee geht es deer?",
+  "sound": "vee gayt es deer?",
   "picture": "🙂",
   "meaning": "how are you?"
  },

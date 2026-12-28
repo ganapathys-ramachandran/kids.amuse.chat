@@ -243,7 +243,7 @@ A fluent reader is welcome to check and fix.
 | de | joins | qu | kv | - | - | - | - |
 | de | joins | tz | ts | - | - | - | - |
 | de | joins | zw | tsv | - | - | - | - |
-| de | joins | tsch | ch | - | - | - | - |
+| de | joins | tsch | tch | - | - | - | - |
 | zh | vowels | 人 | rén | 人 | rén | 🧑 | person |
 | zh | vowels | 口 | kǒu | 口 | kǒu | 👄 | mouth |
 | zh | vowels | 日 | rì | 日 | rì | ☀️ | sun |

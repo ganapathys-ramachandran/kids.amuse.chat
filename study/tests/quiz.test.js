@@ -186,7 +186,7 @@ test("languages: the same words in each, no duplicates, in their own script", ()
     for (const w of own) {
       // Some names are two words; sentences may also have commas and question marks.
       const extra = Q.SENTENCES.includes(w.set) ? " ,?¿，？" : " ";
-      assert.match(w.word, new RegExp(`^[${SCRIPT[l]}${extra}]+$`), `${l}: ${w.word}`);
+      assert.match(w.word, new RegExp(`^[${SCRIPT[l]}${extra}${w.set === "story" ? ":!" : ""}]+$`), `${l}: ${w.word}`);
       assert.match(w.sound, new RegExp(`^[${SOUND(l)}${extra}]+$`), `${l}: ${w.sound}`);
     }
     const sets = new Set(own.map((w) => w.set));

@@ -31,7 +31,7 @@ Most of these are just what you'd think. But **j** says *y*:
 And the next row:
 
 - **g** (*g*) · Auge, eye 👁️
-- **h** (*h*) · Uhu, owl 🦉
+- **h** (*h*) · Uhu, a very big owl 🦉
 - **j** (*y*) · Kajak, kayak 🛶
 - **k** (*k*) · Wolke, cloud ☁️
 
@@ -76,7 +76,7 @@ And the last three:
 
 ## c2d
 
-**ß** isn't a B at all! It's called **Eszett** (*es-tset*), and it says *s*. Hardly any other language has it.
+**ß** isn't a B at all! It's called **Eszett** (*es-tset*), and it says *s*. No other language uses it today.
 
 And every naming word gets a capital letter in German, even in the middle of a sentence: der **Ball**, die **Nase**. Very polite.
 

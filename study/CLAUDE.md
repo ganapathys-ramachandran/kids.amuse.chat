@@ -115,6 +115,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Spanish read** (2026-12-28): sounds an English reader would get wrong are split (*mah yor*, *leh o*, *reh al*), and a stressed last *a* is *ah* (*estahs*). `no para`, not
   `no se para` (in much of Latin America that is "doesn't stand up"). Martí's line is "en julio como en enero" (some reprints say junio). Churro says *grathyas*, Mexico *grasyas*.
   Hello is 👋 where people wave (Spanish, German, Mandarin) and 🙏 where they join hands.
+- **German read** (2026-12-28): der/die/das is shown in chapter 6 (spoon, fork, knife: one of each), bitte in 4, soft *ch* (ich) in 3, Sie and *Wie geht es Ihnen?*
+  in 13. Sounds an English reader would get wrong are split (*hah loh*, *eye neh*, *shry beh*, *fee lykht*); *tsch* is *tch*, because "ch" in the sound game looked
+  like the letters ch. möchte is "would like" (the word table says "I want water", the same in every language). The moon song is spelt out in sounds.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

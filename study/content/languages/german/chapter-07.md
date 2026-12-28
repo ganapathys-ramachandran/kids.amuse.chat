@@ -45,7 +45,7 @@ The baby had something sweet on its chin. Vadai wrote that down.
 
 ## c7c
 
-Add **-chen** and anything becomes small and dear. A **Hund** is a dog, and a **Hündchen** is a little puppy. A **Brot** is bread, and a **Brötchen** is a roll. 🥖
+Add **-chen** (*khen*) and anything becomes small and dear. A **Hund** is a dog, and a **Hündchen** is a little puppy. A **Brot** is bread, and a **Brötchen** is a roll. 🥖
 
 It works on people as well. Even on detectives.
 

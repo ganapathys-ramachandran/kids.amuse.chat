@@ -24,7 +24,7 @@ Today you read a whole story in German! 📖
 Read slowly. Then read it again, faster.
 
 - **Ein Mädchen hat Hunger** (*ine medkhen hat hoonger*) · a girl is hungry 👧
-- **Eine Frau schenkt ihr einen Topf** (*ineh frow shenkt eer inen topf*) · a woman gives her a pot 🍲
+- **Eine Frau schenkt ihr einen Topf** (*eye neh frow shenkt eer eye nen topf*) · a woman gives her a pot 🍲
 - **Der Topf kocht süßen Brei** (*dehr topf kokht zewsen bry*) · the pot cooks sweet porridge 🥣
 
 → [Keep reading ▶](#c14b)
@@ -32,18 +32,18 @@ Read slowly. Then read it again, faster.
 
 ## c14b
 
-Uh-oh. Nobody knows the magic word!
+Uh-oh. The girl goes out, and nobody at home knows the magic words!
 
 - **Der Topf hört nicht auf** (*dehr topf hurt nikht owf*) · the pot doesn't stop 🌊
 - **Die Straße ist voll Brei** (*dee shtrahseh ist fol bry*) · the street is full of porridge 🏘️
-- **Das Mädchen ruft stopp** (*das medkhen rooft shtop*) · the girl calls stop ✋
+- **Das Mädchen ruft: Stopp!** (*das medkhen rooft shtop*) · the girl calls stop ✋
 
 → [Did you know? ▶](#c14c)
 → [Chapter 14 start](#german14)
 
 ## c14c
 
-You just read a whole story! 🎉 To start the pot, you say **Töpfchen, koche!** *Little pot, cook!* To stop it: **Töpfchen, steh!** *Little pot, stand still!*
+You just read a whole story! 🎉 To start the pot, you say **Töpfchen, koche!** (*turpf-khen, kokheh*) *Little pot, cook!* To stop it: **Töpfchen, steh!** (*turpf-khen, shteh*) *Little pot, stand still!*
 
 And people coming home had to eat their way through the street.
 

@@ -51,6 +51,8 @@ Here is how it begins:
 
 *am Himmel hell und klar.*
 
+Sing it softly: *dehr mohnt ist owf-gegangen, dee goldnen shternline prangen, am himmel hel oont klahr.* 🌙
+
 The moon has risen. The little golden stars shine in the sky, bright and clear. Hear the rhyme? **-angen, -angen**. 🌟
 
 → [Play the poem game ▶](#c15game)

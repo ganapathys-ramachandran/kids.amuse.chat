@@ -25,7 +25,7 @@ Three who were awake:
 
 - **Hund** (*hoont*) · dog 🐶
 - **Katze** (*katseh*) · cat 🐱
-- **Elefant** (*elefant*) · elephant 🐘
+- **Elefant** (*elefahnt*) · elephant 🐘
 
 The elephant was on a poster for the circus. Vadai questioned it anyway.
 
@@ -47,7 +47,9 @@ And three more:
 
 ## c6c
 
-A German dog says **wau wau** (*vow vow*), and a rooster says **kikeriki**! 🐓
+A German dog says **wau wau** (*vow vow*), and a rooster says **kikeriki** (*kee-keh-ree-kee*)! 🐓
+
+Every naming word has its own little hat, one of three words for *the*: **der** Hund, **die** Katze, **das** Schwein. Even on the table: **der** Löffel, the spoon, **die** Gabel, the fork, **das** Messer, the knife. Why? Nobody knows!
 
 Some animal names are little jokes: a tortoise is a **Schildkröte**, a *shield toad*. And a slug is a **Nacktschnecke**: a *naked snail*!
 

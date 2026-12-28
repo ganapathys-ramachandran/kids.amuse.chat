@@ -45,7 +45,7 @@ And three more:
 
 ## c8c
 
-In November, German children walk through the dark with lanterns they made themselves, singing. It's called **Laternenumzug**, a lantern parade! 🏮
+In November, German children walk through the dark with lanterns they made themselves, singing. It's called **Laternenumzug** (*latehrnen-oom-tsook*), a lantern parade! 🏮
 
 Dark blue is **dunkelblau**, and light blue is **hellblau**: *bright blue*.
 
@@ -99,7 +99,7 @@ What does **blau** rhyme with?
 
 ## c8q2Yes @pongal
 
-Correct! ✅ A blaue Kuh. Now there's a thought. 🐄
+Correct! ✅ Eine blaue Kuh! Now there's a thought. 🐄
 
 → [Next question ▶](#c8q3)
 → [Chapter 8 start](#german8)

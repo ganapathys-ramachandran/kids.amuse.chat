@@ -40,14 +40,14 @@ And here are the ones with dots! Say *ee*, but make your lips round, as if you'r
 - **ö** (*ur*) · Löwe, lion 🦁
 - **ü** (*ew*) · Tür, door 🚪
 
-The **ö** is a bit like the *ur* in *fur*.
+The **ö** is a bit like the *ur* in *fur*, but stop before the r!
 
 → [Did you know? ▶](#c1c)
 → [Chapter 1 start](#german1)
 
 ## c1c
 
-Those two dots are called an **Umlaut** (*oomlowt*). Long ago, people wrote a tiny **e** above the letter. They wrote it faster and faster, until only two dots were left! ✍️
+Those two dots are called an **Umlaut** (*oom-lout*). Long ago, people wrote a tiny **e** above the letter. They wrote it faster and faster, until only two dots were left! ✍️
 
 → [Trace the letters ▶](#c1write)
 → [Chapter 1 start](#german1)
@@ -138,7 +138,7 @@ Correct! ✅ Like blowing out a candle. 🕯️
 
 ## c1q3No @pongal
 
-Not quite! Nearly! Say ee, and make your lips round.
+Not quite! Say ee, and make your lips round.
 
 *Vadai could read four words of the note now. The first one was* **Komm** *: come! To be continued…*
 
