@@ -12,6 +12,7 @@ Served at https://kids.amuse.chat/fun/.
 - `js/fun-chat.js` draws the chat: `FunChat.start()` gives a script its tables, `say(lines, buttons)` and `guess(...)` (a wrong guess is never
   scolded). `js/fun-logic.js` is pure (dealing without repeats, story filling, of the day). One small script per kind of chat.
 - `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
+  More than ten topics come eight at a time, with "More of them".
 - `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
 
 ## Words

@@ -123,16 +123,29 @@
       const topics = [...new Set(rows.map((r) => r.topic))].slice(1, -1);
       for (const r of rows.filter((x) => x.topic === "hello" && x.tap !== "-")) await tap(r.tap);
       await ready();
-      assert(labels().join() === topics.join(), String(labels()));
+      const MORE = "🔽 More of them"; // when there are too many for a phone
+      const offered = async () => {
+        const seen = labels().filter((l) => l !== MORE);
+        while (labels().includes(MORE)) {
+          assert(labels().length <= 10, String(labels()));
+          await tap(MORE);
+          if (seen.includes(labels()[0])) break; // round again to the first page
+          seen.push(...labels().filter((l) => l !== MORE));
+        }
+        return seen;
+      };
+      assert((await offered()).join() === topics.join(), String(labels()));
       for (const t of topics) {
-        if (!labels().includes(t)) await tap("Something else");
+        if (!labels().includes(t) && !labels().includes(MORE)) await tap("Something else");
+        for (let i = 0; i < topics.length && !labels().includes(t); i++) await tap(MORE);
         await tap(t);
         for (const r of rows.filter((x) => x.topic === t)) {
           assert(lastBubble() === plain(r.say), lastBubble());
           await tap(r.tap);
         }
         assert(lastBubble() === plain(rows[rows.length - 1].say), lastBubble());
-        assert(!labels().includes(t) && labels().length === topics.length - 1, String(labels()));
+        const others = await offered();
+        assert(!others.includes(t) && others.length === topics.length - 1, String(others));
       }
     });
   } else if (TOOL === "story") {

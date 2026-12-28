@@ -58,8 +58,8 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | 🐱 Why do cats purr? | poori | No. Some purr when they're hungry, or when they feel ill or worried. Perhaps it makes them feel better, like humming to yourself. Nobody knows all the reasons. | How do they do it? |
 | 🐱 Why do cats purr? | poori | With the voice box in their throat, where a *miaow* comes from, too. It shakes very fast, and out comes a purr. Scientists are still working out exactly how. | Can I do it? |
 | 🐱 Why do cats purr? | poori | Try! Hum very low with your mouth closed, and put a hand on your throat. Feel it shake? That's your voice box. Now ask for a tummy rub. | Prrrrr! |
-| 🧅 Why do onions make us cry? | poori | When you cut an onion, it breaks tiny rooms inside it. What was kept apart gets mixed, and that makes a gas. | Why does it sting? |
-| 🧅 Why do onions make us cry? | poori | The gas floats up to your eyes, and they don't like it. So they make tears, to wash it away. You aren't sad. Your eyes are doing the dishes. | Why does it do that? |
-| 🧅 Why do onions make us cry? | poori | To say *don't eat me!* An onion can't run away. So it stings anybody who takes a bite. It hasn't met a cook before. | Poor onion! |
-| 🧅 Why do onions make us cry? | poori | Next time a grown-up cuts one, stand near, then far away. Who cries first? And look at the rings: how many can you count? | I'm not crying! |
+| 🧅 Why do onions sting? | poori | When you cut an onion, it breaks tiny rooms inside it. What was kept apart gets mixed, and that makes a gas. | Why does it sting? |
+| 🧅 Why do onions sting? | poori | The gas floats up to your eyes, and they don't like it. So they make tears, to wash it away. You aren't sad. Your eyes are doing the dishes. | Why does it do that? |
+| 🧅 Why do onions sting? | poori | To say *don't eat me!* An onion can't run away. So it stings anybody who takes a bite. It hasn't met a cook before. | Poor onion! |
+| 🧅 Why do onions sting? | poori | Next time a grown-up cuts one, stand near, then far away. Who cries first? And look at the rings: how many can you count? | I'm not crying! |
 | bye | poori | And if somebody asks you a *why* you can't answer, say the cleverest words I know: "I don't know. Let's find out!" What else shall we wonder about? | - |

@@ -298,25 +298,25 @@
   "tap": "Prrrrr!"
  },
  {
-  "topic": "🧅 Why do onions make us cry?",
+  "topic": "🧅 Why do onions sting?",
   "who": "poori",
   "say": "When you cut an onion, it breaks tiny rooms inside it. What was kept apart gets mixed, and that makes a gas.",
   "tap": "Why does it sting?"
  },
  {
-  "topic": "🧅 Why do onions make us cry?",
+  "topic": "🧅 Why do onions sting?",
   "who": "poori",
   "say": "The gas floats up to your eyes, and they don't like it. So they make tears, to wash it away. You aren't sad. Your eyes are doing the dishes.",
   "tap": "Why does it do that?"
  },
  {
-  "topic": "🧅 Why do onions make us cry?",
+  "topic": "🧅 Why do onions sting?",
   "who": "poori",
   "say": "To say *don't eat me!* An onion can't run away. So it stings anybody who takes a bite. It hasn't met a cook before.",
   "tap": "Poor onion!"
  },
  {
-  "topic": "🧅 Why do onions make us cry?",
+  "topic": "🧅 Why do onions sting?",
   "who": "poori",
   "say": "Next time a grown-up cuts one, stand near, then far away. Who cries first? And look at the rings: how many can you count?",
   "tap": "I'm not crying!"
