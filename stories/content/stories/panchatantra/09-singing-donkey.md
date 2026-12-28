@@ -4,6 +4,9 @@ emoji: 🫏🎵
 summary: A donkey and a jackal sneak into a cucumber field at night. The full moon is shining, and the donkey feels like singing.
 moral: There is a right time and place for everything.
 ask: Where can you be as loud as you like? Where is it better to whisper?
+riddle: What did the donkey want to share with the moon?
+hint: It comes out of your mouth, with a tune.
+answer: song
 ---
 
 ## 🫏🦊

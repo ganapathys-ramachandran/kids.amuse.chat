@@ -4,6 +4,9 @@ emoji: 🍚🙏
 summary: In the forest, a sage with a big temper arrives with all his students, hungry for dinner. But the Pandavas' magic pot is empty!
 moral: Even a small thing given with love is enough; faith brings help when we need it.
 ask: What is the nicest small thing anybody ever gave you?
+riddle: One tiny thing was left in the pot, and Krishna ate it. What was it?
+hint: Idlis and dosas are made with it.
+answer: rice
 ---
 
 ## 🌲🍲

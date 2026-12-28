@@ -4,6 +4,9 @@ emoji: 🐦‍⬛🔢
 summary: The king asks a question nobody can answer: how many crows live in Vijayanagara? Raman has an answer, and an answer for every doubt.
 moral: A quick, cheerful mind can solve even silly problems.
 ask: Was Raman's answer true, or only funny? What would you have said to the king?
+riddle: The king asked Raman to count something. What was it?
+hint: They are black, and they shout caw, caw!
+answer: crows
 ---
 
 ## 👑❓

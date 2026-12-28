@@ -4,6 +4,9 @@ emoji: 🏹🐦
 summary: Teacher Drona gives his students a test: shoot the eye of a wooden bird. What do they see when they aim?
 moral: Focus on your goal, and you can do great things.
 ask: What makes you forget everything else around you?
+riddle: Arjuna aimed at the wooden bird. What was the only thing he saw?
+hint: You have two of them, and you see with them.
+answer: eye
 ---
 
 ## 🌳🐦

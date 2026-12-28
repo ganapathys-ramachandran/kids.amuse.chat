@@ -21,6 +21,11 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   answer, never a quiz. Every book has them in both languages, except Thiruvilaiyadal and the proverbs so far. In a sacred story, ask about the
   child's own life, never whether the story is true or a god was right.
 
+- **✍️ Do you remember?** (user, 2026-12-28: "Book view was great should be extended to stories as well"): optional `riddle:`, `hint:`,
+  `answer:` (one word) in a story's front matter, all five main books in English and Tamil. After the lesson: the riddle, hint and answer in closed `<details>`
+  (no JavaScript), and a link to that story's page in Magic pencil's 📚 Stories book (`games/trace/#ta-tales/blue-jackal`), to trace it and write it alone.
+  `riddles_js` in `engine/build.py` collects them all. Plain facts of the plot only. Not yet: proverbs, Thiruvilaiyadal.
+
 ## No reading aloud (user, 2026-12-07: "Voice is not right. Remove voice option for stories")
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the
   speech engine and show no listen buttons. If narration comes back, it should be recorded human audio.

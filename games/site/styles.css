@@ -217,9 +217,10 @@ a.corner:hover { border-color: var(--accent); }
 .trace-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--good); transition: width 0.2s; }
 .trace-buttons { justify-content: center; }
 .trace-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.35rem; }
-.trace-kinds { display: grid; grid-template-columns: repeat(4, auto); gap: 0.3rem; }
-.trace-kinds .btn { padding: 0.35rem 0.2rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.25; }
+.trace-kinds { display: grid; grid-template-columns: repeat(5, auto); gap: 0.25rem; }
+.trace-kinds .btn { padding: 0.35rem 0.1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.25; }
 .trace-kinds .btn::first-letter { font-size: 1.2rem; }
+@media (max-width: 24rem) { .trace-kinds { grid-template-columns: repeat(3, 1fr); } }
 .trace-sets { gap: 0.3rem; }
 .trace-sets .btn { padding-left: 0.65rem; padding-right: 0.65rem; }
 .trace-shelf.lines { grid-template-columns: 1fr; }

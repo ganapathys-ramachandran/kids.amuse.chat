@@ -4,6 +4,9 @@ emoji: 🦊🥁
 summary: A hungry jackal hears a terrible BOOM in the forest. Is it a monster? He decides to find out.
 moral: Don't be frightened by a loud noise; look closely and find out the truth.
 ask: What sounded scary once, but turned out to be nothing much?
+riddle: What was making the terrible BOOM in the forest?
+hint: You tap it, and people start to dance.
+answer: drum
 ---
 
 ## 🦊🍂

@@ -4,6 +4,9 @@ emoji: 🐒🪵
 summary: Builders leave a log half-split with a wedge in it. A curious monkey just has to find out what happens if he pulls it out.
 moral: Don't meddle with things you don't understand.
 ask: When is it good to be curious, and when should you ask somebody first?
+riddle: What did the monkey pull out of the log?
+hint: It is a piece of wood that holds a crack open.
+answer: wedge
 ---
 
 ## 🔨🪵

@@ -4,6 +4,9 @@ emoji: 🐇🦁
 summary: A greedy lion eats too many animals. One small rabbit has a big idea, and a deep, dark well.
 moral: Being clever matters more than being big and strong.
 ask: What are you good at that has nothing to do with being big?
+riddle: The lion saw another angry lion looking up at him. Where was he looking?
+hint: It is deep and dark, with water at the bottom.
+answer: well
 ---
 
 ## 🌲🦁

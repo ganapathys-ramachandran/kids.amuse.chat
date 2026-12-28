@@ -4,6 +4,9 @@ emoji: 🦌🐢
 summary: A crow, a mouse, a tortoise and a deer are the best of friends. When a hunter's net catches one of them, the others have a plan.
 moral: True friends help each other, and each friend brings a different gift.
 ask: What is each of your friends really good at?
+riddle: What was the deer caught in?
+hint: It is made of string and full of holes.
+answer: net
 ---
 
 ## 🌳🐦

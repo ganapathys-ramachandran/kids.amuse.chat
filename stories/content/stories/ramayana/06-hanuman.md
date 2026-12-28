@@ -4,6 +4,9 @@ emoji: 🐒🌊
 summary: Rama meets Hanuman, the mighty monkey hero. Hanuman leaps across the ocean to find Sita.
 moral: With faith and courage, even the biggest task can be done.
 ask: What big thing would you try, if somebody told you that you could?
+riddle: What did Hanuman leap across?
+hint: It is big, blue and salty.
+answer: ocean
 ---
 
 ## 🐒🙏

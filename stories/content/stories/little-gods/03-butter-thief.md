@@ -4,6 +4,9 @@ emoji: 🧈🏺
 summary: Little Krishna loves butter so much that he climbs up to steal it. When his mother looks into his mouth, she sees something amazing.
 moral: Love is the biggest treasure, bigger than the whole universe.
 ask: What food do you love as much as Krishna loves butter?
+riddle: What did little Krishna love to eat most of all?
+hint: It is soft and white, and it comes from milk.
+answer: butter
 ---
 
 ## 🏡🧈

@@ -13,6 +13,10 @@ for it is added here, its pages use the English words. {n} is a number.
 | next | Next ▶ | அடுத்து ▶ |
 | lesson | The lesson | கதை சொல்லும் பாடம் |
 | talk | 💬 Talk about it: | 💬 பேசுவோம்: |
+| riddle | ✍️ Do you remember? | ✍️ நினைவிருக்கிறதா? |
+| hint | 💡 Hint | 💡 குறிப்பு |
+| answer | 🔑 Answer | 🔑 விடை |
+| write | Write it with the Magic pencil → | மந்திரப் பென்சிலால் எழுதுங்கள் → |
 | allStories | ← All stories | ← எல்லாக் கதைகளும் |
 | nextStory | Next story | அடுத்த கதை |
 | lastOne | That was the last one in this book. Pick another story → | இந்தப் புத்தகத்தின் கடைசிக் கதை இது. வேறு கதையைத் தேர்ந்தெடுங்கள் → |

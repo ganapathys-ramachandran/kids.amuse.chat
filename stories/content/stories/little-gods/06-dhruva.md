@@ -4,6 +4,9 @@ emoji: ⭐👦
 summary: Little Dhruva is pushed off his father's lap. He goes to the forest to pray, and becomes the bright North Star.
 moral: With patience and a steady heart, even a small child can reach the sky.
 ask: What do you do when something feels unfair?
+riddle: What did Dhruva become, high up in the sky?
+hint: It twinkles at night.
+answer: star
 ---
 
 ## 👑👦

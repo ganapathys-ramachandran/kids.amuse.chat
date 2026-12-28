@@ -4,6 +4,9 @@ emoji: 🦹💧
 summary: Tenali Raman hears thieves hiding in his garden at night. Instead of shouting for help, he has a cheeky plan.
 moral: A calm, clever mind can turn trouble into help.
 ask: Raman turned a problem into help. Has something annoying ever turned out well for you?
+riddle: The thieves pulled up bucket after bucket. What was in the buckets?
+hint: Plants drink it, and so do you.
+answer: water
 ---
 
 ## 🏡🌙

@@ -4,6 +4,9 @@ emoji: 🐕🏔️
 summary: Long after the war, Yudhishthira walks towards the heavens. A little dog follows him all the way, and Yudhishthira will not leave it behind.
 moral: Never abandon a friend who trusts you; loyalty and kindness are true greatness.
 ask: Which friend, person or animal, would you never leave behind?
+riddle: Who followed Yudhishthira all the way up the mountain?
+hint: It has four legs, and it wags its tail.
+answer: dog
 ---
 
 ## 👑🕊️

@@ -4,3 +4,5 @@ coding-games.js
 visits.js
 # Tables another part owns, built into site/js/data-<name>.js here too.
 study/content/data/language-letters.md
+# Each story's riddle, hint and answer, as data-trace-tales.js for the Magic pencil's Stories book.
+stories/content/stories

@@ -4,6 +4,9 @@ emoji: 🏠🕯️
 summary: Duryodhana builds a beautiful house for the Pandavas, but it is a trick. A wise uncle sends a secret message.
 moral: Stay alert and listen to wise friends; kindness and good planning keep us safe.
 ask: Which grown-ups would you go to, if something didn't feel right?
+riddle: The beautiful house was a trick. What was it made of?
+hint: Candles are made of it.
+answer: wax
 ---
 
 ## 🏠✨

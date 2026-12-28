@@ -4,6 +4,9 @@ emoji: 🐢🦢
 summary: Two geese can fly their tortoise friend to a new lake, as long as she keeps her mouth shut. Can she?
 moral: Think before you speak. Sometimes it is wise to stay quiet.
 ask: When is it hard for you to stay quiet? And when is it good to speak up?
+riddle: The geese held the two ends, and the tortoise held the middle. What was it?
+hint: It came from a tree.
+answer: stick
 ---
 
 ## 🏞️🐢🦢🦢

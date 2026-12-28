@@ -4,6 +4,9 @@ emoji: 🏺💭
 summary: A man is given a pot of flour and starts to dream about all the riches it will bring. But his dreams get bigger and bigger, until...
 moral: Dreams are good, but work makes them come true. Don't count your chickens before they hatch!
 ask: What do you dream about? What small thing could you do for it tomorrow?
+riddle: What did the daydreamer kick by mistake?
+hint: It was made of clay, and full of flour.
+answer: pot
 ---
 
 ## 🏺😊

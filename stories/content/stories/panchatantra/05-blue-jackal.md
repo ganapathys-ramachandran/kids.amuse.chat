@@ -4,6 +4,9 @@ emoji: 🦊💙
 summary: A jackal falls into a tub of blue dye and pretends to be a magical king. But can he hide who he really is?
 moral: Be yourself. Pretending to be someone else never lasts.
 ask: What do you like about being you?
+riddle: What colour was the jackal when he became king?
+hint: Look up at the sky on a sunny day.
+answer: blue
 ---
 
 ## 🌙🦊🏘️

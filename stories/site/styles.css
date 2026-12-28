@@ -184,6 +184,12 @@ a.potd-card:hover { border-color: var(--accent); }
 .page.moral h2 { margin: 0 0 0.4rem; }
 .page .ask { margin: 1rem 0 0; padding-top: 0.8rem; border-top: 2px dashed var(--moral-edge); font-size: 1.1rem; }
 .ask strong { display: block; }
+.riddle { margin: 1rem 0 0; padding-top: 0.8rem; border-top: 2px dashed var(--moral-edge); font-size: 1.1rem; }
+.riddle p { margin: 0 0 0.5rem; }
+.riddle strong { display: block; }
+.riddle details { margin: 0 0 0.6rem; }
+.riddle summary { cursor: pointer; padding: 0.35rem 0; font-weight: 700; }
+.riddle-answer { font-size: 1.4rem; font-weight: 700; }
 .reading .book { display: block; }
 .reading .page { min-height: 20rem; }
 .reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0.4rem 0 0.8rem; }

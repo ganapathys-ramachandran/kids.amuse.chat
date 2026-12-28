@@ -370,8 +370,8 @@
   // book (a question and a hint for each word and sentence; the answer is what you write).
   const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
   const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
-  const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["book", "📖 Book"]];
-  function sets({ words, letters, spell, lines, book }) {
+  const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["book", "📖 Book"], ["tales", "📚 Stories"]];
+  function sets({ words, letters, spell, lines, book, tales = [] }) {
     const english = (which) => words.map((r) => ({ letter: r[which], say: `${r[which]} is for ${r.word} ${r.picture}` }));
     const list = [
       { key: "ABC", label: "ABC", lang: "en", kind: "letters", letters: english("capital") },
@@ -391,11 +391,23 @@
       list.push({ key: `${lang}-lines`, label, lang, kind: "lines", letters: long });
       const pages = [...short, ...long].map((r) => ({ ...r, question: (page.get(r.meaning) || {}).question, hint: `${(page.get(r.meaning) || {}).hint} ${begins(r.letter)}` }));
       list.push({ key: `${lang}-book`, label, lang, kind: "book", letters: pages });
+      // One page for each story that has a riddle. Its own address (#ta-tales/blue-jackal) is what the story links to.
+      const told = tales.filter((r) => r.lang === lang).map((r) => ({
+        letter: r.answer, say: lang === "ta" ? `${r.answer}! ${r.picture}` : `You wrote ${r.answer}! ${r.picture}`, picture: r.picture, about: "", title: r.title, riddleTitle: blankOut(r.title, r.answer),
+        question: r.riddle, hint: `${r.hint} ${begins(r.answer, lang)}`, key: `${lang}-tales/${r.story}`, read: `../../stories/${r.book}/${r.story}/${lang === "en" ? "" : `${lang}/`}`,
+      }));
+      if (told.length) list.push({ key: `${lang}-tales`, label, lang, kind: "tales", letters: told });
     }
     return list;
   }
+  // A story's title while its riddle is open: any word that holds the answer becomes a blank to fill.
+  function blankOut(title, answer) {
+    const root = answer.toLowerCase().replace(/ம்$/, ""); // நீலம் becomes நீல in front of another word
+    return title.split(" ").map((w) => (w.toLowerCase().includes(root) ? "____" : w)).join(" ");
+  }
   // How the answer starts: its first word if it's a sentence, else its first letter.
-  function begins(text) {
+  function begins(text, lang) {
+    if (lang === "ta") return `முதல் எழுத்து “${clusters(text)[0]}”.`; // the Stories book is all in the story's language
     const first = text.split(" ")[0];
     return `It starts with “${first !== text ? first : clusters(text)[0]}”.`;
   }

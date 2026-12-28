@@ -4,6 +4,9 @@ emoji: 🌲👣
 summary: Rama is about to be crowned king. Then an old promise changes everything, and Rama keeps his father's word.
 moral: Keep your promises, and put others before yourself.
 ask: Which promise was hard for you to keep?
+riddle: Where did Rama, Sita and Lakshmana live for fourteen years?
+hint: It is full of trees.
+answer: forest
 ---
 
 ## 👑🎉

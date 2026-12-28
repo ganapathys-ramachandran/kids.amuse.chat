@@ -4,6 +4,9 @@ emoji: 🦁🙏
 summary: Young Prahlada loves Lord Vishnu, but his proud father wants everyone to worship only him. Vishnu protects his little devotee.
 moral: Faith and goodness give us courage; good always protects good.
 ask: What gives you courage when you're scared?
+riddle: Narasimha was half man. What was the other half?
+hint: It has a mane, and a very loud roar.
+answer: lion
 ---
 
 ## 👑😤

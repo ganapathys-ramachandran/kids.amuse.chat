@@ -7,7 +7,7 @@
   const L = root.TraceLogic;
   const { el, say, starsText } = root.GamesUI;
   const D = root.AmuseData;
-  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], book: D["trace-book"] });
+  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], book: D["trace-book"], tales: D["trace-tales"] });
   // How every letter is drawn. We draw them ourselves, not with the device's font, so the guide fits everywhere.
   const STROKES = new Map(D["trace-strokes"].map((r) => [r.letter, L.readStrokes(r.strokes)]));
   const SIGNS = L.readSigns(D["trace-signs"]);
@@ -59,6 +59,7 @@
 
   const lit = Object.fromEntries(SETS.map((s) => [s.key, new Map()])); // alphabet -> letter number -> best stars
   let set = SETS[0];
+  const isBook = () => set.kind === "book" || set.kind === "tales"; // both have pages with a question, a hint and an answer
   let level = "Beginner";
   let at = 0;
   let step = "trace"; // in the book: "ask" (blank lines), then "trace" the answer, then "alone" (blank lines again)
@@ -66,7 +67,7 @@
   let bits = []; // the word or sentence in finger-sized bits
   let bit = 0;
   let stars = []; // for each bit
-  const rules = () => L.LEVELS[set.kind === "book" ? "Beginner" : level];
+  const rules = () => L.LEVELS[isBook() ? "Beginner" : level];
   let shape = null; // { scale, strokes }: the letter's strokes on the pad
   let small = 1; // words and wide letters are smaller, so the pencil and its slack shrink too
   let guide = null;
@@ -200,12 +201,12 @@
   }
 
   function showTally() {
-    tally.textContent = `${{ letters: "Letters", words: "Words", lines: "Sentences", book: "Pages" }[set.kind]} lit: ${lit[set.key].size} of ${set.letters.length}`;
+    tally.textContent = `${{ letters: "Letters", words: "Words", lines: "Sentences", book: "Pages", tales: "Stories" }[set.kind]} lit: ${lit[set.key].size} of ${set.letters.length}`;
     const tiles = [...shelf.children];
     tiles.forEach((b, i) => {
       const stars = lit[set.key].get(i);
       b.className = `trace-tile${stars ? " lit" : ""}`;
-      b.setAttribute("aria-label", `${set.kind === "book" ? `Page ${i + 1}` : set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
+      b.setAttribute("aria-label", `${set.kind === "book" ? `Page ${i + 1}` : set.letters[i].riddleTitle || set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
       b.setAttribute("aria-pressed", String(i === at));
     });
   }
@@ -213,7 +214,7 @@
   // The next letter that isn't lit yet, or simply the next one when they all are.
   function after() {
     const n = set.letters.length;
-    if (set.kind === "book") return (at + 1) % n; // a book goes from page to page
+    if (isBook()) return (at + 1) % n; // a book goes from page to page
     for (let k = 1; k < n; k++) if (!lit[set.key].has((at + k) % n)) return (at + k) % n;
     return (at + 1) % n;
   }
@@ -223,7 +224,7 @@
     hinted = false;
     const text = set.letters[at].letter;
     bits = set.kind === "letters" ? [text] : L.bits(text, STROKES, SIGNS);
-    if (set.kind === "book") return blank("ask");
+    if (isBook()) return blank("ask");
     step = "trace";
     startBit(0);
   }
@@ -271,11 +272,11 @@
   // The words above the pad, and only the buttons that make sense right now.
   function showPage() {
     const now = set.letters[at];
-    const book = set.kind === "book";
+    const book = isBook();
     const parts = [];
     if (book) {
-      parts.push(el("p", { className: "page-number", textContent: `Page ${at + 1} of ${set.letters.length}` }), el("p", { className: "page-ask", textContent: now.question }));
-      if (hinted) parts.push(el("p", { className: "page-hint", textContent: `💡 ${now.hint}` }));
+      parts.push(el("p", { className: "page-number", lang: now.title ? set.lang : "en", textContent: now.title ? `${now.picture} ${step === "ask" ? now.riddleTitle : now.title}` : `Page ${at + 1} of ${set.letters.length}` }), el("p", { className: "page-ask", lang: now.title ? set.lang : "en", textContent: now.question }));
+      if (hinted) parts.push(el("p", { className: "page-hint", lang: now.title ? set.lang : "en", textContent: `💡 ${now.hint}` }));
     }
     if (set.kind !== "letters" && step !== "ask") {
       const words = el("p", { className: "page-words", lang: set.lang }, el("span", { "aria-hidden": "true", textContent: `${now.picture} ` }));
@@ -289,6 +290,7 @@
       parts.push(words);
       if (now.about) parts.push(el("p", { className: "page-about", textContent: now.about }));
     }
+    if (now.read) parts.push(el("p", { className: "page-about" }, el("a", { href: now.read, textContent: "📖 Read this story" })));
     page.replaceChildren(...parts);
     page.hidden = !parts.length;
     page.className = `trace-page${book ? " book" : ""}`;
@@ -426,11 +428,11 @@
   // The same language again, if there is one, when you go from letters to words to the book.
   function pickKind(kind) {
     const lang = set.lang;
-    pickSet(SETS.find((s) => s.kind === kind && s.lang === lang));
+    pickSet(SETS.find((s) => s.kind === kind && s.lang === lang) || SETS.find((s) => s.kind === kind)); // stories are in fewer languages
   }
-  function pickSet(s) {
+  function pickSet(s, first = 0) {
     set = s;
-    const book = s.kind === "book";
+    const book = isBook();
     mark(kindButtons, L.KINDS.find(([kind]) => kind === s.kind)[1]);
     const setButtons = SETS.filter((o) => o.kind === s.kind).map((o) => {
       const b = button(o.label, () => pickSet(o));
@@ -441,10 +443,10 @@
     mark(setButtons, s.label);
     levelRow.hidden = book;
     shelf.lang = s.lang;
-    shelf.className = `trace-shelf${{ letters: "", words: " words", lines: " lines", book: "" }[s.kind]}`;
-    shelf.setAttribute("aria-label", { letters: "Pick a letter", words: "Pick a word", lines: "Pick a sentence", book: "Pick a page" }[s.kind]);
-    shelf.replaceChildren(...s.letters.map((r, i) => button(book ? String(i + 1) : r.picture ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
-    start(0);
+    shelf.className = `trace-shelf${{ letters: "", words: " words", lines: " lines", book: "", tales: "" }[s.kind]}`;
+    shelf.setAttribute("aria-label", { letters: "Pick a letter", words: "Pick a word", lines: "Pick a sentence", book: "Pick a page", tales: "Pick a story" }[s.kind]);
+    shelf.replaceChildren(...s.letters.map((r, i) => button(s.kind === "tales" ? r.picture : book ? String(i + 1) : r.picture ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
+    start(first);
   }
 
   stage.replaceChildren(
@@ -452,7 +454,10 @@
     setRow, page, pad, bar, line,
     el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next), levelRow, tally, shelf, sheet);
   mark(levelButtons, level);
-  pickSet(SETS.find((s) => `#${s.key}` === root.location.hash) || set); // trace/#ta opens on Tamil, #ta-book on its book
+  // trace/#ta opens on Tamil, #ta-book on its book, and #ta-tales/blue-jackal on that story's page.
+  const places = SETS.flatMap((s) => [[s, 0, s.key], ...s.letters.map((r, i) => [s, i, r.key])]);
+  const [openSet, openAt] = places.find(([, , key]) => `#${key}` === root.location.hash) || [set, 0];
+  pickSet(openSet, openAt);
   // Read-only hooks for the browser tests.
   root.TraceGame = { dots: () => dots.map((d) => d.slice()), size: [W, H], at: () => at, set: () => set.key, lit: () => [...lit[set.key].keys()], traced: () => traced, hidden: () => hidden, strokes: () => shape.strokes.map((s) => s.map((p) => p.slice())), stroke: () => guide.stroke(), full: () => progress(), showing: () => showing !== 0, step: () => step, bits: () => bits.slice(), bit: () => bit, done: () => done, ink: () => strokes.length };
 })(typeof window !== "undefined" ? window : undefined);

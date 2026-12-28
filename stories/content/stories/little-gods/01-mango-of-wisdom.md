@@ -4,6 +4,9 @@ emoji: 🥭🦚
 summary: Sage Narada brings one special mango to Mount Kailash. Shiva and Parvati say it will go to whichever son goes around the world first.
 moral: Our parents are our whole world; think wisely, not only quickly.
 ask: Who is your whole world? How would you walk around them?
+riddle: What golden fruit did Sage Narada bring?
+hint: It is sweet and juicy, and it ripens in summer.
+answer: mango
 ---
 
 ## 🏔️🥭

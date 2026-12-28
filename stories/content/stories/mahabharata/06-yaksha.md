@@ -4,6 +4,9 @@ emoji: ❓🌊
 summary: The thirsty brothers find a lake guarded by a mysterious voice. Only Yudhishthira stops to answer its questions.
 moral: Listen carefully and think before you act; wisdom and fairness matter most.
 ask: If you could ask one very big question, what would it be?
+riddle: Where did the thirsty brothers hear the mysterious voice?
+hint: It is full of water, with land all round.
+answer: lake
 ---
 
 ## 🌲😓

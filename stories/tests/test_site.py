@@ -167,6 +167,27 @@ class StoriesSiteTests(unittest.TestCase):
                 self.assertIn(q.group(1), html_lib.unescape(html), rel)
                 self.assertLess(html.index('<article class="page moral">'), html.index('<p class="ask">'), rel)
 
+    def test_a_riddle_with_its_hint_and_answer_closed_and_a_link_to_write_it(self):
+        shelf = SITE.parent / "content" / "stories"
+        pencil = (REPO / "games" / "site" / "js" / "data-trace-tales.js").read_text(encoding="utf-8")
+        for p in shelf.glob("*/[0-9]*.md"):
+            meta = dict(re.findall(r"^(\w+): (.*)$", p.read_text(encoding="utf-8").split("---")[1], re.M))
+            stem, _, code = p.stem.partition(".")
+            rel = f"{p.parent.name}/{stem[3:]}/{code + '/' if code else ''}index.html"
+            html = html_lib.unescape(self.pages[rel].html)
+            if p.parent.name in ("panchatantra", "tenali-raman", "ramayana", "mahabharata", "little-gods"):
+                self.assertIn("riddle", meta, rel)
+            self.assertEqual(html.count('<div class="riddle">'), 1 if "riddle" in meta else 0, rel)
+            if "riddle" not in meta:
+                continue
+            block = html[html.index('<div class="riddle">'):html.index("</article>", html.index('<div class="riddle">'))]
+            for key in ("riddle", "hint", "answer"):
+                self.assertIn(meta[key], block, rel)
+                self.assertIn(json.dumps(meta[key], ensure_ascii=False), pencil, rel)
+            self.assertEqual(block.count("<details>"), 2, f"{rel}: closed until asked for")
+            up = "../" * (3 if not code else 4)
+            self.assertIn(f'href="{up}games/trace/#{code or "en"}-tales/{stem[3:]}"', block, rel)
+
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
         for rel, page in self.pages.items():
             if rel in SHELVES:
@@ -378,6 +399,9 @@ class StoryContentTests(unittest.TestCase):
             "06-too-short.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nOnly one page.\n",
             "06-words-as-art.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## A tree\nText.\n\n" + good_pages,
             "06-ask-tells.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nask: Tell me.\n---\n\n" + good_pages,
+            "06-half-a-riddle.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nriddle: Who?\nanswer: cat\n---\n\n" + good_pages,
+            "06-riddle-tells.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nriddle: Is it a cat?\nhint: It purrs.\nanswer: cat\n---\n\n" + good_pages,
+            "06-long-answer.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nriddle: Who?\nhint: It purrs.\nanswer: the little cat\n---\n\n" + good_pages,
             "06-html.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n<b>Bold</b> text.\n\n" + good_pages,
             "06-link.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nSee https://example.com now.\n\n" + good_pages,
             "06-empty-page.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n\n" + good_pages,

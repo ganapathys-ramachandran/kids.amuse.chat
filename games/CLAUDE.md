@@ -57,11 +57,13 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   arrows, pale to trace, dotted to join, empty boxes. `js/trace-sheet.js` (`plan()` pure and tested for every letter and word), print styles at
   the end of `styles.css`, `window.print()` only. Look at a sample with headless Chrome's `--print-to-pdf` and `trace/index.html#ta`.
 - **Magic pencil: words, sentences and the book** (user, 2026-12-28: "Words in magic pencil works only with English. We should add words and then
-  sentences… a book view where there is a question with hint and answer and kid can trace and write"). Four modes (🔤 Letters, 🐱 Words, 💬 Sentences,
+  sentences… a book view where there is a question with hint and answer and kid can trace and write"). Modes (🔤 Letters, 🐱 Words, 💬 Sentences,
   📖 Book) x seven languages; links: `trace/#ta`, `#ta-words`, `#ta-lines`, `#ta-book`.
   - Tables: `trace-spell.md` (words), `trace-lines.md` (sentences), `trace-book.md` (one riddle and hint per *meaning*, shared by all languages),
     `trace-signs.md` (Tamil and Devanagari vowel signs and how they join on). `join()` in `trace-logic.js` puts a cluster together; a joined
     letter that changes shape (பூ, து) has its own row in `trace-strokes.md`. The tests name any letter that still needs drawing.
   - Long words and sentences come in finger-sized bits (`bits()`), the next one by itself. The book: blank lines (never marked), 💡 hint,
     🔑 answer to trace, ✍️ on my own. Same spelling and sounds as Study's `language-words.md` (tested).
+  - **📚 Stories** (fifth mode, same day): a page for each story's riddle, in English and Tamil, built from the stories' own front matter
+    (`stories/content/stories` in `shared.txt` -> `data-trace-tales.js`). `#ta-tales`, or `#ta-tales/<story>` for one page; "📖 Read this story" goes back.
   - Check new shapes against the real font on a grid before trusting them. A fluent reader's check is still welcome.

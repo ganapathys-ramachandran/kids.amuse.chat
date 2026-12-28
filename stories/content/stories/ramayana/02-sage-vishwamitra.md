@@ -4,6 +4,9 @@ emoji: 🧘🏹
 summary: A great sage asks young Rama and Lakshmana to protect his sacred fire. It is their first adventure away from home.
 moral: Being brave means helping others, even when it is hard.
 ask: What was your first little adventure away from home?
+riddle: What did Rama and Lakshmana guard for the sage?
+hint: It is bright and warm, and it burns.
+answer: fire
 ---
 
 ## 🧘🏰

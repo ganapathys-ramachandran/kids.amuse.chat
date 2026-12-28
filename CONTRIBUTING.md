@@ -62,6 +62,9 @@ Every story is one Markdown file in `stories/content/stories/<book>/`. Drop a fi
 - Inside: front matter (`title`, `emoji`, `summary`, `moral`), then one `## 🌳🐒` line per page (the page's
   picture, emoji only) with a few short sentences under it. Retell old stories in your own words.
 - Optional `ask:` in the front matter is one question for the child and the grown-up to talk about, with no right answer.
+- Optional `riddle:`, `hint:` and `answer:` (all three together) ask about the story itself. The answer is **one short word** from the story;
+  the riddle and hint must not contain it. It appears after the lesson, and as a page in Magic pencil's 📚 Stories book to trace and write.
+  If a test says a letter isn't in `games/content/data/trace-strokes.md`, pick another word or ask us to draw it.
 - A **new language** works straight away: it gets its own bookshelf and a place in the 🌐 menu. Until someone
   adds a column for it to `stories/content/stories/languages.md`, its buttons use English words; add
   `language: हिन्दी` to the front matter so the menu shows its name. Optional `book.<code>.md` gives the

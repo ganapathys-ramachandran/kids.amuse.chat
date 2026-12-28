@@ -458,6 +458,30 @@
       }
       button("🔤 Letters").click();
     });
+    test("the Stories book: a riddle in the story's own language, its hint and answer, and the way back to the story", async () => {
+      button("中文").click();
+      button("📚 Stories").click();
+      eq([T.set(), T.step()], ["en-tales", "ask"], "no Mandarin stories yet, so English ones");
+      button("தமிழ்").click();
+      const text = () => $(".trace-page", stage).textContent;
+      eq([T.set(), T.lit()], ["ta-tales", []]);
+      assert(/அயோத்தியின் ____ இளவரசர்கள்.*\?/.test(text()) && !stage.textContent.includes("நான்கு"), "no answer yet, not even in the title");
+      eq($(".trace-page a", stage).getAttribute("href"), "../../stories/ramayana/four-princes/ta/");
+      button("💡 Hint").click();
+      assert(/“நா”/.test(text()), text());
+      button("🔑 Show the answer").click();
+      assert(/அயோத்தியின் நான்கு/.test(text()), "now the whole title");
+      await writeAll();
+      eq(T.lit(), [0]);
+      assert(/நான்கு!/.test(says()) && !button("✍️ Now on my own").hidden, says());
+      button("Next page ▶").click();
+      eq([T.at(), T.step()], [1, "ask"]);
+      for (const name of ["தமிழ்", "English"]) {
+        button(name).click();
+        $$(".trace-tile", stage).forEach((tile) => { tile.click(); noNull(); button("🔑 Show the answer").click(); noNull(); });
+      }
+      button("🔤 Letters").click();
+    });
     test("every letter can be written stroke by stroke, at every level", async () => {
       for (const level of ["Intermediate", "Advanced", "Beginner"]) {
         button(level).click();

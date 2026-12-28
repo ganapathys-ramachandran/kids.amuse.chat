@@ -4,6 +4,9 @@ emoji: 🏹💐
 summary: In Mithila there is a mighty bow that no one can lift. Whoever strings it will marry Princess Sita.
 moral: True strength is gentle and humble.
 ask: Who do you know who is strong and gentle at the same time?
+riddle: What did Rama lift that nobody else could?
+hint: It bends, and it sends arrows.
+answer: bow
 ---
 
 ## 🏰🌸
