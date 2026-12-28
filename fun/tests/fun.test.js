@@ -5,38 +5,22 @@ const assert = require("node:assert/strict");
 const L = require("../site/js/fun-logic.js");
 const JOKES = require("../site/js/data-jokes.js");
 const TRIVIA = require("../site/js/data-trivia.js");
-const CSS = require("node:fs").readFileSync(`${__dirname}/../site/styles.css`, "utf8");
+const FIBS = require("../site/js/data-fibs.js");
+const PIECES = require("../site/js/data-story-pieces.js");
+const PLANS = require("../site/js/data-story-plans.js");
 
 function seeded(seed) {
   let s = seed * 7919; // small seeds would all start with a small number
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-test("jokes: complete, short, each once, told by a friend with a face", () => {
-  assert.ok(JOKES.length >= 50);
-  assert.equal(new Set(JOKES.map((j) => j.ask)).size, JOKES.length);
-  for (const j of JOKES) {
-    assert.ok(L.JOKE_KINDS[j.kind], j.kind);
-    assert.ok(CSS.includes(`.face-${j.who} {`), j.who);
-    assert.ok(j.reply.length <= 28 && /[?!]$/.test(j.reply), j.reply);
-    assert.ok(j.ask.length <= 120 && j.punch.length <= 120, j.ask);
-    assert.equal(j.punch.split("*").length % 2, 1, "slanted words are closed");
-    if (j.kind === "knock") assert.equal(j.reply, `${j.ask} who?`);
+// What's in the tables (lengths, faces, repeats, kind words) is checked by tools/check_project.py.
+test("groups are the buttons: they come from the table, in order, and fit on one", () => {
+  assert.deepEqual(L.groups([{ k: "b" }, { k: "a" }, { k: "b" }], "k"), ["b", "a"]);
+  for (const [rows, key] of [[JOKES, "kind"], [TRIVIA, "topic"]]) {
+    const g = L.groups(rows, key);
+    assert.ok(g.length >= 4 && g.length <= 9, String(g));
   }
-  for (const k of Object.keys(L.JOKE_KINDS)) assert.ok(JOKES.filter((j) => j.kind === k).length >= 10, k);
-});
-
-test("trivia: complete, short, three different answers", () => {
-  assert.ok(TRIVIA.length >= 30);
-  assert.equal(new Set(TRIVIA.map((t) => t.question)).size, TRIVIA.length);
-  for (const t of TRIVIA) {
-    assert.ok(L.TOPICS[t.topic], t.topic);
-    assert.match(t.question, /\?$/);
-    assert.equal(new Set([t.right, t.wrong1, t.wrong2]).size, 3, t.question);
-    for (const o of [t.right, t.wrong1, t.wrong2]) assert.ok(o.length <= 28, o);
-    assert.ok(t.why.length <= 160, t.why);
-  }
-  for (const k of Object.keys(L.TOPICS)) assert.ok(TRIVIA.filter((t) => t.topic === k).length >= 5, k);
 });
 
 test("dealing: everything once before anything twice, never the same twice in a row", () => {
@@ -45,8 +29,8 @@ test("dealing: everything once before anything twice, never the same twice in a 
     const all = JOKES.map(() => deal(null));
     assert.equal(new Set(all).size, JOKES.length);
     assert.notEqual(deal(null), all[all.length - 1]);
-    const food = Array.from({ length: 40 }, () => deal("food"));
-    assert.ok(food.every((j, i) => j.kind === "food" && j !== food[i - 1]));
+    const food = Array.from({ length: 40 }, () => deal("🥞 Food"));
+    assert.ok(food.every((j, i) => j.kind === "🥞 Food" && j !== food[i - 1]));
   }
   const one = L.dealer([{ k: "a" }], "k", Math.random);
   assert.ok(one("a") && one("a"), "a single row still works");
@@ -55,7 +39,7 @@ test("dealing: everything once before anything twice, never the same twice in a 
 test("a joke's steps end on the punchline, and a knock knock has three", () => {
   for (const j of JOKES) {
     const s = L.jokeSteps(j);
-    assert.equal(s.length, j.kind === "knock" ? 3 : 2);
+    assert.equal(s.length, L.isKnock(j) ? 3 : 2);
     assert.deepEqual(s[s.length - 1], { say: j.punch, reply: null });
     assert.ok(s.slice(0, -1).every((x) => x.reply));
   }
@@ -69,4 +53,47 @@ test("a question keeps all its answers, in a different order each time", () => {
     places.add(q.options.indexOf(q.right));
   }
   assert.equal(places.size, 3);
+});
+
+test("two truths and a fib: the number always points at the made-up one", () => {
+  const places = new Set();
+  for (let seed = 1; seed < 60; seed++) {
+    for (const row of FIBS) {
+      const f = L.fibs(row, seeded(seed));
+      assert.equal(f.lines[f.fib - 1], row.fib);
+      assert.equal(new Set(f.lines).size, 3);
+      places.add(f.fib);
+    }
+  }
+  assert.equal(places.size, 3);
+});
+
+test("of the day: the same all day, different tomorrow, and everything gets its turn", () => {
+  assert.equal(L.dayNumber(new Date(2026, 0, 1, 0, 5)), L.dayNumber(new Date(2026, 0, 1, 23, 55)));
+  assert.equal(L.dayNumber(new Date(2026, 0, 2)) - L.dayNumber(new Date(2026, 0, 1)), 1);
+  for (const rows of [JOKES, TRIVIA, [1, 2, 3, 4, 5, 6, 7], [1]]) {
+    const start = L.dayNumber(new Date(2026, 11, 27));
+    assert.equal(new Set(rows.map((_, i) => L.ofTheDay(rows, start + i))).size, rows.length);
+    assert.ok(L.ofTheDay(rows, -3) !== undefined);
+  }
+});
+
+test("names go into a story, with a capital at the start of a sentence", () => {
+  const names = { hero: "Kutti", helper: "the crow" };
+  assert.equal(L.fill("{hero} saw {helper}. {helper} waved.", names), "Kutti saw the crow. The crow waved.");
+  assert.equal(L.fill('"Hi!" said {helper}. *Boo!* {helper} ran.', names), '"Hi!" said the crow. *Boo!* The crow ran.');
+});
+
+test("every story anybody can make is complete, with no name missing and no part too long", () => {
+  const of = (kind) => PIECES.filter((p) => p.kind === kind);
+  let count = 0;
+  for (const hero of of("hero")) for (const place of of("place")) for (const trouble of of("trouble")) for (const helper of of("helper")) {
+    for (const plan of PLANS.filter((p) => p.trouble === trouble.id)) for (const ending of of("ending")) {
+      const parts = L.story({ hero, place, trouble, helper, plan, ending });
+      assert.equal(parts.length, 6);
+      for (const p of parts) assert.ok(p.length <= 330 && !/[{}]|undefined/.test(p), p);
+      count++;
+    }
+  }
+  assert.ok(count >= 3000, `${count} stories`);
 });

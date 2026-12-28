@@ -1,13 +1,26 @@
-# kids.amuse.chat/fun: silly jokes and trivia
+# kids.amuse.chat/fun: small chats
 
-Added 2026-12-27 (user: "have silly jokes as another section", "also like trivia's", "it could be a good chat").
-Read the root `CLAUDE.md` first (core principles). Served at https://kids.amuse.chat/fun/.
+Added 2026-12-27 (user: "have silly jokes as another section", "also like trivia's", "it could be a good chat", then "let's do all of them"
+to a list of ideas, and "make sure code is modular for anyone to submit"). Read the root `CLAUDE.md` first (core principles).
+Served at https://kids.amuse.chat/fun/.
 
-- `/fun/jokes/` and `/fun/trivia/` are **chats**: food friends talk in bubbles, the child taps replies. `js/fun-chat.js` draws the chat,
-  `js/jokes.js` and `js/trivia.js` run the talk, `js/fun-logic.js` is pure (dealing without repeats, joke steps, shuffled answers).
-- Jokes and questions are tables: `content/data/jokes.md`, `content/data/trivia.md` -> `site/js/data-*.js` by `engine/build.py`.
-  Kind jokes only (never about looks, countries, families or being clever). Trivia: only facts that are easy to check and won't change soon.
-- For the parent beside the child: "🙋 My turn!" (tell a joke aloud) and "🙋 Ask a grown-up" (read the question out).
-- A wrong guess is never scolded; you can keep guessing. Nothing is kept, stored or sent.
-- Faces in `site/styles.css` are copied from Study; a test keeps them the same. A new teller needs a face there and a name in `fun-chat.js`.
-- Tests: `python3 -m unittest discover tests` (static, privacy, browser) and `node --test tests/fun.test.js`.
+## How it's made
+- **`content/chats.md` is the list of chats**: one row = one page (`engine/templates/fun.html`) and one card, both made by `engine/build.py`.
+  Never edit `site/<chat>/index.html` or the cards.
+- **Words are tables** in `content/data/`, built into `site/js/data-*.js`. The first column of a grouped table (`kind`, `topic`, `lang`) is the
+  button itself, emoji and all, so a new group needs no code. `content/rules.json` has each table's rules, enforced by `tools/check_project.py`.
+- `js/fun-chat.js` draws the chat: `FunChat.start()` gives a script its tables, `say(lines, buttons)` and `guess(...)` (a wrong guess is never
+  scolded). `js/fun-logic.js` is pure (dealing without repeats, story filling, of the day). One small script per kind of chat.
+- `js/guide.js` runs any step-by-step table (kitchen, feelings, festivals): `hello` rows, topics, `bye`. New ones need no code.
+- `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
+
+## Words
+- Jokes: kind, never about looks, countries, families or being clever. Trivia and fibs: easy to check, won't change soon.
+- Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Feelings: every feeling is allowed; its `bye` always says to tell a
+  grown-up you trust. Festivals: as a respectful guest, "many families", never "everybody".
+- Something for the parent in every chat: my turn, ask somebody near you, do it together. Nothing is kept, stored or sent.
+
+## Tests
+- `python3 -m unittest discover tests`: privacy and links for every row of `chats.md`; `test_browser.py` opens every chat in Chrome, taps 250 random
+  replies, and runs the tests written for that chat (`browser/fun-tests.js`). `node --test tests/fun.test.js`: the logic, and all 3,000+ stories.
+- Faces in `site/styles.css` are copied from Study; a test keeps them the same. A new friend needs a face there and a name in `fun-chat.js`.

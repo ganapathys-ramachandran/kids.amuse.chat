@@ -70,6 +70,14 @@ Read the sound, then find the letter. 👂
 {{widget esJoins}}
 
 → [Chapter 3 quiz ▶](#c3q1)
+→ [Try it together 🏠](#c3home)
+→ [Chapter 3 start](#spanish3)
+
+## c3home
+
+🏠 **Do it together:** Make a **cha** cha cha! Step, step, *cha-cha-cha*. One of you calls **que**, **lla** or **cha**, and the other one shouts it back in time.
+
+→ [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#spanish3)
 
 ## c3q1 @pongal

@@ -76,6 +76,7 @@
     "c1c",
     "c1write",
     "c1game",
+    "c1home",
     "c1q1",
     "c1q1Yes",
     "c1q1No",
@@ -112,6 +113,7 @@
     "c2d",
     "c2write",
     "c2game",
+    "c2home",
     "c2q1",
     "c2q1Yes",
     "c2q1No",
@@ -146,6 +148,7 @@
     "c3b",
     "c3c",
     "c3game",
+    "c3home",
     "c3q1",
     "c3q1Yes",
     "c3q1No",
@@ -180,6 +183,7 @@
     "c4b",
     "c4c",
     "c4game",
+    "c4home",
     "c4q1",
     "c4q1Yes",
     "c4q1No",
@@ -214,6 +218,7 @@
     "c5b",
     "c5c",
     "c5game",
+    "c5home",
     "c5q1",
     "c5q1Yes",
     "c5q1No",
@@ -248,6 +253,7 @@
     "c6b",
     "c6c",
     "c6game",
+    "c6home",
     "c6q1",
     "c6q1Yes",
     "c6q1No",
@@ -282,6 +288,7 @@
     "c7b",
     "c7c",
     "c7game",
+    "c7home",
     "c7q1",
     "c7q1Yes",
     "c7q1No",
@@ -316,6 +323,7 @@
     "c8b",
     "c8c",
     "c8game",
+    "c8home",
     "c8q1",
     "c8q1Yes",
     "c8q1No",
@@ -350,6 +358,7 @@
     "c9b",
     "c9c",
     "c9game",
+    "c9home",
     "c9q1",
     "c9q1Yes",
     "c9q1No",
@@ -384,6 +393,7 @@
     "c10b",
     "c10c",
     "c10game",
+    "c10home",
     "c10q1",
     "c10q1Yes",
     "c10q1No",
@@ -418,6 +428,7 @@
     "c11b",
     "c11c",
     "c11game",
+    "c11home",
     "c11q1",
     "c11q1Yes",
     "c11q1No",
@@ -452,6 +463,7 @@
     "c12b",
     "c12c",
     "c12game",
+    "c12home",
     "c12q1",
     "c12q1Yes",
     "c12q1No",
@@ -486,6 +498,7 @@
     "c13b",
     "c13c",
     "c13game",
+    "c13home",
     "c13q1",
     "c13q1Yes",
     "c13q1No",
@@ -520,6 +533,7 @@
     "c14b",
     "c14c",
     "c14game",
+    "c14home",
     "c14q1",
     "c14q1Yes",
     "c14q1No",
@@ -554,6 +568,7 @@
     "c15b",
     "c15c",
     "c15game",
+    "c15home",
     "c15q1",
     "c15q1Yes",
     "c15q1No",
@@ -985,6 +1000,25 @@
      "to": "c1q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c1home"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "sanskrit1"
+    }
+   ]
+  },
+  "c1home": {
+   "say": [
+    "🏠 **Do it together:** Clap the vowels: one clap for **अ**, two for **आ**. One of you says them with eyes closed, and the other one claps. Then swap."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 quiz ▶",
+     "to": "c1q1"
+    },
+    {
      "label": "Chapter 1 start",
      "to": "sanskrit1"
     }
@@ -1312,6 +1346,25 @@
      "to": "c2q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c2home"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "sanskrit2"
+    }
+   ]
+  },
+  "c2home": {
+   "say": [
+    "🏠 **Do it together:** Say **क**, then **म**, and feel where they start. One is at the back of your mouth, the other one at your lips! Find out where a few more live."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 2 quiz ▶",
+     "to": "c2q1"
+    },
+    {
      "label": "Chapter 2 start",
      "to": "sanskrit2"
     }
@@ -1568,6 +1621,25 @@
      "to": "c3q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c3home"
+    },
+    {
+     "label": "Chapter 3 start",
+     "to": "sanskrit3"
+    }
+   ]
+  },
+  "c3home": {
+   "say": [
+    "🏠 **Do it together:** Draw a letter with your finger on somebody's back: **का** or **कि**. Can they feel which one it is? Then swap. Tickling isn't a letter."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 3 quiz ▶",
+     "to": "c3q1"
+    },
+    {
      "label": "Chapter 3 start",
      "to": "sanskrit3"
     }
@@ -1792,6 +1864,25 @@
     {
      "widget": "saHello"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c4home"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "sanskrit4"
+    }
+   ]
+  },
+  "c4home": {
+   "say": [
+    "🏠 **Do it together:** Say **नमस्ते** (*namaste*) to each other very slowly, hands together. Then tell each other one thing you'd like to say **धन्यवादः** for."
    ],
    "replies": [
     {
@@ -2052,6 +2143,25 @@
      "to": "c5q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c5home"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "sanskrit5"
+    }
+   ]
+  },
+  "c5home": {
+   "say": [
+    "🏠 **Do it together:** Do ten slow stretches together, and count them out loud, up to **दश** (*dasha*). Many yoga teachers count in Sanskrit, too."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
      "label": "Chapter 5 start",
      "to": "sanskrit5"
     }
@@ -2281,6 +2391,25 @@
     {
      "widget": "saAnimals"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c6home"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "sanskrit6"
+    }
+   ]
+  },
+  "c6home": {
+   "say": [
+    "🏠 **Do it together:** Be an animal, with no sound. The others guess: **गजः**, **मयूरः** or **मत्स्यः**? The fish is the hardest. Nobody knows why."
    ],
    "replies": [
     {
@@ -2531,6 +2660,25 @@
      "to": "c7q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c7home"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "sanskrit7"
+    }
+   ]
+  },
+  "c7home": {
+   "say": [
+    "🏠 **Do it together:** Draw your family tree. Put **पितामहः** (*pitaamahah*) at the top, and yourself at the bottom. Who's missing? Ask for their names."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "sanskrit7"
     }
@@ -2767,6 +2915,25 @@
     {
      "widget": "saColours"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c8home"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "sanskrit8"
+    }
+   ]
+  },
+  "c8home": {
+   "say": [
+    "🏠 **Do it together:** One of you calls a colour: **नीलः**! Everybody runs to touch something blue. The last one there calls the next colour."
    ],
    "replies": [
     {
@@ -3017,6 +3184,25 @@
      "to": "c9q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c9home"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "sanskrit9"
+    }
+   ]
+  },
+  "c9home": {
+   "say": [
+    "🏠 **Do it together:** Point at things and ask **एतत् किम्?** (*etat kim?*), what is this? Say the answer in any language you know. How many languages have you got between you?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
      "label": "Chapter 9 start",
      "to": "sanskrit9"
     }
@@ -3253,6 +3439,25 @@
     {
      "widget": "saActions"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "sanskrit10"
+    }
+   ]
+  },
+  "c10home": {
+   "say": [
+    "🏠 **Do it together:** Play statues. One calls **अहं धावामि** or **अहं गायामि**, and everybody does it. Clap, and freeze! Whoever wobbles calls next."
    ],
    "replies": [
     {
@@ -3503,6 +3708,25 @@
      "to": "c11q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "sanskrit11"
+    }
+   ]
+  },
+  "c11home": {
+   "say": [
+    "🏠 **Do it together:** Hide a spoon. The others may only ask **कुत्र?** (*kutra?*), where? You answer *hot* or *cold*. Then somebody else hides it."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
      "label": "Chapter 11 start",
      "to": "sanskrit11"
     }
@@ -3739,6 +3963,25 @@
     {
      "widget": "saTime"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "sanskrit12"
+    }
+   ]
+  },
+  "c12home": {
+   "say": [
+    "🏠 **Do it together:** At bedtime, each of you says one thing about **ह्यः**, one about **अद्य** and one about **श्वः**. The rest can be in any language."
    ],
    "replies": [
     {
@@ -3995,6 +4238,25 @@
      "to": "c13q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "sanskrit13"
+    }
+   ]
+  },
+  "c13home": {
+   "say": [
+    "🏠 **Do it together:** Make new words like Sanskrit does: put two together! *Sun* + *rise*, *moon* + *light*. Now a silly one: *spoon* + *mountain*. What is it?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
      "label": "Chapter 13 start",
      "to": "sanskrit13"
     }
@@ -4231,6 +4493,25 @@
     {
      "widget": "saStory"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "sanskrit14"
+    }
+   ]
+  },
+  "c14home": {
+   "say": [
+    "🏠 **Do it together:** Act it out with a blanket for the net. One of you is **सिंहः**, the lion, and the other is **मूषकः**, the mouse. Who saves whom? Then swap."
    ],
    "replies": [
     {
@@ -4480,6 +4761,25 @@
     {
      "widget": "saPoem"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "sanskrit15"
+    }
+   ]
+  },
+  "c15home": {
+   "say": [
+    "🏠 **Do it together:** **वसुधैव कुटुम्बकम्**: the whole world is one family. Find a country on a map that none of you has been to. How would you say hello to a cousin there?"
    ],
    "replies": [
     {

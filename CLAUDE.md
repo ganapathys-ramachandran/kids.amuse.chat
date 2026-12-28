@@ -18,7 +18,7 @@ together); private, free, no ads.
 | `games/` | `/games/` | 18 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Picture-book stories in English and Tamil (sacred stories, fables, proverbs, Tenali Raman); read `stories/CLAUDE.md` |
-| `fun/` | `/fun/` | Silly jokes and Trivia, both chats (user, 2026-12-27); read `fun/CLAUDE.md` |
+| `fun/` | `/fun/` | 11 small chats: jokes, riddles, trivia, twisters, story maker, kitchen, feelings, festivals… (user, 2026-12-27); read `fun/CLAUDE.md` |
 | `art/` | `/art/` | Art studio: draw pad (mirror, kaleidoscope, stickers, save PNG) and colouring pages; read `art/CLAUDE.md` |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |
@@ -28,6 +28,9 @@ together); private, free, no ads.
   CONTRIBUTING, CONTRIBUTORS, PR template and the secrets scan (`.github/scripts/secrets_audit.py`) are at the root.
 - CI (`.github/workflows/pages.yml`): secrets scan, then root + study + music tests (incl. headless Chrome),
   then assemble and deploy. Pushing to `main` deploys.
+- **Project checks** (user, 2026-12-27: "modular for anyone to submit… some sort of discipline or checks, if some checks are missing flag
+  then"): `tools/check_project.py`, first CI step in `test`. Errors block a PR; warnings ask a person. Every table needs rules
+  (`<part>/content/rules.json`) or a test; every part needs tests, notes, CI, SECTIONS and docs. `tests/test_check_project.py` breaks each on purpose.
 - Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has one script (`js/visits.js`, the
   visit total) and one counter pixel (`p=/`). Every page except the two chat pages shows "👀 N visits and counting"
   from `shared/js/visits.js` (identical copies in home, study, music and games; tests check). GoatCounter site `amusechat`; paths `/`, `/study...`, `/music` unchanged.

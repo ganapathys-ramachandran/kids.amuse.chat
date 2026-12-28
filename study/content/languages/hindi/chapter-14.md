@@ -57,6 +57,14 @@ Read each line of the story. What happened? 🦊
 {{widget hiStory}}
 
 → [Chapter 14 quiz ▶](#c14q1)
+→ [Try it together 🏠](#c14home)
+→ [Chapter 14 start](#hindi14)
+
+## c14home
+
+🏠 **Do it together:** Act out the fox! One of you holds the grapes up high (a sock will do), and the other one jumps. Then turn round, nose in the air: **अंगूर खट्टे हैं!**
+
+→ [Chapter 14 quiz ▶](#c14q1)
 → [Chapter 14 start](#hindi14)
 
 ## c14q1 @pongal

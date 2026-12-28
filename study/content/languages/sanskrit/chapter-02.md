@@ -113,6 +113,14 @@ Letter detectives, ready? 🕵️
 {{widget saConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
+→ [Try it together 🏠](#c2home)
+→ [Chapter 2 start](#sanskrit2)
+
+## c2home
+
+🏠 **Do it together:** Say **क**, then **म**, and feel where they start. One is at the back of your mouth, the other one at your lips! Find out where a few more live.
+
+→ [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#sanskrit2)
 
 ## c2q1 @pongal

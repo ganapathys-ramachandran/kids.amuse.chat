@@ -113,6 +113,14 @@ Letter detectives, ready? 🕵️
 {{widget hiConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
+→ [Try it together 🏠](#c2home)
+→ [Chapter 2 start](#hindi2)
+
+## c2home
+
+🏠 **Do it together:** Letter detectives! Look for **क** and **म** in a book, on a packet or a film poster. No Hindi at home? Then draw them, and hide them for each other.
+
+→ [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#hindi2)
 
 ## c2q1 @pongal

@@ -57,6 +57,14 @@ Read the sentence. Past, now or later? ⏳
 {{widget taTime}}
 
 → [Chapter 12 quiz ▶](#c12q1)
+→ [Try it together 🏠](#c12home)
+→ [Chapter 12 start](#tamil12)
+
+## c12home
+
+🏠 **Do it together:** At bedtime, each of you says one thing about **நேற்று**, one about **இன்று** and one about **நாளை**. The rest can be in English.
+
+→ [Chapter 12 quiz ▶](#c12q1)
 → [Chapter 12 start](#tamil12)
 
 ## c12q1 @pongal

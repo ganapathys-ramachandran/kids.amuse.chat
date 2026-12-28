@@ -71,6 +71,14 @@ Look at the letter. What does it say? 👀
 {{widget saVowels}}
 
 → [Chapter 1 quiz ▶](#c1q1)
+→ [Try it together 🏠](#c1home)
+→ [Chapter 1 start](#sanskrit1)
+
+## c1home
+
+🏠 **Do it together:** Clap the vowels: one clap for **अ**, two for **आ**. One of you says them with eyes closed, and the other one claps. Then swap.
+
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#sanskrit1)
 
 ## c1q1 @pongal

@@ -99,6 +99,14 @@ Letter detectives, ready? 🕵️
 {{widget esConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
+→ [Try it together 🏠](#c2home)
+→ [Chapter 2 start](#spanish2)
+
+## c2home
+
+🏠 **Do it together:** Take turns to laugh like a Spanish **j**: *ja, ja, ja!* It comes from the back of the throat. Whoever gets the other one to laugh properly wins.
+
+→ [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#spanish2)
 
 ## c2q1 @pongal

@@ -65,6 +65,14 @@ Look at the letter. What does it say? 👀
 {{widget esVowels}}
 
 → [Chapter 1 quiz ▶](#c1q1)
+→ [Try it together 🏠](#c1home)
+→ [Chapter 1 start](#spanish1)
+
+## c1home
+
+🏠 **Do it together:** Sing the five **vocales** to a tune you both know: *a, e, i, o, u*. Then sing the whole song using only **o**. It gets sillier with every line.
+
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#spanish1)
 
 ## c1q1 @pongal

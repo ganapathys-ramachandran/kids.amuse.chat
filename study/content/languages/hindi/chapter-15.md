@@ -61,6 +61,14 @@ Read the word from the poem. What does it mean? 🧵
 {{widget hiPoem}}
 
 → [Chapter 15 quiz ▶](#c15q1)
+→ [Try it together 🏠](#c15home)
+→ [Chapter 15 start](#hindi15)
+
+## c15home
+
+🏠 **Do it together:** Plant a seed together, or water a plant that you have. Say **धीरे, धीरे** (*dheere, dheere*), slowly, slowly. What are you two waiting for at the moment?
+
+→ [Chapter 15 quiz ▶](#c15q1)
 → [Chapter 15 start](#hindi15)
 
 ## c15q1 @pongal

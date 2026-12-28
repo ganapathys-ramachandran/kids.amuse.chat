@@ -57,6 +57,14 @@ Read the sentence. Past, now or later? ⏳
 {{widget saTime}}
 
 → [Chapter 12 quiz ▶](#c12q1)
+→ [Try it together 🏠](#c12home)
+→ [Chapter 12 start](#sanskrit12)
+
+## c12home
+
+🏠 **Do it together:** At bedtime, each of you says one thing about **ह्यः**, one about **अद्य** and one about **श्वः**. The rest can be in any language.
+
+→ [Chapter 12 quiz ▶](#c12q1)
 → [Chapter 12 start](#sanskrit12)
 
 ## c12q1 @pongal

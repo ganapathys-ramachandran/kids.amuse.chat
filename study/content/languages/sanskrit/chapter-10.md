@@ -57,6 +57,14 @@ Read the sentence. What's happening? 🏃
 {{widget saActions}}
 
 → [Chapter 10 quiz ▶](#c10q1)
+→ [Try it together 🏠](#c10home)
+→ [Chapter 10 start](#sanskrit10)
+
+## c10home
+
+🏠 **Do it together:** Play statues. One calls **अहं धावामि** or **अहं गायामि**, and everybody does it. Clap, and freeze! Whoever wobbles calls next.
+
+→ [Chapter 10 quiz ▶](#c10q1)
 → [Chapter 10 start](#sanskrit10)
 
 ## c10q1 @pongal

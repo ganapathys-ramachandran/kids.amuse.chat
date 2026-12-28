@@ -57,6 +57,14 @@ Read each line of the story. What happened? 🏁
 {{widget esStory}}
 
 → [Chapter 14 quiz ▶](#c14q1)
+→ [Try it together 🏠](#c14home)
+→ [Chapter 14 start](#spanish14)
+
+## c14home
+
+🏠 **Do it together:** Have a slow race! From the sofa to the door, and the last one to arrive wins. You must never stop moving. **¡Gana la tortuga!**
+
+→ [Chapter 14 quiz ▶](#c14q1)
 → [Chapter 14 start](#spanish14)
 
 ## c14q1 @pongal

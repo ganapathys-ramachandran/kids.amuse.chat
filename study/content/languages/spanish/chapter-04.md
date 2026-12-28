@@ -61,6 +61,14 @@ See the word, say the sound, tap the meaning. 👋
 {{widget esHello}}
 
 → [Chapter 4 quiz ▶](#c4q1)
+→ [Try it together 🏠](#c4home)
+→ [Chapter 4 start](#spanish4)
+
+## c4home
+
+🏠 **Do it together:** Go out of the room and come in again. **¡Hola!** Do it as a king, as a mouse, as a robot. Say **gracias** (*grasyas*) to whoever holds the door.
+
+→ [Chapter 4 quiz ▶](#c4q1)
 → [Chapter 4 start](#spanish4)
 
 ## c4q1 @pongal

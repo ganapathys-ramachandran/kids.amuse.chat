@@ -167,6 +167,13 @@ a.corner:hover { border-color: var(--accent); }
   .who-pongal { --c: #f3d36b; }
 }
 
+/* The Fun page: small cards, two in a row on a phone */
+.fun-group { margin: 1.3rem 0 0.6rem; font-size: 1.2rem; }
+.fun-group + .corners .corner { padding: 0.8rem 0.9rem; }
+.fun-group + .corners .corner-icon { font-size: 1.7rem; }
+.fun-group + .corners .corner-name { font-size: 1.12rem; line-height: 1.2; }
+.fun-group + .corners { grid-template-columns: repeat(auto-fill, minmax(9.8rem, 1fr)); }
+
 /* The chat */
 .fun-page { padding-top: 0.8rem; padding-bottom: 1.5rem; }
 .fun-title { font-size: 1.4rem; margin: 0 0 0.6rem; }

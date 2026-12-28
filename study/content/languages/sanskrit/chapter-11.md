@@ -57,6 +57,14 @@ Read the question word. What is it asking? 🔎
 {{widget saQuestions}}
 
 → [Chapter 11 quiz ▶](#c11q1)
+→ [Try it together 🏠](#c11home)
+→ [Chapter 11 start](#sanskrit11)
+
+## c11home
+
+🏠 **Do it together:** Hide a spoon. The others may only ask **कुत्र?** (*kutra?*), where? You answer *hot* or *cold*. Then somebody else hides it.
+
+→ [Chapter 11 quiz ▶](#c11q1)
 → [Chapter 11 start](#sanskrit11)
 
 ## c11q1 @pongal

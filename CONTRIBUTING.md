@@ -10,7 +10,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 | `home/` | [kids.amuse.chat](https://kids.amuse.chat) | The home page: pick Study, Music or Stories |
 | `study/` | [kids.amuse.chat/study](https://kids.amuse.chat/study/) | Story lessons (AI, coding, maths, science, languages). Stories are Markdown in `study/content/` |
 | `games/` | [kids.amuse.chat/games](https://kids.amuse.chat/games/) | Little games. Spot the AI rounds are Markdown in `games/content/data/` |
-| `fun/` | [kids.amuse.chat/fun](https://kids.amuse.chat/fun/) | Silly jokes and trivia. Add yours to the tables in `fun/content/data/` |
+| `fun/` | [kids.amuse.chat/fun](https://kids.amuse.chat/fun/) | Small chats: jokes, riddles, trivia, twisters, a story maker, recipes, feelings, festivals. Every word is in a table in `fun/content/data/` |
 | `art/` | [kids.amuse.chat/art](https://kids.amuse.chat/art/) | Draw pad and colouring pages. New colouring pages are shape data in `art/site/js/art-logic.js` |
 | `stories/` | [kids.amuse.chat/stories](https://kids.amuse.chat/stories/) | Stories to read or hear. Each story is one Markdown file in `stories/content/stories/<book>/`: retell it in your own words (see `shelf.md`) |
 | `music/` | [kids.amuse.chat/music](https://kids.amuse.chat/music/) | A little instrument in the browser |
@@ -23,6 +23,24 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 - Suggest a new sound, knob, drum or tip for Music.
 - Make it easier to use: screen readers, small phones, keyboard users.
 - Report a bug: what you tapped or played, what you expected, and what happened.
+
+## Add a joke, a trivia question or a riddle (no coding, 5 minutes)
+
+1. Open the table in `fun/content/data/`: `jokes.md`, `trivia.md`, `riddles.md`, `rather.md`, `twisters.md`, `fibs.md`,
+   `story-pieces.md`, `kitchen.md`, `feelings.md` or `festivals.md`.
+2. Add a row. A new `kind`, `topic` or `lang` becomes a button by itself: a few `🎬 Movies` rows made the Movies topic.
+3. Run `python3 engine/build.py` and `python3 tools/check_project.py`. The second one tells you, line by line, what to fix.
+
+## Add a whole new chat (still no coding)
+
+Say you want one about movies, where a friend explains step by step how a film is made:
+
+1. Write `fun/content/data/movies.md`, with the same columns as `kitchen.md`: `hello` rows, your topics, and a `bye` row.
+2. Add a row to `fun/content/chats.md` with `guide` as its script. That makes the page and its card.
+3. Add `movies` to `fun/content/rules.json` (copy the line for `kitchen`). The checks insist on it.
+
+It's tested in a real browser without you writing a test. A chat that works in a new way needs a small script in
+`fun/site/js/` (look at `rather.js`, the shortest one) and a test for it.
 
 ## Add a story, or a whole language
 
@@ -54,7 +72,9 @@ This site is for kids, so a few promises are tested and must stay true:
 
 ## Before you send a pull request
 
-1. If you changed `study/content/`, rebuild the lesson data: `python3 engine/build.py`.
+1. Rebuild the pages, then check your work: `python3 engine/build.py`, then `python3 tools/check_project.py`. On your pull
+   request the same checks run by themselves and write beside the line what's missing: words that are too long or unkind, a
+   table without rules, code without a test, a test that never runs. Errors must be fixed; warnings are for a person to look at.
 2. Run the tests for what you changed (no installs needed):
    ```bash
    python3 -m unittest discover tests                         # home page and the published site

@@ -57,6 +57,14 @@ Read each line of the story. What happened? 🦁
 {{widget saStory}}
 
 → [Chapter 14 quiz ▶](#c14q1)
+→ [Try it together 🏠](#c14home)
+→ [Chapter 14 start](#sanskrit14)
+
+## c14home
+
+🏠 **Do it together:** Act it out with a blanket for the net. One of you is **सिंहः**, the lion, and the other is **मूषकः**, the mouse. Who saves whom? Then swap.
+
+→ [Chapter 14 quiz ▶](#c14q1)
 → [Chapter 14 start](#sanskrit14)
 
 ## c14q1 @pongal

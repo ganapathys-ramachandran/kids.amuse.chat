@@ -55,6 +55,14 @@ See the word, say the sound, tap the meaning. 👋
 {{widget hiHello}}
 
 → [Chapter 4 quiz ▶](#c4q1)
+→ [Try it together 🏠](#c4home)
+→ [Chapter 4 start](#hindi4)
+
+## c4home
+
+🏠 **Do it together:** Say **नमस्ते** (*namaste*) to everybody in the house, hands together. The cat, too. Then say **धन्यवाद** (*dhanyavaad*) for something nice they did today.
+
+→ [Chapter 4 quiz ▶](#c4q1)
 → [Chapter 4 start](#hindi4)
 
 ## c4q1 @pongal

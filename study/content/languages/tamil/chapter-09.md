@@ -57,6 +57,14 @@ Read the whole sentence. What does it say? 💬
 {{widget taTalk}}
 
 → [Chapter 9 quiz ▶](#c9q1)
+→ [Try it together 🏠](#c9home)
+→ [Chapter 9 start](#tamil9)
+
+## c9home
+
+🏠 **Do it together:** Point at silly things and ask **இது என்ன?** (*idhu enna?*) The other one answers **இது பூனை**, every single time. Yes, for the chair, too.
+
+→ [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#tamil9)
 
 ## c9q1 @pongal

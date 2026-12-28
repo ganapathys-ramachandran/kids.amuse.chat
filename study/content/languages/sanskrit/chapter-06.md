@@ -51,6 +51,14 @@ Who is it? 🐾
 {{widget saAnimals}}
 
 → [Chapter 6 quiz ▶](#c6q1)
+→ [Try it together 🏠](#c6home)
+→ [Chapter 6 start](#sanskrit6)
+
+## c6home
+
+🏠 **Do it together:** Be an animal, with no sound. The others guess: **गजः**, **मयूरः** or **मत्स्यः**? The fish is the hardest. Nobody knows why.
+
+→ [Chapter 6 quiz ▶](#c6q1)
 → [Chapter 6 start](#sanskrit6)
 
 ## c6q1 @pongal

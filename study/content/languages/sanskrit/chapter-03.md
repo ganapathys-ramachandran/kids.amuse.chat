@@ -68,6 +68,14 @@ Read the sound, then find the letter. 👂
 {{widget saJoins}}
 
 → [Chapter 3 quiz ▶](#c3q1)
+→ [Try it together 🏠](#c3home)
+→ [Chapter 3 start](#sanskrit3)
+
+## c3home
+
+🏠 **Do it together:** Draw a letter with your finger on somebody's back: **का** or **कि**. Can they feel which one it is? Then swap. Tickling isn't a letter.
+
+→ [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#sanskrit3)
 
 ## c3q1 @pongal

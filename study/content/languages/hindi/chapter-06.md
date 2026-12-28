@@ -53,6 +53,14 @@ Who is it? 🐾
 {{widget hiAnimals}}
 
 → [Chapter 6 quiz ▶](#c6q1)
+→ [Try it together 🏠](#c6home)
+→ [Chapter 6 start](#hindi6)
+
+## c6home
+
+🏠 **Do it together:** Be an animal, with no sound. The others guess in Hindi: **हाथी**, **बिल्ली** or **मोर**? An elephant needs a very long arm.
+
+→ [Chapter 6 quiz ▶](#c6q1)
 → [Chapter 6 start](#hindi6)
 
 ## c6q1 @pongal

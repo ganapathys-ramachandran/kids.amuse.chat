@@ -1,8 +1,11 @@
-// In-browser tests for the Fun chats (jokes.html and trivia.html). Run by tests/test_browser.py.
+// In-browser tests for the Fun chats: a few for each script, and a long random walk through every chat.
+// tests/test_browser.py makes the page for each row of content/chats.md.
 (function () {
   "use strict";
   const TOOL = document.body.dataset.tool;
-  const rows = window.AmuseData[TOOL];
+  const SCRIPT = document.body.dataset.script;
+  const TABLES = document.getElementById("fun").dataset.tables.split(" ").map((n) => window.AmuseData[n]);
+  const rows = TABLES[0];
   const tests = [];
   const test = (name, fn) => tests.push({ name, fn });
   const $$ = (s) => [...document.querySelectorAll(s)];
@@ -35,7 +38,7 @@
     test("a joke waits for its reply, then the punchline lands", async () => {
       await tap("Food");
       const row = rows.find((r) => r.ask === lastBubble());
-      assert(row && row.kind === "food" && labels().join() === row.reply, lastBubble());
+      assert(row && row.kind === "🥞 Food" && labels().join() === row.reply, lastBubble());
       await tap(row.reply);
       assert(lastBubble() === plain(row.punch), lastBubble());
       assert($$(".msg-me").pop().textContent === row.reply, "the child's own bubble");
@@ -45,7 +48,7 @@
       await tap("Knock knock");
       assert(lastBubble() === "Knock, knock!" && labels().join() === "Who's there?");
       await tap("Who's there?");
-      const row = rows.find((r) => r.kind === "knock" && `${r.ask}.` === lastBubble());
+      const row = rows.find((r) => r.reply.endsWith(" who?") && `${r.ask}.` === lastBubble());
       await tap(row.reply);
       assert(lastBubble() === plain(row.punch));
     });
@@ -73,16 +76,16 @@
       await tap("They groaned");
       await tap("Another");
     });
-  } else {
+  } else if (TOOL === "trivia") {
     const row = () => rows.find((r) => $$(".bubble").some((b) => b === $$(".bubble").pop() && b.textContent === r.question));
     test("Vadai says hello, and offers every topic", async () => {
       await ready();
-      assert(labels().length === 6, String(labels()));
+      assert(labels().length === 7, String(labels()));
     });
     test("a wrong guess is never scolded: it goes away and you guess again", async () => {
       await tap("Space");
       const r = row();
-      assert(r && r.topic === "space", lastBubble());
+      assert(r && r.topic === "🚀 Space", lastBubble());
       await tap(r.wrong1);
       assert(/another go/.test(lastBubble()) && !labels().includes(r.wrong1) && labels().includes(r.right), String(labels()));
       await tap(r.right);
@@ -115,7 +118,88 @@
       }
       assert(asked.size === rows.length, `${asked.size} of ${rows.length}`);
     });
+  } else if (SCRIPT === "guide") {
+    test("every topic walks to its end, and the goodbye offers the others", async () => {
+      const topics = [...new Set(rows.map((r) => r.topic))].slice(1, -1);
+      for (const r of rows.filter((x) => x.topic === "hello" && x.tap !== "-")) await tap(r.tap);
+      await ready();
+      assert(labels().join() === topics.join(), String(labels()));
+      for (const t of topics) {
+        if (!labels().includes(t)) await tap("Something else");
+        await tap(t);
+        for (const r of rows.filter((x) => x.topic === t)) {
+          assert(lastBubble() === plain(r.say), lastBubble());
+          await tap(r.tap);
+        }
+        assert(lastBubble() === plain(rows[rows.length - 1].say), lastBubble());
+        assert(!labels().includes(t) && labels().length === topics.length - 1, String(labels()));
+      }
+    });
+  } else if (TOOL === "story") {
+    test("a story is told piece by piece, then as a whole, with every name filled in", async () => {
+      await tap("help");
+      for (const words of ["tiny elephant", "windy hill", "sad giant", "clever crow"]) {
+        await ready();
+        await tap(words === "sad giant" ? "giant" : words);
+      }
+      assert(labels().length === 4, "three plans and a surprise: " + labels());
+      await tap("soup");
+      await tap("party");
+      await tap("whole story");
+      const last = $$(".bubble").slice(-6).map((b) => b.textContent);
+      assert(/^Once there was a tiny elephant called Kutti/.test(last[0]) && /The end\.$/.test(last[5]), last.join("\n"));
+      assert(!/[{}]/.test(last.join()) && /the crow got the first slice/.test(last[5]), last[5]);
+    });
+  } else if (TOOL === "fib") {
+    test("a true thing is never called a fib, and the fib is caught", async () => {
+      await tap("ready");
+      for (let i = 0; i < rows.length; i++) {
+        const said = $$(".bubble").slice(-3).map((b) => b.textContent.slice(3));
+        const r = rows.find((x) => said.includes(x.fib));
+        const right = said.indexOf(r.fib) + 1;
+        const wrong = (right % 3) + 1;
+        await tap(`Number ${wrong}`);
+        assert(/it's true/.test(lastBubble()) && labels().length === 2, lastBubble());
+        await tap(`Number ${right}`);
+        assert(lastBubble() === plain(r.why), lastBubble());
+        await tap("Another");
+      }
+    });
+  } else if (TOOL === "today") {
+    test("today is a joke, a riddle and a question, the same each time", async () => {
+      const L = window.FunLogic;
+      const [joke, riddle, trivia] = TABLES.map((t) => L.ofTheDay(t, L.dayNumber(new Date())));
+      await tap("joke");
+      while (labels().length === 1) await tap(labels()[0]);
+      assert(lastBubble() === plain(joke.punch), lastBubble());
+      await tap("riddle");
+      assert(lastBubble() === plain(riddle.riddle), lastBubble());
+      await tap("Show me");
+      await tap("question");
+      assert(lastBubble() === trivia.question, lastBubble());
+      await tap(trivia.right);
+      assert(/come back tomorrow/.test(lastBubble()));
+    });
   }
+
+  // For every chat, including ones nobody has written a test for: tap about, and see that it never gets stuck.
+  test("a long random walk never gets stuck, empty or too long for a phone", async () => {
+    let seed = 42;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 250; i++) {
+      await ready();
+      const all = labels();
+      assert(all.length >= 1 && all.length <= 10, `${all.length} replies: ${all}`);
+      assert(new Set(all).size === all.length, "two replies are the same: " + all);
+      for (const l of all) assert(l.length >= 2 && l.length <= 28, `"${l}" is ${l.length} letters`);
+      assert(lastBubble().trim() && lastBubble().length <= 330, lastBubble());
+      assert(!/[*{}]|\bnull\b|\bundefined\b/.test($$(".bubble").map((b) => b.textContent).join(" ")), "stray signs: " + lastBubble());
+      await tap(all[Math.floor(rand() * all.length)]);
+    }
+    assert($$(".log > *").length <= 60, "old bubbles go");
+    assert($$(".msg-name").every((n) => n.textContent && n.textContent !== "undefined"), "everybody has a name");
+    assert($$(".face").every((n) => n.getBoundingClientRect().width > 10), "everybody has a face");
+  });
 
   test("PRIVACY: nothing stored or sent", async () => {
     const spy = window.__spy;

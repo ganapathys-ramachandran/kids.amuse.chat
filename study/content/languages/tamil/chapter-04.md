@@ -55,6 +55,14 @@ See the word, say the sound, tap the meaning. 👋
 {{widget taHello}}
 
 → [Chapter 4 quiz ▶](#c4q1)
+→ [Try it together 🏠](#c4home)
+→ [Chapter 4 start](#tamil4)
+
+## c4home
+
+🏠 **Do it together:** Say **நன்றி** (*nandri*) every time somebody passes you something at dinner. Even the salt. Whoever forgets, washes the spoons!
+
+→ [Chapter 4 quiz ▶](#c4q1)
 → [Chapter 4 start](#tamil4)
 
 ## c4q1 @pongal

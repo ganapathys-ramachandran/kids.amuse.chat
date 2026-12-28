@@ -57,6 +57,14 @@ Who is it? 🐾
 {{widget esAnimals}}
 
 → [Chapter 6 quiz ▶](#c6q1)
+→ [Try it together 🏠](#c6home)
+→ [Chapter 6 start](#spanish6)
+
+## c6home
+
+🏠 **Do it together:** Be an animal, with no sound. The others guess in Spanish: **perro**, **elefante** or **pez**? Swimming on the carpet is allowed.
+
+→ [Chapter 6 quiz ▶](#c6q1)
 → [Chapter 6 start](#spanish6)
 
 ## c6q1 @pongal

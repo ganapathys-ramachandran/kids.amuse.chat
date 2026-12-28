@@ -57,6 +57,14 @@ Read the whole sentence. What does it say? 💬
 {{widget saTalk}}
 
 → [Chapter 9 quiz ▶](#c9q1)
+→ [Try it together 🏠](#c9home)
+→ [Chapter 9 start](#sanskrit9)
+
+## c9home
+
+🏠 **Do it together:** Point at things and ask **एतत् किम्?** (*etat kim?*), what is this? Say the answer in any language you know. How many languages have you got between you?
+
+→ [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#sanskrit9)
 
 ## c9q1 @pongal

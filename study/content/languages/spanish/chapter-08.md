@@ -57,6 +57,14 @@ Which colour is it? 🌈
 {{widget esColours}}
 
 → [Chapter 8 quiz ▶](#c8q1)
+→ [Try it together 🏠](#c8home)
+→ [Chapter 8 start](#spanish8)
+
+## c8home
+
+🏠 **Do it together:** One of you calls a colour: **¡rojo!** (*roho*) Everybody runs to touch something red. The last one there calls the next colour.
+
+→ [Chapter 8 quiz ▶](#c8q1)
 → [Chapter 8 start](#spanish8)
 
 ## c8q1 @pongal

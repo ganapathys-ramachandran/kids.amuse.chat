@@ -13,8 +13,11 @@
     node.append(...children);
     return node;
   }
-  // *slanted* words; everything else is plain text.
-  const rich = (text) => text.split("*").map((bit, i) => (i % 2 ? el("em", "", bit) : bit));
+  // **bold** and *slanted* words; everything else is plain text.
+  const rich = (text) => text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map((bit) => {
+    if (/^\*\*.+\*\*$/.test(bit)) return el("strong", "", bit.slice(2, -2));
+    return /^\*.+\*$/.test(bit) ? el("em", "", bit.slice(1, -1)) : bit;
+  });
 
   function chat(box) {
     const log = el("div", "log");
@@ -66,8 +69,33 @@
       }));
       box.scrollIntoView({ block: "end" });
     }
-    return { say };
+    // A question with one right answer. A wrong guess is never scolded: it goes away, and you guess again.
+    // side: one extra button that says something and comes back to the question.
+    function guess({ lines, options, right, no, side, won }) {
+      let left = options;
+      let tries = 0;
+      let sideUsed = !side;
+      const buttons = () => left.map((o) => [o, () => {
+        tries++;
+        if (o === right) return won(tries);
+        left = left.filter((x) => x !== o);
+        return say(no(o), buttons());
+      }]).concat(sideUsed ? [] : [[side.label, () => {
+        sideUsed = true;
+        say(side.lines, buttons());
+      }]]);
+      say(lines, buttons());
+    }
+    return { say, guess };
   }
 
-  root.FunChat = { chat, NAMES };
+  // Everything a chat needs: its rows (from the tables its page names), the talk, and picking at random.
+  function start() {
+    const box = document.getElementById("fun");
+    const rand = root.FunRandom || Math.random; // the tests pass their own
+    const tables = box.dataset.tables.split(" ").map((name) => root.AmuseData[name]);
+    return { tables, rand, any: (list) => root.FunLogic.any(list, rand), ...chat(box) };
+  }
+
+  root.FunChat = { start, NAMES };
 })(window);

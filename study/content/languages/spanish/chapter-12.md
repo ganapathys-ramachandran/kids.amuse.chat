@@ -57,6 +57,14 @@ Read the sentence. Past, now or later? ⏳
 {{widget esTime}}
 
 → [Chapter 12 quiz ▶](#c12q1)
+→ [Try it together 🏠](#c12home)
+→ [Chapter 12 start](#spanish12)
+
+## c12home
+
+🏠 **Do it together:** At bedtime, each of you says one thing about **ayer**, one about **hoy** and one about **mañana**. The rest can be in English.
+
+→ [Chapter 12 quiz ▶](#c12q1)
 → [Chapter 12 start](#spanish12)
 
 ## c12q1 @pongal

@@ -53,6 +53,14 @@ See the word, say the sound, tap the meaning. 👋
 {{widget saHello}}
 
 → [Chapter 4 quiz ▶](#c4q1)
+→ [Try it together 🏠](#c4home)
+→ [Chapter 4 start](#sanskrit4)
+
+## c4home
+
+🏠 **Do it together:** Say **नमस्ते** (*namaste*) to each other very slowly, hands together. Then tell each other one thing you'd like to say **धन्यवादः** for.
+
+→ [Chapter 4 quiz ▶](#c4q1)
 → [Chapter 4 start](#sanskrit4)
 
 ## c4q1 @pongal

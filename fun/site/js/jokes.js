@@ -2,17 +2,14 @@
 (function (root) {
   "use strict";
   const L = root.FunLogic;
-  const box = document.getElementById("fun");
-  const rand = root.FunRandom || Math.random; // the tests pass their own
-  const { say } = root.FunChat.chat(box);
-  const deal = L.dealer(root.AmuseData.jokes, "kind", rand);
-  const any = (list) => list[Math.floor(rand() * list.length)];
+  const { tables: [JOKES], rand, any, say } = root.FunChat.start();
+  const deal = L.dealer(JOKES, "kind", rand);
   let kind = null;
 
   const COMEBACKS = ["A groan counts as a laugh. I checked.", "Thank you! That's what I was hoping for.", "That was my best one. They're all my best one.", "I'll tell it again, slower. No? All right."];
   const PROUD = ["I've been waiting all day to say that.", "I'm here all week!", "I made myself giggle.", "Tell it at dinner. Pretend it's yours."];
 
-  const kinds = (first) => [[first, () => { kind = null; joke(); }], ...Object.entries(L.JOKE_KINDS).map(([k, label]) => [label, () => { kind = k; joke(); }])];
+  const kinds = (first) => [[first, () => { kind = null; joke(); }], ...L.groups(JOKES, "kind").map((k) => [k, () => { kind = k; joke(); }])];
 
   function joke() {
     const row = deal(kind);

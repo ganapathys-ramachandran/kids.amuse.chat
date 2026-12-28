@@ -61,6 +61,14 @@ Which number is it? 🔢
 {{widget taNumbers}}
 
 → [Chapter 5 quiz ▶](#c5q1)
+→ [Try it together 🏠](#c5home)
+→ [Chapter 5 start](#tamil5)
+
+## c5home
+
+🏠 **Do it together:** Count the stairs in Tamil, all the way up to **பத்து** (*paththu*). More than ten? Start again. A grown-up may be slower. Be kind.
+
+→ [Chapter 5 quiz ▶](#c5q1)
 → [Chapter 5 start](#tamil5)
 
 ## c5q1 @pongal

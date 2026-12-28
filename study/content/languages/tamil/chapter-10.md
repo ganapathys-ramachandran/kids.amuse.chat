@@ -57,6 +57,14 @@ Read the sentence. Who's doing what? 🏃
 {{widget taActions}}
 
 → [Chapter 10 quiz ▶](#c10q1)
+→ [Try it together 🏠](#c10home)
+→ [Chapter 10 start](#tamil10)
+
+## c10home
+
+🏠 **Do it together:** Play statues. One calls **நான் ஓடுகிறேன்** or **நான் பாடுகிறேன்**, and everybody does it. Clap, and freeze! Whoever wobbles calls next.
+
+→ [Chapter 10 quiz ▶](#c10q1)
 → [Chapter 10 start](#tamil10)
 
 ## c10q1 @pongal

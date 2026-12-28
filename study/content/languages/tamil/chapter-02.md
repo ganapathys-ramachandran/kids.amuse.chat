@@ -86,6 +86,14 @@ Letter detectives, ready? 🕵️
 {{widget taConsonants}}
 
 → [Chapter 2 quiz ▶](#c2q1)
+→ [Try it together 🏠](#c2home)
+→ [Chapter 2 start](#tamil2)
+
+## c2home
+
+🏠 **Do it together:** Letter detectives! Look for **க** and **ம** on packets, signs or in a book. Whoever finds one first says it out loud. No Tamil at home? Then draw them, and hide them for each other.
+
+→ [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#tamil2)
 
 ## c2q1 @pongal

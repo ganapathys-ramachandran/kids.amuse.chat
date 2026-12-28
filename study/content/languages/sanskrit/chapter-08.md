@@ -57,6 +57,14 @@ Which colour is it? 🌈
 {{widget saColours}}
 
 → [Chapter 8 quiz ▶](#c8q1)
+→ [Try it together 🏠](#c8home)
+→ [Chapter 8 start](#sanskrit8)
+
+## c8home
+
+🏠 **Do it together:** One of you calls a colour: **नीलः**! Everybody runs to touch something blue. The last one there calls the next colour.
+
+→ [Chapter 8 quiz ▶](#c8q1)
 → [Chapter 8 start](#sanskrit8)
 
 ## c8q1 @pongal

@@ -61,6 +61,14 @@ Read the word from the poem. What does it mean? 🌹
 {{widget esPoem}}
 
 → [Chapter 15 quiz ▶](#c15q1)
+→ [Try it together 🏠](#c15home)
+→ [Chapter 15 start](#spanish15)
+
+## c15home
+
+🏠 **Do it together:** José Martí's white rose is for his friend. Draw or fold a **rosa** together. Who will you give it to? You don't need a reason.
+
+→ [Chapter 15 quiz ▶](#c15q1)
 → [Chapter 15 start](#spanish15)
 
 ## c15q1 @pongal

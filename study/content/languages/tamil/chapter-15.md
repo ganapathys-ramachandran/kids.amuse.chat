@@ -61,6 +61,14 @@ Read the big word. What does it mean? 📜
 {{widget taPoem}}
 
 → [Chapter 15 quiz ▶](#c15q1)
+→ [Try it together 🏠](#c15home)
+→ [Chapter 15 start](#tamil15)
+
+## c15home
+
+🏠 **Do it together:** Ask a grown-up which **குறள்** they learned at school. If they know one, let them say it, and clap. If not, tell them what **அன்பு** (*anbu*) means.
+
+→ [Chapter 15 quiz ▶](#c15q1)
 → [Chapter 15 start](#tamil15)
 
 ## c15q1 @pongal

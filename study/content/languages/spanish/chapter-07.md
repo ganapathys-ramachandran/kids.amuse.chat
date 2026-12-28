@@ -57,6 +57,14 @@ Who is it? 👨‍👩‍👧
 {{widget esFamily}}
 
 → [Chapter 7 quiz ▶](#c7q1)
+→ [Try it together 🏠](#c7home)
+→ [Chapter 7 start](#spanish7)
+
+## c7home
+
+🏠 **Do it together:** Look at family photos together. Who is an **abuela**? Who was a **bebé** then, and isn't any more? Ask for one funny story.
+
+→ [Chapter 7 quiz ▶](#c7q1)
 → [Chapter 7 start](#spanish7)
 
 ## c7q1 @pongal

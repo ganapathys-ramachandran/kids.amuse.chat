@@ -74,6 +74,14 @@ Look at the letter. What does it say? 👀
 {{widget taVowels}}
 
 → [Chapter 1 quiz ▶](#c1q1)
+→ [Try it together 🏠](#c1home)
+→ [Chapter 1 start](#tamil1)
+
+## c1home
+
+🏠 **Do it together:** Open your mouth wide for **ஆ**, as if a dosai is coming. One of you says a vowel short or long, and the other one claps: one clap for short, two for long.
+
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#tamil1)
 
 ## c1q1 @pongal

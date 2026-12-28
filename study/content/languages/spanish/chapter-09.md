@@ -57,6 +57,14 @@ Read the whole sentence. What does it say? 💬
 {{widget esTalk}}
 
 → [Chapter 9 quiz ▶](#c9q1)
+→ [Try it together 🏠](#c9home)
+→ [Chapter 9 start](#spanish9)
+
+## c9home
+
+🏠 **Do it together:** Point at silly things and ask **¿Qué es esto?** The others make up the wildest answer they can. *A hat for a snail, of course.*
+
+→ [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#spanish9)
 
 ## c9q1 @pongal

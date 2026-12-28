@@ -60,6 +60,14 @@ Read the glue word. How does it join two ideas? 🧩
 {{widget saJoining}}
 
 → [Chapter 13 quiz ▶](#c13q1)
+→ [Try it together 🏠](#c13home)
+→ [Chapter 13 start](#sanskrit13)
+
+## c13home
+
+🏠 **Do it together:** Make new words like Sanskrit does: put two together! *Sun* + *rise*, *moon* + *light*. Now a silly one: *spoon* + *mountain*. What is it?
+
+→ [Chapter 13 quiz ▶](#c13q1)
 → [Chapter 13 start](#sanskrit13)
 
 ## c13q1 @pongal

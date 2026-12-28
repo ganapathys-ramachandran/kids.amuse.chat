@@ -53,6 +53,14 @@ Who is it? 🐾
 {{widget taAnimals}}
 
 → [Chapter 6 quiz ▶](#c6q1)
+→ [Try it together 🏠](#c6home)
+→ [Chapter 6 start](#tamil6)
+
+## c6home
+
+🏠 **Do it together:** Be an animal, with no sound. The others guess in Tamil: **நாய்**, **யானை** or **மயில்**? The peacock needs a very good tail.
+
+→ [Chapter 6 quiz ▶](#c6q1)
 → [Chapter 6 start](#tamil6)
 
 ## c6q1 @pongal

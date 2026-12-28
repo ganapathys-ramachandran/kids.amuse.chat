@@ -57,6 +57,14 @@ Who is it? 👨‍👩‍👧
 {{widget saFamily}}
 
 → [Chapter 7 quiz ▶](#c7q1)
+→ [Try it together 🏠](#c7home)
+→ [Chapter 7 start](#sanskrit7)
+
+## c7home
+
+🏠 **Do it together:** Draw your family tree. Put **पितामहः** (*pitaamahah*) at the top, and yourself at the bottom. Who's missing? Ask for their names.
+
+→ [Chapter 7 quiz ▶](#c7q1)
 → [Chapter 7 start](#sanskrit7)
 
 ## c7q1 @pongal

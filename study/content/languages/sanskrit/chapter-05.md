@@ -61,6 +61,14 @@ Which number is it? 🔢
 {{widget saNumbers}}
 
 → [Chapter 5 quiz ▶](#c5q1)
+→ [Try it together 🏠](#c5home)
+→ [Chapter 5 start](#sanskrit5)
+
+## c5home
+
+🏠 **Do it together:** Do ten slow stretches together, and count them out loud, up to **दश** (*dasha*). Many yoga teachers count in Sanskrit, too.
+
+→ [Chapter 5 quiz ▶](#c5q1)
 → [Chapter 5 start](#sanskrit5)
 
 ## c5q1 @pongal

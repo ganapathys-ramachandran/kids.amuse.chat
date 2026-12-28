@@ -57,6 +57,14 @@ Who is it? 👨‍👩‍👧
 {{widget taFamily}}
 
 → [Chapter 7 quiz ▶](#c7q1)
+→ [Try it together 🏠](#c7home)
+→ [Chapter 7 start](#tamil7)
+
+## c7home
+
+🏠 **Do it together:** Look at family photos together. Point at somebody and say who it is: **பாட்டி** (*paatti*)? **அக்கா** (*akkaa*)? Ask what they were like when they were small.
+
+→ [Chapter 7 quiz ▶](#c7q1)
 → [Chapter 7 start](#tamil7)
 
 ## c7q1 @pongal

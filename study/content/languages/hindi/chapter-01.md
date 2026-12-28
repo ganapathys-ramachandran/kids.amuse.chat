@@ -71,6 +71,14 @@ Look at the letter. What does it say? 👀
 {{widget hiVowels}}
 
 → [Chapter 1 quiz ▶](#c1q1)
+→ [Try it together 🏠](#c1home)
+→ [Chapter 1 start](#hindi1)
+
+## c1home
+
+🏠 **Do it together:** Sing the vowels like a song, up and down: **अ, आ**! One of you sings short, the other one long. The neighbours will think you're practising for a concert. You are.
+
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#hindi1)
 
 ## c1q1 @pongal

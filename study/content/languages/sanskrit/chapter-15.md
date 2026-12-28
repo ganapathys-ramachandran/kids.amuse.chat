@@ -60,6 +60,14 @@ Read the big word. What does it mean? ✨
 {{widget saPoem}}
 
 → [Chapter 15 quiz ▶](#c15q1)
+→ [Try it together 🏠](#c15home)
+→ [Chapter 15 start](#sanskrit15)
+
+## c15home
+
+🏠 **Do it together:** **वसुधैव कुटुम्बकम्**: the whole world is one family. Find a country on a map that none of you has been to. How would you say hello to a cousin there?
+
+→ [Chapter 15 quiz ▶](#c15q1)
 → [Chapter 15 start](#sanskrit15)
 
 ## c15q1 @pongal

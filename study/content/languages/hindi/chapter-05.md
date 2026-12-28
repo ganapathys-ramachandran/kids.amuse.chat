@@ -61,6 +61,14 @@ Which number is it? 🔢
 {{widget hiNumbers}}
 
 → [Chapter 5 quiz ▶](#c5q1)
+→ [Try it together 🏠](#c5home)
+→ [Chapter 5 start](#hindi5)
+
+## c5home
+
+🏠 **Do it together:** Clap and count to **दस** (*das*), taking turns: you say one number, they say the next. Now a bit faster. And faster!
+
+→ [Chapter 5 quiz ▶](#c5q1)
 → [Chapter 5 start](#hindi5)
 
 ## c5q1 @pongal

@@ -76,6 +76,7 @@
     "c1c",
     "c1write",
     "c1game",
+    "c1home",
     "c1q1",
     "c1q1Yes",
     "c1q1No",
@@ -112,6 +113,7 @@
     "c2d",
     "c2write",
     "c2game",
+    "c2home",
     "c2q1",
     "c2q1Yes",
     "c2q1No",
@@ -146,6 +148,7 @@
     "c3b",
     "c3c",
     "c3game",
+    "c3home",
     "c3q1",
     "c3q1Yes",
     "c3q1No",
@@ -180,6 +183,7 @@
     "c4b",
     "c4c",
     "c4game",
+    "c4home",
     "c4q1",
     "c4q1Yes",
     "c4q1No",
@@ -214,6 +218,7 @@
     "c5b",
     "c5c",
     "c5game",
+    "c5home",
     "c5q1",
     "c5q1Yes",
     "c5q1No",
@@ -248,6 +253,7 @@
     "c6b",
     "c6c",
     "c6game",
+    "c6home",
     "c6q1",
     "c6q1Yes",
     "c6q1No",
@@ -282,6 +288,7 @@
     "c7b",
     "c7c",
     "c7game",
+    "c7home",
     "c7q1",
     "c7q1Yes",
     "c7q1No",
@@ -316,6 +323,7 @@
     "c8b",
     "c8c",
     "c8game",
+    "c8home",
     "c8q1",
     "c8q1Yes",
     "c8q1No",
@@ -350,6 +358,7 @@
     "c9b",
     "c9c",
     "c9game",
+    "c9home",
     "c9q1",
     "c9q1Yes",
     "c9q1No",
@@ -384,6 +393,7 @@
     "c10b",
     "c10c",
     "c10game",
+    "c10home",
     "c10q1",
     "c10q1Yes",
     "c10q1No",
@@ -418,6 +428,7 @@
     "c11b",
     "c11c",
     "c11game",
+    "c11home",
     "c11q1",
     "c11q1Yes",
     "c11q1No",
@@ -452,6 +463,7 @@
     "c12b",
     "c12c",
     "c12game",
+    "c12home",
     "c12q1",
     "c12q1Yes",
     "c12q1No",
@@ -486,6 +498,7 @@
     "c13b",
     "c13c",
     "c13game",
+    "c13home",
     "c13q1",
     "c13q1Yes",
     "c13q1No",
@@ -520,6 +533,7 @@
     "c14b",
     "c14c",
     "c14game",
+    "c14home",
     "c14q1",
     "c14q1Yes",
     "c14q1No",
@@ -554,6 +568,7 @@
     "c15b",
     "c15c",
     "c15game",
+    "c15home",
     "c15q1",
     "c15q1Yes",
     "c15q1No",
@@ -985,6 +1000,25 @@
      "to": "c1q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c1home"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "hindi1"
+    }
+   ]
+  },
+  "c1home": {
+   "say": [
+    "🏠 **Do it together:** Sing the vowels like a song, up and down: **अ, आ**! One of you sings short, the other one long. The neighbours will think you're practising for a concert. You are."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 quiz ▶",
+     "to": "c1q1"
+    },
+    {
      "label": "Chapter 1 start",
      "to": "hindi1"
     }
@@ -1312,6 +1346,25 @@
      "to": "c2q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c2home"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "hindi2"
+    }
+   ]
+  },
+  "c2home": {
+   "say": [
+    "🏠 **Do it together:** Letter detectives! Look for **क** and **म** in a book, on a packet or a film poster. No Hindi at home? Then draw them, and hide them for each other."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 2 quiz ▶",
+     "to": "c2q1"
+    },
+    {
      "label": "Chapter 2 start",
      "to": "hindi2"
     }
@@ -1568,6 +1621,25 @@
      "to": "c3q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c3home"
+    },
+    {
+     "label": "Chapter 3 start",
+     "to": "hindi3"
+    }
+   ]
+  },
+  "c3home": {
+   "say": [
+    "🏠 **Do it together:** Draw a letter with your finger on somebody's back: **का** or **कि**. Which side is the little sign on? Can they feel it? Then swap."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 3 quiz ▶",
+     "to": "c3q1"
+    },
+    {
      "label": "Chapter 3 start",
      "to": "hindi3"
     }
@@ -1793,6 +1865,25 @@
     {
      "widget": "hiHello"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c4home"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "hindi4"
+    }
+   ]
+  },
+  "c4home": {
+   "say": [
+    "🏠 **Do it together:** Say **नमस्ते** (*namaste*) to everybody in the house, hands together. The cat, too. Then say **धन्यवाद** (*dhanyavaad*) for something nice they did today."
    ],
    "replies": [
     {
@@ -2047,6 +2138,25 @@
      "to": "c5q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c5home"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "hindi5"
+    }
+   ]
+  },
+  "c5home": {
+   "say": [
+    "🏠 **Do it together:** Clap and count to **दस** (*das*), taking turns: you say one number, they say the next. Now a bit faster. And faster!"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
      "label": "Chapter 5 start",
      "to": "hindi5"
     }
@@ -2271,6 +2381,25 @@
     {
      "widget": "hiAnimals"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c6home"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "hindi6"
+    }
+   ]
+  },
+  "c6home": {
+   "say": [
+    "🏠 **Do it together:** Be an animal, with no sound. The others guess in Hindi: **हाथी**, **बिल्ली** or **मोर**? An elephant needs a very long arm."
    ],
    "replies": [
     {
@@ -2521,6 +2650,25 @@
      "to": "c7q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c7home"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "hindi7"
+    }
+   ]
+  },
+  "c7home": {
+   "say": [
+    "🏠 **Do it together:** Look at family photos together. Who is **दादी** (*daadee*)? Who is a **दोस्त** (*dost*)? Ask for one funny story about somebody in the picture."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "hindi7"
     }
@@ -2757,6 +2905,25 @@
     {
      "widget": "hiColours"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c8home"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "hindi8"
+    }
+   ]
+  },
+  "c8home": {
+   "say": [
+    "🏠 **Do it together:** One of you calls a colour: **लाल**! Everybody runs to touch something red. The last one there calls the next colour."
    ],
    "replies": [
     {
@@ -3007,6 +3174,25 @@
      "to": "c9q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c9home"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "hindi9"
+    }
+   ]
+  },
+  "c9home": {
+   "say": [
+    "🏠 **Do it together:** Point at silly things and ask **यह क्या है?** (*yah kyaa hai?*) The other one answers **यह बिल्ली है**, every single time. Yes, for the sofa, too."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
      "label": "Chapter 9 start",
      "to": "hindi9"
     }
@@ -3243,6 +3429,25 @@
     {
      "widget": "hiActions"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "hindi10"
+    }
+   ]
+  },
+  "c10home": {
+   "say": [
+    "🏠 **Do it together:** Act it out: one of you reads, drinks, runs or sings, without a word. The other says it for you. Remember: **-ता** for a boy, **-ती** for a girl."
    ],
    "replies": [
     {
@@ -3493,6 +3698,25 @@
      "to": "c11q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "hindi11"
+    }
+   ]
+  },
+  "c11home": {
+   "say": [
+    "🏠 **Do it together:** Hide a spoon. The others may only ask **कहाँ?** (*kahaan?*), where? You answer *hot* or *cold*. Then somebody else hides it."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
      "label": "Chapter 11 start",
      "to": "hindi11"
     }
@@ -3729,6 +3953,25 @@
     {
      "widget": "hiTime"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "hindi12"
+    }
+   ]
+  },
+  "c12home": {
+   "say": [
+    "🏠 **Do it together:** Say something with **कल** (*kal*), and the others guess: yesterday or tomorrow? *Kal, I ate three mangoes.* Hmm! Was it a memory, or a plan?"
    ],
    "replies": [
     {
@@ -3985,6 +4228,25 @@
      "to": "c13q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "hindi13"
+    }
+   ]
+  },
+  "c13home": {
+   "say": [
+    "🏠 **Do it together:** Play *because* chains. *I'm happy.* **क्योंकि** (*kyonki*)… Give a reason, and then a reason for the reason. How long can you keep it going?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
      "label": "Chapter 13 start",
      "to": "hindi13"
     }
@@ -4221,6 +4483,25 @@
     {
      "widget": "hiStory"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "hindi14"
+    }
+   ]
+  },
+  "c14home": {
+   "say": [
+    "🏠 **Do it together:** Act out the fox! One of you holds the grapes up high (a sock will do), and the other one jumps. Then turn round, nose in the air: **अंगूर खट्टे हैं!**"
    ],
    "replies": [
     {
@@ -4466,6 +4747,25 @@
     {
      "widget": "hiPoem"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "hindi15"
+    }
+   ]
+  },
+  "c15home": {
+   "say": [
+    "🏠 **Do it together:** Plant a seed together, or water a plant that you have. Say **धीरे, धीरे** (*dheere, dheere*), slowly, slowly. What are you two waiting for at the moment?"
    ],
    "replies": [
     {

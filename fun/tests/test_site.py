@@ -6,6 +6,7 @@ the device.
 """
 
 import re
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,12 +15,16 @@ from urllib.parse import parse_qsl, urlsplit
 ROOT = Path(__file__).resolve().parent.parent  # fun/
 SITE = ROOT / "site"
 REPO = ROOT.parent
+sys.path.insert(0, str(REPO / "engine"))
+import build  # noqa: E402
+
 COUNTER_HOST = "amusechat.goatcounter.com"
 TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
 AUTHOR = "Ganapathy Subramanian Ramachandran"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
-PAGES = {"index.html": "/fun", "jokes/index.html": "/fun/jokes", "trivia/index.html": "/fun/trivia"}
+CHATS = build.table(build.front_matter((ROOT / "content" / "chats.md").read_text(encoding="utf-8"), "chats.md")[1], "chats.md")
+PAGES = {"index.html": "/fun"} | {f"{c['id']}/index.html": f"/fun/{c['id']}" for c in CHATS}
 ALLOWED_EXTERNAL = {
     "https://www.ganapathy.xyz", "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE",
     f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
@@ -64,8 +69,8 @@ class FunSiteTests(unittest.TestCase):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))
         links = [a["href"] for a in self.pages["index.html"].all("a") if "corner" in a.get("class", "").split()]
-        self.assertEqual(links, ["jokes/", "trivia/"])
-        for rel in ("jokes/index.html", "trivia/index.html"):
+        self.assertEqual(sorted(links), sorted(f"{c['id']}/" for c in CHATS))
+        for rel in set(PAGES) - {"index.html"}:
             self.assertIn("../", [a.get("href") for a in self.pages[rel].all("a")], f"{rel} links back")
 
     def test_strict_csp_and_no_inline_code(self):
@@ -121,7 +126,8 @@ class FunSiteTests(unittest.TestCase):
                   "EventSource", "sendBeacon", "Image", "postMessage", "serviceWorker", "location", "history", "referrer",
                   "eval", "Function", "innerHTML", "outerHTML", "insertAdjacentHTML", "write", "import", "Worker",
                   "getUserMedia", "mediaDevices", "open", "toDataURL"]
-        self.assertEqual(sorted(self.js), ["js/data-jokes.js", "js/data-trivia.js", "js/fun-chat.js", "js/fun-logic.js", "js/jokes.js", "js/shared/visits.js", "js/trivia.js"])
+        scripts = {f"js/{c['script']}.js" for c in CHATS} | {f"js/data-{n}.js" for c in CHATS for n in c["tables"].split()}
+        self.assertEqual(set(self.js), scripts | {"js/fun-chat.js", "js/fun-logic.js", "js/shared/visits.js"})
         for name, src in self.js.items():
             code = code_only(src)
             for b in banned:

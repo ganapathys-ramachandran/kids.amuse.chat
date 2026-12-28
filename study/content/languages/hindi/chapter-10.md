@@ -57,6 +57,14 @@ Read the sentence. What's happening? 🏃
 {{widget hiActions}}
 
 → [Chapter 10 quiz ▶](#c10q1)
+→ [Try it together 🏠](#c10home)
+→ [Chapter 10 start](#hindi10)
+
+## c10home
+
+🏠 **Do it together:** Act it out: one of you reads, drinks, runs or sings, without a word. The other says it for you. Remember: **-ता** for a boy, **-ती** for a girl.
+
+→ [Chapter 10 quiz ▶](#c10q1)
 → [Chapter 10 start](#hindi10)
 
 ## c10q1 @pongal

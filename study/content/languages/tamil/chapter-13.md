@@ -60,6 +60,14 @@ Read the glue word. How does it join two ideas? 🧩
 {{widget taJoining}}
 
 → [Chapter 13 quiz ▶](#c13q1)
+→ [Try it together 🏠](#c13home)
+→ [Chapter 13 start](#tamil13)
+
+## c13home
+
+🏠 **Do it together:** Play *because* chains. *I'm happy.* **ஏனென்றால்** (*aenendraal*)… Give a reason, and then a reason for the reason. How long can you keep it going?
+
+→ [Chapter 13 quiz ▶](#c13q1)
 → [Chapter 13 start](#tamil13)
 
 ## c13q1 @pongal

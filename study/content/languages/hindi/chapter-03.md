@@ -68,6 +68,14 @@ Read the sound, then find the letter. 👂
 {{widget hiJoins}}
 
 → [Chapter 3 quiz ▶](#c3q1)
+→ [Try it together 🏠](#c3home)
+→ [Chapter 3 start](#hindi3)
+
+## c3home
+
+🏠 **Do it together:** Draw a letter with your finger on somebody's back: **का** or **कि**. Which side is the little sign on? Can they feel it? Then swap.
+
+→ [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#hindi3)
 
 ## c3q1 @pongal

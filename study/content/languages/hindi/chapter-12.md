@@ -57,6 +57,14 @@ Read the sentence. Past, now or later? ⏳
 {{widget hiTime}}
 
 → [Chapter 12 quiz ▶](#c12q1)
+→ [Try it together 🏠](#c12home)
+→ [Chapter 12 start](#hindi12)
+
+## c12home
+
+🏠 **Do it together:** Say something with **कल** (*kal*), and the others guess: yesterday or tomorrow? *Kal, I ate three mangoes.* Hmm! Was it a memory, or a plan?
+
+→ [Chapter 12 quiz ▶](#c12q1)
 → [Chapter 12 start](#hindi12)
 
 ## c12q1 @pongal

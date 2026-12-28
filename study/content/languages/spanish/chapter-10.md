@@ -57,6 +57,14 @@ Read the word. What's happening? 🏃
 {{widget esActions}}
 
 → [Chapter 10 quiz ▶](#c10q1)
+→ [Try it together 🏠](#c10home)
+→ [Chapter 10 start](#spanish10)
+
+## c10home
+
+🏠 **Do it together:** Play statues. One calls **¡Corro!** or **¡Leo!**, and everybody does it. Clap, and freeze! Whoever wobbles calls next.
+
+→ [Chapter 10 quiz ▶](#c10q1)
 → [Chapter 10 start](#spanish10)
 
 ## c10q1 @pongal

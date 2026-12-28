@@ -1,0 +1,22 @@
+---
+name: story-plans
+---
+
+# Make a story: how the trouble ends
+
+Three plans for each `trouble` in `story-pieces.md`. `label` is the button; `{hero}` and `{helper}` as there.
+
+| trouble | label | text |
+|---|---|---|
+| sound | 👂 Listen very hard | {hero} and {helper} sat very still and listened. There! A tiny giggle, from inside an old pot. All the sounds were in there, playing hide and seek. "Found you!" said {hero}. *BOOM, tweet, clang!* They were back. |
+| sound | 🎵 Make new sounds | "Then we'll make new ones," said {hero}, and clapped. {helper} stamped. *Clap, stamp, clap!* The old sounds got curious. They crept back, one by one, to join in. |
+| sound | 💌 Write them a letter | {hero} wrote: *Dear sounds, we miss you. Even the loud ones.* {helper} took the letter round the world. The sounds came home that evening. They only wanted somebody to say it. |
+| colour | 🌈 Ask the rainbow | {hero} and {helper} climbed up to the rainbow. All the colours were there, on holiday. "We were tired," said Blue. So they made a deal: every night, when it's dark, the colours may rest. And they do. |
+| colour | 🖍️ Draw them a home | {hero} drew a house for every colour. Yellow got a big window. Green got a garden. {helper} put out seven little chairs. By lunch, all seven chairs were full. |
+| colour | 😂 Tell them a joke | "What's grey and can't stop laughing?" called {hero}. "Everything!" shouted {helper}. Red came out first, because it was blushing. Then came the others, and the bananas were yellow again. |
+| giant | 🤗 Ask what's wrong | "What's the matter?" asked {hero}. The giant sniffed. Nobody had ever asked him that. "It's my birthday," he said, "and nobody knows." {helper} knew what to do. They sang so loudly that his tears dried up. |
+| giant | 🍲 Bring him some soup | {hero} cooked soup in a bathtub, and {helper} stirred it with a tree. The giant drank it in one go. "I was only hungry," he said, very quietly. It happens to everybody. |
+| giant | 🧦 Look for his lost sock | "I've lost my sock," sobbed the giant. {hero} looked high, and {helper} looked low. Then they saw that the hill was soft. And woolly. And had a hole for a toe. |
+| door | 🚪 Open it, politely | "Who's there?" asked {hero}. "Me!" said a small voice. {helper} opened the door. It was somebody exactly like {hero}, but the other way round. They had tea together, and drank it upside down. |
+| door | 👀 Look through the keyhole | {hero} looked through the keyhole. An eye looked back! They both screamed, and then they both laughed. It was a lost little dragon. {helper} showed it the way home. |
+| door | ✊ Knock back | *Knock, knock,* went the door. *Knock, knock,* went {hero}. *Knock-knock-KNOCK!* went {helper}. It was a drum band! They'd been looking for new players for a hundred years. |

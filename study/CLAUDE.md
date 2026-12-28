@@ -92,7 +92,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   - Mandarin (`zh`, Idly and Bao the steamed bun): simplified characters; "letters" are 24 picture characters (letter = word, so the game asks
     what it means), `joins` are two pictures in one (林, 好). Sounds are real pinyin with tone marks (the only sounds not in plain a-z).
     Mencius' farmer who pulled his seedlings; Li Bai's moon poem.
-  - Every chapter has a 🏠 "Do it together" scene (`c<n>home`) for parent and child. The older four languages don't have these yet.
+  - Every chapter has a 🏠 "Do it together" scene (`c<n>home`) for parent and child. Since the same day, so do all chapters of Tamil, Hindi, Sanskrit and Spanish.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

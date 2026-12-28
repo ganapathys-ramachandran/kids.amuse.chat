@@ -57,6 +57,14 @@ Read the whole sentence. What does it say? 💬
 {{widget hiTalk}}
 
 → [Chapter 9 quiz ▶](#c9q1)
+→ [Try it together 🏠](#c9home)
+→ [Chapter 9 start](#hindi9)
+
+## c9home
+
+🏠 **Do it together:** Point at silly things and ask **यह क्या है?** (*yah kyaa hai?*) The other one answers **यह बिल्ली है**, every single time. Yes, for the sofa, too.
+
+→ [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#hindi9)
 
 ## c9q1 @pongal

@@ -76,6 +76,7 @@
     "c1c",
     "c1write",
     "c1game",
+    "c1home",
     "c1q1",
     "c1q1Yes",
     "c1q1No",
@@ -112,6 +113,7 @@
     "c2d",
     "c2write",
     "c2game",
+    "c2home",
     "c2q1",
     "c2q1Yes",
     "c2q1No",
@@ -146,6 +148,7 @@
     "c3b",
     "c3c",
     "c3game",
+    "c3home",
     "c3q1",
     "c3q1Yes",
     "c3q1No",
@@ -180,6 +183,7 @@
     "c4b",
     "c4c",
     "c4game",
+    "c4home",
     "c4q1",
     "c4q1Yes",
     "c4q1No",
@@ -214,6 +218,7 @@
     "c5b",
     "c5c",
     "c5game",
+    "c5home",
     "c5q1",
     "c5q1Yes",
     "c5q1No",
@@ -248,6 +253,7 @@
     "c6b",
     "c6c",
     "c6game",
+    "c6home",
     "c6q1",
     "c6q1Yes",
     "c6q1No",
@@ -282,6 +288,7 @@
     "c7b",
     "c7c",
     "c7game",
+    "c7home",
     "c7q1",
     "c7q1Yes",
     "c7q1No",
@@ -316,6 +323,7 @@
     "c8b",
     "c8c",
     "c8game",
+    "c8home",
     "c8q1",
     "c8q1Yes",
     "c8q1No",
@@ -350,6 +358,7 @@
     "c9b",
     "c9c",
     "c9game",
+    "c9home",
     "c9q1",
     "c9q1Yes",
     "c9q1No",
@@ -384,6 +393,7 @@
     "c10b",
     "c10c",
     "c10game",
+    "c10home",
     "c10q1",
     "c10q1Yes",
     "c10q1No",
@@ -418,6 +428,7 @@
     "c11b",
     "c11c",
     "c11game",
+    "c11home",
     "c11q1",
     "c11q1Yes",
     "c11q1No",
@@ -452,6 +463,7 @@
     "c12b",
     "c12c",
     "c12game",
+    "c12home",
     "c12q1",
     "c12q1Yes",
     "c12q1No",
@@ -486,6 +498,7 @@
     "c13b",
     "c13c",
     "c13game",
+    "c13home",
     "c13q1",
     "c13q1Yes",
     "c13q1No",
@@ -520,6 +533,7 @@
     "c14b",
     "c14c",
     "c14game",
+    "c14home",
     "c14q1",
     "c14q1Yes",
     "c14q1No",
@@ -554,6 +568,7 @@
     "c15b",
     "c15c",
     "c15game",
+    "c15home",
     "c15q1",
     "c15q1Yes",
     "c15q1No",
@@ -990,6 +1005,25 @@
      "to": "c1q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c1home"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "tamil1"
+    }
+   ]
+  },
+  "c1home": {
+   "say": [
+    "🏠 **Do it together:** Open your mouth wide for **ஆ**, as if a dosai is coming. One of you says a vowel short or long, and the other one claps: one clap for short, two for long."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 quiz ▶",
+     "to": "c1q1"
+    },
+    {
      "label": "Chapter 1 start",
      "to": "tamil1"
     }
@@ -1282,6 +1316,25 @@
      "to": "c2q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c2home"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "tamil2"
+    }
+   ]
+  },
+  "c2home": {
+   "say": [
+    "🏠 **Do it together:** Letter detectives! Look for **க** and **ம** on packets, signs or in a book. Whoever finds one first says it out loud. No Tamil at home? Then draw them, and hide them for each other."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 2 quiz ▶",
+     "to": "c2q1"
+    },
+    {
      "label": "Chapter 2 start",
      "to": "tamil2"
     }
@@ -1539,6 +1592,25 @@
      "to": "c3q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c3home"
+    },
+    {
+     "label": "Chapter 3 start",
+     "to": "tamil3"
+    }
+   ]
+  },
+  "c3home": {
+   "say": [
+    "🏠 **Do it together:** Draw a letter with your finger on somebody's back: **கா**, **கி** or **பூ**. Can they feel which one it is? Then swap. No giggling. All right, a little."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 3 quiz ▶",
+     "to": "c3q1"
+    },
+    {
      "label": "Chapter 3 start",
      "to": "tamil3"
     }
@@ -1767,6 +1839,25 @@
     {
      "widget": "taHello"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c4home"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "tamil4"
+    }
+   ]
+  },
+  "c4home": {
+   "say": [
+    "🏠 **Do it together:** Say **நன்றி** (*nandri*) every time somebody passes you something at dinner. Even the salt. Whoever forgets, washes the spoons!"
    ],
    "replies": [
     {
@@ -2024,6 +2115,25 @@
      "to": "c5q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c5home"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "tamil5"
+    }
+   ]
+  },
+  "c5home": {
+   "say": [
+    "🏠 **Do it together:** Count the stairs in Tamil, all the way up to **பத்து** (*paththu*). More than ten? Start again. A grown-up may be slower. Be kind."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
      "label": "Chapter 5 start",
      "to": "tamil5"
     }
@@ -2251,6 +2361,25 @@
     {
      "widget": "taAnimals"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c6home"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "tamil6"
+    }
+   ]
+  },
+  "c6home": {
+   "say": [
+    "🏠 **Do it together:** Be an animal, with no sound. The others guess in Tamil: **நாய்**, **யானை** or **மயில்**? The peacock needs a very good tail."
    ],
    "replies": [
     {
@@ -2501,6 +2630,25 @@
      "to": "c7q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c7home"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "tamil7"
+    }
+   ]
+  },
+  "c7home": {
+   "say": [
+    "🏠 **Do it together:** Look at family photos together. Point at somebody and say who it is: **பாட்டி** (*paatti*)? **அக்கா** (*akkaa*)? Ask what they were like when they were small."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "tamil7"
     }
@@ -2737,6 +2885,25 @@
     {
      "widget": "taColours"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c8home"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "tamil8"
+    }
+   ]
+  },
+  "c8home": {
+   "say": [
+    "🏠 **Do it together:** One of you calls a colour: **சிவப்பு**! Everybody runs to touch something red. The last one there calls the next colour."
    ],
    "replies": [
     {
@@ -2987,6 +3154,25 @@
      "to": "c9q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c9home"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "tamil9"
+    }
+   ]
+  },
+  "c9home": {
+   "say": [
+    "🏠 **Do it together:** Point at silly things and ask **இது என்ன?** (*idhu enna?*) The other one answers **இது பூனை**, every single time. Yes, for the chair, too."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
      "label": "Chapter 9 start",
      "to": "tamil9"
     }
@@ -3223,6 +3409,25 @@
     {
      "widget": "taActions"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "tamil10"
+    }
+   ]
+  },
+  "c10home": {
+   "say": [
+    "🏠 **Do it together:** Play statues. One calls **நான் ஓடுகிறேன்** or **நான் பாடுகிறேன்**, and everybody does it. Clap, and freeze! Whoever wobbles calls next."
    ],
    "replies": [
     {
@@ -3473,6 +3678,25 @@
      "to": "c11q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "tamil11"
+    }
+   ]
+  },
+  "c11home": {
+   "say": [
+    "🏠 **Do it together:** Hide a spoon. The others may only ask **எங்கே?** (*engae?*), where? You answer *hot* or *cold*. Then somebody else hides it."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
      "label": "Chapter 11 start",
      "to": "tamil11"
     }
@@ -3709,6 +3933,25 @@
     {
      "widget": "taTime"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "tamil12"
+    }
+   ]
+  },
+  "c12home": {
+   "say": [
+    "🏠 **Do it together:** At bedtime, each of you says one thing about **நேற்று**, one about **இன்று** and one about **நாளை**. The rest can be in English."
    ],
    "replies": [
     {
@@ -3965,6 +4208,25 @@
      "to": "c13q1"
     },
     {
+     "label": "Try it together 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "tamil13"
+    }
+   ]
+  },
+  "c13home": {
+   "say": [
+    "🏠 **Do it together:** Play *because* chains. *I'm happy.* **ஏனென்றால்** (*aenendraal*)… Give a reason, and then a reason for the reason. How long can you keep it going?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
      "label": "Chapter 13 start",
      "to": "tamil13"
     }
@@ -4201,6 +4463,25 @@
     {
      "widget": "taStory"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "tamil14"
+    }
+   ]
+  },
+  "c14home": {
+   "say": [
+    "🏠 **Do it together:** Try what the crow did! Fill half a glass with water and drop in clean pebbles, one by one. Does the water come up? Say **தண்ணீர் மேலே வந்தது!**"
    ],
    "replies": [
     {
@@ -4446,6 +4727,25 @@
     {
      "widget": "taPoem"
     }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "tamil15"
+    }
+   ]
+  },
+  "c15home": {
+   "say": [
+    "🏠 **Do it together:** Ask a grown-up which **குறள்** they learned at school. If they know one, let them say it, and clap. If not, tell them what **அன்பு** (*anbu*) means."
    ],
    "replies": [
     {

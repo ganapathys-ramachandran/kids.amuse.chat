@@ -57,6 +57,14 @@ Read each line of the story. What happened? 🐦
 {{widget taStory}}
 
 → [Chapter 14 quiz ▶](#c14q1)
+→ [Try it together 🏠](#c14home)
+→ [Chapter 14 start](#tamil14)
+
+## c14home
+
+🏠 **Do it together:** Try what the crow did! Fill half a glass with water and drop in clean pebbles, one by one. Does the water come up? Say **தண்ணீர் மேலே வந்தது!**
+
+→ [Chapter 14 quiz ▶](#c14q1)
 → [Chapter 14 start](#tamil14)
 
 ## c14q1 @pongal

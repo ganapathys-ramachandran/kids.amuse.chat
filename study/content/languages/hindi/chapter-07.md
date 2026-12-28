@@ -57,6 +57,14 @@ Who is it? 👨‍👩‍👧
 {{widget hiFamily}}
 
 → [Chapter 7 quiz ▶](#c7q1)
+→ [Try it together 🏠](#c7home)
+→ [Chapter 7 start](#hindi7)
+
+## c7home
+
+🏠 **Do it together:** Look at family photos together. Who is **दादी** (*daadee*)? Who is a **दोस्त** (*dost*)? Ask for one funny story about somebody in the picture.
+
+→ [Chapter 7 quiz ▶](#c7q1)
 → [Chapter 7 start](#hindi7)
 
 ## c7q1 @pongal

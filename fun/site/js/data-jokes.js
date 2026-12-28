@@ -4,371 +4,371 @@
   "use strict";
   const DATA = [
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "idly",
   "ask": "What did I say to the sambar?",
   "reply": "What?",
   "punch": "I'm falling for you! *Splash.*"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "dosa",
   "ask": "Why did I go to the doctor?",
   "reply": "Why?",
   "punch": "I was feeling a bit thin."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "poori",
   "ask": "Why did I float away from the party?",
   "reply": "Why?",
   "punch": "I was too full of myself."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "vada",
   "ask": "Why can't I keep a secret?",
   "reply": "Why not?",
   "punch": "There's a hole in everything I say."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "pongal",
   "ask": "How does a bowl of rice say hello?",
   "reply": "How?",
   "punch": "Rice to meet you!"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "bao",
   "ask": "What does a steamed bun do at the end of a show?",
   "reply": "What?",
   "punch": "It takes a bao!"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "brezel",
   "ask": "Why can't I tell a story straight?",
   "reply": "Why not?",
   "punch": "There's always a twist."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "taco",
   "ask": "What do you call cheese that isn't yours?",
   "reply": "What?",
   "punch": "Nacho cheese!"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "pizza",
   "ask": "Do you want to hear a joke about pizza?",
   "reply": "Yes!",
   "punch": "Never mind. It's too cheesy."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "falafel",
   "ask": "I rolled all the way down a hill. How do you think I felt?",
   "reply": "How?",
   "punch": "I falafel!"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "onigiri",
   "ask": "What did the seaweed say when the rice ball was finished?",
   "reply": "What?",
   "punch": "That's a wrap!"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "churro",
   "ask": "Why did I roll in the sugar?",
   "reply": "Why?",
   "punch": "I wanted to make a sweet first impression."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "injera",
   "ask": "Why am I never lonely at dinner?",
   "reply": "Why?",
   "punch": "Everybody wants a piece of me."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "pierog",
   "ask": "Why are potatoes such good detectives?",
   "reply": "Why?",
   "punch": "They keep their eyes peeled."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "dosa",
   "ask": "Why did the banana go to the doctor?",
   "reply": "Why?",
   "punch": "It wasn't peeling well."
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "pizza",
   "ask": "Why did the tomato turn red?",
   "reply": "Why?",
   "punch": "It saw the salad dressing!"
  },
  {
-  "kind": "food",
+  "kind": "🥞 Food",
   "who": "churro",
   "ask": "What do you call a sad strawberry?",
   "reply": "What?",
   "punch": "A blueberry."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "bao",
   "ask": "What does a cow read at breakfast?",
   "reply": "What?",
   "punch": "The moos-paper."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "churro",
   "ask": "Why do bees have sticky hair?",
   "reply": "Why?",
   "punch": "They use honeycombs."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "poori",
   "ask": "What do you call a dinosaur that's fast asleep?",
   "reply": "What?",
   "punch": "A dino-snore!"
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "vada",
   "ask": "Why don't elephants use computers?",
   "reply": "Why not?",
   "punch": "They're afraid of the mouse."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "idly",
   "ask": "What's a cat's favourite colour?",
   "reply": "What?",
   "punch": "Purr-ple."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "taco",
   "ask": "How do you stop an elephant from charging?",
   "reply": "How?",
   "punch": "Take away its charger."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "falafel",
   "ask": "What's black and white and red all over?",
   "reply": "What?",
   "punch": "An embarrassed zebra."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "vada",
   "ask": "Why did the crow sit on the telephone wire?",
   "reply": "Why?",
   "punch": "It wanted to make a long-distance caw."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "onigiri",
   "ask": "Why are fish so clever?",
   "reply": "Why?",
   "punch": "They're always in a school."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "injera",
   "ask": "What do you call a bear with no teeth?",
   "reply": "What?",
   "punch": "A gummy bear."
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "pongal",
   "ask": "Who tells the longest stories in the jungle?",
   "reply": "Who?",
   "punch": "The peacock. Have you seen its tale?"
  },
  {
-  "kind": "animals",
+  "kind": "🐘 Animals",
   "who": "brezel",
   "ask": "What time does a duck wake up?",
   "reply": "When?",
   "punch": "At the quack of dawn."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "vada",
   "ask": "Why was 6 afraid of 7?",
   "reply": "Why?",
   "punch": "Because 7, 8, 9!"
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "vada",
   "ask": "Why did the maths book look so worried?",
   "reply": "Why?",
   "punch": "It had a lot of problems."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "pierog",
   "ask": "What did 0 say to 8?",
   "reply": "What?",
   "punch": "Nice belt!"
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "pongal",
   "ask": "Why did the teacher wear sunglasses?",
   "reply": "Why?",
   "punch": "The pupils were so bright."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "onigiri",
   "ask": "Why was the clock sent out of the classroom?",
   "reply": "Why?",
   "punch": "It tocked too much."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "taco",
   "ask": "What's a snake's favourite lesson?",
   "reply": "What?",
   "punch": "Hiss-tory."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "bao",
   "ask": "Why was the computer cold?",
   "reply": "Why?",
   "punch": "It left its windows open."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "injera",
   "ask": "Why don't trees like maths?",
   "reply": "Why not?",
   "punch": "It gives them square roots."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "vada",
   "ask": "How do you make seven even?",
   "reply": "How?",
   "punch": "Take away the S."
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "poori",
   "ask": "Why did I eat my homework?",
   "reply": "Why?",
   "punch": "The teacher said it was a piece of cake!"
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "idly",
   "ask": "How does the Moon cut its hair?",
   "reply": "How?",
   "punch": "Eclipse it!"
  },
  {
-  "kind": "school",
+  "kind": "🎒 School and space",
   "who": "falafel",
   "ask": "How do you throw a party in space?",
   "reply": "How?",
   "punch": "You planet!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "bao",
   "ask": "Lettuce",
   "reply": "Lettuce who?",
   "punch": "Lettuce in, it's cold out here!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "poori",
   "ask": "Boo",
   "reply": "Boo who?",
   "punch": "Don't cry! It's only a joke."
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "idly",
   "ask": "Idly",
   "reply": "Idly who?",
   "punch": "Idly-ke to come in, please!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "dosa",
   "ask": "Dosai",
   "reply": "Dosai who?",
   "punch": "Dosai have to stand here all day?"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "vada",
   "ask": "Vadai",
   "reply": "Vadai who?",
   "punch": "Vadai do now? I forgot the rest!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "taco",
   "ask": "Cow says",
   "reply": "Cow says who?",
   "punch": "No! A cow says *moo*."
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "churro",
   "ask": "Orange",
   "reply": "Orange who?",
   "punch": "Orange you glad it's me?"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "pizza",
   "ask": "Olive",
   "reply": "Olive who?",
   "punch": "Olive you too!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "brezel",
   "ask": "Tank",
   "reply": "Tank who?",
   "punch": "You're welcome!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "onigiri",
   "ask": "Nobel",
   "reply": "Nobel who?",
   "punch": "Nobel, so I knocked."
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "falafel",
   "ask": "Atch",
   "reply": "Atch who?",
   "punch": "Bless you!"
  },
  {
-  "kind": "knock",
+  "kind": "🚪 Knock knock",
   "who": "pierog",
   "ask": "Justin",
   "reply": "Justin who?",

@@ -61,6 +61,14 @@ Which number is it? 🔢
 {{widget esNumbers}}
 
 → [Chapter 5 quiz ▶](#c5q1)
+→ [Try it together 🏠](#c5home)
+→ [Chapter 5 start](#spanish5)
+
+## c5home
+
+🏠 **Do it together:** Count down for a rocket, from **diez** to **uno**, crouching lower and lower. And then: *¡despegue!* (*despegeh*), lift-off!
+
+→ [Chapter 5 quiz ▶](#c5q1)
 → [Chapter 5 start](#spanish5)
 
 ## c5q1 @pongal

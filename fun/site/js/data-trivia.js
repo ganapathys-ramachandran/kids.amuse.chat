@@ -4,7 +4,7 @@
   "use strict";
   const DATA = [
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "How many hearts does an octopus have?",
   "right": "Three",
   "wrong1": "One",
@@ -12,7 +12,7 @@
   "why": "Two are for its gills, and one is for the rest of it. And its blood is blue!"
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "Which bird can fly backwards?",
   "right": "A hummingbird",
   "wrong1": "A penguin",
@@ -20,7 +20,7 @@
   "why": "It beats its wings so fast that they hum."
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "What colour is a polar bear's skin, under the fur?",
   "right": "Black",
   "wrong1": "White",
@@ -28,7 +28,7 @@
   "why": "And the hairs aren't really white, either. They're see-through!"
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "Which of these can doze standing up?",
   "right": "A horse",
   "wrong1": "A snake",
@@ -36,7 +36,7 @@
   "why": "Its legs can lock in place. For a deep sleep, it lies down."
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "How many bones are in an elephant's trunk?",
   "right": "None",
   "wrong1": "Ten",
@@ -44,7 +44,7 @@
   "why": "It's all muscle. It can lift a log, or pick up a peanut."
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "Which is the fastest animal on land?",
   "right": "The cheetah",
   "wrong1": "The lion",
@@ -52,7 +52,7 @@
   "why": "But only for a short sprint. Then it needs a long rest."
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "What does a butterfly taste with?",
   "right": "Its feet",
   "wrong1": "Its wings",
@@ -60,7 +60,7 @@
   "why": "It lands on a leaf and knows at once if it's tasty."
  },
  {
-  "topic": "animals",
+  "topic": "🐘 Animals",
   "question": "What shape is a wombat's poo?",
   "right": "Cubes",
   "wrong1": "Stars",
@@ -68,7 +68,7 @@
   "why": "Really! Wombats leave them on rocks as messages, and cubes don't roll off so easily."
  },
  {
-  "topic": "space",
+  "topic": "🚀 Space",
   "question": "On which planet is a day longer than a year?",
   "right": "Venus",
   "wrong1": "Mars",
@@ -76,7 +76,7 @@
   "why": "Venus spins so slowly that it gets round the Sun first."
  },
  {
-  "topic": "space",
+  "topic": "🚀 Space",
   "question": "How long does sunlight take to reach us?",
   "right": "About 8 minutes",
   "wrong1": "One second",
@@ -84,7 +84,7 @@
   "why": "So we always see the Sun as it was 8 minutes ago!"
  },
  {
-  "topic": "space",
+  "topic": "🚀 Space",
   "question": "Which is the biggest planet near our Sun?",
   "right": "Jupiter",
   "wrong1": "Earth",
@@ -92,7 +92,7 @@
   "why": "More than 1,000 Earths would fit inside it."
  },
  {
-  "topic": "space",
+  "topic": "🚀 Space",
   "question": "What colour is the sky around a sunset on Mars?",
   "right": "Blue",
   "wrong1": "Green",
@@ -100,7 +100,7 @@
   "why": "It's the other way round there: a dusty sky by day, and blue at sunset."
  },
  {
-  "topic": "space",
+  "topic": "🚀 Space",
   "question": "What are Saturn's rings made of?",
   "right": "Ice and rock",
   "wrong1": "Gold",
@@ -108,7 +108,7 @@
   "why": "Some bits are as small as sand, and some are as big as a house."
  },
  {
-  "topic": "space",
+  "topic": "🚀 Space",
   "question": "Where does the Moon's light come from?",
   "right": "The Sun",
   "wrong1": "A big lamp",
@@ -116,7 +116,7 @@
   "why": "The Moon is a giant mirror. A rather dusty one."
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "Which one is a berry, to a plant scientist?",
   "right": "A banana",
   "wrong1": "A strawberry",
@@ -124,7 +124,7 @@
   "why": "And so is a tomato! Strawberries aren't. Nobody told the strawberries."
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "Where do peanuts grow?",
   "right": "Under the ground",
   "wrong1": "In tall trees",
@@ -132,7 +132,7 @@
   "why": "The flower bends down and pushes into the soil. Then the peanut grows."
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "What is chocolate made from?",
   "right": "Cocoa beans",
   "wrong1": "Brown sugar cane",
@@ -140,7 +140,7 @@
   "why": "They grow in big pods, straight out of the tree trunk."
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "What makes popcorn pop?",
   "right": "Steam inside",
   "wrong1": "A tiny drum",
@@ -148,7 +148,7 @@
   "why": "A drop of water inside turns to steam, and pushes until… POP!"
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "What makes idli batter puff up overnight?",
   "right": "Tiny living things",
   "wrong1": "Balloons",
@@ -156,7 +156,7 @@
   "why": "Friendly microbes eat, and make bubbles. That's why I'm so soft, says Idly."
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "Which spice makes food yellow?",
   "right": "Turmeric",
   "wrong1": "Black pepper",
@@ -164,7 +164,7 @@
   "why": "It's a root, like ginger. It turns fingers yellow, too."
  },
  {
-  "topic": "food",
+  "topic": "🥭 Food",
   "question": "What colour were many carrots, long ago?",
   "right": "Purple",
   "wrong1": "Blue",
@@ -172,7 +172,7 @@
   "why": "Yellow ones were common, too. Orange came later."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Which country has a flag that isn't a rectangle?",
   "right": "Nepal",
   "wrong1": "Japan",
@@ -180,7 +180,7 @@
   "why": "It's two triangles, one on top of the other, like mountains."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Do polar bears eat penguins?",
   "right": "No, they never meet",
   "wrong1": "Yes, every day",
@@ -188,7 +188,7 @@
   "why": "Polar bears live in the far north. Wild penguins live in the south."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Which is the biggest ocean?",
   "right": "The Pacific",
   "wrong1": "The Atlantic",
@@ -196,7 +196,7 @@
   "why": "All the land in the world would fit inside it."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Where was the oldest cousin of chess played?",
   "right": "India",
   "wrong1": "Brazil",
@@ -204,7 +204,7 @@
   "why": "It was called chaturanga, and it had elephants."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Which continent has no countries?",
   "right": "Antarctica",
   "wrong1": "Africa",
@@ -212,7 +212,7 @@
   "why": "Scientists visit. The penguins stay."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Which is the highest mountain above the sea?",
   "right": "Mount Everest",
   "wrong1": "Mount Fuji",
@@ -220,7 +220,7 @@
   "why": "And it's still growing, by a few millimetres a year."
  },
  {
-  "topic": "world",
+  "topic": "🌍 The world",
   "question": "Which is the festival of lights in India?",
   "right": "Diwali",
   "wrong1": "Holi",
@@ -228,7 +228,7 @@
   "why": "Holi is the one with the colours. Dress in old clothes!"
  },
  {
-  "topic": "body",
+  "topic": "🦴 Your body",
   "question": "How many bones does a grown-up have?",
   "right": "About 206",
   "wrong1": "About 26",
@@ -236,7 +236,7 @@
   "why": "A baby has more, around 300. Some of them join up as you grow."
  },
  {
-  "topic": "body",
+  "topic": "🦴 Your body",
   "question": "What's the biggest organ of your body?",
   "right": "Your skin",
   "wrong1": "Your nose",
@@ -244,7 +244,7 @@
   "why": "It covers all of you. How thoughtful."
  },
  {
-  "topic": "body",
+  "topic": "🦴 Your body",
   "question": "Where is the smallest bone in your body?",
   "right": "In your ear",
   "wrong1": "In your little toe",
@@ -252,7 +252,7 @@
   "why": "It's about as big as a grain of rice, and it helps you hear."
  },
  {
-  "topic": "body",
+  "topic": "🦴 Your body",
   "question": "What are your fingernails made of?",
   "right": "The same as your hair",
   "wrong1": "Bone",
@@ -260,7 +260,7 @@
   "why": "It's called keratin. Horns, hooves and feathers have it, too."
  },
  {
-  "topic": "body",
+  "topic": "🦴 Your body",
   "question": "Why can't you tickle yourself?",
   "right": "Your brain expects it",
   "wrong1": "Your arms are short",
@@ -268,12 +268,60 @@
   "why": "Your brain knows what your fingers are up to. No surprise, no tickle!"
  },
  {
-  "topic": "body",
+  "topic": "🦴 Your body",
   "question": "How many teeth do most grown-ups have?",
   "right": "Up to 32",
   "wrong1": "Up to 12",
   "wrong2": "Up to 100",
   "why": "Children have 20 first. Then the wobbly ones begin."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "What is a movie really made of?",
+  "right": "Lots of still pictures",
+  "wrong1": "One long picture",
+  "wrong2": "Tiny actors",
+  "why": "They go by so fast, often 24 every second, that your eyes see them move."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "What does the director shout to start a scene?",
+  "right": "Action!",
+  "wrong1": "Dinner!",
+  "wrong2": "Hurry up!",
+  "why": "And to stop? *Cut!* Try it at home when somebody dances."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "Which was the first long film made all on computers?",
+  "right": "Toy Story",
+  "wrong1": "Snow White",
+  "wrong2": "The Jungle Book",
+  "why": "It came out in 1995. The other two were drawn by hand."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "Which nutshell can make the sound of a horse in a film?",
+  "right": "A coconut's",
+  "wrong1": "A peanut's",
+  "wrong2": "A walnut's",
+  "why": "Knock two empty halves together: clip, clop! Sound makers are called Foley artists."
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "Who does the dangerous jumps in many films?",
+  "right": "A stunt performer",
+  "wrong1": "The popcorn seller",
+  "wrong2": "The camera",
+  "why": "They train for years, with mats and helpers. Never copy a stunt at home!"
+ },
+ {
+  "topic": "🎬 Movies",
+  "question": "What is a film with no talking called?",
+  "right": "A silent film",
+  "wrong1": "A sleepy film",
+  "wrong2": "A shy film",
+  "why": "Somebody often played the piano in the cinema while it ran."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
