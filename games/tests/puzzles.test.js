@@ -20,6 +20,20 @@ test("ABC words: capitals only, 3 to 5 letters, each with a picture, no repeats"
   assert.equal(new Set(ABC_WORDS.map((r) => r.word)).size, ABC_WORDS.length);
 });
 
+test("word search levels: four short words to begin with, and every theme fills every level", () => {
+  const themes = W.byTheme(LISTS);
+  for (const level of Object.values(W.LEVELS))
+    for (const [t, list] of Object.entries(themes))
+      for (let s = 1; s <= 20; s++) {
+        const r = seeded(s);
+        const words = W.wordsFor(list.map((w) => w.word), level, r);
+        assert.ok(words.length >= Math.min(level.words, 5), `${t}, ${level.name}: ${words.length} words`);
+        const ws = W.makeWordSearch(words, level.size, r, level.dirs);
+        assert.equal(ws && ws.placed.length, words.length, `${t}, ${level.name}: all of them fit`);
+      }
+  assert.deepEqual([W.LEVELS.easy.size, W.LEVELS.easy.words], [6, 4]);
+});
+
 test("word lists: every theme has at least 5 words that fit an 8x8 grid, with short clues", () => {
   const themes = W.byTheme(LISTS);
   assert.ok(Object.keys(themes).length >= 3);

@@ -6,7 +6,6 @@
   const { el, rand, say } = root.GamesUI;
   const THEMES = W.byTheme((root.AmuseData && root.AmuseData["word-lists"]) || []);
   const NAMES = Object.keys(THEMES);
-  const SIZE = 8;
 
   const stage = document.getElementById("game");
   const searchBtn = el("button", { type: "button", className: "btn small", textContent: "🔍 Word search" });
@@ -14,19 +13,29 @@
   const area = el("div", { className: "word-area" });
   let themeAt = Math.floor(rand() * NAMES.length);
   let solvedJumbles = 0;
+  let level = "easy";
 
   /* ---------- Word search ---------- */
 
   function search() {
     const theme = NAMES[themeAt % NAMES.length];
-    const words = THEMES[theme].map((w) => w.word).filter((w) => w.length <= SIZE).slice(0, 6);
-    const ws = W.makeWordSearch(words, SIZE, rand);
+    const { size: SIZE, dirs } = W.LEVELS[level];
+    const ws = W.makeWordSearch(W.wordsFor(THEMES[theme].map((w) => w.word), W.LEVELS[level], rand), SIZE, rand, dirs);
     const found = new Set();
     let first = null;
     const list = el("ul", { className: "word-list", "aria-label": "Words to find" });
-    const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the first letter of a word, then its last letter." });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite", textContent: `Theme: ${theme}. Find a word from the list. Tap its first letter, then its last letter.` });
+    const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
+    const levels = Object.entries(W.LEVELS).map(([id, l]) => {
+      const b = el("button", { type: "button", className: "btn small" + (id === level ? "" : " ghost"), textContent: l.name, "aria-pressed": String(id === level) });
+      b.addEventListener("click", () => {
+        level = id;
+        search();
+      });
+      return b;
+    });
     const next = el("button", { type: "button", className: "btn", textContent: "New grid 🔄" });
-    const grid = el("div", { className: "word-grid", role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` });
+    const grid = el("div", { className: "word-grid" + (SIZE === 6 ? " six" : ""), role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` });
     const cells = [];
     for (let y = 0; y < SIZE; y++) {
       for (let x = 0; x < SIZE; x++) {
@@ -41,6 +50,7 @@
       list.replaceChildren(...ws.placed.map((p) => el("li", { className: found.has(p.word) ? "found" : "", textContent: (found.has(p.word) ? "✓ " : "") + p.word })));
     }
     function pick(at) {
+      cells.forEach((c) => c.classList.remove("starts"));
       if (!first) {
         first = at;
         cell(at).classList.add("picked");
@@ -54,19 +64,27 @@
         found.add(word);
         for (const c of ws.placed.find((p) => p.word === word).cells) cell(c).classList.add("found");
         drawList();
-        if (found.size === ws.placed.length) root.GamesUI.celebrate();
+        if (found.size === ws.placed.length) {
+          hint.disabled = true;
+          root.GamesUI.celebrate();
+        }
         say(line, found.size === ws.placed.length ? `You found all ${found.size} ${theme.toLowerCase()} words! 🎉` : `Found ${word}! ✅ ${ws.placed.length - found.size} to go.`);
       } else {
         say(line, word ? `You already found ${word}. 😊` : "No word there. Try a different first or last letter.");
       }
     }
+    hint.addEventListener("click", () => {
+      const p = ws.placed.find((w) => !found.has(w.word));
+      cell(p.cells[0]).classList.add("starts");
+      say(line, `${p.word} starts at the glowing ${p.word[0]}. Can you see where it ends?`);
+    });
     next.addEventListener("click", () => {
       themeAt += 1;
       search();
     });
     drawList();
-    area.replaceChildren(el("p", { className: "tally", textContent: `Theme: ${theme}` }), grid, list, line, el("div", { className: "row-buttons" }, next));
-    root.WordsGame = { mode: "search", placed: ws.placed, found: () => [...found] }; // read-only hook for tests
+    area.replaceChildren(el("div", { className: "row-buttons levels", role: "group", "aria-label": "Level" }, ...levels), line, list, grid, el("div", { className: "row-buttons" }, hint, next));
+    root.WordsGame = { mode: "search", size: SIZE, placed: ws.placed, found: () => [...found] }; // read-only hook for tests
   }
 
   /* ---------- Jumbled words ---------- */

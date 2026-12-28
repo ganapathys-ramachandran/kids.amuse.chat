@@ -38,6 +38,15 @@
   // Directions: across and down for younger kids; add the diagonal for a harder grid.
   const DIRS = { across: [1, 0], down: [0, 1], diagonal: [1, 1] };
 
+  // Levels. Beginner: a small grid and four short words. Advanced: some words run downhill, too.
+  const LEVELS = {
+    easy: { name: "🌱 Beginner", size: 6, words: 4, dirs: ["across", "down"] },
+    middle: { name: "🌿 Intermediate", size: 8, words: 6, dirs: ["across", "down"] },
+    hard: { name: "🌳 Advanced", size: 8, words: 6, dirs: ["across", "down", "diagonal"] },
+  };
+  // A theme's words that fit a level's grid; they change from one game to the next.
+  const wordsFor = (list, level, rand) => shuffle(list.filter((w) => w.length <= level.size), rand).slice(0, level.words);
+
   // Hide `words` in a `size` x `size` grid, reading forwards. Returns { grid, placed } or null if
   // they don't fit after many tries. `placed` = [{ word, cells: [[x, y], ...] }].
   function makeWordSearch(words, size, rand, dirs = ["across", "down"]) {
@@ -106,7 +115,7 @@
     return out;
   }
 
-  const api = { ABC, isWord, letterRun, spellTiles, nextOk, DIRS, makeWordSearch, wordAt, jumble, byTheme, shuffle };
+  const api = { ABC, isWord, letterRun, spellTiles, nextOk, DIRS, LEVELS, wordsFor, makeWordSearch, wordAt, jumble, byTheme, shuffle };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WordsLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

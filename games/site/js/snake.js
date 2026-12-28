@@ -27,7 +27,9 @@
   let row = null;
   let timer = 0;
   let words = 0;
-  let speed = 520;
+  let speed = 600;
+  let waiting = false; // started, but standing still until the first arrow
+  let play = null;
 
   function draw() {
     const at = (x, y) => cells[y * N.SIZE + x];
@@ -53,7 +55,8 @@
   function stop() {
     clearInterval(timer);
     timer = 0;
-    go.disabled = false;
+    waiting = false;
+    play.show();
   }
 
   function tick() {
@@ -82,27 +85,34 @@
   }
 
   function start() {
-    if (timer) return;
+    if (timer || waiting) return;
     if (!state || state.won || !state.alive) newRound(state && !state.alive && !state.won);
-    go.disabled = true;
-    line.textContent = `Eat the letters of ${row.picture} in order. First: ${state.word[0]}!`;
-    timer = setInterval(tick, speed);
+    play.hide();
+    waiting = true;
+    line.textContent = `Tap an arrow, and off we go! First letter: ${state.word[0]}.`;
   }
 
   function steer(d) {
     if (state) state = N.turn(state, d);
+    if (!waiting) return;
+    waiting = false;
+    line.textContent = `Eat the letters of ${row.picture} in order. First: ${state.word[0]}!`;
+    timer = setInterval(tick, speed);
   }
 
   document.addEventListener("keydown", (e) => {
     const d = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" }[e.key];
-    if (d && timer) {
+    if (d && (timer || waiting)) {
       e.preventDefault();
       steer(d);
     }
   });
   go.addEventListener("click", start);
   newRound(false);
-  line.textContent = "Press ▶ Start, then steer with the arrows. Eat the letters in order!";
-  stage.replaceChildren(target, board, el("div", { className: "dpad-grid" }, ...pads), el("div", { className: "row-buttons" }, go), line);
-  root.SnakeGame = { state: () => state, tick, stop, steer, running: () => !!timer, words: () => words }; // read-only hooks for tests
+  line.textContent = "Steer the snake with the arrows. Eat the letters in order, and mind the walls!";
+  const pad = el("div", { className: "dpad-grid" }, ...pads);
+  play = root.GamesUI.playBox(board, line, go, pad);
+  stage.replaceChildren(target, play.box, pad);
+  play.show();
+  root.SnakeGame = { state: () => state, tick, stop, steer, running: () => !!timer || waiting, moving: () => !!timer, words: () => words }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

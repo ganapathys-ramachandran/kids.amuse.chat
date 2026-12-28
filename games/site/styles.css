@@ -255,6 +255,10 @@ a.corner:hover { border-color: var(--accent); }
 }
 .letter.picked { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
 .letter.found { background: color-mix(in srgb, var(--good) 28%, var(--bg)); border-color: var(--good); }
+.word-grid.six { grid-template-columns: repeat(6, 1fr); max-width: min(19rem, 46vh); margin-left: auto; margin-right: auto; }
+.letter.starts { border: 2px solid var(--idly-edge); background: color-mix(in srgb, var(--idly-edge) 45%, var(--bg)); }
+.levels { gap: 0.3rem; }
+.levels .btn { padding-left: 0.4rem; padding-right: 0.5rem; font-size: 0.8rem; } /* three in one row on a phone */
 .word-list { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; list-style: none; padding: 0; margin: 0.5rem 0; font-weight: 700; }
 .word-list li.found { color: var(--good); text-decoration: line-through; }
 .clue { font-size: 1.1rem; font-weight: 700; }
@@ -280,13 +284,13 @@ a.corner:hover { border-color: var(--accent); }
 .btn.num { min-width: 2.6rem; }
 
 /* Letter snake */
-.snake-word { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.15em; margin: 0.2rem 0 0.4rem; }
-.snake-board { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; max-width: 22rem; background: var(--rule); border: 3px solid var(--idly-edge); border-radius: 10px; padding: 2px; }
+.snake-word { white-space: nowrap; font-size: clamp(1.05rem, 5.6vw, 1.5rem); font-weight: 800; letter-spacing: 0.15em; margin: 0.2rem 0 0.4rem; }
+.snake-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; max-width: 22rem; background: var(--rule); border: 3px solid var(--idly-edge); border-radius: 10px; padding: 2px; }
 .sc { aspect-ratio: 1; background: var(--bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; }
 .sc.food { background: #fff1b8; color: #2b2622; }
 .sc.snake { background: var(--good); border-radius: 6px; }
 .sc.head { background: var(--good); font-size: 1rem; }
-.dpad-grid { display: grid; grid-template-columns: repeat(3, 3.4rem); grid-template-rows: repeat(2, 3rem); gap: 0.35rem; margin: 0.6rem 0; justify-content: start; }
+.dpad-grid { display: grid; grid-template-columns: repeat(3, 3.4rem); grid-template-rows: repeat(2, 3rem); gap: 0.35rem; margin: 0.6rem 0; justify-content: center; scroll-margin-bottom: 0.6rem; }
 .dpad-up { grid-column: 2; grid-row: 1; }
 .dpad-left { grid-column: 1; grid-row: 2; }
 .dpad-down { grid-column: 2; grid-row: 2; }
@@ -358,6 +362,7 @@ a.corner:hover { border-color: var(--accent); }
 /* A board with its words and Start button on top of it, near the top so a small phone shows them (GamesUI.playBox) */
 .play-box { position: relative; width: fit-content; max-width: 100%; margin: 0.4rem auto; }
 .play-box:has(> .slice-area) { width: 100%; max-width: 24rem; }
+.play-box:has(> .snake-board) { width: 100%; max-width: 22rem; }
 .play-cover { position: absolute; inset: 0; display: grid; align-content: start; justify-items: center; gap: 0.6rem; padding: 3.2rem 0.8rem 0.8rem; border-radius: 14px; background: rgba(0, 0, 0, 0.35); }
 .play-cover[hidden] { display: none; }
 .play-cover .bot-line { margin: 0; text-align: center; }
@@ -521,7 +526,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 /* Boards with many small squares get nearly the whole width of a phone, so fingers can hit them (tests/test_narrow.py) */
 @media (max-width: 30rem) {
   .game:has(.rangoli, .chess, .word-grid) { padding: 0; border: 0; background: none; }
-  .rangoli, .chess, .word-grid { width: auto; max-width: none; margin-left: -12px; margin-right: -12px; }
+  .rangoli, .chess, .word-grid:not(.six) { width: auto; max-width: none; margin-left: -12px; margin-right: -12px; }
   .rangoli { gap: 0; padding: 4px; }
   .dot:not(.on) { border-radius: 0; } /* the corners of an empty dot can be tapped, too */
 }

@@ -623,14 +623,15 @@
   /* ---------- Word puzzles ---------- */
 
   if (GAME === "words") {
-    const cell = ([x, y]) => $$(".letter", stage)[y * 8 + x];
+    const cell = ([x, y]) => $$(".letter", stage)[y * window.WordsGame.size + x];
     test("word search: tapping first and last letters finds words; a miss says so", async () => {
       const g = window.WordsGame;
       eq(g.mode, "search");
-      eq($$(".letter", stage).length, 64);
+      eq([$$(".letter", stage).length, g.placed.length, button("🌱 Beginner").getAttribute("aria-pressed")], [36, 4, "true"], "a small first grid");
+      aboveBoard(".word-grid");
       const p0 = g.placed[0];
       cell(p0.cells[0]).click();
-      cell([(p0.cells[0][0] + 7) % 8, (p0.cells[0][1] + 7) % 8]).click();
+      cell([(p0.cells[0][0] + 5) % 6, (p0.cells[0][1] + 5) % 6]).click();
       assert(/No word there|already/.test($(".bot-line").textContent), $(".bot-line").textContent);
       for (const p of g.placed) {
         cell(p.cells.at(-1)).click(); // last letter first works too
@@ -639,6 +640,23 @@
       eq(window.WordsGame.found().length, g.placed.length);
       assert(/You found all/.test($(".bot-line").textContent));
       eq($$(".word-list li.found", stage).length, g.placed.length);
+      noNull();
+    });
+    test("a hint glows on the first letter of a word still hidden; bigger grids at the next levels", async () => {
+      button("🌿 Intermediate").click();
+      eq([window.WordsGame.size, $$(".letter", stage).length], [8, 64]);
+      const size = () => [$(".word-grid", stage).offsetWidth, $(".word-grid", stage).offsetHeight, ...$$(".letter", stage).map((b) => b.offsetWidth)];
+      const was = size();
+      button("💡 Hint").click();
+      eq(size(), was, "the glow never moves the grid");
+      const p = window.WordsGame.placed[0];
+      eq($$(".letter.starts", stage), [cell(p.cells[0])]);
+      cell(p.cells[0]).click();
+      eq($$(".letter.starts", stage).length, 0, "the glow goes once it's used");
+      cell(p.cells.at(-1)).click();
+      eq(window.WordsGame.found(), [p.word]);
+      button("🌳 Advanced").click();
+      eq([window.WordsGame.size, window.WordsGame.found().length], [8, 0]);
       noNull();
     });
     test("jumbled words: a wrong order says try again; the right order is solved", async () => {
@@ -718,16 +736,26 @@
       assert($(".snake-word").textContent.includes(s.word), $(".snake-word").textContent);
       eq($$(".sc.food", stage).length, s.letters.length);
       eq($$(".sc.snake", stage).length, 3);
+      const board = $(".snake-board", stage);
+      board.style.width = "240px"; // a very narrow phone
+      assert(board.scrollWidth <= board.clientWidth && board.scrollHeight <= board.clientHeight, "every square stays inside the frame");
+      board.style.width = "";
       noNull();
     });
     test("start runs the snake; steering turns it; hitting the wall ends the round", async () => {
+      onBoard("▶ Start");
       button("▶ Start").click();
-      assert(G2.running());
+      boardClear();
+      const before = JSON.stringify(G2.state().body);
+      await sleep(900);
+      eq([G2.running(), G2.moving(), JSON.stringify(G2.state().body)], [true, false, before], "it waits for the first arrow");
       button("Turn up").click();
+      assert(G2.moving(), "and off it goes");
       eq(G2.state().dir, "up");
       await waitFor(() => !G2.running(), "the round to end", 60000);
       assert(/Bonk|Ouch|You spelled/.test($(".bot-line").textContent), $(".bot-line").textContent);
       assert(/Try again|Next word/.test(button("▶ Try again") ? "Try again" : button("▶ Next word") ? "Next word" : ""), "restart offered");
+      assert(!$(".play-cover", stage).hidden, "on the board again");
     });
   }
 
