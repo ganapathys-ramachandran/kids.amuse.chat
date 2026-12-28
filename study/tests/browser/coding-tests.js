@@ -197,6 +197,8 @@
   async function runAndWait(w) {
     click(w, "▶ Run");
     await waitFor(() => !button(w, "▶ Run").disabled && /Yay|Bonk|Whoa|stopped|instructions first/.test($(".bot-line", w).textContent), "robot to finish");
+    const covered = document.querySelector("header") ? document.querySelector("header").getBoundingClientRect().bottom : 0;
+    assert($(".bot-line", w).getBoundingClientRect().top >= covered - 1, "the verdict is not hidden under the header");
     return $(".bot-line", w).textContent;
   }
   function enter(w, program) {
@@ -322,6 +324,8 @@
     const w = lastWidget();
     assert(w.classList.contains("sort-card"), "the sort card");
     eq($$(".sort-swap", w).length, 4);
+    const tops = $$(".sort-item small", w).map((s) => Math.round(s.getBoundingClientRect().top));
+    assert(tops.every((t) => t === tops[0]), `the boxes stand in one row, not two: ${tops}`);
     const best = w.best;
     while (!L.isSorted(w.boxes)) {
       const i = w.boxes.findIndex((v, k) => k < w.boxes.length - 1 && v > w.boxes[k + 1]);

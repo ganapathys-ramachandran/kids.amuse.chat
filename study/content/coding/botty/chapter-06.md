@@ -12,7 +12,7 @@ words: variable | value | string
 
 📖 **Chapter 6: Botty's memory box**
 
-*With every bug fixed, Botty made dosas all morning for the {party}.* 🥞🥞🥞
+*The {party} had been such fun that everybody wanted another one! So Botty made dosas all morning.* 🥞🥞🥞
 
 "How many have you made?" asked {friend}. Botty's lights blinked. "I FORGOT. MY MEMORY IS EMPTY." 🤖❓
 

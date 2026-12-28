@@ -12,7 +12,7 @@ words: error | testing | rubber duck
 
 📖 **Chapter 5: The bug hunt**
 
-*The morning after the picnic, Botty rolled into the kitchen… backwards.* 🤖↩️ It said "GOOD NIGHT" instead of "good morning" and put the {obstacle} on the stove!
+*The morning after the picnic, Botty rolled into the kitchen… backwards.* 🤖↩️ It said "GOOD NIGHT" instead of "good morning" and wore a saucepan as a hat!
 
 Something inside Botty had a **bug**. Time for a bug hunt! 🐛🔍
 
@@ -24,7 +24,7 @@ Something inside Botty had a **bug**. Time for a bug hunt! 🐛🔍
 
 Vadai here, with a true story. 🕵️ In 1947, a big computer kept making mistakes. Its team looked inside and found… a real moth stuck in it! 🦋
 
-They taped the moth in their notebook and wrote "first actual case of bug being found." Coders have called mistakes bugs ever since. 😄
+They taped the moth in their notebook and wrote "first actual case of bug being found." It was a joke! Engineers had been calling mistakes bugs for years, but nobody had ever found a *real* one. 😄
 
 → [So what is a bug?](#c5error)
 → [Chapter 5 start](#code5)

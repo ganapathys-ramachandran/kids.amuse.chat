@@ -107,7 +107,7 @@ a { color: var(--accent); }
 .hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.6rem; }
 .bot-line { margin: 0.8rem 0; padding: 0.6rem 0.8rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; font-weight: 700; }
 /* Above a puzzle's board, where it is seen: always room for three lines, so the board never moves under a finger */
-.bot-line.above { display: flex; align-items: center; min-height: 5.1rem; margin: 0.5rem 0; padding: 0.3rem 0.8rem; font-size: 0.95rem; line-height: 1.45; }
+.bot-line.above { scroll-margin-top: 7rem; display: flex; align-items: center; min-height: 5.1rem; margin: 0.5rem 0; padding: 0.3rem 0.8rem; font-size: 0.95rem; line-height: 1.45; }
 .bot-line.pop { animation: pop 0.35s ease-out; }
 @keyframes pop { 40% { transform: scale(1.05); } }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }

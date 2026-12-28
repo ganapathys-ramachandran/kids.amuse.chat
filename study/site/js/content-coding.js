@@ -134,7 +134,6 @@
    "scenes": [
     "code1",
     "c1what",
-    "c1literal",
     "c1literalQ",
     "c1literalQYes",
     "c1literalQNo",
@@ -740,23 +739,6 @@
    "replies": [
     {
      "label": "Let Poori try ▶",
-     "to": "c1literal"
-    },
-    {
-     "label": "Chapter 1 start",
-     "to": "code1"
-    }
-   ]
-  },
-  "c1literal": {
-   "who": "poori",
-   "say": [
-    "*Puff!* Me first, me first! \"Botty, put the batter on the pan!\" 🎈",
-    "\"OK.\" Botty lifted the **whole bowl** and plonked it on the pan. 🥣🔥 *Splat!*"
-   ],
-   "replies": [
-    {
-     "label": "What went wrong?",
      "to": "c1literalQ"
     },
     {
@@ -768,6 +750,8 @@
   "c1literalQ": {
    "who": "poori",
    "say": [
+    "*Puff!* Me first, me first! \"Botty, put the batter on the pan!\" 🎈",
+    "\"OK.\" Botty lifted the **whole bowl** and plonked it on the pan. 🥣🔥 *Splat!*",
     "Oops. What went wrong? 🤔"
    ],
    "replies": [
@@ -2051,7 +2035,7 @@
    "who": "dosa",
    "say": [
     "📖 **Chapter 5: The bug hunt**",
-    "*The morning after the picnic, Botty rolled into the kitchen… backwards.* 🤖↩️ It said \"GOOD NIGHT\" instead of \"good morning\" and put the {obstacle} on the stove!",
+    "*The morning after the picnic, Botty rolled into the kitchen… backwards.* 🤖↩️ It said \"GOOD NIGHT\" instead of \"good morning\" and wore a saucepan as a hat!",
     "Something inside Botty had a **bug**. Time for a bug hunt! 🐛🔍"
    ],
    "replies": [
@@ -2073,7 +2057,7 @@
    "who": "vada",
    "say": [
     "Vadai here, with a true story. 🕵️ In 1947, a big computer kept making mistakes. Its team looked inside and found… a real moth stuck in it! 🦋",
-    "They taped the moth in their notebook and wrote \"first actual case of bug being found.\" Coders have called mistakes bugs ever since. 😄"
+    "They taped the moth in their notebook and wrote \"first actual case of bug being found.\" It was a joke! Engineers had been calling mistakes bugs for years, but nobody had ever found a *real* one. 😄"
    ],
    "replies": [
     {
@@ -2396,7 +2380,7 @@
    "who": "dosa",
    "say": [
     "📖 **Chapter 6: Botty's memory box**",
-    "*With every bug fixed, Botty made dosas all morning for the {party}.* 🥞🥞🥞",
+    "*The {party} had been such fun that everybody wanted another one! So Botty made dosas all morning.* 🥞🥞🥞",
     "\"How many have you made?\" asked {friend}. Botty's lights blinked. \"I FORGOT. MY MEMORY IS EMPTY.\" 🤖❓"
    ],
    "replies": [
@@ -2851,7 +2835,7 @@
   "c7secret": {
    "who": "vada",
    "say": [
-    "*Vadai found an old recipe card in Paati's kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
+    "*Vadai found an old recipe card in Paati's (that's Grandma's) kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
     "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
     "🔍 *Secret 7 of 10 found! More are hiding in Chapters 8 to 10.*"
    ],
@@ -3217,7 +3201,7 @@
    "who": "dosa",
    "say": [
     "*Now Botty knew what to do whenever anything happened.* Ding dong? Open the door! Beep beep? Wake up! 🎉",
-    "But then {friend} brought out a giant jumble of {obstacles} and laughed: \"Botty, can you sort these from smallest to biggest, *fast*?\" 🤯 *To be continued…*"
+    "But then {friend} brought out a giant jumble of tiffin boxes and laughed: \"Botty, can you sort these from smallest to biggest, *fast*?\" 🤯 *To be continued…*"
    ],
    "replies": [
     {
@@ -3722,7 +3706,8 @@
      "list": [
       "🗺️ Plan what you want to build.",
       "⌨️ Write the code, step by step.",
-      "🧪 Test it, then 🐛 debug what goes wrong."
+      "🧪 Test it, lots of ways.",
+      "🐛 Debug what goes wrong."
      ]
     }
    ],

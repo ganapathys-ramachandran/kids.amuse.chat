@@ -26,19 +26,14 @@ Here's the thing about robots like Botty: they can't guess. They follow a **prog
 
 *And we need Botty's help!* Tomorrow is {friend}'s **{occasion}** 🎉 and we want to make a surprise breakfast.
 
-→ [Let Poori try ▶](#c1literal)
+→ [Let Poori try ▶](#c1literalQ)
 → [Chapter 1 start](#code1)
 
-## c1literal @poori
+## c1literalQ @poori
 
 *Puff!* Me first, me first! "Botty, put the batter on the pan!" 🎈
 
 "OK." Botty lifted the **whole bowl** and plonked it on the pan. 🥣🔥 *Splat!*
-
-→ [What went wrong?](#c1literalQ)
-→ [Chapter 1 start](#code1)
-
-## c1literalQ @poori
 
 Oops. What went wrong? 🤔
 

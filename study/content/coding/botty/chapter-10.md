@@ -26,7 +26,8 @@ Idly here! Every big **project** starts with a **plan**. 📝 Real coders do it 
 
 - 🗺️ Plan what you want to build.
 - ⌨️ Write the code, step by step.
-- 🧪 Test it, then 🐛 debug what goes wrong.
+- 🧪 Test it, lots of ways.
+- 🐛 Debug what goes wrong.
 
 → [Ready? Plan first!](#c10planQ)
 → [Chapter 10 start](#code10)

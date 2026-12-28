@@ -62,6 +62,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   tunnel is a 6x6 loops maze. Secrets found are counted as `/study/coding/level<n>/secret`.
   Tests check all 27 story combinations (length, placeholders), 900 generated mazes, and fixed stories
   in the browser (`IdlyChat.startOver(story)`, seeded `window.IdlyRandom`).
+- **Read and played through** (2026-12-28): the tiffin boxes wrapped into two rows on a phone (now one row, ⇄ underneath; tested); a card's words and verdict
+  (`.bot-line.above`) are now above the board or the answers, not under the fold. The 1947 moth was a joke on an older word (Edison used "bug" in 1878).
+  `{obstacle}` can be a sleeping cat: never put it anywhere it could get hurt.
 - Tests: `tests/coding.test.js` (Node) and `tests/browser/coding.html` + `coding-tests.js` (Chrome).
 
 ## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that

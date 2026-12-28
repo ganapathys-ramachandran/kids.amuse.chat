@@ -109,7 +109,7 @@
 
     const board = el("div", { className: "robot-grid", role: "img" });
     const list = el("ol", { className: "robot-program", "aria-label": "Your program" });
-    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
     const arrows = Object.keys(L.DIRS).map((dir) => {
       const b = el("button", { type: "button", className: "btn small arrow", textContent: L.ARROWS[dir], "aria-label": `Add step: ${dir}` });
       b.addEventListener("click", () => change(L.addStep(program, dir)));
@@ -197,14 +197,16 @@
       program = next;
       draw(puzzle.start, []);
       if (sync()) say(line, "That's all the steps Botty can remember! Try a shorter program.");
-      else if (bugMode) line.textContent = "Press ▶ Run to watch Botty. Where does it go wrong?";
-      else line.textContent = program.length ? `${program.length} step${program.length === 1 ? "" : "s"}. Press ▶ Run when you're ready.` : "Tap the arrows to build a program.";
+      else if (bugMode) line.textContent = "One step is wrong. Press ▶ Run and watch, then tap that step to turn it.";
+      else line.textContent = program.length ? `${program.length} step${program.length === 1 ? "" : "s"}. Press ▶ Run when you're ready.` : puzzle.loops ? "Tap an arrow, then a × button to repeat it." : "Tap the arrows to add steps, then press ▶ Run.";
     }
 
     async function go() {
       if (running) return;
       const result = L.run(puzzle, program);
       running = true;
+      line.textContent = "Botty is off! 🤖";
+      line.scrollIntoView({ block: "nearest" }); // on a phone, ▶ Run is below the board
       sync();
       for (let i = 0; i < result.path.length; i++) {
         draw(result.path[i], result.path.slice(0, i));
@@ -241,13 +243,12 @@
       "div",
       { className: "widget robot" },
       el("h3", { textContent: TITLES[kind] || TITLES.first }),
-      el("p", { className: "hint", textContent: bugMode ? "One step is wrong. Run it, spot the bug, tap the step to turn it." : puzzle.loops ? "Tap an arrow, then a × button to repeat it." : "Tap the arrows to add steps, then press Run." }),
+      line,
       board,
       bugMode ? null : el("div", { className: "row-buttons" }, ...arrows),
       repeats.length ? el("div", { className: "row-buttons" }, ...repeats) : null,
       list,
-      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn),
-      line
+      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn)
     );
     build();
     change(bugMode ? freshBug() : []);
@@ -270,9 +271,8 @@
 
     const code = el("ol", { className: "var-code", "aria-label": "Botty's program" });
     const box = el("p", { className: "var-box", "aria-live": "polite" });
-    const ask = el("p", { className: "hint" });
     const choices = el("div", { className: "row-buttons var-choices", role: "group", "aria-label": "Your answer" });
-    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
     const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New program" });
 
     function showBox(value) {
@@ -283,8 +283,7 @@
       busy = false;
       code.replaceChildren(...puzzle.lines.map((l) => el("li", { textContent: L.varLine(puzzle.box, l) })));
       showBox(null);
-      ask.textContent = `Botty runs these lines from top to bottom. What's in the ${puzzle.box.name} box at the end?`;
-      line.textContent = "Tap your answer, then watch Botty run it.";
+      line.textContent = `Botty runs these lines from top to bottom. What's in the ${puzzle.box.name} box at the end?`;
       choices.replaceChildren(...puzzle.choices.map((v) => {
         const b = el("button", { type: "button", className: "btn ghost small", textContent: String(v), "aria-label": `Answer ${v}` });
         b.addEventListener("click", () => answer(v));
@@ -327,10 +326,9 @@
       el("h3", { textContent: "Botty's memory box 📦" }),
       code,
       box,
-      ask,
+      line,
       choices,
-      el("div", { className: "row-buttons" }, newBtn),
-      line
+      el("div", { className: "row-buttons" }, newBtn)
     );
     build();
     return card;
@@ -347,9 +345,8 @@
     const def = el("p", { className: "fn-def" });
     const code = el("ol", { className: "var-code", "aria-label": "Botty's program" });
     const stage = el("p", { className: "fn-stage", "aria-live": "polite" });
-    const ask = el("p", { className: "hint" });
     const choices = el("div", { className: "row-buttons var-choices", role: "group", "aria-label": "Your answer" });
-    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
     const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New dance" });
     const buttons = () => Array.from(choices.querySelectorAll("button"));
 
@@ -359,8 +356,7 @@
       def.textContent = `🪄 ${puzzle.fn.name} = ${puzzle.fn.body.map(L.moveLabel).join(", ")}`;
       code.replaceChildren(...puzzle.program.map((step) => el("li", { textContent: step.call ? `🪄 ${puzzle.fn.name}` : L.moveLabel(step.move) })));
       stage.textContent = "💃 …";
-      ask.textContent = `How many times does Botty ${target.id} ${target.emoji} in this dance?`;
-      line.textContent = "Tap your answer, then watch Botty dance.";
+      line.textContent = `How many times does Botty ${target.id} ${target.emoji} in this dance?`;
       choices.replaceChildren(...puzzle.choices.map((v) => {
         const b = el("button", { type: "button", className: "btn ghost small", textContent: String(v), "aria-label": `Answer ${v}` });
         b.addEventListener("click", () => answer(v));
@@ -409,10 +405,9 @@
       def,
       code,
       stage,
-      ask,
+      line,
       choices,
-      el("div", { className: "row-buttons" }, newBtn),
-      line
+      el("div", { className: "row-buttons" }, newBtn)
     );
     build();
     return card;
@@ -428,7 +423,7 @@
 
     const rules = el("div", { className: "event-rules" });
     const show = el("p", { className: "fn-stage", "aria-live": "polite" });
-    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
     const testBtn = el("button", { type: "button", className: "btn small", textContent: "▶ Test" });
     const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New house" });
 
@@ -444,7 +439,7 @@
         return el("p", { className: "event-rule" }, el("span", { textContent: `When ${ev.emoji} ${ev.text}: ` }), pick);
       }));
       show.textContent = "🏠";
-      line.textContent = "Tap each answer to change it. Then press ▶ Test.";
+      line.textContent = "What should Botty do? Tap each answer to change it. Then press ▶ Test.";
       card.puzzle = puzzle; // read-only hook for the browser tests
     }
 
@@ -484,11 +479,10 @@
       "div",
       { className: "widget var-card event-card" },
       el("h3", { textContent: "Botty's busy house 🏠" }),
-      el("p", { className: "hint", textContent: "Match each event to what Botty should do." }),
+      line,
       rules,
       show,
-      el("div", { className: "row-buttons" }, testBtn, newBtn),
-      line
+      el("div", { className: "row-buttons" }, testBtn, newBtn)
     );
     build();
     return card;
@@ -506,17 +500,20 @@
     const row = el("div", { className: "sort-row", role: "group", "aria-label": "Tiffin boxes" });
     const line = el("p", { className: "bot-line", "aria-live": "polite" });
     const newBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New jumble" });
-    const sizes = ["", "1rem", "1.35rem", "1.7rem", "2.05rem", "2.4rem"];
+    const sizes = [0, 1, 1.35, 1.7, 2.05, 2.4];
 
     function draw() {
       const done = L.isSorted(boxes);
       const parts = [];
       boxes.forEach((size, i) => {
         const box = el("span", { className: "sort-box", textContent: "🍱", "aria-label": `Box size ${size}` });
-        box.style.fontSize = sizes[size];
-        parts.push(el("span", { className: "sort-item" }, box, el("small", { textContent: String(size) })));
+        box.style.fontSize = `min(${sizes[size]}rem, ${sizes[size] * 4.4}vw)`;
+        const item = el("span", { className: "sort-item" }, box, el("small", { textContent: String(size) }));
+        item.style.gridColumn = `${2 * i + 1} / span 2`;
+        parts.push(item);
         if (i < boxes.length - 1) {
           const swap = el("button", { type: "button", className: "btn ghost small sort-swap", textContent: "⇄", "aria-label": `Swap boxes ${i + 1} and ${i + 2}`, disabled: done });
+          swap.style.gridColumn = `${2 * i + 2} / span 2`;
           swap.addEventListener("click", () => {
             if (L.isSorted(boxes)) return;
             boxes = L.swapNeighbours(boxes, i);
@@ -638,8 +635,8 @@
       el("p", { className: "hint", textContent: "Tap a part to change it. Then test the rule on four random days." }),
       ...lines,
       el("div", { className: "row-buttons" }, test),
-      results,
-      line
+      line,
+      results
     );
     card.rule = rule; // read-only hook for the browser tests
     return card;

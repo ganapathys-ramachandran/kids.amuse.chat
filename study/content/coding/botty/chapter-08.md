@@ -95,7 +95,7 @@ Poori here! You trigger events all day long. 🎮
 
 *Now Botty knew what to do whenever anything happened.* Ding dong? Open the door! Beep beep? Wake up! 🎉
 
-But then {friend} brought out a giant jumble of {obstacles} and laughed: "Botty, can you sort these from smallest to biggest, *fast*?" 🤯 *To be continued…*
+But then {friend} brought out a giant jumble of tiffin boxes and laughed: "Botty, can you sort these from smallest to biggest, *fast*?" 🤯 *To be continued…*
 
 → [Go to Chapter 9 ▶](#code9)
 → [Chapter 8 quiz](#c8q1)
