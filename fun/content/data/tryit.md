@@ -51,4 +51,16 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 | 📄 Paper race | injera | Stand on the floor and hold them up high, one in each hand, the flat one lying down like a tray. **Guess first:** if you let go together, which one lands first? | I've got a guess |
 | 📄 Paper race | injera | Three, two, one… drop! | The ball won! |
 | 📄 Paper race | injera | Both weigh the same. But the flat one has to push a lot more air out of the way. *I'm flat, so I know.* There's no air on the Moon: an astronaut dropped a hammer and a feather there, and they landed together! | A feather! 🪶 |
+| ➡️ Turning arrow | taco | You need: a round, clear glass of water, paper and a pen. Draw one big, thick arrow on the paper. It can point any way you like, left or right. *I always point at lunch.* | Arrow drawn |
+| ➡️ Turning arrow | taco | Hold the paper right behind the glass, and look at the arrow through the water. Now you'll move the paper slowly away from the glass. **Guess first:** what will the arrow do? | I've got a guess |
+| ➡️ Turning arrow | taco | Slowly back… back… about as far as your hand is long. Keep looking through the water. | It turned round! 😮 |
+| ➡️ Turning arrow | taco | The arrow never turned. The light did! A round glass of water bends light, like a magnifying glass. The light from the left and the light from the right cross over, so they swap sides. Now write your name. Can anybody read it? | Funny name |
+| 🍊 Orange's jacket | pizza | You need: an orange, and a deep bowl of water. Put the orange in. It bobs about on top, very pleased with itself. | It floats |
+| 🍊 Orange's jacket | pizza | Now take it out, and peel off *all* the skin. It's lighter than before. **Guess first:** will it still float? | I've got a guess |
+| 🍊 Orange's jacket | pizza | Put the peeled orange in, gently. | It sank! 😮 |
+| 🍊 Orange's jacket | pizza | The peel is full of tiny pockets of air. It's a life jacket! Without it, the orange is lighter, but heavy for its size, so down it goes. Now float the peel all by itself. *I never take my crust off, either.* | Bye, jacket |
+| 🚰 Bendy water | falafel | You need: a plastic comb, clean dry hair, and a tap. Turn on cold water, then turn it down to the thinnest trickle that doesn't drip. | A thin trickle |
+| 🚰 Bendy water | falafel | Comb your dry hair ten times, quickly. Now you'll hold the comb *near* the water, without touching it. **Guess first:** what will the water do? | I've got a guess |
+| 🚰 Bendy water | falafel | Closer… closer… but no touching! | It's bending! 😮 |
+| 🚰 Bendy water | falafel | Combing leaves a tiny bit of electricity on the comb, and it pulls the water over. Nothing happened? Dry the comb, and try on a dry day. This electricity is tiny. The kind in the wall is strong and dangerous, so we never play with that. | Only the comb |
 | bye | poori | Did your guess come true? If not, even better: now you know something new! What shall we try next? | - |

@@ -250,6 +250,78 @@
   "tap": "A feather! 🪶"
  },
  {
+  "topic": "➡️ Turning arrow",
+  "who": "taco",
+  "say": "You need: a round, clear glass of water, paper and a pen. Draw one big, thick arrow on the paper. It can point any way you like, left or right. *I always point at lunch.*",
+  "tap": "Arrow drawn"
+ },
+ {
+  "topic": "➡️ Turning arrow",
+  "who": "taco",
+  "say": "Hold the paper right behind the glass, and look at the arrow through the water. Now you'll move the paper slowly away from the glass. **Guess first:** what will the arrow do?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "➡️ Turning arrow",
+  "who": "taco",
+  "say": "Slowly back… back… about as far as your hand is long. Keep looking through the water.",
+  "tap": "It turned round! 😮"
+ },
+ {
+  "topic": "➡️ Turning arrow",
+  "who": "taco",
+  "say": "The arrow never turned. The light did! A round glass of water bends light, like a magnifying glass. The light from the left and the light from the right cross over, so they swap sides. Now write your name. Can anybody read it?",
+  "tap": "Funny name"
+ },
+ {
+  "topic": "🍊 Orange's jacket",
+  "who": "pizza",
+  "say": "You need: an orange, and a deep bowl of water. Put the orange in. It bobs about on top, very pleased with itself.",
+  "tap": "It floats"
+ },
+ {
+  "topic": "🍊 Orange's jacket",
+  "who": "pizza",
+  "say": "Now take it out, and peel off *all* the skin. It's lighter than before. **Guess first:** will it still float?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "🍊 Orange's jacket",
+  "who": "pizza",
+  "say": "Put the peeled orange in, gently.",
+  "tap": "It sank! 😮"
+ },
+ {
+  "topic": "🍊 Orange's jacket",
+  "who": "pizza",
+  "say": "The peel is full of tiny pockets of air. It's a life jacket! Without it, the orange is lighter, but heavy for its size, so down it goes. Now float the peel all by itself. *I never take my crust off, either.*",
+  "tap": "Bye, jacket"
+ },
+ {
+  "topic": "🚰 Bendy water",
+  "who": "falafel",
+  "say": "You need: a plastic comb, clean dry hair, and a tap. Turn on cold water, then turn it down to the thinnest trickle that doesn't drip.",
+  "tap": "A thin trickle"
+ },
+ {
+  "topic": "🚰 Bendy water",
+  "who": "falafel",
+  "say": "Comb your dry hair ten times, quickly. Now you'll hold the comb *near* the water, without touching it. **Guess first:** what will the water do?",
+  "tap": "I've got a guess"
+ },
+ {
+  "topic": "🚰 Bendy water",
+  "who": "falafel",
+  "say": "Closer… closer… but no touching!",
+  "tap": "It's bending! 😮"
+ },
+ {
+  "topic": "🚰 Bendy water",
+  "who": "falafel",
+  "say": "Combing leaves a tiny bit of electricity on the comb, and it pulls the water over. Nothing happened? Dry the comb, and try on a dry day. This electricity is tiny. The kind in the wall is strong and dangerous, so we never play with that.",
+  "tap": "Only the comb"
+ },
+ {
   "topic": "bye",
   "who": "poori",
   "say": "Did your guess come true? If not, even better: now you know something new! What shall we try next?",

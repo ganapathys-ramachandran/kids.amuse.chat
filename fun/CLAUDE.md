@@ -45,3 +45,6 @@ Served at https://kids.amuse.chat/fun/.
   2026-12-28: 18 more trivia (57, with a Music topic) and 15 more would-you-rathers (50). Looked up: bee eyes, otters (paw-holding is rare, so it's the
   seaweed), Sweden's islands, root bridges, the 1913 film (historians argue about "first"), maple syrup, tummy noises, veena strings.
   2026-12-28: nine more fibs (33). Every line was looked up except the thunder one (plain physics). Napoleon's height was left out: historians disagree.
+- **Try it, 13 experiments** (2026-12-28): the last three were checked first: turning arrow (a round glass of water is a lens: FLEET "Moving Arrows", Science Sparks),
+  orange's jacket (air pockets in the peel: CSIRO Double Helix, FLEET "Sinking Oranges"), bendy water (static on a comb: UCL, National Geographic Kids;
+  no balloon, because a burst one is a choking danger, and the last line keeps children away from wall sockets).
