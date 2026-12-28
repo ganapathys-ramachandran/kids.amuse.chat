@@ -54,7 +54,7 @@
  {
   "topic": "😟 Worried",
   "who": "pongal",
-  "say": "Now four things you can touch. And three you can hear. There. You're right here, and right now you're with me.",
+  "say": "Now four things you can touch. And three you can hear. There. You're right here, right now, and the popcorn is quieter.",
   "tap": "I'm here"
  },
  {
@@ -84,8 +84,32 @@
  {
   "topic": "😢 Sad",
   "who": "pongal",
-  "say": "And if you miss somebody, tell a story about them. That keeps them close.",
-  "tap": "I've got one"
+  "say": "And if you know why you're sad, you can tell somebody. If you don't know why, you can tell them that, too.",
+  "tap": "I'll tell somebody"
+ },
+ {
+  "topic": "😶 Lonely",
+  "who": "idly",
+  "say": "That's a hard one. You can feel lonely at home, or even in the middle of a noisy playground. It doesn't mean there's anything wrong with you.",
+  "tap": "It feels like that"
+ },
+ {
+  "topic": "😶 Lonely",
+  "who": "idly",
+  "say": "Lots of people feel it, and hardly anybody says so. Look for somebody else who's on their own. They may be hoping that you'll ask first.",
+  "tap": "What do I say?"
+ },
+ {
+  "topic": "😶 Lonely",
+  "who": "idly",
+  "say": "Something small: *Can I play, too?* Or: *Do you want to draw with me?* If they say no, that hurts, but it's only one no. Try somebody else, or try tomorrow.",
+  "tap": "I could try that"
+ },
+ {
+  "topic": "😶 Lonely",
+  "who": "idly",
+  "say": "You don't need a whole crowd. One good friend is plenty. And tell somebody at home, or your teacher: *I had nobody to play with today.* They can help.",
+  "tap": "I'll tell them"
  },
  {
   "topic": "🙈 Shy",
@@ -112,6 +136,30 @@
   "tap": "Let's swap"
  },
  {
+  "topic": "😳 Embarrassed",
+  "who": "poori",
+  "say": "Oh, I know this one. I puffed up in front of *everybody*, and then I went… pfffft. Flat. I wanted to hide under the plate.",
+  "tap": "Me too!"
+ },
+ {
+  "topic": "😳 Embarrassed",
+  "who": "poori",
+  "say": "Hot cheeks? That's all right. It feels as if the whole world is looking at you. Most of them are busy worrying about themselves.",
+  "tap": "Really?"
+ },
+ {
+  "topic": "😳 Embarrassed",
+  "who": "poori",
+  "say": "Think of a time when somebody else tripped, or said the wrong thing. Did you think about it all week? No? Then they won't, either.",
+  "tap": "Oh. That's true"
+ },
+ {
+  "topic": "😳 Embarrassed",
+  "who": "poori",
+  "say": "Ask a grown-up: *What's your most embarrassing moment?* They've all got one. They may even laugh about it now. One day, you may, too.",
+  "tap": "I'll ask them"
+ },
+ {
   "topic": "😣 It's not fair!",
   "who": "vada",
   "say": "Somebody else got the thing, or the turn, or the praise. And you're standing there. That stings.",
@@ -136,6 +184,60 @@
   "tap": "Ha!"
  },
  {
+  "topic": "💔 Somebody was mean",
+  "who": "pongal",
+  "say": "I'm sorry. That shouldn't have happened. It hurts, and it's not your fault.",
+  "tap": "It does hurt"
+ },
+ {
+  "topic": "💔 Somebody was mean",
+  "who": "pongal",
+  "say": "If you feel safe, you can say *Stop. I don't like that.* in a calm, strong voice. Or say nothing, and walk away to a friend or a grown-up. Both are brave.",
+  "tap": "What if they do it again?"
+ },
+ {
+  "topic": "💔 Somebody was mean",
+  "who": "pongal",
+  "say": "Then you need a grown-up on your side, and even once is enough to tell. Telling isn't being a tell-tale. It's asking for help, and that's your right.",
+  "tap": "What do I say?"
+ },
+ {
+  "topic": "💔 Somebody was mean",
+  "who": "pongal",
+  "say": "Say what happened, who did it and where. Like this: *Somebody keeps being mean to me. Please help me.* If nothing changes, tell them again, or tell somebody else.",
+  "tap": "I know who to tell"
+ },
+ {
+  "topic": "💭 Missing somebody",
+  "who": "pongal",
+  "say": "Come and sit here. Missing somebody hurts because you love them. That's what the ache is made of.",
+  "tap": "Yes"
+ },
+ {
+  "topic": "💭 Missing somebody",
+  "who": "pongal",
+  "say": "Maybe they're far away for a while. Maybe they've died, and can't come back, and that's one of the hardest feelings there is. You can be sad, or cross, or fine for a bit. It's all allowed.",
+  "tap": "Even fine?"
+ },
+ {
+  "topic": "💭 Missing somebody",
+  "who": "pongal",
+  "say": "Even fine. You can laugh and play, and it doesn't mean you've forgotten them. The love is still there.",
+  "tap": "What can I do?"
+ },
+ {
+  "topic": "💭 Missing somebody",
+  "who": "pongal",
+  "say": "Make a box for them: a photo, a drawing, a shell, a ticket. Or draw what you'd like to tell them.",
+  "tap": "I'd like that"
+ },
+ {
+  "topic": "💭 Missing somebody",
+  "who": "pongal",
+  "say": "And ask somebody who misses them, too: *Tell me a story about them.* Grown-ups may cry a little. That's all right. You can sit there together.",
+  "tap": "I'll ask"
+ },
+ {
   "topic": "😨 Scared",
   "who": "idly",
   "say": "Brr. Everybody gets scared: kids, grown-ups, even big dogs in a thunderstorm. It's your body looking after you.",
@@ -144,7 +246,7 @@
  {
   "topic": "😨 Scared",
   "who": "idly",
-  "say": "Even dogs. If it's something *really* dangerous, go to a grown-up straight away. If it's the dark, or a dream, let's look at it together.",
+  "say": "Even dogs. If it's something *really* dangerous, or a person is scaring you, go to a grown-up you trust straight away. If it's the dark, or a dream, let's look at it together.",
   "tap": "It's the dark"
  },
  {

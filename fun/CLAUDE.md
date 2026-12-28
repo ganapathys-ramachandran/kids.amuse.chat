@@ -14,7 +14,7 @@ Served at https://kids.amuse.chat/fun/.
 - **One hello, then the choices** (2026-12-28): a step-by-step chat has one `hello` row, with any safety rule in it (tested), so the first tap is already a choice.
   `settle()` in `fun-chat.js` never slides the start of the newest answer under the header (tested).
 - `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
-  More than ten topics come eight at a time, with "More of them".
+  More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
 - `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
 
 ## Words
@@ -26,7 +26,8 @@ Served at https://kids.amuse.chat/fun/.
 - Jokes: kind, never about looks, countries, families or being clever. 70 jokes and 60 riddles (2026-12-28). No jokes about keeping secrets, and none that
   need a grown-up's words (Nobel, salad dressing went). Trivia and fibs: easy to check, won't change soon.
 - Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Feelings: every feeling is allowed; its `bye` always says to tell a
-  grown-up you trust. 13 festivals and 12 recipes (2026-12-28; Vaisakhi, Day of the Dead and Tanabata read against Wikipedia;
+  grown-up you trust. 11 feelings (2026-12-28): lonely, embarrassed, somebody was mean and missing somebody (away, or died) follow Child Mind Institute,
+  Understood, StopBullying.gov, the NHS and Winston's Wish. A child can stop halfway, so the hard ones say "tell a grown-up" inside, too. 13 festivals and 12 recipes (2026-12-28; Vaisakhi, Day of the Dead and Tanabata read against Wikipedia;
   recipes not cooked by us). Festivals: as a respectful guest, "many families", never "everybody".
 - Something for the parent in every chat: my turn, ask somebody near you, do it together. Nothing is kept, stored or sent.
 

@@ -212,7 +212,8 @@
     for (let i = 0; i < 250; i++) {
       await ready();
       const all = labels();
-      assert(all.length >= 1 && all.length <= 10, `${all.length} replies: ${all}`);
+      // Ten at most, or fourteen short ones (two or three sit in a row): both fit a phone.
+      assert(all.length >= 1 && all.length <= (all.join("").length <= 160 ? 14 : 10), `${all.length} replies: ${all}`);
       assert(new Set(all).size === all.length, "two replies are the same: " + all);
       for (const l of all) assert(l.length >= 2 && l.length <= 28, `"${l}" is ${l.length} letters`);
       assert(lastBubble().trim() && lastBubble().length <= 330, lastBubble());

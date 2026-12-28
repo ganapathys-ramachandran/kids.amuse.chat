@@ -7,7 +7,8 @@
   const TOPICS = root.FunLogic.groups(ROWS, "topic").filter((t) => t !== "hello" && t !== "bye");
   const hello = rows("hello");
   const host = hello[hello.length - 1].who;
-  const MOST = 10; // buttons that fit a phone; a longer list comes a page at a time
+  // Buttons that fit a phone: short ones sit two in a row. A longer list comes a page at a time.
+  const MOST = TOPICS.join("").length <= 160 ? 14 : 10;
   const PAGE = 8;
   function topics(but, from = 0) {
     const list = TOPICS.filter((t) => t !== but);
