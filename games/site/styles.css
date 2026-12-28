@@ -126,7 +126,7 @@ a { color: var(--accent); }
 .robot-grid.big .cell { font-size: 1.25rem; }
 .robot-grid .cell.trail { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); border-color: var(--accent); }
 .robot-grid .cell.bot { border-color: var(--accent); }
-.robot-grid .cell.goal .face { width: 2.1rem; height: 1.5rem; }
+.robot-grid .cell.goal .face { width: min(2.1rem, 100%); height: 1.5rem; }
 .btn.arrow { min-width: 3rem; font-size: 1.15rem; }
 @media (max-width: 34rem) { .moves { gap: 0.4rem; } .moves .btn { min-width: 2.5rem; padding-inline: 0.5rem; } } /* the arrows and ▶ Run in one row */
 .robot-program { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.3rem 0; padding: 0; counter-reset: step; }
@@ -263,7 +263,7 @@ a.corner:hover { border-color: var(--accent); }
 /* Word puzzles */
 .word-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-width: 22rem; margin: 0.4rem 0; }
 .letter {
-  aspect-ratio: 1; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg);
+  aspect-ratio: 1; min-height: 0; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg);
   font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; padding: 0;
 }
 .letter.picked { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
@@ -303,7 +303,7 @@ a.corner:hover { border-color: var(--accent); }
 /* Letter snake */
 .snake-word { white-space: nowrap; font-size: clamp(1.05rem, 5.6vw, 1.5rem); font-weight: 800; letter-spacing: 0.15em; margin: 0.2rem 0 0.4rem; }
 .snake-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; max-width: 22rem; background: var(--rule); border: 3px solid var(--idly-edge); border-radius: 10px; padding: 2px; }
-.sc { aspect-ratio: 1; background: var(--bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; }
+.sc { aspect-ratio: 1; min-height: 0; overflow: hidden; background: var(--bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; }
 .sc.food { background: #fff1b8; color: #2b2622; }
 .sc.snake { background: var(--good); border-radius: 6px; }
 .sc.head { background: var(--good); font-size: 1rem; }

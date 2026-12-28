@@ -68,7 +68,7 @@ together); private, free, no ads.
   Only the line of words is `aria-live`, never the section round a game or picture (all tested). A board of squares is one stop
   for Tab, with arrow keys inside (`boardKeys` in `games-ui.js`: use it for any new board). Drawing and tracing need a finger or mouse.
 - **Weight** (measured 2026-12-28, compressed): a story page is at most 130 KB, nearly all its picture; Magic pencil 97 KB, a lesson 66 KB, the bookshelf 32 KB
-  (its 158 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
+  (its 160 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - **On paper** (2026-12-28): dark colours are `@media screen and (prefers-color-scheme: dark)`, so paper is always black on white (tested). A story prints whole,
   with its picture, the lesson and the question, without buttons or answers (two sheets); a colouring page, Join the dots and a tracing sheet take one sheet each.

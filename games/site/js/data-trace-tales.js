@@ -313,6 +313,50 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "kings-name-on-the-list",
+  "title": "The King's Name on the List",
+  "picture": "📜🐎",
+  "riddle": "The king paid for something he hadn't seen yet. What was he waiting for?",
+  "hint": "They have four legs, and they love to gallop.",
+  "answer": "horses"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "kings-name-on-the-list",
+  "title": "பட்டியலில் அரசர் பெயர்",
+  "picture": "📜🐎",
+  "riddle": "அரசர் பார்க்காமலேயே பணம் கொடுத்துவிட்டு, எதற்காகக் காத்திருந்தார்?",
+  "hint": "நான்கு கால்கள் உண்டு. வேகமாக ஓடும்.",
+  "answer": "குதிரை"
+ },
+ {
+  "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "hill-on-his-shoulders",
+  "title": "The Hill on Raman's Shoulders",
+  "picture": "⛰️💪",
+  "riddle": "Raman said he could carry something enormous. What was it?",
+  "hint": "You can climb it, but you can't put it in your pocket.",
+  "answer": "hill"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "hill-on-his-shoulders",
+  "title": "ராமன் தோளில் ஒரு மலை",
+  "picture": "⛰️💪",
+  "riddle": "மிகப் பெரிய ஒன்றைச் சுமப்பேன் என்றார் ராமன். அது என்ன?",
+  "hint": "அதன் மேல் ஏறலாம். ஆனால் சட்டைப் பையில் வைக்க முடியாது.",
+  "answer": "மலை"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",

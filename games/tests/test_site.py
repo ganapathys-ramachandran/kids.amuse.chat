@@ -194,6 +194,14 @@ class GamesSiteTests(unittest.TestCase):
             self.assertTrue(any("GamesUI.celebrate(" in (js / f).read_text(encoding="utf-8") for f in game if (js / f).exists()),
                             f"{rel}: celebrate a win")
 
+    def test_a_letter_or_piece_never_stretches_its_square(self):
+        """A square grows with what's in it unless min-height is 0; then its whole row is taller than the others."""
+        css = (SITE / "styles.css").read_text(encoding="utf-8")
+        for square in (".letter", ".sc", ".cb"):
+            rule = re.search(r"(?m)^" + re.escape(square) + r" \{([^}]*aspect-ratio: 1;[^}]*)\}", css)
+            self.assertIsNotNone(rule, square)
+            self.assertIn("min-height: 0;", rule[1], square)
+
     def test_hidden_really_hides(self):
         self.assertIn("[hidden] { display: none !important; }", (SITE / "styles.css").read_text(encoding="utf-8"))
 

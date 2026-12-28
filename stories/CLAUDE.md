@@ -114,7 +114,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   the fruit seller (2026-12-28; Bhagavata Purana 10.11.10-11: grain spilled on the way, a basket of jewels. She has no name there).
 - 😄 Tenali Raman (`tenali-raman/`, new category `funny`): thieves water the garden, counting crows, pot of wisdom,
   the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). 6 (2026-12-28): the root of the laddu
-  (told online as the root of the rasgulla, a sweet far younger than this king; the visitor is a guest, never the joke). Skipped cruel ones (golden mangoes, hot milk cat).
+  (told online as the root of the rasgulla, a sweet far younger than this king; the visitor is a guest, never the joke). 7-8 (2026-12-28):
+  the king's name on the list (told as a list of fools: here "the silliest things", and the trader is just someone he had never met) and the hill on
+  Raman's shoulders (both widely told: MomJunction, Katha Kids; the strong man keeps his prize and laughs first). Skipped cruel ones (golden mangoes, hot milk cat).
 
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise
