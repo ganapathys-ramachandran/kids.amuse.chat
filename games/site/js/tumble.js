@@ -33,7 +33,11 @@
     return b;
   });
 
-  let level = "normal";
+  const wrap = el("div", { className: "tumble-wrap" }, box, el("div", { className: "tumble-side" }, el("small", { textContent: "Next" }), peek));
+  const keys = el("div", { className: "row-buttons tumble-pad" }, ...pad);
+  const board = root.GamesUI.playBox(wrap, line, go, keys);
+
+  let level = "easy";
   let state = T.newGame(level, rand);
   let timer = 0;
   let best = 0;
@@ -101,6 +105,7 @@
     if (state.over || state.score || state.lines) state = T.newGame(level, rand);
     go.disabled = true;
     for (const b of Object.values(levels)) b.disabled = true;
+    board.hide();
     line.textContent = "Stack the blocks! Fill a whole row to clear it. 🍱";
     timer = setInterval(fall, T.speed(state));
     draw();
@@ -109,6 +114,7 @@
     clearInterval(timer);
     timer = 0;
     go.disabled = false;
+    board.show();
     for (const b of Object.values(levels)) b.disabled = false;
   }
 
@@ -136,6 +142,8 @@
   go.addEventListener("click", () => {
     if (go.textContent === "▶ Carry on" && !state.over) {
       go.disabled = true;
+      board.hide();
+      line.textContent = "Off we go again! 🍱";
       for (const b of Object.values(levels)) b.disabled = true;
       timer = setInterval(fall, T.speed(state));
       return;
@@ -146,13 +154,12 @@
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...Object.values(levels)),
     hud,
-    el("div", { className: "tumble-wrap" }, box, el("div", { className: "tumble-side" }, el("small", { textContent: "Next" }), peek)),
-    el("div", { className: "row-buttons tumble-pad" }, ...pad),
-    el("div", { className: "row-buttons" }, go),
-    line
+    board.box,
+    keys
   );
+  board.show();
   sync();
   draw();
-  line.textContent = "Press ▶ Start. Move ⬅️ ➡️, turn 🔄, drop ⏬. Or tap the box: left, right, or the middle to turn.";
+  line.textContent = "Fill a whole row to clear it. Move ⬅️ ➡️, turn 🔄, drop ⏬. Or just tap the box: left, right, or the middle to turn.";
   root.TumbleGame = { state: () => state, fall, stop, running: () => !!timer, best: () => best }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

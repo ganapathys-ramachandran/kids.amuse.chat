@@ -353,11 +353,20 @@ a.corner:hover { border-color: var(--accent); }
 /* "Buy me a coffee" stays on one line */
 .kofi { white-space: nowrap; }
 
+/* A board with its words and Start button on top of it, near the top so a small phone shows them (GamesUI.playBox) */
+.play-box { position: relative; width: fit-content; max-width: 100%; margin: 0.4rem auto; }
+.play-box:has(> .slice-area) { width: 100%; max-width: 24rem; }
+.play-cover { position: absolute; inset: 0; display: grid; align-content: start; justify-items: center; gap: 0.6rem; padding: 3.2rem 0.8rem 0.8rem; border-radius: 14px; background: rgba(0, 0, 0, 0.35); }
+.play-cover[hidden] { display: none; }
+.play-cover .bot-line { margin: 0; text-align: center; }
+.play-cover .btn { min-height: 3.4rem; padding: 0 2rem; font-size: 1.3rem; }
+
 /* Dosai Dash */
 .bike-road { display: block; margin: 0.4rem auto; border-radius: 14px; max-width: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .bike-hud { font-weight: 800; text-align: center; margin: 0.3rem 0 0; }
 .bike-ask { font-weight: 800; font-size: 1.2rem; text-align: center; min-height: 1.6em; margin: 0.2rem 0 0; color: var(--accent); }
 .bike-controls { justify-content: center; }
+.bike-controls, .tumble-pad { scroll-margin-bottom: 0.6rem; }
 .bike-steer { font-size: 1.6rem; min-width: 4.2rem; min-height: 3.2rem; }
 
 .c-purple { background: #7048e8; }

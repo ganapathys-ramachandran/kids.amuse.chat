@@ -17,6 +17,7 @@
   const left = el("button", { type: "button", className: "btn bike-steer", textContent: "⬅️", "aria-label": "Steer left" });
   const right = el("button", { type: "button", className: "btn bike-steer", textContent: "➡️", "aria-label": "Steer right" });
   const controls = el("div", { className: "row-buttons bike-controls" });
+  const board = root.GamesUI.playBox(canvas, line, go, controls);
   const levels = {};
   for (const [k, v] of Object.entries(B.LEVELS)) {
     const b = el("button", { type: "button", className: "btn ghost small", textContent: v.label });
@@ -30,7 +31,7 @@
   modeButtons.race.addEventListener("click", () => pickMode(false));
   modeButtons.maths.addEventListener("click", () => pickMode(true));
 
-  let level = "fast";
+  let level = "easy";
   let maths = false;
   let state = B.newRace(level, maths);
   let running = false;
@@ -202,10 +203,6 @@
     if (state.over) {
       ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#fff";
-      ctx.font = `800 ${Math.round(W / 11)}px system-ui, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.fillText("Race over!", W / 2, H / 2 - 10);
     }
     hud.textContent = `${"❤️".repeat(state.lives)}${"🤍".repeat(B.LIVES - state.lives)}  ·  Score ${B.score(state)}  ·  🪙 ${state.coins}${maths ? `  ·  ✅ ${state.right}` : ""}`;
     const g = state.gate;
@@ -258,9 +255,9 @@
     if (state.over) reset(); // otherwise a fresh race, or carry on after a pause
     running = true;
     go.disabled = true;
+    board.hide();
     for (const b of [...Object.values(levels), ...Object.values(modeButtons)]) b.disabled = true;
     line.textContent = maths ? "Go! Ride through the right answers. ⬅️ ➡️" : "Go! Dodge and grab coins. ⬅️ ➡️";
-    controls.scrollIntoView({ block: "end", behavior: "smooth" }); // road and steering buttons both in view on a phone
     lastTime = root.performance.now();
     frame = root.requestAnimationFrame(loop);
   }
@@ -269,6 +266,7 @@
     running = false;
     root.cancelAnimationFrame(frame);
     go.disabled = false;
+    board.show();
     for (const b of [...Object.values(levels), ...Object.values(modeButtons)]) b.disabled = false;
   }
 
@@ -293,7 +291,7 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && running) {
       stop();
-      line.textContent = "Paused. Press ▶ Ride! to keep going.";
+      line.textContent = "Paused.";
       go.textContent = "▶ Ride!";
     }
   });
@@ -305,13 +303,13 @@
     el("div", { className: "row-buttons" }, modeButtons.race, modeButtons.maths),
     hud,
     ask,
-    canvas,
-    controls,
-    line
+    board.box,
+    controls
   );
-  controls.append(left, go, right);
+  controls.append(left, right);
+  board.show();
   sync();
   draw();
-  line.textContent = "Press ▶ Ride! Steer with ⬅️ ➡️ (or tap either side of the road). Dodge cars and cones, grab coins! 🪙";
+  line.textContent = "Steer with ⬅️ ➡️ (or tap either side of the road). Dodge cars and cones, grab coins! 🪙";
   root.BikeGame = { state: () => state, advance, steer, stop, running: () => running, best: () => best }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

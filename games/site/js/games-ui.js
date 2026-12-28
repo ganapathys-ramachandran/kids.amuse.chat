@@ -80,6 +80,25 @@
   }
   const celebrations = () => ({ parties, stickers: won.slice() }); // for tests
 
+  // A board with its how-to (or the score) and its Start button right on top of it, where a child is looking. While the
+  // game runs the words move below the board. `below` is what they follow then.
+  function playBox(board, line, go, below) {
+    const cover = el("div", { className: "play-cover" });
+    const box = el("div", { className: "play-box" }, board, cover);
+    return {
+      box,
+      show() {
+        cover.append(line, go);
+        cover.hidden = false;
+      },
+      hide() {
+        cover.hidden = true;
+        (below || box).after(line);
+        (below || box).scrollIntoView({ block: below ? "end" : "center", behavior: reduceMotion ? "auto" : "smooth" }); // all of it in view on a phone
+      },
+    };
+  }
+
   // Puzzle of the day: the same puzzle for everyone on the same day (from the date on this device; no
   // accounts, nothing sent). Each game and size gets its own puzzle; a new one comes at midnight.
   const today = () => {
@@ -89,5 +108,5 @@
   const dailyRand = (game, size) => root.GamesLogic.seeded(today() * 97 + [...String(game)].reduce((n, ch) => n * 31 + ch.charCodeAt(0), size) % 1000003);
   const DAILY_NOTE = "📅 Today's puzzle! Everyone who plays today gets this same one, so you can compare with friends. A new one comes tomorrow.";
 
-  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, today, dailyRand, DAILY_NOTE };
+  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, playBox, today, dailyRand, DAILY_NOTE };
 })(typeof window !== "undefined" ? window : undefined);

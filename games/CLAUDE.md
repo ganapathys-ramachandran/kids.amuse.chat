@@ -25,6 +25,8 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/ladders/` | Snakes & Ladders vs Botty (5-10): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |
 | `site/chess/` | Chess (in 🧩 Puzzles): ♞ Meet the pieces (collect 3 reachable stars per piece), 🧩 Mate in one (10 hand-made, test-verified), 🤖 Play Botty (full rules; Gentle = 1-ply with slack, Clever = 3-ply alpha-beta; take back) | `js/chess.js`, `js/chess-logic.js` (perft-tested) |
 
+- **Start is on the board** (2026-12-28): on a small phone the arcade games' ▶ Start and how-to were below the screen. `GamesUI.playBox` puts both on the board, and
+  the score at the end; while playing they move below it, and it scrolls so board and buttons fit. Arcade games open on Beginner. Look at a new game at 375x667.
 - The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore
   (user, 2026-12-06). No ages anywhere: levels are named Beginner / Intermediate / Advanced (tested).
 - 📅 Puzzle of the day (2026-12-06): Sudoku, Snail trail and Paati's quilt have a "Today's puzzle" button;

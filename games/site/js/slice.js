@@ -18,7 +18,8 @@
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const go = el("button", { type: "button", className: "btn", textContent: "▶ Start" });
 
-  let level = "medium";
+  let level = "easy";
+  const board = root.GamesUI.playBox(area, line, go);
   let state = S.newRound(level, rand);
   let running = false;
   let lastTime = 0;
@@ -86,6 +87,7 @@
     running = false;
     root.cancelAnimationFrame(frame);
     go.disabled = false;
+    board.show();
     for (const b of Object.values(levels)) b.disabled = false;
     go.textContent = "▶ Play again";
     const stars = starsText(S.stars(state));
@@ -118,9 +120,9 @@
     if (state.t > 0) state = S.newRound(level, rand);
     running = true;
     go.disabled = true;
+    board.hide();
     for (const b of Object.values(levels)) b.disabled = true;
     say(line, `Slice the ${state.rule.text}. Leave the rest!`);
-    area.scrollIntoView({ block: "center", behavior: "smooth" });
     lastTime = root.performance.now();
     frame = root.requestAnimationFrame(loop);
   }
@@ -149,12 +151,15 @@
       root.cancelAnimationFrame(frame);
       go.disabled = false;
       go.textContent = "▶ Carry on";
+      line.textContent = "Paused.";
+      board.show();
     }
   });
   go.addEventListener("click", () => {
     if (go.textContent === "▶ Carry on" && !state.over) {
       running = true;
       go.disabled = true;
+      board.hide();
       lastTime = root.performance.now();
       frame = root.requestAnimationFrame(loop);
       return;
@@ -162,9 +167,10 @@
     start();
   });
 
-  stage.replaceChildren(el("div", { className: "row-buttons" }, ...Object.values(levels)), rule, hud, area, el("div", { className: "row-buttons" }, go), line);
+  stage.replaceChildren(el("div", { className: "row-buttons" }, ...Object.values(levels)), rule, hud, board.box);
+  board.show();
   sync();
   draw();
-  line.textContent = "Press ▶ Start. Tap or swipe the snacks that match the rule. Wrong ones cost a heart!";
+  line.textContent = "Tap or swipe the snacks that match the rule. Wrong ones cost a heart!";
   root.SliceGame = { state: () => state, advance, cut, running: () => running }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

@@ -852,6 +852,13 @@
     });
   }
 
+  // Arcade games: the words and the Start button are on the board before and after a game, and out of the way during it.
+  function onBoard(start) {
+    const cover = $(".play-cover", stage);
+    assert(!cover.hidden && cover.contains(button(start)) && $(".bot-line", cover).textContent, `${start} and how to play, on the board`);
+  }
+  const boardClear = () => assert($(".play-cover", stage).hidden && !$(".play-cover .bot-line", stage), "nothing in the way while playing");
+
   /* ---------- Dosai Dash (motorbike) ---------- */
 
   if (GAME === "bike") {
@@ -860,7 +867,8 @@
     test("a road, three hearts, three levels and two modes", async () => {
       assert($("canvas.bike-road", stage), "road");
       assert($(".bike-hud").textContent.startsWith("❤️❤️❤️"), $(".bike-hud").textContent);
-      eq(button("🏍️ Intermediate").getAttribute("aria-pressed"), "true");
+      eq(button("🌱 Beginner").getAttribute("aria-pressed"), "true", "a gentle first ride");
+      onBoard("▶ Ride!");
       eq(button("🏁 Just race").getAttribute("aria-pressed"), "true");
       noNull();
     });
@@ -875,6 +883,7 @@
     test("riding: the road moves, then bumps end the race and offer another ride", async () => {
       button("▶ Ride!").click();
       assert(BG.running(), "running");
+      boardClear();
       assert(button("🌱 Beginner").disabled, "levels locked while riding");
       BG.stop(); // headless test pages don't paint frames, so drive the race by hand
       assert(!button("🌱 Beginner").disabled, "levels unlocked when stopped");
@@ -883,7 +892,7 @@
       BG.advance(120); // never steering: the cars win
       assert(BG.state().over, "race over");
       assert(/Race over! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
-      assert(button("▶ Ride again"), "ride again");
+      onBoard("▶ Ride again");
       assert(BG.best() > 0);
       noNull();
     });
@@ -915,13 +924,15 @@
     test("an 8x14 box, a next piece, and three levels", async () => {
       eq($$(".tumble .tb", stage).length, 8 * 14);
       assert($$(".tumble-next .tb.on", stage).length >= 2, "next piece shown");
-      eq(button("🍱 Intermediate").getAttribute("aria-pressed"), "true");
-      eq(shownBlocks(), 4, "the first piece waits at the top");
+      eq(button("🌱 Beginner").getAttribute("aria-pressed"), "true");
+      onBoard("▶ Start");
+      eq(shownBlocks(), TG.state().piece.cells.length, "the first piece waits at the top");
       noNull();
     });
     test("start: blocks fall by themselves; buttons move, turn and drop", async () => {
       button("▶ Start").click();
       assert(TG.running());
+      boardClear();
       const r0 = TG.state().pos.r;
       await waitFor(() => TG.state().pos.r > r0, "the piece to fall");
       const c0 = TG.state().pos.c;
@@ -932,16 +943,17 @@
       const before = JSON.stringify(TG.state().piece.cells);
       button("Turn").click();
       assert(TG.state().piece.kind === "box" || JSON.stringify(TG.state().piece.cells) !== before, "turned");
+      const squares = TG.state().piece.cells.length;
       button("Drop").click();
-      assert(TG.state().board.filter(Boolean).length >= 4, "landed");
+      eq(TG.state().board.filter(Boolean).length, squares, "landed");
     });
     test("filling the box ends the game and offers another", async () => {
       for (let k = 0; k < 200 && TG.running(); k++) button("Drop").click();
       assert(!TG.running() && TG.state().over, "game over");
       assert(/tiffin box is full! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
-      assert(button("▶ Play again"), "play again");
-      button("🌱 Beginner").click();
-      eq(TG.state().level, "easy");
+      onBoard("▶ Play again");
+      button("🍱 Intermediate").click();
+      eq(TG.state().level, "normal");
       noNull();
     });
   }
@@ -954,11 +966,13 @@
       assert(/^Slice the .+!$/.test($(".slice-rule").textContent), $(".slice-rule").textContent);
       assert($(".slice-hud").textContent.startsWith("❤️❤️❤️"), $(".slice-hud").textContent);
       assert($(".slice-area", stage), "area");
+      onBoard("▶ Start");
       noNull();
     });
     test("snacks fly in once started; a right slice scores", async () => {
       button("▶ Start").click();
       assert(SG.running());
+      boardClear();
       SG.advance(1.5);
       assert($$(".snack", stage).length >= 1, "snacks on screen");
       let good = null;
@@ -983,6 +997,7 @@
     test("the round ends when time runs out, with a summary", async () => {
       SG.advance(60);
       assert(SG.state().over && !SG.running(), "over");
+      onBoard("▶ Play again");
       assert(/Time's up!.*\d+ right, \d+ wrong, \d+ got away/.test($(".bot-line").textContent), $(".bot-line").textContent);
       eq($$(".snack", stage).length, 0);
       noNull();
