@@ -60,11 +60,11 @@ class HomeTests(unittest.TestCase):
 
     def test_links_to_every_part(self):
         corners = [a["href"] for a in self.page.all("a") if "corner" in a.get("class", "").split()]
-        self.assertEqual(corners, ["study/", "music/", "games/", "stories/", "art/"])
+        self.assertEqual(corners, ["study/", "music/", "games/", "stories/", "fun/", "art/"])
         # 📅 Proverb of the day (user, 2026-12-07): a small card to today's proverb on the Stories bookshelf.
         today = [a["href"] for a in self.page.all("a") if a["href"] == "stories/#potd"]
         self.assertEqual(today, ["stories/#potd"])
-        for part in ("study", "music", "games", "stories", "art"):
+        for part in ("study", "music", "games", "stories", "fun", "art"):
             self.assertTrue((ROOT / part / "site" / "index.html").is_file(), part)
 
     def test_only_the_visit_total_script_nothing_to_type_strict_csp(self):
@@ -84,7 +84,7 @@ class HomeTests(unittest.TestCase):
         shared = (ROOT / "shared" / "js" / "visits.js").read_text(encoding="utf-8")
         for copy in (HOME / "js" / "visits.js", ROOT / "study" / "site" / "js" / "visits.js", ROOT / "music" / "site" / "js" / "visits.js",
                      ROOT / "games" / "site" / "js" / "shared" / "visits.js", ROOT / "stories" / "site" / "js" / "shared" / "visits.js",
-                     ROOT / "art" / "site" / "js" / "shared" / "visits.js"):
+                     ROOT / "art" / "site" / "js" / "shared" / "visits.js", ROOT / "fun" / "site" / "js" / "shared" / "visits.js"):
             self.assertEqual(copy.read_text(encoding="utf-8"), shared, copy)
 
     def test_one_fixed_counter_pixel_and_only_known_links(self):
@@ -111,7 +111,7 @@ class HomeTests(unittest.TestCase):
 
     def test_not_found_page_links_home(self):
         nf = Page(HOME / "404.html")
-        self.assertEqual([a["href"] for a in nf.all("a")], ["/", "/study/", "/games/", "/music/", "/stories/", "/art/"])
+        self.assertEqual([a["href"] for a in nf.all("a")], ["/", "/study/", "/games/", "/music/", "/stories/", "/fun/", "/art/"])
         self.assertEqual([t for t, _ in nf.tags if t == "script"], [])
 
 
@@ -124,13 +124,14 @@ class AssembleTests(unittest.TestCase):
                            "study/index.html", "study/ai/index.html", "study/coding/index.html", "study/maths/index.html", "study/science/index.html", "study/tamil/index.html", "study/hindi/index.html", "study/sanskrit/index.html", "study/spanish/index.html", "study/styles.css",
                            "music/index.html", "music/styles.css", "games/index.html", "games/maze/index.html", "games/js/shared/coding-logic.js",
                            "stories/index.html", "stories/panchatantra/monkey-and-crocodile/index.html", "stories/js/reader.js",
+                           "fun/index.html", "fun/jokes/index.html", "fun/trivia/index.html",
                            "art/index.html", "art/draw/index.html", "art/colour/index.html", "art/js/save.js"):
                 self.assertIn(needed, files)
             self.assertEqual([f for f in files if f.endswith("CNAME")], ["CNAME"])
             self.assertEqual((out / "CNAME").read_text().strip(), DOMAIN)
             self.assertFalse(any(".DS_Store" in f or "__pycache__" in f for f in files))
             # Study and Music keep only relative links between their own pages, so they work under a path.
-            for part in ("study", "music", "games", "stories", "art"):
+            for part in ("study", "music", "games", "stories", "fun", "art"):
                 for html in (out / part).rglob("*.html"):
                     for m in re.finditer(r'(?:href|src)="(/[^"]*)"', html.read_text(encoding="utf-8")):
                         self.fail(f"{html.relative_to(out)} uses a root-absolute link {m.group(1)}")
@@ -139,7 +140,7 @@ class AssembleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = (Path(tmp) / "_site").resolve()
             assemble_site.assemble(out)
-            sections = [out] + [out / p for p in ("study", "games", "stories", "art", "music")]
+            sections = [out] + [out / p for p in ("study", "games", "stories", "fun", "art", "music")]
             pages = [p / "index.html" for p in sections[1:]] + sorted((out / "study").glob("*/index.html")) + [out / "stories/ta/index.html"]
             self.assertGreaterEqual(len(pages), 13)
             for page in pages:
@@ -152,7 +153,7 @@ class AssembleTests(unittest.TestCase):
 
     def test_the_sections_bar_looks_the_same_everywhere(self):
         blocks = {re.search(r"/\* The sections bar.*?/\* end of the sections bar \*/", (ROOT / p / "site/styles.css").read_text(encoding="utf-8"), re.S).group(0)
-                  for p in ("study", "games", "stories", "art", "music")}
+                  for p in ("study", "games", "stories", "fun", "art", "music")}
         self.assertEqual(len(blocks), 1)
 
     def test_refuses_to_replace_an_unexpected_folder(self):

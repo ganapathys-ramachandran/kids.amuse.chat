@@ -1,7 +1,7 @@
 # kids.amuse.chat/study: learn AI by chatting with Idly
 
 Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
-(tap-to-reply, no real AI, no backend). Started 2026-12-02. Planned sibling: `stories.amuse.chat`.
+(tap-to-reply, no real AI, no backend). Started 2026-12-02. Stories live at `/stories/` on the same domain, never a separate one.
 
 ## Stories are Markdown, code is code (user, 2026-12-05: "story as configuration MD files, don't mix code and data")
 - **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit,spanish,german,mandarin}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,

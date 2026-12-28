@@ -18,6 +18,7 @@ together); private, free, no ads.
 | `games/` | `/games/` | 18 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Picture-book stories in English and Tamil (sacred stories, fables, proverbs, Tenali Raman); read `stories/CLAUDE.md` |
+| `fun/` | `/fun/` | Silly jokes and Trivia, both chats (user, 2026-12-27); read `fun/CLAUDE.md` |
 | `art/` | `/art/` | Art studio: draw pad (mirror, kaleidoscope, stickers, save PNG) and colouring pages; read `art/CLAUDE.md` |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |
@@ -43,7 +44,7 @@ together); private, free, no ads.
   📅 Proverb of the day (31), Panchatantra 13, Mahabharata 8, Little Stories of the Gods 7, Tenali Raman 5, Coding
   chapters 5-10, தமிழ் letter train, 4 colouring pages, 5 songs; story pictures made on the Mac (mflux, see stories/CLAUDE.md).
 - **Sections bar** (user, 2026-12-13: "when i'm within study, i should go back to some other section"): Home, Study, Games,
-  Stories, Art, Music on every section's first page and inside every lesson. Written once in `engine/build.py` (`SECTIONS`),
+  Stories, Fun, Art, Music on every section's first page and inside every lesson. Written once in `engine/build.py` (`SECTIONS`),
   filled between `<!-- sections -->` markers; its styles are the same block in each part's `styles.css` (tested).
 - 2026-12-13: Study gained Maths, Science (9 chapters each since 2026-12-14) and a Tamil, Hindi, Sanskrit, Spanish, German and Mandarin school (15 each, as Elementary/Middle/High, since 2026-12-27, see study/CLAUDE.md); 10 more proverbs
   (32-41, pictures drawn on the Mac the same day); colouring pages come alive.

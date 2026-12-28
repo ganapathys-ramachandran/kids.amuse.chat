@@ -1,0 +1,201 @@
+/* Amuse Fun (base copied from Art: tokens, header, buttons, cards). The faces are the same as Study's (tests check). */
+:root {
+  --bg: #fffaf0;
+  --card: #ffffff;
+  --fg: #2b2622;
+  --muted: #6b6159;
+  --accent: #d9480f;
+  --accent-ink: #ffffff;
+  --me: #d9480f;
+  --me-ink: #ffffff;
+  --good: #2b8a3e;
+  --bad: #c92a2a;
+  --rule: #efdcbc;
+  --idly: #fffdf7;
+  --idly-edge: #e0a43a;
+  --kofi: #ff5e5b;
+  --max: 44rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --card: #2c2722;
+    --fg: #f3ede4;
+    --muted: #bdb2a6;
+    --accent: #ff8a4c;
+    --accent-ink: #1b1916;
+    --me: #ff8a4c;
+    --me-ink: #1b1916;
+    --good: #69db7c;
+    --bad: #ff8787;
+    --rule: #3d362e;
+    --idly: #f6efe2;
+  }
+}
+
+
+* { box-sizing: border-box; }
+/* The hidden attribute always wins, even over classes like .btn that set display. */
+[hidden] { display: none !important; }
+
+html, body { min-height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 1.0625rem;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.gc-pixel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.noscript { padding: 1rem; background: var(--card); border: 2px solid var(--rule); border-radius: 12px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.brand { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--fg); text-decoration: none; }
+.brand small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+.logo { font-size: 1.6rem; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
+  font: inherit; font-weight: 700; background: var(--accent); color: var(--accent-ink);
+  padding: 0.6em 1.2em; border-radius: 999px; min-height: 44px; text-decoration: none;
+}
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.btn.small { font-size: 0.9rem; padding: 0.3em 0.9em; min-height: 36px; }
+
+.kofi {
+  display: inline-flex; align-items: center; gap: 0.35em; background: var(--kofi); color: #fff;
+  font-weight: 700; text-decoration: none; padding: 0.55em 1.1em; border-radius: 999px; min-height: 44px;
+}
+.kofi-small { font-size: 0.9rem; padding: 0.3em 0.85em; min-height: 36px; }
+
+/* Game cards and lines */
+.widget h3 { font-size: 1.05rem; margin: 0.2rem 0 0.5rem; }
+.hint { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.6rem; }
+.bot-line { margin: 0.8rem 0; padding: 0.6rem 0.8rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; font-weight: 700; }
+.bot-line.pop { animation: pop 0.35s ease-out; }
+@keyframes pop { 40% { transform: scale(1.05); } }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* Games index */
+.games, .game-page { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+.games h1, .game-page h1 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+.lead { margin: 0 0 1.25rem; color: var(--muted); }
+.corners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.85rem; }
+.corners > li { display: flex; }
+.corner {
+  flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--idly-edge); color: var(--fg); text-decoration: none;
+}
+a.corner:hover { border-color: var(--accent); }
+.corner-icon { font-size: 2rem; line-height: 1; }
+.corner-name { font-size: 1.3rem; font-weight: 800; }
+.corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+.corner-go { font-weight: 700; color: var(--accent); }
+.back { margin: 1rem 0 0; }
+.small-print { color: var(--muted); font-size: 0.85rem; }
+.site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.copyright { font-size: 0.8rem; }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }
+
+/* Faces and name colours: the same as Study's */
+.face {
+  --body: #fffdf7; --edge: #e0a43a;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3em;
+  width: 2em; height: 1.4em; border-radius: 50%;
+  background: var(--body); border: 0.13em solid var(--edge);
+  font-size: 1rem; flex: none;
+}
+.face span { width: 0.22em; height: 0.22em; border-radius: 50%; background: #2b2622; }
+/* Idly: soft, round rice cake */
+.face-idly { --body: #fffdf7; --edge: #e0a43a; }
+/* Dosai: long, thin, golden crepe */
+.face-dosa { --body: #f4c66d; --edge: #b7791f; width: 2.6em; height: 1.05em; border-radius: 999px; transform: rotate(-6deg); }
+/* Poori: puffed-up golden ball */
+.face-poori { --body: #f7c35f; --edge: #c06a12; width: 1.75em; height: 1.75em; box-shadow: inset 0 -0.22em 0 rgba(0, 0, 0, 0.1); }
+/* Vadai: a doughnut with a hole, eyes above it */
+.face-vada {
+  --body: #c98a3d; --edge: #8a5a1f; width: 1.8em; height: 1.8em; align-items: flex-start; padding-top: 0.32em;
+  background: radial-gradient(circle at 50% 66%, var(--bg) 0 0.2em, var(--body) 0.23em);
+}
+/* Pongal: a cosy bowl */
+.face-pongal { --body: #fff1b8; --edge: #d4a017; width: 2em; height: 1.3em; border-radius: 0.3em 0.3em 1.1em 1.1em; }
+
+/* Vegetarian food friends from other countries. */
+/* Churro, Spain: a ridged, sugary stick */
+.face-churro { --edge: #9a5a1c; width: 2.6em; height: 0.95em; border-radius: 0.3em; transform: rotate(8deg); background: repeating-linear-gradient(0deg, #d99a4e 0 0.14em, #e8b36c 0.14em 0.28em); }
+/* Brezel, Germany: eyes in the two big holes */
+.face-brezel {
+  --edge: #6b3810; width: 2.1em; height: 1.7em; gap: 0.62em; border-radius: 50% 50% 45% 45% / 45% 45% 55% 55%; padding-bottom: 0.25em;
+  background: radial-gradient(circle at 29% 42%, #fff3dc 0 0.3em, transparent 0.33em), radial-gradient(circle at 71% 42%, #fff3dc 0 0.3em, transparent 0.33em),
+    radial-gradient(circle at 50% 84%, #fff3dc 0 0.17em, transparent 0.2em), #b0682c;
+}
+/* Bao, China: a steamed bun with a twist on top */
+.face-bao { --edge: #b9a27f; width: 1.9em; height: 1.55em; border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%; padding-top: 0.25em; background: repeating-conic-gradient(from 126deg at 50% 0, #fffaf0 0 15deg, #e3d3b8 15deg 18deg); }
+/* Taco, Mexico: a folded shell with green on top */
+.face-taco { --edge: #a86a12; width: 2.2em; height: 1.35em; border-radius: 1.1em 1.1em 0.25em 0.25em; background: radial-gradient(ellipse at 50% 115%, #f2c14e 0 76%, #6aa92f 78%); }
+/* Falafel, Egypt: crispy, with green specks */
+.face-falafel { --edge: #5f3d14; width: 1.7em; height: 1.6em; background: radial-gradient(circle at 25% 28%, #6b8e23 0 0.09em, transparent 0.11em), radial-gradient(circle at 72% 78%, #6b8e23 0 0.09em, transparent 0.11em), radial-gradient(circle at 35% 80%, #6b8e23 0 0.08em, transparent 0.1em), #b98238; }
+/* Onigiri, Japan: a rounded triangle in a seaweed jacket */
+.face-onigiri { --edge: #8d8f86; width: 1.9em; height: 1.75em; border-radius: 50% 50% 28% 28% / 80% 80% 22% 22%; background: linear-gradient(#fffefa 66%, #2f4a35 68%); }
+/* Injera, Ethiopia: big, soft and full of tiny holes */
+.face-injera { --edge: #94744a; width: 2.4em; height: 1.5em; background: radial-gradient(circle, #b8966a 0 0.045em, transparent 0.06em) 0 0 / 0.32em 0.32em, #dfc6a0; }
+/* Pieróg, Poland: half a circle with a crimped edge */
+.face-pierog { --edge: #c08f3c; width: 2.2em; height: 1.3em; border-radius: 0.2em 0.2em 1.1em 1.1em; border-style: dashed; border-top-style: solid; background: #fbe9bd; }
+/* Margherita, Italy: a slice, crust up */
+.face-pizza { --edge: #b5651d; width: 1.9em; height: 1.75em; border-width: 0.3em 0.1em 0.1em; border-radius: 28% 28% 50% 50% / 16% 16% 84% 84%; background: radial-gradient(circle at 24% 22%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 56% 78%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 74% 20%, #3f8f2f 0 0.1em, transparent 0.12em), #ffd76a; }
+
+.who-idly { --c: #c77d0e; }
+.who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #8a5312; }
+.who-dosa { --c: #a5651a; }
+.who-poori { --c: #c2410c; }
+.who-vada { --c: #7c4a14; }
+.who-pongal { --c: #a17a00; }
+@media (prefers-color-scheme: dark) {
+  .who-idly { --c: #f2b94b; }
+  .who-churro, .who-brezel, .who-bao, .who-taco, .who-falafel, .who-onigiri, .who-injera, .who-pierog, .who-pizza { --c: #e9b872; }
+  .who-dosa { --c: #f4c66d; }
+  .who-poori { --c: #ff9a5c; }
+  .who-vada { --c: #e0a865; }
+  .who-pongal { --c: #f3d36b; }
+}
+
+/* The chat */
+.fun-page { padding-top: 0.8rem; padding-bottom: 1.5rem; }
+.fun-title { font-size: 1.4rem; margin: 0 0 0.6rem; }
+.fun-chat { min-height: 60vh; display: flex; flex-direction: column; justify-content: flex-end; scroll-margin-bottom: 0.8rem; }
+.log { display: flex; flex-direction: column; gap: 0.45rem; }
+.msg { display: flex; gap: 0.5rem; align-items: flex-start; max-width: 92%; }
+.msg-face { flex: none; width: 2.7rem; padding-top: 1.35rem; }
+.msg-name { display: block; font-size: 0.8rem; font-weight: 700; color: var(--c); margin: 0.3rem 0 0.1rem; }
+.bubble, .msg-me { margin: 0; padding: 0.6rem 0.9rem; border-radius: 16px; overflow-wrap: anywhere; animation: arrive 0.25s ease-out; }
+.bubble { width: fit-content; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--c); border-top-left-radius: 4px; }
+.msg-me { align-self: flex-end; max-width: 80%; background: var(--me); color: var(--me-ink); font-weight: 700; border-bottom-right-radius: 4px; }
+.replies { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; min-height: 3.4rem; margin-top: 0.9rem; }
+.reply {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; padding: 0.45em 1em; border-radius: 999px;
+  background: var(--card); color: var(--accent); border: 2px solid var(--accent);
+}
+.reply:hover { background: var(--accent); color: var(--accent-ink); }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .bubble, .msg-me { animation: none; } }
+
+/* The sections bar: the same in every part (tests/test_home.py checks) */
+.sections { display: flex; gap: 0.25rem; padding-top: 0; padding-bottom: 0.4rem; }
+.sections a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 10px; font-size: 0.75rem; font-weight: 700; line-height: 1.2; color: var(--fg); text-decoration: none;
+}
+.sections a span { font-size: 1.15rem; }
+@media (max-width: 26rem) { .sections { gap: 0; } .sections a { font-size: 0.7rem; } }
+.sections a:hover { background: var(--card); }
+.sections a[aria-current] { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
+.sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
+/* end of the sections bar */
