@@ -194,6 +194,13 @@ class AssembleTests(unittest.TestCase):
         self.assertEqual(len(blocks), 1, "the big screen styles differ between parts")
         self.assertRegex(blocks.pop(), r"@media screen and \(min-width: 62rem\).*html \{ font-size: 1\d\d(\.\d+)?%; \}")
 
+    def test_narrow_phones_get_the_same_small_header_everywhere(self):
+        rx = re.compile(r"/\* A narrow phone, .*?/\* end of the narrow phone \*/", re.S)
+        blocks = {css: rx.findall(css.read_text(encoding="utf-8")) for css in [HOME / "styles.css", *ROOT.glob("*/site/styles.css")]}
+        self.assertEqual(len(blocks), 7)
+        self.assertEqual(len({tuple(b) for b in blocks.values()}), 1, "the same block in every part")
+        self.assertTrue(all(len(b) == 1 for b in blocks.values()))
+
     def test_the_sections_bar_looks_the_same_everywhere(self):
         blocks = {re.search(r"/\* The sections bar.*?/\* end of the sections bar \*/", (ROOT / p / "site/styles.css").read_text(encoding="utf-8"), re.S).group(0)
                   for p in ("study", "games", "stories", "fun", "art", "music")}

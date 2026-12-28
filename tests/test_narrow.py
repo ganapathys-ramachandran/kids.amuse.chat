@@ -1,5 +1,5 @@
 """No page of the assembled site slides sideways on the narrowest phones (320 px). Long words, above all Tamil ones, are what breaks it.
-Every page is loaded in an iframe in headless Chrome, with the network off. Skipped locally without Chrome, required in CI.
+Letters are wider on some devices, so every page is measured with wide ones (Verdana, or DejaVu on Linux). Every page is loaded in an iframe in headless Chrome, with the network off. Skipped locally without Chrome, required in CI.
 """
 
 import html
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import assemble_site  # noqa: E402
 
-WIDTH = 320
+WIDTH = 305  # a 320 px phone, less a scrollbar
 CANDIDATES = [os.environ.get("CHROME", ""), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
               "/Applications/Chromium.app/Contents/MacOS/Chromium", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 SCRIPT = """
@@ -53,6 +53,8 @@ def find_chrome():
 
 
 class NarrowPhoneTests(unittest.TestCase):
+    maxDiff = None
+
     def test_no_page_slides_sideways(self):
         chrome = find_chrome()
         if not chrome:
@@ -64,11 +66,13 @@ class NarrowPhoneTests(unittest.TestCase):
             assemble_site.assemble(site)
             for page in (site / "index.html", site / "404.html"):  # these two name their stylesheet from the root; there is none on file://
                 page.write_text(page.read_text(encoding="utf-8").replace('"/', '"'), encoding="utf-8")
+            for css in site.rglob("styles.css"):
+                css.write_text(css.read_text(encoding="utf-8") + "\nhtml, body, button { font-family: Verdana, 'DejaVu Sans', 'Amuse Letters', sans-serif; }\n", encoding="utf-8")
             pages = sorted(str(p.relative_to(site)) for p in site.rglob("*.html"))
             script = SCRIPT.replace("PAGES", json.dumps(pages)).replace("WIDTH", str(WIDTH))
             harness = site / "_narrow.html"
             harness.write_text(f"<!doctype html><body><script>{script}</script>", encoding="utf-8")
-            args = [chrome, "--headless=new", "--disable-gpu", "--allow-file-access-from-files", "--host-resolver-rules=MAP * 127.0.0.1:9",
+            args = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--host-resolver-rules=MAP * 127.0.0.1:9",
                     f"--user-data-dir={tmp}/profile", "--virtual-time-budget=300000", "--dump-dom", harness.as_uri()]
             if os.environ.get("CI"):
                 args.insert(1, "--no-sandbox")
@@ -77,7 +81,7 @@ class NarrowPhoneTests(unittest.TestCase):
         self.assertTrue(out, "the harness did not finish")
         found = json.loads(html.unescape(out.group(1)))
         self.assertEqual(sorted(f[0] for f in found), pages, "every page was measured")
-        self.assertEqual([f[0] for f in found if f[1] < WIDTH - 20 or not f[3]], [], "each page had its width and its styles")
+        self.assertEqual([f[0] for f in found if f[1] != WIDTH or not f[3]], [], "each page had its width and its styles")
         self.assertEqual([f"{page} by {over} px" for page, _, over, _ in found if over > 0], [], "pages wider than the phone")
 
 

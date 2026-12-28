@@ -351,3 +351,15 @@ body { word-spacing: 0.06em; }
 .sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
 /* end of the sections bar */
 a.brand { color: var(--fg); text-decoration: none; }
+
+/* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
+.brand, .brand > span:last-child { min-width: 0; }
+.brand small { overflow-wrap: anywhere; }
+.header-row .kofi { flex: none; }
+@media (max-width: 22.5rem) {
+  .header-row { gap: 0.4rem; }
+  .header-row .brand { gap: 0.35rem; }
+  .header-row .brand small { font-size: 0.7rem; }
+  .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
+}
+/* end of the narrow phone */

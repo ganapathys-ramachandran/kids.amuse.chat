@@ -131,7 +131,7 @@ a.corner:hover { border-color: var(--accent); }
 .colour-svg [role="button"] { cursor: pointer; }
 .colour-svg [role="button"]:focus-visible { outline: none; stroke: var(--accent); stroke-width: 5; }
 .swatch.rainbow { background: conic-gradient(#e03131, #f76707, #fcc419, #2f9e44, #1c7ed6, #7048e8, #e64980, #e03131); }
-.paints { flex-wrap: nowrap; justify-content: center; gap: 0.3rem; } /* one line, even on a small phone */
+.paints { justify-content: center; gap: 0.3rem; } /* one line on most phones; a second one only if the letters are wide */
 .paints .btn { font-size: 0.8rem; padding: 0.3em 0.55em; white-space: nowrap; }
 
 /* A finished colouring page comes alive for a few seconds, then rests where it started. Shapes turn around their own
@@ -219,3 +219,15 @@ body { word-spacing: 0.06em; }
   #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
   #art > .pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 125vh - 14rem); margin-top: 0; }
 }
+
+/* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
+.brand, .brand > span:last-child { min-width: 0; }
+.brand small { overflow-wrap: anywhere; }
+.header-row .kofi { flex: none; }
+@media (max-width: 22.5rem) {
+  .header-row { gap: 0.4rem; }
+  .header-row .brand { gap: 0.35rem; }
+  .header-row .brand small { font-size: 0.7rem; }
+  .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
+}
+/* end of the narrow phone */

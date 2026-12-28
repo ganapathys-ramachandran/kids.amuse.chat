@@ -215,3 +215,15 @@ a.corner:hover { border-color: var(--accent); }
 /* A big screen (a car, a tablet on its side, a computer): everything a bit bigger, easier to read and tap from a seat */
 @media screen and (min-width: 62rem) and (min-height: 40rem) { html { font-size: 118.75%; } }
 /* end of the big screen */
+
+/* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
+.brand, .brand > span:last-child { min-width: 0; }
+.brand small { overflow-wrap: anywhere; }
+.header-row .kofi { flex: none; }
+@media (max-width: 22.5rem) {
+  .header-row { gap: 0.4rem; }
+  .header-row .brand { gap: 0.35rem; }
+  .header-row .brand small { font-size: 0.7rem; }
+  .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
+}
+/* end of the narrow phone */

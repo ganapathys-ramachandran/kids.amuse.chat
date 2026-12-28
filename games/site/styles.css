@@ -477,3 +477,15 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game > .trace-pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 136vh - 15rem); margin-top: 0; }
   #game > .trace-bar { width: 100%; }
 }
+
+/* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
+.brand, .brand > span:last-child { min-width: 0; }
+.brand small { overflow-wrap: anywhere; }
+.header-row .kofi { flex: none; }
+@media (max-width: 22.5rem) {
+  .header-row { gap: 0.4rem; }
+  .header-row .brand { gap: 0.35rem; }
+  .header-row .brand small { font-size: 0.7rem; }
+  .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
+}
+/* end of the narrow phone */
