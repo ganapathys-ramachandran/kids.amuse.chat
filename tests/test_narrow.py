@@ -34,7 +34,8 @@ function next() {
   f.style.cssText = "width:WIDTHpx;height:640px;border:0";
   f.onload = () => setTimeout(() => {
     const de = f.contentDocument.documentElement;
-    found.push([page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length]);
+    found.push([page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length,
+      Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999)]);
     f.remove(); open--; next();
   }, 900);
   f.src = page;
@@ -82,7 +83,10 @@ class NarrowPhoneTests(unittest.TestCase):
         found = json.loads(html.unescape(out.group(1)))
         self.assertEqual(sorted(f[0] for f in found), pages, "every page was measured")
         self.assertEqual([f[0] for f in found if f[1] != WIDTH or not f[3]], [], "each page had its width and its styles")
-        self.assertEqual([f"{page} by {over} px" for page, _, over, _ in found if over > 0], [], "pages wider than the phone")
+        self.assertEqual([f"{page} by {over} px" for page, _, over, *_ in found if over > 0], [], "pages wider than the phone")
+        boards = {page: small for page, *_, small in found if small < 999}
+        self.assertEqual(sorted(boards), [f"games/{g}/index.html" for g in ("chess", "rangoli", "words")])
+        self.assertEqual({p: w for p, w in boards.items() if w < 24}, {}, "squares too small for a finger")
 
 
 if __name__ == "__main__":

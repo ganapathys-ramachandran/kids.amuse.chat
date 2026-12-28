@@ -478,6 +478,14 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game > .trace-bar { width: 100%; }
 }
 
+/* Boards with many small squares get nearly the whole width of a phone, so fingers can hit them (tests/test_narrow.py) */
+@media (max-width: 30rem) {
+  .game:has(.rangoli, .chess, .word-grid) { padding: 0; border: 0; background: none; }
+  .rangoli, .chess, .word-grid { width: auto; max-width: none; margin-left: -12px; margin-right: -12px; }
+  .rangoli { gap: 0; padding: 4px; }
+  .dot:not(.on) { border-radius: 0; } /* the corners of an empty dot can be tapped, too */
+}
+
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
 .brand, .brand > span:last-child { min-width: 0; }
 .brand small { overflow-wrap: anywhere; }
