@@ -70,6 +70,13 @@ a { color: var(--accent); }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
 .brand { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; line-height: 1.1; color: var(--fg); text-decoration: none; }
 .brand small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--muted); }
+/* Long words (Tamil has many) on a narrow phone: the name gives way to the button beside it, titles shrink, and a word breaks only
+   when nothing else helps, so no page ever slides sideways (tests/test_narrow.py) */
+.brand, .brand > span:last-child { min-width: 0; }
+.brand small { overflow-wrap: anywhere; }
+.header-row .kofi { flex: none; }
+@media (max-width: 22.5rem) { .header-row { gap: 0.4rem; } .header-row .brand { gap: 0.35rem; } .brand small { font-size: 0.7rem; } .header-row .kofi-small { font-size: 0.75rem; padding: 0.3em 0.7em; } }
+.story { overflow-wrap: break-word; }
 .logo { font-size: 1.6rem; }
 
 /* Buttons */
@@ -173,7 +180,7 @@ a.potd-card:hover { border-color: var(--accent); }
 .potd-go { font-weight: 700; color: var(--accent); }
 
 /* A story: without JavaScript every page shows in order; reader.js shows one page at a time. */
-.story h1 { margin-bottom: 0.4rem; }
+.story h1 { margin-bottom: 0.4rem; font-size: clamp(1.45rem, 7.5vw, 2em); }
 .book { display: grid; gap: 1rem; margin: 0.6rem 0 1rem; }
 .page { background: var(--card); border: 2px solid var(--rule); border-radius: 18px; padding: 1rem 1.1rem 1.2rem; }
 .page .art { font-size: clamp(3rem, 16vw, 5.5rem); line-height: 1.15; text-align: center; letter-spacing: 0.08em; margin: 0.2rem 0 0.6rem; }

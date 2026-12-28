@@ -57,6 +57,7 @@ together); private, free, no ads.
   what it shows. `tools/letter_fonts.py` checks and `--fetch`es; `tests/fonts.test.js` opens the files. New Chinese characters: `--fetch`.
 - **Big screens** (loop round 5, 2026-12-28): from 992 px wide (a car, a tablet on its side) letters are 19% bigger, by one block repeated in every part's
   `styles.css` (tested; not Music). Colouring, the Draw pad and Magic pencil put the picture beside its buttons. Look at 1180x820 and 1366x650 after a layout change.
+  Small screens: `tests/test_narrow.py` opens every page 320 px wide; none may slide sideways (Tamil words are long).
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
