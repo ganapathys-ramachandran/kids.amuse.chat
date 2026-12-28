@@ -72,6 +72,9 @@
       assert(msg.startsWith("⭐⭐⭐ Perfect!"), msg);
       assert(/3 stars so far/.test($(".tally").textContent));
       assert(shown(button("Next maze ▶")), "next shown");
+      const rows = $$(".robot-grid .cell", stage).slice(0, card().puzzle.size).map((c) => c.offsetTop);
+      eq(new Set(rows).size, 1, "Botty's coloured path keeps its squares in line");
+      assert($(".robot-grid .trail", stage), "there is a path");
     });
 
     test("a longer route earns fewer stars and asks for the best", async () => {

@@ -33,6 +33,7 @@
         root.GamesUI.celebrate();
         say(result, stars === 3 ? `${starsText(3)} Perfect! The fewest steps possible.` : `${starsText(stars)} Solved! Can you do it in ${info.best}?`);
         next.hidden = false;
+        next.scrollIntoView({ block: "nearest" }); // it comes below the maze
       },
     });
     const hint = kind === "first" ? "" : kind === "loops" ? "New: loops! Tap an arrow, then ×2, ×3 or ×4." : "Big tunnels now. Use loops to keep it short.";

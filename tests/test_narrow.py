@@ -62,6 +62,17 @@ function next() {
       if (cards.some((c) => c.right > de.clientWidth)) cuts.push(`${book.className}: a card is off the page`);
       book.open = false;
     }
+    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "" }[page]; // what a child taps next is on the screen, on a phone and in a car
+    if (tap !== undefined) {
+      const d = f.contentDocument, press = (label) => [...d.querySelectorAll("main button")].find((b) => b.getAttribute("aria-label") === label || b.textContent === label);
+      for (const label of page.includes("maze") ? ["up", "left", "up", "right", "up", "down", "up", "left", "up", "right"] : []) press(`Add step: ${label}`).click(); // a long program
+      for (const [w, h] of [[WIDTH, 700], [1180, 720]]) {
+        f.style.width = `${w}px`; f.style.height = `${h}px`;
+        const low = (tap ? press(tap) : d.querySelector(".chess").lastElementChild).getBoundingClientRect().bottom;
+        if (low > h) cuts.push(`${w}x${h}: ${tap || "the last row"} is ${Math.round(low - h)} px below the screen`);
+      }
+      f.style.width = "WIDTHpx"; f.style.height = "700px";
+    }
     const story = f.contentDocument.querySelector("main.story.reading"); // every page of every story: its buttons in sight, and at the end the lesson
     if (story) {
       const d = f.contentDocument, say = d.querySelector(".next-story"), buttons = d.querySelectorAll(".reader-bar .btn"), n = d.querySelectorAll(".page").length;

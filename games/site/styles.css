@@ -320,7 +320,8 @@ a.corner:hover { border-color: var(--accent); }
 .c-white { background: #f8f9fa; }
 
 /* Snail trail */
-.trail { display: grid; width: 100%; margin: 0.5rem 0; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; touch-action: none; --trail: #2f9e44; }
+/* (Botty's path in the maze is .cell.trail, and not this board) */
+.trail:not(.cell) { display: grid; width: 100%; margin: 0.5rem 0; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; touch-action: none; --trail: #2f9e44; }
 .trail.size-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 17rem; }
 .trail.size-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 20rem; }
 .trail.size-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 22rem; }
@@ -524,6 +525,29 @@ body { word-spacing: 0.06em; }
 /* end of the big screen */
 /* …but not where a tall board needs the height: its buttons must stay on the screen */
 html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { font-size: 100%; }
+
+/* Botty's maze: the steps can grow, but ▶ Run stays on the screen; the squares give way on a short phone (svh: the part of a phone its own bars leave) */
+.game > .robot > h3 { display: none; } /* the page's title says it */
+.game > .robot > .row-buttons:last-child { position: sticky; bottom: 0; z-index: 2; margin: 0; padding: 0.5rem 0; background: var(--card); }
+@media (max-width: 34rem) {
+  .game > .robot > .bot-line.above { min-height: 4rem; margin-top: 0; }
+  .game > .robot > .robot-grid { max-width: clamp(11rem, 100vh - 27.5rem, 17rem); max-width: clamp(11rem, 100svh - 27.5rem, 17rem); margin-inline: auto; }
+  .game > .robot > .row-buttons { justify-content: center; margin-block: 0.4rem; }
+  .game > .robot > .row-buttons:last-child { gap: 0.3rem; margin: 0 -0.5rem; }
+  .game > .robot > .row-buttons:last-child .btn { padding-inline: 0.5rem; font-size: 0.78rem; word-spacing: 0; }
+  .game > .robot > .robot-program { gap: 0.25rem; }
+  .game > .robot > .robot-program li { padding: 0.1rem 0.4rem; font-size: 0.78rem; } /* a long program stays in sight, too */
+}
+@media screen and (min-width: 56rem) {
+  .game > .robot { display: grid; grid-template-columns: 19rem minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 1.4rem; align-items: start; }
+  .game > .robot > :not(.robot-grid) { grid-column: 2; }
+  .game > .robot > .robot-grid { grid-column: 1; grid-row: 1 / -1; }
+}
+/* Snakes & Ladders and chess on a low, wide screen (a car): the whole board, and what to tap, in sight */
+@media (min-width: 34.01rem) and (max-height: 56rem) {
+  .ladders { max-width: clamp(15rem, 100vh - 20rem, 26rem); }
+  .chess { max-width: clamp(16rem, 100vh - 23.5rem, 26rem); }
+}
 
 /* Magic pencil on a wide screen: the letter on the left, buttons and the alphabet beside it */
 @media screen and (min-width: 56rem) {
