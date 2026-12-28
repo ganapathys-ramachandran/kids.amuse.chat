@@ -85,8 +85,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - 🕉️ Ramayana (`ramayana/`, 8 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
   words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Hanuman's leap,
   the bridge (squirrel), coming home (lamps).
-- 🐚 Mahabharata (`mahabharata/`, 8 episodes, en+ta, written 2026-12-07 in the autonomous run): five brothers, bird's eye,
-  house of wax, Draupadi's swayamvara (fish), akshaya patra, Yaksha's questions (brothers fall asleep, not die), the Gita,
+- 🐚 Mahabharata (`mahabharata/`, 9 episodes, en+ta, written 2026-12-07 in the autonomous run): five brothers, bird's eye,
+  house of wax, Draupadi's swayamvara (fish), Bhima and the old monkey's tail (2026-12-28; Ganguli's Vana Parva, sections 145-150: the left hand, the hug, Arjuna's flag), akshaya patra, Yaksha's questions (brothers fall asleep, not die), the Gita,
   Yudhishthira and the dog. Left out: dice game, Draupadi's humiliation, Ekalavya's thumb, war violence. Ask a fluent, devout reader to check.
 - 🔱 Thiruvilaiyadal (`thiruvilaiyadal/`; user: "Add all of thiruvizhaiyadal", 2026-12-07). File NN = padalam number
   (traditional order from Tamil Wikipedia's list of 64: Madurai kandam 1-18, Koodal 19-48, Thiruvalavai 49-64).

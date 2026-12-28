@@ -1,5 +1,5 @@
 ---
-title: 5. Krishna and the Last Grain of Rice
+title: 6. Krishna and the Last Grain of Rice
 emoji: 🍚🙏
 summary: In the forest, a sage with a big temper arrives with all his students, hungry for dinner. But the Pandavas' magic pot is empty!
 moral: Even a small thing given with love is enough; faith brings help when we need it.
