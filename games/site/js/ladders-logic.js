@@ -1,4 +1,4 @@
-// Pure logic for Snakes & Ladders vs Botty. The game is old: in India it was Moksha Patam, where
+// Pure logic for Snakes & Ladders, against Botty or with up to four people on one phone. The game is old: in India it was Moksha Patam, where
 // ladders were good deeds and snakes were not-so-good ones. Our boards and notes are our own. No DOM.
 (function (root) {
   "use strict";
@@ -8,9 +8,9 @@
   const OOPS = Object.freeze(["You skipped brushing", "You grabbed a toy", "You told a fib", "You pushed in the line",
     "You dropped litter", "You were grumpy", "You forgot your homework", "You teased someone"]);
   const BOARDS = Object.freeze({
-    short: { size: 30, cols: 6, label: "🌱 Short board · Beginner", ladders: { 3: 10, 7: 19, 15: 26 }, snakes: { 13: 5, 21: 12, 28: 17 } },
+    short: { size: 30, cols: 6, label: "🌱 Beginner", ladders: { 3: 10, 7: 19, 15: 26 }, snakes: { 13: 5, 21: 12, 28: 17 } },
     full: {
-      size: 100, cols: 10, label: "🌳 Full board · Advanced",
+      size: 100, cols: 10, label: "🌳 Advanced",
       ladders: { 5: 27, 12: 33, 26: 46, 39: 58, 44: 75, 61: 82, 69: 88, 78: 96 },
       snakes: { 31: 9, 37: 18, 52: 29, 66: 45, 74: 53, 85: 63, 92: 71, 99: 80 },
     },
@@ -53,10 +53,28 @@
 
   const rollDie = (rand) => 1 + Math.min(5, Math.floor(rand() * 6));
 
-  function newGame(boardName) {
+  // Who can play: a child and Botty, or people passing the phone, each with an animal of their own.
+  const PLAYERS = Object.freeze({
+    kid: { token: "🧒", name: "You" }, botty: { token: "🤖", name: "Botty" },
+    elephant: { token: "🐘", name: "Elephant" }, peacock: { token: "🦚", name: "Peacock" },
+    monkey: { token: "🐒", name: "Monkey" }, turtle: { token: "🐢", name: "Turtle" },
+  });
+  const TEAMS = Object.freeze({
+    botty: ["kid", "botty"], two: ["elephant", "peacock"], three: ["elephant", "peacock", "monkey"], four: ["elephant", "peacock", "monkey", "turtle"],
+  });
+
+  // `first` says who starts (0 is the first of the team), so that everyone gets a go at being first.
+  function newGame(boardName, teamName, first) {
     const name = BOARDS[boardName] ? boardName : "short";
-    return { board: name, pos: { kid: 0, botty: 0 }, turn: "kid", winner: null, turns: 0 };
+    const team = Object.keys(TEAMS).includes(teamName) ? teamName : "botty";
+    const players = TEAMS[team];
+    return { board: name, team, players, pos: Object.fromEntries(players.map((p) => [p, 0])), turn: players[(first || 0) % players.length], winner: null, turns: 0 };
   }
+
+  const next = (s) => s.players[(s.players.indexOf(s.turn) + 1) % s.players.length];
+
+  // A note about somebody else: "You shared your lunch" is "Botty shared their lunch".
+  const noteAbout = (name, text) => (name === "You" ? text : text.replace(/^You were\b/, `${name} was`).replace(/^You\b/, name).replace(/\byour\b/g, "their"));
 
   // Play one turn for whoever's turn it is. Returns { state, move }.
   function play(s, roll) {
@@ -66,12 +84,12 @@
     const m = move(board, s.pos[who], roll);
     const state = {
       ...s, pos: { ...s.pos, [who]: m.to }, turns: s.turns + 1,
-      winner: m.won ? who : null, turn: m.won ? who : who === "kid" ? "botty" : "kid",
+      winner: m.won ? who : null, turn: m.won ? who : next(s),
     };
     return { state, move: { ...m, who } };
   }
 
-  const api = { GOOD, OOPS, BOARDS, coords, note, move, rollDie, newGame, play };
+  const api = { GOOD, OOPS, BOARDS, PLAYERS, TEAMS, coords, note, noteAbout, move, rollDie, newGame, play };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LaddersLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

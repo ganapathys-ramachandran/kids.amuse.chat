@@ -572,6 +572,36 @@ test("ladders: games take turns and always end with a winner", () => {
   }
 });
 
+test("ladders: two, three or four people take turns in order, and any of them can start and win", () => {
+  for (const team of ["two", "three", "four"]) {
+    const players = LD.TEAMS[team];
+    const r = seeded(players.length);
+    const won = new Set();
+    for (let g = 0; g < 200; g++) {
+      let s = LD.newGame("short", team, g);
+      let at = g % players.length;
+      while (!s.winner) {
+        assert.equal(s.turn, players[at]);
+        s = LD.play(s, LD.rollDie(r)).state;
+        at = (at + 1) % players.length;
+      }
+      won.add(s.winner);
+    }
+    assert.equal(won.size, players.length, team);
+  }
+  assert.deepEqual(LD.newGame("short", "constructor").players, ["kid", "botty"], "only our own teams");
+  assert.equal(new Set(Object.values(LD.PLAYERS).map((p) => p.token)).size, Object.keys(LD.PLAYERS).length);
+});
+
+test("ladders: every note reads well about somebody else", () => {
+  for (const n of [...LD.GOOD, ...LD.OOPS]) {
+    assert.equal(LD.noteAbout("You", n), n);
+    assert.doesNotMatch(LD.noteAbout("Botty", n), /\byou|Botty were/i, n);
+  }
+  assert.equal(LD.noteAbout("Botty", "You shared your lunch"), "Botty shared their lunch");
+  assert.equal(LD.noteAbout("Turtle", "You were grumpy"), "Turtle was grumpy");
+});
+
 /* ---------- Chess ---------- */
 
 const CH = require("../site/js/chess-logic.js");

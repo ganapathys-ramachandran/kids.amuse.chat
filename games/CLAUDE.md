@@ -22,11 +22,13 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/bike/` | Dosai Dash motorbike racer (all ages: Easy/Fast/Turbo): 3 lanes, dodge cars and cones, coins, 3 hearts; ➕ Maths race gates (+ to 10; ± to 20; ×); canvas; best score only while the page is open | `js/bike.js`, `js/bike-logic.js` |
 | `site/tumble/` | Tiffin Tumble falling blocks (all ages): 8x14 box; Easy = 2-4 square pieces, Normal/Fast = 4-square; tap left/middle/right of the box too | `js/tumble.js`, `js/tumble-logic.js` |
 | `site/slice/` | Snack Slice (all ages): numbered snacks fly up; tap/swipe those matching the rule (even/odd/bigger than; multiples; primes, squares); 3 hearts, 45 s | `js/slice.js`, `js/slice-logic.js` |
-| `site/ladders/` | Snakes & Ladders vs Botty (5-10): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |
+| `site/ladders/` | Snakes & Ladders, vs Botty or 2 to 4 people passing one phone (2026-12-28; the only game for more than one, before that every game was for one child; the Roll button shows whose turn it is, and the next one starts each new game): our own short (30) and full (100) boards; ladders = kind deeds, snakes = oopsies (Moksha Patam spirit); bounce off the end | `js/ladders.js`, `js/ladders-logic.js` |
 | `site/chess/` | Chess (in 🧩 Puzzles): ♞ Meet the pieces (collect 3 reachable stars per piece), 🧩 Mate in one (10 hand-made, test-verified), 🤖 Play Botty (full rules; Gentle = 1-ply with slack, Clever = 3-ply alpha-beta; take back) | `js/chess.js`, `js/chess-logic.js` (perft-tested) |
 
 - **Start is on the board** (2026-12-28): on a small phone the arcade games' ▶ Start and how-to were below the screen. `GamesUI.playBox` puts both on the board, and
   the score at the end; while playing they move below it, and it scrolls so board and buttons fit. Arcade games open on Beginner. Look at a new game at 375x667.
+- **Snakes & Ladders together** (2026-12-28): teams are `TEAMS` in `ladders-logic.js`, shown as animals on the buttons so nobody has to read. Tokens lie on top of
+  their square and never stretch it: before, the Advanced board's tenth column was cut off on a phone. Test with everybody on one square.
 - **Letter snake** waits for the first arrow after ▶ Start (it used to hit the wall while a child was still reading). **Word search** has three
   levels (`LEVELS` in `words-logic.js`): 6×6 with four words, 8×8 with six, and 8×8 with some words downhill; 💡 Hint glows on a first letter.
 - **Spot the AI** (2026-12-28): it used to teach "messy or blurry means real", which is no longer true (School Library Journal, News Literacy Project,

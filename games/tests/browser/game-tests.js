@@ -1063,7 +1063,7 @@
     });
   }
 
-  /* ---------- Snakes & Ladders vs Botty ---------- */
+  /* ---------- Snakes & Ladders ---------- */
 
   if (GAME === "ladders") {
     const LG = window.LaddersGame;
@@ -1092,8 +1092,60 @@
       assert(LG.state().winner, "someone won");
       assert(/You win!|Botty wins/.test($(".bot-line").textContent), $(".bot-line").textContent);
       assert(button("🎲 Roll").disabled);
-      button("🌳 Full board · Advanced").click();
+      button("🌳 Advanced").click();
       eq($$(".sqr", stage).length, 100);
+      noNull();
+    });
+    test("people take turns on one phone, and the button shows whose turn it is", async () => {
+      button("🌱 Beginner").click();
+      button("🐘🦚🐒").click();
+      eq(button("🐘🦚🐒").getAttribute("aria-pressed"), "true");
+      for (const [animal, turns] of [["🐘", 1], ["🦚", 2], ["🐒", 3], ["🐘", 4]]) {
+        button(`${animal} Roll 🎲`).click();
+        await waitFor(() => !LG.busy(), "a turn");
+        eq(LG.state().turns, turns, "one roll, one turn");
+        assert($(".bot-line").textContent.startsWith(animal), $(".bot-line").textContent);
+      }
+      eq(LG.shown(), LG.state().pos);
+      assert(!$$(".tokens", stage).some((x) => x.textContent.includes("🤖")), "Botty is not playing");
+    });
+    test("four animals on one square fit in it, on both boards", async () => {
+      const usual = window.IdlyRandom;
+      window.IdlyRandom = () => 0; // everybody rolls a one
+      for (const board of ["🌱 Beginner", "🌳 Advanced"]) {
+        button(board).click();
+        button("🐘🦚🐒🐢").click();
+        const before = $(".ladders", stage).getBoundingClientRect();
+        assert($$(".sqr", stage).every((x) => x.getBoundingClientRect().right <= before.right + 1), "every column shows (the tenth was once cut off)");
+        for (let k = 0; k < 4; k++) {
+          $(".ladders-controls .btn", stage).click();
+          await waitFor(() => !LG.busy(), "a turn");
+        }
+        const one = $('[data-n="1"]', stage);
+        eq(one.querySelector(".tokens").textContent, "🐘🦚🐒🐢");
+        const now = $(".ladders", stage).getBoundingClientRect();
+        assert(Math.abs(now.height - before.height) < 1, `the board grew from ${before.height} to ${now.height}`);
+        const box = one.getBoundingClientRect();
+        for (const t of one.querySelectorAll(".tokens span")) {
+          const b = t.getBoundingClientRect();
+          assert(b.left >= box.left - 2 && b.right <= box.right + 2 && b.top >= box.top - 3 && b.bottom <= box.bottom + 3, `${t.textContent} stays in its square`);
+        }
+      }
+      window.IdlyRandom = usual;
+      button("🌱 Beginner").click();
+      button("🐘🦚🐒").click();
+    });
+    test("someone wins, everyone is cheered, and the next one starts", async () => {
+      const roll = $(".ladders-controls .btn", stage);
+      for (let k = 0; k < 300 && !LG.state().winner; k++) {
+        roll.click();
+        await waitFor(() => !LG.busy(), "a turn");
+      }
+      assert(/is at the top! 🎉 Well played, everyone/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(roll.disabled);
+      button("New 🔄").click();
+      eq(LG.state().turn, "peacock");
+      assert(!!button("🦚 Roll 🎲"));
       noNull();
     });
   }
