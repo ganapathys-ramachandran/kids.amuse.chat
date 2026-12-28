@@ -370,6 +370,9 @@
       eq(getComputedStyle(sheet).display, "none", "only on paper");
       assert(/Name: _+/.test(sheet.textContent) && $$("svg circle", sheet).length === T.strokes().length, "a dot for each stroke");
       assert(!/undefined|null/.test(sheet.textContent), sheet.textContent);
+      button("🐱 Words").click();
+      window.dispatchEvent(new Event("beforeprint")); // printing from the browser's own menu
+      assert(/Let's write cat!/.test(sheet.textContent), `nothing is written yet: ${sheet.textContent}`);
     });
     test("every whole word can be written, at every level", async () => {
       button("🐱 Words").click();

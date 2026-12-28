@@ -37,7 +37,7 @@
   print.hidden = typeof root.print !== "function";
   function fillSheet() {
     const now = set.letters[at];
-    const title = el("p", { className: "sheet-title", textContent: `${now.say}` });
+    const title = el("p", { className: "sheet-title", textContent: set.words ? `Let's write ${now.letter}! ${now.picture}` : now.say });
     title.lang = "en";
     sheet.replaceChildren(el("p", { className: "sheet-name", textContent: "Name: ____________________" }), title, root.TraceSheet.draw(document, L.strokesOf(now.letter, STROKES)));
   }
