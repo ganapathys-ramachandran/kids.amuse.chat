@@ -3,6 +3,9 @@ title: 36. Ponnanaiyal's Golden Image
 emoji: 🪙🛕
 summary: A kind dancer spends all she earns feeding devotees, but she dreams of making a golden image of the Lord.
 moral: When we share what we have, more blessings come to us.
+riddle: What did the siddhar sprinkle on the pots and pans?
+hint: It is soft and grey, and it is what a fire leaves behind.
+answer: ash
 ---
 
 ## 💃🛕

@@ -3,6 +3,9 @@ title: 10. The King Comes Back from Heaven
 emoji: ✨👑
 summary: To bathe in the sacred tank, the queen needs her husband beside her. So Shiva calls the old king back from heaven.
 moral: Family love reaches even beyond this world.
+riddle: What came down from the sky to carry the king and queen?
+hint: It has wheels, and it is fit for a king.
+answer: chariot
 ---
 
 ## 👵🌊

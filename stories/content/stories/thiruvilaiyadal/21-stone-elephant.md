@@ -3,6 +3,9 @@ title: 21. The Stone Elephant Eats Sugarcane
 emoji: 🐘🎋
 summary: The king tests the siddhar: can he make a stone elephant eat sugarcane? What happens next surprises everyone.
 moral: Do not test the great with pride. Humility brings blessings.
+riddle: What did the stone elephant munch?
+hint: It is a tall, sweet stick that we chew at Pongal.
+answer: sugarcane
 ---
 
 ## 👑🧙

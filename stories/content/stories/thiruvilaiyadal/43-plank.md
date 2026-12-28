@@ -3,6 +3,9 @@ title: 43. The Plank in the Rain
 emoji: 🌧️🪵
 summary: Panabhadrar sings for the Lord three times every day, even on the stormiest night.
 moral: Keep doing what you love with your whole heart, even when it is hard.
+riddle: What appeared in the mud for the singer to stand on?
+hint: It is flat, and made of wood.
+answer: plank
 ---
 
 ## 🎶🛕

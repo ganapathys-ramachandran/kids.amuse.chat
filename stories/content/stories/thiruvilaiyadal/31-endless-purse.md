@@ -3,6 +3,9 @@ title: 31. The Purse That Never Empties
 emoji: 👛✨
 summary: A good king becomes proud and sends away the wise elders. Then a famine comes.
 moral: However good we are, we must never become proud.
+riddle: What did the king find in his hand that night?
+hint: You keep coins in it.
+answer: purse
 ---
 
 ## 👑🛕

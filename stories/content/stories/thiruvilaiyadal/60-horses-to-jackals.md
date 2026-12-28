@@ -3,6 +3,9 @@ title: 60. Horses Become Jackals, and the River Rises
 emoji: 🌊🦊
 summary: That night the horses change back into jackals! The king is angry again, but the river Vaigai has something to say.
 moral: God does not leave those who love him.
+riddle: Manikkavasagar had to stand on something very hot. What was it?
+hint: It lies beside a river, and at the beach.
+answer: sand
 ---
 
 ## 🌙🐎

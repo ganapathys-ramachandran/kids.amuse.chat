@@ -3,6 +3,9 @@ title: 51. The Magic Seat of the Poets
 emoji: 📜🪑
 summary: Forty-eight wise poets come to Madurai, but they keep arguing about who is best. Lord Shiva gives them a magical board.
 moral: True learning is humble; a wise person never needs to boast.
+riddle: What did Lord Shiva bring for the poets to sit on?
+hint: It is flat and square, and it made room for everyone.
+answer: board
 ---
 
 ## 🙏📚

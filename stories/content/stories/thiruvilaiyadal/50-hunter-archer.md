@@ -3,6 +3,9 @@ title: 50. The Hunter Whose Arrows Had a Name
 emoji: 🏹🛡️
 summary: The Pandya king has spent his wealth on temple work, and a Chola king attacks. A mysterious hunter joins the battle.
 moral: Those who stand for what is right are never truly alone.
+riddle: What was written on every arrow?
+hint: You have one too, and people call you by it.
+answer: name
 ---
 
 ## 🛕💰

@@ -3,6 +3,9 @@ title: 14. The Discus and Indra's Crown
 emoji: 👑🌧️
 summary: No rain falls on the land. When Indra will not help, King Ukkira brings the rain clouds home himself.
 moral: Stand up for your people, and be ready to make peace.
+riddle: What did Ukkira tie up on the great mountain and bring home?
+hint: They float in the sky, and they carry rain.
+answer: clouds
 ---
 
 ## ☀️🌾

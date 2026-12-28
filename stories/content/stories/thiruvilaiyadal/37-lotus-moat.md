@@ -3,6 +3,9 @@ title: 37. The Lotus Moat
 emoji: 🪷🏹
 summary: A Pandya king spends all his wealth on worship, and has no army when a Chola king attacks. Lord Shiva comes to help.
 moral: God protects those who trust him, but we must also be wise.
+riddle: What did the chief of the hunters hold in his hand?
+hint: It is bent, and it shoots arrows.
+answer: bow
 ---
 
 ## 👑🛕

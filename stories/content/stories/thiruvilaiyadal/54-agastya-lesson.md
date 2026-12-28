@@ -3,6 +3,9 @@ title: 54. The Great Sage Teaches Nakkeerar
 emoji: 📖🧙
 summary: Nakkeerar knows lots of Tamil, but not all of it. Lord Shiva sends the wise sage Agastya to be his teacher.
 moral: Even great experts can learn more from a good teacher.
+riddle: What did the great sage teach Nakkeerar?
+hint: It is about how words and sentences work.
+answer: grammar
 ---
 
 ## 📚🤔

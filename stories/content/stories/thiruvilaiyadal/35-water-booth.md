@@ -3,6 +3,9 @@ title: 35. The Water Booth in the Battle
 emoji: 💧⛺
 summary: On a hot day of battle, the soldiers are faint with thirst. Then a water booth appears, and its keeper is Lord Shiva.
 moral: Be brave when you must, and kind when you win.
+riddle: The soldiers were hot and tired. What did they need most?
+hint: You drink it when you are thirsty.
+answer: water
 ---
 
 ## 🤝🎁

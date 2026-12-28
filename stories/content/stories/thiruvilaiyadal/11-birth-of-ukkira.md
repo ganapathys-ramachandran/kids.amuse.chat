@@ -3,6 +3,9 @@ title: 11. The Birth of Prince Ukkira
 emoji: 👶👑
 summary: Meenakshi and Sundareswarar wish for a prince for the Pandya kingdom, and Lord Murugan is born as their son.
 moral: Children are a blessing to their family and their land.
+riddle: On which day of the week was the baby prince born?
+hint: It comes right after Sunday.
+answer: Monday
 ---
 
 ## 👑🙏

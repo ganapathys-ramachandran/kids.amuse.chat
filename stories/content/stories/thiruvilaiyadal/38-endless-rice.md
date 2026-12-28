@@ -3,6 +3,9 @@ title: 38. The Rice That Never Ran Out
 emoji: 🍚🏠
 summary: A poor farmer and his wife have almost nothing, yet they wish to feed others. Lord Shiva fills their home.
 moral: A giving heart is never poor.
+riddle: What was in the heap that never ran out?
+hint: It is small and white, and we cook it every day.
+answer: rice
 ---
 
 ## 🧑‍🌾👩

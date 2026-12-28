@@ -3,6 +3,9 @@ title: 16. Shiva Teaches the Vedas
 emoji: 📜🧘
 summary: Wise sages know the holy Vedas by heart but cannot understand them. So they go to Madurai to ask the greatest teacher.
 moral: When something is hard to understand, ask humbly, and you will learn.
+riddle: Lord Shiva came to the sages to explain the Vedas. What did he come as?
+hint: You have one at school.
+answer: teacher
 ---
 
 ## 📜🤔

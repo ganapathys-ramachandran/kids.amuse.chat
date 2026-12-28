@@ -3,6 +3,9 @@ title: 42. The Lord's Letter to the Chera King
 emoji: 📜🐘
 summary: Bhadran sings only for Lord Shiva and has become poor. So Shiva writes a letter for him to carry to a faraway king.
 moral: Take only what you need, and share the rest.
+riddle: What did the Chera king send to fetch the singer?
+hint: It is big and grey, with a long trunk.
+answer: elephant
 ---
 
 ## 🎶🛕

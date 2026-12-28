@@ -3,6 +3,9 @@ title: 25. The King Who Feared Blame
 emoji: ⚖️🌳
 summary: A sad accident under a tree, and a hunter wrongly blamed. The king prays to know the truth.
 moral: Always look for the truth before you blame someone.
+riddle: Where had the old arrow been stuck all that time?
+hint: It gives cool shade to travellers.
+answer: tree
 ---
 
 ## 🚶👨‍👩‍👦

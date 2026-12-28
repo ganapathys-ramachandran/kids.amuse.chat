@@ -3,6 +3,9 @@ title: 28. The Serpent Hill
 emoji: 🐍⛰️
 summary: A giant magic serpent slithers towards Madurai. Lord Shiva helps the king to stop it.
 moral: With faith and courage, we can face even the biggest danger.
+riddle: What did the giant serpent turn into?
+hint: You can climb it and look far away.
+answer: hill
 ---
 
 ## 🛕😊

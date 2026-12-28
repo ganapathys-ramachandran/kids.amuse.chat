@@ -3,6 +3,9 @@ title: 33. Teaching the Eight Powers
 emoji: 🧘🌳
 summary: Six young women ask Shiva to teach them eight magical powers, but they forget to listen.
 moral: Listen carefully, and respect those who are wise.
+riddle: How many Karthigai women came to learn?
+hint: It is one more than five.
+answer: six
 ---
 
 ## 🏔️🙏

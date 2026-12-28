@@ -3,6 +3,9 @@ title: 46. The Piglets Become Ministers
 emoji: 🐗👑
 summary: The twelve brothers now have pig faces but wise hearts. Lord Shiva tells the king to make them his ministers.
 moral: Never judge anyone by how they look. What matters is a good heart.
+riddle: What work did the king give the twelve wise brothers?
+hint: They help a king and give him advice.
+answer: ministers
 ---
 
 ## 🐗✨

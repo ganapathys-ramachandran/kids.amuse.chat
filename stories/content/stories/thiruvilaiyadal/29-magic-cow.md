@@ -3,6 +3,9 @@ title: 29. The Magic Cow and Nandi
 emoji: 🐄🐂
 summary: A magic cow is sent to trouble Madurai. The king cannot harm a cow, so Lord Shiva sends his own bull, Nandi.
 moral: There is a right way to solve every problem. Ask for help when you need it.
+riddle: Nandi charged at the magic cow. What did he use?
+hint: They are strong and curved, and he has two.
+answer: horns
 ---
 
 ## 👑🙏

@@ -3,6 +3,9 @@ title: 48. The Stork in the Golden Lotus Tank
 emoji: 🪷🦩
 summary: A hungry stork hears sacred stories and changes its ways. It goes to Madurai to pray to Lord Shiva.
 moral: Listening to good stories can change our hearts.
+riddle: The stork stopped catching something. What was it?
+hint: They have fins, and they live in water.
+answer: fish
 ---
 
 ## 🦩☀️

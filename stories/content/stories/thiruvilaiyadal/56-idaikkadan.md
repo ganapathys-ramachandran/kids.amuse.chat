@@ -3,6 +3,9 @@ title: 56. When Lord Shiva Left the Temple
 emoji: 🛕🚶
 summary: A proud king does not thank a poet for his poem. So Lord Shiva and Goddess Meenakshi quietly leave the temple.
 moral: Respect every person, even those we think know less than us.
+riddle: What was empty in the morning?
+hint: People go there to pray, and it has a bell.
+answer: temple
 ---
 
 ## 👑📚

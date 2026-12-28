@@ -3,6 +3,9 @@ title: 8. The River Vaigai
 emoji: 🌊💧
 summary: Kundodharan drinks every well in the city and is still thirsty. So Lord Shiva calls a river to Madurai.
 moral: Shiva's gifts are always enough, and they are for everyone.
+riddle: What is the name of the river that came to Madurai?
+hint: It still flows through the city today.
+answer: Vaigai
 ---
 
 ## 💧😩

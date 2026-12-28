@@ -3,6 +3,9 @@ title: 9. The Seven Seas Come to Madurai
 emoji: 🌊🌈
 summary: Meenakshi's mother wishes to bathe in the sea. So Lord Shiva brings all seven seas to Madurai!
 moral: Love finds a way to make others' wishes come true.
+riddle: Where did all the seven seas come together?
+hint: It is a big pool beside a temple.
+answer: tank
 ---
 
 ## 👵🧘

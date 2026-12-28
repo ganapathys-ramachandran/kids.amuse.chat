@@ -3,6 +3,9 @@ title: 20. The Wonder-Working Siddhar
 emoji: 🧙✨
 summary: A mysterious siddhar comes to Madurai and does amazing things. But when the king sends for him, he will not come!
 moral: True greatness does not run to the powerful; it waits for those who come with love.
+riddle: What did the siddhar turn into gold?
+hint: You dig in it, and plants grow in it.
+answer: earth
 ---
 
 ## 🧙🏙️

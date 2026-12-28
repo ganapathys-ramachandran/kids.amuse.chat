@@ -353,7 +353,7 @@ test("the Stories book: a page and an address for every riddle, an answer we can
   assert.equal(books[0].letters.find((r) => r.key === "en-tales/jackal-and-drum").riddleTitle, "The Jackal and the ____");
   assert.equal(books[1].letters.find((r) => r.key === "ta-tales/blue-jackal").riddleTitle, "____ நரி");
   for (const s of books) {
-    assert.ok(s.letters.length >= 92, s.key);
+    assert.ok(s.letters.length >= 154, s.key);
     assert.equal(new Set(s.letters.map((r) => r.key)).size, s.letters.length, "each story has its own address");
     for (const r of s.letters) {
       assert.ok(L.strokesOf(r.letter, STROKES, SIGNS), `${r.key}: ${r.letter} has a letter with no row in trace-strokes.md`);

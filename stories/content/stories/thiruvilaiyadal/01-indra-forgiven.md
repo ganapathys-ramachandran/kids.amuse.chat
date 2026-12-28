@@ -3,6 +3,9 @@ title: 1. Indra Is Forgiven
 emoji: 👑🪷
 summary: Indra, king of the gods, did a great wrong and could find no peace, until he came to a lingam in a quiet Kadamba forest.
 moral: When we do wrong, being truly sorry and praying with a pure heart helps us begin again.
+riddle: Which flowers filled the pond in the Kadamba forest?
+hint: They are pink or white, and they grow in water.
+answer: lotus
 ---
 
 ## 👑😔

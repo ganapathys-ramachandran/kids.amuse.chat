@@ -175,11 +175,8 @@ class StoriesSiteTests(unittest.TestCase):
             stem, _, code = p.stem.partition(".")
             rel = f"{p.parent.name}/{stem[3:]}/{code + '/' if code else ''}index.html"
             html = html_lib.unescape(self.pages[rel].html)
-            if p.parent.name in ("panchatantra", "tenali-raman", "ramayana", "mahabharata", "little-gods", "proverbs"):
-                self.assertIn("riddle", meta, rel)
-            self.assertEqual(html.count('<div class="riddle">'), 1 if "riddle" in meta else 0, rel)
-            if "riddle" not in meta:
-                continue
+            self.assertIn("riddle", meta, rel)
+            self.assertEqual(html.count('<div class="riddle">'), 1, rel)
             block = html[html.index('<div class="riddle">'):html.index("</article>", html.index('<div class="riddle">'))]
             for key in ("riddle", "hint", "answer"):
                 self.assertIn(meta[key], block, rel)
