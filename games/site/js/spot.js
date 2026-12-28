@@ -1,4 +1,4 @@
-// Spot the AI: read a picture description, guess "real photo" or "AI-made", then hear Vadai's clue.
+// Spot the AI: read a picture description, choose "real photo", "AI-made" or "check first", then hear Vadai's clue.
 // The rounds are data, written in games/content/data/spot-the-ai.md.
 (function (root) {
   "use strict";
@@ -13,6 +13,9 @@
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const real = el("button", { type: "button", className: "btn", textContent: "📷 Real photo" });
   const ai = el("button", { type: "button", className: "btn", textContent: "🤖 AI-made" });
+  const check = el("button", { type: "button", className: "btn", textContent: "🔍 Check first" });
+  const choices = [real, ai, check];
+  const IS = { ai: "It's AI-made.", real: "It's a real photo.", check: "This is one to check first." };
   const next = el("button", { type: "button", className: "btn ghost", textContent: "Next picture ▶", hidden: true });
   const again = el("button", { type: "button", className: "btn", textContent: "Play again 🔄", hidden: true });
   let rounds = [];
@@ -23,9 +26,8 @@
     const r = rounds[at];
     count.textContent = `Picture ${at + 1} of ${rounds.length} · ${score} right`;
     picture.textContent = r.picture;
-    line.textContent = "Real photo, or made by AI? 🕵️";
-    real.hidden = ai.hidden = false;
-    real.disabled = ai.disabled = false;
+    line.textContent = "Real, made by AI, or can't you tell yet? 🕵️";
+    choices.forEach((b) => (b.disabled = false));
     next.hidden = true;
   }
 
@@ -33,9 +35,10 @@
     const r = rounds[at];
     const right = G.spotRight(r, answer);
     if (right) score += 1;
-    real.disabled = ai.disabled = true;
+    choices.forEach((b) => (b.disabled = true));
+    const said = right ? "✅ Right!" : answer === "check" ? "🔍 Checking is never a mistake! But this time you can tell." : "❌ Not quite.";
     count.textContent = `Picture ${at + 1} of ${rounds.length} · ${score} right`;
-    say(line, `${right ? "✅ Right!" : "❌ Not quite."} It's ${r.answer === "ai" ? "AI-made" : "a real photo"}. ${r.clue}`);
+    say(line, `${said} ${IS[r.answer]} ${r.clue}`);
     if (at + 1 < rounds.length) next.hidden = false;
     else finish();
   }
@@ -57,13 +60,14 @@
 
   real.addEventListener("click", () => guess("real"));
   ai.addEventListener("click", () => guess("ai"));
+  check.addEventListener("click", () => guess("check"));
   next.addEventListener("click", () => {
     at += 1;
     show();
   });
   again.addEventListener("click", start);
-  stage.replaceChildren(count, picture, el("div", { className: "row-buttons" }, real, ai), line, el("div", { className: "row-buttons" }, next, again),
-    el("p", { className: "hint", textContent: "Tip: AI keeps getting better, so if a picture surprises you, ask a grown-up before you believe it or share it." }));
+  stage.replaceChildren(count, picture, el("div", { className: "row-buttons" }, ...choices), line, el("div", { className: "row-buttons" }, next, again),
+    el("p", { className: "hint", textContent: "Three good questions, with a grown-up: Who made it? Where was it first? Who else shows it?" }));
   start();
   root.SpotGame = { rounds: () => rounds, at: () => at, score: () => score }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

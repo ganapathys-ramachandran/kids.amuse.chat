@@ -84,12 +84,13 @@ test("memory stars", () => {
 
 /* ---------- Spot the AI ---------- */
 
-test("spot data: real or ai answers, short clear text, plenty of both kinds, no duplicates", () => {
+test("spot data: real, ai or check answers, short clear text, plenty of both kinds, no duplicates", () => {
   assert.ok(SPOT.length >= 12);
   const real = SPOT.filter((r) => r.answer === "real").length;
   const ai = SPOT.filter((r) => r.answer === "ai").length;
-  assert.equal(real + ai, SPOT.length, "every answer is real or ai");
-  assert.ok(real >= 4 && ai >= 4);
+  const check = SPOT.filter((r) => r.answer === "check").length;
+  assert.equal(real + ai + check, SPOT.length, "every answer is real, ai or check");
+  assert.ok(real >= 5 && ai >= 6 && check >= 6);
   assert.equal(new Set(SPOT.map((r) => r.picture)).size, SPOT.length);
   const asks = /\b(what('?s| is) your|how old are you|where do you live|tell me your|send (me )?a (photo|picture))\b/i;
   for (const r of SPOT) {
@@ -99,11 +100,11 @@ test("spot data: real or ai answers, short clear text, plenty of both kinds, no 
   }
 });
 
-test("spot rounds: 8 per game, half and half, all different, and answers are checked exactly", () => {
+test("spot rounds: 8 per game, some of each answer, all different, and answers are checked exactly", () => {
   for (let seed = 1; seed < 30; seed++) {
     const rounds = G.spotRounds(SPOT, 8, G.seeded(seed));
     assert.equal(rounds.length, 8);
-    assert.equal(rounds.filter((r) => r.answer === "ai").length, 4);
+    assert.deepEqual(["ai", "real", "check"].map((a) => rounds.filter((r) => r.answer === a).length), [3, 2, 3]);
     assert.equal(new Set(rounds.map((r) => r.picture)).size, 8);
   }
   const r = SPOT.find((x) => x.answer === "ai");

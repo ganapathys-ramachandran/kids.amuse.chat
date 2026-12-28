@@ -1175,7 +1175,7 @@
   "fake1Ai": {
    "who": "vada",
    "say": [
-    "Great detective work! ✅ Extra fingers and melting things are classic AI clues."
+    "Great detective work! ✅ Slips like extra fingers and melting things give an AI picture away."
    ],
    "replies": [
     {
@@ -1187,7 +1187,7 @@
   "fake1Real": {
    "who": "vada",
    "say": [
-    "Look again! Six fingers and melting candles are classic AI clues. That one was **AI-made**."
+    "Look again! Six fingers, and candles that melt into the table? No camera does that. This one was **AI-made**."
    ],
    "replies": [
     {
@@ -1199,7 +1199,7 @@
   "fake2": {
    "who": "vada",
    "say": [
-    "**Picture 2:** a slightly blurry photo of a cat asleep on a sofa, with a sock on the floor and a crumpled blanket."
+    "**Picture 2:** a blurry photo of your birthday cake. Your dad took it, just when you blew out the candles."
    ],
    "replies": [
     {
@@ -1215,7 +1215,7 @@
   "fake2Real": {
    "who": "vada",
    "say": [
-    "Right! ✅ Messy, everyday details like that are usually real."
+    "Right! ✅ Not because it's blurry: AI can make blur, too. You know it's real because you were **there**, and so was your dad."
    ],
    "replies": [
     {
@@ -1227,7 +1227,7 @@
   "fake2Ai": {
    "who": "vada",
    "say": [
-    "That one was **real**. Messy, everyday details are usually real. But being careful is still smart!"
+    "This one was **real**. AI can make blur, too, but you were **there**, and so was your dad. That's the best proof! Being careful is still smart."
    ],
    "replies": [
     {
@@ -1244,11 +1244,11 @@
      "list": [
       "✋ **Odd hands:** extra or missing fingers.",
       "🔤 **Wobbly writing:** nonsense letters on signs and shirts.",
-      "🫠 **Melting:** things blending into each other.",
-      "✨ **Too perfect:** too shiny, or shadows going the wrong way."
+      "🫠 **Melting:** things blending into each other."
      ]
     },
-    "But AI keeps getting better, so clues don't always work. If a picture seems surprising, ask a grown-up before you believe it or share it. 🕵️"
+    "But newer AI hardly makes these slips. So a picture with **no** mistakes can still be AI!",
+    "With a grown-up, ask three better questions: **Who made it? Where was it first? Who else shows it?** Can't tell? Then don't share it yet. 🕵️"
    ],
    "replies": [
     {

@@ -6,82 +6,112 @@
  {
   "picture": "A birthday party. One child has six fingers on one hand, and the candles melt into the table.",
   "answer": "ai",
-  "clue": "Extra fingers and things melting into each other are classic AI clues."
- },
- {
-  "picture": "A slightly blurry photo of a cat asleep on a sofa, with a sock on the floor and a crumpled blanket.",
-  "answer": "real",
-  "clue": "Messy, everyday details like a stray sock are usually real."
+  "clue": "Slips like these give it away. But newer AI makes tidy hands, so tidy hands don't prove a photo is real."
  },
  {
   "picture": "A shop sign that says \"BKAERY FERSH BRAED\", with letters that wobble and blend together.",
   "answer": "ai",
-  "clue": "AI often writes nonsense letters on signs and shirts."
- },
- {
-  "picture": "A grandma laughing at a family lunch, a little out of focus, with a dog's tail poking into the corner.",
-  "answer": "real",
-  "clue": "Imperfect focus and something sneaking into the edge are very normal for real photos."
- },
- {
-  "picture": "A perfectly shiny apple with no marks at all, and its shadow pointing the opposite way from the sun.",
-  "answer": "ai",
-  "clue": "Too perfect, and shadows going the wrong way, are AI clues."
- },
- {
-  "picture": "A school sports day photo where the runners are blurry because they were moving fast.",
-  "answer": "real",
-  "clue": "Motion blur happens when a real camera catches fast movement."
- },
- {
-  "picture": "A man shaking hands with someone, but their fingers twist together into one big knot.",
-  "answer": "ai",
-  "clue": "Hands that merge or twist strangely are a big AI clue."
- },
- {
-  "picture": "A rainy street at night with a bus, puddles, and the reflections of the street lights in the water.",
-  "answer": "real",
-  "clue": "Reflections that match the lights above them, exactly, point to a real photo."
+  "clue": "Muddled letters give this one away. But AI is learning to spell, so a neat sign proves nothing."
  },
  {
   "picture": "A pair of glasses where one arm goes behind the ear and the other one just disappears into the hair.",
   "answer": "ai",
-  "clue": "Things that fade away or don't connect properly are AI clues."
+  "clue": "Things that vanish for no reason are a clue. Look closely at the spots where one thing touches another."
  },
  {
-  "picture": "A messy desk with a half-eaten sandwich, crumbs, and a pencil with teeth marks on it.",
-  "answer": "real",
-  "clue": "Small, boring, specific details like teeth marks are hard for AI to get right."
- },
- {
-  "picture": "A crowd at a cricket match where the faces in the back row look smeared and melted.",
+  "picture": "A clock on the wall with thirteen numbers, and two of them are a seven.",
   "answer": "ai",
-  "clue": "Faces in the background often come out blurry or melted in AI pictures."
+  "clue": "No clockmaker would do that. AI sometimes loses count, so count along!"
  },
  {
-  "picture": "A kitten looking up at the camera, with a little bit of dust on the floor behind it.",
-  "answer": "real",
-  "clue": "Nothing too perfect, nothing melting: probably a real photo."
- },
- {
-  "picture": "A clock on the wall with thirteen numbers and three hands pointing in different directions.",
+  "picture": "A girl holds a red balloon beside a lake. In the water, her balloon is blue.",
   "answer": "ai",
-  "clue": "AI often gets counting wrong: extra numbers, extra hands, extra legs."
+  "clue": "Water can copy a balloon, but it can't change its colour. Nice detective eyes if you saw that!"
  },
  {
-  "picture": "A tired family on a train, one child asleep with their mouth open and a bag fallen on the floor.",
-  "answer": "real",
-  "clue": "Real life is often a bit awkward, and that's a good clue."
- },
- {
-  "picture": "A famous person holding a sign with a message they never said, with skin that looks like plastic.",
+  "picture": "A class photo. In the back row, two children are sharing one arm.",
   "answer": "ai",
-  "clue": "Super smooth \"plastic\" skin, plus a surprising message, means be careful: it may be AI."
+  "clue": "Look past the big faces in front. Mistakes like to hide in the back row."
  },
  {
-  "picture": "A picture of a rainbow over a field, with a fence, some cows, and a muddy path in the front.",
+  "picture": "A cat in a chef's hat tosses a pancake. In the corner, in tiny letters: \"Made with AI\".",
+  "answer": "ai",
+  "clue": "It says so itself! Always look for a label. But a label can be cut off, so no label proves nothing."
+ },
+ {
+  "picture": "Your cousin typed \"purple elephant on the Moon, eating a dosa\", and this picture popped out.",
+  "answer": "ai",
+  "clue": "Words in, picture out: that's how AI pictures are made. And it's fun, when you say that it's AI."
+ },
+ {
+  "picture": "Your own two shoes, and one has toothpaste on it. You took the photo yourself this morning.",
   "answer": "real",
-  "clue": "Natural scenes with lots of ordinary, matching details are usually real."
+  "clue": "You were there, and you pressed the button. That's the best proof there is."
+ },
+ {
+  "picture": "A photo in Grandma's old album, from 1975. She's on a bicycle with no hands.",
+  "answer": "real",
+  "clue": "Nobody had picture-making AI in 1975. And Grandma was there, so ask her. There's a story in it!"
+ },
+ {
+  "picture": "Your class photo. The photographer came to school, and you all shouted \"Cheese!\"",
+  "answer": "real",
+  "clue": "You remember that day, and so does your whole class. Lots of people who were there: that's strong proof."
+ },
+ {
+  "picture": "A very blurry photo of a cake. Dad took it at your party, just when you blew out the candles.",
+  "answer": "real",
+  "clue": "The blur isn't the proof, because AI can make blur too. The proof is everybody who was at the party."
+ },
+ {
+  "picture": "A rocket taking off. It's on the space agency's own website, on the TV news and in the newspaper.",
+  "answer": "real",
+  "clue": "Several places you can trust all show the same launch. That's how grown-up detectives check, too."
+ },
+ {
+  "picture": "An old steam train, in a museum. The card beside it says who took the photo, where and when.",
+  "answer": "real",
+  "clue": "Who, where and when: the three best words on any photo. A museum checks them for you."
+ },
+ {
+  "picture": "A shark swims down a flooded street! Somebody you don't know posted it.",
+  "answer": "check",
+  "clue": "Shark pictures like this have fooled lots of people. With a grown-up, find out where it was first."
+ },
+ {
+  "picture": "A famous footballer holds up a sign with a very surprising message on it.",
+  "answer": "check",
+  "clue": "It could be made up. Did the player really say it? Look on the player's own page with a grown-up."
+ },
+ {
+  "picture": "A puppy so small that it sits in a teacup. \"Share this quickly, or it will be sad!\"",
+  "answer": "check",
+  "clue": "When a picture hurries you or tugs at your heart, stop. That's exactly the moment to check."
+ },
+ {
+  "picture": "A beach at sunset. Every hand has five fingers, and every sign is spelt right. Nobody says who took it.",
+  "answer": "check",
+  "clue": "No mistakes doesn't mean it's real. AI can do that now. Who made it? We don't know yet."
+ },
+ {
+  "picture": "A messy desk with crumbs and a half-eaten sandwich, on a page you've never seen before.",
+  "answer": "check",
+  "clue": "Messy used to be a good sign. But AI can make crumbs, too. So ask who took it, not how messy it is."
+ },
+ {
+  "picture": "A pumpkin as big as a bus! The page only says \"WOW!!!\"",
+  "answer": "check",
+  "clue": "Giant pumpkins do exist, but as big as a bus? Big surprise, big check: does a newspaper show it, too?"
+ },
+ {
+  "picture": "A friend sends you a picture of your teacher doing something very silly.",
+  "answer": "check",
+  "clue": "It may be made up, and it could hurt somebody. Don't pass it on. Show it to a grown-up you trust."
+ },
+ {
+  "picture": "A strange blue lion. An app says: \"90% sure this is AI.\"",
+  "answer": "check",
+  "clue": "Those apps make mistakes, too. Ask better questions: who made it, and where was it first?"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

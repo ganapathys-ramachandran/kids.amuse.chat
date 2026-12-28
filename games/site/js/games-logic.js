@@ -80,15 +80,14 @@
 
   /* ---------- Spot the AI ---------- */
 
-  const SPOT_ANSWERS = Object.freeze(["real", "ai"]);
+  const SPOT_ANSWERS = Object.freeze(["real", "ai", "check"]);
 
   // `n` rounds from the picture list, half real and half AI-made when possible, in a random order.
   function spotRounds(rows, n, rand) {
     const good = (rows || []).filter((r) => r && SPOT_ANSWERS.includes(r.answer) && r.picture && r.clue);
-    const real = shuffle(good.filter((r) => r.answer === "real"), rand);
-    const ai = shuffle(good.filter((r) => r.answer === "ai"), rand);
-    const half = Math.floor(n / 2);
-    const take = real.slice(0, half).concat(ai.slice(0, n - half));
+    const some = (answer, count) => shuffle(good.filter((r) => r.answer === answer), rand).slice(0, count);
+    const third = Math.ceil(n / 3); // of 8: three to check, three AI-made, two real
+    const take = [...some("check", third), ...some("ai", third), ...some("real", n - 2 * third)];
     return shuffle(take.length < n ? good.slice(0, n) : take, rand);
   }
   const spotRight = (row, guess) => !!row && SPOT_ANSWERS.includes(guess) && row.answer === guess;

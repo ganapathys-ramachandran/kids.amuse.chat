@@ -8,7 +8,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 |---|---|---|
 | `site/maze/` | Botty's maze runs: endless mazes (levels 1-3 plain, 4-6 loops, 7+ 6x6 tunnels), ⭐ for fewest steps | `js/maze.js` + shared robot game |
 | `site/memory/` | Tiffin gang memory match: 6 pairs (Idly, Dosai, Poori, Vadai, Pongal, Botty) | `js/memory.js` |
-| `site/spot/` | Spot the AI: 8 rounds (4 real, 4 AI) from `content/data/spot-the-ai.md` | `js/spot.js` |
+| `site/spot/` | Spot the AI: 8 rounds (3 AI-made, 2 real, 3 🔍 check first) from `content/data/spot-the-ai.md` | `js/spot.js` |
 | `site/rhythm/` | Rhythm copycat: Botty plays a beat, kids copy it; +1 beat per round (3 to 8) | `js/rhythm.js`, `js/drums.js` |
 | `site/abc/` | ABC train (5-7): letters in order, or spell a word from `content/data/abc-words.md` | `js/abc.js`, `js/words-logic.js` |
 | `site/tamil/` | தமிழ் letter train (2026-12-07): உயிர் / மெய் / உயிர்மெய் rows / ௧ ௨ ௩ numbers in order, or spell a word (letters like யா are one carriage) from `content/data/tamil-words.md` | `js/tamil.js`, `js/tamil-logic.js`, `tests/tamil.test.js` |
@@ -29,6 +29,9 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   the score at the end; while playing they move below it, and it scrolls so board and buttons fit. Arcade games open on Beginner. Look at a new game at 375x667.
 - **Letter snake** waits for the first arrow after ▶ Start (it used to hit the wall while a child was still reading). **Word search** has three
   levels (`LEVELS` in `words-logic.js`): 6×6 with four words, 8×8 with six, and 8×8 with some words downhill; 💡 Hint glows on a first letter.
+- **Spot the AI** (2026-12-28): it used to teach "messy or blurry means real", which is no longer true (School Library Journal, News Literacy Project,
+  Malwarebytes). Now there's a third answer, 🔍 Check first, and three questions: who made it, where was it first, who else shows it. The rules for a
+  new round are in its table. AI Chapter 1's fake-spotting scenes say the same.
 - **Puzzle words are above the board** (2026-12-28; `.bot-line.above`: quilt, snail, sudoku, chess, word search), in a box with room for three lines so the board never jumps.
   Keep each message under about 110 letters. Quilt, snail and sudoku open on 4×4 Beginner; Today's puzzle follows the size chosen.
 - The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore

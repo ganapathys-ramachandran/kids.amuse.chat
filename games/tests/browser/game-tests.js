@@ -153,9 +153,10 @@
 
   if (GAME === "spot") {
     const S = window.SpotGame;
-    test("8 pictures, 4 real and 4 AI-made, read from the Markdown data", async () => {
+    const RIGHT = { real: "📷 Real photo", ai: "🤖 AI-made", check: "🔍 Check first" };
+    test("8 pictures, some real, some AI-made and some to check, read from the Markdown data", async () => {
       eq(S.rounds().length, 8);
-      eq(S.rounds().filter((r) => r.answer === "ai").length, 4);
+      eq(["ai", "real", "check"].map((a) => S.rounds().filter((r) => r.answer === a).length), [3, 2, 3]);
       eq($(".picture").textContent, S.rounds()[0].picture);
       assert(!shown(button("Next picture ▶")) && !shown(button("Play again 🔄")));
       noNull();
@@ -165,11 +166,11 @@
       const r = S.rounds()[0];
       button(r.answer === "ai" ? "📷 Real photo" : "🤖 AI-made").click();
       assert($(".bot-line").textContent.startsWith("❌ Not quite.") && $(".bot-line").textContent.includes(r.clue));
-      assert(button("📷 Real photo").disabled && button("🤖 AI-made").disabled, "one guess per picture");
+      assert(Object.values(RIGHT).every((b) => button(b).disabled), "one guess per picture");
       eq(S.score(), 0);
       button("Next picture ▶").click();
       const r2 = S.rounds()[1];
-      button(r2.answer === "ai" ? "🤖 AI-made" : "📷 Real photo").click();
+      button(RIGHT[r2.answer]).click();
       assert($(".bot-line").textContent.startsWith("✅ Right!"));
       eq(S.score(), 1);
     });
@@ -178,13 +179,19 @@
       for (let i = 2; i < 8; i++) {
         button("Next picture ▶").click();
         const r = S.rounds()[i];
-        button(r.answer === "ai" ? "🤖 AI-made" : "📷 Real photo").click();
+        button(RIGHT[r.answer]).click();
       }
       assert(/^Done: 7 of 8 right\./.test($(".tally").textContent), $(".tally").textContent);
       const first = S.rounds().map((r) => r.picture).join("|");
       button("Play again 🔄").click();
       eq(S.score(), 0);
       assert(S.rounds().map((r) => r.picture).join("|") !== first, "new rounds");
+      while (S.rounds()[S.at()].answer === "check") {
+        button(RIGHT.check).click();
+        button("Next picture ▶").click();
+      }
+      button(RIGHT.check).click();
+      assert(/Checking is never a mistake/.test($(".bot-line").textContent), "a careful child isn't told off");
     });
   }
 
