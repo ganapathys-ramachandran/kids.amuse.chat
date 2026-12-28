@@ -106,7 +106,7 @@
     return { name: label.replace(/^\S+ /, ""), viewBox: [300, 300], shapes: number(draw(tools, (n) => pick(rand, n))) };
   }
   // Every page, in order: { id, label, group }. A new mandala, monster, robot or butterfly each time comes first.
-  const PAGE_LIST = Object.freeze([{ id: "mandala", label: "🌸 Mandala", group: "new" }, ...Object.entries(SCENES).map(([id, s]) => ({ id, label: s.label, group: s.group }))]);
+  const PAGE_LIST = Object.freeze([{ id: "mandala", label: "🌸 Mandala", group: "new" }, ...Object.entries(SCENES).map(([id, s]) => ({ id, label: s.label, group: s.group, story: s.story }))]);
   const PAGES = Object.freeze(PAGE_LIST.map((p) => p.id));
 
   const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, mandala, page };

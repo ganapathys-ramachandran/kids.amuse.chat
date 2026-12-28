@@ -27,3 +27,23 @@ test("each Study word game links to the Magic pencil shelf that holds exactly it
   const all = data("trace-sets").flatMap((s) => s.langs.split(" ").map((l) => `${l}-${s.kind}/${s.set}`));
   assert.deepEqual(linked.sort(), all.sort(), "every shelf has a link from Study, and the other way round");
 });
+
+test("a story and its colouring picture point at each other, in every language of the story", () => {
+  const shelf = from("stories/content/stories");
+  const { PAGE_LIST } = require(from("art/site/js/art-logic.js"));
+  const named = {};
+  for (const book of fs.readdirSync(shelf, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    for (const file of fs.readdirSync(path.join(shelf, book.name))) {
+      const [, story, lang] = /^\d\d-([a-z0-9-]+)(?:\.([a-z]+))?\.md$/.exec(file) || [];
+      const [, picture] = /^colour: (.+)$/m.exec(fs.readFileSync(path.join(shelf, book.name, file), "utf8").split("\n---")[0]) || [];
+      if (!story || !picture) continue;
+      const at = `${book.name}/${story}`;
+      assert.equal(PAGE_LIST.find((p) => p.id === picture)?.story, at, `${file}: colour: ${picture}`);
+      (named[at] ||= []).push(lang || "en");
+      const page = fs.readFileSync(from(`stories/site/${at}/${lang ? `${lang}/` : ""}index.html`), "utf8");
+      assert.ok(page.includes(`href="${"../".repeat(lang ? 4 : 3)}art/colour/#${picture}${lang ? `-${lang}` : ""}"`), `${file}: the link`);
+    }
+  }
+  assert.deepEqual(Object.keys(named).sort(), PAGE_LIST.filter((p) => p.story).map((p) => p.story).sort(), "and the other way round");
+  for (const [at, langs] of Object.entries(named)) assert.deepEqual(langs.sort(), ["en", "ta"], `${at}: colour: in both languages`);
+});

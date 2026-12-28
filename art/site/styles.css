@@ -167,6 +167,8 @@ a.corner:hover { border-color: var(--accent); }
 @keyframes mv-twinkle { 50% { transform: scale(1.22); } }
 @keyframes mv-drift { 25% { transform: translateX(16px); } 75% { transform: translateX(-16px); } }
 @keyframes mv-bob { 50% { transform: translateY(-6px); } }
+.story-link { margin: 0.3rem 0; text-align: center; font-weight: 700; }
+.story-link a { display: inline-block; padding: 0.5rem; }
 .art-index .corner-icon { font-size: 2.2rem; }
 .more { margin-top: 1rem; }
 

@@ -67,6 +67,8 @@ Every story is one Markdown file in `stories/content/stories/<book>/`. Drop a fi
 - Optional `riddle:`, `hint:` and `answer:` (all three together) ask about the story itself. The answer is **one short word** from the story;
   the riddle and hint must not contain it. It appears after the lesson, and as a page in Magic pencil's 📚 Stories book to trace and write.
   If a test says a letter isn't in `games/content/data/trace-strokes.md`, pick another word or ask us to draw it.
+- Optional `colour: monkeyride` links the story to its colouring picture, named in `art/site/js/scenes.js`; add `story: "book/story"` to that picture
+  so it links back. Put the line in every language file of the story.
 - A **new language** works straight away: it gets its own bookshelf and a place in the 🌐 menu. Until someone
   adds a column for it to `stories/content/stories/languages.md`, its buttons use English words; add
   `language: हिन्दी` to the front matter so the menu shows its name. Optional `book.<code>.md` gives the

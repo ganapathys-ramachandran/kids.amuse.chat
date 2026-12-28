@@ -92,6 +92,11 @@
   const another = el("button", { type: "button", className: "btn ghost small", textContent: "✨ Another one", hidden: true });
   another.addEventListener("click", () => showPage(name));
 
+  // "📖 Read its story", for a picture that comes from one: fixed addresses from scenes.js, in the language the child came from.
+  const [, asked, lang] = /^#([a-z]+)(-ta)?$/.exec(root.location.hash) || [];
+  const storyLink = el("a", { textContent: "📖 Read its story →" });
+  const storyLine = el("p", { className: "story-link", hidden: true }, storyLink);
+
   // Looking at the gallery, or colouring. Going to look loses nothing: the picture waits until another is chosen.
   function choose(on) {
     stage.classList.toggle("choosing", on);
@@ -208,6 +213,9 @@
     page = ready || A.page(p, Math.random);
     caption.textContent = `${page.name}, coloured by: ______________________`;
     clear();
+    const { story } = A.PAGE_LIST.find((x) => x.id === p);
+    storyLine.hidden = !story;
+    if (story) storyLink.setAttribute("href", `../../stories/${story}/${lang ? "ta/" : ""}`);
     choose(false);
     line.textContent = isNew(p) ? `${page.name}: a brand-new one, just for you!` : "Tap the shapes to colour them!";
   }
@@ -260,8 +268,10 @@
     holder,
     el("div", { className: "row-buttons" }, again, undoBtn, fresh, save, print),
     caption,
-    line
+    line,
+    storyLine
   );
-  choose(true);
+  if (A.PAGES.includes(asked)) showPage(asked); // from a story: straight to its picture
+  else choose(true);
   root.ColourPage = { page: () => page, fills: () => fills.slice(), showPage }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

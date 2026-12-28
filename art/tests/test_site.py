@@ -127,6 +127,9 @@ class ArtSiteTests(unittest.TestCase):
             for b in banned:
                 if b == "fetch" and name == "js/shared/visits.js":
                     continue  # the one read of the public visit total (tested at the repo root and in Study)
+                if b == "location" and name == "js/colour.js":
+                    self.assertEqual(re.findall(r"\blocation\b[^;]*;", code), ["location.hash) || [];"], "only read, once: which picture a story asked for")
+                    continue
                 self.assertIsNone(re.search(rf"\b{b}\b", code), f"{b} used in {name}")
 
     def test_save_only_downloads_a_local_picture(self):

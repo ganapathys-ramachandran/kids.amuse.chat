@@ -5,6 +5,7 @@
 //   t.move("bob", null, …shapes): how they move when the picture is finished (MOVES in art-logic.js);
 //   t.move("sway", [x, y], …shapes): the same, turning together around a point.
 // any(n) is a whole number from 0 to n - 1, for pictures that are new every time. Data only: no page, no storage.
+// `story` (optional) is the story it comes from, as in its address; that story names it back with `colour:`.
 (function (root) {
   "use strict";
 
@@ -117,7 +118,7 @@
       { kind: "path", d: "M 250 300 Q 262 230 275 300 Z", move: "sway", at: [262, 300] }, // weed
       { kind: "ellipse", cx: 150, cy: 292, rx: 150, ry: 14 }, // sand
     ] },
-    elephant: { label: "🐘 Elephant", group: "animals", draw: (t) => [
+    elephant: { label: "🐘 Elephant", group: "animals", story: "panchatantra/mice-and-elephants", draw: (t) => [
       { kind: "rect", x: 0, y: 0, w: 300, h: 240, back: true }, // sky
       { kind: "rect", x: 0, y: 240, w: 300, h: 60 }, // ground
       { kind: "circle", cx: 255, cy: 45, r: 22, move: "twinkle" }, // sun
@@ -198,7 +199,7 @@
       t.path("M 224 192 Q 234 202 243 190 Q 236 208 224 192 Z"), // smile
       ...t.move("bob", null, t.circle(28, 262, 8), t.circle(60, 276, 8)),
     ] },
-    lion: { label: "🦁 Lion", group: "animals", draw: (t) => {
+    lion: { label: "🦁 Lion", group: "animals", story: "panchatantra/clever-rabbit", draw: (t) => {
       const mane = [];
       for (let i = 0; i < 12; i++) {
         const a = (i / 12) * Math.PI * 2;
@@ -414,7 +415,7 @@
     ] },
 
     // From the stories (Panchatantra, the Ramayana, the butter pot) and the Tamil lesson's clever crow.
-    monkeyride: { label: "🐵 Monkey's ride", group: "stories", draw: (t) => [
+    monkeyride: { label: "🐵 Monkey's ride", group: "stories", story: "panchatantra/monkey-and-crocodile", draw: (t) => [
       t.sky(), ...t.move("twinkle", null, t.circle(252, 48, 22)), ...t.move("drift", null, t.ellipse(62, 50, 34, 13)),
       ...t.move("wag", [70, 200], t.path("M 84 180 Q 36 178 10 138 Q 6 196 74 222 Z")), // the crocodile's tail
       t.path("M 78 186 L 88 168 L 100 182 Z"), t.path("M 154 180 L 166 164 L 178 182 Z"), // its back
@@ -423,7 +424,7 @@
       t.path("M 236 206 L 242 215 L 248 206 Z"), t.path("M 258 206 L 264 215 L 270 206 Z"), t.circle(208, 178, 12), t.circle(211, 178, 5),
       ...t.move("wag", [104, 168], t.path("M 104 172 Q 62 170 62 130 Q 62 112 76 112 Q 86 114 80 124 Q 72 122 74 134 Q 78 158 106 160 Z")), // the monkey's tail
       ...t.move("bob", null,
-        t.path("M 142 134 Q 164 126 168 98 L 178 102 Q 174 142 146 150 Z"), t.ellipse(176, 88, 15, 12), t.path("M 180 77 Q 188 66 198 70 Q 192 80 180 77 Z"), // a mango for a friend
+        t.path("M 142 134 Q 164 126 168 98 L 178 102 Q 174 142 146 150 Z"), t.ellipse(176, 88, 15, 12), t.path("M 180 77 Q 188 66 198 70 Q 192 80 180 77 Z"), // a fruit for a friend
         t.ellipse(125, 150, 25, 32), t.ellipse(125, 154, 14, 21), t.ellipse(107, 180, 16, 9), t.ellipse(143, 180, 16, 9),
         t.circle(97, 94, 11), t.circle(153, 94, 11), t.circle(125, 94, 27), t.path("M 125 86 Q 108 72 104 92 Q 102 114 125 116 Q 148 114 146 92 Q 142 72 125 86 Z"),
         t.circle(116, 94, 4), t.circle(134, 94, 4), t.path("M 115 103 Q 125 113 135 103 Q 125 109 115 103 Z")),
@@ -441,7 +442,7 @@
       ...t.move("bob", null, t.path("M 162 90 L 124 104 L 162 110 Z"), t.circle(178, 100, 25), t.circle(172, 95, 7), t.circle(171, 95, 3), t.circle(120, 111, 9)), // head, and a pebble
       t.ellipse(208, 248, 46, 12), t.circle(150, 268, 9), t.circle(170, 276, 7), t.circle(130, 279, 7), t.circle(262, 272, 9),
     ] },
-    tortoise: { label: "🐢 Flying tortoise", group: "stories", draw: (t) => {
+    tortoise: { label: "🐢 Flying tortoise", group: "stories", story: "panchatantra/talkative-tortoise", draw: (t) => {
       const out = [t.sky(), t.path("M 0 300 L 0 268 Q 70 232 150 266 Q 230 236 300 262 L 300 300 Z"), t.rect(34, 252, 26, 22), t.path("M 28 252 L 47 236 L 66 252 Z")];
       out.push(...t.move("drift", null, t.ellipse(52, 176, 34, 12), t.ellipse(252, 196, 34, 12)));
       for (const dir of [-1, 1]) { // two geese, one at each end of the stick
@@ -458,7 +459,7 @@
       out.push(t.rect(84, 90, 132, 8));
       return out;
     } },
-    squirrel: { label: "🐿️ Bridge squirrel", group: "stories", draw: (t) => [
+    squirrel: { label: "🐿️ Bridge squirrel", group: "stories", story: "ramayana/bridge", draw: (t) => [
       t.sky(), ...t.move("twinkle", null, t.circle(48, 48, 24)), t.path("M 0 170 Q 25 158 50 170 Q 75 182 100 170 Q 125 158 150 170 Q 175 182 200 170 Q 225 158 250 170 Q 275 182 300 170 L 300 300 L 0 300 Z"), // the sea
       ...t.move("sway", [172, 236], t.path("M 164 244 Q 262 252 262 160 Q 260 92 206 96 Q 178 100 186 122 Q 216 116 212 158 Q 206 200 160 204 Z"), t.path("M 184 230 Q 240 226 240 162 Q 238 126 214 114 Q 230 150 222 178 Q 212 212 184 230 Z")), // tail
       t.ellipse(146, 200, 36, 48), t.ellipse(130, 208, 18, 32), // body and tummy
@@ -468,7 +469,7 @@
       t.ellipse(126, 246, 28, 10),
       t.path("M 0 256 Q 30 244 62 254 L 66 286 L 0 288 Z"), t.path("M 68 256 Q 104 246 138 254 L 140 288 L 70 286 Z"), t.path("M 144 254 Q 184 246 218 256 L 216 286 L 146 288 Z"), t.path("M 224 256 Q 262 244 300 254 L 300 288 L 222 286 Z"), // the bridge
     ] },
-    butterpot: { label: "🧈 Butter pot", group: "stories", draw: (t) => [
+    butterpot: { label: "🧈 Butter pot", group: "stories", story: "little-gods/butter-thief", draw: (t) => [
       t.sky(), t.rect(0, 0, 300, 20), t.ground(262), // beam and floor
       ...t.move("sway", [150, 20],
         t.path("M 146 20 L 152 20 L 98 134 L 90 130 Z"), t.path("M 148 20 L 154 20 L 210 130 L 202 134 Z"), t.circle(150, 26, 9), // ropes

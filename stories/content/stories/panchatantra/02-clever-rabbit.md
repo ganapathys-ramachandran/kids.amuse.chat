@@ -7,6 +7,7 @@ ask: What are you good at that has nothing to do with being big?
 riddle: The lion saw another angry lion looking up at him. Where was he looking?
 hint: It is deep and dark, with water at the bottom.
 answer: well
+colour: lion
 ---
 
 ## 🌲🦁

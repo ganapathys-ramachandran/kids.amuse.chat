@@ -112,7 +112,7 @@
       await waitFor(() => /Saved to this device/.test($(".art-line").textContent), "the save to finish");
       const made = window.__spy.calls.filter((x) => x.what === "createObjectURL").map((x) => x.detail);
       eq(made, ["image/png"]);
-      eq($$("a").length, 0, "the download link is removed again");
+      eq($$("a[download]").length, 0, "the download link is removed again");
     });
   }
 
@@ -203,6 +203,14 @@
       button("Blue").click();
       noNull();
     });
+    test("a picture from a story links to it; the others don't", async () => {
+      const link = $(".story-link");
+      button("🐵 Monkey's ride").click();
+      assert(!link.hidden);
+      eq(link.querySelector("a").getAttribute("href"), "../../stories/panchatantra/monkey-and-crocodile/");
+      button("🚀 Rocket").click();
+      assert(link.hidden, "no story about a rocket yet");
+    });
     test("🧹 Start again keeps the same monster; Another one makes another", async () => {
       const look = () => JSON.stringify(P.page().shapes);
       button("👾 Silly monster").click();
@@ -256,7 +264,7 @@
       assert(/Saved to this device/.test($(".art-line").textContent), $(".art-line").textContent);
       const made = window.__spy.calls.filter((x) => x.what === "createObjectURL").map((x) => x.detail);
       eq(made, ["image/svg+xml"]);
-      eq($$("a").length, 0, "the download link is removed again");
+      eq($$("a[download]").length, 0, "the download link is removed again");
     });
   }
 

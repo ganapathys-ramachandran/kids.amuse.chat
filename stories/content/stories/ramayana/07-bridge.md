@@ -7,6 +7,7 @@ ask: What small job do you do that helps the whole family?
 riddle: Who was the smallest helper on the bridge?
 hint: It has a bushy tail, and stripes on its back.
 answer: squirrel
+colour: squirrel
 ---
 
 ## 🌊🐒🐒

@@ -8,6 +8,7 @@ riddle: What did little Krishna love to eat most of all?
 hint: It is soft and white, and it comes from milk.
 answer: butter
 bedtime: yes
+colour: butterpot
 ---
 
 ## 🏡🧈

@@ -7,6 +7,7 @@ ask: When did you last stay calm, even though something was scary?
 riddle: What kind of sweet purple fruit grew on the monkey's tree?
 hint: They turn your tongue purple.
 answer: jamun
+colour: monkeyride
 ---
 
 ## 🌳🐒🌊

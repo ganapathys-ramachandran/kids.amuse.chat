@@ -27,6 +27,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   (no JavaScript), and a link to that story's page in Magic pencil's 📚 Stories book (`games/trace/#ta-tales/blue-jackal`), to trace it and write it alone.
   `riddles_js` in `engine/build.py` collects them all. Plain facts of the plot only.
 
+- **🖍️ Colour this story** (2026-12-28): optional `colour: monkeyride` in every language file of a story links to that picture (`art/colour/#monkeyride-ta` keeps Tamil);
+  its entry in `art/site/js/scenes.js` names the story back with `story:`, for "📖 Read its story". `tests/links.test.js` checks both ways. Six so far.
+
 - **🌙 A story for tonight** (loop, 2026-12-28): the home page's "Bedtime" opened the whole bookshelf, so a tired parent still had to choose. Stories with
   `bedtime: yes` (14: 11 proverbs, 2 Little Stories, 1 Tenali Raman) take turns on a second card under the proverb, `#tonight`; `of-the-day.js` picks both by
   date and never shows one story in both. Read each in full before adding it: calm, warm ending, no danger (tested words). Left out on purpose: the

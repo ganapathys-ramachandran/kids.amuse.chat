@@ -7,6 +7,7 @@ ask: Who did you help this week? Who helped you?
 riddle: The tiny mice set some very big friends free. Who were they?
 hint: They have long trunks and flappy ears.
 answer: elephants
+colour: elephant
 ---
 
 ## 🏚️🐭

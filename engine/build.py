@@ -43,7 +43,7 @@ TEMPLATE = ROOT / "engine" / "templates" / "lesson.html"
 STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
-UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "riddle", "hint", "answer", "write", "retold", "pages", "stories", "readStory", "aiPicture",
+UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
            "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
@@ -691,6 +691,8 @@ def stories_for(part: Path) -> dict[Path, str]:
             fail(rel(md), "ask is one plain question, up to 160 characters, ending with ?")
         if meta.get("bedtime", "yes") != "yes":
             fail(rel(md), "bedtime: is yes (a gentle story for 🌙 A story for tonight) or left out")
+        if not re.fullmatch(r"[a-z]*", meta.get("colour", "")):
+            fail(rel(md), "colour: is the name of a picture in art/site/js/scenes.js")
         riddle = riddle_of(meta, rel(md))
         pages = []
         for art, text in sections(body, "## "):
@@ -809,6 +811,8 @@ def stories_for(part: Path) -> dict[Path, str]:
                           "ask": (f'        <p class="ask"><strong>{esc(word("talk", code))}</strong> {esc(v["meta"]["ask"])}</p>\n'
                                   if v["meta"].get("ask") else ""),
                           "riddle": riddle_html(v["riddle"], code, f"{root}../games/trace/#{code}-tales/{story['id']}"),
+                          "colour": (f'        <p class="colour-it"><a class="btn small" href="{root}../art/colour/#{v["meta"]["colour"]}{"" if en else "-" + code}">'
+                                     f'{esc(word("colour", code)).replace(" →", "&nbsp;→")}</a></p>\n' if v["meta"].get("colour") else ""),
                           "next": next_html, "count": count, "langs": lang_menu,
                           "ui": esc(json.dumps({key: word(key, code) for key in ("back", "next")}, ensure_ascii=False)),
                           "lessonWord": esc(word("lesson", code)), "allStories": esc(word("allStories", code)),
