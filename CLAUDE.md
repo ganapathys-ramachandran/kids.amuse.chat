@@ -58,7 +58,7 @@ together); private, free, no ads.
 - **Big screens** (loop round 5, 2026-12-28): from 992 px wide (a car, a tablet on its side) letters are 19% bigger, by one block repeated in every part's
   `styles.css` (tested; not Music). Colouring, the Draw pad and Magic pencil put the picture beside its buttons. Look at 1180x820 and 1366x650 after a layout change.
   Small screens: `tests/test_narrow.py` opens every page 320 px wide; none may slide sideways (Tamil words are long). It uses wide
-  letters, as on Linux and some phones; and no word may stick out of its card, because GitHub's letters are wider still (that stopped a ship, 2026-12-28). The header's narrow block is the same in every part (tested).
+  letters, as on Linux and some phones; and no word may stick out of its card, because GitHub's letters and emoji are wider still (that stopped a ship, 2026-12-28; the test now stretches a Mac's emoji to match). The header's narrow block is the same in every part (tested).
 - **Test browsers** (2026-12-28): Chrome sometimes hangs while starting on a busy computer. `engine/headless.py` starts it for every suite: 100 seconds, then one
   more try if it never answered. A page that answers with failing tests is never tried again.
 - **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
@@ -68,7 +68,7 @@ together); private, free, no ads.
   Only the line of words is `aria-live`, never the section round a game or picture (all tested). A board of squares is one stop
   for Tab, with arrow keys inside (`boardKeys` in `games-ui.js`: use it for any new board). Drawing and tracing need a finger or mouse.
 - **Weight** (measured 2026-12-28, compressed): a story page is at most 130 KB, nearly all its picture; Magic pencil 97 KB, a lesson 66 KB, the bookshelf 32 KB
-  (its 161 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
+  (its 162 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - **On paper** (2026-12-28): dark colours are `@media screen and (prefers-color-scheme: dark)`, so paper is always black on white (tested). A story prints whole,
   with its picture, the lesson and the question, without buttons or answers (two sheets); a colouring page, Join the dots and a tracing sheet take one sheet each.

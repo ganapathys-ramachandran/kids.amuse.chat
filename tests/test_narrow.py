@@ -21,6 +21,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 import headless  # noqa: E402
 
 WIDTH = 305  # a 320 px phone, less a scrollbar
+# Emoji are about a quarter wider on Linux than on a Mac (that stopped a ship on 2026-12-28), so a Mac measures with stretched ones.
+WIDE = """
+@font-face { font-family: "Wide Emoji"; src: local("Apple Color Emoji"); size-adjust: 125%; unicode-range: U+2190-2BFF, U+FE0F, U+1F000-1FAFF; }
+html, body, button { font-family: "Wide Emoji", Verdana, "DejaVu Sans", "Amuse Letters", sans-serif; }
+"""
 CANDIDATES = [os.environ.get("CHROME", ""), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
               "/Applications/Chromium.app/Contents/MacOS/Chromium", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 SCRIPT = """
@@ -136,7 +141,7 @@ class NarrowPhoneTests(unittest.TestCase):
             for page in (site / "index.html", site / "404.html"):  # these two name their stylesheet from the root; there is none on file://
                 page.write_text(page.read_text(encoding="utf-8").replace('"/', '"'), encoding="utf-8")
             for css in site.rglob("styles.css"):
-                css.write_text(css.read_text(encoding="utf-8") + "\nhtml, body, button { font-family: Verdana, 'DejaVu Sans', 'Amuse Letters', sans-serif; }\n", encoding="utf-8")
+                css.write_text(css.read_text(encoding="utf-8") + WIDE, encoding="utf-8")
             pages = sorted(str(p.relative_to(site)) for p in site.rglob("*.html"))
             script = SCRIPT.replace("PAGES", json.dumps(pages)).replace("WIDTH", str(WIDTH))
             harness = site / "_narrow.html"

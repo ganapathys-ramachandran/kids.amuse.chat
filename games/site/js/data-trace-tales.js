@@ -117,6 +117,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "shabari",
+  "title": "Shabari's Berries",
+  "picture": "🍒🙏",
+  "riddle": "What did Shabari sweep every morning?",
+  "hint": "You walk on it to reach somebody's door.",
+  "answer": "path"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "shabari",
+  "title": "சபரியின் இலந்தைப் பழங்கள்",
+  "picture": "🍒🙏",
+  "riddle": "சபரி தினமும் காலையில் எதைப் பெருக்கினார்?",
+  "hint": "அதன்மேல் நடந்துதான் வாசலுக்கு வர வேண்டும்.",
+  "answer": "பாதை"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "hanuman",
   "title": "Hanuman's Great Leap",
   "picture": "🐒🌊",
