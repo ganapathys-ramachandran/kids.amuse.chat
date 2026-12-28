@@ -524,8 +524,8 @@ test("conversation data is plain JSON: no functions or hidden behaviour", () => 
   assert.deepEqual(JSON.parse(JSON.stringify(CHARACTERS)), CHARACTERS);
 });
 
-test("the grown-ups note credits the author and says how the lessons may be reused", () => {
-  const all = textsOf(FLOW.grownups).join(" ");
+test("the About note credits the author and says how the lessons may be reused", () => {
+  const all = textsOf(FLOW.about).join(" ");
   assert.match(all, /Made by Ganapathy Subramanian Ramachandran\./);
   assert.match(all, /\*\*CC BY 4\.0\*\*/);
   assert.match(all, /credit/);

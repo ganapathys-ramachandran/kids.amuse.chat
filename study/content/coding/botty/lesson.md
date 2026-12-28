@@ -144,19 +144,23 @@ Here's my tiffin gang! 🍽️ We all live in a busy kitchen called **Tiffin Tow
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 This is **Coding**, part of **Amuse**, a small hobby project for kids.
+Hello, grown-up! 👋 This is **Coding**: instructions, loops and bugs first, then variables, functions and algorithms, all as a story with puzzles.
 
-It teaches the ideas behind coding, from instructions and loops to variables, functions and algorithms, as a story with tap-only puzzles. There's nothing to type, and your child's answers never leave the device.
+It changes a little each play. Stuck on a puzzle? Pretend to be the robot, and do *exactly* what your child says.
 
-The story is mixed and matched from pieces we wrote, so it changes a little each play. It's scripted, not a real AI, so it can't say anything unexpected.
+It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and solved, and secrets found). No names, answers or locations.
 
-No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished, its puzzle solved and its secret found. No names, answers or locations.
+→ [Start the story ▶](#code1)
+→ [Show me the menu](#menu)
+→ [About Amuse](#about)
 
-Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.
+## about @pongal
 
-If it helped, you can buy us a coffee (or a dosa). It keeps the story going.
+**Amuse** is a small hobby project. Made by Ganapathy Subramanian Ramachandran. If it helped, you can buy us a coffee (or a dosa). It keeps the stories coming.
 
 {{kofi}}
+
+The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT. Found a mistake? Fixes are very welcome on GitHub.
 
 → [Start the story ▶](#code1)
 → [Show me the menu](#menu)

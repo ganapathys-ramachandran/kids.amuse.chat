@@ -158,17 +158,23 @@ Chapters 7 to 12: a data mystery, a chatty cousin, robot helpers, a big trip, a 
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 I'm Pongal. **Amuse** is a small hobby project to help kids understand AI.
+Hello, grown-up! 👋 I'm Pongal. These 12 chapters show how AI works, what it gets wrong, and how to use it safely.
 
-The chat is **scripted**, not a real AI, so it can't say anything unexpected. It's mixed and matched from pieces we wrote, so it changes a little each play. Nothing to type, and answers never leave the device.
+It changes a little each play, mixed from pieces we wrote. After a chapter, ask your child what an AI could get wrong, and why.
 
-No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened and finished, and secrets found (like "Chapter 3"). No names, answers or locations.
+Idly is scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and solved, and secrets found). No names, answers or locations.
 
-Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.
+→ [Start the lessons](#what)
+→ [Show me the menu](#menu)
+→ [About Amuse](#about)
 
-If it helped, you can buy us a coffee (or an idly). It keeps the lessons coming.
+## about @pongal
+
+**Amuse** is a small hobby project. Made by Ganapathy Subramanian Ramachandran. If it helped, you can buy us a coffee (or a dosa). It keeps the stories coming.
 
 {{kofi}}
+
+The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT. Found a mistake? Fixes are very welcome on GitHub.
 
 → [Start the lessons](#what)
 → [Show me the menu](#menu)

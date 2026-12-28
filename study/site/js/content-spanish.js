@@ -868,17 +868,33 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 This is **Spanish**, part of **Amuse**, a small hobby project for kids.",
-    "There are three levels. **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is longer sentences, a story and a poem by José Martí. They go by what a child can read, not by age.",
-    "There's a simple sound guide but no audio, so please say it all aloud together.",
-    "If you speak it better than we do, corrections are very welcome on GitHub.",
-    "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
-    "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
-    "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
-    "If it helped, you can buy us a coffee (or a dosa). It keeps the story going.",
+    "Hello, grown-up! 👋 **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is a story and a poem by José Martí. Go by what your child can read, not by age.",
+    "There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
+    "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
+   ],
+   "replies": [
+    {
+     "label": "Start the story ▶",
+     "to": "spanish1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    },
+    {
+     "label": "About Amuse",
+     "to": "about"
+    }
+   ]
+  },
+  "about": {
+   "who": "pongal",
+   "say": [
+    "**Amuse** is a small hobby project. Made by Ganapathy Subramanian Ramachandran. If it helped, you can buy us a coffee (or a dosa). It keeps the stories coming.",
     {
      "kofi": true
-    }
+    },
+    "The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT. Found a mistake? Fixes are very welcome on GitHub."
    ],
    "replies": [
     {

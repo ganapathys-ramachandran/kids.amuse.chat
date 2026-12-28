@@ -870,19 +870,34 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 This is **Mandarin**, part of **Amuse**, a small hobby project for kids.",
-    "There are three levels. **Elementary** is characters, words and a few sentences. **Middle** is verbs, questions and time. **High** is longer sentences, a very old story and a poem by Li Bai. They go by what a child can read, not by age.",
-    "We teach **simplified** characters, as in mainland China and Singapore. The sounds are **pinyin**, the same system schools there use, with a mark for each tone.",
-    "There's no audio, so please say it all aloud together. Tones are hard to learn from paper: a song or a friend who speaks it will help.",
-    "Every chapter has a 🏠 **Do it together** idea: a small game for you and your child, away from the screen.",
-    "If you speak it better than we do, corrections are very welcome on GitHub.",
-    "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
-    "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
-    "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
-    "If it helped, you can buy us a coffee (or a dosa). It keeps the story going.",
+    "Hello, grown-up! 👋 **Elementary** is characters, words and a few sentences. **Middle** is verbs, questions and time. **High** is a story and a poem by Li Bai. Go by what your child can read, not by age.",
+    "We teach **simplified** characters, with **pinyin** for the sounds and a mark for each tone, as schools in mainland China do. A song or a friend who speaks it helps with the tones.",
+    "There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
+    "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
+   ],
+   "replies": [
+    {
+     "label": "Start the story ▶",
+     "to": "mandarin1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    },
+    {
+     "label": "About Amuse",
+     "to": "about"
+    }
+   ]
+  },
+  "about": {
+   "who": "pongal",
+   "say": [
+    "**Amuse** is a small hobby project. Made by Ganapathy Subramanian Ramachandran. If it helped, you can buy us a coffee (or a dosa). It keeps the stories coming.",
     {
      "kofi": true
-    }
+    },
+    "The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT. Found a mistake? Fixes are very welcome on GitHub."
    ],
    "replies": [
     {

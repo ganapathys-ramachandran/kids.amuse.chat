@@ -284,8 +284,8 @@ test("conversation is plain JSON, and counted level hubs exist", () => {
   for (let n = 1; n <= LAST_LEVEL; n++) assert.ok(C.CHAPTERS[n - 1].solved.length === 1, `chapter ${n} has one puzzle`);
 });
 
-test("the grown-ups note credits the author and says how the lessons may be reused", () => {
-  const all = textsOf(FLOW.grownups).join(" ");
+test("the About note credits the author and says how the lessons may be reused", () => {
+  const all = textsOf(FLOW.about).join(" ");
   assert.match(all, /Made by Ganapathy Subramanian Ramachandran\./);
   assert.match(all, /\*\*CC BY 4\.0\*\*/);
   assert.match(all, /credit/);

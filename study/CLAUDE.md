@@ -112,6 +112,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Long answers** (2026-12-28): on a small phone about 170 scenes, and the grown-ups' note on every phone, scrolled past their own first line. `chat.js` now
   never scrolls past the start of the newest answer (or the top of its game) and shows "More ↓" while something is hidden under the replies.
 
+- **Grown-ups' note** (2026-12-28): at most 4 bubbles: what it teaches, how to help, the privacy promises (tested word for word). Author, licence and
+  coffee are one tap further, in `about`. It was 6 to 10 bubbles, and mostly the same in every lesson.
+
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.
 - IDLY = **Intelligence, Data, Learning & You**. The menu is those four letters, 3 lessons each:

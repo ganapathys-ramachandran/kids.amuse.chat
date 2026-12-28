@@ -855,18 +855,33 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.",
-    "**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space.",
-    "**Intermediate** adds changes that can and can't go back, electric circuits and food chains. **High** adds how light bends, atoms and molecules, and fair tests.",
-    "From chapter 10 on, look for 🏠 **Do it together**: a small thing to try with your child, away from the screen.",
-    "The ideas for home use simple things. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
-    "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
-    "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
-    "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
-    "If it helped, you can buy us a coffee (or a dosa). It keeps the story going.",
+    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms and fair tests.",
+    "Most chapters have something to try at home. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
+    "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
+   ],
+   "replies": [
+    {
+     "label": "Start the story ▶",
+     "to": "science1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    },
+    {
+     "label": "About Amuse",
+     "to": "about"
+    }
+   ]
+  },
+  "about": {
+   "who": "pongal",
+   "say": [
+    "**Amuse** is a small hobby project. Made by Ganapathy Subramanian Ramachandran. If it helped, you can buy us a coffee (or a dosa). It keeps the stories coming.",
     {
      "kofi": true
-    }
+    },
+    "The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT. Found a mistake? Fixes are very welcome on GitHub."
    ],
    "replies": [
     {

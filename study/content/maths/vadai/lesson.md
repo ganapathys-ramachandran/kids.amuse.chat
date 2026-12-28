@@ -162,23 +162,23 @@ Food friends came from all over the world for the Tiffin Town fair! 🎪
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 This is **Maths**, part of **Amuse**, a small hobby project for kids.
+Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles and chance.
 
-**Beginner** covers times tables, fractions, patterns, place value, division, money, time, shapes and bar charts. **Intermediate** adds percentages, area and negative numbers. **High** adds first algebra, angles and probability.
+The numbers change every time. From chapter 10 on, look for 🏠 **Do it together**: something small to try, away from the screen.
 
-The numbers in the games change every time. From chapter 10 on, look for 🏠 **Do it together**: a small thing to try with your child, away from the screen.
+It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations.
 
-All our food friends are **vegetarian**, wherever they come from. Which one could you cook together?
+→ [Start the story ▶](#maths1)
+→ [Show me the menu](#menu)
+→ [About Amuse](#about)
 
-It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
+## about @pongal
 
-No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.
-
-Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.
-
-If it helped, you can buy us a coffee (or a dosa). It keeps the story going.
+**Amuse** is a small hobby project. Made by Ganapathy Subramanian Ramachandran. If it helped, you can buy us a coffee (or a dosa). It keeps the stories coming.
 
 {{kofi}}
+
+The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT. Found a mistake? Fixes are very welcome on GitHub.
 
 → [Start the story ▶](#maths1)
 → [Show me the menu](#menu)

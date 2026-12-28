@@ -100,7 +100,17 @@ for (const L of lessons) {
       }
     }
     assert.deepEqual([...used].sort(), [...WIDGETS].sort(), "every declared widget used, nothing undeclared");
-    assert.equal(kofi, 1, "Ko-fi link appears once (in the grown-ups note)");
+    assert.equal(kofi, 1, "Ko-fi link appears once (in the About note)");
+  });
+
+  test(`${name} the grown-ups note is short, and keeps its privacy promises`, () => {
+    const says = FLOW.grownups.say.flatMap(itemTexts);
+    const all = says.join(" ");
+    assert.ok(says.length <= 4 && all.length <= 800, `${says.length} bubbles, ${all.length} letters: a parent has one minute`);
+    for (const promise of ["not a real AI", "nothing to type", "no accounts, ads or cookies", "We only keep **counts**", "opened, finished", "No names, answers or locations"]) {
+      assert.ok(all.includes(promise), `says "${promise}"`);
+    }
+    assert.ok(FLOW.grownups.replies.some((r) => r.to === "about"), "and About is one tap away");
   });
 
   test(`${name} questions have exactly one right answer, and both answers carry on the same way`, () => {

@@ -479,7 +479,7 @@
   /* ---------- Links and accessibility ---------- */
 
   test("the Ko-fi link in the chat is the right, safe link", async () => {
-    await goTo("grownups");
+    await goTo("about");
     const a = $("#log a.kofi");
     eq([a.href, a.target, a.rel], [KOFI_URL, "_blank", "noopener noreferrer"]);
     eq($$("#log a").length, 1, "no other links in the chat");
