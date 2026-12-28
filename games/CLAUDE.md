@@ -96,3 +96,5 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   `.cell.trail` Botty's path: the first once pushed the second's squares out of line.
 - **While a fast game runs, nobody can scroll** (2026-12-28): so the rule, the hearts, the clock, the board, its buttons and the words must all be on a small phone (375x553) after ▶ Start.
   `playBox` scrolls there (set the words before `hide()`); `tests/test_narrow.py` starts Snack Slice (with its longest rule), Letter snake and Tiffin Tumble to check.
+- **The end of a game** (2026-12-28): after a win the button for the next one was below the screen on a phone, in seven games. `GamesUI.inSight(button)` brings it up
+  (or the words, in Snakes & Ladders); call it after `say(...)`. `tests/test_narrow.py` wins each game at 375x553: the words and the button must both show. Add new games to its `wins`.

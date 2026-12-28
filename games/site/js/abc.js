@@ -74,6 +74,7 @@
       say(line, mode === "order" ? "Choo choo! 🚂💨 All in order!" : `Choo choo! 🚂💨 You spelled ${target.join("")}!`);
       train.classList.add("leaving");
       next.hidden = false;
+      root.GamesUI.inSight(next);
     } else {
       line.textContent = "Yes! What comes next? 🚃";
     }

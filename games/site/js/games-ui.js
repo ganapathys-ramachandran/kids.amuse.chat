@@ -80,6 +80,11 @@
   }
   const celebrations = () => ({ parties, stickers: won.slice() }); // for tests
 
+  // At the end of a game the way on is often below the screen on a phone. Brings it (or the words) into sight, moving as little as it can.
+  function inSight(node) {
+    node.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
   // A board with its how-to (or the score) and its Start button right on top of it, where a child is looking. While the
   // game runs the words move below the board. `below` is what they follow then; without it the words themselves stay in sight.
   function playBox(board, line, go, below) {
@@ -185,5 +190,5 @@
   const dailyRand = (game, size) => root.GamesLogic.seeded(today() * 97 + [...String(game)].reduce((n, ch) => n * 31 + ch.charCodeAt(0), size) % 1000003);
   const DAILY_NOTE = "📅 Today's puzzle! Everyone gets this same one, so compare with friends. A new one comes tomorrow.";
 
-  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, playBox, boardKeys, today, dailyRand, DAILY_NOTE };
+  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, inSight, playBox, boardKeys, today, dailyRand, DAILY_NOTE };
 })(typeof window !== "undefined" ? window : undefined);

@@ -89,6 +89,7 @@
     if (T.isSolved(puzzle, path)) {
       root.GamesUI.celebrate();
       say(line, `${starsText(T.stars(hints))} The snail visited every square! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      root.GamesUI.inSight(fresh);
       hint.disabled = true;
       draw();
     } else if (path.length === total) {

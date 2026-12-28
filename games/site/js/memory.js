@@ -89,6 +89,7 @@
       root.GamesUI.celebrate();
       say(line, together() ? ending() : `${starsText(G.memoryStars(state.moves, pairs))} All ${pairs} pairs in ${state.moves} moves!`);
       again.hidden = false;
+      root.GamesUI.inSight(again);
     }
   }
 

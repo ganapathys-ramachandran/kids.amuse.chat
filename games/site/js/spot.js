@@ -41,6 +41,7 @@
     say(line, `${said} ${IS[r.answer]} ${r.clue}`);
     if (at + 1 < rounds.length) next.hidden = false;
     else finish();
+    root.GamesUI.inSight(next.hidden ? again : next);
   }
 
   function finish() {

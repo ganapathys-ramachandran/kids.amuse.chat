@@ -155,6 +155,7 @@
     await animate(m);
     const text = describe(m);
     say(line, text);
+    root.GamesUI.inSight(line); // it's below the dice: on a small phone nobody saw who climbed or slid
     if (state.winner) {
       if (who !== "botty") root.GamesUI.celebrate();
       const { token, name } = L.PLAYERS[who];

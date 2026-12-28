@@ -71,7 +71,8 @@
           hint.disabled = true;
           root.GamesUI.celebrate();
         }
-        say(line, found.size === ws.placed.length ? `You found all ${found.size} ${theme.toLowerCase()} words! 🎉` : `Found ${word}! ✅ ${ws.placed.length - found.size} to go.`);
+        say(line, found.size === ws.placed.length ? `You found all ${found.size} words! 🎉` : `Found ${word}! ✅ ${ws.placed.length - found.size} to go.`);
+        if (found.size === ws.placed.length) root.GamesUI.inSight(next);
       } else {
         say(line, word ? `You already found ${word}. 😊` : "No word there. Try a different first or last letter.");
       }
@@ -123,6 +124,7 @@
           say(line, `✅ ${row.word}! Words solved: ${solvedJumbles}`);
           next.hidden = false;
           draw();
+          root.GamesUI.inSight(next);
         } else {
           say(line, `Not quite: ${guess}. Try again! 💪`);
           typed = [];

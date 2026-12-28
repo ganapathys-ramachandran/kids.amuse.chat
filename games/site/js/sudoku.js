@@ -91,6 +91,7 @@
     if (S.isSolved(grid, game.size)) {
       root.GamesUI.celebrate();
       say(line, `${starsText(S.sudokuStars(hints))} Solved! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      root.GamesUI.inSight(fresh);
       hint.disabled = true;
       selected = -1;
       draw();

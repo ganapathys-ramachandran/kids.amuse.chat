@@ -114,6 +114,7 @@
       if (!stars.length) {
         root.GamesUI.celebrate();
         say(line, `🎉 All the stars in ${moves} moves! Try another piece, or tap New stars.`);
+        root.GamesUI.inSight(actions);
         selected = -1;
       } else say(line, `⭐ Got one! ${stars.length} to go.`);
     } else line.textContent = `${C.TIPS[m.piece]} ${stars.length} stars to go.`;
@@ -156,6 +157,7 @@
       solved.add(puzzle);
       root.GamesUI.celebrate();
       say(line, `✅ Checkmate! ${C.describe(m)}. 🎉 Tap Puzzle ▶ for the next one.`);
+      root.GamesUI.inSight(actions);
       options.firstChild.textContent = `Puzzle ${puzzle + 1} of ${C.PUZZLES.length} · ✅ ${solved.size} solved`;
       draw();
       return;
@@ -208,6 +210,7 @@
     if (st === "checkmate") say(line, state.turn === "b" ? "♚ Checkmate! 🎉 You beat Botty!" : "♚ Checkmate. Botty wins this one! Tap New game for a rematch.");
     else if (st === "stalemate") say(line, "Stalemate! The side to move has no legal move but isn't in check. It's a draw. 🤝");
     else say(line, "It's a draw. 🤝 Not enough pieces left to checkmate (or 50 moves with no capture).");
+    root.GamesUI.inSight(actions);
     return true;
   }
 

@@ -61,7 +61,7 @@ function next() {
   const f = document.createElement("iframe");
   open++;
   f.style.cssText = "width:WIDTHpx;height:700px;border:0";
-  f.onload = () => setTimeout(() => {
+  f.onload = () => setTimeout(async () => {
     const de = f.contentDocument.documentElement;
     const cuts = cut(f.contentDocument);
     for (const b of f.contentDocument.querySelectorAll("main button")) if (/Advanced/.test(b.textContent) && !b.disabled) { b.click(); break; }
@@ -122,8 +122,33 @@ function next() {
       d.defaultView.scrollTo(0, 0);
       if (!inSight(d.querySelector(".moral h2 + p"))) cuts.push("the lesson is off the screen");
     }
-    found.push([page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length,
-      Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999), [...new Set(cuts)]]);
+    const row = [page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length,
+      Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999)];
+    const wins = { // plays a game to its end; then the words and the button for the next one are both on a small phone
+      sudoku: (w, $, b) => { const g = w.SudokuGame.game(); g.puzzle.forEach((v, i) => { if (!v) { $(".sq")[i].click(); b(`Put ${g.solution[i]}`).click(); } }); return "New puzzle 🔄"; },
+      trail: (w, $) => { for (const i of w.TrailGame.puzzle().solution) w.TrailGame.tap(i); return "New puzzle 🔄"; },
+      quilt: (w) => { const q = w.QuiltGame.puzzle(); for (const r of q.solution) { w.QuiltGame.tap(r.r * q.size + r.c); w.QuiltGame.tap((r.r + r.h - 1) * q.size + r.c + r.w - 1); } return "New puzzle 🔄"; },
+      words: (w, $) => { const g = w.WordsGame, c = ([x, y]) => $(".letter")[y * g.size + x]; for (const p of g.placed) { c(p.cells[0]).click(); c(p.cells.at(-1)).click(); } return "New grid 🔄"; },
+      memory: (w, $) => { const at = {}; w.MemoryGame.state().deck.forEach((id, i) => (at[id] = at[id] || []).push(i)); for (const pair of Object.values(at)) for (const i of pair) $(".card")[i].click(); return "Play again 🔄"; },
+      chess: (w, $, b) => { b("🧩 Mate in one · Intermediate").click(); const m = w.ChessLogic.matingMoves(w.ChessGame.state())[0]; w.ChessGame.tap(m.from); w.ChessGame.tap(m.to); return "Next puzzle"; },
+      ladders: async (w, $, b) => { b("🎲 Roll").click(); for (let k = 0; k < 80 && !/^Botty rolled/.test($(".bot-line")[0].textContent); k++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 200)); return "🎲 Roll"; },
+      spot: (w, $, b) => { for (let k = 0; k < 8; k++) { b("🤖 AI-made").click(); if (k < 7) b("Next picture ▶").click(); } return "Play again 🔄"; },
+    }[(page.match(/^games\\/(\\w+)\\/index/) || [])[1]];
+    if (wins) {
+      f.style.width = "375px"; f.style.height = "553px";
+      f.contentWindow.location.reload();
+      await new Promise((r) => { f.onload = () => setTimeout(r, 100); });
+      const d = f.contentDocument, w = f.contentWindow, $ = (s) => [...d.querySelectorAll(s)];
+      const b = (label) => $("main button").find((x) => x.getAttribute("aria-label") === label || x.textContent === label);
+      const scroll = w.Element.prototype.scrollIntoView;
+      w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };
+      const top = d.querySelector(".site-header").getBoundingClientRect().bottom, label = await wins(w, $, b);
+      for (const [what, e] of [[label, b(label)], ["the words", d.querySelector(".bot-line")]]) {
+        const r = e.getBoundingClientRect();
+        if (e.hidden || r.top < top - 1 || r.bottom > 554) cuts.push(`won: ${what} off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
+      }
+    }
+    found.push([...row, [...new Set(cuts)]]);
     f.remove(); open--; next();
   }, 900);
   f.src = page;

@@ -92,6 +92,7 @@
       say(line, mode === "spell" ? `Choo choo! 🚂💨 You spelled ${word.word} (${word.english})! அருமை!` : "Choo choo! 🚂💨 All in order! அருமை!");
       train.classList.add("leaving");
       next.hidden = false;
+      root.GamesUI.inSight(next);
     } else {
       line.textContent = "ஆமாம்! Yes! What comes next? 🚃";
     }
