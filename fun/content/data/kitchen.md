@@ -73,4 +73,9 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🥬 Summer rolls | bao | Slide a sheet of rice paper through the warm water and lay it on a damp board. It's stiff now, but wait a moment. Magic! It goes soft. | It's stretchy! |
 | 🥬 Summer rolls | bao | Lay a small heap near the edge that's closest to you. The prettiest leaf goes in first, face down. Then fold: bottom up, sides in, and roll it away from you. | It has a coat on |
 | 🥬 Summer rolls | bao | Did it tear? Put a second coat on. Dip it in a little soy sauce mixed with lime. Hold it up to the window first. What can you see inside? | A mint leaf! 😋 |
+| 🍏 Sleepy muesli | brezel | Grüezi! That's hello in Switzerland. This breakfast works while you sleep. You need: a cup of rolled oats, a cup of milk, a pot of plain yoghurt, half a lemon and an apple. Wash your hands, and the apple. | Washed! 🧼 |
+| 🍏 Sleepy muesli | brezel | In the evening, stir the oats and the milk together in a bowl. Put a plate on top, and tuck it into the fridge. Say good night to it. *It won't answer. It's oats.* | Good night, oats 🌙 |
+| 🍏 Sleepy muesli | brezel | Good morning! Look into the bowl. What happened to the milk? The oats drank it, and now they're soft and fat. | Thirsty oats |
+| 🍏 Sleepy muesli | brezel | 🧑‍🍳 Grate the apple together. The grown-up does the last bit, near the fingers. Then you squeeze the lemon over it at once, so the apple doesn't turn brown. | Still white |
+| 🍏 Sleepy muesli | brezel | Stir in the apple and the yoghurt. Put some soft fruit on top. A Swiss doctor thought of this more than a hundred years ago, and for him the apple was the most important part. What's yours? | The top bit! 😋 |
 | bye | pongal | And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next? | - |

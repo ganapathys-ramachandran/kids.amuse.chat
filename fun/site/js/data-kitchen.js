@@ -382,6 +382,36 @@
   "tap": "A mint leaf! 😋"
  },
  {
+  "topic": "🍏 Sleepy muesli",
+  "who": "brezel",
+  "say": "Grüezi! That's hello in Switzerland. This breakfast works while you sleep. You need: a cup of rolled oats, a cup of milk, a pot of plain yoghurt, half a lemon and an apple. Wash your hands, and the apple.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍏 Sleepy muesli",
+  "who": "brezel",
+  "say": "In the evening, stir the oats and the milk together in a bowl. Put a plate on top, and tuck it into the fridge. Say good night to it. *It won't answer. It's oats.*",
+  "tap": "Good night, oats 🌙"
+ },
+ {
+  "topic": "🍏 Sleepy muesli",
+  "who": "brezel",
+  "say": "Good morning! Look into the bowl. What happened to the milk? The oats drank it, and now they're soft and fat.",
+  "tap": "Thirsty oats"
+ },
+ {
+  "topic": "🍏 Sleepy muesli",
+  "who": "brezel",
+  "say": "🧑‍🍳 Grate the apple together. The grown-up does the last bit, near the fingers. Then you squeeze the lemon over it at once, so the apple doesn't turn brown.",
+  "tap": "Still white"
+ },
+ {
+  "topic": "🍏 Sleepy muesli",
+  "who": "brezel",
+  "say": "Stir in the apple and the yoghurt. Put some soft fruit on top. A Swiss doctor thought of this more than a hundred years ago, and for him the apple was the most important part. What's yours?",
+  "tap": "The top bit! 😋"
+ },
+ {
   "topic": "bye",
   "who": "pongal",
   "say": "And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next?",
