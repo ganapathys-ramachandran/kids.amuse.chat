@@ -7,6 +7,7 @@ ask: What is the tallest, silliest story you can tell? Will anybody believe it?
 riddle: Who ate the iron, if you believe the shopkeeper?
 hint: They are small, they squeak, and they are always after the grain.
 answer: mice
+colour: ironmice
 ---
 
 ## ⚖️👋

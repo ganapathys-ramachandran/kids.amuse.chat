@@ -8,7 +8,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 |---|---|---|
 | `site/index.html` | Two cards (Draw pad, Colouring pages) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
-| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 36 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
+| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 37 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
   scenes as shape data. A shape's `move` (from `MOVES`) + optional `at` pivot pick its `.mv-*` animation in `styles.css`.
@@ -17,7 +17,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
   the others never change (tested). Only the colour page loads it. After changing a drawing, look at it.
 - **Gallery first** (2026-12-28): `site/colour/` opens on small copies of all the pictures (made from the same shapes), so a child who can't read can choose;
   one tap colours that very one. "🖼️ All pictures" goes back without losing anything. Before, five rows of word buttons pushed the picture off a small phone.
-- **📖 From the stories, 🎵 Music** (2026-12-28): eight pictures tied to our stories and the Music page (monkey's ride, clever crow, flying tortoise, bridge squirrel,
+- **📖 From the stories, 🎵 Music** (2026-12-28): nine pictures tied to our stories and the Music page (monkey's ride, clever crow, flying tortoise, bridge squirrel, puzzled mice,
   butter pot, veena, mridangam, piano). Look at each picture large before committing; keep shapes at least about 9 units thick, or a small finger can't hit them.
 - **🎲 Idea** (2026-12-28): 50 silly things to draw, in `js/ideas.js` (only the Draw pad loads it), said above the paper; a blank page gave a stuck child no help.
   The feedback line lives there too, and colours and brushes take three rows, so the paper is higher on a small phone. New idea = one line.

@@ -459,6 +459,29 @@
       out.push(t.rect(84, 90, 132, 8));
       return out;
     } },
+    ironmice: { label: "🐭 Puzzled mice", group: "stories", story: "panchatantra/mice-that-ate-iron", draw: (t) => {
+      const mouse = (x, y, dir, s = 1) => { // sitting on the line y, looking to one side (dir) and up
+        const X = (d) => Math.round((x + dir * d * s) * 10) / 10;
+        const Y = (d) => Math.round((y - d * s) * 10) / 10;
+        return [
+          t.path(`M ${X(-12)} ${Y(9)} Q ${X(-36)} ${Y(-4)} ${X(-42)} ${Y(16)} Q ${X(-43)} ${Y(26)} ${X(-34)} ${Y(24)} Q ${X(-30)} ${Y(12)} ${X(-10)} ${Y(20)} Z`), // tail
+          t.ellipse(x, Y(21), 20 * s, 23 * s), t.ellipse(X(6), Y(19), 11 * s, 16 * s), // body and tummy
+          t.circle(X(-8), Y(63), 12 * s), t.path(`M ${X(-10)} ${Y(50)} Q ${X(-4)} ${Y(68)} ${X(12)} ${Y(63)} Q ${X(26)} ${Y(58)} ${X(31)} ${Y(51)} Q ${X(22)} ${Y(36)} ${X(4)} ${Y(37)} Q ${X(-8)} ${Y(39)} ${X(-10)} ${Y(50)} Z`), // ear, head
+          t.circle(X(2), Y(66), 12 * s), t.circle(X(15), Y(54), 4 * s), t.circle(X(31), Y(51), 5 * s), // ear, eye, nose
+          t.ellipse(X(12), Y(3), 11 * s, 6 * s), // foot
+        ];
+      };
+      return [
+        t.sky(), t.ground(232),
+        t.path("M 104 268 Q 108 240 142 238 L 158 238 Q 192 240 196 268 Z"), t.rect(142, 62, 16, 178), t.path("M 139 50 L 150 18 L 161 50 Z"), // foot, post and tip
+        ...t.move("sway", [150, 62],
+          t.path("M 64 80 L 28 172 L 100 172 Z"), t.path("M 236 80 L 200 172 L 272 172 Z"), // the chains
+          ...mouse(62, 172, 1, 0.95), t.path("M 204 172 Q 212 128 236 126 Q 260 128 268 172 Z"), // a mouse in one pan, rice in the other
+          t.path("M 20 170 L 108 170 Q 98 198 64 198 Q 30 198 20 170 Z"), t.path("M 192 170 L 280 170 Q 270 198 236 198 Q 202 198 192 170 Z"),
+          t.path("M 54 66 Q 150 38 246 66 L 246 84 Q 150 58 54 84 Z"), t.circle(150, 60, 14)),
+        ...t.move("bob", null, ...mouse(52, 284, 1)), ...t.move("bob", null, ...mouse(246, 284, -1)),
+      ];
+    } },
     squirrel: { label: "🐿️ Bridge squirrel", group: "stories", story: "ramayana/bridge", draw: (t) => [
       t.sky(), ...t.move("twinkle", null, t.circle(48, 48, 24)), t.path("M 0 170 Q 25 158 50 170 Q 75 182 100 170 Q 125 158 150 170 Q 175 182 200 170 Q 225 158 250 170 Q 275 182 300 170 L 300 300 L 0 300 Z"), // the sea
       ...t.move("sway", [172, 236], t.path("M 164 244 Q 262 252 262 160 Q 260 92 206 96 Q 178 100 186 122 Q 216 116 212 158 Q 206 200 160 204 Z"), t.path("M 184 230 Q 240 226 240 162 Q 238 126 214 114 Q 230 150 222 178 Q 212 212 184 230 Z")), // tail

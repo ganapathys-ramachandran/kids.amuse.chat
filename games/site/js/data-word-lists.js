@@ -137,6 +137,206 @@
   "theme": "Coding",
   "word": "DATA",
   "clue": "Examples AI learns from 📊"
+ },
+ {
+  "theme": "Music",
+  "word": "PIANO",
+  "clue": "Black and white keys in a row 🎹"
+ },
+ {
+  "theme": "Music",
+  "word": "DRUM",
+  "clue": "Tap it, bang it, keep the beat 🥁"
+ },
+ {
+  "theme": "Music",
+  "word": "VEENA",
+  "clue": "Saraswati plays it, with seven strings 🎶"
+ },
+ {
+  "theme": "Music",
+  "word": "FLUTE",
+  "clue": "Krishna's favourite: blow and it sings 🎵"
+ },
+ {
+  "theme": "Music",
+  "word": "GUITAR",
+  "clue": "Six strings and a big round tummy 🎸"
+ },
+ {
+  "theme": "Music",
+  "word": "VIOLIN",
+  "clue": "Tuck it under your chin 🎻"
+ },
+ {
+  "theme": "Music",
+  "word": "SONG",
+  "clue": "A tune with words in it 🎤"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "SPOON",
+  "clue": "Best friend of soup and ice cream 🥄"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "PLATE",
+  "clue": "Your dinner sits on it 🍽️"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "OVEN",
+  "clue": "A hot box where cakes grow tall 🎂"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "BOWL",
+  "clue": "Round and deep, good for noodles 🍜"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "APRON",
+  "clue": "It gets messy so your shirt doesn't 🧑‍🍳"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "KETTLE",
+  "clue": "It whistles when the water is ready 🫖"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "FRIDGE",
+  "clue": "The coldest cupboard in the house 🧊"
+ },
+ {
+  "theme": "Garden",
+  "word": "FLOWER",
+  "clue": "Bees love to visit it 🌸"
+ },
+ {
+  "theme": "Garden",
+  "word": "SEED",
+  "clue": "A tiny plant, fast asleep 🌱"
+ },
+ {
+  "theme": "Garden",
+  "word": "LEAF",
+  "clue": "Green in summer, and it turns sun into food 🍃"
+ },
+ {
+  "theme": "Garden",
+  "word": "WORM",
+  "clue": "A wiggly helper under the soil 🪱"
+ },
+ {
+  "theme": "Garden",
+  "word": "SPADE",
+  "clue": "You dig with it 🧑‍🌾"
+ },
+ {
+  "theme": "Garden",
+  "word": "SNAIL",
+  "clue": "Carries its house on its back 🐌"
+ },
+ {
+  "theme": "Garden",
+  "word": "TOMATO",
+  "clue": "Red and juicy, and really a fruit 🍅"
+ },
+ {
+  "theme": "Weather",
+  "word": "RAIN",
+  "clue": "Time for boots and puddles 🌧️"
+ },
+ {
+  "theme": "Weather",
+  "word": "CLOUD",
+  "clue": "A floating pillow made of tiny drops ☁️"
+ },
+ {
+  "theme": "Weather",
+  "word": "WIND",
+  "clue": "You can't see it, but your kite can feel it 🪁"
+ },
+ {
+  "theme": "Weather",
+  "word": "SNOW",
+  "clue": "Every flake has six sides ❄️"
+ },
+ {
+  "theme": "Weather",
+  "word": "STORM",
+  "clue": "Rumble, flash, rumble! ⛈️"
+ },
+ {
+  "theme": "Weather",
+  "word": "RAINBOW",
+  "clue": "Sun and showers make seven colours 🌈"
+ },
+ {
+  "theme": "Sea",
+  "word": "WHALE",
+  "clue": "The biggest one is as heavy as many elephants 🐋"
+ },
+ {
+  "theme": "Sea",
+  "word": "CORAL",
+  "clue": "Looks like a plant, but it's tiny animals 🪸"
+ },
+ {
+  "theme": "Sea",
+  "word": "SHELL",
+  "clue": "Hold it to your ear and listen 🐚"
+ },
+ {
+  "theme": "Sea",
+  "word": "CRAB",
+  "clue": "Walks sideways and pinches 🦀"
+ },
+ {
+  "theme": "Sea",
+  "word": "WAVE",
+  "clue": "Splash! Here comes another one 🌊"
+ },
+ {
+  "theme": "Sea",
+  "word": "OCTOPUS",
+  "clue": "Eight arms and three hearts 🐙"
+ },
+ {
+  "theme": "Body",
+  "word": "HAND",
+  "clue": "Five fingers live here ✋"
+ },
+ {
+  "theme": "Body",
+  "word": "NOSE",
+  "clue": "It smells dosas from far away 👃"
+ },
+ {
+  "theme": "Body",
+  "word": "KNEE",
+  "clue": "The bendy bit in the middle of your leg 🦵"
+ },
+ {
+  "theme": "Body",
+  "word": "ELBOW",
+  "clue": "Almost nobody can lick their own. Try it! 💪"
+ },
+ {
+  "theme": "Body",
+  "word": "THUMB",
+  "clue": "The shortest one, and it says \"yes!\" 👍"
+ },
+ {
+  "theme": "Body",
+  "word": "TOOTH",
+  "clue": "Brush it twice a day 🦷"
+ },
+ {
+  "theme": "Body",
+  "word": "HEART",
+  "clue": "It goes thump, thump, all day long ❤️"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
