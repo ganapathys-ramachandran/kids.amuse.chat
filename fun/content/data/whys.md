@@ -9,8 +9,7 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | poori | I've asked *why* all my life. My mother says my first word was "why". My second was "but". | But why? |
-| hello | poori | See? You're good at it, too! Pick a question. You may ask *why* as often as you like. | - |
+| hello | poori | I've asked *why* all my life. My first word was "why". My second was "but". Pick a question! | - |
 | 🔵 Why is the sky blue? | poori | Sunlight looks white, but all the colours of the rainbow are hiding in it. On its way down, the light bumps into the air. | But why blue? |
 | 🔵 Why is the sky blue? | poori | Because the air throws blue light about much more than red light. So blue comes at you from *everywhere*, all over the sky. | But why blue light? |
 | 🔵 Why is the sky blue? | poori | Light travels in waves, and blue ones are short and quick. Tiny bits of air bounce the short waves about most easily. | Then why red sunsets? |

@@ -26,11 +26,20 @@
     box.append(log, replies);
     let turn = 0; // a new tap makes any bubble still on its way give up
     let lastWho = null;
+    let newest = null; // the first bubble of the latest answer
 
     function add(node) {
       log.append(node);
+      newest = newest || node;
       while (log.children.length > KEEP) log.firstChild.remove();
+      settle();
+    }
+    // Show the end of the chat, but never slide the start of the latest answer up under the page header.
+    function settle() {
       box.scrollIntoView({ block: "end" });
+      const header = document.querySelector(".site-header");
+      const over = newest.getBoundingClientRect().top - (header ? header.getBoundingClientRect().bottom : 0) - 8;
+      if (over < 0) root.scrollBy(0, over);
     }
     function bubble(who, text) {
       const row = el("div", `msg who-${who}`);
@@ -49,6 +58,7 @@
     function say(lines, buttons) {
       const mine = ++turn;
       replies.replaceChildren();
+      newest = null;
       lines.forEach(([who, text], i) => setTimeout(() => {
         if (mine !== turn) return;
         bubble(who, text);
@@ -67,7 +77,7 @@
         });
         return b;
       }));
-      box.scrollIntoView({ block: "end" });
+      settle();
     }
     // A question with one right answer. A wrong guess is never scolded: it goes away, and you guess again.
     // side: one extra button that says something and comes back to the question.

@@ -10,8 +10,7 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | idly | Somewhere in the world, somebody is always getting ready for a party. 🎊 Shall we go and visit? | Yes! |
-| hello | idly | We'll be good guests: we say hello properly, we listen to the story, and then we help to make something. Where to first? | - |
+| hello | idly | Somewhere in the world, somebody is always getting ready for a party. 🎊 We'll be good guests: say hello, hear the story, and help to make something. Where to first? | - |
 | 🌾 Pongal | pongal | My very own festival! In January, in Tamil Nadu and in Tamil homes all over the world. Say **Pongal vaazhthukkal!** (*vaazh-thook-kal*). | Pongal vaazhthukkal! |
 | 🌾 Pongal | pongal | It's a thank-you party for the harvest. Thank you, Sun! Thank you, rain! There's a day for the cows, too. They get flowers and painted horns. | Lucky cows |
 | 🌾 Pongal | pongal | New rice and milk cook in a pot until it all boils over, and then everybody shouts **Pongalo Pongal!** Spilling is the whole point. I love this festival. | Pongalo Pongal! |

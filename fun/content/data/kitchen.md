@@ -10,8 +10,7 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | pongal | Welcome to my kitchen! 🥣 Bring a grown-up. I'm good at stirring, but I have no hands. | Hello, Pongal! |
-| hello | pongal | When you see 🧑‍🍳, that step is for the grown-up: it's hot or sharp. Is there a food you can't eat? Then swap it for one you can. | - |
+| hello | pongal | Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: it's hot or sharp. Is there a food you can't eat? Swap it for one you can. | - |
 | 🍥 Idlis with a face | idly | Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and peas, carrot and coconut bits for the faces. First, wash your hands. | Washed! 🧼 |
 | 🍥 Idlis with a face | idly | Rub a drop of oil into each hollow of the idli plate. A finger is the best tool for this job. | All shiny ✨ |
 | 🍥 Idlis with a face | idly | Spoon in the batter, but not up to the top. We puff up! It's the bubbles. | Filled |

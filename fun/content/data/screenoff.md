@@ -9,8 +9,7 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | taco | Psst. I know games that need no screen at all. Nothing to buy, nothing to charge. 🔋 | No screen? |
-| hello | taco | Read one, put me away, and play! I won't be sad. I'm a taco. Where are you now? | - |
+| hello | taco | Psst. I know games that need no screen at all. 🔋 Read one, put me away, and play! I won't be sad. I'm a taco. Where are you now? | - |
 | 🚗 In the car | falafel | First, a rule: the driver plays with ears and voice only, and keeps looking at the road. Ready? | Seat belts on! |
 | 🚗 In the car | falafel | **Colour bingo.** Everybody except the driver picks a colour. The first to spot ten cars in that colour wins. Purple is for brave people. | Another one |
 | 🚗 In the car | falafel | **I went to the market.** *I went to the market and bought a mango.* The next one says that, and adds something. How long can the bag get? | Another one |

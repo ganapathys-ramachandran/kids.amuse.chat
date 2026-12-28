@@ -10,8 +10,7 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | poori | I have so many questions, and the kitchen is full of answers. 🔬 Do you want to try something with me? | Yes! |
-| hello | poori | Three rules. Bring a grown-up. Always guess first. And don't eat or drink the experiment! What shall we try? | - |
+| hello | poori | I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! What shall we try? | - |
 | 🌶️ The running pepper | vada | You need: a plate with a little water, ground pepper, and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled. | Freckled! |
 | 🌶️ The running pepper | vada | **Guess first:** what will the pepper do when a soapy finger touches the water? Will it sink, swim over to you, or run away? | I've got a guess |
 | 🌶️ The running pepper | vada | Now dip a finger in the soap, and touch the middle of the water. | Whoa! 😮 |

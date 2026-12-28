@@ -6,13 +6,7 @@
  {
   "topic": "hello",
   "who": "poori",
-  "say": "I've asked *why* all my life. My mother says my first word was \"why\". My second was \"but\".",
-  "tap": "But why?"
- },
- {
-  "topic": "hello",
-  "who": "poori",
-  "say": "See? You're good at it, too! Pick a question. You may ask *why* as often as you like.",
+  "say": "I've asked *why* all my life. My first word was \"why\". My second was \"but\". Pick a question!",
   "tap": "-"
  },
  {

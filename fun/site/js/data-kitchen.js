@@ -6,13 +6,7 @@
  {
   "topic": "hello",
   "who": "pongal",
-  "say": "Welcome to my kitchen! 🥣 Bring a grown-up. I'm good at stirring, but I have no hands.",
-  "tap": "Hello, Pongal!"
- },
- {
-  "topic": "hello",
-  "who": "pongal",
-  "say": "When you see 🧑‍🍳, that step is for the grown-up: it's hot or sharp. Is there a food you can't eat? Then swap it for one you can.",
+  "say": "Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: it's hot or sharp. Is there a food you can't eat? Swap it for one you can.",
   "tap": "-"
  },
  {

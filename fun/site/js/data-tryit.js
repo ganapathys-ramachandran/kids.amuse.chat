@@ -6,13 +6,7 @@
  {
   "topic": "hello",
   "who": "poori",
-  "say": "I have so many questions, and the kitchen is full of answers. 🔬 Do you want to try something with me?",
-  "tap": "Yes!"
- },
- {
-  "topic": "hello",
-  "who": "poori",
-  "say": "Three rules. Bring a grown-up. Always guess first. And don't eat or drink the experiment! What shall we try?",
+  "say": "I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! What shall we try?",
   "tap": "-"
  },
  {

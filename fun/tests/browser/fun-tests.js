@@ -27,6 +27,10 @@
     assert(b, `no reply "${text}" in ${labels()}`);
     b.click();
     await ready();
+    const mine = $$(".msg-me").pop();
+    const header = document.querySelector(".site-header");
+    const top = mine.nextElementSibling.getBoundingClientRect().top;
+    assert(top >= (header ? header.getBoundingClientRect().bottom : 0), `"${text}": the answer starts off the screen (${top})`);
   }
   const plain = (t) => t.replaceAll("*", "");
 
@@ -121,7 +125,8 @@
   } else if (SCRIPT === "guide") {
     test("every topic walks to its end, and the goodbye offers the others", async () => {
       const topics = [...new Set(rows.map((r) => r.topic))].slice(1, -1);
-      for (const r of rows.filter((x) => x.topic === "hello" && x.tap !== "-")) await tap(r.tap);
+      const hellos = rows.filter((x) => x.topic === "hello");
+      assert(hellos.length === 1, "one hello, with the choices right under it");
       await ready();
       const MORE = "🔽 More of them"; // when there are too many for a phone
       const offered = async () => {

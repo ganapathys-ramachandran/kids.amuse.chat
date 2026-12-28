@@ -10,8 +10,7 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | pongal | Hello, you. Come and sit down. I'm warm, and I've got time. 🥣 | Hello, Pongal |
-| hello | pongal | Every feeling is allowed in here. Even the prickly ones. How are you today? | - |
+| hello | pongal | Hello, you. Come and sit down. I'm warm, and I've got time. 🥣 Every feeling is allowed in here, even the prickly ones. How are you today? | - |
 | 😠 Cross | pongal | Grrr. I know that one. My lid rattles when I'm cross. Where do you feel it? In your fists? Your tummy? Your ears? | I can feel it |
 | 😠 Cross | pongal | Being cross isn't bad. It often means something wasn't fair, or you're tired, or hungry. But hitting and mean words hurt, so let's let the steam out another way. | How? |
 | 😠 Cross | pongal | Stamp your feet ten times, like an elephant. Or squeeze a pillow as hard as you can. Then let go… | Stomp stomp 🐘 |

@@ -6,13 +6,7 @@
  {
   "topic": "hello",
   "who": "taco",
-  "say": "Psst. I know games that need no screen at all. Nothing to buy, nothing to charge. 🔋",
-  "tap": "No screen?"
- },
- {
-  "topic": "hello",
-  "who": "taco",
-  "say": "Read one, put me away, and play! I won't be sad. I'm a taco. Where are you now?",
+  "say": "Psst. I know games that need no screen at all. 🔋 Read one, put me away, and play! I won't be sad. I'm a taco. Where are you now?",
   "tap": "-"
  },
  {

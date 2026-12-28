@@ -6,13 +6,7 @@
  {
   "topic": "hello",
   "who": "idly",
-  "say": "Somewhere in the world, somebody is always getting ready for a party. 🎊 Shall we go and visit?",
-  "tap": "Yes!"
- },
- {
-  "topic": "hello",
-  "who": "idly",
-  "say": "We'll be good guests: we say hello properly, we listen to the story, and then we help to make something. Where to first?",
+  "say": "Somewhere in the world, somebody is always getting ready for a party. 🎊 We'll be good guests: say hello, hear the story, and help to make something. Where to first?",
   "tap": "-"
  },
  {

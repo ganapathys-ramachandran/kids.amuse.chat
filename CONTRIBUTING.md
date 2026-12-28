@@ -35,7 +35,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 
 Say you want one about movies, where a friend explains step by step how a film is made:
 
-1. Write `fun/content/data/movies.md`, with the same columns as `kitchen.md`: `hello` rows, your topics, and a `bye` row.
+1. Write `fun/content/data/movies.md`, with the same columns as `kitchen.md`: one `hello` row (put any safety rule here), your topics, and a `bye` row.
 2. Add a row to `fun/content/chats.md` with `guide` as its script. That makes the page and its card.
 3. Add `movies` to `fun/content/rules.json` (copy the line for `kitchen`). The checks insist on it.
 

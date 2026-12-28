@@ -6,13 +6,7 @@
  {
   "topic": "hello",
   "who": "pongal",
-  "say": "Hello, you. Come and sit down. I'm warm, and I've got time. 🥣",
-  "tap": "Hello, Pongal"
- },
- {
-  "topic": "hello",
-  "who": "pongal",
-  "say": "Every feeling is allowed in here. Even the prickly ones. How are you today?",
+  "say": "Hello, you. Come and sit down. I'm warm, and I've got time. 🥣 Every feeling is allowed in here, even the prickly ones. How are you today?",
   "tap": "-"
  },
  {
