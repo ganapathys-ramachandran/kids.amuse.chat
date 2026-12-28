@@ -105,8 +105,12 @@
           buttons()[wrong].click();
           assert(/Not quite/.test(line.textContent) && buttons()[wrong].disabled, line.textContent);
           assert(card.querySelector(".btn.small").hidden, "no Next until it's right");
-          buttons()[card.round.answer].click();
+          const { scrollIntoView } = Element.prototype; // smooth scrolling never moves under the fast-forwarded clock
+          Element.prototype.scrollIntoView = function (o) { scrollIntoView.call(this, { ...o, behavior: "instant" }); };
+          try { buttons()[card.round.answer].click(); } finally { Element.prototype.scrollIntoView = scrollIntoView; }
           assert(/^Yes! ✅/.test(line.textContent), line.textContent);
+          const next = card.querySelector(".btn.small").getBoundingClientRect();
+          assert(next.bottom <= document.getElementById("replies").parentElement.getBoundingClientRect().top + 1, "Next is not behind the replies");
           if (i < total - 1) {
             assert(!sent().includes(solved), "not won until the last one");
             card.querySelector(".btn.small").click();

@@ -17,11 +17,16 @@
     return node;
   }
 
+  // Move the page only as far as it takes to see this (chat.js keeps it clear of the header and the replies).
+  const calm = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveal = (node) => node.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+
   function say(line, text) {
     line.textContent = text;
     line.classList.remove("pop");
     void line.offsetWidth; // restart the animation
     line.classList.add("pop");
+    reveal(line);
   }
 
   const SVG = "http://www.w3.org/2000/svg";
@@ -144,13 +149,13 @@
       const rand = (opts && opts.rand) || Math.random;
       let rounds = [];
       let at = 0;
-      const count = el("p", { className: "quiz-count" });
+      const count = el("span", { className: "quiz-count" });
       const ask = el("p", { className: "quiz-ask" });
       const look = el("div");
       const choices = el("div", { className: "choices quiz-choices" });
       const line = el("p", { className: "bot-line", "aria-live": "polite" });
       const next = el("button", { type: "button", className: "btn small", hidden: true });
-      const card = el("div", { className: "widget quiz" }, el("h3", { textContent: title }), el("p", { className: "hint", textContent: hint }), count, look, ask, choices, line, next);
+      const card = el("div", { className: "widget quiz" }, el("h3", { textContent: title }), el("p", { className: "hint" }, count, ` · ${hint}`), look, ask, choices, line, next);
 
       function show() {
         const round = rounds[at];
@@ -175,6 +180,7 @@
             say(line, `Yes! ✅ ${round.why}${last ? ` ${cheer}` : ""}`);
             next.textContent = last ? "🔀 Play again" : "Next ▶";
             next.hidden = false;
+            reveal(next);
             if (last) solved();
           });
           return b;
@@ -189,6 +195,7 @@
         at++;
         if (at < rounds.length) show();
         else begin();
+        reveal(count);
       });
       begin();
       return card;
@@ -223,6 +230,7 @@
             if (at < steps.length) return say(line, words.next);
             say(line, cheer);
             again.hidden = false;
+            reveal(again);
             solved();
           });
           return b;

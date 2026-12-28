@@ -120,10 +120,17 @@
   });
   root.addEventListener("scroll", showMore, { passive: true });
   root.addEventListener("resize", showMore);
+  // Whatever a game (or the Tab key) brings into view stops between the header and the reply bar, not behind them.
+  function fitBetween() {
+    const page = document.documentElement.style;
+    page.scrollPaddingTop = `${(header ? header.offsetHeight : 0) + GAP}px`;
+    page.scrollPaddingBottom = `${dock.offsetHeight + GAP}px`;
+  }
   if (typeof root.ResizeObserver === "function") {
-    const watch = new root.ResizeObserver(showMore);
+    const watch = new root.ResizeObserver(() => { fitBetween(); showMore(); });
     watch.observe(log);
     watch.observe(dock);
+    if (header) watch.observe(header);
   }
 
   async function play(id) {
@@ -169,6 +176,7 @@
       return b;
     });
     bar.replaceChildren(...buttons);
+    fitBetween();
     scrollToNewest();
   }
 

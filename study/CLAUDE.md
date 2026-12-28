@@ -115,6 +115,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Long answers** (2026-12-28): on a small phone about 170 scenes, and the grown-ups' note on every phone, scrolled past their own first line. `chat.js` now
   never scrolls past the start of the newest answer (or the top of its game) and shows "More ↓" while something is hidden under the replies.
 
+- **Nothing lands behind the bars** (2026-12-28): in all 28 Maths and Science games **Next ▶** was cut off by the reply bar after a right answer. `chat.js`
+  gives the page `scroll-padding` for its header and reply bar; a game calls `reveal(node)` and it lands between them (tested). The Tab key gains too.
+
 - **Grown-ups' note** (2026-12-28): at most 4 bubbles: what it teaches, how to help, the privacy promises (tested word for word). Author, licence and
   coffee are one tap further, in `about`. It was 6 to 10 bubbles, and mostly the same in every lesson.
 

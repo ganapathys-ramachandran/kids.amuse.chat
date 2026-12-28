@@ -15,6 +15,10 @@
     return node;
   }
 
+  // Move the page only as far as it takes to see this (chat.js keeps it clear of the header and the replies).
+  const calm = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveal = (node) => node.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+
   function pressed(button, on) {
     button.setAttribute("aria-pressed", String(on));
   }
@@ -25,7 +29,7 @@
     let labels = {};
     let asked = null;
 
-    const answer = el("p", { className: "bot-line", "aria-live": "polite" });
+    const answer = el("p", { className: "bot-line above", "aria-live": "polite" });
     const brain = el("ul", { className: "brain" });
     const trainRows = [];
     const testButtons = [];
@@ -95,6 +99,7 @@
         asked = a;
         for (const other of testButtons) pressed(other, other === b);
         say();
+        reveal(answer);
       });
       testButtons.push(b);
       tests.append(b);
@@ -119,8 +124,8 @@
       list,
       el("h3", { textContent: "2. Test me" }),
       el("p", { className: "hint", textContent: "Animals I've never seen. Tap one to ask." }),
-      tests,
       answer,
+      tests,
       el("details", { className: "peek" }, el("summary", { textContent: "🧠 Peek inside my brain" }), brain),
       reset
     );
@@ -193,7 +198,7 @@
     const { BIAS, biasGuess } = root.IdlyLogic;
     let examples = BIAS.narrow.slice();
     const seen = el("ul", { className: "seen" });
-    const answer = el("p", { className: "bot-line", "aria-live": "polite" });
+    const answer = el("p", { className: "bot-line above", "aria-live": "polite" });
 
     function renderSeen() {
       seen.replaceChildren(
@@ -223,6 +228,7 @@
       answer.classList.remove("pop");
       void answer.offsetWidth;
       answer.classList.add("pop");
+      reveal(answer);
     });
     more.addEventListener("click", () => {
       if (more.disabled) return;
@@ -230,6 +236,7 @@
       more.disabled = true;
       renderSeen();
       answer.textContent = "Ooh, black cats and white cats too! Ask me again.";
+      reveal(answer);
     });
     reset.addEventListener("click", () => {
       examples = BIAS.narrow.slice();
@@ -244,9 +251,9 @@
       "div",
       { className: "widget" },
       el("h3", { textContent: "Everything Idly has seen" }),
+      answer,
       seen,
       el("div", { className: "row-buttons" }, ask),
-      answer,
       el("div", { className: "row-buttons" }, more, reset)
     );
   }
