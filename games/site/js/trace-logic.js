@@ -152,19 +152,166 @@
   }
 
   const SPACE = 24; // between the letters of a word
-  // The strokes of a letter or a whole word, left to right. Null if any letter has no strokes to teach.
-  function strokesOf(text, table) {
-    const out = [];
-    let x = 0;
-    for (const letter of text) {
-      const strokes = table.get(letter);
-      if (!strokes) return null;
-      const xs = strokes.flat().map((p) => p[0]);
-      const left = Math.min(...xs);
-      for (const s of strokes) out.push(s.map((p) => [p[0] - left + x, p[1]]));
-      x += Math.max(...xs) - left + SPACE;
+  const WORD = 44; // between two words
+  const [STEM, PITCH] = [22, 46]; // a Hindi upright sign: how far its line stands from the letter, and its whole width
+  // One letter with everything that joins on to it: பூ, ल्ली, or simply a.
+  const CLUSTER = /(?:[\u0915-\u0939]\u094D(?=[\u0915-\u0939]))*\P{M}\p{M}*/gu;
+  const clusters = (text) => text.match(CLUSTER) || [];
+  const isHindi = (c) => /[\u0900-\u0963]/.test(c);
+  const isMark = (c) => /\p{M}/u.test(c);
+  const shift = (strokes, x, y = 0) => strokes.map((s) => s.map((p) => [p[0] + x, p[1] + y]));
+  const across = (strokes) => {
+    const xs = strokes.flat().map((p) => p[0]);
+    return [Math.min(...xs), Math.max(...xs)];
+  };
+  const isTopLine = (s) => s.length === 2 && s[0][1] === 0 && s[1][1] === 0;
+  // The upright line a sign joins on to: the last stroke that starts at the top, else the middle of the letter.
+  function stemOf(strokes) {
+    const stem = strokes.filter((s) => s[0][1] === 0 && !isTopLine(s)).pop();
+    const [x0, x1] = across(strokes);
+    return stem ? stem[0][0] : (x0 + x1) / 2;
+  }
+
+  // The signs table as sign -> { where, strokes }.
+  const readSigns = (rows) => new Map(rows.map((r) => [r.sign.replace("\u25CC", ""), { where: r.where, strokes: readStrokes(r.strokes) }]));
+
+  // One cluster, drawn from its left edge at 0: { strokes, tops, width }. tops are the bits of the line on top (Hindi
+  // and Sanskrit), kept apart because they are written last. Null if a letter or a sign has no strokes to teach.
+  function join(cluster, table, signs) {
+    const whole = table.get(cluster);
+    const parts = whole ? [cluster] : [...(/[\u0B80-\u0BFF]/.test(cluster) ? cluster.normalize("NFD") : cluster)];
+    const letters = parts.filter((c) => whole || !isMark(c));
+    const marks = whole ? [] : parts.filter(isMark);
+    if (letters.length > 1) marks.splice(0, letters.length - 1); // these only say "joined to the next letter"
+    let [strokes, tops, right, stem] = [[], [], 0, 0];
+    for (const [i, letter] of letters.entries()) {
+      if (!table.has(letter)) return null;
+      let own = table.get(letter);
+      const top = isHindi(letter) && isTopLine(own[own.length - 1]) ? own[own.length - 1] : null;
+      if (top) own = own.slice(0, -1);
+      stem = stemOf(own);
+      if (i < letters.length - 1) own = own.filter((s) => !(s.length === 2 && s[0][0] === stem && s[1][0] === stem)); // half a letter: no upright line
+      const [x0, x1] = across(top && i === letters.length - 1 ? [...own, top] : own);
+      const by = right - x0;
+      strokes.push(...shift(own, by));
+      if (top) tops.push([top[0][0] + by, Math.min(top[1][0], x1) + by]);
+      right += x1 - x0;
+      stem += by;
     }
+    for (const mark of marks) {
+      const sign = signs && signs.get(mark);
+      if (!sign) return null;
+      const own = sign.strokes.filter((s) => !isTopLine(s));
+      const line = sign.strokes.find(isTopLine);
+      if (sign.where === "before") {
+        const by = across(own)[1] + SPACE;
+        strokes = [...own, ...shift(strokes, by)];
+        [right, stem] = [right + by, stem + by];
+      } else if (sign.where === "over") {
+        [strokes, tops] = [shift(strokes, PITCH), tops.map((l) => l.map((x) => x + PITCH))];
+        [right, stem] = [right + PITCH, stem + PITCH];
+        strokes = [...own.map((s) => s.map(([x, y]) => [STEM + (x / 100) * (stem - STEM), y])), ...strokes];
+        tops = [[0, PITCH], ...tops];
+      } else if (sign.where === "back") {
+        const to = right + STEM;
+        strokes.push(...own.map((s) => s.map(([x, y]) => [stem + (x / 100) * (to - stem), y])));
+        tops.push([right, right + PITCH]);
+        [stem, right] = [to, right + PITCH];
+      } else if (sign.where === "after") {
+        strokes.push(...shift(own, right));
+        if (line) {
+          tops.push([right + line[0][0], right + line[1][0]]);
+          stem = right + stemOf(own);
+        }
+        right += across(sign.strokes)[1];
+      } else {
+        const [x0, x1] = across(strokes);
+        strokes.push(...shift(own, sign.where === "middle" ? (x0 + x1) / 2 : stem, sign.where === "bottom" ? 100 : 0));
+      }
+    }
+    const x0 = Math.min(across(strokes)[0], ...tops.map((l) => l[0]));
+    return { strokes: shift(strokes, -x0), tops: tops.map((l) => l.map((x) => x - x0)), width: (tops.length ? right : Math.max(right, across(strokes)[1])) - x0 };
+  }
+
+  // The strokes of a letter, a word or a few words, left to right. Null if anything in it has no strokes to teach.
+  function strokesOf(text, table, signs) {
+    const out = [];
+    let tops = [];
+    let x = 0;
+    let before = "";
+    const drawTops = () => {
+      const lines = [];
+      for (const [a, b] of tops) {
+        const last = lines[lines.length - 1];
+        if (last && a - last[1] <= 2) last[1] = Math.max(b, last[1]);
+        else lines.push([a, b]);
+      }
+      out.push(...lines.map(([a, b]) => [[a, 0], [b, 0]]));
+      tops = [];
+    };
+    for (const cluster of clusters(text)) {
+      if (cluster === " ") {
+        drawTops();
+        x += WORD;
+        before = "";
+        continue;
+      }
+      const one = join(cluster, table, signs);
+      if (!one) return null;
+      if (isHindi(before) && !isHindi(cluster)) x += SPACE; // a full stop doesn't hang on to the line on top
+      before = cluster;
+      out.push(...shift(one.strokes, x));
+      tops.push(...one.tops.map((l) => l.map((v) => v + x)));
+      x += one.width + (isHindi(cluster) ? 0 : SPACE);
+    }
+    drawTops();
     return out;
+  }
+
+  // A long word or a sentence in bits that are big enough for a finger: whole words if they fit, else a word split evenly.
+  const BIT = 560;
+  function bits(text, table, signs) {
+    const wide = (t) => {
+      const [x0, x1] = across(strokesOf(t, table, signs));
+      return x1 - x0;
+    };
+    const out = [];
+    for (const word of text.split(" ")) {
+      const last = out[out.length - 1];
+      if (last && !last.split && wide(`${last.text} ${word}`) <= BIT) last.text += ` ${word}`;
+      else if (wide(word) <= BIT) out.push({ text: word });
+      else out.push(...evenBits(clusters(word), wide).map((t) => ({ text: t, split: true })));
+    }
+    return out.map((b) => b.text);
+  }
+  function evenBits(parts, wide) {
+    for (let n = 2; n < parts.length; n++) {
+      let best = null;
+      const cut = (from, left, done) => {
+        if (left === 1) {
+          const all = [...done, parts.slice(from).join("")];
+          const most = Math.max(...all.map(wide));
+          if (!best || most < best.most) best = { most, all };
+          return;
+        }
+        for (let to = from + 1; to <= parts.length - left + 1; to++) cut(to, left - 1, [...done, parts.slice(from, to).join("")]);
+      };
+      cut(0, n, []);
+      if (best.most <= BIT) return best.all;
+    }
+    return parts;
+  }
+
+  // The same writing with the words on as many lines as they need, to look at when it's finished.
+  function rowsOf(text, table, signs) {
+    const rows = [];
+    for (const word of text.split(" ")) {
+      const last = rows[rows.length - 1];
+      const longer = last && strokesOf(`${last} ${word}`, table, signs);
+      if (longer && across(longer)[1] <= 760) rows[rows.length - 1] += ` ${word}`;
+      else rows.push(word);
+    }
+    return rows.flatMap((row, i) => shift(strokesOf(row, table, signs), 0, i * 210));
   }
 
   // Strokes made as big as fits in w by h (up to max times) and put in the middle. Returns { scale, strokes }.
@@ -219,24 +366,38 @@
     return { add, lift, starts, full, inked, inOrder: () => k >= paths.length, stroke: () => k, from: () => Math.max(0, i), path: () => paths[k] || null };
   }
 
-  // The alphabets to choose from, each a list of { letter, say } in order.
+  // Everything there is to write: sets of { letter, say } in order. kind: letters, words, lines (short sentences) or
+  // book (a question and a hint for each word and sentence; the answer is what you write).
   const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-  const LANGS = [["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
-  function alphabets(words, letters, spell) {
+  const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
+  const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["book", "📖 Book"]];
+  function sets({ words, letters, spell, lines, book }) {
     const english = (which) => words.map((r) => ({ letter: r[which], say: `${r[which]} is for ${r.word} ${r.picture}` }));
     const list = [
-      { key: "ABC", label: "ABC", lang: "en", letters: english("capital") },
-      { key: "abc", label: "abc", lang: "en", letters: english("small") },
-      { key: "123", label: "123", lang: "en", letters: NUMBERS.map((name, n) => ({ letter: String(n), say: `${n} is ${name}${n ? ` ${"🥭".repeat(n)}` : ", no mangoes at all"}` })) },
+      { key: "ABC", label: "ABC", lang: "en", kind: "letters", letters: english("capital") },
+      { key: "abc", label: "abc", lang: "en", kind: "letters", letters: english("small") },
+      { key: "123", label: "123", lang: "en", kind: "letters", letters: NUMBERS.map((name, n) => ({ letter: String(n), say: `${n} is ${name}${n ? ` ${"🥭".repeat(n)}` : ", no mangoes at all"}` })) },
     ];
+    const page = new Map(book.map((r) => [r.meaning, r]));
     for (const [lang, label] of LANGS) {
-      list.push({
-        key: lang, label, lang,
-        letters: letters.filter((r) => r.lang === lang && r.set !== "joins").map((r) => ({ letter: r.letter, say: sound(r) })),
+      const own = letters.filter((r) => r.lang === lang && r.set !== "joins");
+      if (own.length) list.push({ key: lang, label, lang, kind: "letters", letters: own.map((r) => ({ letter: r.letter, say: sound(r) })) });
+      const mine = (rows) => rows.filter((r) => r.lang === lang).map((r) => {
+        const means = lang === "en" ? "" : ` (${r.sound}): ${r.meaning}`;
+        return { letter: r.word, say: `You wrote ${r.word}${means}! ${r.picture}`.replace(/([.!?।。！])!/, "$1"), picture: r.picture, about: lang === "en" ? "" : `${r.sound} · ${r.meaning}`, meaning: r.meaning };
       });
+      const [short, long] = [mine(spell), mine(lines)];
+      list.push({ key: `${lang}-words`, label, lang, kind: "words", letters: short });
+      list.push({ key: `${lang}-lines`, label, lang, kind: "lines", letters: long });
+      const pages = [...short, ...long].map((r) => ({ ...r, question: (page.get(r.meaning) || {}).question, hint: `${(page.get(r.meaning) || {}).hint} ${begins(r.letter)}` }));
+      list.push({ key: `${lang}-book`, label, lang, kind: "book", letters: pages });
     }
-    list.splice(3, 0, { key: "words", label: "🐱 Words", lang: "en", words: true, letters: spell.map((r) => ({ letter: r.word, say: `You wrote ${r.word}! ${r.picture}`, picture: r.picture })) });
     return list;
+  }
+  // How the answer starts: its first word if it's a sentence, else its first letter.
+  function begins(text) {
+    const first = text.split(" ")[0];
+    return `It starts with “${first !== text ? first : clusters(text)[0]}”.`;
   }
   function sound(r) {
     if (r.word === r.letter) return `${r.letter} is “${r.sound}”, ${r.meaning} ${r.emoji}`; // a Chinese character is a whole word
@@ -244,7 +405,7 @@
     return r.word === "-" ? says : `${says}, as in ${r.word} (${r.wordsound}) ${r.emoji}, ${r.meaning}`;
   }
 
-  const api = { LEVELS, PASS, pieces, tracer, readStrokes, strokesOf, fitStrokes, evenly, follower, alphabets };
+  const api = { LEVELS, PASS, KINDS, pieces, tracer, readStrokes, readSigns, clusters, strokesOf, bits, rowsOf, fitStrokes, evenly, follower, sets };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TraceLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

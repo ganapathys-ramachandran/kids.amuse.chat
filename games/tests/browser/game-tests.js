@@ -372,9 +372,24 @@
       assert(!/undefined|null/.test(sheet.textContent), sheet.textContent);
       button("🐱 Words").click();
       window.dispatchEvent(new Event("beforeprint")); // printing from the browser's own menu
-      assert(/Let's write cat!/.test(sheet.textContent), `nothing is written yet: ${sheet.textContent}`);
+      assert(/🐱 cat/.test(sheet.textContent), sheet.textContent);
+      button("🔤 Letters").click();
     });
-    test("every whole word can be written, at every level", async () => {
+    // Writes the whole word or sentence, bit by bit; the next bit comes by itself.
+    const writeAll = async () => {
+      const before = T.traced();
+      for (let i = 0; i < T.bits().length; i++) {
+        await waitFor(() => T.bit() === i && !T.done(), `bit ${i + 1} of ${T.bits().join(" | ")}`);
+        const strokes = T.strokes();
+        strokes.slice(0, -2).forEach(follow);
+        if (strokes.length > 3) assert(!T.done(), `${T.bits()[i]}: not finished early`);
+        strokes.slice(-2).forEach((s) => { if (!T.done()) follow(s); });
+        assert(T.done(), `${T.bits()[i]}: ${says()}`);
+      }
+      eq(T.traced(), before + 1);
+    };
+    const LANGUAGES = ["English", "தமிழ்", "हिन्दी", "संस्कृतम्", "español", "Deutsch", "中文"];
+    test("every whole English word can be written, at every level", async () => {
       button("🐱 Words").click();
       const n = $$(".trace-tile", stage).length;
       assert(n >= 20);
@@ -382,16 +397,66 @@
         button(level).click();
         for (let i = 0; i < n; i++) {
           $$(".trace-tile", stage)[i].click();
-          const before = T.traced();
-          const strokes = T.strokes();
-          strokes.slice(0, -2).forEach(follow);
-          if (strokes.length > 3) eq(T.traced(), before, `${level} word ${i}: not finished early`);
-          strokes.slice(-2).forEach((s) => { if (T.traced() === before) follow(s); });
-          assert(T.traced() === before + 1 && /You wrote .*Right order/.test(says()), `${level} word ${i}: ${says()}`);
+          await writeAll();
+          assert(/You wrote .*Right order/.test(says()), `${level} word ${i}: ${says()}`);
         }
       }
       eq($(".tally").textContent, `Words lit: ${n} of ${n}`);
       noNull();
+    });
+    test("words and sentences in every language can be written, bit by bit", async () => {
+      for (const kind of ["🐱 Words", "💬 Sentences"]) {
+        button(kind).click();
+        for (const name of LANGUAGES) {
+          button(name).click();
+          const n = $$(".trace-tile", stage).length;
+          for (let i = 0; i < n; i++) {
+            $$(".trace-tile", stage)[i].click();
+            if (T.bits().length > 1) eq($(".trace-page .now").textContent, T.bits()[0]);
+            await writeAll();
+            assert(/⭐⭐⭐ You wrote .*Right order/.test(says()), `${name} ${i}: ${says()}`);
+            assert(T.strokes().flat().every(([x, y]) => x > 30 && x < T.size[0] - 30 && y > 30 && y < T.size[1] - 30), "all of it, inside the page");
+          }
+          eq(T.lit().length, n);
+          noNull();
+        }
+      }
+    });
+    test("the kind changes and the language stays", async () => {
+      button("🐱 Words").click();
+      button("தமிழ்").click();
+      button("📖 Book").click();
+      eq(T.set(), "ta-book");
+      button("🔤 Letters").click();
+      eq(T.set(), "ta");
+    });
+    test("the book: a question, a hint, the answer to trace, then all by yourself", async () => {
+      button("📖 Book").click();
+      const text = () => $(".trace-page", stage).textContent;
+      eq([T.set(), T.step(), T.lit()], ["ta-book", "ask", []]);
+      assert(/Page 1 of 17/.test(text()) && /\?/.test(text()) && !/பசு|cow/i.test(stage.textContent), "no answer anywhere yet");
+      assert(button("🖨️ Print").hidden && button("Beginner").closest("[hidden]"), "nothing that gives it away");
+      swipe([100, 100], [200, 200]);
+      eq([T.ink(), T.traced() > 0, T.lit()], [1, true, []], "try it on the blank lines: never marked");
+      button("🧽 Rub out").click();
+      eq([T.ink(), T.step()], [0, "ask"]);
+      button("💡 Hint").click();
+      assert(/moo.*“ப”/.test(text()) && !shown(button("💡 Hint")), text());
+      button("🔑 Show the answer").click();
+      assert(T.step() === "trace" && /பசு.*pasu · cow/.test(text()), text());
+      await writeAll();
+      eq(T.lit(), [0]);
+      button("✍️ Now on my own").click();
+      eq([T.step(), T.ink()], ["alone", 0]);
+      swipe([100, 100], [200, 200]);
+      eq(T.ink(), 1);
+      button("Next page ▶").click();
+      assert(T.at() === 1 && T.step() === "ask" && /Page 2/.test(text()) && !/💡/.test(text()), text());
+      for (const name of LANGUAGES) {
+        button(name).click();
+        $$(".trace-tile", stage).forEach((tile) => { tile.click(); noNull(); });
+      }
+      button("🔤 Letters").click();
     });
     test("every letter can be written stroke by stroke, at every level", async () => {
       for (const level of ["Intermediate", "Advanced", "Beginner"]) {

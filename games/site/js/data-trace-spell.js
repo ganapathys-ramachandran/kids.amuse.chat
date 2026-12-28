@@ -4,104 +4,676 @@
   "use strict";
   const DATA = [
  {
+  "lang": "en",
   "word": "cat",
-  "picture": "🐱"
+  "sound": "-",
+  "picture": "🐱",
+  "meaning": "cat"
  },
  {
+  "lang": "en",
   "word": "dog",
-  "picture": "🐶"
+  "sound": "-",
+  "picture": "🐶",
+  "meaning": "dog"
  },
  {
+  "lang": "en",
   "word": "sun",
-  "picture": "☀️"
+  "sound": "-",
+  "picture": "☀️",
+  "meaning": "sun"
  },
  {
+  "lang": "en",
   "word": "hat",
-  "picture": "🎩"
+  "sound": "-",
+  "picture": "🎩",
+  "meaning": "hat"
  },
  {
+  "lang": "en",
   "word": "bus",
-  "picture": "🚌"
+  "sound": "-",
+  "picture": "🚌",
+  "meaning": "bus"
  },
  {
+  "lang": "en",
   "word": "cup",
-  "picture": "☕"
+  "sound": "-",
+  "picture": "☕",
+  "meaning": "cup"
  },
  {
+  "lang": "en",
   "word": "bee",
-  "picture": "🐝"
+  "sound": "-",
+  "picture": "🐝",
+  "meaning": "bee"
  },
  {
+  "lang": "en",
   "word": "fox",
-  "picture": "🦊"
+  "sound": "-",
+  "picture": "🦊",
+  "meaning": "fox"
  },
  {
+  "lang": "en",
   "word": "egg",
-  "picture": "🥚"
+  "sound": "-",
+  "picture": "🥚",
+  "meaning": "egg"
  },
  {
+  "lang": "en",
   "word": "pen",
-  "picture": "🖊️"
+  "sound": "-",
+  "picture": "🖊️",
+  "meaning": "pen"
  },
  {
+  "lang": "en",
   "word": "fish",
-  "picture": "🐟"
+  "sound": "-",
+  "picture": "🐟",
+  "meaning": "fish"
  },
  {
+  "lang": "en",
   "word": "ball",
-  "picture": "⚽"
+  "sound": "-",
+  "picture": "⚽",
+  "meaning": "ball"
  },
  {
+  "lang": "en",
   "word": "star",
-  "picture": "⭐"
+  "sound": "-",
+  "picture": "⭐",
+  "meaning": "star"
  },
  {
+  "lang": "en",
   "word": "tree",
-  "picture": "🌳"
+  "sound": "-",
+  "picture": "🌳",
+  "meaning": "tree"
  },
  {
+  "lang": "en",
   "word": "book",
-  "picture": "📖"
+  "sound": "-",
+  "picture": "📖",
+  "meaning": "book"
  },
  {
+  "lang": "en",
   "word": "kite",
-  "picture": "🪁"
+  "sound": "-",
+  "picture": "🪁",
+  "meaning": "kite"
  },
  {
+  "lang": "en",
   "word": "duck",
-  "picture": "🦆"
+  "sound": "-",
+  "picture": "🦆",
+  "meaning": "duck"
  },
  {
+  "lang": "en",
   "word": "frog",
-  "picture": "🐸"
+  "sound": "-",
+  "picture": "🐸",
+  "meaning": "frog"
  },
  {
+  "lang": "en",
   "word": "bird",
-  "picture": "🐦"
+  "sound": "-",
+  "picture": "🐦",
+  "meaning": "bird"
  },
  {
+  "lang": "en",
   "word": "jar",
-  "picture": "🫙"
+  "sound": "-",
+  "picture": "🫙",
+  "meaning": "jar"
  },
  {
+  "lang": "en",
   "word": "idly",
-  "picture": "⚪"
+  "sound": "-",
+  "picture": "⚪",
+  "meaning": "idly"
  },
  {
+  "lang": "en",
   "word": "dosai",
-  "picture": "🥞"
+  "sound": "-",
+  "picture": "🥞",
+  "meaning": "dosai"
  },
  {
+  "lang": "en",
   "word": "apple",
-  "picture": "🍎"
+  "sound": "-",
+  "picture": "🍎",
+  "meaning": "apple"
  },
  {
+  "lang": "en",
   "word": "tiger",
-  "picture": "🐯"
+  "sound": "-",
+  "picture": "🐯",
+  "meaning": "tiger"
  },
  {
+  "lang": "en",
   "word": "lion",
-  "picture": "🦁"
+  "sound": "-",
+  "picture": "🦁",
+  "meaning": "lion"
+ },
+ {
+  "lang": "ta",
+  "word": "பசு",
+  "sound": "pasu",
+  "picture": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "ta",
+  "word": "மரம்",
+  "sound": "maram",
+  "picture": "🌳",
+  "meaning": "tree"
+ },
+ {
+  "lang": "ta",
+  "word": "பால்",
+  "sound": "paal",
+  "picture": "🥛",
+  "meaning": "milk"
+ },
+ {
+  "lang": "ta",
+  "word": "மீன்",
+  "sound": "meen",
+  "picture": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "ta",
+  "word": "நாய்",
+  "sound": "naay",
+  "picture": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "ta",
+  "word": "வீடு",
+  "sound": "veedu",
+  "picture": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "ta",
+  "word": "மயில்",
+  "sound": "mayil",
+  "picture": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "ta",
+  "word": "பந்து",
+  "sound": "pandhu",
+  "picture": "⚽",
+  "meaning": "ball"
+ },
+ {
+  "lang": "ta",
+  "word": "அம்மா",
+  "sound": "ammaa",
+  "picture": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "ta",
+  "word": "அப்பா",
+  "sound": "appaa",
+  "picture": "👨",
+  "meaning": "father"
+ },
+ {
+  "lang": "ta",
+  "word": "பூனை",
+  "sound": "poonai",
+  "picture": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "ta",
+  "word": "யானை",
+  "sound": "yaanai",
+  "picture": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "hi",
+  "word": "घर",
+  "sound": "ghar",
+  "picture": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "hi",
+  "word": "फल",
+  "sound": "phal",
+  "picture": "🍎",
+  "meaning": "fruit"
+ },
+ {
+  "lang": "hi",
+  "word": "माँ",
+  "sound": "maan",
+  "picture": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "hi",
+  "word": "गाय",
+  "sound": "gaay",
+  "picture": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "hi",
+  "word": "लाल",
+  "sound": "laal",
+  "picture": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "hi",
+  "word": "मोर",
+  "sound": "mor",
+  "picture": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "hi",
+  "word": "तारा",
+  "sound": "taaraa",
+  "picture": "⭐",
+  "meaning": "star"
+ },
+ {
+  "lang": "hi",
+  "word": "पानी",
+  "sound": "paanee",
+  "picture": "💧",
+  "meaning": "water"
+ },
+ {
+  "lang": "hi",
+  "word": "दादी",
+  "sound": "daadee",
+  "picture": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "hi",
+  "word": "हाथी",
+  "sound": "haathee",
+  "picture": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "hi",
+  "word": "मछली",
+  "sound": "machhlee",
+  "picture": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "hi",
+  "word": "बिल्ली",
+  "sound": "billee",
+  "picture": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "sa",
+  "word": "गजः",
+  "sound": "gajah",
+  "picture": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "sa",
+  "word": "वनम्",
+  "sound": "vanam",
+  "picture": "🌳",
+  "meaning": "forest"
+ },
+ {
+  "lang": "sa",
+  "word": "फलम्",
+  "sound": "phalam",
+  "picture": "🍎",
+  "meaning": "fruit"
+ },
+ {
+  "lang": "sa",
+  "word": "जलम्",
+  "sound": "jalam",
+  "picture": "💧",
+  "meaning": "water"
+ },
+ {
+  "lang": "sa",
+  "word": "नदी",
+  "sound": "nadee",
+  "picture": "🏞️",
+  "meaning": "river"
+ },
+ {
+  "lang": "sa",
+  "word": "माता",
+  "sound": "maataa",
+  "picture": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "sa",
+  "word": "पिता",
+  "sound": "pitaa",
+  "picture": "👨",
+  "meaning": "father"
+ },
+ {
+  "lang": "sa",
+  "word": "तारा",
+  "sound": "taaraa",
+  "picture": "⭐",
+  "meaning": "star"
+ },
+ {
+  "lang": "sa",
+  "word": "नीलः",
+  "sound": "neelah",
+  "picture": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "sa",
+  "word": "शुकः",
+  "sound": "shukah",
+  "picture": "🦜",
+  "meaning": "parrot"
+ },
+ {
+  "lang": "sa",
+  "word": "मयूरः",
+  "sound": "mayoorah",
+  "picture": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "sa",
+  "word": "बिडालः",
+  "sound": "bidaalah",
+  "picture": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "es",
+  "word": "sol",
+  "sound": "sol",
+  "picture": "☀️",
+  "meaning": "sun"
+ },
+ {
+  "lang": "es",
+  "word": "pan",
+  "sound": "pan",
+  "picture": "🍞",
+  "meaning": "bread"
+ },
+ {
+  "lang": "es",
+  "word": "pez",
+  "sound": "pes",
+  "picture": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "es",
+  "word": "gato",
+  "sound": "gato",
+  "picture": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "es",
+  "word": "vaca",
+  "sound": "baka",
+  "picture": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "es",
+  "word": "luna",
+  "sound": "loona",
+  "picture": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "es",
+  "word": "casa",
+  "sound": "kasa",
+  "picture": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "es",
+  "word": "agua",
+  "sound": "agwa",
+  "picture": "💧",
+  "meaning": "water"
+ },
+ {
+  "lang": "es",
+  "word": "flor",
+  "sound": "flor",
+  "picture": "🌸",
+  "meaning": "flower"
+ },
+ {
+  "lang": "es",
+  "word": "perro",
+  "sound": "perro",
+  "picture": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "es",
+  "word": "libro",
+  "sound": "leebro",
+  "picture": "📖",
+  "meaning": "book"
+ },
+ {
+  "lang": "es",
+  "word": "árbol",
+  "sound": "arbol",
+  "picture": "🌳",
+  "meaning": "tree"
+ },
+ {
+  "lang": "de",
+  "word": "Kuh",
+  "sound": "koo",
+  "picture": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "de",
+  "word": "Hund",
+  "sound": "hoont",
+  "picture": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "de",
+  "word": "Ball",
+  "sound": "bal",
+  "picture": "⚽",
+  "meaning": "ball"
+ },
+ {
+  "lang": "de",
+  "word": "Haus",
+  "sound": "house",
+  "picture": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "de",
+  "word": "Baum",
+  "sound": "bowm",
+  "picture": "🌳",
+  "meaning": "tree"
+ },
+ {
+  "lang": "de",
+  "word": "Brot",
+  "sound": "broht",
+  "picture": "🍞",
+  "meaning": "bread"
+ },
+ {
+  "lang": "de",
+  "word": "Mond",
+  "sound": "mohnt",
+  "picture": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "de",
+  "word": "Buch",
+  "sound": "bookh",
+  "picture": "📖",
+  "meaning": "book"
+ },
+ {
+  "lang": "de",
+  "word": "Fisch",
+  "sound": "fish",
+  "picture": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "de",
+  "word": "Stern",
+  "sound": "shtern",
+  "picture": "⭐",
+  "meaning": "star"
+ },
+ {
+  "lang": "de",
+  "word": "Apfel",
+  "sound": "apfel",
+  "picture": "🍎",
+  "meaning": "apple"
+ },
+ {
+  "lang": "de",
+  "word": "Katze",
+  "sound": "katseh",
+  "picture": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "zh",
+  "word": "大人",
+  "sound": "dàrén",
+  "picture": "🧑",
+  "meaning": "grown-up"
+ },
+ {
+  "lang": "zh",
+  "word": "大山",
+  "sound": "dàshān",
+  "picture": "⛰️",
+  "meaning": "big mountain"
+ },
+ {
+  "lang": "zh",
+  "word": "火山",
+  "sound": "huǒshān",
+  "picture": "🌋",
+  "meaning": "volcano"
+ },
+ {
+  "lang": "zh",
+  "word": "水牛",
+  "sound": "shuǐniú",
+  "picture": "🐃",
+  "meaning": "water buffalo"
+ },
+ {
+  "lang": "zh",
+  "word": "小牛",
+  "sound": "xiǎoniú",
+  "picture": "🐮",
+  "meaning": "calf"
+ },
+ {
+  "lang": "zh",
+  "word": "木马",
+  "sound": "mùmǎ",
+  "picture": "🎠",
+  "meaning": "wooden horse"
+ },
+ {
+  "lang": "zh",
+  "word": "小马",
+  "sound": "xiǎomǎ",
+  "picture": "🐴",
+  "meaning": "little horse"
+ },
+ {
+  "lang": "zh",
+  "word": "门口",
+  "sound": "ménkǒu",
+  "picture": "🚪",
+  "meaning": "doorway"
+ },
+ {
+  "lang": "zh",
+  "word": "水手",
+  "sound": "shuǐshǒu",
+  "picture": "⛵",
+  "meaning": "sailor"
+ },
+ {
+  "lang": "zh",
+  "word": "小鱼",
+  "sound": "xiǎoyú",
+  "picture": "🐟",
+  "meaning": "little fish"
+ },
+ {
+  "lang": "zh",
+  "word": "大雨",
+  "sound": "dàyǔ",
+  "picture": "🌧️",
+  "meaning": "heavy rain"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

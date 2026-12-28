@@ -1,13 +1,19 @@
 // Magic pencil: trace a pale letter with a finger or mouse, and it lights up on the alphabet shelf. The drawing
 // lives only on this page: it is never saved, sent or kept after the next letter.
+// Words and sentences come in bits that are big enough for a finger. In the book, each page asks something: try it on
+// blank lines, ask for a hint, see the answer and trace it, then write it alone. Nothing there is ever marked.
 (function (root) {
   "use strict";
   const L = root.TraceLogic;
   const { el, say, starsText } = root.GamesUI;
-  const SETS = L.alphabets(root.AmuseData["trace-words"], root.AmuseData["language-letters"], root.AmuseData["trace-spell"]);
+  const D = root.AmuseData;
+  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], book: D["trace-book"] });
   // How every letter is drawn. We draw them ourselves, not with the device's font, so the guide fits everywhere.
-  const STROKES = new Map(root.AmuseData["trace-strokes"].map((r) => [r.letter, L.readStrokes(r.strokes)]));
-  const [W, H, PARTY_EVERY, PAUSE] = [600, 440, 5, 2000]; // PAUSE: ms to add a forgotten bit before the letter lights up anyway
+  const STROKES = new Map(D["trace-strokes"].map((r) => [r.letter, L.readStrokes(r.strokes)]));
+  const SIGNS = L.readSigns(D["trace-signs"]);
+  const strokesFor = (text) => L.strokesOf(text, STROKES, SIGNS);
+  const [W, H, PARTY_EVERY, PAUSE] = [600, 440, 5, 2000];
+  const NEXT_BIT = 900; // ms to enjoy one bit of a word before the next one comes. PAUSE: ms to add a forgotten bit before the letter lights up anyway
   const PENCILS = ["#e03131", "#f76707", "#2f9e44", "#1c7ed6", "#7048e8", "#e64980"];
 
   const stage = document.getElementById("game");
@@ -23,10 +29,15 @@
     b.addEventListener("click", go);
     return b;
   };
-  const rub = button("🧽 Rub out", () => start(at));
+  const rub = button("🧽 Rub out", () => (step === "trace" ? startBit(bit) : blank(step)));
   const peek = button("👀 Peek", () => { hidden = false; draw(); });
   const show = button("▶ Show me", () => demo());
   const next = button("Skip ▶", () => start(after()), "btn small");
+  // The page above the pad: the word or sentence, with the bit you're on marked; in the book, the question first.
+  const page = el("div", { className: "trace-page", "aria-live": "polite" });
+  const hintButton = button("💡 Hint", () => { hinted = true; showPage(); });
+  const answer = button("🔑 Show the answer", () => { step = "trace"; startBit(0); });
+  const alone = button("✍️ Now on my own", () => blank("alone"));
   // 🖨️ A practice sheet of this letter or word, on paper only (styles.css). Also made if a grown-up prints from the menu.
   const sheet = el("div", { className: "print-sheet" });
   const print = button("🖨️ Print", () => {
@@ -34,25 +45,28 @@
     fillSheet();
     root.print();
   });
-  print.hidden = typeof root.print !== "function";
   function fillSheet() {
     const now = set.letters[at];
-    const title = el("p", { className: "sheet-title", textContent: set.words ? `Let's write ${now.letter}! ${now.picture}` : now.say });
+    const title = el("p", { className: "sheet-title", textContent: set.kind === "letters" ? now.say : `${now.picture} ${now.letter}${now.about ? ` (${now.about})` : ""}` });
     title.lang = "en";
-    sheet.replaceChildren(el("p", { className: "sheet-name", textContent: "Name: ____________________" }), title, root.TraceSheet.draw(document, L.strokesOf(now.letter, STROKES)));
+    sheet.replaceChildren(el("p", { className: "sheet-name", textContent: "Name: ____________________" }), title, root.TraceSheet.draw(document, strokesFor(now.letter)));
   }
   root.addEventListener("beforeprint", fillSheet);
-  const setButtons = SETS.map((s) => {
-    const b = button(s.label, () => pickSet(s));
-    b.lang = s.lang;
-    return b;
-  });
+  const kindButtons = L.KINDS.map(([kind, label]) => button(label, () => pickKind(kind)));
+  const setRow = el("div", { className: "row-buttons trace-sets", role: "group", "aria-label": "Alphabet or language" });
   const levelButtons = Object.keys(L.LEVELS).map((name) => button(name, () => pickLevel(name)));
+  const levelRow = el("div", { className: "row-buttons trace-buttons", role: "group", "aria-label": "Level" }, ...levelButtons);
 
   const lit = Object.fromEntries(SETS.map((s) => [s.key, new Map()])); // alphabet -> letter number -> best stars
   let set = SETS[0];
   let level = "Beginner";
   let at = 0;
+  let step = "trace"; // in the book: "ask" (blank lines), then "trace" the answer, then "alone" (blank lines again)
+  let hinted = false;
+  let bits = []; // the word or sentence in finger-sized bits
+  let bit = 0;
+  let stars = []; // for each bit
+  const rules = () => L.LEVELS[set.kind === "book" ? "Beginner" : level];
   let shape = null; // { scale, strokes }: the letter's strokes on the pad
   let small = 1; // words and wide letters are smaller, so the pencil and its slack shrink too
   let guide = null;
@@ -100,11 +114,16 @@
     ctx.lineWidth = 3;
     ctx.strokeStyle = "#efdcbc";
     ctx.strokeRect(24, 24, W - 48, H - 48);
+    if (step !== "trace") {
+      for (const y of [150, 300]) ink([[44, y], [W - 44, y]], "#cfdcec", 3);
+      ctx.setLineDash([]);
+      for (const s of strokes) ink(s, PENCILS[at % PENCILS.length], 12);
+      return;
+    }
     ctx.setLineDash([]);
     if (!hidden) letterShape(done ? "#ffe066" : "#d5cec3");
-    const width = (level === "Intermediate" ? 18 : 26) * small;
-    const rails = L.LEVELS[level].rails;
-    for (const s of !rails ? strokes : done ? shape.strokes : guide.inked()) ink(s, PENCILS[at % PENCILS.length], width);
+    const width = Math.min(26, (rules().rails || rules().memory ? 26 : 18) * small);
+    for (const s of done && (rules().rails || bits.length > 1) ? shape.strokes : rules().rails ? guide.inked() : strokes) ink(s, PENCILS[at % PENCILS.length], width);
     if (!hidden && !done && !showing) drawGuide();
   }
 
@@ -138,7 +157,7 @@
 
   // "Show me": a pencil writes the whole thing once, in order. Any touch stops it.
   function demo() {
-    start(at);
+    startBit(bit);
     const speed = 420; // pad units a second
     const rest = 0.35; // seconds between strokes
     let began = null;
@@ -181,12 +200,12 @@
   }
 
   function showTally() {
-    tally.textContent = `${set.words ? "Words" : "Letters"} lit: ${lit[set.key].size} of ${set.letters.length}`;
+    tally.textContent = `${{ letters: "Letters", words: "Words", lines: "Sentences", book: "Pages" }[set.kind]} lit: ${lit[set.key].size} of ${set.letters.length}`;
     const tiles = [...shelf.children];
     tiles.forEach((b, i) => {
       const stars = lit[set.key].get(i);
       b.className = `trace-tile${stars ? " lit" : ""}`;
-      b.setAttribute("aria-label", `${set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
+      b.setAttribute("aria-label", `${set.kind === "book" ? `Page ${i + 1}` : set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
       b.setAttribute("aria-pressed", String(i === at));
     });
   }
@@ -194,65 +213,137 @@
   // The next letter that isn't lit yet, or simply the next one when they all are.
   function after() {
     const n = set.letters.length;
+    if (set.kind === "book") return (at + 1) % n; // a book goes from page to page
     for (let k = 1; k < n; k++) if (!lit[set.key].has((at + k) % n)) return (at + k) % n;
     return (at + 1) % n;
   }
 
   function start(i) {
+    at = i;
+    hinted = false;
+    const text = set.letters[at].letter;
+    bits = set.kind === "letters" ? [text] : L.bits(text, STROKES, SIGNS);
+    if (set.kind === "book") return blank("ask");
+    step = "trace";
+    startBit(0);
+  }
+
+  function clean() {
     stopDemo();
     clearTimeout(soon);
-    at = i;
     strokes = [];
     stroke = null;
     done = false;
     hidden = false;
-    const rules = L.LEVELS[level];
-    shape = L.fitStrokes(L.strokesOf(set.letters[at].letter, STROKES), W, H, 62, 3.2);
-    small = Math.min(1, Math.max(0.5, shape.scale / 3.2));
-    const step = small < 0.8 ? 6 : 10;
-    dots = findDots(step);
-    tracer = L.tracer(dots, step, { ...rules, reach: rules.reach * small, slack: rules.slack * small, gap: Math.max(step * 1.5, rules.gap * small) });
-    guide = L.follower(shape.strokes, rules.rails ? 46 * Math.max(0.8, small) : 34 * small);
-    show.hidden = false;
     hint = false;
     fill.style.width = "0%";
-    rub.hidden = false;
-    peek.hidden = !L.LEVELS[level].memory;
-    next.textContent = "Skip ▶";
-    pad.setAttribute("aria-label", `The ${set.words ? "word" : set.key === "123" ? "number" : "letter"} ${set.letters[at].letter}, to trace`);
-    line.textContent = L.LEVELS[level].memory ? "Look carefully… it hides when you start to draw! 🙈" : "Start at the green dot and follow the arrow. 🟢";
-    draw();
-    showTally();
   }
 
-  function finish(stars) {
+  // Blank lines, to write whatever you like. Never marked.
+  function blank(where) {
+    step = where;
+    clean();
+    pad.setAttribute("aria-label", "Blank lines, to write on");
+    line.textContent = step === "ask" ? "Do you know it? Write it! Or ask for a hint. ✍️" : "Your turn, all by yourself. Look up if you need to. ✍️";
+    draw();
+    showTally();
+    showPage();
+  }
+
+  function startBit(n) {
+    clean();
+    bit = n;
+    if (n === 0) stars = [];
+    const how = rules();
+    shape = L.fitStrokes(strokesFor(bits[bit]), W, H, 62, 3.2);
+    small = Math.min(1, Math.max(0.5, shape.scale / 3.2));
+    const grid = small < 0.8 ? 6 : 10;
+    dots = findDots(grid);
+    tracer = L.tracer(dots, grid, { ...how, reach: how.reach * small, slack: how.slack * small, gap: Math.max(grid * 1.5, how.gap * small) });
+    guide = L.follower(shape.strokes, how.rails ? 46 * Math.max(0.8, small) : 34 * small);
+    pad.setAttribute("aria-label", `The ${set.kind !== "letters" ? "word" : set.key === "123" ? "number" : "letter"} ${bits[bit]}, to trace`);
+    line.textContent = how.memory ? "Look carefully… it hides when you start to draw! 🙈" : "Start at the green dot and follow the arrow. 🟢";
+    draw();
+    showTally();
+    showPage();
+  }
+
+  // The words above the pad, and only the buttons that make sense right now.
+  function showPage() {
+    const now = set.letters[at];
+    const book = set.kind === "book";
+    const parts = [];
+    if (book) {
+      parts.push(el("p", { className: "page-number", textContent: `Page ${at + 1} of ${set.letters.length}` }), el("p", { className: "page-ask", textContent: now.question }));
+      if (hinted) parts.push(el("p", { className: "page-hint", textContent: `💡 ${now.hint}` }));
+    }
+    if (set.kind !== "letters" && step !== "ask") {
+      const words = el("p", { className: "page-words", lang: set.lang }, el("span", { "aria-hidden": "true", textContent: `${now.picture} ` }));
+      let rest = now.letter;
+      bits.forEach((b, i) => {
+        const from = rest.indexOf(b);
+        if (from > 0) words.append(rest.slice(0, from));
+        rest = rest.slice(from + b.length);
+        words.append(el("span", { className: step === "trace" && !done && i === bit && bits.length > 1 ? "now" : "", textContent: b }));
+      });
+      parts.push(words);
+      if (now.about) parts.push(el("p", { className: "page-about", textContent: now.about }));
+    }
+    page.replaceChildren(...parts);
+    page.hidden = !parts.length;
+    page.className = `trace-page${book ? " book" : ""}`;
+    const tracing = step === "trace";
+    hintButton.hidden = !book || step !== "ask" || hinted;
+    answer.hidden = !book || step !== "ask";
+    alone.hidden = !book || !tracing || !done;
+    show.hidden = !tracing || done;
+    rub.hidden = tracing && done;
+    peek.hidden = !tracing || done || !rules().memory;
+    print.hidden = typeof root.print !== "function" || step === "ask";
+    bar.hidden = !tracing;
+    next.textContent = book ? "Next page ▶" : done ? "Next ▶" : "Skip ▶";
+  }
+
+  function finish(got) {
     clearTimeout(soon);
     stroke = null;
     done = true;
     fill.style.width = "100%";
     hidden = false;
+    stars[bit] = got;
     const order = guide.inOrder() ? " Right order, too! ✨" : "";
+    if (bit < bits.length - 1) {
+      root.GamesUI.celebrate({ small: true });
+      draw();
+      const more = bit + 1;
+      line.textContent = `Lovely! Now the next bit: ${bits[more]}`;
+      soon = setTimeout(() => startBit(more), NEXT_BIT);
+      return;
+    }
+    if (bits.length > 1) { // now all of it together
+      shape = L.fitStrokes(L.rowsOf(set.letters[at].letter, STROKES, SIGNS), W, H, 50, 1.6);
+      small = Math.max(0.3, shape.scale / 3.2);
+    }
     traced += 1;
+    const best = Math.round(stars.reduce((n, s) => n + s, 0) / stars.length);
     const was = lit[set.key].size;
-    lit[set.key].set(at, Math.max(stars, lit[set.key].get(at) || 0));
+    lit[set.key].set(at, Math.max(best, lit[set.key].get(at) || 0));
     const now = lit[set.key].size;
     const all = now === set.letters.length && now > was;
     if (all || (now > was && now % PARTY_EVERY === 0)) root.GamesUI.celebrate();
     else root.GamesUI.celebrate({ small: true });
     draw();
     showTally();
-    rub.hidden = true;
-    peek.hidden = true;
-    show.hidden = true;
-    next.textContent = "Next ▶";
-    say(line, `${starsText(stars)} ${set.letters[at].say}${/[.!]$/.test(set.letters[at].say) ? "" : "."}${order}${all ? " You lit the whole shelf! 🏆" : ""}`);
+    showPage();
+    const says = set.letters[at].say;
+    say(line, `${starsText(best)} ${says}${/[.!?。।！]( \S+)?$/.test(says) && set.kind !== "letters" || /[.!]$/.test(says) ? "" : "."}${order}${all ? " You lit the whole shelf! 🏆" : ""}`);
   }
 
   const point = (e) => {
     const box = pad.getBoundingClientRect();
     return [((e.clientX - box.left) / box.width) * W, ((e.clientY - box.top) / box.height) * H];
   };
-  const progress = () => (L.LEVELS[level].rails ? guide.full() : tracer.full() * L.PASS);
+  const progress = () => (rules().rails ? guide.full() : tracer.full() * L.PASS);
   const showProgress = () => { fill.style.width = `${Math.round(Math.min(0.95, progress()) * 100)}%`; };
   pad.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || done) return;
@@ -263,10 +354,11 @@
       stopDemo();
       line.textContent = "Your turn! Start at the green dot. 🟢";
     }
-    if (L.LEVELS[level].memory) hidden = true;
     const p = point(e);
     stroke = [p];
     strokes.push(stroke);
+    if (step !== "trace") return draw();
+    if (rules().memory) hidden = true;
     lost = !guide.starts(p);
     hint = lost && !hidden;
     tracer.add(p, p);
@@ -278,26 +370,31 @@
     const p = point(e);
     const last = stroke[stroke.length - 1];
     if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
+    if (step !== "trace") {
+      stroke.push(p);
+      return draw();
+    }
     tracer.add(last, p);
     guide.add(last, p);
     stroke.push(p);
     showProgress();
-    if (L.LEVELS[level].rails && guide.inOrder()) finish(3);
+    if (rules().rails && guide.inOrder()) finish(3);
     else draw();
   });
   for (const end of ["pointerup", "pointercancel"]) {
     pad.addEventListener(end, () => {
       if (!stroke) return;
       stroke = null;
+      if (step !== "trace") return;
       hint = false;
       guide.lift();
-      if (L.LEVELS[level].rails) liftOnRails();
+      if (rules().rails) liftOnRails();
       else liftFree();
       if (!done) draw();
     });
   }
   // Most of it is there: light it up soon, but let the child add the last bit first.
-  const lightSoon = (stars) => { soon = setTimeout(() => finish(stars), PAUSE); };
+  const lightSoon = (got) => { soon = setTimeout(() => finish(got), PAUSE); };
   function liftOnRails() {
     if (guide.inOrder()) return finish(3);
     showProgress();
@@ -326,22 +423,36 @@
     mark(levelButtons, name);
     start(at);
   }
+  // The same language again, if there is one, when you go from letters to words to the book.
+  function pickKind(kind) {
+    const lang = set.lang;
+    pickSet(SETS.find((s) => s.kind === kind && s.lang === lang));
+  }
   function pickSet(s) {
     set = s;
+    const book = s.kind === "book";
+    mark(kindButtons, L.KINDS.find(([kind]) => kind === s.kind)[1]);
+    const setButtons = SETS.filter((o) => o.kind === s.kind).map((o) => {
+      const b = button(o.label, () => pickSet(o));
+      b.lang = o.lang;
+      return b;
+    });
+    setRow.replaceChildren(...setButtons);
     mark(setButtons, s.label);
+    levelRow.hidden = book;
     shelf.lang = s.lang;
-    shelf.className = `trace-shelf${s.words ? " words" : ""}`;
-    shelf.setAttribute("aria-label", s.words ? "Pick a word" : "Pick a letter");
-    shelf.replaceChildren(...s.letters.map((r, i) => button(s.words ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
+    shelf.className = `trace-shelf${{ letters: "", words: " words", lines: " lines", book: "" }[s.kind]}`;
+    shelf.setAttribute("aria-label", { letters: "Pick a letter", words: "Pick a word", lines: "Pick a sentence", book: "Pick a page" }[s.kind]);
+    shelf.replaceChildren(...s.letters.map((r, i) => button(book ? String(i + 1) : r.picture ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
     start(0);
   }
 
   stage.replaceChildren(
-    el("div", { className: "row-buttons", role: "group", "aria-label": "What to write" }, ...setButtons),
-    el("div", { className: "row-buttons", role: "group", "aria-label": "Level" }, ...levelButtons),
-    pad, bar, line, el("div", { className: "row-buttons trace-buttons" }, show, rub, peek, print, next), tally, shelf, sheet);
+    el("div", { className: "row-buttons trace-kinds", role: "group", "aria-label": "What to write" }, ...kindButtons),
+    setRow, page, pad, bar, line,
+    el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next), levelRow, tally, shelf, sheet);
   mark(levelButtons, level);
-  pickSet(SETS.find((s) => `#${s.key}` === root.location.hash) || set); // trace/#ta opens on Tamil
+  pickSet(SETS.find((s) => `#${s.key}` === root.location.hash) || set); // trace/#ta opens on Tamil, #ta-book on its book
   // Read-only hooks for the browser tests.
-  root.TraceGame = { dots: () => dots.map((d) => d.slice()), size: [W, H], at: () => at, set: () => set.key, lit: () => [...lit[set.key].keys()], traced: () => traced, hidden: () => hidden, strokes: () => shape.strokes.map((s) => s.map((p) => p.slice())), stroke: () => guide.stroke(), full: () => progress(), showing: () => showing !== 0 };
+  root.TraceGame = { dots: () => dots.map((d) => d.slice()), size: [W, H], at: () => at, set: () => set.key, lit: () => [...lit[set.key].keys()], traced: () => traced, hidden: () => hidden, strokes: () => shape.strokes.map((s) => s.map((p) => p.slice())), stroke: () => guide.stroke(), full: () => progress(), showing: () => showing !== 0, step: () => step, bits: () => bits.slice(), bit: () => bit, done: () => done, ink: () => strokes.length };
 })(typeof window !== "undefined" ? window : undefined);

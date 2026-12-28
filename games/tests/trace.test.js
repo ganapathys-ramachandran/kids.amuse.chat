@@ -4,6 +4,9 @@ const assert = require("node:assert/strict");
 const L = require("../site/js/trace-logic.js");
 const WORDS = require("../site/js/data-trace-words.js");
 const SPELL = require("../site/js/data-trace-spell.js");
+const LINES = require("../site/js/data-trace-lines.js");
+const BOOK = require("../site/js/data-trace-book.js");
+const SIGNS = require("../site/js/trace-logic.js").readSigns(require("../site/js/data-trace-signs.js"));
 const STROKES = new Map(require("../site/js/data-trace-strokes.js").map((r) => [r.letter, L.readStrokes(r.strokes)]));
 const LETTERS = require("../site/js/data-language-letters.js");
 
@@ -66,20 +69,31 @@ test("a wander costs a star, a big scribble costs two, but both still pass", () 
   assert.ok(s.look().done && s.look().stars === 1, JSON.stringify(s.look()));
 });
 
-test("nine alphabets and a shelf of words, each once and with something to say", () => {
-  const sets = L.alphabets(WORDS, LETTERS, SPELL);
-  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "words", "ta", "hi", "sa", "es", "de", "zh"]);
+test("nine alphabets, and words, sentences and a book in all seven languages, each once and with something to say", () => {
+  const all = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK });
+  assert.equal(new Set(all.map((s) => s.key)).size, all.length);
+  for (const [kind] of L.KINDS.slice(1)) assert.deepEqual(all.filter((s) => s.kind === kind).map((s) => s.lang), ["en", "ta", "hi", "sa", "es", "de", "zh"], kind);
+  for (const s of all.filter((x) => x.kind !== "letters")) {
+    assert.ok(s.letters.length >= 5, s.key);
+    assert.equal(new Set(s.letters.map((r) => r.letter)).size, s.letters.length, `${s.key}: no repeats`);
+    for (const r of s.letters) {
+      assert.ok(r.say.startsWith(`You wrote ${r.letter}`) && r.say.length <= 120 && !/[.?。।！]!/.test(r.say), r.say);
+      assert.doesNotMatch(JSON.stringify(r), /undefined|null|\(-\)/);
+    }
+  }
+  const sets = all.filter((s) => s.kind === "letters");
+  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "ta", "hi", "sa", "es", "de", "zh"]);
   assert.equal(sets[0].letters.map((r) => r.letter).join(""), "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   assert.equal(sets[1].letters.map((r) => r.letter).join(""), "abcdefghijklmnopqrstuvwxyz");
   assert.equal(sets[2].letters.map((r) => r.letter).join(""), "0123456789");
-  assert.equal(sets[7].letters.length, 27, "Spanish has 27 letters");
-  assert.equal(sets[8].letters.length, 30, "German has 30: 26, three with dots, and ß");
-  assert.equal(sets[9].letters.length, 24, "the first 24 Chinese characters");
+  assert.equal(sets[6].letters.length, 27, "Spanish has 27 letters");
+  assert.equal(sets[7].letters.length, 30, "German has 30: 26, three with dots, and ß");
+  assert.equal(sets[8].letters.length, 24, "the first 24 Chinese characters");
   for (const s of sets) {
     assert.ok(s.letters.length >= 10, s.key);
     assert.equal(new Set(s.letters.map((r) => r.letter)).size, s.letters.length, `${s.key}: no repeats`);
     for (const r of s.letters) {
-      assert.ok(r.say.startsWith(s.words ? `You wrote ${r.letter}` : r.letter) && r.say.length <= 120, r.say);
+      assert.ok(r.say.startsWith(r.letter) && r.say.length <= 120, r.say);
       assert.doesNotMatch(r.say, /undefined|null|\(-\)|“silent”/);
     }
   }
@@ -106,7 +120,7 @@ test("stroke notation: ~ makes a smooth curve through every point", () => {
 test("every letter of every alphabet has strokes, each letter once", () => {
   const rows = require("../site/js/data-trace-strokes.js");
   assert.equal(new Set(rows.map((r) => r.letter)).size, rows.length);
-  for (const s of L.alphabets(WORDS, LETTERS, SPELL)) {
+  for (const s of L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK }).filter((x) => x.kind === "letters")) {
     const [top, bottom] = ["ta", "hi", "sa"].includes(s.key) ? [-60, 155] : [-1, 141];
     for (const r of s.letters) {
       const strokes = L.strokesOf(r.letter, STROKES);
@@ -116,7 +130,7 @@ test("every letter of every alphabet has strokes, each letter once", () => {
 });
 
 test("Hindi and Sanskrit: the line on top runs left to right", () => {
-  for (const s of L.alphabets(WORDS, LETTERS, SPELL).filter((x) => ["hi", "sa"].includes(x.key))) {
+  for (const s of L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK }).filter((x) => ["hi", "sa"].includes(x.key))) {
     for (const r of s.letters) {
       const lines = STROKES.get(r.letter).filter((k) => k.length === 2 && k[0][1] === 0 && k[1][1] === 0);
       assert.equal(lines.length, 1, r.letter);
@@ -217,10 +231,10 @@ test("lifting the finger half way down is fine", () => {
   assert.ok(g.inOrder());
 });
 
-test("whole words: short, no repeats, big enough for a finger, letters never touching", () => {
-  assert.ok(SPELL.length >= 20);
-  assert.equal(new Set(SPELL.map((r) => r.word)).size, SPELL.length);
-  for (const { word, picture } of SPELL) {
+test("English words: short, no repeats, big enough for a finger, letters never touching", () => {
+  const english = SPELL.filter((r) => r.lang === "en");
+  assert.ok(english.length >= 20);
+  for (const { word, picture } of english) {
     assert.ok(/^[a-z]{3,5}$/.test(word) && picture, word);
     const strokes = L.strokesOf(word, STROKES);
     const fit = L.fitStrokes(strokes, 600, 440, 62, 3.2);
@@ -238,11 +252,11 @@ test("whole words: short, no repeats, big enough for a finger, letters never tou
 
 test("🖨️ a practice sheet for every letter and word stays on the paper, with a dot and number for each stroke", () => {
   const S = require("../site/js/trace-sheet.js");
-  const sets = L.alphabets(WORDS, LETTERS, SPELL);
+  const sets = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK });
   let sheets = 0;
   for (const set of sets) {
     for (const { letter } of set.letters) {
-      const strokes = L.strokesOf(letter, STROKES);
+      const strokes = L.strokesOf(letter, STROKES, SIGNS);
       const p = S.plan(strokes);
       sheets++;
       const [w, h] = p.size;
@@ -260,4 +274,83 @@ test("🖨️ a practice sheet for every letter and word stays on the paper, wit
   assert.ok(sheets > 250, `${sheets} sheets`);
   const a = S.plan(L.strokesOf("A", STROKES)).model.signs;
   assert.ok(Math.hypot(a[0].dot[0] - a[1].dot[0], a[0].dot[1] - a[1].dot[1]) >= 26, "both strokes of A start at the top, but their dots don't hide each other");
+});
+
+/* ---------- Words and sentences in every language, and the book ---------- */
+
+const TEXTS = [...SPELL, ...LINES];
+
+test("every word and sentence can be drawn: each letter and each sign has strokes", () => {
+  for (const { lang, word } of TEXTS) {
+    assert.equal(word, word.normalize("NFC"), word);
+    const missing = L.clusters(word).filter((c) => c !== " " && !L.strokesOf(c, STROKES, SIGNS));
+    assert.deepEqual(missing, [], `${lang} ${word}: draw these in trace-strokes.md or trace-signs.md`);
+    assert.ok(L.strokesOf(word, STROKES, SIGNS).flat(2).every(Number.isFinite), word);
+  }
+  assert.equal(L.strokesOf("क्‍☃", STROKES, SIGNS), null, "no strokes, nothing to teach");
+});
+
+test("signs join on where they should", () => {
+  const box = (text) => {
+    const pts = L.strokesOf(text, STROKES, SIGNS).flat();
+    return [0, 1].flatMap((i) => [Math.min(...pts.map((p) => p[i])), Math.max(...pts.map((p) => p[i]))]);
+  };
+  const tops = (text) => L.strokesOf(text, STROKES, SIGNS).filter((s) => s.length === 2 && s[0][1] === 0 && s[1][1] === 0);
+  assert.deepEqual(L.clusters("बिल्ली பூனை a!"), ["बि", "ल्ली", " ", "பூ", "னை", " ", "a", "!"]);
+  assert.equal(tops("दादी").length, 1, "one line on top of the whole word");
+  assert.deepEqual(L.strokesOf("दादी", STROKES, SIGNS).pop(), tops("दादी")[0], "written last");
+  assert.equal(tops("मम माता").length, 2, "a line for each word");
+  assert.equal(tops("हाथी").length, 2, "थ has an opening in its line");
+  assert.ok(box("मे")[2] < -30 && box("मु")[3] > 125 && box("म")[2] === 0, "above and below");
+  assert.ok(box("ம்")[2] === -32 && box("ம")[2] >= 0, "the dot of ம்");
+  const [first] = L.strokesOf("मि", STROKES, SIGNS);
+  assert.deepEqual(first, [[22, 0], [22, 100]], "ि is written before its letter");
+  assert.equal(L.strokesOf("னை", STROKES, SIGNS).length, 2, "ை comes before ன");
+  assert.equal(L.strokesOf("ல", STROKES, SIGNS).length, L.strokesOf("ல", STROKES).length);
+  assert.ok(box("ल्ल")[1] < 2 * box("ल")[1], "the first of two joined letters loses its upright line");
+});
+
+test("words and sentences come in bits a finger can write, and the bits make the whole again", () => {
+  for (const { word } of TEXTS) {
+    const bits = L.bits(word, STROKES, SIGNS);
+    assert.ok(bits.length >= 1 && bits.length <= 5, `${word}: ${bits.length} bits`);
+    assert.equal(bits.join("").replace(/ /g, ""), word.replace(/ /g, ""), word);
+    for (const b of bits) {
+      const { scale, strokes } = L.fitStrokes(L.strokesOf(b, STROKES, SIGNS), 600, 440, 62, 3.2);
+      assert.ok(scale >= 0.8, `${word}, ${b}: only ${scale}`);
+      const g = L.follower(strokes, RAILS * Math.max(0.8, Math.min(1, scale / 3.2)));
+      for (const s of strokes) {
+        write(g, s);
+        g.lift();
+      }
+      assert.ok(g.inOrder(), `${word}, ${b}: stopped at stroke ${g.stroke() + 1}`);
+    }
+    const all = L.fitStrokes(L.rowsOf(word, STROKES, SIGNS), 600, 440, 50, 1.6);
+    assert.ok(all.scale >= 0.45, `${word}: ${all.scale} on the finished page`);
+  }
+});
+
+test("the book: a question and a hint for every meaning, and neither gives the answer away", () => {
+  const pages = new Map(BOOK.map((r) => [r.meaning, r]));
+  assert.equal(pages.size, BOOK.length, "no repeats");
+  assert.deepEqual([...new Set(TEXTS.map((r) => r.meaning))].filter((m) => !pages.has(m)), [], "meanings without a page");
+  assert.deepEqual([...pages.keys()].filter((m) => !TEXTS.some((r) => r.meaning === m)), [], "pages nobody can reach");
+  for (const { meaning, question, hint } of BOOK) {
+    assert.ok(question.includes("?") && question.length <= 170 && hint.length <= 90, meaning);
+    assert.doesNotMatch(question + hint, new RegExp(`\\b${meaning.replace(/[?]/g, "")}\\b`, "i"), `${meaning}: the answer is in there`);
+  }
+  for (const { lang, word, sound, meaning, picture } of TEXTS) assert.ok(picture && meaning && (lang === "en" ? sound === "-" : /^[a-zà-ǜ' ?]+$/.test(sound)), `${word}: ${sound}`);
+});
+
+test("words that Study teaches too are spelt and sounded the same way here", () => {
+  const study = require("../../study/site/js/data-language-words.js");
+  const bare = (s) => s.replace(/[.!?।。！？¿]/g, "").trim();
+  let same = 0;
+  for (const r of TEXTS) {
+    const twin = study.find((o) => o.lang === r.lang && bare(o.word) === bare(r.word));
+    if (!twin) continue;
+    same++;
+    assert.deepEqual([bare(r.sound), bare(r.meaning)], [bare(twin.sound), bare(twin.meaning)], r.word);
+  }
+  assert.ok(same > 40, `${same} in both`);
 });
