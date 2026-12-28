@@ -370,6 +370,7 @@
       J.dots().forEach((at, i) => { tap(at); eq(J.joined(), i + 1); });
       assert(/A star!/.test(said()) && board.classList.contains("done") && $(".dots-more"), said());
       eq(fill(), "#ffd43b");
+      assert(/^Joined by/.test($(".print-only").textContent), "a finished picture on paper is only signed");
       tap([200, 200]);
       assert(fill() !== "#ffd43b", "a tap gives another colour");
       button("🔄 Again").click();

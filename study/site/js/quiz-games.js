@@ -307,6 +307,17 @@
   const pencilCard = (lang) => () => el("div", { className: "widget quiz" }, el("h3", { textContent: "Magic pencil ✍️" }),
     el("p", { className: "hint", textContent: "Every letter lights up when you write it. Wobbly is fine!" }), pencilLink(lang));
 
+  // Two Maths games lead to Join the dots, in Art: the same counting in twos, fives and tens, with a surprise at the end.
+  // The link waits until the game is won, so nobody is called away in the middle.
+  const DOTS = "../../art/dots/";
+  const withDots = (game, text) => (opts) => {
+    const link = el("p", { className: "pencil-link", hidden: true }, el("a", { href: DOTS, textContent: `🔢 Join the dots: ${text}` }));
+    const solved = (opts && opts.solved) || noop;
+    const card = game({ ...opts, solved: () => { link.hidden = false; reveal(link); solved(); } });
+    card.append(link);
+    return card;
+  };
+
   const things = (set, ask) => (rand) => Q.groups(data["science-things"], set, ask, rand);
   const words = (lang, set) => (rand) => Q.words(data["language-words"], lang, set, rand);
   const wordQuiz = (lang, set, title) => quiz(title, `Read the ${Q.SENTENCES.includes(set) ? "sentence" : "word"}, then tap what it means.`, words(lang, set), "You know them all! 🎉");
@@ -318,7 +329,7 @@
   };
 
   const games = {
-    trayGame: quiz("Count the trays 🍽️", "Don't count one by one. Use the rows!", (rand) => Q.trays(rand), "Super counting! 🎉"),
+    trayGame: withDots(quiz("Count the trays 🍽️", "Don't count one by one. Use the rows!", (rand) => Q.trays(rand), "Super counting! 🎉"), "2 4 6"),
     sliceGame: quiz("Chutney slices 🥞", "Count the slices, then the green ones.", (rand) => Q.slices(rand), "Fair and square! 🎉"),
     trailGame: quiz("The number trail 👣", "Find the jump between the numbers.", (rand) => Q.trails(rand), "You cracked the trail! 🎉"),
     stateGame: quiz("Solid, liquid or gas? 🧊", "Does it keep its shape, pour, or float about?", things("state", "what is it?"), "Super sorting! 🎉"),
@@ -329,7 +340,7 @@
     changeGame: quiz("The snack shop 🛍️", "Count up from the price to the note.", (rand) => Q.changes(rand), "Ting! Best shopkeeper ever! 🎉"),
     clockGame: quiz("What's the time? 🕰️", "Short hand for the hour, long hand for the minutes.", (rand) => Q.clocks(rand), "Right on time! 🎉"),
     shapeGame: quiz("Shape detective 📐", "Count the sides. Tilting doesn't change a shape!", (rand) => Q.shapes(rand), "You're in great shape! 🎉"),
-    chartGame: quiz("Who came to the window? 📊", "Look at the top of each bar, then across to the number.", (rand) => Q.charts(rand), "That's proof! 🎉"),
+    chartGame: withDots(quiz("Who came to the window? 📊", "Look at the top of each bar, then across to the number.", (rand) => Q.charts(rand), "That's proof! 🎉"), "5 10 15"),
     percentGame: quiz("Sale day 🏷️", "10%: share by 10. 50%: halve it. 25%: halve it twice.", (rand) => Q.percents(rand), "Bargain hunter! 🎉"),
     areaGame: quiz("The dance floor 🕺", "Tiles inside, or steps around the edge? Read carefully!", (rand) => Q.areas(rand), "Let's dance! 🎉"),
     tempGame: quiz("Take the lift 🌡️", "Colder goes down, warmer goes up. Mind the zero!", (rand) => Q.temps(rand), "Cool work! 🎉"),

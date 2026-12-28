@@ -97,7 +97,7 @@
       say(lines, buttons());
     }
     // A good place to stop. After every few, Pongal counts them and thinks of something to do with somebody near; then it's more, or
-    // bye. `did()` when one is told, `next(go)` instead of go() when the child asks for another. The count is only for this visit.
+    // bye. "Just one more" after the goodbye means one. `did()` when one is told, `next(go)` instead of go() when the child asks for another. The count is only for this visit.
     function rests({ every, stop, more, bye, again }) {
       let n = 0;
       let last = 0;
@@ -106,7 +106,7 @@
         next(go) {
           if (n - last < every) return go();
           last = n;
-          return say([["pongal", stop(n)]], [[more, go], ["👋 Bye for now", () => say([["pongal", bye]], [[again, go]])]]);
+          return say([["pongal", stop(n)]], [[more, go], ["👋 Bye for now", () => say([["pongal", bye]], [[again, () => { last = n + 1 - every; go(); }]])]]);
         },
       };
     }

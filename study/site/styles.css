@@ -433,7 +433,7 @@ body { word-spacing: 0.06em; }
 .angle-known { fill: #f4c66d; stroke: #7a4a10; stroke-width: 2.5; stroke-linejoin: round; }
 .angle-rest { fill: #d8f0de; stroke: #7a4a10; stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linejoin: round; }
 .angle-num { font-size: 20px; font-weight: 700; text-anchor: middle; dominant-baseline: central; fill: #2b2118; }
-.pencil-link { text-align: center; margin: 0.9rem 0 0.2rem; }
+.pencil-link { text-align: center; margin: 0.9rem 0 0.2rem; scroll-margin-bottom: 3rem; } /* so the end of the card shows too, and More goes away */
 .pencil-link a { display: inline-block; padding: 0.6rem 1rem; border: 2px solid var(--accent); border-radius: 999px; font-weight: 700; text-decoration: none; }
 .trace-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
 

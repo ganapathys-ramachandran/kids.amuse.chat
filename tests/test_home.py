@@ -70,7 +70,7 @@ class HomeTests(unittest.TestCase):
 
     def test_every_moment_leads_to_a_real_page(self):
         moments = [a["href"] for a in self.page.all("a") if a.get("class") == "moment"]
-        self.assertGreaterEqual(len(moments), 6)
+        self.assertEqual(len(moments) % 4, 0, "two or four in a row, with no gap at the end")
         self.assertEqual(len(moments), len(set(moments)), "each moment leads somewhere of its own")
         for href in moments:
             address, _, place = href.partition("#")

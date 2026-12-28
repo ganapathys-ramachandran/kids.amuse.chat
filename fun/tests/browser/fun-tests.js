@@ -242,6 +242,9 @@
     assert(/^Bye! 👋/.test(lastBubble()) && labels().length === 1, String(labels()));
     await tap("Just one more");
     assert(!labels().includes(BYE), "and off we go again");
+    await finish();
+    await tap(next);
+    assert(labels().includes(BYE) && lastBubble().startsWith(`That's ${before + 1} `), `one more means one: ${lastBubble()}`);
   });
 
   // For every chat, including ones nobody has written a test for: tap about, and see that it never gets stuck.

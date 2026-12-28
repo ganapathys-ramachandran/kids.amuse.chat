@@ -62,7 +62,7 @@ together); private, free, no ads.
 - **Test browsers** (2026-12-28): Chrome sometimes hangs while starting on a busy computer. `engine/headless.py` starts it for every suite: 100 seconds, then one
   more try if it never answered. A page that answers with failing tests is never tried again.
 - **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
-  the top. Keep each corner's description to about ten words. Ten moments since the same day ("Two of us", "A long face").
+  the top. Keep each corner's description to about ten words. Twelve moments since the same day, so no row is left half empty (keep it a multiple of four).
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").

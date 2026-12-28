@@ -169,6 +169,22 @@
     });
   }
 
+  if (F.COUNT_BASE.endsWith("/maths")) test("counting in rows and in fives leads to Join the dots", async () => {
+    for (const [scene, words] of [["c1game", "2 4 6"], ["c9game", "5 10 15"]]) {
+      await go(scene);
+      const card = $$("#log .widget").pop();
+      const link = card.querySelector(".pencil-link a");
+      assert(link && link.getAttribute("href") === "../../art/dots/" && link.textContent.endsWith(words), `${scene}: ${link}`);
+      const total = Number(card.querySelector(".quiz-count").textContent.split(" of ")[1]);
+      for (let i = 0; i < total; i++) {
+        assert(!link.getClientRects().length, "nobody is called away in the middle of a game");
+        $$(".quiz-choices button", card)[card.round.answer].click();
+        if (i < total - 1) card.querySelector(".btn.small").click();
+      }
+      assert(link.getClientRects().length, "there when the game is won");
+    }
+  });
+
   test("PRIVACY: nothing stored or sent but the fixed chapter counts", async () => {
     assert(window.__spy.calls.length === 0, JSON.stringify(window.__spy.calls.slice(0, 3)));
     assert(window.__spy.errors.length === 0, JSON.stringify(window.__spy.errors.slice(0, 3)));

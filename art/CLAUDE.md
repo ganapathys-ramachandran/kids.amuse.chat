@@ -28,6 +28,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - **🔢 Join the dots** (2026-12-28; chosen over a greeting card, which needs a printer, and count-and-find, which Maths has): the next dot is always green, a wrong one
   is only named, and the picture's name comes at the end. A new picture is one entry in `dots-pictures.js`: dots at least 32 apart, numbers that don't touch
   (tested); look at it finished and unjoined. A tap on the finished picture changes its colour.
+  Linked from the home page ("Learning to count") and from Maths chapters 1 and 9 (`withDots` in Study's `quiz-games.js`).
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or

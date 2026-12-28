@@ -137,6 +137,7 @@
     board.append(svg("g", { class: "dots-more" }, ...picture.more.map(([tag, attrs]) => svg(tag, attrs))));
     board.classList.add("done");
     line.textContent = picture.say;
+    caption.textContent = "Joined by: ______________________";
     colour = 0;
   }
 
