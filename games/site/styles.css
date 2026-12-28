@@ -462,3 +462,18 @@ body { word-spacing: 0.06em; }
   .print-sheet p { margin: 0 0 0.4rem; font-size: 1.05rem; }
   .print-sheet svg { display: block; width: 100%; max-height: 84vh; }
 }
+
+/* A big screen (a car, a tablet on its side, a computer): everything a bit bigger, easier to read and tap from a seat */
+@media screen and (min-width: 62rem) and (min-height: 40rem) { html { font-size: 118.75%; } }
+/* end of the big screen */
+/* …but not where a tall board needs the height: its buttons must stay on the screen */
+html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { font-size: 100%; }
+
+/* Magic pencil on a wide screen: the letter on the left, buttons and the alphabet beside it */
+@media screen and (min-width: 56rem) {
+  body:has(#game > .trace-pad) { --max: 62rem; }
+  #game:has(> .trace-pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1.2rem; align-items: start; }
+  #game > :not(.trace-pad) { grid-column: 2; min-width: 0; }
+  #game > .trace-pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 136vh - 15rem); margin-top: 0; }
+  #game > .trace-bar { width: 100%; }
+}

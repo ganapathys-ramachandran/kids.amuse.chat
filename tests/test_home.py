@@ -179,6 +179,13 @@ class AssembleTests(unittest.TestCase):
                     here = re.findall(r'href="([^"]+)" aria-current="true"', nav)
                     self.assertEqual([(page.parent / h).resolve() for h in here], [out / page.relative_to(out).parts[0]])
 
+    def test_big_screens_get_bigger_letters_everywhere(self):
+        # The same few lines in every part (Music has its own wide layout), so no page feels different in the car.
+        parts = ("home", "study/site", "games/site", "stories/site", "fun/site", "art/site")
+        blocks = {re.search(r"/\* A big screen.*?/\* end of the big screen \*/", (ROOT / p / "styles.css").read_text(encoding="utf-8"), re.S).group(0) for p in parts}
+        self.assertEqual(len(blocks), 1, "the big screen styles differ between parts")
+        self.assertRegex(blocks.pop(), r"@media screen and \(min-width: 62rem\).*html \{ font-size: 1\d\d(\.\d+)?%; \}")
+
     def test_the_sections_bar_looks_the_same_everywhere(self):
         blocks = {re.search(r"/\* The sections bar.*?/\* end of the sections bar \*/", (ROOT / p / "site/styles.css").read_text(encoding="utf-8"), re.S).group(0)
                   for p in ("study", "games", "stories", "fun", "art", "music")}

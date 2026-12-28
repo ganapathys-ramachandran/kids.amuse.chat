@@ -206,3 +206,15 @@ body { word-spacing: 0.06em; }
   .colour-page { max-width: min(100%, 80vh); border: 0; break-inside: avoid; }
   .print-only { display: block; margin: 1rem 0 0; color: #000; font-size: 1.2rem; text-align: center; }
 }
+
+/* A big screen (a car, a tablet on its side, a computer): everything a bit bigger, easier to read and tap from a seat */
+@media screen and (min-width: 62rem) and (min-height: 40rem) { html { font-size: 118.75%; } }
+/* end of the big screen */
+
+/* Colouring on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
+@media screen and (min-width: 56rem) {
+  body:has(#art > .colour-page) { --max: 62rem; }
+  #art:has(> .colour-page) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1.2rem; align-items: start; }
+  #art > :not(.colour-page) { grid-column: 2; min-width: 0; }
+  #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
+}

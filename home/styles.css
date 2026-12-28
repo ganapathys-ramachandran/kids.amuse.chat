@@ -78,3 +78,7 @@ a.corner:hover { border-color: var(--accent); }
    little more room everywhere, and a bit more in buttons. */
 body { word-spacing: 0.06em; }
 .btn { word-spacing: 0.14em; }
+
+/* A big screen (a car, a tablet on its side, a computer): everything a bit bigger, easier to read and tap from a seat */
+@media screen and (min-width: 62rem) and (min-height: 40rem) { html { font-size: 118.75%; } }
+/* end of the big screen */
