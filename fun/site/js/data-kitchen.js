@@ -6,13 +6,13 @@
  {
   "topic": "hello",
   "who": "pongal",
-  "say": "Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: it's hot or sharp. Is there a food you can't eat? Swap it for one you can.",
+  "say": "Welcome to my kitchen! 🥣 I'm good at stirring, but I have no hands, so bring a grown-up. Every 🧑‍🍳 step is theirs: hot or sharp. A food you can't eat? Swap it. No time for the stove? Pick 🍋 or anything after it.",
   "tap": "-"
  },
  {
   "topic": "🍥 Idlis with a face",
   "who": "idly",
-  "say": "Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and peas, carrot and coconut bits for the faces. First, wash your hands.",
+  "say": "Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands.",
   "tap": "Washed! 🧼"
  },
  {
@@ -66,7 +66,7 @@
  {
   "topic": "🌮 Build-your-own tacos",
   "who": "taco",
-  "say": "Now everybody builds their own: beans, corn, tomato, avocado, a squeeze of lime. Not too full!",
+  "say": "The tortillas should be warm, not hot. Now everybody builds their own: beans, corn, tomato, avocado, a squeeze of lime. Not too full!",
   "tap": "Mine's too full"
  },
  {
@@ -78,13 +78,13 @@
  {
   "topic": "🍙 Onigiri triangles",
   "who": "onigiri",
-  "say": "Konnichiwa! You need: warm cooked rice (the short, sticky kind), a pinch of salt, cucumber sticks and strips of nori seaweed. Wash your hands.",
+  "say": "Konnichiwa! You need: warm cooked rice (the short, sticky kind), a pinch of salt, a piece of cucumber and strips of nori seaweed. Wash your hands.",
   "tap": "Washed! 🧼"
  },
  {
   "topic": "🍙 Onigiri triangles",
   "who": "onigiri",
-  "say": "🧑‍🍳 Check the rice: it should be warm, not hot. Then wet your hands and rub a little salt on them. Wet hands don't stick.",
+  "say": "🧑‍🍳 Cut the cucumber into thin sticks, and check the rice: it should be warm, not hot. Now you wet your hands and rub a little salt on them. Wet hands don't stick.",
   "tap": "Wet and salty"
  },
  {
@@ -108,7 +108,7 @@
  {
   "topic": "🍕 Bread pizzas",
   "who": "pizza",
-  "say": "Ciao! You need: slices of bread, tomato sauce, cheese, and things to put on top: sweetcorn, peppers, basil. Wash your hands.",
+  "say": "Ciao! You need: slices of bread, tomato sauce, cheese, and things to put on top: sweetcorn, peppers, basil. 🧑‍🍳 Slice the peppers. Wash your hands.",
   "tap": "Washed! 🧼"
  },
  {
@@ -138,38 +138,8 @@
  {
   "topic": "🍕 Bread pizzas",
   "who": "pizza",
-  "say": "Cut them up and share. If yours is a face, who gets the nose?",
+  "say": "🧑‍🍳 Cut them up. Then you share them out. If yours is a face, who gets the nose?",
   "tap": "Me! 😋"
- },
- {
-  "topic": "🍋 Lemon water",
-  "who": "poori",
-  "say": "My favourite in summer: nimbu paani! You need: a lemon, a jug of cold water, sugar and a tiny pinch of salt. Wash your hands.",
-  "tap": "Washed! 🧼"
- },
- {
-  "topic": "🍋 Lemon water",
-  "who": "poori",
-  "say": "Roll the lemon on the table and push down on it. It gets softer, and gives more juice.",
-  "tap": "Rolled"
- },
- {
-  "topic": "🍋 Lemon water",
-  "who": "poori",
-  "say": "🧑‍🍳 Cut the lemon in half. Then you squeeze! Catch the pips. They're trying to escape.",
-  "tap": "Got them!"
- },
- {
-  "topic": "🍋 Lemon water",
-  "who": "poori",
-  "say": "Stir in the water, two spoons of sugar and the pinch of salt. Taste. Too sour? More sugar. Too sweet? More lemon. You're the boss.",
-  "tap": "Just right"
- },
- {
-  "topic": "🍋 Lemon water",
-  "who": "poori",
-  "say": "Pour a glass for somebody who's been working hard. Watch their face when they drink it.",
-  "tap": "Cheers! 😋"
  },
  {
   "topic": "🍞 Cinnamon stars",
@@ -200,6 +170,36 @@
   "who": "churro",
   "say": "While they're still warm, dip them in the sugar. Flip. Now they look a bit like me!",
   "tap": "Yum! 😋"
+ },
+ {
+  "topic": "🍋 Lemon water",
+  "who": "poori",
+  "say": "My favourite in summer: nimbu paani! You need: a lemon, a jug of cold water, sugar and a tiny pinch of salt. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍋 Lemon water",
+  "who": "poori",
+  "say": "Roll the lemon on the table and push down on it. It gets softer, and gives more juice.",
+  "tap": "Rolled"
+ },
+ {
+  "topic": "🍋 Lemon water",
+  "who": "poori",
+  "say": "🧑‍🍳 Cut the lemon in half. Then you squeeze! Catch the pips. They're trying to escape.",
+  "tap": "Got them!"
+ },
+ {
+  "topic": "🍋 Lemon water",
+  "who": "poori",
+  "say": "Stir in the water, two spoons of sugar and the pinch of salt. Taste. Too sour? More sugar. Too sweet? More lemon. You're the boss.",
+  "tap": "Just right"
+ },
+ {
+  "topic": "🍋 Lemon water",
+  "who": "poori",
+  "say": "Pour a glass for somebody who's been working hard. Watch their face when they drink it.",
+  "tap": "Cheers! 😋"
  },
  {
   "topic": "🧆 Hummus, no stove",
@@ -324,13 +324,13 @@
  {
   "topic": "🍿 Bhel puri",
   "who": "poori",
-  "say": "A crunchy snack from the beaches of Mumbai. You need: puffed rice, a boiled potato, a tomato, sweet tamarind chutney from a jar, and sev, those thin crispy noodles. Wash your hands.",
+  "say": "A crunchy snack from the beaches of Mumbai. You need: puffed rice, a cold boiled potato, a tomato, sweet tamarind chutney from a jar, and sev, those thin crispy noodles. Wash your hands.",
   "tap": "Washed! 🧼"
  },
  {
   "topic": "🍿 Bhel puri",
   "who": "poori",
-  "say": "🧑‍🍳 Cut up the tomato. The boiled potato should be cold by now, so you can break it into small bits with your fingers.",
+  "say": "🧑‍🍳 Cut up the tomato. You break the cold potato into small bits with your fingers.",
   "tap": "Potato crumbs"
  },
  {
@@ -354,7 +354,7 @@
  {
   "topic": "🥬 Summer rolls",
   "who": "bao",
-  "say": "My cousins from Vietnam wear see-through coats! You need: round sheets of rice paper, a plate of warm water, lettuce, carrot, cucumber, mint, and cooked rice noodles. Wash your hands.",
+  "say": "My cousins from Vietnam wear see-through coats! You need: round sheets of rice paper, a plate of warm water, lettuce, carrot, cucumber, mint, and cooked rice noodles, cooled. Wash your hands.",
   "tap": "Washed! 🧼"
  },
  {

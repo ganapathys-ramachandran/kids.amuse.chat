@@ -165,4 +165,9 @@ test("join the dots: the right number of dots, far enough apart for a finger, wi
     });
   }
   assert.equal(Dots.dotNear(Dots.PICTURES[0].dots, 1, 1, 30), -1);
+  const n = Dots.PICTURES.length;
+  const read = (f) => require("node:fs").readFileSync(require("node:path").join(__dirname, "../..", f), "utf8");
+  for (const [file, words] of [["art/site/index.html", "surprise pictures"], ["README.md", "join-the-dots surprises"], ["art/CLAUDE.md", "hidden pictures"]]) {
+    assert.ok(read(file).includes(`${n} ${words}`), `${file} should say ${n} ${words}`);
+  }
 });

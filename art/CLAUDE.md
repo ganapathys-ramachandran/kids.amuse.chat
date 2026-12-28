@@ -9,7 +9,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 | `site/index.html` | Three cards (Draw pad, Colouring pages, Join the dots) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours, 🌈 rainbow + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
 | `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 42 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
-| `site/dots/` | Join the dots (2026-12-28): 12 hidden pictures in three sizes (up to 10, 20, 25 dots), counted in ones, twos, fives or tens; tap or slide; 🖨️ Print | `js/dots.js`, `js/dots-pictures.js` |
+| `site/dots/` | Join the dots (2026-12-28): 16 hidden pictures in three sizes (up to 10, 20, 25 dots), counted in ones, twos, fives or tens; tap or slide; 🖨️ Print | `js/dots.js`, `js/dots-pictures.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
   scenes as shape data. A shape's `move` (from `MOVES`) + optional `at` pivot pick its `.mv-*` animation in `styles.css`.
