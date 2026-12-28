@@ -1,7 +1,7 @@
 // Colouring pages: pick a colour (or 🌈, which changes on every tap) and a paint (plain, dots, stripes or
 // stars), then tap a shape to fill it. A new mandala every time, or a scene. When every shape is coloured the
 // picture comes alive; 🎬 plays it again. Shapes are buttons too (Tab, then Enter or Space). ↩️ Undo goes back
-// one tap. 💾 Save picture saves an SVG on this device.
+// one tap. 💾 Save picture saves an SVG on this device; 🖨️ Print opens the browser's own print box.
 (function (root) {
   "use strict";
   const A = root.ArtLogic;
@@ -88,6 +88,9 @@
   const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
   const again = el("button", { type: "button", className: "btn small", textContent: "🎬 Play again", hidden: true });
   const save = el("button", { type: "button", className: "btn small", textContent: "💾 Save picture" });
+
+  const print = el("button", { type: "button", className: "btn small", textContent: "🖨️ Print", hidden: typeof root.print !== "function" });
+  const caption = el("p", { className: "print-only" }); // on paper only: the picture's name and a line for the artist's
 
   const finished = () => fills.length > 0 && fills.every((f) => f !== WHITE);
   const calm = () => !!root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -192,6 +195,7 @@
     name = p;
     group = A.PAGE_LIST.find((x) => x.id === p).group;
     page = A.page(p, Math.random);
+    caption.textContent = `${page.name}, coloured by: ______________________`;
     clear();
     const chosen = pages.find((x) => x[0] === p)[1];
     pageRow.scrollLeft = chosen.offsetLeft - pageRow.offsetLeft - 40; // on a phone the row is wider than the screen
@@ -219,6 +223,12 @@
     count();
   });
   again.addEventListener("click", comeAlive);
+  // Paper and crayons: only the picture is printed (styles.css), just as it is on the screen.
+  print.addEventListener("click", () => {
+    picture.classList.remove("alive");
+    line.textContent = fills.every((f) => f === WHITE) ? "🖨️ Ask a grown-up about the printer. Then find your crayons! 🖍️" : "🖨️ Ask a grown-up about the printer. For an empty one to colour, tap 🧹 first.";
+    root.print();
+  });
   save.addEventListener("click", () => {
     const copy = picture.cloneNode(true);
     copy.setAttribute("xmlns", SVG);
@@ -238,7 +248,8 @@
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow),
     el("div", { className: "row-buttons paints", role: "group", "aria-label": "Paints" }, ...paints.map((x) => x[1])),
     holder,
-    el("div", { className: "row-buttons" }, again, undoBtn, fresh, save),
+    el("div", { className: "row-buttons" }, again, undoBtn, fresh, save, print),
+    caption,
     line
   );
   showPage("mandala");

@@ -207,6 +207,21 @@
       button("🧹 Start again").click();
       assert($$(".colour-svg [data-id]").every((s) => s.getAttribute("fill") === "#ffffff"));
     });
+    test("🖨️ Print opens the browser's print box, with the picture's name for the paper", async () => {
+      const real = window.print;
+      let times = 0;
+      window.print = () => times++;
+      button("🐢 Turtle").click();
+      button("🖨️ Print").click();
+      assert(/crayons/.test($(".art-line").textContent), "an empty page is for crayons");
+      $$(".colour-svg [data-id]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      button("🖨️ Print").click();
+      assert(/empty one/.test($(".art-line").textContent), $(".art-line").textContent);
+      window.print = real;
+      eq(times, 2);
+      eq($(".print-only").textContent, "Turtle, coloured by: ______________________");
+      eq(getComputedStyle($(".print-only")).display, "none", "only on paper");
+    });
     test("💾 Save picture downloads an SVG made on this device", async () => {
       button("⚪ Dots").click();
       $$(".colour-svg [data-id]")[0].dispatchEvent(new MouseEvent("click", { bubbles: true }));
