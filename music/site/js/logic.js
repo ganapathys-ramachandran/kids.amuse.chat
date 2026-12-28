@@ -403,8 +403,27 @@
   const songById = (id) => SONGS.find((s) => s.id === id) || null;
 
   /** A lesson waits for the right key each time: no timer, no score to lose, only progress. */
-  function createLesson(song) {
-    return { kind: "song", song, piece: song, notes: parseSong(song.notes), index: 0, mistakes: 0, done: false };
+  function createLesson(song, byHeart = false) {
+    return { kind: "song", song, piece: song, notes: parseSong(song.notes), ...fresh(byHeart) };
+  }
+
+  // `tries` counts wrong tries at the note it waits for now; `helped`, the notes the glow had to show by heart.
+  const fresh = (byHeart) => ({ index: 0, mistakes: 0, done: false, byHeart, tries: 0, helped: 0 });
+  const TRIES = 2;
+
+  /** Does the next key or pad glow? By heart only the first one does, or one missed twice: nobody stays stuck. */
+  const lessonGlows = (lesson) => Boolean(lessonTarget(lesson)) && (!lesson.byHeart || lesson.index === 0 || lesson.tries >= TRIES);
+
+  function missed(lesson) {
+    lesson.mistakes++;
+    lesson.tries++;
+    if (lesson.byHeart && lesson.index > 0 && lesson.tries === TRIES) lesson.helped++;
+  }
+
+  function movedOn(lesson) {
+    lesson.tries = 0;
+    lesson.index++;
+    lesson.done = lesson.index >= lesson.notes.length;
   }
 
   const lessonTarget = (lesson) => (lesson && !lesson.done ? lesson.notes[lesson.index] : null);
@@ -414,11 +433,10 @@
     const target = lessonTarget(lesson);
     if (!target) return { ok: false, done: Boolean(lesson && lesson.done) };
     if (midi !== target.midi) {
-      lesson.mistakes++;
+      missed(lesson);
       return { ok: false, done: false, hint: midi < target.midi ? "higher" : "lower" };
     }
-    lesson.index++;
-    lesson.done = lesson.index >= lesson.notes.length;
+    movedOn(lesson);
     return { ok: true, done: lesson.done };
   }
 
@@ -469,8 +487,8 @@
   const rhythmById = (id) => RHYTHMS.find((r) => r.id === id) || null;
 
   /** Same idea as a song lesson: it waits for the right pad, with no timer and no score. */
-  function createRhythmLesson(rhythm) {
-    return { kind: "rhythm", rhythm, piece: rhythm, notes: parseRhythm(rhythm.strokes), index: 0, mistakes: 0, done: false };
+  function createRhythmLesson(rhythm, byHeart = false) {
+    return { kind: "rhythm", rhythm, piece: rhythm, notes: parseRhythm(rhythm.strokes), ...fresh(byHeart) };
   }
 
   /** Hitting a pad during a rhythm lesson: the right stroke moves on; a wrong one says which it was. */
@@ -478,11 +496,10 @@
     const target = lessonTarget(lesson);
     if (!target || lesson.kind !== "rhythm") return { ok: false, done: Boolean(lesson && lesson.done) };
     if (drum !== target.drum) {
-      lesson.mistakes++;
+      missed(lesson);
       return { ok: false, done: false, played: drum };
     }
-    lesson.index++;
-    lesson.done = lesson.index >= lesson.notes.length;
+    movedOn(lesson);
     return { ok: true, done: lesson.done };
   }
 
@@ -510,7 +527,7 @@
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,
-    SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget,
+    SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline,
   };

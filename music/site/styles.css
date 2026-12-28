@@ -244,6 +244,8 @@ button { font: inherit; color: inherit; }
 .stroke-tha { border-left-color: #a5521b; }
 .stroke-dhi { border-left-color: #2f6f73; }
 .stroke-nam { border-left-color: #8a5a8c; }
+.small-btn.small-btn-star { background: var(--accent); color: var(--accent-ink); }
+.small-btn[hidden] { display: none; }
 .lesson-status { margin: 0.3rem 0; min-height: 2.8em; line-height: 1.4; font-weight: 700; }
 .lesson-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .small-btn {

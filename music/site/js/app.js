@@ -414,8 +414,10 @@
     }
     $("lesson-listen").addEventListener("click", listen);
     $("lesson-restart").addEventListener("click", () => {
-      if (lesson && lesson.kind === "song") startLesson(lesson.song.id);
-      else if (lesson) startRhythm(lesson.rhythm.id);
+      if (lesson) startAgain(lesson.byHeart);
+    });
+    $("lesson-heart").addEventListener("click", () => {
+      if (lesson) startAgain(true);
     });
     $("lesson-stop").addEventListener("click", stopLesson);
   }
@@ -425,24 +427,27 @@
     for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
 
-  function startLesson(id) {
+  const startAgain = (byHeart) => (lesson.kind === "song" ? startLesson : startRhythm)(lesson.piece.id, byHeart);
+  const ASLEEP = "The glow is asleep 🙈. Play what you remember. If you're stuck, it wakes up.";
+
+  function startLesson(id, byHeart = false) {
     const song = L.songById(id);
     if (!song) return;
     stopListening();
-    lesson = L.createLesson(song);
+    lesson = L.createLesson(song, byHeart);
     markPicked("song-" + id);
     setOctave(L.octaveForSong(lesson.notes));
-    openLesson(`From ${song.from}. Play the glowing key; take your time, it waits for you.`, $("keyboard"));
+    openLesson(byHeart ? ASLEEP : `From ${song.from}. Play the glowing key; take your time, it waits for you.`, $("keyboard"));
   }
 
   /** A mridangam rhythm: same lesson box, but the pads glow instead of the keys. */
-  function startRhythm(id) {
+  function startRhythm(id, byHeart = false) {
     const rhythm = L.rhythmById(id);
     if (!rhythm) return;
     stopListening();
-    lesson = L.createRhythmLesson(rhythm);
+    lesson = L.createRhythmLesson(rhythm, byHeart);
     markPicked("rhythm-" + id);
-    openLesson(`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad (or keys 1 to 4); it waits for you. Listen first to hear the beat.`, $("drums"));
+    openLesson(byHeart ? ASLEEP : `${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad (or keys 1 to 4); it waits for you. Listen first to hear the beat.`, $("drums"));
     setKit("mridangam"); // after the strip exists: switching kits redraws the lesson
   }
 
@@ -488,26 +493,46 @@
   function lessonKey(midi) {
     const res = L.lessonPress(lesson, midi);
     if (!res.ok && !res.done) {
-      $("lesson-status").textContent = `Almost! The glowing key is a little ${res.hint}. Try again.`;
+      $("lesson-status").textContent = L.lessonGlows(lesson) ? `Almost! The glowing key is a little ${res.hint}. Try again.` : `Almost! It's a little ${res.hint}. Try again.`;
+      showGuide();
       return;
     }
     renderLesson();
+    if (res.ok && res.done) lightWave(keyEls);
   }
 
   function rhythmHit(drum) {
     const res = L.rhythmPress(lesson, drum);
     if (!res.ok && !res.done) {
       const want = L.drumById(L.lessonTarget(lesson).drum);
-      $("lesson-status").textContent = `Almost! That was ${L.drumById(res.played).name}; the glowing pad is ${want.name}. Try again.`;
+      $("lesson-status").textContent = `Almost! That was ${L.drumById(res.played).name}` + (L.lessonGlows(lesson) ? `; the glowing pad is ${want.name}. Try again.` : ". Try another one.");
+      showGuide();
       return;
     }
     renderLesson();
+    if (res.ok && res.done) lightWave(L.STROKES.map((id) => $("pad-" + id)));
+  }
+
+  /** The bow at the end of a piece: a light runs along the keys or pads, there and back. */
+  function lightWave(nodes) {
+    if (root.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const seen = nodes.filter((n) => n && n.offsetParent);
+    const path = seen.concat(seen.slice(0, -1).reverse());
+    path.forEach((n, i) => light(n, "loop-lit", 0.25 + i * 0.05, 0.12));
+  }
+
+  /** What to say at the end, in two short lines on a small phone. By heart, the glow's help is counted kindly, never scolded. */
+  function applause(what) {
+    if (!lesson.byHeart) return `👏 You played all ${lesson.notes.length} ${what}! Now try it 🙈 by heart.`;
+    if (!lesson.mistakes) return "🌟 By heart, and not one slip! Play it for somebody.";
+    if (!lesson.helped) return "🌟 You played it all by heart! Play it for somebody.";
+    return `🌟 By heart! The glow helped ${lesson.helped === 1 ? "once" : lesson.helped + " times"}. Again?`;
   }
 
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
     const target = L.lessonTarget(lesson);
-    if (!target || lesson.kind !== "song") return null;
+    if (!target || lesson.kind !== "song" || !L.lessonGlows(lesson)) return null;
     const index = target.midi - L.BASE_MIDI - 12 * state.octave;
     return index >= 0 && index < keyEls.length ? index : null;
   }
@@ -515,7 +540,7 @@
   function showGuide() {
     const g = guideIndex();
     keyEls.forEach((k, i) => k.classList.toggle("guide", i === g));
-    const t = lesson && lesson.kind === "rhythm" ? L.lessonTarget(lesson) : null;
+    const t = lesson && lesson.kind === "rhythm" && L.lessonGlows(lesson) ? L.lessonTarget(lesson) : null;
     for (const d of L.DRUMS) {
       const p = $("pad-" + d.id);
       if (p) p.classList.toggle("guide", Boolean(t) && t.drum === d.id); // pads may not be built yet
@@ -526,19 +551,27 @@
     if (!lesson) return;
     if (lesson.kind === "rhythm") renderRhythm();
     else renderSong();
+    const offer = lesson.done && !lesson.byHeart; // takes the place of Listen, so nothing moves
+    $("lesson-heart").hidden = !offer;
+    $("lesson-listen").hidden = offer;
     followStrip();
   }
+
+  /** By heart, the notes still to come are question marks (their dashes still say which are long). */
+  const lessonHides = (i) => lesson.byHeart && i > 0 && i >= lesson.index && !(i === lesson.index && L.lessonGlows(lesson));
 
   function renderSong() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
-      chip.textContent = L.nameOf(n.midi, state.naming) + (n.beats > 1 ? " " + "–".repeat(n.beats - 1) : "");
+      chip.textContent = (lessonHides(i) ? "?" : L.nameOf(n.midi, state.naming)) + (n.beats > 1 ? " " + "–".repeat(n.beats - 1) : "");
       chip.classList.toggle("done", i < lesson.index);
       chip.classList.toggle("now", i === lesson.index && !lesson.done);
     });
     const target = L.lessonTarget(lesson);
     if (lesson.done) {
-      $("lesson-status").textContent = `You played all ${lesson.notes.length} notes of ${lesson.piece.title}! Play it again, or try it on another instrument.`;
+      $("lesson-status").textContent = applause("notes");
+    } else if (lessonHides(lesson.index)) {
+      $("lesson-status").textContent = `Note ${lesson.index + 1} of ${lesson.notes.length}: what comes next?`;
     } else {
       const i = guideIndex();
       const key = i == null ? "" : ` (computer key ${L.codeLabel(L.PIANO_CODES[i])})`;
@@ -550,17 +583,18 @@
   function renderRhythm() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
-      chip.textContent = L.drumById(n.drum).name + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
+      chip.textContent = (lessonHides(i) ? "?" : L.drumById(n.drum).name) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
       chip.classList.toggle("done", i < lesson.index);
       chip.classList.toggle("now", i === lesson.index && !lesson.done);
     });
     const target = L.lessonTarget(lesson);
     if (lesson.done) {
-      $("lesson-status").textContent = `You played all ${lesson.notes.length} strokes of ${lesson.piece.title}! Play it again, try it with Listen, or record it into the loop.`;
+      $("lesson-status").textContent = applause("strokes");
     } else {
       const d = L.drumById(target.drum);
       const away = state.kit === d.kit ? "" : " Switch the drums to Mridangam to play along.";
-      $("lesson-status").textContent = `Stroke ${lesson.index + 1} of ${lesson.notes.length}: ${d.name} (${d.hint}, computer key ${L.codeLabel(d.code)}).${away}`;
+      const what = lessonHides(lesson.index) ? "what comes next?" : `${d.name} (${d.hint}, computer key ${L.codeLabel(d.code)}).`;
+      $("lesson-status").textContent = `Stroke ${lesson.index + 1} of ${lesson.notes.length}: ${what}${away}`;
     }
     showGuide();
   }

@@ -749,9 +749,82 @@
     }
     assert(app.lesson.done);
     eq($$("#keyboard .key.guide").length, 0);
-    assert($("#lesson-status").textContent.startsWith("You played all 16 notes of Sarali varisai 1!"), $("#lesson-status").textContent);
+    assert($("#lesson-status").textContent.startsWith("👏 You played all 16 notes!"), $("#lesson-status").textContent);
     eq($$("#lesson-notes .lesson-note").slice(0, 3).map((n) => n.textContent), ["Sa", "Ri", "Ga"]);
     assert(callsOf("noteOn").every((c) => c.voice === "veena"));
+  });
+
+  const shown = (id) => $(id).offsetParent !== null;
+  const playGlow = (kind) => {
+    while (!app.lesson.done) $(kind === "song" ? "#keyboard .key.guide" : "#drums .pad.guide").click();
+  };
+  const indexNow = () => L.lessonTarget(app.lesson).midi - L.BASE_MIDI - 12 * app.state.octave;
+
+  test("🙈 By heart: offered at the end of a song in Listen's place; the notes hide and the glow sleeps", () => {
+    fresh();
+    $("#song-buns").click();
+    assert(!shown("#lesson-heart") && shown("#lesson-listen"), "not before the song is learnt");
+    playGlow("song");
+    assert(shown("#lesson-heart") && !shown("#lesson-listen"));
+    const top = keys()[0].getBoundingClientRect().top - $("#lesson").getBoundingClientRect().top;
+    $("#lesson-heart").click();
+    assert(!shown("#lesson-heart") && shown("#lesson-listen"), "Listen is back, to hear how it goes");
+    assert(Math.abs(keys()[0].getBoundingClientRect().top - $("#lesson").getBoundingClientRect().top - top) < 30, "the keys stay about where they were");
+    eq($$("#lesson-notes .lesson-note").slice(0, 4).map((n) => n.textContent), ["E", "?", "? –", "?"], "only the first is told");
+    eq($("#keyboard .key.guide"), keys()[4], "and glows");
+    keys()[4].click();
+    eq($$("#keyboard .key.guide").length, 0, "then the glow sleeps");
+    eq($("#lesson-status").textContent, "Note 2 of 17: what comes next?");
+    keys()[7].click();
+    eq([$("#lesson-status").textContent, $$("#keyboard .key.guide").length], ["Almost! It's a little lower. Try again.", 0]);
+    keys()[7].click();
+    eq($("#keyboard .key.guide"), keys()[2], "stuck: it wakes up");
+    keys()[2].click();
+    eq($$("#lesson-notes .lesson-note")[1].textContent, "D", "a note played is a note shown");
+    while (!app.lesson.done) keys()[indexNow()].click();
+    eq($("#lesson-status").textContent, "🌟 By heart! The glow helped once. Again?");
+    $("#lesson-restart").click();
+    assert(app.lesson.byHeart && app.lesson.index === 0, "From the top stays by heart");
+    while (!app.lesson.done) keys()[indexNow()].click();
+    assert(/not one slip/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    $("#song-buns").click();
+    assert(!app.lesson.byHeart, "picking the song brings the glow back");
+  });
+
+  test("🙈 By heart works for a rhythm, too, and switching the note names tells nothing", () => {
+    fresh();
+    $("#rhythm-tdtn1").click();
+    playGlow("rhythm");
+    $("#lesson-heart").click();
+    eq(glowingPads(), ["pad-tha"]);
+    pad("tha").click();
+    eq([glowingPads(), $("#lesson-status").textContent], [[], "Stroke 2 of 16: what comes next?"]);
+    pad("nam").click();
+    eq($("#lesson-status").textContent, "Almost! That was Nam. Try another one.");
+    pad("nam").click();
+    eq(glowingPads(), ["pad-dhi"]);
+    fresh();
+    $("#song-buns").click();
+    playGlow("song");
+    $("#lesson-heart").click();
+    $("#names-sargam").click();
+    eq($$("#lesson-notes .lesson-note").slice(0, 2).map((n) => n.textContent), ["Ga", "?"]);
+  });
+
+  test("a light runs along the keys at the end of a song, there and back, without a sound", async () => {
+    fresh();
+    $("#song-buns").click();
+    playGlow("song");
+    const n = since().length;
+    const lit = new Set();
+    for (let t = 0; t < 2500; t += 10) {
+      $$("#keyboard .key.loop-lit").forEach((k) => lit.add(k));
+      await sleep(10);
+    }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    eq(lit.size, still ? 0 : keys().filter((k) => k.offsetParent).length);
+    eq($$("#keyboard .key.loop-lit").length, 0, "and goes out");
+    assert(!since().slice(n).some((c) => /note|drum/i.test(c.fn) && c.fn !== "noteOff"), "no sound");
   });
 
   test("the keys come before the settings, and a lesson sits right above what it is played on", () => {
@@ -881,7 +954,7 @@
     }
     assert(app.lesson.done);
     eq(glowingPads(), []);
-    assert($("#lesson-status").textContent.startsWith(`You played all ${n} strokes of An 8-beat groove!`), $("#lesson-status").textContent);
+    assert($("#lesson-status").textContent.startsWith(`👏 You played all ${n} strokes!`), $("#lesson-status").textContent);
     eq($$("#lesson-notes .lesson-note")[0].textContent, "Thom –");
   });
 

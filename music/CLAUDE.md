@@ -32,6 +32,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   London Bridge, When the Saints, This Old Man, Brahms' Lullaby (2026-12-28: notes checked against Wikipedia's scores, a harmonica tab and
   karnatik.com's lesson book; how long to hold each note in Saints and This Old Man is from memory). Buttons are in `SONG_GROUPS`, easy first. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
   `|` phrase); tests check every song fits the phone keyboard.
+- **🙈 By heart** (2026-12-28): a learnt song ended in one plain sentence. Now a light runs along the keys (`lightWave`, off with reduced motion) and the lesson offers
+  the same song by heart: notes are question marks, only the first key glows, and a note missed twice glows (`lessonGlows` in `logic.js`), so nobody is stuck.
+  The button takes Listen's place, so the keys don't move. Rhythms too. The end counts the glow's help kindly; nothing is kept.
 - **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
   the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
   Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes

@@ -480,6 +480,32 @@ test("a lesson waits for the right note, counts tries, and finishes", () => {
   assert.equal(L.lessonTarget(null), null);
 });
 
+test("by heart: only the first note glows, and any note missed twice; the help is counted once", () => {
+  for (const lesson of [L.createLesson(L.songById("buns"), true), L.createRhythmLesson(L.rhythmById("tdtn1"), true)]) {
+    const right = () => (lesson.kind === "song" ? L.lessonPress(lesson, L.lessonTarget(lesson).midi) : L.rhythmPress(lesson, L.lessonTarget(lesson).drum));
+    const wrong = () => (lesson.kind === "song" ? L.lessonPress(lesson, 1) : L.rhythmPress(lesson, "kick"));
+    assert.equal(L.lessonGlows(lesson), true, "somewhere to start");
+    right();
+    assert.equal(L.lessonGlows(lesson), false);
+    wrong();
+    assert.equal(L.lessonGlows(lesson), false, "one more try first");
+    wrong();
+    assert.equal(L.lessonGlows(lesson), true, "nobody stays stuck");
+    wrong();
+    assert.equal(lesson.helped, 1);
+    right();
+    assert.equal(L.lessonGlows(lesson), false, "asleep again");
+    wrong();
+    while (!lesson.done) right();
+    assert.deepEqual([lesson.helped, lesson.mistakes, L.lessonGlows(lesson)], [1, 4, false]);
+  }
+  const plain = L.createLesson(L.songById("buns"));
+  L.lessonPress(plain, 64);
+  L.lessonPress(plain, 1);
+  assert.deepEqual([plain.byHeart, L.lessonGlows(plain), plain.helped], [false, true, 0], "a first lesson always glows");
+  assert.equal(L.lessonGlows(null), false);
+});
+
 test("song timeline: notes back to back, long notes last longer, a small gap between", () => {
   const t = L.songTimeline(L.parseSong("C D- E"), 120);
   assert.deepEqual(t.map((n) => n.at), [0, 0.5, 1.5]);
