@@ -621,6 +621,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "cave-that-talked",
+  "title": "The Cave That Talked",
+  "picture": "🦊🕳️",
+  "riddle": "They went into the cave, but they never came out. What did the jackal see on the ground?",
+  "hint": "A lion leaves them behind with every step.",
+  "answer": "footprints"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "cave-that-talked",
+  "title": "பேசிய குகை",
+  "picture": "🦊🕳️",
+  "riddle": "அவை குகைக்குள் போயின, ஆனால் வெளியே வரவே இல்லை. நரி தரையில் என்ன பார்த்தது?",
+  "hint": "சிங்கம் நடக்கும் ஒவ்வொரு அடியிலும் இவற்றை விட்டுச் செல்லும்.",
+  "answer": "தடங்கள்"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
