@@ -46,6 +46,12 @@
   "langs": "ta hi sa es de zh"
  },
  {
+  "kind": "words",
+  "set": "poem",
+  "name": "📜 Poem words",
+  "langs": "ta hi sa es de zh"
+ },
+ {
   "kind": "lines",
   "set": "talk",
   "name": "💬 Talk time",
@@ -61,6 +67,12 @@
   "kind": "lines",
   "set": "time",
   "name": "⏰ Time travel",
+  "langs": "ta hi sa es de zh"
+ },
+ {
+  "kind": "lines",
+  "set": "story",
+  "name": "📖 A little story",
   "langs": "ta hi sa es de zh"
  }
 ];

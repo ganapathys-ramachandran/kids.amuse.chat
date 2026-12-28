@@ -125,7 +125,7 @@
         const link = $$("#log .pencil-link a").pop();
         assert(link && link.getAttribute("href") === `../../games/trace/#${key}`, `${scene}: ${link}`);
       }
-      for (const [scene, to] of [["c4game", "words/hello"], ["c5game", "words/numbers"], ["c6game", "words/animals"], ["c9game", "lines/talk"]]) {
+      for (const [scene, to] of [["c4game", "words/hello"], ["c5game", "words/numbers"], ["c6game", "words/animals"], ["c9game", "lines/talk"], ["c14game", "lines/story"], ["c15game", "words/poem"]]) {
         await go(scene);
         const link = $$("#log .widget").pop().querySelector(".pencil-link a");
         assert(link && link.getAttribute("href") === `../../games/trace/#${key}-${to}`, `${scene}: ${link}`);

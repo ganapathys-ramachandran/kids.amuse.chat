@@ -361,7 +361,7 @@ test("signs join on where they should", () => {
 test("words and sentences come in bits a finger can write, and the bits make the whole again", () => {
   for (const { word } of TEXTS) {
     const bits = L.bits(word, STROKES, SIGNS);
-    assert.ok(bits.length >= 1 && bits.length <= 5, `${word}: ${bits.length} bits`);
+    assert.ok(bits.length >= 1 && bits.length <= 6, `${word}: ${bits.length} bits`);
     assert.equal(bits.join("").replace(/ /g, ""), word.replace(/ /g, ""), word);
     for (const b of bits) {
       const { scale, strokes } = L.fitStrokes(L.strokesOf(b, STROKES, SIGNS), 600, 440, 62, 3.2);

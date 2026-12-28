@@ -61,9 +61,10 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   📖 Book) x seven languages; links: `trace/#ta`, `#ta-words`, `#ta-lines`, `#ta-book`.
   - **A shelf for each Study chapter** (loop, 2026-12-28): `trace-sets.md` lists them; the words are Study's own `language-words.md`, so they can't
     drift apart. `#ta-words/numbers` is what the chapter's game in Study links to (`WRITE` in `quiz-games.js`; `tests/links.test.js` checks both
-    ways). All six Study languages have every shelf (Mandarin's 66 extra characters: 2026-12-28). New characters: draw them over a real font on a
+    ways). All six Study languages have every shelf (Mandarin's 92 extra characters: 2026-12-28), the High school story
+    (`#ta-lines/story`: write it line by line) and poem words included. New characters: draw them over a real font on a
     10-unit grid. Sentences are split by word (`hanBits`, the browser's
-    `Intl.Segmenter`), two or three characters at a time. Stroke order was checked against the stroke-keyboard table in macOS (`Stroke.dictionary`), which lists 67 of our 109; the rest
+    `Intl.Segmenter`), two or three characters at a time. Stroke order was checked against the stroke-keyboard table in macOS (`Stroke.dictionary`), which lists 90 of our 135; the rest
     (mostly four strokes or fewer) follow the usual rules. Still ask a fluent reader.
   - Tables: `trace-spell.md` (words), `trace-lines.md` (sentences), `trace-book.md` (one riddle and hint per *meaning*, shared by all languages),
     `trace-signs.md` (Tamil and Devanagari vowel signs and how they join on). `join()` in `trace-logic.js` puts a cluster together; a joined
