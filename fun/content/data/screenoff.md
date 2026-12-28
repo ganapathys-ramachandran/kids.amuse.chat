@@ -27,6 +27,11 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | ⏳ Waiting | onigiri | **Finger numbers.** On three, everybody shows some fingers of one hand. Before that, say how many there'll be all together! | Another one |
 | ⏳ Waiting | onigiri | **Back letters.** Ask somebody in your family first. Then draw a letter on their back with your finger. Can they guess it? Then try a whole word. | Another one |
 | ⏳ Waiting | onigiri | **The quiet minute.** Close your eyes and put up your hand when you think one minute is over. Somebody checks a watch. It's harder than it sounds! | Who's next in line? |
+| 🛒 At the shops | vada | First, a rule: stay so close that you could touch the trolley. Detectives never lose their grown-up. Ready? | Hand on the trolley! |
+| 🛒 At the shops | vada | **What's next?** A grown-up looks at the list and gives clues. *It's round, it's red, and it hides in sambar.* Who can spot it first? | Another one |
+| 🛒 At the shops | vada | **Rainbow hunt.** Find something red, then orange, then yellow… all the way to purple. Point with your nose. Hands stay out of the tomatoes. | Another one |
+| 🛒 At the shops | vada | **Heavy or light?** Pick up two things that won't break, one in each hand. Which one is heavier? Then look for the numbers on the packets. Were your hands right? | Another one |
+| 🛒 At the shops | vada | **How many?** Before you pay, everybody guesses how many things are in the trolley. Then count them out, one by one. The best guess carries the bread. *The case is closed.* | Off to pay! |
 | 🚶 On a walk | injera | **Alphabet walk.** Find something that starts with A, then B, then C… X is allowed to be silly. | Another one |
 | 🚶 On a walk | injera | **Five, four, three.** Five things you see, four things you hear, three things you smell. Hmm, that one's somebody's lunch. | Another one |
 | 🚶 On a walk | injera | **Leader, leader.** Walk like the one in front. Tiptoe, hop, wobble like a duck. After twenty steps, somebody else leads. | Another one |
@@ -34,6 +39,11 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 🌙 Before bed | pongal | **Three good things.** Lie down. Say three good things about today. Very small ones count: *the soup was warm.* | One more, please |
 | 🌙 Before bed | pongal | **Cloud trip.** Close your eyes. We're sitting on a cloud. Where is it going? You say one thing we see, then I say one. Slowly… | One more, please |
 | 🌙 Before bed | pongal | **Sleepy toes.** Say good night to your toes, then your knees, then your tummy… all the way up. Not many people get to the ears. | Good night, toes |
+| 🤒 Ill in bed | dosa | Oh dear. Here are small games for a slow day. You can play them all lying down. If you fall asleep in the middle, you win. And if you feel worse, tell your grown-up straight away. | Lying down |
+| 🤒 Ill in bed | dosa | **Squeeze for yes.** No voice needed! Somebody holds your hand and asks silly questions. One squeeze is yes, two are no. *Is there a camel under your bed?* | Another one |
+| 🤒 Ill in bed | dosa | **Blanket hills.** Your knees are mountains. Two fingers go for a walk over them. Who are they, and where are they going? Mind the landslide! | Another one |
+| 🤒 Ill in bed | dosa | **Three wishes.** Today you're the king or queen of the bed. Send somebody off on three small, silly jobs. *Bring me a sock with a hat on.* | Another one |
+| 🤒 Ill in bed | dosa | **When I'm better.** Take turns: what shall we do first when you're well again? And after that? *I'm going to be very, very crispy.* | Get well soon 💛 |
 | 👋 Friends are here | churro | **Don't laugh.** Sit in a circle, with very serious faces. The first one says *ha*. The next one says *ha ha*. Then *ha ha ha*. Who can stay serious the longest? | Another one |
 | 👋 Friends are here | churro | **Museum at night.** One of you is the guard. The others are statues. When the guard looks away, the statues move. When the guard turns round… nobody moved. *Honestly.* | Another one |
 | 👋 Friends are here | churro | **Robot friend.** A robot does exactly what you say, and nothing else. *Two steps. Turn left. Lift your arm.* Can you get your robot to sit on a chair? | Another one |

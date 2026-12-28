@@ -112,6 +112,36 @@
   "tap": "Who's next in line?"
  },
  {
+  "topic": "🛒 At the shops",
+  "who": "vada",
+  "say": "First, a rule: stay so close that you could touch the trolley. Detectives never lose their grown-up. Ready?",
+  "tap": "Hand on the trolley!"
+ },
+ {
+  "topic": "🛒 At the shops",
+  "who": "vada",
+  "say": "**What's next?** A grown-up looks at the list and gives clues. *It's round, it's red, and it hides in sambar.* Who can spot it first?",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🛒 At the shops",
+  "who": "vada",
+  "say": "**Rainbow hunt.** Find something red, then orange, then yellow… all the way to purple. Point with your nose. Hands stay out of the tomatoes.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🛒 At the shops",
+  "who": "vada",
+  "say": "**Heavy or light?** Pick up two things that won't break, one in each hand. Which one is heavier? Then look for the numbers on the packets. Were your hands right?",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🛒 At the shops",
+  "who": "vada",
+  "say": "**How many?** Before you pay, everybody guesses how many things are in the trolley. Then count them out, one by one. The best guess carries the bread. *The case is closed.*",
+  "tap": "Off to pay!"
+ },
+ {
   "topic": "🚶 On a walk",
   "who": "injera",
   "say": "**Alphabet walk.** Find something that starts with A, then B, then C… X is allowed to be silly.",
@@ -152,6 +182,36 @@
   "who": "pongal",
   "say": "**Sleepy toes.** Say good night to your toes, then your knees, then your tummy… all the way up. Not many people get to the ears.",
   "tap": "Good night, toes"
+ },
+ {
+  "topic": "🤒 Ill in bed",
+  "who": "dosa",
+  "say": "Oh dear. Here are small games for a slow day. You can play them all lying down. If you fall asleep in the middle, you win. And if you feel worse, tell your grown-up straight away.",
+  "tap": "Lying down"
+ },
+ {
+  "topic": "🤒 Ill in bed",
+  "who": "dosa",
+  "say": "**Squeeze for yes.** No voice needed! Somebody holds your hand and asks silly questions. One squeeze is yes, two are no. *Is there a camel under your bed?*",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🤒 Ill in bed",
+  "who": "dosa",
+  "say": "**Blanket hills.** Your knees are mountains. Two fingers go for a walk over them. Who are they, and where are they going? Mind the landslide!",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🤒 Ill in bed",
+  "who": "dosa",
+  "say": "**Three wishes.** Today you're the king or queen of the bed. Send somebody off on three small, silly jobs. *Bring me a sock with a hat on.*",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🤒 Ill in bed",
+  "who": "dosa",
+  "say": "**When I'm better.** Take turns: what shall we do first when you're well again? And after that? *I'm going to be very, very crispy.*",
+  "tap": "Get well soon 💛"
  },
  {
   "topic": "👋 Friends are here",
