@@ -12,11 +12,13 @@
     ending: "How does it end?",
   };
   const ORDER = Object.keys(ASK);
+  const CHOICES = 6; // as many as fit a phone; the next story gets other ones
+  const hands = Object.fromEntries(ORDER.filter((k) => k !== "plan").map((k) => [k, L.hand(PIECES.filter((p) => p.kind === k), CHOICES, rand)]));
 
   function pick(picks) {
     const kind = ORDER[Object.keys(picks).length];
     if (!kind) return done(picks);
-    const rows = kind === "plan" ? PLANS.filter((p) => p.trouble === picks.trouble.id) : PIECES.filter((p) => p.kind === kind);
+    const rows = kind === "plan" ? PLANS.filter((p) => p.trouble === picks.trouble.id) : hands[kind]();
     const told = Object.keys(picks).length ? [["idly", tell(picks)]] : [];
     const choose = (row) => pick({ ...picks, [kind]: row });
     return say([...told, ["pongal", ASK[kind]]], [...rows.map((r) => [r.label, () => choose(r)]), ["🎲 You choose", () => choose(L.any(rows, rand))]]);

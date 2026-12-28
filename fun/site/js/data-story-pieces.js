@@ -53,6 +53,48 @@
   "text": "Once there was a boy called Sami, who was late for everything. He was even late for his own birthday. By two days."
  },
  {
+  "kind": "hero",
+  "id": "dragon",
+  "label": "🫧 A dragon with bubbles",
+  "name": "Ember",
+  "text": "Once there was a young dragon called Ember. The other dragons breathed fire. Ember breathed soap bubbles."
+ },
+ {
+  "kind": "hero",
+  "id": "queen",
+  "label": "👑 A queen in muddy boots",
+  "name": "Queen Tulip",
+  "text": "Once there was a queen called Queen Tulip. She had forty crowns and one pair of muddy boots. She liked the boots best."
+ },
+ {
+  "kind": "hero",
+  "id": "spider",
+  "label": "🕷️ A spider with cold feet",
+  "name": "Webster",
+  "text": "Once there was a spider called Webster. He had eight legs and eight cold feet, and he could never find eight socks that matched."
+ },
+ {
+  "kind": "hero",
+  "id": "star",
+  "label": "⭐ A star who fell out of bed",
+  "name": "Twink",
+  "text": "Once there was a little star called Twink, who rolled over in her sleep and fell out of the sky. *Plop!* She landed in a bowl of custard."
+ },
+ {
+  "kind": "hero",
+  "id": "scarecrow",
+  "label": "🧣 A kind scarecrow",
+  "name": "Patch",
+  "text": "Once there was a scarecrow called Patch, who was meant to frighten the birds away. Patch knitted them scarves instead."
+ },
+ {
+  "kind": "hero",
+  "id": "penguin",
+  "label": "🐧 A penguin who feels cold",
+  "name": "Pip",
+  "text": "Once there was a penguin called Pip, who was always cold. Pip wore three jumpers, and a tea cosy for a hat."
+ },
+ {
   "kind": "place",
   "id": "hill",
   "label": "🌾 A windy hill",
@@ -102,6 +144,34 @@
   "text": "{hero} lived on a train that never stopped. There was a new window every minute, and a goat who checked the tickets."
  },
  {
+  "kind": "place",
+  "id": "treehouse",
+  "label": "🌳 A very tall treehouse",
+  "name": "the treehouse",
+  "text": "{hero} lived in a treehouse. It was so tall that the post came by parrot."
+ },
+ {
+  "kind": "place",
+  "id": "lighthouse",
+  "label": "💡 A lighthouse",
+  "name": "the lighthouse",
+  "text": "{hero} lived in a lighthouse. Every evening the ships blinked hello, and the lighthouse blinked back."
+ },
+ {
+  "kind": "place",
+  "id": "volcano",
+  "label": "🌋 A sleepy volcano",
+  "name": "the sleepy volcano",
+  "text": "{hero} lived beside a very sleepy volcano. It snored all day, and sometimes it blew a smoke ring."
+ },
+ {
+  "kind": "place",
+  "id": "bakery",
+  "label": "🥖 A bakery at midnight",
+  "name": "the bakery",
+  "text": "{hero} lived above a bakery. At midnight the whole street smelled of warm bread, and nobody minded being awake."
+ },
+ {
   "kind": "trouble",
   "id": "sound",
   "label": "🔇 All the sounds are gone",
@@ -135,6 +205,27 @@
   "label": "⏰ Clocks running backwards",
   "name": "the backwards clocks",
   "text": "One morning, all the clocks were running backwards. Supper came before lunch. The soup climbed back into the pot. And {hero} woke up before going to bed."
+ },
+ {
+  "kind": "trouble",
+  "id": "tiny",
+  "label": "🔍 Everything has shrunk",
+  "name": "the tiny town",
+  "text": "One morning, everything had shrunk. The houses were as small as matchboxes, and the bus was the size of a bean. Only {hero} was still the same, and didn't dare to sneeze."
+ },
+ {
+  "kind": "trouble",
+  "id": "floating",
+  "label": "🎈 Everything floats away",
+  "name": "the floating things",
+  "text": "One morning, nothing would stay down. The chairs floated up. The breakfast floated up. {hero} held on to a lamp post, and watched a piano go by."
+ },
+ {
+  "kind": "trouble",
+  "id": "cake",
+  "label": "🍰 A cake that won't stop",
+  "name": "the growing cake",
+  "text": "One morning, a cake began to grow. It grew out of the oven, out of the window and all the way down the street. {hero} had icing up to the knees."
  },
  {
   "kind": "helper",
@@ -179,6 +270,34 @@
   "text": "The ground shook. *Boom. Boom.* \"Excuse me,\" said a dinosaur, wiping its feet. \"May I help? I'll be ever so careful.\""
  },
  {
+  "kind": "helper",
+  "id": "tortoise",
+  "label": "🐢 A tortoise with a map",
+  "name": "the tortoise",
+  "text": "A tortoise looked up from a very old map. \"I've been everywhere,\" it said. \"It took a while.\""
+ },
+ {
+  "kind": "helper",
+  "id": "frog",
+  "label": "🎺 A frog with a trumpet",
+  "name": "the frog",
+  "text": "*Too-tooo!* \"Does anybody need a frog?\" asked a frog with a trumpet. \"Nobody ever says yes. But I always ask.\""
+ },
+ {
+  "kind": "helper",
+  "id": "ghost",
+  "label": "👻 A ghost who says sorry",
+  "name": "the little ghost",
+  "text": "A little ghost came in through the wall. \"Sorry,\" it said to the wall. \"I'm no good at scaring. But I'm very good at helping.\""
+ },
+ {
+  "kind": "helper",
+  "id": "postwoman",
+  "label": "🚲 A postwoman on a cycle",
+  "name": "the postwoman",
+  "text": "*Ring, ring!* It was the postwoman, on a cycle with square wheels. \"I know every street,\" she said, \"and every single bump.\""
+ },
+ {
   "kind": "ending",
   "id": "party",
   "label": "🎉 With a big party",
@@ -205,6 +324,27 @@
   "label": "🗺️ With a secret map",
   "name": "-",
   "text": "Before they said goodbye, {helper} gave {hero} an old map. In one corner was a small red star. \"What's there?\" asked {hero}. \"Tomorrow,\" said {helper}. *The end.*"
+ },
+ {
+  "kind": "ending",
+  "id": "song",
+  "label": "🎵 With a song",
+  "name": "-",
+  "text": "On the way home, {hero} made up a song about it, and {helper} sang the low notes. People still hum it when they wash up. Perhaps you do, too. *The end.*"
+ },
+ {
+  "kind": "ending",
+  "id": "pancakes",
+  "label": "🥞 With pancakes",
+  "name": "-",
+  "text": "\"I'm hungry now,\" said {helper}. So {hero} made pancakes, and they threw them very high. One hasn't come down yet. If you see it, it's yours. *The end.*"
+ },
+ {
+  "kind": "ending",
+  "id": "knock",
+  "label": "👀 With one more surprise",
+  "name": "-",
+  "text": "Just then, somebody knocked. {hero} and {helper} looked at each other. \"Did you invite anybody?\" \"No. Did you?\" But *that* is another story. *The end.*"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

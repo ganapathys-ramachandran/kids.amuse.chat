@@ -138,17 +138,21 @@
   } else if (TOOL === "story") {
     test("a story is told piece by piece, then as a whole, with every name filled in", async () => {
       await tap("help");
-      for (const words of ["tiny elephant", "windy hill", "sad giant", "clever crow"]) {
+      const D = window.AmuseData;
+      const picked = [];
+      for (const kind of ["hero", "place", "trouble", "helper", "plan", "ending"]) {
         await ready();
-        await tap(words === "sad giant" ? "giant" : words);
+        const all = kind === "plan" ? D["story-plans"].filter((p) => p.trouble === picked[2].id) : D["story-pieces"].filter((p) => p.kind === kind);
+        const offered = labels().slice(0, -1);
+        assert(offered.length === Math.min(6, all.length) && offered.every((l) => all.some((r) => r.label === l)), `${kind}: ${labels()}`);
+        assert(/You choose/.test(labels().pop()), "and a surprise");
+        picked.push(all.find((r) => r.label === offered[0]));
+        await tap(offered[0]);
       }
-      assert(labels().length === 4, "three plans and a surprise: " + labels());
-      await tap("soup");
-      await tap("party");
       await tap("whole story");
       const last = $$(".bubble").slice(-6).map((b) => b.textContent);
-      assert(/^Once there was a tiny elephant called Kutti/.test(last[0]) && /The end\.$/.test(last[5]), last.join("\n"));
-      assert(!/[{}]/.test(last.join()) && /the crow got the first slice/.test(last[5]), last[5]);
+      assert(/^Once there was /.test(last[0]) && /The end\.$/.test(last[5]), last.join("\n"));
+      assert(!/[{}]/.test(last.join()) && last[1].includes(picked[0].name) && last[5].toLowerCase().includes(picked[3].name.toLowerCase()), last.join("\n"));
     });
   } else if (TOOL === "fib") {
     test("a true thing is never called a fib, and the fib is caught", async () => {

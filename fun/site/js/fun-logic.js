@@ -30,6 +30,20 @@
     };
   }
 
+  // A handful of a long list, to choose from: each hand has n different rows, new ones first, in the table's order.
+  function hand(rows, n, rand) {
+    const seen = new Set();
+    return () => {
+      let mine = shuffle(rows.filter((r) => !seen.has(r)), rand).slice(0, n);
+      if (mine.length < Math.min(n, rows.length)) {
+        seen.clear();
+        mine = mine.concat(shuffle(rows.filter((r) => !mine.includes(r)), rand).slice(0, n - mine.length));
+      }
+      mine.forEach((r) => seen.add(r));
+      return rows.filter((r) => mine.includes(r));
+    };
+  }
+
   // A joke as a chat: what the friend says, and what the child taps to hear the next line.
   const isKnock = (row) => row.reply === `${row.ask} who?`;
   function jokeSteps(row) {
@@ -74,7 +88,7 @@
     return [picks.hero, picks.place, picks.trouble, picks.helper, picks.plan, picks.ending].map((p) => fill(p.text, names));
   }
 
-  const api = { shuffle, any, groups, dealer, isKnock, jokeSteps, question, fibs, dayNumber, ofTheDay, fill, story };
+  const api = { shuffle, any, groups, dealer, hand, isKnock, jokeSteps, question, fibs, dayNumber, ofTheDay, fill, story };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FunLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

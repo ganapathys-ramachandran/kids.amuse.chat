@@ -77,6 +77,51 @@
   "trouble": "clock",
   "label": "🥱 Let the clock have a nap",
   "text": "The oldest clock yawned. \"I've worked for three hundred years,\" it said, \"without one nap.\" {hero} sang it a lullaby, and {helper} closed the curtains. Ten minutes later, it was as good as new."
+ },
+ {
+  "trouble": "tiny",
+  "label": "🤧 Sneeze after all",
+  "text": "{hero} couldn't hold it any longer. \"Ah… ah… *TCHOO!*\" {helper} ducked. *Pop! Pop! Pop!* One by one, the houses jumped back to their proper size. The town had only needed a good sneeze."
+ },
+ {
+  "trouble": "tiny",
+  "label": "🥣 Give it breakfast",
+  "text": "\"Perhaps the town is hungry,\" said {hero}. {helper} brought porridge: one drop for every house. The little chimneys burped. Then the town grew and grew, and stopped just in time."
+ },
+ {
+  "trouble": "tiny",
+  "label": "🫶 Look after it",
+  "text": "{hero} built a wall of pillows round the town, and {helper} kept the cats away. In the evening they sang it to sleep. Next morning it had grown back. Small things do, when somebody takes care of them."
+ },
+ {
+  "trouble": "floating",
+  "label": "🎀 Tie it all down",
+  "text": "{hero} and {helper} tied a ribbon to everything: the chairs, the shoes and one surprised cow. Then they pulled. Down it all came, very gently. The cow asked if she could go again."
+ },
+ {
+  "trouble": "floating",
+  "label": "🐘 Sing a heavy song",
+  "text": "\"We need something heavy,\" said {hero}, and sang the lowest, slowest song in the world. {helper} hummed along. *Dooom. Dooom.* The piano came down first. It knew the tune."
+ },
+ {
+  "trouble": "floating",
+  "label": "🌬️ Go and ask the wind",
+  "text": "High up sat the wind, with its arms full of chairs. \"I only wanted to play,\" it said. \"Then ask us,\" said {hero}. {helper} gave it a kite instead. The wind has been busy ever since."
+ },
+ {
+  "trouble": "cake",
+  "label": "🥄 Invite everybody",
+  "text": "{hero} rang a bell. \"Bring a spoon!\" People came from nine villages, and {helper} handed out the plates. By evening there was only one crumb left. An ant took it home. It needed eleven friends."
+ },
+ {
+  "trouble": "cake",
+  "label": "🙏 Ask it nicely",
+  "text": "\"Excuse me,\" said {hero}, \"could you stop, please?\" The cake stopped at once. \"Nobody said *please* before,\" it said. {helper} blew out its candles, and the cake gave a long, happy sigh."
+ },
+ {
+  "trouble": "cake",
+  "label": "🏠 Move in",
+  "text": "\"If it won't stop, we'll live in it,\" said {hero}, and cut out a door. {helper} cut out the windows. Now it's a house with nine rooms. Nobody is ever late for tea, but the roof gets a little shorter every day."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

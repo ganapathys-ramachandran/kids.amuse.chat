@@ -86,14 +86,29 @@ test("names go into a story, with a capital at the start of a sentence", () => {
 
 test("every story anybody can make is complete, with no name missing and no part too long", () => {
   const of = (kind) => PIECES.filter((p) => p.kind === kind);
-  let count = 0;
-  for (const hero of of("hero")) for (const place of of("place")) for (const trouble of of("trouble")) for (const helper of of("helper")) {
-    for (const plan of PLANS.filter((p) => p.trouble === trouble.id)) for (const ending of of("ending")) {
-      const parts = L.story({ hero, place, trouble, helper, plan, ending });
-      assert.equal(parts.length, 6);
-      for (const p of parts) assert.ok(p.length <= 330 && !/[{}]|undefined/.test(p), p);
-      count++;
+  const [heroes, places, troubles, helpers, endings] = ["hero", "place", "trouble", "helper", "ending"].map(of);
+  // A part depends only on the names in it, so every part with every set of names covers every story.
+  for (const hero of heroes) for (const place of places) for (const helper of helpers) {
+    const names = { hero: hero.name, place: place.name, helper: helper.name };
+    for (const row of [hero, place, ...troubles, helper, ...PLANS, ...endings]) {
+      const p = L.fill(row.text, names);
+      assert.ok(p.length <= 330 && !/[{}]|undefined/.test(p), p);
     }
   }
-  assert.ok(count >= 3000, `${count} stories`);
+  assert.equal(L.story({ hero: heroes[0], place: places[0], trouble: troubles[0], helper: helpers[0], plan: PLANS[0], ending: endings[0] }).length, 6);
+  const count = heroes.length * places.length * helpers.length * PLANS.length * endings.length;
+  assert.ok(count >= 200000, `${count} stories`);
+});
+
+test("a hand of cards: all different, in the table's order, and everything turns up before anything comes back", () => {
+  const cards = [..."abcdefghijklm"];
+  let seed = 5;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const deal = L.hand(cards, 6, rand);
+  const hands = [deal(), deal(), deal()];
+  for (const h of hands) assert.deepEqual(h, [...new Set(h)].sort(), "different, in order");
+  for (const h of hands) assert.equal(h.length, 6);
+  assert.equal(new Set(hands.slice(0, 2).flat()).size, 12, "two hands, nothing twice");
+  assert.equal(new Set(hands.flat()).size, 13, "the last one comes in the third");
+  assert.deepEqual(L.hand(["a", "b"], 6, rand)(), ["a", "b"], "a short list is all there is");
 });
