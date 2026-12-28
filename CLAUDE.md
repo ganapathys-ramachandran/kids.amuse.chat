@@ -59,6 +59,8 @@ together); private, free, no ads.
   `styles.css` (tested; not Music). Colouring, the Draw pad and Magic pencil put the picture beside its buttons. Look at 1180x820 and 1366x650 after a layout change.
   Small screens: `tests/test_narrow.py` opens every page 320 px wide; none may slide sideways (Tamil words are long). It uses wide
   letters, as on Linux and some phones. The header's narrow block is the same in every part (tested).
+- **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
+  the top. Keep each corner's description to about ten words.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").

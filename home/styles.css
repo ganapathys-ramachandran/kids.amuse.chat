@@ -42,15 +42,16 @@ a { color: var(--accent); }
 .home { padding-top: 1.5rem; padding-bottom: 2rem; }
 .home h1 { margin: 0 0 0.4rem; font-size: 1.7rem; }
 .lead { margin: 0 0 1.25rem; color: var(--muted); }
-.corners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.85rem; }
+.corners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (min-width: 40rem) { .corners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .corners > li { display: flex; }
 .corner {
-  flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem 1.1rem; border-radius: 16px;
+  flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 16px;
   background: var(--card); border: 2px solid var(--edge); color: var(--fg); text-decoration: none;
 }
 a.corner:hover { border-color: var(--accent); }
-.corner-icon { font-size: 2rem; line-height: 1; }
-.corner-name { font-size: 1.35rem; font-weight: 800; }
+.corner-icon { font-size: 1.8rem; line-height: 1; }
+.corner-name { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
 .corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
 .corner-go { font-weight: 700; color: var(--accent); }
 .today-card { margin: 0 0 1rem; }
@@ -63,9 +64,10 @@ a.corner:hover { border-color: var(--accent); }
 .today-card span:last-child { color: var(--muted); }
 /* "What kind of moment is it?": for a parent who knows the moment, not the section */
 .moments h2 { margin: 1.75rem 0 0.75rem; font-size: 1.25rem; }
-.moments ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.6rem; }
+.moments ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 40rem) { .moments ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .moment {
-  display: flex; align-items: center; gap: 0.7rem; height: 100%; min-height: 3.5rem; padding: 0.5rem 0.9rem; border-radius: 14px;
+  display: flex; align-items: center; gap: 0.6rem; height: 100%; min-height: 3.5rem; padding: 0.5rem 0.7rem; border-radius: 14px;
   background: var(--card); border: 1px solid var(--rule); color: var(--fg); text-decoration: none; line-height: 1.3;
 }
 .moment:hover { border-color: var(--accent); }
