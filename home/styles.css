@@ -74,6 +74,8 @@ a.corner:hover { border-color: var(--accent); }
 .moment > span:first-child { font-size: 1.5rem; }
 .moment strong, .moment small { display: block; }
 .moment small { color: var(--muted); font-size: 0.85rem; }
+.moment > span:last-child { min-width: 0; overflow-wrap: anywhere; } /* a word too long for its card breaks, instead of widening the page */
+@media (max-width: 22.5rem) { .moment { gap: 0.4rem; padding-inline: 0.45rem; } .moment > span:first-child { font-size: 1.3rem; } }
 .corner.soon { border-style: dashed; border-color: var(--rule); }
 .corner.soon .corner-name, .corner.soon .corner-go { color: var(--muted); }
 

@@ -32,6 +32,12 @@ function cut(d) {
     if (box.closest("svg, [aria-hidden=true], .face") || box.clientWidth < 2 /* words for screen readers */ || !/hidden|clip/.test(w.getComputedStyle(box).overflowX)) continue;
     if (box.scrollWidth > box.clientWidth + 1) out.push(`${box.className || box.tagName} hides ${box.scrollWidth - box.clientWidth} px`);
   }
+  for (const e of d.querySelectorAll(".moment strong, .moment small, .corner-name, .corner-desc, .corner-go:not(:has(.go-read))")) { // a long word stays inside its card: some devices have wider letters still
+    const card = e.closest(".moment, .corner"), words = d.createRange();
+    words.selectNodeContents(e);
+    const over = words.getBoundingClientRect().right - card.getBoundingClientRect().right + parseFloat(w.getComputedStyle(card).paddingRight);
+    if (e.offsetWidth > 2 && over > 2) out.push(`"${e.textContent.trim().slice(0, 40)}" sticks ${Math.round(over)} px out of its card`);
+  }
   const game = d.querySelector("#game"); // and nothing in a game sticks out of its card
   const wide = game && game.querySelector(".rangoli, .chess, .word-grid"); // these boards use the page's margins, too
   const edge = wide ? d.documentElement.clientWidth - 1 : game ? game.getBoundingClientRect().right + 1 : 0;
