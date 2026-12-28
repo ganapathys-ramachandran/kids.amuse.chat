@@ -7,6 +7,7 @@
  "fibs": {"min_rows": 30, "unique": "fib", "columns": {"topic": 24, "true1": 120, "true2": 120, "fib": 120, "why": 200}, "different": ["true1", "true2", "fib"]},
  "story-pieces": {"min_rows": 18, "unique": "id", "columns": {"kind": ["hero", "place", "trouble", "helper", "ending"], "id": 20, "label": 28, "name": 30, "text": 300}},
  "story-plans": {"min_rows": 12, "unique": "label", "group": "trouble", "min_group": 3, "columns": {"trouble": 20, "label": 28, "text": 300}},
+ "whys": {"min_rows": 40, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "kitchen": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 240, "tap": 28}},
  "feelings": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "screenoff": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},

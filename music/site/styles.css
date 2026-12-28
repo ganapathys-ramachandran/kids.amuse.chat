@@ -363,3 +363,6 @@ a.brand { color: var(--fg); text-decoration: none; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
 /* end of the narrow phone */
+
+/* "Lots of energy" on the home page links to the drums: clear of the sticky header */
+#drums-title { scroll-margin-top: 8rem; }

@@ -11,10 +11,13 @@ Served at https://kids.amuse.chat/fun/.
   button itself, emoji and all, so a new group needs no code. `content/rules.json` has each table's rules, enforced by `tools/check_project.py`.
 - `js/fun-chat.js` draws the chat: `FunChat.start()` gives a script its tables, `say(lines, buttons)` and `guess(...)` (a wrong guess is never
   scolded). `js/fun-logic.js` is pure (dealing without repeats, story filling, of the day). One small script per kind of chat.
-- `js/guide.js` runs any step-by-step table (kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
+- `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
 - `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
 
 ## Words
+- **Why, why, why?** (2026-12-28; the home page's "But why?" used to open the whole Study page): the reply to each answer is the next why; say "nobody knows"
+  when nobody does; end with something to look at together. Sky, sea, leaves, yawns, teeth, onions, cats and sleep were looked up (NASA, NOAA, Library of
+  Congress…); Moon, bubbles, ice and sweets are textbook science. Not called "But Why": that's a well-known kids' radio show.
 - Jokes: kind, never about looks, countries, families or being clever. Trivia and fibs: easy to check, won't change soon.
 - Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Feelings: every feeling is allowed; its `bye` always says to tell a
   grown-up you trust. Festivals: as a respectful guest, "many families", never "everybody".
