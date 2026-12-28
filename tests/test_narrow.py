@@ -71,6 +71,14 @@ function next() {
         const low = (tap ? press(tap) : d.querySelector(".chess").lastElementChild).getBoundingClientRect().bottom;
         if (low > h) cuts.push(`${w}x${h}: ${tap || "the last row"} is ${Math.round(low - h)} px below the screen`);
       }
+      if (page.includes("trace")) { // a small phone with its browser's bars showing: a page's question and all of its paper
+        f.style.width = "375px"; f.style.height = "553px";
+        const pad = d.querySelector(".trace-pad"), card = d.querySelector(".trace-page"), bar = press("Skip ▶").parentElement, head = d.querySelector(".site-header");
+        const whole = (what) => { if (pad.getBoundingClientRect().bottom > bar.getBoundingClientRect().top + 2 || card.getBoundingClientRect().top < head.getBoundingClientRect().bottom) cuts.push(`${what}: the question or the paper is off the screen`); };
+        press("📚 Stories").click(); whole("Stories");
+        press("Next ▶").click(); whole("the next page");
+        d.defaultView.scrollTo(0, 9999); d.querySelector(".trace-tile:not([hidden])").click(); whole("a page picked below the paper");
+      }
       f.style.width = "WIDTHpx"; f.style.height = "700px";
     }
     const story = f.contentDocument.querySelector("main.story.reading"); // every page of every story: its buttons in sight, and at the end the lesson

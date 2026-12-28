@@ -295,7 +295,7 @@
       parts.push(words);
       if (now.about) parts.push(el("p", { className: "page-about", textContent: now.about }));
     }
-    if (now.read) parts.push(el("p", { className: "page-about" }, el("a", { href: now.read, textContent: "📖 Read this story" })));
+    if (now.read && (step !== "trace" || done)) parts.push(el("p", { className: "page-about" }, el("a", { href: now.read, textContent: "📖 Read this story" })));
     page.replaceChildren(...parts);
     page.hidden = !parts.length;
     page.className = `trace-page${book ? " book" : ""}`;
@@ -309,6 +309,20 @@
     print.hidden = typeof root.print !== "function" || step === "ask";
     bar.hidden = !tracing;
     next.textContent = book || done ? "Next ▶" : "Skip ▶";
+    if (ready) settle();
+  }
+
+  // The paper doesn't scroll under a finger, so bring it into view with the words above it: just as far as needed.
+  // (Nothing moves when the page first opens on the letters.)
+  let ready = false;
+  function settle() {
+    const buttons = next.parentElement;
+    const header = document.querySelector(".site-header");
+    const from = (header ? header.getBoundingClientRect().bottom : 0) + 6;
+    const to = root.innerHeight - (root.getComputedStyle(buttons).position === "sticky" ? buttons.offsetHeight : 0);
+    const top = (page.hidden ? pad : page).getBoundingClientRect().top - from;
+    const by = Math.min(top, Math.max(0, pad.getBoundingClientRect().bottom - to));
+    if (Math.abs(by) > 1) root.scrollBy(0, by);
   }
 
   function finish(got) {
@@ -466,8 +480,11 @@
   mark(levelButtons, level);
   // trace/#ta opens on Tamil, #ta-book on its book, #ta-words/numbers on that shelf, and #ta-tales/blue-jackal on that story's page.
   const places = SETS.flatMap((s) => [[s, 0, s.key], ...s.letters.map((r, i) => [s, i, r.key])]);
-  const [openSet, openAt] = places.find(([, , key]) => `#${key}` === root.location.hash) || [set, 0];
+  const linked = places.find(([, , key]) => `#${key}` === root.location.hash);
+  const [openSet, openAt] = linked || [set, 0];
+  ready = Boolean(linked);
   pickSet(openSet, openAt);
+  ready = true;
   // Read-only hooks for the browser tests.
   root.TraceGame = { dots: () => dots.map((d) => d.slice()), size: [W, H], at: () => at, set: () => set.key, lit: () => [...lit[set.key].keys()], traced: () => traced, hidden: () => hidden, strokes: () => shape.strokes.map((s) => s.map((p) => p.slice())), stroke: () => guide.stroke(), full: () => progress(), showing: () => showing !== 0, step: () => step, bits: () => bits.slice(), bit: () => bit, done: () => done, ink: () => strokes.length };
 })(typeof window !== "undefined" ? window : undefined);

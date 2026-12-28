@@ -245,10 +245,10 @@
       el("h3", { textContent: TITLES[kind] || TITLES.first }),
       line,
       board,
-      bugMode ? null : el("div", { className: "row-buttons" }, ...arrows),
+      bugMode ? null : el("div", { className: "row-buttons moves" }, ...arrows, runBtn), // ▶ Run right under the board, however long the program grows
       repeats.length ? el("div", { className: "row-buttons" }, ...repeats) : null,
       list,
-      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, runBtn, undoBtn, clearBtn, newBtn)
+      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, undoBtn, clearBtn, newBtn)
     );
     build();
     change(bugMode ? freshBug() : []);

@@ -328,6 +328,7 @@ a.lesson:hover { border-color: var(--accent); }
 .robot-grid .cell.bot { border-color: var(--accent); }
 .robot-grid .cell.goal .face { width: 2.1rem; height: 1.5rem; }
 .btn.arrow { min-width: 3rem; font-size: 1.15rem; }
+@media (max-width: 34rem) { .moves { gap: 0.4rem; } .moves .btn { min-width: 2.5rem; padding-inline: 0.5rem; } } /* the arrows and ▶ Run in one row */
 .robot-program { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.3rem 0; padding: 0; counter-reset: step; }
 .robot-program li { counter-increment: step; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--rule); font-weight: 700; font-size: 0.9rem; }
 .robot-program li::before { content: counter(step) ". "; color: var(--muted); font-weight: 400; }
