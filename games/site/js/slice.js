@@ -120,9 +120,9 @@
     if (state.t > 0) state = S.newRound(level, rand);
     running = true;
     go.disabled = true;
+    say(line, `Slice the ${state.rule.text}. Leave the rest!`); // first the words, then scroll to them: they are shorter than the how-to
     board.hide();
     for (const b of Object.values(levels)) b.disabled = true;
-    say(line, `Slice the ${state.rule.text}. Leave the rest!`);
     lastTime = root.performance.now();
     frame = root.requestAnimationFrame(loop);
   }

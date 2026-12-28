@@ -92,6 +92,21 @@ function next() {
       }
       f.style.width = "WIDTHpx"; f.style.height = "700px";
     }
+    const fast = { "games/slice/index.html": [".slice-rule", ".slice-hud", ".slice-area", ".bot-line"], "games/snake/index.html": [".snake-board", ".dpad-grid"], "games/tumble/index.html": [".tumble-hud", ".tumble", ".tumble-pad"] }[page];
+    if (fast) { // a small phone, while a fast game runs: nobody can scroll then, so all that matters is on the screen
+      const d = f.contentDocument, w = f.contentWindow, head = d.querySelector(".site-header");
+      f.style.width = "375px"; f.style.height = "553px";
+      const scroll = w.Element.prototype.scrollIntoView;
+      w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); }; // at once, not smoothly
+      const start = [...d.querySelectorAll("main button")].find((b) => b.textContent === "▶ Start");
+      if (w.SliceGame) for (let k = 0, level = d.querySelectorAll(".levels button")[2]; k < 400 && !d.querySelector(".slice-rule").textContent.includes("square"); k++) level.click(); // the longest rule
+      start.click();
+      for (const what of fast) {
+        const r = d.querySelector(what).getBoundingClientRect();
+        if (r.top < head.getBoundingClientRect().bottom - 1 || r.bottom > 554) cuts.push(`playing: ${what} is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
+      }
+      f.style.width = "WIDTHpx"; f.style.height = "700px";
+    }
     const story = f.contentDocument.querySelector("main.story.reading"); // every page of every story: its buttons in sight, and at the end the lesson
     if (story) {
       const d = f.contentDocument, say = d.querySelector(".next-story"), buttons = d.querySelectorAll(".reader-bar .btn"), n = d.querySelectorAll(".page").length;

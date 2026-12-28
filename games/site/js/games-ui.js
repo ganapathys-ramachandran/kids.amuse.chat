@@ -81,7 +81,7 @@
   const celebrations = () => ({ parties, stickers: won.slice() }); // for tests
 
   // A board with its how-to (or the score) and its Start button right on top of it, where a child is looking. While the
-  // game runs the words move below the board. `below` is what they follow then.
+  // game runs the words move below the board. `below` is what they follow then; without it the words themselves stay in sight.
   function playBox(board, line, go, below) {
     const cover = el("div", { className: "play-cover" });
     const box = el("div", { className: "play-box" }, board, cover);
@@ -94,7 +94,7 @@
       hide() {
         cover.hidden = true;
         (below || box).after(line);
-        (below || box).scrollIntoView({ block: below ? "end" : "center", behavior: reduceMotion ? "auto" : "smooth" }); // all of it in view on a phone
+        (below || line).scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" }); // all of it in view on a phone
       },
     };
   }

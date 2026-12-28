@@ -415,10 +415,12 @@ a.corner:hover { border-color: var(--accent); }
 .tumble-key { font-size: 1.4rem; min-width: 3.2rem; min-height: 3rem; }
 
 /* Snack Slice */
+.play-box:has(> .slice-area) + .bot-line { scroll-margin-bottom: 0.4rem; min-height: 4.4rem; margin-top: 0.4rem; } /* two lines of words: the snacks never jump */
 .slice-rule { font-weight: 800; font-size: 1.15rem; text-align: center; color: var(--accent); margin: 0.3rem 0 0; }
 .slice-hud { font-weight: 800; text-align: center; margin: 0.2rem 0; }
 .slice-area {
   position: relative; width: 100%; max-width: 24rem; aspect-ratio: 3 / 4; margin: 0.3rem auto; overflow: hidden; border-radius: 16px;
+  max-height: max(15rem, 100vh - 16.5rem); max-height: max(15rem, 100svh - 16.5rem); /* the rule, the hearts and the clock above it, and the words below, stay on a small phone */
   background: linear-gradient(#a5d8ff, #e7f5ff 70%, #d3f9d8); touch-action: none; user-select: none; -webkit-user-select: none;
 }
 .snack {
