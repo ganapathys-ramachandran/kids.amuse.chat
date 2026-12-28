@@ -59,6 +59,9 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - **Magic pencil: words, sentences and the book** (user, 2026-12-28: "Words in magic pencil works only with English. We should add words and then
   sentences… a book view where there is a question with hint and answer and kid can trace and write"). Modes (🔤 Letters, 🐱 Words, 💬 Sentences,
   📖 Book) x seven languages; links: `trace/#ta`, `#ta-words`, `#ta-lines`, `#ta-book`.
+  - **A shelf for each Study chapter** (loop, 2026-12-28): `trace-sets.md` lists them; the words are Study's own `language-words.md`, so they can't
+    drift apart. `#ta-words/numbers` is what the chapter's game in Study links to (`WRITE` in `quiz-games.js`; `tests/links.test.js` checks both
+    ways). Mandarin has only First words and Numbers: draw the characters in `trace-strokes.md`, then add `zh` to `langs` and to `WRITE_ZH`.
   - Tables: `trace-spell.md` (words), `trace-lines.md` (sentences), `trace-book.md` (one riddle and hint per *meaning*, shared by all languages),
     `trace-signs.md` (Tamil and Devanagari vowel signs and how they join on). `join()` in `trace-logic.js` puts a cluster together; a joined
     letter that changes shape (பூ, து) has its own row in `trace-strokes.md`. The tests name any letter that still needs drawing.

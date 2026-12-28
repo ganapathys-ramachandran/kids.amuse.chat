@@ -125,6 +125,12 @@
         const link = $$("#log .pencil-link a").pop();
         assert(link && link.getAttribute("href") === `../../games/trace/#${key}`, `${scene}: ${link}`);
       }
+      for (const [scene, to] of [["c4game", "words/hello"], ["c5game", "words/numbers"], ["c6game", "words/animals"], ["c9game", "lines/talk"]]) {
+        await go(scene);
+        const link = $$("#log .widget").pop().querySelector(".pencil-link a");
+        if (key === "zh" && !["c4game", "c5game"].includes(scene)) assert(!link, `${scene}: those characters aren't drawn yet`);
+        else assert(link && link.getAttribute("href") === `../../games/trace/#${key}-${to}`, `${scene}: ${link}`);
+      }
     });
   }
 

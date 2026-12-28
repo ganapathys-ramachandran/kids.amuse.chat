@@ -7,7 +7,7 @@
   const L = root.TraceLogic;
   const { el, say, starsText } = root.GamesUI;
   const D = root.AmuseData;
-  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], book: D["trace-book"], tales: D["trace-tales"] });
+  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], book: D["trace-book"], tales: D["trace-tales"], shelves: D["trace-sets"], taught: D["language-words"] });
   // How every letter is drawn. We draw them ourselves, not with the device's font, so the guide fits everywhere.
   const STROKES = new Map(D["trace-strokes"].map((r) => [r.letter, L.readStrokes(r.strokes)]));
   const SIGNS = L.readSigns(D["trace-signs"]);
@@ -54,7 +54,8 @@
   root.addEventListener("beforeprint", fillSheet);
   const kindButtons = L.KINDS.map(([kind, label]) => button(label, () => pickKind(kind)));
   const setRow = el("div", { className: "row-buttons trace-sets", role: "group", "aria-label": "Alphabet or language" });
-  // The Stories book is many books: a button for each, and the shelf below shows one at a time.
+  // The Stories book is many books, and Words and Sentences have a shelf for each Study chapter: a button for each,
+  // and the shelf below shows one at a time.
   const bookRow = el("div", { className: "row-buttons trace-sets", role: "group", "aria-label": "Pick a book" });
   const levelButtons = Object.keys(L.LEVELS).map((name) => button(name, () => pickLevel(name)));
   const levelRow = el("div", { className: "row-buttons trace-buttons", role: "group", "aria-label": "Level" }, ...levelButtons);
@@ -452,7 +453,8 @@
     shelf.replaceChildren(...s.letters.map((r, i) => button(s.kind === "tales" ? r.picture : book ? String(i + 1) : r.picture ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
     const books = [...new Set(s.letters.map((r) => r.shelf))].filter(Boolean);
     bookRow.replaceChildren(...books.map((name) => button(name, () => start(s.letters.findIndex((r) => r.shelf === name)))));
-    bookRow.lang = s.lang;
+    bookRow.lang = s.kind === "tales" ? s.lang : "en";
+    bookRow.setAttribute("aria-label", s.kind === "tales" ? "Pick a book" : "Pick a shelf");
     bookRow.hidden = !books.length;
     start(first);
   }
@@ -462,7 +464,7 @@
     setRow, page, pad, bar, line,
     el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next), levelRow, tally, bookRow, shelf, sheet);
   mark(levelButtons, level);
-  // trace/#ta opens on Tamil, #ta-book on its book, and #ta-tales/blue-jackal on that story's page.
+  // trace/#ta opens on Tamil, #ta-book on its book, #ta-words/numbers on that shelf, and #ta-tales/blue-jackal on that story's page.
   const places = SETS.flatMap((s) => [[s, 0, s.key], ...s.letters.map((r, i) => [s, i, r.key])]);
   const [openSet, openAt] = places.find(([, , key]) => `#${key}` === root.location.hash) || [set, 0];
   pickSet(openSet, openAt);

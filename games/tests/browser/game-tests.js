@@ -422,6 +422,19 @@
         }
       }
     });
+    test("Words has a shelf for each Study chapter, one at a time", async () => {
+      button("🐱 Words").click();
+      button("தமிழ்").click();
+      const onShelf = () => $$(".trace-tile", stage).filter((tile) => !tile.hidden);
+      const shelves = () => $$('[aria-label="Pick a shelf"] button', stage);
+      eq([shelves().length, onShelf().length], [8, 12], "easy ones first");
+      shelves().find((b) => /Numbers/.test(b.textContent)).click();
+      eq([onShelf().length, onShelf()[0].textContent], [10, "1️⃣ ஒன்று"]);
+      await writeAll();
+      assert(/ஒன்று \(.*one!/.test(says()), says());
+      button("English").click();
+      assert(!shown($('[aria-label="Pick a shelf"]', stage)), "English has just the one");
+    });
     test("the kind changes and the language stays", async () => {
       button("🐱 Words").click();
       button("தமிழ்").click();

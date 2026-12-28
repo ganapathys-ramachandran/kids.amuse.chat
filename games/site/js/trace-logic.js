@@ -373,7 +373,7 @@
   const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
   const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
   const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["book", "📖 Book"], ["tales", "📚 Stories"]];
-  function sets({ words, letters, spell, lines, book, tales = [] }) {
+  function sets({ words, letters, spell, lines, book, tales = [], shelves = [], taught = [] }) {
     const english = (which) => words.map((r) => ({ letter: r[which], say: `${r[which]} is for ${r.word} ${r.picture}` }));
     const list = [
       { key: "ABC", label: "ABC", lang: "en", kind: "letters", letters: english("capital") },
@@ -389,8 +389,15 @@
         return { letter: r.word, say: `You wrote ${r.word}${means}! ${r.picture}`.replace(/([.!?।。！])!/, "$1"), picture: r.picture, about: lang === "en" ? "" : `${r.sound} · ${r.meaning}`, meaning: r.meaning };
       });
       const [short, long] = [mine(spell), mine(lines)];
-      list.push({ key: `${lang}-words`, label, lang, kind: "words", letters: short });
-      list.push({ key: `${lang}-lines`, label, lang, kind: "lines", letters: long });
+      // After our own easy ones, a shelf for each Study chapter. Its address (#ta-words/numbers) is what the chapter links to.
+      const withShelves = (kind, easy) => {
+        const more = shelves.filter((s) => s.kind === kind && s.langs.split(" ").includes(lang)).flatMap((s) =>
+          mine(taught.filter((r) => r.set === s.set).map((r) => ({ ...r, picture: r.emoji })))
+            .map((r, i) => ({ ...r, shelf: s.name, ...(i ? {} : { key: `${lang}-${kind}/${s.set}` }) })));
+        return more.length ? [...easy.map((r) => ({ ...r, shelf: "⭐ Easy ones" })), ...more] : easy;
+      };
+      list.push({ key: `${lang}-words`, label, lang, kind: "words", letters: withShelves("words", short) });
+      list.push({ key: `${lang}-lines`, label, lang, kind: "lines", letters: withShelves("lines", long) });
       const pages = [...short, ...long].map((r) => ({ ...r, question: (page.get(r.meaning) || {}).question, hint: `${(page.get(r.meaning) || {}).hint} ${begins(r.letter)}` }));
       list.push({ key: `${lang}-book`, label, lang, kind: "book", letters: pages });
       // One page for each story that has a riddle. Its own address (#ta-tales/blue-jackal) is what the story links to.

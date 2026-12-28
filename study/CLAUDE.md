@@ -86,6 +86,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   crow, Hindi sour grapes, Sanskrit lion and mouse, Spanish hare and tortoise), 15 a poem (Thirukkural, Kabir, old Sanskrit lines, José Martí). `menu` -> `menuE/M/H`. Their word sets (`actions`, `questions`, `time`, `joining`, `story`, `poem`) are in `language-words.md`;
   the "same words in every language" test skips `story` and `poem`, which each language has its own of.
 - **Magic pencil link** (user, 2026-12-27): scene `pencil` and the tracing cards link to `games/trace/#<lang>` (fixed links in `PENCIL`, tested).
+  Word and sentence games link to the shelf with their own words (`WRITE`; see `games/CLAUDE.md`).
 - **One Languages card** (user, 2026-12-13: "instead of having separate chapters … one chapter called language"): `card:` in a
   `subject.md` makes the subject one lesson with a button per lesson (`cardNative:`, `cardLang:`). Pages and counters stay `/study/tamil/`...
 - Spanish (Dosai, user 2026-12-13: "also add spanish"): same words and chapters; its `joins` are letter teams (que, lla, cha), and letters
