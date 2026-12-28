@@ -3,6 +3,7 @@ title: Ganesha and the Laughing Moon
 emoji: 🌙🐭
 summary: After a big feast of modakams, Ganesha rides home in the moonlight. When he tumbles off his mouse, the moon laughs at him.
 moral: Never laugh at others; kindness makes us shine.
+ask: What helps when somebody laughs at you? What can you do when somebody else trips?
 ---
 
 ## 🍡😋

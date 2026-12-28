@@ -3,6 +3,7 @@ title: Rama Wins Sita's Hand
 emoji: 🏹💐
 summary: In Mithila there is a mighty bow that no one can lift. Whoever strings it will marry Princess Sita.
 moral: True strength is gentle and humble.
+ask: Who do you know who is strong and gentle at the same time?
 ---
 
 ## 🏰🌸

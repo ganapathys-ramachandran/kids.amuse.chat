@@ -3,6 +3,7 @@ title: 1. The Five Brothers
 emoji: 👦🏽👦🏽
 summary: In the city of Hastinapura grow up two families of princes: the five Pandavas and their hundred cousins, the Kauravas.
 moral: Each of us has a different gift; use yours to help others.
+ask: What is each person in our family good at?
 ---
 
 ## 🏰👑

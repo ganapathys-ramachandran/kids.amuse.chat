@@ -3,6 +3,7 @@ title: Krishna Lifts the Mountain
 emoji: ⛰️☔
 summary: A great storm comes to Gokulam. Little Krishna lifts the whole Govardhana hill on one finger like an umbrella.
 moral: When we stand together under kindness, we are safe from any storm.
+ask: When there's a storm, where do you feel safe?
 ---
 
 ## 🌾🙏

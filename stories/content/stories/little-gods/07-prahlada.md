@@ -3,6 +3,7 @@ title: Prahlada Who Was Never Afraid
 emoji: 🦁🙏
 summary: Young Prahlada loves Lord Vishnu, but his proud father wants everyone to worship only him. Vishnu protects his little devotee.
 moral: Faith and goodness give us courage; good always protects good.
+ask: What gives you courage when you're scared?
 ---
 
 ## 👑😤

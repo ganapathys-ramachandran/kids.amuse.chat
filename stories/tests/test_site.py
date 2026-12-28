@@ -156,7 +156,7 @@ class StoriesSiteTests(unittest.TestCase):
     def test_something_to_talk_about_in_every_language_of_a_story(self):
         shelf = SITE.parent / "content" / "stories"
         asks = {p: re.search(r"^ask: (.*)$", p.read_text(encoding="utf-8"), re.M) for p in shelf.glob("*/[0-9]*.md")}
-        for book in ("panchatantra", "tenali-raman"):
+        for book in ("panchatantra", "tenali-raman", "ramayana", "mahabharata", "little-gods"):
             self.assertTrue(all(q for p, q in asks.items() if p.parent.name == book), f"{book}: every story has a question")
         for p, q in asks.items():
             stem, _, code = p.stem.partition(".")

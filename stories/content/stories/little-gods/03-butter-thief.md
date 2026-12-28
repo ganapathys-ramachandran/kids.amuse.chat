@@ -3,6 +3,7 @@ title: Little Krishna and the Butter Pot
 emoji: 🧈🏺
 summary: Little Krishna loves butter so much that he climbs up to steal it. When his mother looks into his mouth, she sees something amazing.
 moral: Love is the biggest treasure, bigger than the whole universe.
+ask: What food do you love as much as Krishna loves butter?
 ---
 
 ## 🏡🧈

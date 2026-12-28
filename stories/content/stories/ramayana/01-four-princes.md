@@ -3,6 +3,7 @@ title: The Four Princes of Ayodhya
 emoji: 👑👶
 summary: King Dasharatha longs for children. Then four princes are born, and the eldest, Rama, grows up kind, brave and true.
 moral: Kindness and truth make a person truly great.
+ask: What kind thing did somebody in our family do today?
 ---
 
 ## 🏰👑

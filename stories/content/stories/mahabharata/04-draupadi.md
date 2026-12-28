@@ -3,6 +3,7 @@ title: 4. The Fish on the Ceiling
 emoji: 🐟🏹
 summary: King Drupada announces a contest for his daughter Draupadi's wedding: hit a turning fish by looking only at its reflection.
 moral: Patience and practice help us succeed where others fail.
+ask: What can you do now that you couldn't do last year? How did you learn it?
 ---
 
 ## 👑🎉

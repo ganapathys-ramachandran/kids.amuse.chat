@@ -3,6 +3,7 @@ title: 7. Krishna's Song
 emoji: 🐚📖
 summary: Before a great battle, Arjuna is sad and confused. His charioteer, Lord Krishna, teaches him the Bhagavad Gita.
 moral: Do your duty with a calm mind and a good heart, and don't worry about the result.
+ask: When you feel muddled, who or what helps you become calm again?
 ---
 
 ## 🐚🏇

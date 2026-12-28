@@ -3,6 +3,7 @@ title: 2. Arjuna and the Bird's Eye
 emoji: 🏹🐦
 summary: Teacher Drona gives his students a test: shoot the eye of a wooden bird. What do they see when they aim?
 moral: Focus on your goal, and you can do great things.
+ask: What makes you forget everything else around you?
 ---
 
 ## 🌳🐦

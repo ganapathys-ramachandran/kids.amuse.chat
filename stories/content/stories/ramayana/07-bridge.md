@@ -3,6 +3,7 @@ title: The Bridge to Lanka
 emoji: 🌉🐿️
 summary: The vanara army builds a bridge across the ocean, and even a tiny squirrel helps.
 moral: No help is too small. Everyone can do their part.
+ask: What small job do you do that helps the whole family?
 ---
 
 ## 🌊🐒🐒

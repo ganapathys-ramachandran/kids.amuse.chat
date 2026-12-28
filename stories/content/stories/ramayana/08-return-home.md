@@ -3,6 +3,7 @@ title: Rama Comes Home
 emoji: 🪔🏰
 summary: Good wins over evil, Sita is free, and Ayodhya lights thousands of lamps to welcome Rama home.
 moral: In the end, good wins. Light a lamp of kindness wherever you go.
+ask: Who would you light a lamp for, and why?
 ---
 
 ## 🏹🛡️

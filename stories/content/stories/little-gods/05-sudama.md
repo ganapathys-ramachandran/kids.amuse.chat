@@ -3,6 +3,7 @@ title: Sudama's Handful of Rice
 emoji: 🍚🤝
 summary: Poor Sudama goes to visit his old school friend Krishna, now a king. All he can bring is a little bag of beaten rice.
 moral: True friendship does not care about rich or poor; a small gift given with love is precious.
+ask: What could you give a friend that costs nothing at all?
 ---
 
 ## 🏚️👨

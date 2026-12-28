@@ -3,6 +3,7 @@ title: Hanuman's Great Leap
 emoji: 🐒🌊
 summary: Rama meets Hanuman, the mighty monkey hero. Hanuman leaps across the ocean to find Sita.
 moral: With faith and courage, even the biggest task can be done.
+ask: What big thing would you try, if somebody told you that you could?
 ---
 
 ## 🐒🙏

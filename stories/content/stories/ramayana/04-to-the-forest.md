@@ -3,6 +3,7 @@ title: Fourteen Years in the Forest
 emoji: 🌲👣
 summary: Rama is about to be crowned king. Then an old promise changes everything, and Rama keeps his father's word.
 moral: Keep your promises, and put others before yourself.
+ask: Which promise was hard for you to keep?
 ---
 
 ## 👑🎉

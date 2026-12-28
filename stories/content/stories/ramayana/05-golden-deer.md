@@ -3,6 +3,7 @@ title: The Golden Deer
 emoji: 🦌✨
 summary: In the forest, a shining golden deer appears. But it is a trick, and Sita is carried away to Lanka.
 moral: Not everything that shines is what it seems.
+ask: Has something ever looked wonderful, but turned out to be a trick? Who can you ask when you're not sure?
 ---
 
 ## 🌲🛖

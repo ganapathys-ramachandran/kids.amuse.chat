@@ -3,6 +3,7 @@ title: 3. Escape from the House of Wax
 emoji: 🏠🕯️
 summary: Duryodhana builds a beautiful house for the Pandavas, but it is a trick. A wise uncle sends a secret message.
 moral: Stay alert and listen to wise friends; kindness and good planning keep us safe.
+ask: Which grown-ups would you go to, if something didn't feel right?
 ---
 
 ## 🏠✨
