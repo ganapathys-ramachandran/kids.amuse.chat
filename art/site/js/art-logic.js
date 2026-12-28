@@ -87,129 +87,29 @@
   });
   const RAINBOW = Object.freeze(COLOURS.slice(1, 8)); // red to pink, one after another
 
-  // The peacock's fan: feathers on an arc above its body, each with an eye.
-  function feathers() {
-    const out = [];
-    for (let i = 0; i < 9; i++) {
-      const a = Math.PI + (i + 0.5) * (Math.PI / 9);
-      const x = 150 + 92 * Math.cos(a);
-      const y = 205 + 92 * Math.sin(a);
-      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 20, move: "twinkle" });
-      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 8, move: "twinkle" });
-    }
-    return out;
-  }
-
-  const SCENES = Object.freeze({
-    house: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 210, back: true }, // sky
-      { kind: "rect", x: 0, y: 210, w: 300, h: 90 }, // grass
-      { kind: "circle", cx: 250, cy: 50, r: 26, move: "twinkle" }, // sun
-      { kind: "ellipse", cx: 70, cy: 50, rx: 38, ry: 16, move: "drift" }, // cloud
-      { kind: "rect", x: 70, y: 130, w: 130, h: 110 }, // walls
-      { kind: "path", d: "M 60 132 L 135 70 L 210 132 Z" }, // roof
-      { kind: "rect", x: 120, y: 180, w: 32, h: 60 }, // door
-      { kind: "rect", x: 85, y: 150, w: 26, h: 24 }, // window
-      { kind: "rect", x: 162, y: 150, w: 26, h: 24 }, // window
-      { kind: "rect", x: 236, y: 170, w: 12, h: 70, move: "sway", at: [242, 240] }, // tree trunk
-      { kind: "circle", cx: 242, cy: 150, r: 30, move: "sway", at: [242, 240] }, // tree top
-      { kind: "circle", cx: 40, cy: 250, r: 9, move: "bob" }, // flower
-      { kind: "circle", cx: 275, cy: 262, r: 9, move: "bob" }, // flower
-    ]),
-    fish: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // sea
-      { kind: "path", d: "M 60 150 Q 140 70 220 150 Q 140 230 60 150 Z", move: "swim" }, // body
-      { kind: "path", d: "M 214 150 L 270 110 L 258 150 L 270 190 Z", move: "swim" }, // tail
-      { kind: "path", d: "M 120 104 Q 150 70 175 108 Z", move: "swim" }, // top fin
-      { kind: "path", d: "M 130 175 Q 150 205 165 178 Z", move: "swim" }, // bottom fin
-      { kind: "circle", cx: 95, cy: 140, r: 9, move: "swim" }, // eye
-      { kind: "path", d: "M 150 110 Q 135 150 150 190 L 165 188 Q 150 150 165 112 Z", move: "swim" }, // stripe
-      { kind: "circle", cx: 40, cy: 70, r: 8, move: "rise" }, // bubble
-      { kind: "circle", cx: 30, cy: 40, r: 5, move: "rise" }, // bubble
-      { kind: "path", d: "M 20 300 Q 30 240 40 300 Z", move: "sway", at: [30, 300] }, // weed
-      { kind: "path", d: "M 250 300 Q 262 230 275 300 Z", move: "sway", at: [262, 300] }, // weed
-      { kind: "ellipse", cx: 150, cy: 292, rx: 150, ry: 14 }, // sand
-    ]),
-    diya: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // night sky
-      { kind: "circle", cx: 245, cy: 55, r: 24, move: "bob" }, // moon
-      ...moving("twinkle", null, star(55, 60, 16)),
-      ...moving("twinkle", null, star(110, 35, 10)),
-      ...moving("twinkle", null, star(200, 110, 9)),
-      { kind: "path", d: "M 70 200 Q 150 275 230 200 Z" }, // lamp bowl
-      { kind: "ellipse", cx: 150, cy: 200, rx: 80, ry: 13 }, // rim
-      { kind: "path", d: "M 150 112 Q 185 160 150 192 Q 115 160 150 112 Z", move: "flicker", at: [150, 192] }, // flame
-      { kind: "path", d: "M 150 140 Q 166 166 150 186 Q 134 166 150 140 Z", move: "flicker", at: [150, 192] }, // inner flame
-      { kind: "path", d: "M 112 270 L 188 270 L 172 236 L 128 236 Z" }, // stand
-      { kind: "circle", cx: 40, cy: 268, r: 10, move: "twinkle" }, // kolam dot
-      { kind: "circle", cx: 260, cy: 268, r: 10, move: "twinkle" }, // kolam dot
-    ]),
-    elephant: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 240, back: true }, // sky
-      { kind: "rect", x: 0, y: 240, w: 300, h: 60 }, // ground
-      { kind: "circle", cx: 255, cy: 45, r: 22, move: "twinkle" }, // sun
-      { kind: "rect", x: 108, y: 195, w: 24, h: 55 }, // leg
-      { kind: "rect", x: 145, y: 200, w: 24, h: 50 }, // leg
-      { kind: "rect", x: 190, y: 200, w: 24, h: 50 }, // leg
-      { kind: "rect", x: 222, y: 195, w: 24, h: 55 }, // leg
-      { kind: "ellipse", cx: 175, cy: 160, rx: 85, ry: 58 }, // body
-      { kind: "path", d: "M 140 104 L 210 104 L 222 160 L 128 160 Z" }, // festival blanket
-      { kind: "path", d: "M 258 150 Q 278 172 266 198 L 259 195 Q 268 172 250 157 Z", move: "wag", at: [256, 152] }, // tail
-      { kind: "circle", cx: 92, cy: 128, r: 45 }, // head
-      { kind: "ellipse", cx: 115, cy: 128, rx: 26, ry: 38, move: "wag", at: [115, 92] }, // ear
-      { kind: "path", d: "M 58 140 Q 36 200 60 238 L 76 232 Q 60 198 80 152 Z", move: "wag", at: [72, 142] }, // trunk
-      { kind: "circle", cx: 78, cy: 115, r: 6 }, // eye
-      { kind: "path", d: "M 70 90 L 92 74 L 114 90 Q 92 100 70 90 Z" }, // forehead jewel
-    ]),
-    kite: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // sky
-      { kind: "circle", cx: 255, cy: 45, r: 22, move: "twinkle" }, // sun
-      { kind: "ellipse", cx: 60, cy: 50, rx: 40, ry: 15, move: "drift" }, // cloud
-      { kind: "ellipse", cx: 235, cy: 150, rx: 34, ry: 12, move: "drift" }, // cloud
-      { kind: "path", d: "M 150 40 L 150 120 L 80 120 Z", move: "sway", at: [150, 310] }, // kite
-      { kind: "path", d: "M 150 40 L 220 120 L 150 120 Z", move: "sway", at: [150, 310] }, // kite
-      { kind: "path", d: "M 80 120 L 150 120 L 150 215 Z", move: "sway", at: [150, 310] }, // kite
-      { kind: "path", d: "M 220 120 L 150 120 L 150 215 Z", move: "sway", at: [150, 310] }, // kite
-      { kind: "path", d: "M 138 228 L 150 238 L 138 248 Z", move: "sway", at: [150, 310] }, // tail bow
-      { kind: "path", d: "M 162 228 L 150 238 L 162 248 Z", move: "sway", at: [150, 310] }, // tail bow
-      { kind: "path", d: "M 128 258 L 140 268 L 128 278 Z", move: "sway", at: [150, 310] }, // tail bow
-      { kind: "path", d: "M 152 258 L 140 268 L 152 278 Z", move: "sway", at: [150, 310] }, // tail bow
-      { kind: "ellipse", cx: 150, cy: 310, rx: 190, ry: 40 }, // hill
-    ]),
-    peacock: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // garden
-      { kind: "path", d: "M 45 205 A 105 105 0 0 1 255 205 Z" }, // tail fan
-      ...feathers(),
-      { kind: "path", d: "M 138 245 Q 124 175 150 140 Q 176 175 162 245 Z" }, // body
-      { kind: "circle", cx: 150, cy: 128, r: 15, move: "bob" }, // head
-      { kind: "path", d: "M 163 124 L 180 129 L 163 134 Z", move: "bob" }, // beak
-      { kind: "circle", cx: 141, cy: 106, r: 4, move: "bob" }, // crest
-      { kind: "circle", cx: 150, cy: 102, r: 4, move: "bob" }, // crest
-      { kind: "circle", cx: 159, cy: 106, r: 4, move: "bob" }, // crest
-      { kind: "ellipse", cx: 150, cy: 282, rx: 150, ry: 18 }, // grass
-    ]),
-    rocket: () => number([
-      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // space
-      { kind: "circle", cx: 60, cy: 60, r: 22, move: "twinkle" }, // planet
-      { kind: "ellipse", cx: 60, cy: 60, rx: 38, ry: 8, move: "twinkle" }, // ring
-      { kind: "path", d: "M 150 40 Q 195 90 190 190 L 110 190 Q 105 90 150 40 Z", move: "launch" }, // body
-      { kind: "circle", cx: 150, cy: 110, r: 16, move: "launch" }, // window
-      { kind: "path", d: "M 110 150 L 80 210 L 112 195 Z", move: "launch" }, // left fin
-      { kind: "path", d: "M 190 150 L 220 210 L 188 195 Z", move: "launch" }, // right fin
-      { kind: "path", d: "M 120 190 L 180 190 L 165 215 L 135 215 Z", move: "launch" }, // engine
-      { kind: "path", d: "M 135 215 Q 150 280 165 215 Z", move: "launch" }, // flame
-      { kind: "path", d: "M 245 230 L 252 245 L 268 246 L 256 256 L 260 272 L 245 263 L 230 272 L 234 256 L 222 246 L 238 245 Z", move: "twinkle" }, // star
-    ]),
+  const { GROUPS, SCENES } = typeof module !== "undefined" && module.exports ? require("./scenes.js") : root.ArtScenes || { GROUPS: {}, SCENES: {} };
+  const tools = Object.freeze({
+    sky: () => ({ kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }),
+    ground: (y) => ({ kind: "rect", x: 0, y, w: 300, h: 300 - y }),
+    circle: (cx, cy, r) => ({ kind: "circle", cx, cy, r }),
+    ellipse: (cx, cy, rx, ry) => ({ kind: "ellipse", cx, cy, rx, ry }),
+    rect: (x, y, w, h) => ({ kind: "rect", x, y, w, h }),
+    path: (d) => ({ kind: "path", d }),
+    star,
+    move: moving,
   });
 
   function page(name, rand) {
     if (name === "mandala") return mandala(rand);
-    if (!SCENES[name]) return null;
-    return { name: name[0].toUpperCase() + name.slice(1), viewBox: [300, 300], shapes: SCENES[name]() };
+    if (!Object.hasOwn(SCENES, name)) return null;
+    const { label, draw } = SCENES[name];
+    return { name: label.replace(/^\S+ /, ""), viewBox: [300, 300], shapes: number(draw(tools, (n) => pick(rand, n))) };
   }
-  const PAGES = Object.freeze(["mandala", "house", "fish", "rocket", "diya", "elephant", "kite", "peacock"]);
+  // Every page, in order: { id, label, group }. A new mandala, monster, robot or butterfly each time comes first.
+  const PAGE_LIST = Object.freeze([{ id: "mandala", label: "🌸 Mandala", group: "new" }, ...Object.entries(SCENES).map(([id, s]) => ({ id, label: s.label, group: s.group }))]);
+  const PAGES = Object.freeze(PAGE_LIST.map((p) => p.id));
 
-  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, mirrorPoints, mandala, page };
+  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, mandala, page };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ArtLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

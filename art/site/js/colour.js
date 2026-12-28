@@ -25,7 +25,6 @@
   const PAINT_LABELS = { plain: "🖍️ Plain", dots: "⚪ Dots", stripes: "🦓 Stripes", stars: "⭐ Stars" };
   const WHITE = "#ffffff";
   const RAINBOW = "rainbow";
-  const PAGE_LABELS = { mandala: "🌸 Mandala", house: "🏠 House", fish: "🐟 Fish", rocket: "🚀 Rocket", diya: "🪔 Diya", elephant: "🐘 Elephant", kite: "🪁 Kite", peacock: "🦚 Peacock" };
 
   const stage = doc.getElementById("art");
   const holder = el("div", { className: "colour-page" });
@@ -35,6 +34,7 @@
   let rainbowAt = 0;
   let undo = []; // [shape id, the fill it had before], newest last
   let name = "mandala";
+  let group = "new"; // which kind of picture the buttons show
   let page = null;
   let fills = [];
   let picture = null;
@@ -65,10 +65,23 @@
     });
     return [k, b];
   });
-  const pages = A.PAGES.map((p) => {
-    const b = el("button", { type: "button", className: "btn ghost small", textContent: PAGE_LABELS[p] });
-    b.addEventListener("click", () => showPage(p));
-    return [p, b];
+  const pages = A.PAGE_LIST.map((p) => {
+    const b = el("button", { type: "button", className: "btn ghost small", textContent: p.label });
+    b.addEventListener("click", () => showPage(p.id));
+    return [p.id, b, p.group];
+  });
+  const groups = Object.entries(A.GROUPS).map(([g, label]) => {
+    const b = el("button", { type: "button", className: "btn ghost small", textContent: label });
+    b.addEventListener("click", () => {
+      group = g;
+      sync();
+    });
+    return [g, b];
+  });
+  const surprise = el("button", { type: "button", className: "btn ghost small", textContent: "🎲 Surprise" });
+  surprise.addEventListener("click", () => {
+    const others = A.PAGES.filter((p) => p !== name);
+    showPage(others[Math.floor(Math.random() * others.length)]);
   });
   const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Start again" });
   const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
@@ -87,7 +100,12 @@
     }
     undoBtn.disabled = !undo.length;
     again.hidden = !finished() || calm();
-    for (const [p, b] of pages) {
+    for (const [g, b] of groups) {
+      b.className = "btn small" + (g === group ? "" : " ghost");
+      b.setAttribute("aria-pressed", String(g === group));
+    }
+    for (const [p, b, g] of pages) {
+      b.hidden = g !== group;
       b.className = "btn small" + (p === name ? "" : " ghost");
       b.setAttribute("aria-pressed", String(p === name));
     }
@@ -171,12 +189,13 @@
 
   function showPage(p) {
     name = p;
+    group = A.PAGE_LIST.find((x) => x.id === p).group;
     page = A.page(p, Math.random);
     fills = page.shapes.map(() => WHITE);
     undo = [];
     sync();
     draw();
-    line.textContent = p === "mandala" ? "A brand-new mandala, just for you. Tap the shapes to colour them!" : "Tap the shapes to colour them!";
+    line.textContent = group === "new" ? `${page.name}: a brand-new one, just for you. Tap the shapes to colour them!` : "Tap the shapes to colour them!";
   }
 
   fresh.addEventListener("click", () => showPage(name));
@@ -203,7 +222,8 @@
   });
 
   stage.replaceChildren(
-    el("div", { className: "row-buttons" }, ...pages.map((x) => x[1])),
+    el("div", { className: "row-buttons kinds", role: "group", "aria-label": "Kinds of picture" }, ...groups.map((x) => x[1]), surprise),
+    el("div", { className: "row-buttons pages", role: "group", "aria-label": "Pictures" }, ...pages.map((x) => x[1])),
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches, rainbow),
     el("div", { className: "row-buttons paints", role: "group", "aria-label": "Paints" }, ...paints.map((x) => x[1])),
     holder,

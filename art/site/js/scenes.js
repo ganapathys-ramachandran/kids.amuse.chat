@@ -1,0 +1,417 @@
+// The colouring pages' pictures: one entry each, in the order they are shown. To add one, copy an entry and
+// change it (see CONTRIBUTING.md). `label` is its button, `group` one of GROUPS, and `draw(t, any)` lists its
+// shapes from back to front on a 300 by 300 page:
+//   t.sky(), t.ground(y), t.circle(x, y, r), t.ellipse(x, y, rx, ry), t.rect(x, y, w, h), t.path("M … Z"), t.star(x, y, r)
+//   t.move("bob", null, …shapes): how they move when the picture is finished (MOVES in art-logic.js);
+//   t.move("sway", [x, y], …shapes): the same, turning together around a point.
+// any(n) is a whole number from 0 to n - 1, for pictures that are new every time. Data only: no page, no storage.
+(function (root) {
+  "use strict";
+
+  const GROUPS = Object.freeze({ new: "✨ New", animals: "🐾 Animals", go: "🚂 Go", places: "🏡 Outdoors", festive: "🎉 Festive", yummy: "🍦 Yummy" });
+
+  // The peacock's fan: feathers on an arc above its body, each with an eye.
+  function feathers() {
+    const out = [];
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI + (i + 0.5) * (Math.PI / 9);
+      const x = 150 + 92 * Math.cos(a);
+      const y = 205 + 92 * Math.sin(a);
+      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 20, move: "twinkle" });
+      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 8, move: "twinkle" });
+    }
+    return out;
+  }
+
+  const SCENES = {
+    monster: { label: "👾 Silly monster", group: "new", draw: (t, any) => {
+      const tall = 60 + any(4) * 10;
+      const wide = 62 + any(4) * 10;
+      const eyes = 1 + any(3);
+      const top = 165 - tall;
+      const out = [t.sky(), t.ground(245)];
+      for (const x of [150 - wide * 0.45, 150 + wide * 0.45]) out.push(t.ellipse(x, 165 + tall, 24, 12)); // feet
+      for (const [x, dir] of [[150 - wide + 6, -1], [150 + wide - 6, 1]]) { // waving arms
+        const y = 120 + any(3) * 15;
+        out.push(...t.move("wag", [x, 165], t.path(`M ${x} 155 Q ${x + dir * 45} 165 ${x + dir * 42} ${y} L ${x + dir * 30} ${y} Q ${x + dir * 28} 148 ${x} 140 Z`), t.circle(x + dir * 36, y - 6, 12)));
+      }
+      const horns = any(3);
+      for (const dir of [-1, 1]) {
+        const x = 150 + dir * wide * 0.45;
+        if (horns === 0) out.push(t.path(`M ${x - 12} ${top + 18} L ${x + dir * 10} ${top - 30} L ${x + 12} ${top + 18} Z`));
+        else if (horns === 1) out.push(...t.move("sway", [x, top + 10], t.rect(x - 3, top - 24, 6, 40), t.circle(x, top - 30, 11)));
+        else out.push(...t.move("wag", [x, top + 12], t.ellipse(x, top, 13, 26)));
+      }
+      out.push(any(2) ? t.ellipse(150, 165, wide, tall) : t.path(`M ${150 - wide} ${165 + tall} L ${150 - wide} 150 Q ${150 - wide} ${top} 150 ${top} Q ${150 + wide} ${top} ${150 + wide} 150 L ${150 + wide} ${165 + tall} Z`));
+      out.push(t.ellipse(150, 165 + tall * 0.55, wide * 0.55, tall * 0.35)); // tummy
+      for (let i = 0; i < eyes; i++) {
+        const x = 150 + (i - (eyes - 1) / 2) * 36;
+        const r = eyes === 1 ? 24 : 16;
+        out.push(t.circle(x, 138, r), ...t.move("bob", null, t.circle(x, 140, r / 2.6)));
+      }
+      const mouth = any(2);
+      out.push(t.path("M 118 168 Q 150 206 182 168 Z"));
+      out.push(mouth ? t.path("M 134 168 L 142 180 L 150 168 Z") : t.path("M 138 184 Q 150 176 162 184 Q 150 194 138 184 Z"));
+      if (mouth) out.push(t.path("M 150 168 L 158 180 L 166 168 Z"));
+      return out;
+    } },
+    robot: { label: "🤖 Robot", group: "new", draw: (t, any) => {
+      const out = [t.sky(), t.ground(255)];
+      const head = any(2);
+      out.push(...t.move("bob", null, t.rect(147, 34, 6, 26), any(2) ? t.star(150, 28, 13) : t.circle(150, 28, 10)));
+      out.push(head ? t.rect(105, 58, 90, 64) : t.path("M 100 122 L 100 100 Q 104 56 150 56 Q 196 56 200 100 L 200 122 Z"));
+      const eye = any(3);
+      for (const x of [130, 170]) out.push(...t.move("twinkle", null, eye === 0 ? t.circle(x, 86, 11) : eye === 1 ? t.rect(x - 11, 76, 22, 20) : t.star(x, 86, 13)));
+      out.push(t.rect(128, 104, 44, 9), t.rect(138, 122, 24, 12));
+      for (const [x, dir] of [[88, -1], [212, 1]]) {
+        const up = any(2) ? 130 : 215;
+        out.push(...t.move("wag", [x, 152], t.path(`M ${x - 6} 145 L ${x + 6} 145 L ${x + dir * 26 + 6} ${up} L ${x + dir * 26 - 6} ${up} Z`), t.circle(x + dir * 26, up, 13)));
+      }
+      out.push(t.rect(92, 134, 116, 86));
+      const panel = any(3);
+      if (panel === 0) for (const x of [118, 150, 182]) out.push(...t.move("twinkle", null, t.circle(x, 160, 11)));
+      else if (panel === 1) out.push(...t.move("flicker", [150, 180], t.path("M 150 188 Q 112 166 126 150 Q 140 140 150 156 Q 160 140 174 150 Q 188 166 150 188 Z")));
+      else out.push(t.circle(150, 166, 24), ...t.move("wag", [150, 166], t.path("M 147 168 L 150 146 L 153 168 Z")));
+      out.push(t.rect(108, 198, 84, 12));
+      const wheels = any(2);
+      if (wheels) for (const x of [116, 150, 184]) out.push(...t.move("spin", [x, 236], t.circle(x, 236, 16), t.path(`M ${x - 11} 233 L ${x + 11} 233 L ${x + 11} 239 L ${x - 11} 239 Z`)));
+      else for (const x of [120, 180]) out.push(t.rect(x - 11, 220, 22, 24), t.path(`M ${x - 20} 258 Q ${x - 20} 242 ${x} 242 Q ${x + 20} 242 ${x + 20} 258 Z`));
+      return out;
+    } },
+    butterfly: { label: "🦋 Butterfly", group: "new", draw: (t, any) => {
+      const out = [t.sky(), t.ground(270)];
+      const up = 60 + any(5) * 8;
+      const low = 48 + any(4) * 8;
+      const spots = 1 + any(3);
+      const starry = any(2);
+      for (const dir of [-1, 1]) {
+        const x = (d) => 150 + dir * d;
+        const wing = [
+          t.path(`M ${x(4)} 140 Q ${x(40)} ${140 - up * 1.5} ${x(110)} ${140 - up} Q ${x(135)} 120 ${x(80)} 158 Q ${x(40)} 168 ${x(4)} 150 Z`),
+          t.path(`M ${x(4)} 156 Q ${x(60)} 160 ${x(88)} 190 Q ${x(80)} ${190 + low} ${x(40)} ${178 + low} Q ${x(14)} 210 ${x(4)} 170 Z`),
+        ];
+        for (let i = 0; i < spots; i++) wing.push(starry ? t.star(x(52 + i * 21), 128 - i * 8, 10) : t.circle(x(52 + i * 21), 128 - i * 8, 9 - i));
+        wing.push(t.circle(x(50), 196, 13), t.circle(x(50), 196, 6));
+        out.push(...t.move("wag", [150, 150], ...wing));
+      }
+      out.push(t.path("M 146 108 Q 128 70 112 72 Q 128 80 142 112 Z"), t.path("M 154 108 Q 172 70 188 72 Q 172 80 158 112 Z"));
+      out.push(t.ellipse(150, 165, 9, 48), t.circle(150, 112, 14));
+      for (const x of [45, 255]) out.push(t.rect(x - 2, 250, 4, 36), ...t.move("bob", null, t.circle(x, 246, 12), t.circle(x, 246, 5)));
+      return out;
+    } },
+
+    fish: { label: "🐟 Fish", group: "animals", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // sea
+      { kind: "path", d: "M 60 150 Q 140 70 220 150 Q 140 230 60 150 Z", move: "swim" }, // body
+      { kind: "path", d: "M 214 150 L 270 110 L 258 150 L 270 190 Z", move: "swim" }, // tail
+      { kind: "path", d: "M 120 104 Q 150 70 175 108 Z", move: "swim" }, // top fin
+      { kind: "path", d: "M 130 175 Q 150 205 165 178 Z", move: "swim" }, // bottom fin
+      { kind: "circle", cx: 95, cy: 140, r: 9, move: "swim" }, // eye
+      { kind: "path", d: "M 150 110 Q 135 150 150 190 L 165 188 Q 150 150 165 112 Z", move: "swim" }, // stripe
+      { kind: "circle", cx: 40, cy: 70, r: 8, move: "rise" }, // bubble
+      { kind: "circle", cx: 30, cy: 40, r: 5, move: "rise" }, // bubble
+      { kind: "path", d: "M 20 300 Q 30 240 40 300 Z", move: "sway", at: [30, 300] }, // weed
+      { kind: "path", d: "M 250 300 Q 262 230 275 300 Z", move: "sway", at: [262, 300] }, // weed
+      { kind: "ellipse", cx: 150, cy: 292, rx: 150, ry: 14 }, // sand
+    ] },
+    elephant: { label: "🐘 Elephant", group: "animals", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 240, back: true }, // sky
+      { kind: "rect", x: 0, y: 240, w: 300, h: 60 }, // ground
+      { kind: "circle", cx: 255, cy: 45, r: 22, move: "twinkle" }, // sun
+      { kind: "rect", x: 108, y: 195, w: 24, h: 55 }, // leg
+      { kind: "rect", x: 145, y: 200, w: 24, h: 50 }, // leg
+      { kind: "rect", x: 190, y: 200, w: 24, h: 50 }, // leg
+      { kind: "rect", x: 222, y: 195, w: 24, h: 55 }, // leg
+      { kind: "ellipse", cx: 175, cy: 160, rx: 85, ry: 58 }, // body
+      { kind: "path", d: "M 140 104 L 210 104 L 222 160 L 128 160 Z" }, // festival blanket
+      { kind: "path", d: "M 258 150 Q 278 172 266 198 L 259 195 Q 268 172 250 157 Z", move: "wag", at: [256, 152] }, // tail
+      { kind: "circle", cx: 92, cy: 128, r: 45 }, // head
+      { kind: "ellipse", cx: 115, cy: 128, rx: 26, ry: 38, move: "wag", at: [115, 92] }, // ear
+      { kind: "path", d: "M 58 140 Q 36 200 60 238 L 76 232 Q 60 198 80 152 Z", move: "wag", at: [72, 142] }, // trunk
+      { kind: "circle", cx: 78, cy: 115, r: 6 }, // eye
+      { kind: "path", d: "M 70 90 L 92 74 L 114 90 Q 92 100 70 90 Z" }, // forehead jewel
+    ] },
+    peacock: { label: "🦚 Peacock", group: "animals", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // garden
+      { kind: "path", d: "M 45 205 A 105 105 0 0 1 255 205 Z" }, // tail fan
+      ...feathers(),
+      { kind: "path", d: "M 138 245 Q 124 175 150 140 Q 176 175 162 245 Z" }, // body
+      { kind: "circle", cx: 150, cy: 128, r: 15, move: "bob" }, // head
+      { kind: "path", d: "M 163 124 L 180 129 L 163 134 Z", move: "bob" }, // beak
+      { kind: "circle", cx: 141, cy: 106, r: 4, move: "bob" }, // crest
+      { kind: "circle", cx: 150, cy: 102, r: 4, move: "bob" }, // crest
+      { kind: "circle", cx: 159, cy: 106, r: 4, move: "bob" }, // crest
+      { kind: "ellipse", cx: 150, cy: 282, rx: 150, ry: 18 }, // grass
+    ] },
+    cat: { label: "🐱 Cat", group: "animals", draw: (t) => [
+      t.sky(), t.ground(235),
+      ...t.move("wag", [205, 235], t.path("M 200 240 Q 270 240 252 170 Q 246 156 238 168 Q 246 218 196 222 Z")), // tail
+      t.path("M 95 250 Q 90 160 150 155 Q 210 160 205 250 Z"), // body
+      t.ellipse(150, 222, 30, 28), // tummy
+      t.ellipse(122, 250, 22, 11), t.ellipse(178, 250, 22, 11), // paws
+      t.path("M 98 82 L 100 34 L 138 62 Z"), t.path("M 202 82 L 200 34 L 162 62 Z"), // ears
+      t.path("M 106 70 L 107 48 L 126 62 Z"), t.path("M 194 70 L 193 48 L 174 62 Z"),
+      t.ellipse(150, 108, 62, 52), // head
+      t.path("M 140 58 L 150 84 L 160 58 Z"), // stripe
+      ...t.move("twinkle", null, t.ellipse(126, 104, 11, 14), t.ellipse(174, 104, 11, 14)),
+      t.path("M 142 122 L 158 122 L 150 132 Z"), // nose
+      t.path("M 130 138 Q 150 154 170 138 Q 150 146 130 138 Z"), // smile
+      t.path("M 118 154 Q 150 172 182 154 L 184 164 Q 150 184 116 164 Z"), // collar
+      ...t.move("bob", null, t.circle(150, 180, 9)), // bell
+    ] },
+    owl: { label: "🦉 Owl", group: "animals", draw: (t) => [
+      t.sky(), ...t.move("bob", null, t.circle(250, 48, 24)), // moon
+      ...t.move("twinkle", null, t.star(45, 50, 13), t.star(95, 30, 9), t.star(265, 120, 9)),
+      t.path("M 0 238 L 300 226 L 300 248 L 0 260 Z"), // branch
+      ...t.move("sway", [40, 238], t.path("M 40 238 Q 14 214 26 190 Q 52 206 40 238 Z")), // leaf
+      ...t.move("sway", [262, 228], t.path("M 262 228 Q 248 200 268 182 Q 286 206 262 228 Z")),
+      t.path("M 92 80 L 96 44 L 130 66 Z"), t.path("M 208 80 L 204 44 L 170 66 Z"), // tufts
+      t.path("M 88 100 Q 90 55 150 55 Q 210 55 212 100 L 212 180 Q 205 240 150 240 Q 95 240 88 180 Z"), // body
+      t.path("M 118 165 Q 150 145 182 165 Q 188 225 150 230 Q 112 225 118 165 Z"), // tummy
+      t.path("M 132 180 Q 141 192 150 180 Q 159 192 168 180 L 168 174 L 132 174 Z"), t.path("M 132 202 Q 141 214 150 202 Q 159 214 168 202 L 168 196 L 132 196 Z"), // feathers
+      ...t.move("wag", [92, 120], t.path("M 88 116 Q 58 160 84 214 Q 108 176 96 122 Z")),
+      ...t.move("wag", [208, 120], t.path("M 212 116 Q 242 160 216 214 Q 192 176 204 122 Z")),
+      t.circle(124, 104, 28), t.circle(176, 104, 28), ...t.move("twinkle", null, t.circle(124, 104, 12), t.circle(176, 104, 12)), // eyes
+      t.path("M 141 122 L 159 122 L 150 142 Z"), // beak
+      t.ellipse(130, 240, 14, 8), t.ellipse(170, 240, 14, 8), // feet
+    ] },
+    turtle: { label: "🐢 Turtle", group: "animals", draw: (t) => [
+      t.sky(), t.ground(225), ...t.move("twinkle", null, t.circle(48, 50, 24)), ...t.move("drift", null, t.ellipse(200, 48, 42, 15)),
+      t.path("M 52 218 L 28 230 L 58 234 Z"), // tail
+      t.ellipse(92, 236, 22, 15), t.ellipse(190, 236, 22, 15), // legs
+      ...t.move("bob", null, t.path("M 205 205 Q 222 150 246 150 Q 278 152 276 178 Q 270 200 244 198 Q 236 224 208 226 Z"), t.circle(254, 170, 6), t.path("M 252 184 Q 264 190 272 180 Q 264 196 252 184 Z")), // head
+      t.path("M 46 225 Q 50 110 140 108 Q 226 110 230 225 Z"), // shell
+      t.path("M 118 132 L 160 132 L 174 164 L 139 188 L 104 164 Z"), // plates
+      t.path("M 112 134 L 98 164 L 62 164 Q 78 138 112 134 Z"), t.path("M 166 134 L 180 164 L 215 164 Q 200 138 166 134 Z"),
+      t.path("M 98 170 L 132 194 L 128 220 L 56 220 L 60 170 Z"), t.path("M 180 170 L 146 194 L 150 220 L 222 220 L 218 170 Z"),
+      t.rect(42, 220, 192, 12),
+    ] },
+    snail: { label: "🐌 Snail", group: "animals", draw: (t) => [
+      t.sky(), t.ground(235), ...t.move("drift", null, t.ellipse(70, 45, 42, 15)),
+      ...t.move("sway", [268, 236], t.rect(265, 200, 6, 36), t.path("M 246 204 Q 268 166 290 204 Z")), // mushroom
+      ...t.move("wag", [222, 170], t.path("M 212 172 L 204 128 L 211 126 L 220 168 Z"), t.circle(206, 122, 9), t.path("M 226 168 L 236 124 L 243 126 L 236 172 Z"), t.circle(241, 120, 9)),
+      t.path("M 30 240 Q 60 214 120 218 L 196 218 Q 200 170 224 162 Q 252 164 246 200 Q 240 242 200 242 Z"), // body
+      t.circle(128, 162, 68), t.circle(132, 166, 50), t.circle(128, 170, 33), ...t.move("twinkle", null, t.circle(130, 172, 16)), // shell
+      t.path("M 224 192 Q 234 202 243 190 Q 236 208 224 192 Z"), // smile
+      ...t.move("bob", null, t.circle(28, 262, 8), t.circle(60, 276, 8)),
+    ] },
+    lion: { label: "🦁 Lion", group: "animals", draw: (t) => {
+      const mane = [];
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        mane.push(t.circle(Math.round(150 + 76 * Math.cos(a)), Math.round(130 + 76 * Math.sin(a)), 25));
+      }
+      return [
+        t.sky(), t.ground(240), t.path("M 90 300 Q 95 205 150 200 Q 205 205 210 300 Z"),
+        ...t.move("wag", [150, 130], ...mane),
+        t.circle(102, 82, 17), t.circle(198, 82, 17), // ears
+        t.circle(150, 130, 66), // face
+        ...t.move("twinkle", null, t.circle(126, 116, 9), t.circle(174, 116, 9)),
+        t.ellipse(134, 154, 21, 16), t.ellipse(166, 154, 21, 16), // cheeks
+        t.path("M 136 134 L 164 134 L 150 150 Z"), // nose
+        t.path("M 138 168 Q 150 186 162 168 Z"), // smile
+      ];
+    } },
+
+    kite: { label: "🪁 Kite", group: "go", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // sky
+      { kind: "circle", cx: 255, cy: 45, r: 22, move: "twinkle" }, // sun
+      { kind: "ellipse", cx: 60, cy: 50, rx: 40, ry: 15, move: "drift" }, // cloud
+      { kind: "ellipse", cx: 235, cy: 150, rx: 34, ry: 12, move: "drift" }, // cloud
+      { kind: "path", d: "M 150 40 L 150 120 L 80 120 Z", move: "sway", at: [150, 310] }, // kite
+      { kind: "path", d: "M 150 40 L 220 120 L 150 120 Z", move: "sway", at: [150, 310] }, // kite
+      { kind: "path", d: "M 80 120 L 150 120 L 150 215 Z", move: "sway", at: [150, 310] }, // kite
+      { kind: "path", d: "M 220 120 L 150 120 L 150 215 Z", move: "sway", at: [150, 310] }, // kite
+      { kind: "path", d: "M 138 228 L 150 238 L 138 248 Z", move: "sway", at: [150, 310] }, // tail bow
+      { kind: "path", d: "M 162 228 L 150 238 L 162 248 Z", move: "sway", at: [150, 310] }, // tail bow
+      { kind: "path", d: "M 128 258 L 140 268 L 128 278 Z", move: "sway", at: [150, 310] }, // tail bow
+      { kind: "path", d: "M 152 258 L 140 268 L 152 278 Z", move: "sway", at: [150, 310] }, // tail bow
+      { kind: "ellipse", cx: 150, cy: 310, rx: 190, ry: 40 }, // hill
+    ] },
+    rocket: { label: "🚀 Rocket", group: "go", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // space
+      { kind: "circle", cx: 60, cy: 60, r: 22, move: "twinkle" }, // planet
+      { kind: "ellipse", cx: 60, cy: 60, rx: 38, ry: 8, move: "twinkle" }, // ring
+      { kind: "path", d: "M 150 40 Q 195 90 190 190 L 110 190 Q 105 90 150 40 Z", move: "launch" }, // body
+      { kind: "circle", cx: 150, cy: 110, r: 16, move: "launch" }, // window
+      { kind: "path", d: "M 110 150 L 80 210 L 112 195 Z", move: "launch" }, // left fin
+      { kind: "path", d: "M 190 150 L 220 210 L 188 195 Z", move: "launch" }, // right fin
+      { kind: "path", d: "M 120 190 L 180 190 L 165 215 L 135 215 Z", move: "launch" }, // engine
+      { kind: "path", d: "M 135 215 Q 150 280 165 215 Z", move: "launch" }, // flame
+      { kind: "path", d: "M 245 230 L 252 245 L 268 246 L 256 256 L 260 272 L 245 263 L 230 272 L 234 256 L 222 246 L 238 245 Z", move: "twinkle" }, // star
+    ] },
+    train: { label: "🚂 Train", group: "go", draw: (t) => [
+      t.sky(), t.ground(228), t.rect(0, 246, 300, 8), // rail
+      ...t.move("rise", null, t.circle(228, 82, 13), t.circle(208, 56, 17), t.circle(176, 34, 20)), // steam
+      t.rect(20, 156, 74, 66), t.rect(30, 168, 22, 24), t.rect(62, 168, 22, 24), t.rect(92, 204, 22, 8), // carriage
+      t.rect(112, 122, 62, 100), t.rect(124, 138, 38, 34), t.path("M 104 122 L 182 122 L 174 106 L 112 106 Z"), // cab
+      t.rect(174, 156, 80, 66), t.path("M 218 156 L 214 110 L 242 110 L 238 156 Z"), t.path("M 184 156 Q 196 132 208 156 Z"), // engine
+      t.circle(254, 189, 14), t.path("M 254 222 L 288 244 L 246 244 Z"), // lamp and cowcatcher
+      ...[42, 74, 134, 184, 226].flatMap((x) => t.move("spin", [x, 230], t.circle(x, 230, 17), t.path(`M ${x - 12} 227 L ${x + 12} 227 L ${x + 12} 233 L ${x - 12} 233 Z`))),
+    ] },
+    auto: { label: "🛺 Auto", group: "go", draw: (t) => [
+      t.sky(), t.ground(236), ...t.move("twinkle", null, t.circle(250, 46, 23)), ...t.move("drift", null, t.ellipse(80, 44, 44, 15)),
+      t.path("M 52 96 Q 56 76 84 74 L 190 74 Q 216 78 226 106 L 214 110 L 52 110 Z"), // roof
+      t.path("M 52 110 L 76 110 L 76 168 L 52 168 Z"), t.path("M 200 110 L 214 110 L 240 166 L 226 166 Z"), // posts
+      t.path("M 146 110 L 200 110 L 226 166 L 146 166 Z"), // front opening
+      t.path("M 76 110 L 146 110 L 146 166 L 76 166 Z"), // back opening
+      t.rect(84, 146, 54, 22), // seat
+      t.path("M 40 166 L 238 166 Q 268 176 270 226 L 40 226 Z"), // body
+      t.rect(40, 186, 226, 12), // stripe
+      ...t.move("twinkle", null, t.circle(250, 184, 11)), // lamp
+      ...[84, 232].flatMap((x) => t.move("spin", [x, 232], t.circle(x, 232, 23), t.circle(x, 232, 10), t.path(`M ${x - 3} 213 L ${x + 3} 213 L ${x + 3} 222 L ${x - 3} 222 Z`))),
+      ...t.move("bob", null, t.star(150, 212, 10)),
+    ] },
+    boat: { label: "⛵ Boat", group: "go", draw: (t) => [
+      t.sky(), ...t.move("twinkle", null, t.circle(250, 50, 25)), ...t.move("drift", null, t.ellipse(62, 60, 42, 15)),
+      ...t.move("sway", [150, 230],
+        t.rect(146, 46, 8, 154), // mast
+        t.path("M 158 60 Q 230 120 236 182 L 158 182 Z"), t.path("M 142 78 Q 88 130 78 182 L 142 182 Z"), // sails
+        t.path("M 158 120 L 212 120 L 224 144 L 158 144 Z"),
+        t.path("M 154 46 L 186 54 L 154 64 Z"), // flag
+        t.path("M 58 198 L 246 198 Q 236 246 206 250 L 98 250 Q 68 246 58 198 Z"), t.rect(58, 198, 188, 12),
+        t.circle(112, 228, 9), t.circle(150, 228, 9), t.circle(188, 228, 9)),
+      ...t.move("drift", null, t.path("M 0 244 Q 25 228 50 244 Q 75 228 100 244 Q 125 228 150 244 Q 175 228 200 244 Q 225 228 250 244 Q 275 228 300 244 L 300 272 L 0 272 Z")),
+      t.rect(0, 270, 300, 30),
+    ] },
+    balloon: { label: "🎈 Balloon ride", group: "go", draw: (t) => [
+      t.sky(), ...t.move("drift", null, t.ellipse(50, 70, 38, 14), t.ellipse(252, 130, 36, 13)), ...t.move("twinkle", null, t.circle(255, 42, 20)),
+      t.path("M 0 300 L 0 262 Q 60 226 130 262 Q 200 232 300 258 L 300 300 Z"), // hills
+      ...t.move("bob", null,
+        t.path("M 150 28 Q 66 30 66 108 Q 68 152 128 192 L 172 192 Q 232 152 234 108 Q 234 30 150 28 Z"), // balloon
+        t.path("M 150 28 Q 100 60 104 112 Q 108 156 138 192 L 128 192 Q 68 152 66 108 Q 66 30 150 28 Z"),
+        t.path("M 150 28 Q 200 60 196 112 Q 192 156 162 192 L 172 192 Q 232 152 234 108 Q 234 30 150 28 Z"),
+        t.star(150, 108, 24),
+        t.path("M 128 192 L 172 192 L 168 204 L 132 204 Z"),
+        t.path("M 134 204 L 138 204 L 138 224 L 134 224 Z"), t.path("M 162 204 L 166 204 L 166 224 L 162 224 Z"),
+        t.path("M 128 222 L 172 222 L 166 254 L 134 254 Z"), t.rect(125, 218, 50, 9)), // basket
+    ] },
+
+    house: { label: "🏠 House", group: "places", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 210, back: true }, // sky
+      { kind: "rect", x: 0, y: 210, w: 300, h: 90 }, // grass
+      { kind: "circle", cx: 250, cy: 50, r: 26, move: "twinkle" }, // sun
+      { kind: "ellipse", cx: 70, cy: 50, rx: 38, ry: 16, move: "drift" }, // cloud
+      { kind: "rect", x: 70, y: 130, w: 130, h: 110 }, // walls
+      { kind: "path", d: "M 60 132 L 135 70 L 210 132 Z" }, // roof
+      { kind: "rect", x: 120, y: 180, w: 32, h: 60 }, // door
+      { kind: "rect", x: 85, y: 150, w: 26, h: 24 }, // window
+      { kind: "rect", x: 162, y: 150, w: 26, h: 24 }, // window
+      { kind: "rect", x: 236, y: 170, w: 12, h: 70, move: "sway", at: [242, 240] }, // tree trunk
+      { kind: "circle", cx: 242, cy: 150, r: 30, move: "sway", at: [242, 240] }, // tree top
+      { kind: "circle", cx: 40, cy: 250, r: 9, move: "bob" }, // flower
+      { kind: "circle", cx: 275, cy: 262, r: 9, move: "bob" }, // flower
+    ] },
+    castle: { label: "🏰 Castle", group: "places", draw: (t) => [
+      t.sky(), t.ground(240), ...t.move("drift", null, t.ellipse(60, 40, 38, 14)), ...t.move("twinkle", null, t.circle(258, 42, 22)),
+      t.path("M 84 246 L 84 142 L 100 142 L 100 128 L 118 128 L 118 142 L 140 142 L 140 128 L 160 128 L 160 142 L 182 142 L 182 128 L 200 128 L 200 142 L 216 142 L 216 246 Z"),
+      t.rect(48, 110, 48, 136), t.rect(204, 110, 48, 136), // towers
+      t.path("M 40 112 L 72 60 L 104 112 Z"), t.path("M 196 112 L 228 60 L 260 112 Z"),
+      ...t.move("wag", [72, 60], t.path("M 72 60 L 72 34 L 96 44 L 74 52 L 74 60 Z")), ...t.move("wag", [228, 60], t.path("M 228 60 L 228 34 L 252 44 L 230 52 L 230 60 Z")),
+      t.path("M 62 168 L 62 148 Q 72 134 82 148 L 82 168 Z"), t.path("M 218 168 L 218 148 Q 228 134 238 148 L 238 168 Z"),
+      t.path("M 126 246 L 126 206 Q 150 172 174 206 L 174 246 Z"), t.circle(166, 220, 4), // gate
+      ...t.move("twinkle", null, t.star(150, 164, 12)),
+      t.path("M 126 246 L 174 246 L 200 300 L 100 300 Z"), // path
+    ] },
+    garden: { label: "🌻 Garden", group: "places", draw: (t) => {
+      const out = [t.sky(), t.ground(232), ...t.move("twinkle", null, t.circle(262, 38, 20)), ...t.move("drift", null, t.ellipse(150, 34, 36, 13))];
+      for (const [x, y, r] of [[60, 130, 13], [150, 98, 16], [240, 136, 13]]) {
+        const bits = [t.rect(x - 3, y, 6, 250 - y), t.path(`M ${x + 3} 222 Q ${x + 34} 214 ${x + 38} 188 Q ${x + 8} 190 ${x + 3} 222 Z`)];
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          bits.push(t.circle(Math.round(x + r * 1.7 * Math.cos(a)), Math.round(y + r * 1.7 * Math.sin(a)), Math.round(r * 0.72)));
+        }
+        out.push(...t.move("sway", [x, 250], ...bits, t.circle(x, y, r)));
+      }
+      out.push(...t.move("bob", null, t.ellipse(104, 262, 18, 12), t.circle(122, 260, 8), t.circle(100, 258, 4))); // ladybird
+      return out;
+    } },
+    lotus: { label: "🪷 Lotus pond", group: "places", draw: (t) => [
+      t.sky(), t.path("M 0 128 Q 70 88 150 126 Q 230 92 300 128 L 300 170 L 0 170 Z"), t.rect(0, 160, 300, 140), // hills, pond
+      ...t.move("twinkle", null, t.circle(56, 48, 23)),
+      ...t.move("drift", null, t.ellipse(62, 262, 46, 16), t.ellipse(246, 270, 42, 15)), t.ellipse(150, 238, 92, 22),
+      ...t.move("sway", [150, 230],
+        t.path("M 150 230 Q 62 226 50 176 Q 110 178 150 230 Z"), t.path("M 150 230 Q 238 226 250 176 Q 190 178 150 230 Z"),
+        t.path("M 150 230 Q 84 200 90 142 Q 138 164 150 230 Z"), t.path("M 150 230 Q 216 200 210 142 Q 162 164 150 230 Z"),
+        t.path("M 150 230 Q 106 170 150 116 Q 194 170 150 230 Z"), t.path("M 150 226 Q 130 188 150 154 Q 170 188 150 226 Z")),
+      ...t.move("bob", null, t.path("M 226 96 Q 206 72 224 66 Q 236 74 228 94 Z"), t.path("M 230 96 Q 250 72 234 66 Q 222 74 228 94 Z"), t.ellipse(228, 98, 14, 4)), // dragonfly
+    ] },
+
+    diya: { label: "🪔 Diya", group: "festive", draw: (t) => [
+      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // night sky
+      { kind: "circle", cx: 245, cy: 55, r: 24, move: "bob" }, // moon
+      ...t.move("twinkle", null, t.star(55, 60, 16)),
+      ...t.move("twinkle", null, t.star(110, 35, 10)),
+      ...t.move("twinkle", null, t.star(200, 110, 9)),
+      { kind: "path", d: "M 70 200 Q 150 275 230 200 Z" }, // lamp bowl
+      { kind: "ellipse", cx: 150, cy: 200, rx: 80, ry: 13 }, // rim
+      { kind: "path", d: "M 150 112 Q 185 160 150 192 Q 115 160 150 112 Z", move: "flicker", at: [150, 192] }, // flame
+      { kind: "path", d: "M 150 140 Q 166 166 150 186 Q 134 166 150 140 Z", move: "flicker", at: [150, 192] }, // inner flame
+      { kind: "path", d: "M 112 270 L 188 270 L 172 236 L 128 236 Z" }, // stand
+      { kind: "circle", cx: 40, cy: 268, r: 10, move: "twinkle" }, // kolam dot
+      { kind: "circle", cx: 260, cy: 268, r: 10, move: "twinkle" }, // kolam dot
+    ] },
+    lantern: { label: "🏮 Lanterns", group: "festive", draw: (t) => [
+      t.sky(), ...t.move("twinkle", null, t.star(40, 200, 12), t.star(262, 210, 12), t.star(150, 262, 14), t.star(92, 252, 8), t.star(214, 262, 8)),
+      t.path("M 0 26 Q 150 66 300 26 L 300 33 Q 150 73 0 33 Z"), // string
+      ...[[60, 62, 30], [150, 82, 40], [240, 62, 30]].flatMap(([x, y, r]) => t.move("sway", [x, 40],
+        t.rect(x - 2, y - 22, 4, 16), t.rect(x - r * 0.5, y - 8, r, 10), t.ellipse(x, y + r, r * 1.15, r), t.ellipse(x, y + r, r * 0.6, r),
+        t.rect(x - r * 0.5, y + 2 * r - 2, r, 9), t.path(`M ${x - 6} ${y + 2 * r + 7} L ${x + 6} ${y + 2 * r + 7} L ${x + 9} ${y + 2 * r + 34} L ${x - 9} ${y + 2 * r + 34} Z`))),
+    ] },
+    pongal: { label: "🍚 Pongal pot", group: "festive", draw: (t) => [
+      t.sky(), t.ground(248), ...t.move("twinkle", null, t.circle(150, 44, 25)),
+      ...[36, 264].flatMap((x) => t.move("sway", [x, 262], t.rect(x - 6, 92, 12, 42), t.rect(x - 6, 134, 12, 42), t.rect(x - 6, 176, 12, 42), t.rect(x - 6, 218, 12, 44), // sugar cane
+        t.path(`M ${x} 94 Q ${x - 34} 62 ${x - 30} 30 Q ${x - 6} 54 ${x} 94 Z`), t.path(`M ${x} 94 Q ${x + 34} 62 ${x + 30} 30 Q ${x + 6} 54 ${x} 94 Z`))),
+      ...t.move("bob", null, t.path("M 104 134 Q 100 104 124 106 Q 132 84 152 98 Q 176 84 180 108 Q 202 106 196 134 Z")), // rice boiling over
+      t.path("M 104 144 Q 62 168 78 210 Q 92 246 150 246 Q 208 246 222 210 Q 238 168 196 144 Z"), // pot
+      t.rect(96, 130, 108, 16),
+      t.path("M 80 176 Q 150 200 220 176 L 224 188 Q 150 214 76 188 Z"),
+      t.star(150, 222, 12), t.circle(116, 216, 6), t.circle(184, 216, 6),
+      ...t.move("flicker", [112, 280], t.path("M 112 282 Q 94 266 112 248 Q 130 266 112 282 Z")), ...t.move("flicker", [150, 280], t.path("M 150 284 Q 130 266 150 246 Q 170 266 150 284 Z")), ...t.move("flicker", [188, 280], t.path("M 188 282 Q 170 266 188 248 Q 206 266 188 282 Z")),
+    ] },
+    snowman: { label: "⛄ Snowman", group: "festive", draw: (t) => [
+      t.sky(), t.ground(236), ...t.move("rise", null, t.circle(40, 60, 7), t.circle(88, 120, 6), t.circle(250, 80, 7), t.circle(222, 34, 6), t.circle(30, 170, 6)),
+      ...t.move("wag", [104, 166], t.path("M 108 172 L 52 134 L 56 128 L 112 164 Z")), ...t.move("wag", [196, 166], t.path("M 192 172 L 248 134 L 244 128 L 188 164 Z")), // arms
+      t.circle(150, 222, 56), t.circle(150, 154, 43), t.circle(150, 96, 33),
+      t.rect(112, 62, 76, 9), t.rect(126, 24, 48, 39), t.rect(126, 50, 48, 12), // hat
+      ...t.move("twinkle", null, t.circle(138, 90, 5), t.circle(162, 90, 5)),
+      t.path("M 148 98 L 186 104 L 148 109 Z"), // carrot
+      t.path("M 118 120 Q 150 138 182 120 L 186 132 Q 150 152 114 132 Z"), t.path("M 170 134 L 188 130 L 196 174 L 178 176 Z"), // scarf
+      t.circle(150, 158, 6), t.circle(150, 178, 6), t.circle(150, 214, 6),
+    ] },
+
+    icecream: { label: "🍦 Ice cream", group: "yummy", draw: (t) => [
+      t.sky(), ...t.move("twinkle", null, t.star(44, 60, 15), t.star(258, 76, 13), t.star(50, 214, 11), t.star(252, 220, 14)),
+      t.path("M 100 172 L 200 172 L 150 288 Z"), t.path("M 122 172 L 144 172 L 156 274 L 150 288 Z"), t.path("M 178 172 L 200 172 L 158 270 Z"), // cone
+      ...t.move("bob", null,
+        t.circle(116, 140, 36), t.circle(184, 140, 36), t.circle(150, 92, 40),
+        t.path("M 112 82 Q 116 50 150 50 Q 184 50 188 82 Q 178 100 168 86 Q 158 106 148 88 Q 134 104 126 86 Q 116 98 112 82 Z"), // sauce
+        t.circle(150, 40, 12), t.path("M 150 30 Q 156 12 174 10 Q 166 22 154 31 Z"), // cherry
+        t.rect(104, 134, 14, 5), t.rect(128, 150, 14, 5), t.rect(172, 148, 14, 5), t.rect(190, 130, 14, 5)),
+      t.rect(94, 164, 112, 13),
+    ] },
+    cupcake: { label: "🧁 Birthday cupcake", group: "yummy", draw: (t) => [
+      t.sky(), t.rect(0, 250, 300, 50), // table
+      ...t.move("bob", null, t.circle(44, 70, 24), t.circle(256, 70, 24)), t.path("M 42 94 L 46 94 L 50 180 L 46 180 Z"), t.path("M 254 94 L 258 94 L 254 180 L 250 180 Z"), // balloons
+      t.path("M 86 178 L 214 178 L 196 262 L 104 262 Z"), // case
+      t.path("M 112 178 L 130 178 L 134 262 L 120 262 Z"), t.path("M 144 178 L 160 178 L 158 262 L 146 262 Z"), t.path("M 174 178 L 192 178 L 182 262 L 168 262 Z"),
+      t.ellipse(150, 170, 78, 24), t.ellipse(150, 142, 58, 22), t.ellipse(150, 116, 38, 18), // icing
+      t.circle(104, 166, 6), t.circle(196, 168, 6), t.circle(150, 174, 6), t.circle(124, 140, 6), t.circle(178, 142, 6),
+      t.rect(144, 56, 12, 50), t.path("M 144 70 L 156 62 L 156 72 L 144 80 Z"), // candle
+      ...t.move("flicker", [150, 54], t.path("M 150 54 Q 136 40 150 22 Q 164 40 150 54 Z")),
+    ] },
+    tiffin: { label: "😋 Idly and friends", group: "yummy", draw: (t) => [
+      t.sky(), t.ellipse(150, 216, 146, 72), t.ellipse(150, 212, 118, 54), // plate
+      ...t.move("rise", null, t.circle(70, 56, 8), t.circle(150, 40, 9), t.circle(226, 58, 8)), // steam
+      ...t.move("bob", null, t.path("M 196 172 L 226 86 Q 246 80 262 96 L 250 182 Z"), t.circle(224, 130, 4), t.circle(242, 134, 4), t.path("M 222 146 Q 230 156 238 148 Q 230 164 222 146 Z")), // Dosai
+      ...t.move("wag", [84, 160], t.circle(84, 160, 42), t.circle(84, 160, 13), t.circle(70, 136, 4), t.circle(96, 136, 4), t.path("M 72 182 Q 84 194 96 182 Q 84 202 72 182 Z")), // Vadai
+      ...t.move("bob", null, t.ellipse(150, 200, 58, 34), t.circle(132, 194, 6), t.circle(168, 194, 6), t.path("M 134 208 Q 150 224 166 208 Z")), // Idly
+      t.path("M 208 214 L 256 214 Q 252 246 232 246 Q 212 246 208 214 Z"), t.ellipse(232, 214, 25, 8), // chutney
+      t.path("M 46 220 Q 66 208 74 226 Q 58 238 46 220 Z"), // curry leaf
+    ] },
+  };
+
+  const api = { GROUPS, SCENES };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.ArtScenes = api;
+})(typeof window !== "undefined" ? window : undefined);

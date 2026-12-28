@@ -57,7 +57,9 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
       - name: Home page and the assembled site
-        run: python -m unittest discover tests -v
+        run: |
+          python -m unittest discover tests -v
+          node --test tests/fonts.test.js
       - name: Engine (and every generated file is up to date)
         run: |
           python engine/build.py --check

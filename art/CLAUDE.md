@@ -8,10 +8,13 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 |---|---|---|
 | `site/index.html` | Two cards (Draw pad, Colouring pages) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
-| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds), house, fish, rocket, and (2026-12-07) diya, elephant, kite, peacock; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
+| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 28 more pictures in 6 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
   scenes as shape data. A shape's `move` (from `MOVES`) + optional `at` pivot pick its `.mv-*` animation in `styles.css`.
+- `js/scenes.js` (user, 2026-12-27: "add more options for art as it is same fish rocket elephant kite peacock"): every picture, one entry each
+  (`label`, `group`, `draw(t, any)`), the only file to touch to add one. The `new` group (monster, robot, butterfly) differs every time;
+  the others never change (tested). Only the colour page loads it. After changing a drawing, look at it.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or
   an SVG (made from our own shapes), as a `download`, removed after the click and revoked after 30 s. Tests enforce it.
 

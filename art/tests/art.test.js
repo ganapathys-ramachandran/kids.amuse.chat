@@ -34,12 +34,33 @@ test("every colouring page has numbered, drawable shapes inside the picture", ()
         assert.equal(s.id, i);
         assert.ok(["path", "circle", "rect", "ellipse"].includes(s.kind), s.kind);
         if (s.kind === "path") assert.match(s.d, /^M [\d.\s LQAZ-]+$/, `${name} path ${i}`);
+        if (s.kind === "path") for (const v of s.d.match(/-?[\d.]+/g)) assert.ok(+v >= -5 && +v <= 330, `${name} path ${i} leaves the page: ${v}`);
         if (s.kind === "circle") assert.ok(s.r > 0 && s.cx - s.r >= -1 && s.cx + s.r <= 301, `${name} circle ${i}`);
       });
       assert.ok(page.shapes[0].back || name === "mandala" ? true : page.shapes[0].back, "background first");
     }
   }
   assert.equal(A.page("dragon", Math.random), null);
+});
+
+test("lots of different pictures, in groups, each with its own button", () => {
+  // User, 2026-12-27: "We need to add more options for art as it is same fish rocket elephant kite peacock".
+  assert.ok(A.PAGES.length >= 25, `${A.PAGES.length} pages`);
+  assert.equal(new Set(A.PAGE_LIST.map((p) => p.label)).size, A.PAGES.length, "no two buttons say the same");
+  for (const g of Object.keys(A.GROUPS)) assert.ok(A.PAGE_LIST.filter((p) => p.group === g).length >= 3, `${g}: at least three pictures`);
+  for (const p of A.PAGE_LIST) {
+    assert.ok(A.GROUPS[p.group], `${p.id}: group ${p.group}`);
+    assert.match(p.label, /^\p{Extended_Pictographic}\uFE0F? \S.{1,17}$/u, `${p.id}: an emoji and a short name`);
+  }
+  assert.equal(A.page("constructor", Math.random), null, "only our own pictures");
+});
+
+test("the monster, robot and butterfly are new every time; the others stay the same", () => {
+  const looks = (name) => new Set(Array.from({ length: 40 }, (_, k) => JSON.stringify(A.page(name, seeded((k + 1) * 7919)).shapes))).size;
+  for (const p of A.PAGE_LIST) {
+    if (p.group === "new") assert.ok(looks(p.id) >= 12, `${p.id}: ${looks(p.id)} looks in 40 tries`);
+    else assert.equal(looks(p.id), 1, p.id);
+  }
 });
 
 test("mandalas are different from one another", () => {

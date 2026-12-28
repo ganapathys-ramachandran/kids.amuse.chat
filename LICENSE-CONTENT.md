@@ -19,6 +19,8 @@ That covers:
 - **Home page** (`home/`): its text and design.
 
 The **code** (everything else) is under the [MIT License](LICENSE).
+The **letter fonts** in `home/fonts/` are Noto Sans, by the Noto Project Authors and Adobe, under the SIL Open Font License 1.1
+(its texts are beside them).
 
 ## You may
 

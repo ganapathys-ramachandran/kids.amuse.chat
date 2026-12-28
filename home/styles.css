@@ -1,4 +1,9 @@
 /* The kids.amuse.chat home page. Study and Music have their own stylesheets. */
+/* Letters of our own, for screens that have none; fetched only by pages that show them (tools/letter_fonts.py) */
+@font-face { font-family: "Amuse Letters"; src: url("fonts/tamil.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0B80-0BFF; }
+@font-face { font-family: "Amuse Letters"; src: url("fonts/devanagari.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0900-097F; }
+@font-face { font-family: "Amuse Letters"; src: url("fonts/han.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
+/* end of the letters */
 :root {
   --bg: #fffaf0;
   --card: #ffffff;
@@ -20,7 +25,7 @@
 
 body {
   margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 1.0625rem;
-  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", "Amuse Letters", system-ui, sans-serif;
 }
 a { color: var(--accent); }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }

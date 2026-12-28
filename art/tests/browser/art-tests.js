@@ -153,6 +153,29 @@
       button("🖍️ Plain").click();
       button("Blue").click();
     });
+    test("the buttons show one kind of picture at a time, and every picture can be finished", async () => {
+      const L = window.ArtLogic;
+      const showing = () => $$(".pages button").filter((b) => !b.hidden).map((b) => b.textContent);
+      for (const [g, label] of Object.entries(L.GROUPS)) {
+        button(label).click();
+        eq(showing(), L.PAGE_LIST.filter((p) => p.group === g).map((p) => p.label), label);
+        eq(button(label).getAttribute("aria-pressed"), "true");
+      }
+      button("Red").click();
+      for (const p of L.PAGE_LIST) {
+        button(p.label).click();
+        assert(showing().includes(p.label), `${p.label}: its own group is open`);
+        for (const s of $$(".colour-svg [data-id]")) s.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        assert(/Every shape is coloured/.test($(".art-line").textContent), p.label);
+      }
+      for (let k = 0; k < 10; k++) {
+        const before = P.page().name;
+        button("🎲 Surprise").click();
+        assert(P.page().name !== before, "a surprise is a different picture");
+      }
+      button("Blue").click();
+      noNull();
+    });
     test("other pages, and colouring everything", async () => {
       button("🚀 Rocket").click();
       const shapes = $$(".colour-svg [data-id]");

@@ -11,7 +11,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 | `study/` | [kids.amuse.chat/study](https://kids.amuse.chat/study/) | Story lessons (AI, coding, maths, science, languages). Stories are Markdown in `study/content/` |
 | `games/` | [kids.amuse.chat/games](https://kids.amuse.chat/games/) | Little games. Spot the AI rounds are Markdown in `games/content/data/` |
 | `fun/` | [kids.amuse.chat/fun](https://kids.amuse.chat/fun/) | Small chats: jokes, riddles, trivia, twisters, a story maker, recipes, feelings, festivals. Every word is in a table in `fun/content/data/` |
-| `art/` | [kids.amuse.chat/art](https://kids.amuse.chat/art/) | Draw pad and colouring pages. New colouring pages are shape data in `art/site/js/art-logic.js` |
+| `art/` | [kids.amuse.chat/art](https://kids.amuse.chat/art/) | Draw pad and colouring pages. New colouring pages go in `art/site/js/scenes.js` |
 | `stories/` | [kids.amuse.chat/stories](https://kids.amuse.chat/stories/) | Stories to read or hear. Each story is one Markdown file in `stories/content/stories/<book>/`: retell it in your own words (see `shelf.md`) |
 | `music/` | [kids.amuse.chat/music](https://kids.amuse.chat/music/) | A little instrument in the browser |
 
@@ -41,6 +41,16 @@ Say you want one about movies, where a friend explains step by step how a film i
 
 It's tested in a real browser without you writing a test. A chat that works in a new way needs a small script in
 `fun/site/js/` (look at `rather.js`, the shortest one) and a test for it.
+
+New Chinese characters anywhere? Run `python3 tools/letter_fonts.py --fetch`, so they also show on screens without a Chinese font.
+Tamil and Hindi letters need nothing.
+
+## Add a colouring page
+
+Every picture is one entry in [`art/site/js/scenes.js`](art/site/js/scenes.js): a button label, a group, and its shapes from back to
+front (circles, ellipses, boxes, paths and stars on a 300 by 300 page). Copy an entry, change it, and open `art/site/colour/`. Its button
+appears by itself, and the tests check it stays on the page, can be finished, and has at least two parts that move at the end. Draw it
+yourself: no logos, no characters from films or shows.
 
 ## Add a story, or a whole language
 

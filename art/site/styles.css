@@ -187,3 +187,11 @@ body { word-spacing: 0.06em; }
 .sections a[aria-current] { background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
 .sections a:focus-visible { outline: 3px solid var(--accent); outline-offset: -1px; }
 /* end of the sections bar */
+
+/* Colouring pages on a phone: small buttons, and the pictures in one row to swipe, so the drawing stays in sight */
+@media (max-width: 40rem) {
+  .kinds { gap: 0.4rem; }
+  .kinds .btn { padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+  .pages { flex-wrap: nowrap; overflow-x: auto; padding: 0.3rem 0.2rem; }
+  .pages .btn { flex: none; }
+}

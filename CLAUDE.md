@@ -51,6 +51,10 @@ together); private, free, no ads.
   filled between `<!-- sections -->` markers; its styles are the same block in each part's `styles.css` (tested).
 - 2026-12-13: Study gained Maths, Science (9 chapters each since 2026-12-14) and a Tamil, Hindi, Sanskrit, Spanish, German and Mandarin school (15 each, as Elementary/Middle/High, since 2026-12-27, see study/CLAUDE.md); 10 more proverbs
   (32-41, pictures drawn on the Mac the same day); colouring pages come alive.
+- **Letters of our own** (user, 2026-12-27, photo: "Tamil is not rendering in Tesla"; approved the download): that browser has no Tamil font, so
+  `home/fonts/` has Noto Sans for Tamil and Devanagari, and for just the Chinese characters we use (`han.txt`), as "Amuse Letters" in the
+  stylesheets of every part that shows them (not Music or Art, which promise or need no fonts). `unicode-range` means a page fetches only
+  what it shows. `tools/letter_fonts.py` checks and `--fetch`es; `tests/fonts.test.js` opens the files. New Chinese characters: `--fetch`.
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the

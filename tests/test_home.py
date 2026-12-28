@@ -17,7 +17,8 @@ from urllib.parse import parse_qsl, urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 HOME = ROOT / "home"
 sys.path.insert(0, str(ROOT / "tools"))
-import assemble_site  # noqa: E402
+import assemble_site
+import letter_fonts  # noqa: E402
 
 DOMAIN = "kids.amuse.chat"
 COUNTER_HOST = "amusechat.goatcounter.com"
@@ -113,6 +114,33 @@ class HomeTests(unittest.TestCase):
         nf = Page(HOME / "404.html")
         self.assertEqual([a["href"] for a in nf.all("a")], ["/", "/study/", "/games/", "/music/", "/stories/", "/fun/", "/art/"])
         self.assertEqual([t for t, _ in nf.tags if t == "script"], [])
+
+
+class LetterFontTests(unittest.TestCase):
+    """User, 2026-12-27: "Tamil is not rendering in Tesla". Screens without these letters get them from our own site."""
+
+    def test_every_page_with_such_letters_can_use_our_fonts(self):
+        for part in ("", *letter_fonts.PARTS):
+            folder = ROOT / part / "site" if part else HOME
+            css = (folder / "styles.css").read_text(encoding="utf-8")
+            text = "".join(f.read_text(encoding="utf-8") for f in folder.rglob("*") if f.suffix in (".html", ".js"))
+            needs = any(letter_fonts.in_range(ch, name) for ch in set(text) for name in letter_fonts.RANGES)
+            if part in letter_fonts.PLAIN:
+                self.assertFalse(needs, f"{part} shows Tamil, Devanagari or Chinese now: give it the fonts and take it out of PLAIN")
+                self.assertNotIn("@font-face", css, part)
+                continue
+            self.assertIn(letter_fonts.css_block("../" if part else ""), css, f"{part or 'home'}/styles.css")
+            self.assertRegex(css, r'font-family: [^;]*"Amuse Letters", system-ui', part)
+            for page in folder.rglob("*.html"):
+                self.assertEqual(csp(Page(page)).get("font-src"), ["'self'"], page)
+
+    def test_fonts_are_small_licensed_and_ours(self):
+        for name in letter_fonts.RANGES:
+            data = (letter_fonts.FONTS / f"{name}.woff2").read_bytes()
+            self.assertEqual(data[:4], b"wOF2", name)
+            self.assertLess(len(data), 200_000, name)
+            self.assertIn("SIL Open Font License", (letter_fonts.FONTS / f"OFL-{name}.txt").read_text(encoding="utf-8"))
+        self.assertEqual(letter_fonts.missing(), "", "new Chinese characters: python3 tools/letter_fonts.py --fetch")
 
 
 class AssembleTests(unittest.TestCase):
