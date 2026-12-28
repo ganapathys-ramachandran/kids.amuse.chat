@@ -90,19 +90,19 @@
     undoBtn.disabled = !undo.length;
   }
 
+  // Once, at the start. After that the page may only scale the pad (styles.css keeps its shape), so turning a
+  // tablet round never squashes or loses a drawing.
   function fit() {
-    const old = W ? ctx.getImageData(0, 0, canvas.width, canvas.height) : null;
-    W = Math.round(Math.min(560, Math.max(260, stage.clientWidth || 320)));
+    const wide = root.matchMedia("(min-width: 56rem)").matches; // the pad sits beside its buttons
+    W = Math.round(Math.min(wide ? 720 : 560, Math.max(260, stage.clientWidth || 320)));
     H = Math.round(W * 0.8);
     const dpr = Math.min(2, root.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     canvas.style.width = `${W}px`;
-    canvas.style.height = `${H}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
-    if (old) ctx.putImageData(old, 0, 0);
   }
 
   function remember() {

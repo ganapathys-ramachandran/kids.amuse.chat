@@ -122,7 +122,7 @@ a.corner:hover { border-color: var(--accent); }
 .swatch { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--rule); background: var(--c); cursor: pointer; padding: 0; font-size: 1rem; }
 .swatch.eraser, .swatch.white { box-shadow: 0 0 0 2px #adb5bd; }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.1); }
-.pad { display: block; margin: 0.5rem auto; border-radius: 14px; border: 3px solid var(--rule); background: #fff; touch-action: none; cursor: crosshair; max-width: 100%; }
+.pad { display: block; margin: 0.5rem auto; border-radius: 14px; border: 3px solid var(--rule); background: #fff; touch-action: none; cursor: crosshair; max-width: 100%; height: auto; }
 .stickers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
 .sticker { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }
 .sticker[aria-pressed="true"] { border-color: var(--accent); }
@@ -211,10 +211,11 @@ body { word-spacing: 0.06em; }
 @media screen and (min-width: 62rem) and (min-height: 40rem) { html { font-size: 118.75%; } }
 /* end of the big screen */
 
-/* Colouring on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
+/* Colouring and drawing on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
 @media screen and (min-width: 56rem) {
-  body:has(#art > .colour-page) { --max: 62rem; }
-  #art:has(> .colour-page) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1.2rem; align-items: start; }
-  #art > :not(.colour-page) { grid-column: 2; min-width: 0; }
+  body:has(#art > .colour-page, #art > .pad) { --max: 62rem; }
+  #art:has(> .colour-page, > .pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1.2rem; align-items: start; }
+  #art > :not(.colour-page, .pad) { grid-column: 2; min-width: 0; }
   #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
+  #art > .pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 125vh - 14rem); margin-top: 0; }
 }

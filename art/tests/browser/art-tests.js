@@ -54,6 +54,20 @@
       assert(button("↩️ Undo").disabled, "nothing to undo yet");
       noNull();
     });
+    test("turning a tablet round never squashes the pad, and the ink still lands under the finger", async () => {
+      const [w, h] = D.size();
+      const stage = $("#art");
+      const ratio = () => c.clientWidth / c.clientHeight;
+      const before = ratio();
+      stage.style.width = "240px";
+      assert(c.getBoundingClientRect().width <= 241, "gets narrower with the page");
+      assert(Math.abs(ratio() - before) < 0.02 && Math.abs(ratio() - w / h) < 0.02, `${before} became ${ratio()}`);
+      stroke([[w * 0.7, h * 0.8], [w * 0.75, h * 0.8]]);
+      assert(inked(w * 0.72, h * 0.8), "ink under the finger");
+      stage.style.width = "";
+      button("↩️ Undo").click();
+      assert(!inked(w * 0.72, h * 0.8), "undone");
+    });
     test("drawing puts ink where the finger goes", async () => {
       const [w, h] = D.size();
       stroke([[w * 0.2, h * 0.3], [w * 0.25, h * 0.3], [w * 0.3, h * 0.3]]);

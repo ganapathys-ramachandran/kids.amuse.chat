@@ -56,7 +56,7 @@ together); private, free, no ads.
   stylesheets of every part that shows them (not Music or Art, which promise or need no fonts). `unicode-range` means a page fetches only
   what it shows. `tools/letter_fonts.py` checks and `--fetch`es; `tests/fonts.test.js` opens the files. New Chinese characters: `--fetch`.
 - **Big screens** (loop round 5, 2026-12-28): from 992 px wide (a car, a tablet on its side) letters are 19% bigger, by one block repeated in every part's
-  `styles.css` (tested; not Music). Colouring and Magic pencil put the picture beside its buttons. Look at 1180x820 and 1366x650 after a layout change.
+  `styles.css` (tested; not Music). Colouring, the Draw pad and Magic pencil put the picture beside its buttons. Look at 1180x820 and 1366x650 after a layout change.
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
