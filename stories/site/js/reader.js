@@ -31,13 +31,21 @@
       count.textContent = `${at + 1} / ${pages.length}`;
       back.disabled = at === 0;
       next.disabled = at === pages.length - 1;
+      main.classList.toggle("inside", at > 0); // after the first page, a phone shows a small picture and title, so the words have room
+      main.classList.toggle("at-end", next.disabled); // "Next story" waits for the end
+    }
+    // Turning a page starts at the top of its words, if they have slipped up under the page header.
+    function turn(by) {
+      show(at + by);
+      const header = doc.querySelector(".site-header");
+      if (book.getBoundingClientRect().top < (header ? header.getBoundingClientRect().bottom : 0)) main.scrollIntoView();
     }
 
-    back.addEventListener("click", () => show(at - 1));
-    next.addEventListener("click", () => show(at + 1));
+    back.addEventListener("click", () => turn(-1));
+    next.addEventListener("click", () => turn(1));
     doc.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") show(at + 1);
-      else if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") turn(1);
+      else if (e.key === "ArrowLeft") turn(-1);
     });
     let x0 = null;
     book.addEventListener("pointerdown", (e) => (x0 = e.clientX));
@@ -45,7 +53,7 @@
       if (x0 === null) return;
       const dx = e.clientX - x0;
       x0 = null;
-      if (Math.abs(dx) > 60) show(at + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1);
     });
     show(0);
     return { show, page: () => at, pages: pages.length };

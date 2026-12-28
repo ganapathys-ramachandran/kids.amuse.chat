@@ -208,12 +208,38 @@ a.potd-card:hover { border-color: var(--accent); }
 .riddle summary { cursor: pointer; padding: 0.35rem 0; font-weight: 700; }
 .riddle-answer { font-size: 1.4rem; font-weight: 700; }
 .colour-it { margin: 0.8rem 0 0; }
-.reading .book { display: block; }
+.reading { scroll-margin-top: 4rem; }
+.reading .book { display: block; touch-action: pan-y; } /* a sideways swipe turns the page */
 .reading .page { min-height: 20rem; }
-.reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0.4rem 0 0.8rem; }
+.reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0 0 0.8rem; padding: 0.4rem 0; position: sticky; bottom: 0; z-index: 2; background: var(--bg); } /* always in reach, however long the page */
 .page-count { font-weight: 800; min-width: 4.5rem; text-align: center; }
 .reader-bar .btn { min-height: 3rem; }
 .next-story { font-weight: 700; font-size: 1.1rem; }
+.reading:not(.at-end) .next-story { display: none; }
+.at-end .reader-bar .btn:disabled { display: none; } /* nothing more to turn: "Next story" is right below */
+/* Turning pages on a phone, or on any low screen (a tablet on its side, a car): the big picture is for the first page. After that it's small, beside the title, so a whole page and its buttons fit. */
+@media (max-width: 40rem), (max-height: 56rem) {
+  .reading:not(.inside) .page { min-height: 0; }
+  .reading:not(.inside) .page .art { display: none; } /* the picture is right above */
+  .reading .lang-menu { margin-top: 0.6rem; }
+  .reading:not(.inside) h1 { margin: 0.2rem 0 0.4rem; font-size: 1.35rem; }
+  .reader-bar { flex-wrap: nowrap; }
+  .reader-bar .btn { padding-inline: 0.8rem; white-space: nowrap; }
+  .page-count { min-width: 3.4rem; }
+  .inside .lang-menu { display: none; }
+  .inside.story { position: relative; }
+  .inside.story h1 { display: flex; align-items: center; min-height: 4.4rem; margin: 0.6rem 0; padding-left: 7.3rem; font-size: 1.15rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .inside.story h1:lang(ta) { font-size: 1rem; }
+  .inside.story h1 > span { display: none; }
+  .inside .cover { position: absolute; left: 16px; top: 0; width: 6.6rem; height: 4.4rem; margin: 0; border-radius: 12px; }
+  .inside .cover.placeholder span { font-size: 1.8rem; }
+  .inside .page .art { font-size: 3rem; margin: 0 0 0.4rem; }
+  .inside .page.moral .art { font-size: 2.2rem; margin: 0; }
+}
+@media (min-width: 40.01rem) and (max-height: 56rem) {
+  .reading:not(.inside) .cover { width: min(100%, 63vh); margin-inline: auto; } /* room for the words under it */
+  .inside.story h1 { font-size: 1.5rem; }
+}
 
 /* Languages: the 🌐 menu (a <details> dropdown: works without JavaScript, nothing to type) */
 .lang-menu { position: relative; display: inline-block; margin: 1rem 0 0.3rem; z-index: 4; }

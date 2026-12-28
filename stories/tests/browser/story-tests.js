@@ -41,6 +41,17 @@
     eq(visible()[0], $$(".page").at(-1));
   });
 
+  test("Next story and the small picture wait for their moment", async () => {
+    R.show(0);
+    assert(!$("main").classList.contains("inside") && !$("main").classList.contains("at-end"), "the first page has the big picture");
+    eq(getComputedStyle($(".next-story")).display, "none", "no next story at the start");
+    button(L.next).click();
+    assert($("main").classList.contains("inside"));
+    R.show(R.pages - 1);
+    assert(getComputedStyle($(".next-story")).display !== "none", "next story at the end");
+    eq(getComputedStyle($(".reader-bar")).position, "sticky", "the buttons stay in reach");
+  });
+
   test("no reading aloud: no listen buttons, and the speech engine is never used", async () => {
     eq($$("button").length, 2, "just Back and Next");
     assert(!/🔊|Read to me|படித்துக் காட்டு/.test(document.body.textContent), "no listen words");

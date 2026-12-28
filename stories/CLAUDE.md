@@ -12,6 +12,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   The whole story is in the HTML, so it reads fine without JavaScript (and every story has its own link and counter).
 - `site/js/reader.js` turns that into a picture book: one page at a time (◀ ▶, swipe, arrow keys). The moral
   is the last page.
+- **Turning pages on a phone** (loop, 2026-12-28): Next ▶ was below the screen on every page, and "Next story" showed from page 1. Now the buttons stay at the
+  bottom of the screen, the big picture is for page 1 (after that it's small, beside the title; on any narrow or low screen), and "Next story" waits for the end (`inside`, `at-end` in
+  `reader.js`). `tests/test_narrow.py` turns every page of every story.
 - **Sayings from known people** (user, 2026-12-27: "just proverb instead of Tamil… if it's from Buddha or Confucius mention them… with a
   story"): the card says "Proverb of the day"; a story may have `by:` (who said it, shown on the card and page) and its own `credit:`
   (with the source text). Only sayings with a real source: name the book and verse, never an internet quote. The builder spreads them

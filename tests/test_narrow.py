@@ -62,6 +62,21 @@ function next() {
       if (cards.some((c) => c.right > de.clientWidth)) cuts.push(`${book.className}: a card is off the page`);
       book.open = false;
     }
+    const story = f.contentDocument.querySelector("main.story.reading"); // every page of every story: its buttons in sight, and at the end the lesson
+    if (story) {
+      const d = f.contentDocument, say = d.querySelector(".next-story"), buttons = d.querySelectorAll(".reader-bar .btn"), n = d.querySelectorAll(".page").length;
+      const inSight = (e) => e.offsetWidth > 0 && e.getBoundingClientRect().bottom <= 701 && e.getBoundingClientRect().top >= d.querySelector(".site-header").getBoundingClientRect().bottom - 1;
+      for (let k = 1; k <= n; k++) {
+        if (!inSight(k < n ? buttons[1] : buttons[0])) cuts.push(`page ${k}: the button is off the screen`);
+        const words = d.querySelector(".page:not([hidden]) p, .page:not([hidden]) h2").getBoundingClientRect().top; // at least three lines above the buttons
+        if (words < d.querySelector(".site-header").getBoundingClientRect().bottom || words > 540) cuts.push(`page ${k}: the words start off the screen`);
+        if (say && (say.offsetWidth > 0) !== (k === n)) cuts.push(`page ${k}: "Next story" is for the end`);
+        d.defaultView.scrollTo(0, 9999); // a child who read to the bottom
+        buttons[1].click();
+      }
+      d.defaultView.scrollTo(0, 0);
+      if (!inSight(d.querySelector(".moral h2 + p"))) cuts.push("the lesson is off the screen");
+    }
     found.push([page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length,
       Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999), [...new Set(cuts)]]);
     f.remove(); open--; next();
