@@ -68,6 +68,14 @@ class HomeTests(unittest.TestCase):
         for part in ("study", "music", "games", "stories", "fun", "art"):
             self.assertTrue((ROOT / part / "site" / "index.html").is_file(), part)
 
+    def test_every_moment_leads_to_a_real_page(self):
+        moments = [a["href"] for a in self.page.all("a") if a.get("class") == "moment"]
+        self.assertGreaterEqual(len(moments), 6)
+        self.assertEqual(len(moments), len(set(moments)), "each moment leads somewhere of its own")
+        for href in moments:
+            part, _, rest = href.partition("/")
+            self.assertTrue((ROOT / part / "site" / rest / "index.html").is_file(), href)
+
     def test_only_the_visit_total_script_nothing_to_type_strict_csp(self):
         tags = {t for t, _ in self.page.tags}
         for banned in ("input", "textarea", "select", "form", "iframe", "object", "embed"):

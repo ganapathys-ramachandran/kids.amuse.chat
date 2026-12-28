@@ -12,7 +12,7 @@ together); private, free, no ads.
 ## Layout
 | Folder | Published at | Notes |
 |---|---|---|
-| `home/` | `/` | Home page (no JS), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
+| `home/` | `/` | Home page (no JS; the corners, then "What kind of moment is it?" links for parents), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
 | `games/` | `/games/` | 18 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
