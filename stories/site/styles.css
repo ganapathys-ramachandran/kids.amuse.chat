@@ -117,6 +117,17 @@ a.corner:hover { border-color: var(--accent); }
 .corner-name { font-size: 1.3rem; font-weight: 800; }
 .corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
 .corner-go { font-weight: 700; color: var(--accent); }
+/* An open book on a phone: small covers, two in a row, with the name and how long it is (sixty stories were one endless scroll) */
+@media (max-width: 40rem) {
+  .shelf .corners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .shelf .corner { min-width: 0; padding: 0.6rem 0.7rem; gap: 0.2rem; }
+  .shelf .card-cover { width: calc(100% + 1.4rem); margin: -0.6rem -0.7rem 0.2rem; }
+  .shelf .corner-name { font-size: 1rem; line-height: 1.3; flex: 1; overflow-wrap: anywhere; }
+  .shelf .corner-name:lang(ta) { font-size: 0.8rem; } /* long words */
+  .shelf .corner-go { font-size: 0.85rem; }
+  .shelf .corner-desc, .shelf .go-read { display: none; }
+}
+@media (max-width: 22.5rem) { .shelf .corner { padding-inline: 0.5rem; } .shelf .card-cover { width: calc(100% + 1rem); margin-inline: -0.5rem; } .shelf .corner-name:lang(ta) { font-size: 0.76rem; } .shelf .corner-go:lang(ta) { font-size: 0.75rem; } }
 .back { margin: 1rem 0 0; }
 .small-print { color: var(--muted); font-size: 0.85rem; }
 .site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }

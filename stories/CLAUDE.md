@@ -77,6 +77,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   row can sit `under` another: 📜 Itihasas (Ramayana, Mahabharata) and 🪷 Puranas (Thiruvilaiyadal, Little Stories) are under sacred.
   Each book is a `<details>` cover on a wooden shelf, closed at first, no JavaScript. "← All stories" links to `#book-<id>`, which is
   *inside* the details, so the browser opens that book. A new book gets a default cover colour; add its own in `styles.css`.
+- **An open book on a phone** (loop, 2026-12-28): small covers two in a row, with the name and the number of pages (the summary shows on wider screens). Each
+  story was a card a whole phone tall, so Thiruvilaiyadal's 62 were one endless scroll. `tests/test_narrow.py` checks.
 - 🕉️ Ramayana (`ramayana/`, 8 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
   words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Hanuman's leap,
   the bridge (squirrel), coming home (lamps).

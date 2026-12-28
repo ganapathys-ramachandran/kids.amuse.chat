@@ -27,7 +27,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 
 - **Start is on the board** (2026-12-28): on a small phone the arcade games' ▶ Start and how-to were below the screen. `GamesUI.playBox` puts both on the board, and
   the score at the end; while playing they move below it, and it scrolls so board and buttons fit. Arcade games open on Beginner. Look at a new game at 375x667.
-- **Snakes & Ladders together** (2026-12-28): teams are `TEAMS` in `ladders-logic.js`, shown as animals on the buttons so nobody has to read. Tokens lie on top of
+- **Snakes & Ladders together** (2026-12-28): teams are `TEAMS` in `ladders-logic.js`, shown as animals on the buttons so nobody has to read. The home page's "Two of us" leads here. Tokens lie on top of
   their square and never stretch it: before, the Advanced board's tenth column was cut off on a phone. Test with everybody on one square.
   Grids inside a box with `overflow: hidden` need `minmax(0, 1fr)`, or wide letters push the last column out of sight (Sudoku 9×9 too). `tests/test_narrow.py` opens each
   game's Advanced board and fails if a box hides something at its side.

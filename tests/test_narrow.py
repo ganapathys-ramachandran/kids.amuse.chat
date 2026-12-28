@@ -55,6 +55,13 @@ function next() {
     const cuts = cut(f.contentDocument);
     for (const b of f.contentDocument.querySelectorAll("main button")) if (/Advanced/.test(b.textContent) && !b.disabled) { b.click(); break; }
     cuts.push(...cut(f.contentDocument));
+    for (const book of f.contentDocument.querySelectorAll(".shelf")) { // an open book: small covers, two in a row, or sixty stories never end
+      book.open = true;
+      const cards = [...book.querySelectorAll(".corner")].map((c) => c.getBoundingClientRect());
+      if (cards[0].top !== cards[1].top || cards.some((c) => c.height > 340)) cuts.push(`${book.className}: cards ${Math.round(Math.max(...cards.map((c) => c.height)))} px tall, or one in a row`);
+      if (cards.some((c) => c.right > de.clientWidth)) cuts.push(`${book.className}: a card is off the page`);
+      book.open = false;
+    }
     found.push([page, de.clientWidth, de.scrollWidth - de.clientWidth, f.contentDocument.styleSheets.length,
       Math.min(...[...f.contentDocument.querySelectorAll(".dot, .cb, .letter")].map((e) => e.offsetWidth), 999), [...new Set(cuts)]]);
     f.remove(); open--; next();

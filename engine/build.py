@@ -858,7 +858,7 @@ def stories_for(part: Path) -> dict[Path, str]:
                 cards.append(f'        <li>\n          <a class="corner" href="{href}">\n{img}'
                              f'            <span class="corner-name">{esc(v["meta"]["title"])}</span>\n'
                              f'            <span class="corner-desc">{esc(v["meta"]["summary"])}</span>\n'
-                             f'            <span class="corner-go">{esc(word("readStory", code))} · {esc(word("pages", code).replace("{n}", str(n)))} →</span>\n'
+                             f'            <span class="corner-go"><span class="go-read">{esc(word("readStory", code))} · </span>{esc(word("pages", code).replace("{n}", str(n)))}&nbsp;→</span>\n'
                              "          </a>\n        </li>")
             h = "h4" if group else "h3"
             shelves.append(f'    <details class="shelf book-{book["id"]}">\n'  # folds without JavaScript
