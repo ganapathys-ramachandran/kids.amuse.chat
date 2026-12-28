@@ -129,14 +129,14 @@ What is a मात्रा (maatraa)?
 
 ## c3q3Yes @pongal
 
-Correct! ✅ The hats and tails! *Choo choo! The train to Delhi was here. To be continued…*
+Correct! ✅ The hats and tails! *Chhuk chhuk! That's how trains talk in Hindi. The one to Delhi was here. To be continued…*
 
 → [Chapter 4 ▶](#hindi4)
 → [Show me the menu](#menu)
 
 ## c3q3No @pongal
 
-Not quite! It's the sign a vowel turns into: a hat or a tail. *Choo choo! The train to Delhi was here. To be continued…*
+Not quite! It's the sign a vowel turns into: a hat or a tail. *Chhuk chhuk! That's how trains talk in Hindi. The one to Delhi was here. To be continued…*
 
 → [Chapter 4 ▶](#hindi4)
 → [Show me the menu](#menu)

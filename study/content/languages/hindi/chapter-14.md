@@ -34,9 +34,9 @@ Read slowly. Then read it again, faster.
 
 Did the fox get her grapes?
 
-- **वह कई बार कूदी** (*vah kaee baar koodee*) · she jumped many times 🤸
+- **वह कई बार कूदी** (*voh kaee baar koodee*) · she jumped many times 🤸
 - **अंगूर नहीं मिले** (*angoor naheen mile*) · she didn't get the grapes ❌
-- **वह बोली, अंगूर खट्टे हैं** (*vah bolee, angoor khatte hain*) · she said, the grapes are sour 😖
+- **वह बोली, अंगूर खट्टे हैं** (*voh bolee, angoor khatte hain*) · she said, the grapes are sour 😖
 
 → [Did you know? ▶](#c14c)
 → [Chapter 14 start](#hindi14)
@@ -45,7 +45,7 @@ Did the fox get her grapes?
 
 You just read a whole story! 🎉 People still say **अंगूर खट्टे हैं**, *the grapes are sour*, when someone pretends not to want what they couldn't get.
 
-Two tiny words to know: **में** (*men*) is *in*, and **पर** (*par*) is *on*. They come **after**: घर में, in the house.
+Two tiny words to know: **में** (*men*, a bit like *may*) is *in*, and **पर** (*par*) is *on*. They come **after**: घर में, in the house.
 
 → [Play the word game ▶](#c14game)
 → [Chapter 14 start](#hindi14)

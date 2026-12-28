@@ -76,14 +76,14 @@
  {
   "lang": "hi",
   "word": "यह बिल्ली है।",
-  "sound": "yah billee hai",
+  "sound": "yeh billee hai",
   "picture": "🐱",
   "meaning": "this is a cat"
  },
  {
   "lang": "hi",
   "word": "यह मेरा घर है।",
-  "sound": "yah meraa ghar hai",
+  "sound": "yeh meraa ghar hai",
   "picture": "🏠",
   "meaning": "this is my house"
  },

@@ -972,7 +972,7 @@
   "c1c": {
    "say": [
     "These letters are called **स्वर** (*svar*), the vowels. You can sing each one for as long as your breath lasts! 🎶",
-    "**ऋ** (*ri*) is rare. You'll meet it in ऋषि, a wise sage."
+    "Two funny ones: say **ऐ** like the *a* in *hat*, and **औ** like the *aw* in *saw*. Then say *hat, saw, hat, saw* like a donkey. That's just for fun."
    ],
    "replies": [
     {
@@ -1226,7 +1226,8 @@
       "**झ** (*jha*) · झंडा, flag 🚩",
       "**ञ** (*nya*)"
      ]
-    }
+    },
+    "**ङ** and **ञ** are shy. No everyday word starts with them, so give them a wave. 👋"
    ],
    "replies": [
     {
@@ -1776,7 +1777,7 @@
   "c3q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The hats and tails! *Choo choo! The train to Delhi was here. To be continued…*"
+    "Correct! ✅ The hats and tails! *Chhuk chhuk! That's how trains talk in Hindi. The one to Delhi was here. To be continued…*"
    ],
    "replies": [
     {
@@ -1792,7 +1793,7 @@
   "c3q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! It's the sign a vowel turns into: a hat or a tail. *Choo choo! The train to Delhi was here. To be continued…*"
+    "Not quite! It's the sign a vowel turns into: a hat or a tail. *Chhuk chhuk! That's how trains talk in Hindi. The one to Delhi was here. To be continued…*"
    ],
    "replies": [
     {
@@ -3099,7 +3100,7 @@
   "hindi9": {
    "say": [
     "📖 **Chapter 9: Little sentences**",
-    "*Everybody sat on the roof, all pink and green. Poori took a deep breath, and tried a whole sentence.*",
+    "*Everybody sat with Dadi on the wide, flat terrace, all pink and green. Poori took a deep breath, and tried a whole sentence.*",
     "If I can do it, you can too! 🎈"
    ],
    "replies": [
@@ -3122,8 +3123,8 @@
     "Point at things and ask!",
     {
      "list": [
-      "**यह क्या है?** (*yah kyaa hai?*) · what is this? ❓",
-      "**यह बिल्ली है** (*yah billee hai*) · this is a cat 🐱",
+      "**यह क्या है?** (*yeh kyaa hai?*) · what is this? ❓",
+      "**यह बिल्ली है** (*yeh billee hai*) · this is a cat 🐱",
       "**मेरा नाम मीना है** (*meraa naam meenaa hai*) · my name is Meena 🙋"
      ]
     }
@@ -3148,7 +3149,8 @@
       "**मुझे पानी चाहिए** (*mujhe paanee chaahie*) · I want water 💧",
       "**आओ, खेलें** (*aao, khelen*) · come, let's play ⚽"
      ]
-    }
+    },
+    "Ask a boy तुम **कैसे** हो, and a girl तुम **कैसी** हो (*kaisee*). And to Dadi, be polite: **आप कैसी हैं?** (*aap kaisee hain?*) She likes that."
    ],
    "replies": [
     {
@@ -3201,7 +3203,7 @@
   },
   "c9home": {
    "say": [
-    "🏠 **Do it together:** Point at silly things and ask **यह क्या है?** (*yah kyaa hai?*) The other one answers **यह बिल्ली है**, every single time. Yes, for the sofa, too."
+    "🏠 **Do it together:** Point at silly things and ask **यह क्या है?** (*yeh kyaa hai?*) The other one answers **यह बिल्ली है**, every single time. Yes, for the sofa, too."
    ],
    "replies": [
     {
@@ -3381,7 +3383,7 @@
   },
   "c10a": {
    "say": [
-    "**मैं** (*main*) means **I**. A boy says these like this:",
+    "**मैं** (*main*) means **I**. Say *man*, but let the end go up your nose! A boy says these like this:",
     {
      "list": [
       "**मैं पढ़ता हूँ** (*main padhtaa hoon*) · I read 📖",
@@ -4218,7 +4220,7 @@
       "बारिश हो रही है, **लेकिन** मैं खेल रहा हूँ. It's raining, **but** I'm playing."
      ]
     },
-    "Be polite, too! Say तुम (*tum*) to a friend, and **आप** (*aap*) to a grown-up: आप कैसे हैं? How are you?"
+    "Be polite, too! Say तुम (*tum*) to a friend, and **आप** (*aap*) to a grown-up. आप कैसे हैं, Dada? How are you, Grandpa?"
    ],
    "replies": [
     {
@@ -4460,9 +4462,9 @@
     "Did the fox get her grapes?",
     {
      "list": [
-      "**वह कई बार कूदी** (*vah kaee baar koodee*) · she jumped many times 🤸",
+      "**वह कई बार कूदी** (*voh kaee baar koodee*) · she jumped many times 🤸",
       "**अंगूर नहीं मिले** (*angoor naheen mile*) · she didn't get the grapes ❌",
-      "**वह बोली, अंगूर खट्टे हैं** (*vah bolee, angoor khatte hain*) · she said, the grapes are sour 😖"
+      "**वह बोली, अंगूर खट्टे हैं** (*voh bolee, angoor khatte hain*) · she said, the grapes are sour 😖"
      ]
     }
    ],
@@ -4480,7 +4482,7 @@
   "c14c": {
    "say": [
     "You just read a whole story! 🎉 People still say **अंगूर खट्टे हैं**, *the grapes are sour*, when someone pretends not to want what they couldn't get.",
-    "Two tiny words to know: **में** (*men*) is *in*, and **पर** (*par*) is *on*. They come **after**: घर में, in the house."
+    "Two tiny words to know: **में** (*men*, a bit like *may*) is *in*, and **पर** (*par*) is *on*. They come **after**: घर में, in the house."
    ],
    "replies": [
     {
@@ -4744,7 +4746,8 @@
     "A **दोहा** (*dohaa*) is a poem of just two lines. This one is for anybody waiting for something:",
     "*धीरे धीरे रे मना, धीरे सब कुछ होय।*",
     "*माली सींचे सौ घड़ा, ऋतु आए फल होय॥*",
-    "Slowly, dear mind, everything happens slowly. The gardener may pour a hundred pots, but fruit comes **in its season**. 🌳"
+    "Say it slowly, of course: *dheere dheere re manaa, dheere sab kuchh hoy. Maalee seenche sau ghadaa, ritu aae phal hoy.* 🐢",
+    "It means: slowly, dear mind, everything happens slowly. The gardener may pour a hundred pots, but fruit comes **in its season**. 🌳"
    ],
    "replies": [
     {

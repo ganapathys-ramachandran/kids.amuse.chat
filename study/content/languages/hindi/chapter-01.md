@@ -50,7 +50,7 @@ Five more. I can do this without puffing. Probably.
 
 These letters are called **स्वर** (*svar*), the vowels. You can sing each one for as long as your breath lasts! 🎶
 
-**ऋ** (*ri*) is rare. You'll meet it in ऋषि, a wise sage.
+Two funny ones: say **ऐ** like the *a* in *hat*, and **औ** like the *aw* in *saw*. Then say *hat, saw, hat, saw* like a donkey. That's just for fun.
 
 → [Trace the letters ▶](#c1write)
 → [Chapter 1 start](#hindi1)

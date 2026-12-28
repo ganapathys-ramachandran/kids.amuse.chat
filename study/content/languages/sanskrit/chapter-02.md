@@ -37,6 +37,8 @@ And the next row:
 - **झ** (*jha*) · झषः, fish 🐟
 - **ञ** (*nya*)
 
+**ङ** and **ञ** hide in the middle of words: गङ्गा (*gangaa*), the river, and पञ्च (*pancha*), five. Can you spot them?
+
 → [The next letters ▶](#c2b)
 → [Chapter 2 start](#sanskrit2)
 

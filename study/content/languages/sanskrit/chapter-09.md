@@ -38,6 +38,8 @@ Keep going, the page is nearly full:
 - **अहं जलम् इच्छामि** (*aham jalam ichchhaami*) · I want water 💧
 - **आगच्छ, क्रीडाम** (*aagachchha, kreedaama*) · come, let's play ⚽
 
+**त्वम्** is for friends. To a grandfather, be polite: **कथम् अस्ति भवान्?** (*katham asti bhavaan?*) To a grandmother, end with **भवती** (*bhavatee*).
+
 → [Did you know? ▶](#c9c)
 → [Chapter 9 start](#sanskrit9)
 

@@ -110,6 +110,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Tamil read** (2026-12-28): மெய் letters wear a dot (க்), and க is already க் + அ, so it's க் plus ஆ that makes கா (the lesson had called க, ங, ச… மெய்).
   நண்பன் is a boy (தோழி a girl), நீ is for friends (நீங்கள் for elders), the kural is spelt out in sounds. A word over 10 letters is drawn smaller
   (`isLong`), or it broke in the middle on a phone.
+- **Hindi and Sanskrit read** (2026-12-28): यह is *yeh* and वह *voh* (how people say them), कैसे/कैसी for a boy/girl, आप and भवान्/भवती for elders in chapter 9,
+  Kabir's couplet spelt out in sounds, and a line of a real verse to count to eight (सर्वे भवन्तु सुखिनः). एषः बिडालः is kept without sandhi (एष), as beginners learn it.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

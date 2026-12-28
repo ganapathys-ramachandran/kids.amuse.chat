@@ -49,7 +49,9 @@ A **दोहा** (*dohaa*) is a poem of just two lines. This one is for anybod
 
 *माली सींचे सौ घड़ा, ऋतु आए फल होय॥*
 
-Slowly, dear mind, everything happens slowly. The gardener may pour a hundred pots, but fruit comes **in its season**. 🌳
+Say it slowly, of course: *dheere dheere re manaa, dheere sab kuchh hoy. Maalee seenche sau ghadaa, ritu aae phal hoy.* 🐢
+
+It means: slowly, dear mind, everything happens slowly. The gardener may pour a hundred pots, but fruit comes **in its season**. 🌳
 
 → [Play the word game ▶](#c15game)
 → [Chapter 15 start](#hindi15)

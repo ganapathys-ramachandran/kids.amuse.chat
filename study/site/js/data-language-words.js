@@ -887,7 +887,7 @@
   "lang": "hi",
   "set": "talk",
   "word": "यह क्या है?",
-  "sound": "yah kyaa hai?",
+  "sound": "yeh kyaa hai?",
   "emoji": "❓",
   "meaning": "what is this?"
  },
@@ -895,7 +895,7 @@
   "lang": "hi",
   "set": "talk",
   "word": "यह बिल्ली है",
-  "sound": "yah billee hai",
+  "sound": "yeh billee hai",
   "emoji": "🐱",
   "meaning": "this is a cat"
  },
@@ -1151,7 +1151,7 @@
   "lang": "hi",
   "set": "story",
   "word": "वह कई बार कूदी",
-  "sound": "vah kaee baar koodee",
+  "sound": "voh kaee baar koodee",
   "emoji": "🤸",
   "meaning": "she jumped many times"
  },
@@ -1167,7 +1167,7 @@
   "lang": "hi",
   "set": "story",
   "word": "वह बोली, अंगूर खट्टे हैं",
-  "sound": "vah bolee, angoor khatte hain",
+  "sound": "voh bolee, angoor khatte hain",
   "emoji": "😖",
   "meaning": "she said, the grapes are sour"
  },

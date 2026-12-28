@@ -21,7 +21,7 @@ Then we need action words! 🏃
 
 ## c10a
 
-**मैं** (*main*) means **I**. A boy says these like this:
+**मैं** (*main*) means **I**. Say *man*, but let the end go up your nose! A boy says these like this:
 
 - **मैं पढ़ता हूँ** (*main padhtaa hoon*) · I read 📖
 - **मैं लिखता हूँ** (*main likhtaa hoon*) · I write ✍️

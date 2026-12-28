@@ -37,6 +37,8 @@ And the next row:
 - **झ** (*jha*) · झंडा, flag 🚩
 - **ञ** (*nya*)
 
+**ङ** and **ञ** are shy. No everyday word starts with them, so give them a wave. 👋
+
 → [The next letters ▶](#c2b)
 → [Chapter 2 start](#hindi2)
 

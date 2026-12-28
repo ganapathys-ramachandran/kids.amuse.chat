@@ -48,7 +48,9 @@ Two famous lines you can read now:
 - **सत्यमेव जयते** (*satyameva jayate*) · truth always wins. It's on India's national emblem!
 - **वसुधैव कुटुम्बकम्** (*vasudhaiva kutumbakam*) · the whole Earth is one family. 🌍
 
-Many old verses are a **श्लोकः** (*shlokah*): four parts, with eight sounds in each. Count them on your fingers when you hear one!
+Many old verses are a **श्लोकः** (*shlokah*): four parts, with eight sounds in each. Count this one on your fingers: *sar-ve bha-van-tu su-khi-nah*.
+
+**सर्वे भवन्तु सुखिनः**: may everybody be happy! 😊
 
 → [Play the word game ▶](#c15game)
 → [Chapter 15 start](#sanskrit15)

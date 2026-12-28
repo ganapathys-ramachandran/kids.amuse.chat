@@ -48,7 +48,7 @@ Now stick two ideas together:
 - मुझे भूख लगी है, **इसलिए** मैं खा रहा हूँ. I'm hungry, **so** I'm eating.
 - बारिश हो रही है, **लेकिन** मैं खेल रहा हूँ. It's raining, **but** I'm playing.
 
-Be polite, too! Say तुम (*tum*) to a friend, and **आप** (*aap*) to a grown-up: आप कैसे हैं? How are you?
+Be polite, too! Say तुम (*tum*) to a friend, and **आप** (*aap*) to a grown-up. आप कैसे हैं, Dada? How are you, Grandpa?
 
 → [Play the word game ▶](#c13game)
 → [Chapter 13 start](#hindi13)

@@ -1226,7 +1226,8 @@
       "**झ** (*jha*) · झषः, fish 🐟",
       "**ञ** (*nya*)"
      ]
-    }
+    },
+    "**ङ** and **ञ** hide in the middle of words: गङ्गा (*gangaa*), the river, and पञ्च (*pancha*), five. Can you spot them?"
    ],
    "replies": [
     {
@@ -3158,7 +3159,8 @@
       "**अहं जलम् इच्छामि** (*aham jalam ichchhaami*) · I want water 💧",
       "**आगच्छ, क्रीडाम** (*aagachchha, kreedaama*) · come, let's play ⚽"
      ]
-    }
+    },
+    "**त्वम्** is for friends. To a grandfather, be polite: **कथम् अस्ति भवान्?** (*katham asti bhavaan?*) To a grandmother, end with **भवती** (*bhavatee*)."
    ],
    "replies": [
     {
@@ -4527,7 +4529,7 @@
   },
   "c14home": {
    "say": [
-    "🏠 **Do it together:** Act it out with a blanket for the net. One of you is **सिंहः**, the lion, and the other is **मूषकः**, the mouse. Who saves whom? Then swap."
+    "🏠 **Do it together:** Act it out with a blanket for the net. Heads stay out! One of you is **सिंहः**, the lion, and the other is **मूषकः**, the mouse. Who saves whom? Then swap."
    ],
    "replies": [
     {
@@ -4758,7 +4760,8 @@
       "**वसुधैव कुटुम्बकम्** (*vasudhaiva kutumbakam*) · the whole Earth is one family. 🌍"
      ]
     },
-    "Many old verses are a **श्लोकः** (*shlokah*): four parts, with eight sounds in each. Count them on your fingers when you hear one!"
+    "Many old verses are a **श्लोकः** (*shlokah*): four parts, with eight sounds in each. Count this one on your fingers: *sar-ve bha-van-tu su-khi-nah*.",
+    "**सर्वे भवन्तु सुखिनः**: may everybody be happy! 😊"
    ],
    "replies": [
     {

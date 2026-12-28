@@ -11,7 +11,7 @@ words: यह क्या है? | यह बिल्ली है | चा�
 
 📖 **Chapter 9: Little sentences**
 
-*Everybody sat on the roof, all pink and green. Poori took a deep breath, and tried a whole sentence.*
+*Everybody sat with Dadi on the wide, flat terrace, all pink and green. Poori took a deep breath, and tried a whole sentence.*
 
 If I can do it, you can too! 🎈
 
@@ -23,8 +23,8 @@ If I can do it, you can too! 🎈
 
 Point at things and ask!
 
-- **यह क्या है?** (*yah kyaa hai?*) · what is this? ❓
-- **यह बिल्ली है** (*yah billee hai*) · this is a cat 🐱
+- **यह क्या है?** (*yeh kyaa hai?*) · what is this? ❓
+- **यह बिल्ली है** (*yeh billee hai*) · this is a cat 🐱
 - **मेरा नाम मीना है** (*meraa naam meenaa hai*) · my name is Meena 🙋
 
 → [More sentences ▶](#c9b)
@@ -37,6 +37,8 @@ And three more to use every day:
 - **तुम कैसे हो?** (*tum kaise ho?*) · how are you? 🙂
 - **मुझे पानी चाहिए** (*mujhe paanee chaahie*) · I want water 💧
 - **आओ, खेलें** (*aao, khelen*) · come, let's play ⚽
+
+Ask a boy तुम **कैसे** हो, and a girl तुम **कैसी** हो (*kaisee*). And to Dadi, be polite: **आप कैसी हैं?** (*aap kaisee hain?*) She likes that.
 
 → [Did you know? ▶](#c9c)
 → [Chapter 9 start](#hindi9)
@@ -62,7 +64,7 @@ Read the whole sentence. What does it say? 💬
 
 ## c9home
 
-🏠 **Do it together:** Point at silly things and ask **यह क्या है?** (*yah kyaa hai?*) The other one answers **यह बिल्ली है**, every single time. Yes, for the sofa, too.
+🏠 **Do it together:** Point at silly things and ask **यह क्या है?** (*yeh kyaa hai?*) The other one answers **यह बिल्ली है**, every single time. Yes, for the sofa, too.
 
 → [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#hindi9)

@@ -119,8 +119,8 @@ English readers. A fluent reader is welcome to check and add more.
 | hi | colours | नीला | neelaa | 🔵 | blue |
 | hi | colours | सफ़ेद | safed | ⚪ | white |
 | hi | colours | काला | kaalaa | ⚫ | black |
-| hi | talk | यह क्या है? | yah kyaa hai? | ❓ | what is this? |
-| hi | talk | यह बिल्ली है | yah billee hai | 🐱 | this is a cat |
+| hi | talk | यह क्या है? | yeh kyaa hai? | ❓ | what is this? |
+| hi | talk | यह बिल्ली है | yeh billee hai | 🐱 | this is a cat |
 | hi | talk | मेरा नाम मीना है | meraa naam meenaa hai | 🙋 | my name is Meena |
 | hi | talk | तुम कैसे हो? | tum kaise ho? | 🙂 | how are you? |
 | hi | talk | मुझे पानी चाहिए | mujhe paanee chaahie | 💧 | I want water |
@@ -152,9 +152,9 @@ English readers. A fluent reader is welcome to check and add more.
 | hi | story | एक लोमड़ी भूखी थी | ek lomdee bhookhee thee | 🦊 | a fox was hungry |
 | hi | story | उसने अंगूर देखे | usne angoor dekhe | 🍇 | she saw some grapes |
 | hi | story | अंगूर बहुत ऊँचे थे | angoor bahut oonche the | ⬆️ | the grapes were very high |
-| hi | story | वह कई बार कूदी | vah kaee baar koodee | 🤸 | she jumped many times |
+| hi | story | वह कई बार कूदी | voh kaee baar koodee | 🤸 | she jumped many times |
 | hi | story | अंगूर नहीं मिले | angoor naheen mile | ❌ | she didn't get the grapes |
-| hi | story | वह बोली, अंगूर खट्टे हैं | vah bolee, angoor khatte hain | 😖 | she said, the grapes are sour |
+| hi | story | वह बोली, अंगूर खट्टे हैं | voh bolee, angoor khatte hain | 😖 | she said, the grapes are sour |
 | hi | poem | धीरे | dheere | 🐢 | slowly |
 | hi | poem | मन | man | 🧠 | mind |
 | hi | poem | माली | maalee | 🧑‍🌾 | gardener |
