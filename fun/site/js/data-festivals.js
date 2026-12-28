@@ -184,6 +184,78 @@
   "tap": "Next festival"
  },
  {
+  "topic": "🌈 Holi",
+  "who": "poori",
+  "say": "**Holi hai!** (*ho-lee hay*) It means *It's Holi!*, and it's the festival of colours. It comes in spring, usually in March, around the full Moon.",
+  "tap": "Holi hai!"
+ },
+ {
+  "topic": "🌈 Holi",
+  "who": "poori",
+  "say": "The night before, many families light a bonfire. They remember Prahlada, a boy who stayed good and brave, and came to no harm. Good wins, and winter is over.",
+  "tap": "And then?"
+ },
+ {
+  "topic": "🌈 Holi",
+  "who": "poori",
+  "say": "Then come the colours! Pink, green, yellow, all over everybody. Afterwards you can't tell who's who, and that's the nicest part. *I went in golden and came out purple.*",
+  "tap": "Purple Poori!"
+ },
+ {
+  "topic": "🌈 Holi",
+  "who": "poori",
+  "say": "**Make it:** wet some paper, drop paint on it, and watch the colours run together. And always ask first before you paint a person! **Ask at home:** what colour is today?",
+  "tap": "Next festival"
+ },
+ {
+  "topic": "🌼 Onam",
+  "who": "dosa",
+  "say": "**Onashamsakal!** (*oh-nah-shum-sa-kal*) That's *Happy Onam* in Malayalam. It's the big festival of Kerala, in the south of India, in August or September.",
+  "tap": "Onashamsakal!"
+ },
+ {
+  "topic": "🌼 Onam",
+  "who": "dosa",
+  "say": "Long ago, the story says, a kind king called Mahabali ruled there, and everybody was treated the same. He had to leave, but once a year he may come home to see his people.",
+  "tap": "Welcome back!"
+ },
+ {
+  "topic": "🌼 Onam",
+  "who": "dosa",
+  "say": "So they make a carpet of flowers at the door for him, the *pookalam*. Then there's a feast on a banana leaf, with so many dishes that you lose count. Usually it's all vegetarian. *I approve.*",
+  "tap": "No plates to wash"
+ },
+ {
+  "topic": "🌼 Onam",
+  "who": "dosa",
+  "say": "**Make it:** lay a flower carpet with petals and leaves that have already fallen. Start in the middle, and go round. **Ask at home:** who would we love to welcome back for a day?",
+  "tap": "Next festival"
+ },
+ {
+  "topic": "🏮 Vesak",
+  "who": "idly",
+  "say": "**Happy Vesak!** Buddhists in many countries celebrate it, mostly in May, at the full Moon. In Sri Lanka, whole streets glow with paper lanterns.",
+  "tap": "Happy Vesak!"
+ },
+ {
+  "topic": "🏮 Vesak",
+  "who": "idly",
+  "say": "They remember the Buddha: how he was born, how he came to understand the world, and how his life ended. He taught people to be kind to every living thing.",
+  "tap": "Even to ants?"
+ },
+ {
+  "topic": "🏮 Vesak",
+  "who": "idly",
+  "say": "Even to ants! And in Sri Lanka people set up stalls by the road and give food and drinks to anybody who comes by. For nothing. You only need to be hungry.",
+  "tap": "I'm hungry!"
+ },
+ {
+  "topic": "🏮 Vesak",
+  "who": "idly",
+  "say": "**Make it:** fold paper into a lantern, and put a battery light inside. **Ask at home:** what kind thing can we do for somebody we don't know?",
+  "tap": "Next festival"
+ },
+ {
   "topic": "bye",
   "who": "idly",
   "say": "What a journey! Do you know a festival that isn't here? Ask your grandparents or a friend about theirs, and be the storyteller tonight.",

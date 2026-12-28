@@ -40,4 +40,16 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🌷 Nowruz | falafel | First, the whole house gets cleaned. They call it *shaking the house*! Then many families set a table with seven things that begin with an S in Persian, like apples and garlic. | Shake the house! |
 | 🌷 Nowruz | falafel | On the thirteenth day everybody goes outside for a picnic, because spring shouldn't have to wait alone. | Can I come? |
 | 🌷 Nowruz | falafel | **Make it:** put some lentils on wet cotton wool, and keep it damp. In about a week you'll have a green meadow. **Ask at home:** what would you like to start fresh? | Next festival |
+| 🌈 Holi | poori | **Holi hai!** (*ho-lee hay*) It means *It's Holi!*, and it's the festival of colours. It comes in spring, usually in March, around the full Moon. | Holi hai! |
+| 🌈 Holi | poori | The night before, many families light a bonfire. They remember Prahlada, a boy who stayed good and brave, and came to no harm. Good wins, and winter is over. | And then? |
+| 🌈 Holi | poori | Then come the colours! Pink, green, yellow, all over everybody. Afterwards you can't tell who's who, and that's the nicest part. *I went in golden and came out purple.* | Purple Poori! |
+| 🌈 Holi | poori | **Make it:** wet some paper, drop paint on it, and watch the colours run together. And always ask first before you paint a person! **Ask at home:** what colour is today? | Next festival |
+| 🌼 Onam | dosa | **Onashamsakal!** (*oh-nah-shum-sa-kal*) That's *Happy Onam* in Malayalam. It's the big festival of Kerala, in the south of India, in August or September. | Onashamsakal! |
+| 🌼 Onam | dosa | Long ago, the story says, a kind king called Mahabali ruled there, and everybody was treated the same. He had to leave, but once a year he may come home to see his people. | Welcome back! |
+| 🌼 Onam | dosa | So they make a carpet of flowers at the door for him, the *pookalam*. Then there's a feast on a banana leaf, with so many dishes that you lose count. Usually it's all vegetarian. *I approve.* | No plates to wash |
+| 🌼 Onam | dosa | **Make it:** lay a flower carpet with petals and leaves that have already fallen. Start in the middle, and go round. **Ask at home:** who would we love to welcome back for a day? | Next festival |
+| 🏮 Vesak | idly | **Happy Vesak!** Buddhists in many countries celebrate it, mostly in May, at the full Moon. In Sri Lanka, whole streets glow with paper lanterns. | Happy Vesak! |
+| 🏮 Vesak | idly | They remember the Buddha: how he was born, how he came to understand the world, and how his life ended. He taught people to be kind to every living thing. | Even to ants? |
+| 🏮 Vesak | idly | Even to ants! And in Sri Lanka people set up stalls by the road and give food and drinks to anybody who comes by. For nothing. You only need to be hungry. | I'm hungry! |
+| 🏮 Vesak | idly | **Make it:** fold paper into a lantern, and put a battery light inside. **Ask at home:** what kind thing can we do for somebody we don't know? | Next festival |
 | bye | idly | What a journey! Do you know a festival that isn't here? Ask your grandparents or a friend about theirs, and be the storyteller tonight. | - |
