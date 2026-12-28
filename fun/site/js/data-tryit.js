@@ -10,25 +10,25 @@
   "tap": "-"
  },
  {
-  "topic": "🌶️ Running pepper",
+  "topic": "🧂 Running pepper",
   "who": "vada",
-  "say": "You need: a plate with a little water, ground pepper, and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled.",
+  "say": "You need: a plate with a little water, ground black pepper (not chilli!), and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled.",
   "tap": "Freckled!"
  },
  {
-  "topic": "🌶️ Running pepper",
+  "topic": "🧂 Running pepper",
   "who": "vada",
   "say": "**Guess first:** what will the pepper do when a soapy finger touches the water? Will it sink, swim over to you, or run away?",
   "tap": "I've got a guess"
  },
  {
-  "topic": "🌶️ Running pepper",
+  "topic": "🧂 Running pepper",
   "who": "vada",
   "say": "Now dip a finger in the soap, and touch the middle of the water.",
   "tap": "Whoa! 😮"
  },
  {
-  "topic": "🌶️ Running pepper",
+  "topic": "🧂 Running pepper",
   "who": "vada",
   "say": "Water holds on to itself at the top, like a very thin skin. Soap makes that skin weak in the middle, so the rest pulls away, and takes the pepper with it. *Case solved.* Now wash that finger, so it doesn't end up in your eye.",
   "tap": "All washed 🧼"

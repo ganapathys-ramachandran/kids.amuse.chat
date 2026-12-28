@@ -11,10 +11,10 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 | topic | who | say | tap |
 |---|---|---|---|
 | hello | poori | I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! Is there a baby about? Keep the small things up high. What shall we try? | - |
-| 🌶️ Running pepper | vada | You need: a plate with a little water, ground pepper, and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled. | Freckled! |
-| 🌶️ Running pepper | vada | **Guess first:** what will the pepper do when a soapy finger touches the water? Will it sink, swim over to you, or run away? | I've got a guess |
-| 🌶️ Running pepper | vada | Now dip a finger in the soap, and touch the middle of the water. | Whoa! 😮 |
-| 🌶️ Running pepper | vada | Water holds on to itself at the top, like a very thin skin. Soap makes that skin weak in the middle, so the rest pulls away, and takes the pepper with it. *Case solved.* Now wash that finger, so it doesn't end up in your eye. | All washed 🧼 |
+| 🧂 Running pepper | vada | You need: a plate with a little water, ground black pepper (not chilli!), and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled. | Freckled! |
+| 🧂 Running pepper | vada | **Guess first:** what will the pepper do when a soapy finger touches the water? Will it sink, swim over to you, or run away? | I've got a guess |
+| 🧂 Running pepper | vada | Now dip a finger in the soap, and touch the middle of the water. | Whoa! 😮 |
+| 🧂 Running pepper | vada | Water holds on to itself at the top, like a very thin skin. Soap makes that skin weak in the middle, so the rest pulls away, and takes the pepper with it. *Case solved.* Now wash that finger, so it doesn't end up in your eye. | All washed 🧼 |
 | 🍇 Dancing raisins | poori | You need: a clear glass, fizzy water, and five raisins. Fill the glass, but leave a bit of room. | Fizzing |
 | 🍇 Dancing raisins | poori | **Guess first:** will the raisins float, or sink? | I've got a guess |
 | 🍇 Dancing raisins | poori | Drop them in, and wait a minute. Watch closely. Put on some music, if you like. | They're dancing! |

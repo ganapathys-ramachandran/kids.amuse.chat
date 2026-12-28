@@ -121,3 +121,9 @@ test("the kitchen keeps its promise: the eight recipes on the first screen need 
   const cooks = (t) => KITCHEN.some((r) => r.topic === t && /🧑‍🍳[^|]*\b(steam|bake|oven|pan|grill|fry|toast|toaster)\b/i.test(r.say));
   assert.deepEqual(topics.map(cooks), topics.map((_, i) => i >= PAGE && !/Onigiri/.test(topics[i])), "onigiri starts with rice that's cooked already, but it must be warm");
 });
+
+test("no chilli in the experiments: its powder hurts in the eyes, and a sign on a button is a shopping list for a child who can't read", () => {
+  const TRYIT = require("../site/js/data-tryit.js");
+  for (const r of TRYIT) assert.doesNotMatch(r.topic + r.tap, /🌶/u, r.topic);
+  assert.match(TRYIT.find((r) => /Running pepper/.test(r.topic)).say, /ground black pepper \(not chilli!\)/);
+});
