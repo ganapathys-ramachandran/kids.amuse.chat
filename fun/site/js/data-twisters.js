@@ -46,6 +46,34 @@
   "meaning": "-"
  },
  {
+  "lang": "🇬🇧 English",
+  "who": "poori",
+  "line": "Toy boat, toy boat, toy boat, toy boat.",
+  "sound": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "🇬🇧 English",
+  "who": "poori",
+  "line": "Unique New York, you need New York, you know you need unique New York.",
+  "sound": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "🇬🇧 English",
+  "who": "poori",
+  "line": "How much wood would a woodchuck chuck, if a woodchuck could chuck wood?",
+  "sound": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "🇬🇧 English",
+  "who": "poori",
+  "line": "Betty Botter bought some butter, but the butter Betty bought was bitter.",
+  "sound": "-",
+  "meaning": "-"
+ },
+ {
   "lang": "🪔 Tamil",
   "who": "idly",
   "line": "யார் தச்ச சட்டை? எங்க தாத்தா தச்ச சட்டை!",
@@ -74,6 +102,13 @@
   "meaning": "At the seaside, the waves roll and tumble."
  },
  {
+  "lang": "🪔 Tamil",
+  "who": "idly",
+  "line": "கொக்கு நெட்ட கொக்கு, நெட்ட கொக்கு இட்ட முட்ட கட்ட முட்ட.",
+  "sound": "kokku netta kokku, netta kokku itta mutta katta mutta",
+  "meaning": "The crane is a tall crane, and the egg the tall crane laid is a stumpy egg."
+ },
+ {
   "lang": "🪷 Hindi",
   "who": "poori",
   "line": "कच्चा पापड़, पक्का पापड़।",
@@ -93,6 +128,20 @@
   "line": "खड़क सिंह के खड़कने से खड़कती हैं खिड़कियाँ।",
   "sound": "khadak singh ke khadakne se khadaktee hain khidkiyaan",
   "meaning": "When Khadak Singh rattles, the windows rattle."
+ },
+ {
+  "lang": "🪷 Hindi",
+  "who": "poori",
+  "line": "पके पेड़ पर पका पपीता, पका पेड़ या पका पपीता?",
+  "sound": "pake ped par paka papeeta, paka ped ya paka papeeta?",
+  "meaning": "A ripe papaya on a ripe tree: is it the tree that's ripe, or the papaya?"
+ },
+ {
+  "lang": "🪷 Hindi",
+  "who": "poori",
+  "line": "चंदू के चाचा ने चंदू की चाची को चाँदनी चौक में चाँदी के चम्मच से चटनी चटाई।",
+  "sound": "chandoo ke chaacha ne chandoo kee chaachee ko chaandnee chauk mein chaandee ke chammach se chatnee chataaee",
+  "meaning": "In Chandni Chowk, Chandu's uncle fed Chandu's aunt chutney with a silver spoon."
  },
  {
   "lang": "💃 Spanish",
@@ -116,6 +165,20 @@
   "meaning": "Freckly Pepe chops potatoes with a pickaxe."
  },
  {
+  "lang": "💃 Spanish",
+  "who": "churro",
+  "line": "Como poco coco como, poco coco compro.",
+  "sound": "komo poko koko komo, poko koko kompro",
+  "meaning": "Because I eat only a little coconut, I buy only a little coconut."
+ },
+ {
+  "lang": "💃 Spanish",
+  "who": "churro",
+  "line": "Erre con erre guitarra, erre con erre barril; qué rápido ruedan las ruedas del ferrocarril.",
+  "sound": "erreh kon erreh geetarra, erreh kon erreh barreel; keh rapeedo rwedan las rwedas del ferrokarreel",
+  "meaning": "R and R, guitar; R and R, barrel; how fast the wheels of the train go round!"
+ },
+ {
   "lang": "🥨 German",
   "who": "brezel",
   "line": "Zehn zahme Ziegen ziehen zehn Zentner Zucker zum Zoo.",
@@ -130,6 +193,20 @@
   "meaning": "Red cabbage stays red cabbage, and a wedding dress stays a wedding dress."
  },
  {
+  "lang": "🥨 German",
+  "who": "brezel",
+  "line": "In Ulm, um Ulm und um Ulm herum.",
+  "sound": "in oolm, oom oolm oont oom oolm hehroom",
+  "meaning": "In Ulm, around Ulm, and all the way round Ulm. (Ulm is a real city!)"
+ },
+ {
+  "lang": "🥨 German",
+  "who": "brezel",
+  "line": "Zwischen zwei Zwetschgenzweigen zwitschern zwei Schwalben.",
+  "sound": "tsvishen tsvy tsvetshgen-tsvygen tsvitshern tsvy shvalben",
+  "meaning": "Between two plum tree twigs, two swallows are twittering."
+ },
+ {
   "lang": "🥟 Mandarin",
   "who": "bao",
   "line": "四是四，十是十。",
@@ -142,6 +219,41 @@
   "line": "吃葡萄不吐葡萄皮。",
   "sound": "chī pútáo bù tǔ pútáo pí",
   "meaning": "Eat grapes, and don't spit out the grape skins."
+ },
+ {
+  "lang": "🥟 Mandarin",
+  "who": "bao",
+  "line": "妈妈骑马，马慢，妈妈骂马。",
+  "sound": "māma qí mǎ, mǎ màn, māma mà mǎ",
+  "meaning": "Mum rides a horse, the horse is slow, Mum tells off the horse. (Poor horse!)"
+ },
+ {
+  "lang": "🥟 Mandarin",
+  "who": "bao",
+  "line": "红凤凰，粉凤凰，红粉凤凰。",
+  "sound": "hóng fènghuáng, fěn fènghuáng, hóngfěn fènghuáng",
+  "meaning": "A red phoenix, a pink phoenix, a rosy pink phoenix."
+ },
+ {
+  "lang": "🍕 Italian",
+  "who": "pizza",
+  "line": "Trentatré trentini entrarono a Trento, tutti e trentatré trotterellando.",
+  "sound": "trenta-treh trenteenee entrarono ah trento, toottee eh trenta-treh trotterellando",
+  "meaning": "Thirty-three people from Trento came into Trento, all thirty-three of them trotting."
+ },
+ {
+  "lang": "🥔 Polish",
+  "who": "pierog",
+  "line": "Stół z powyłamywanymi nogami.",
+  "sound": "stoow s povi-wami-vanimi nogami",
+  "meaning": "A table with its legs broken off."
+ },
+ {
+  "lang": "🥔 Polish",
+  "who": "pierog",
+  "line": "W Szczebrzeszynie chrząszcz brzmi w trzcinie.",
+  "sound": "f shcheb-zheh-shinyeh hshonshch bzhmee f tsh-cheenyeh",
+  "meaning": "In Szczebrzeszyn, a beetle buzzes in the reeds. (It's a real town, with a statue of a beetle playing the fiddle!)"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

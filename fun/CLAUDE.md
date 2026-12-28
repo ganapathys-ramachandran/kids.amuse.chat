@@ -26,4 +26,4 @@ Served at https://kids.amuse.chat/fun/.
 - Faces in `site/styles.css` are copied from Study; a test keeps them the same. A new friend needs a face there and a name in `fun-chat.js`.
 - **Facts** (2026-12-27): the ones most open to doubt in trivia, fibs and festivals were looked up (NASA, National Geographic, Guinness, Wikipedia) and
   five lines softened. Avoid facts that expire (Jupiter's storm is shrinking) and absolutes (a few penguins live on the equator). No fluent
-  speaker has read the tongue twisters yet.
+  speaker has read the tongue twisters yet; the 2026-12-28 ones (Italian and Polish are new) were each found in at least one other source.
