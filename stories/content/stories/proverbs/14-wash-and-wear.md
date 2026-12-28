@@ -3,6 +3,7 @@ title: Simple Food, Clean Hands
 emoji: 🥣👕
 summary: Koozhaanaalum kulithu kudi, kandhaiyaanaalum kasakki kattu: even if it is plain porridge, wash before you eat; even if it is old cloth, wash it before you wear it.
 moral: We may not have much, but we can always be clean, neat and proud of ourselves.
+ask: What simple food makes you happiest?
 riddle: What was all over Arun's hands when he came home?
 hint: You make it with earth and water.
 answer: mud

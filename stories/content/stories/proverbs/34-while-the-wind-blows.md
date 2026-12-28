@@ -3,6 +3,7 @@ title: Winnow While the Wind Blows
 emoji: 🌾🌬️
 summary: Kaatrulla podhe thootrikkol: winnow your grain while the wind is blowing. Arun wants to rest first and help later.
 moral: When a good chance comes, use it.
+ask: What is today a good day for?
 riddle: Paati lifted the grain high. What carried the husk away?
 hint: You can feel it, but you can't see it.
 answer: wind

@@ -3,6 +3,7 @@ title: 17. The Jewel Merchant
 emoji: 💎👑
 summary: A young prince is to be crowned, but the royal crown is missing. Then a mysterious jewel merchant arrives.
 moral: Help often comes when we least expect it.
+ask: When did help come just when you needed it?
 riddle: How many kinds of gems spilled out of the merchant's bag?
 hint: It is one less than ten.
 answer: nine

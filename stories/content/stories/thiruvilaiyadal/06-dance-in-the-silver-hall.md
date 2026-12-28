@@ -3,6 +3,7 @@ title: 6. The Dance in the Silver Hall
 emoji: 🕺✨
 summary: At the wedding feast, two great sages say they will not eat until they see Lord Shiva dance.
 moral: Joy is meant to be shared with everyone.
+ask: Which song makes you want to dance?
 riddle: Lord Shiva danced in a special hall in Madurai. What is it named after?
 hint: It is a shiny metal, and anklets are made of it.
 answer: silver

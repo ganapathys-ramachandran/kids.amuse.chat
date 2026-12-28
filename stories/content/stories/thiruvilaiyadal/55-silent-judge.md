@@ -3,6 +3,7 @@ title: 55. The Little Boy Who Judged the Poets
 emoji: 👦🎶
 summary: The poets of the Sangam can't agree whose poems are best. Lord Shiva sends them to a surprising judge: a little boy who cannot speak.
 moral: A pure heart can understand beauty better than clever words.
+ask: How can you tell that somebody likes something, when they don't say a word?
 riddle: What rolled down the boy's cheeks when a poem was beautiful?
 hint: They come when you are sad, or very happy.
 answer: tears

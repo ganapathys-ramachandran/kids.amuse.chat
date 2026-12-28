@@ -3,6 +3,7 @@ title: 12. Three Gifts for the Young King
 emoji: 🎁🔱
 summary: Young King Ukkira marries Princess Kanthimathi, and his father gives him three special gifts.
 moral: Use your gifts wisely, to protect others.
+ask: If you could have three gifts to help people, what would they be?
 riddle: Which of the three gifts would calm the sea?
 hint: It is long, with a sharp point.
 answer: spear

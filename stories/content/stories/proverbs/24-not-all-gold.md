@@ -3,6 +3,7 @@ title: All That Glitters Is Not Gold
 emoji: ✨🪙
 summary: Minnuvadhellaam ponnalla: not everything that shines is gold. Arun swaps his good top for a shiny one at the fair.
 moral: Look closely before you choose; shiny on the outside is not always good inside.
+ask: What is old and plain, but very special to you?
 riddle: Thatha carved a toy from tamarind wood. What was it?
 hint: It spins and hums like a bee.
 answer: top

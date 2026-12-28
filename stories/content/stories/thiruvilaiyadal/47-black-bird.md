@@ -3,6 +3,7 @@ title: 47. The Little Black Bird Becomes Strong
 emoji: 🐦🌟
 summary: A small black bird is chased by crows until it finds its way to Madurai and to Lord Shiva.
 moral: Even the smallest one can become strong through faith.
+ask: Which birds do you see near our home? Which is the smallest?
 riddle: Who kept chasing the little bird?
 hint: They are black too, and they say caw.
 answer: crows

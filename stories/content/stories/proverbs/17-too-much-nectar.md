@@ -3,6 +3,7 @@ title: Too Much, Even of a Good Thing
 emoji: 🍯🤢
 summary: Alavukku minjinaal amirdhamum nanju: too much, even of nectar, turns bad. Arun eats a whole box of Deepavali sweets.
 moral: Enjoy good things, but in the right amount.
+ask: What do you love so much that it is hard to stop?
 riddle: Paati gave Arun some warm water for his tummy. What was in it?
 hint: It is a knobbly root, and it tastes hot.
 answer: ginger

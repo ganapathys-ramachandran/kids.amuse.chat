@@ -3,6 +3,7 @@ title: 27. The Sword Master's Contest
 emoji: ⚔️🙏
 summary: A proud student turns against the kind old master who taught him. Lord Shiva comes to help the teacher.
 moral: Respect your teachers. Pride and dishonesty never win in the end.
+ask: What did your favourite teacher show you?
 riddle: The old master taught his students to use something. What was it?
 hint: It is long and shiny, and a knight carries one.
 answer: sword

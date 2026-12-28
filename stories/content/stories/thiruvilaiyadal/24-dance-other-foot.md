@@ -3,6 +3,7 @@ title: 24. Shiva Dances on the Other Foot
 emoji: 🕺🙏
 summary: A king worries that Lord Shiva's foot must ache from dancing on it forever, and asks him to change feet.
 moral: A loving heart thinks about how others feel, even the Lord.
+ask: How do you know when somebody is tired? What could you do for them?
 riddle: The king asked Lord Shiva to rest something. What was it?
 hint: You have two, and you stand on them.
 answer: foot

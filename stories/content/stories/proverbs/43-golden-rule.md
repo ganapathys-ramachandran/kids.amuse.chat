@@ -5,6 +5,7 @@ by: Confucius, a teacher in China
 credit: The saying: Confucius, a teacher in China, from the Analects, book 15. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: One word from Confucius to live by: fairness. Meena finds out what it means when her joke comes back to her.
 moral: Before you do something, ask: would I like it if somebody did this to me?
+ask: How can you tell if a joke is funny for everybody?
 riddle: What did Meena wear inside out to school?
 hint: It has buttons and two sleeves.
 answer: shirt

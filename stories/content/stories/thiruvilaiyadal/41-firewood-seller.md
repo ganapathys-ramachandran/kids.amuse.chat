@@ -3,6 +3,7 @@ title: 41. The Firewood Seller Who Sang
 emoji: 🪵🎶
 summary: A boastful singer challenges the king's musician. The night before the contest, a humble woodcutter starts to sing.
 moral: Be humble. There is always someone who knows more than you.
+ask: What do you like to sing while you do your work?
 riddle: What was the wonderful singer carrying in his bundle?
 hint: It comes from trees, and it keeps the stove burning.
 answer: firewood

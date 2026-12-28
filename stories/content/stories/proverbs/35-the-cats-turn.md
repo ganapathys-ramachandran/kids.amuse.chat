@@ -3,6 +3,7 @@ title: The Cat's Turn Will Come Too
 emoji: 🐘🐈
 summary: Aanaikku oru kaalam vandhaal poonaikku oru kaalam varum: if the elephant has its day, the cat will have its day too. Arun comes last in every race.
 moral: Everyone has a time to shine. Wait for yours, and cheer for others.
+ask: When was it your turn to shine? Who did you cheer for?
 riddle: Who sat with Arun under the neem tree?
 hint: It is small and sleepy, and it says meow.
 answer: cat

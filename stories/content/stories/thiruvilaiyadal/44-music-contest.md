@@ -3,6 +3,7 @@ title: 44. The Great Music Contest
 emoji: 🎶🏆
 summary: A singer from Eelam challenges Bhadran's wife to a music contest. She trusts the Lord to help her.
 moral: Sing from the heart, and trust that goodness will be seen.
+ask: How do you feel just before everybody looks at you? What helps?
 riddle: The two singers had a contest. What was it all about?
 hint: You hear it, and your feet start to tap.
 answer: music

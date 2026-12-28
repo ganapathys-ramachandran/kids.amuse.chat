@@ -3,6 +3,7 @@ title: Big Greed, Big Loss
 emoji: 🥭😋
 summary: Peraasai perunashtam: big greed brings a big loss. Arun finds a tree full of mangoes and wants them all at once.
 moral: Take only what you need; wanting too much can leave you with nothing.
+ask: How do you know when you have enough?
 riddle: Arun stuffed his shirt, his pockets and his cap. What with?
 hint: They are golden, sweet and juicy.
 answer: mangoes

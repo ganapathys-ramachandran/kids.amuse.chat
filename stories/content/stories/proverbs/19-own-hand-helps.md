@@ -3,6 +3,7 @@ title: Your Own Hand Is Your Best Helper
 emoji: ✋🧹
 summary: Than kaiye thanakku udhavi: your own hand is your best help. Arun waits for someone to find his lost cricket ball.
 moral: Don't wait for others; start helping yourself.
+ask: What can you do all by yourself now? What would you like to learn to do next?
 riddle: What was under Arun's bed all the time?
 hint: You throw it, catch it and hit it.
 answer: ball

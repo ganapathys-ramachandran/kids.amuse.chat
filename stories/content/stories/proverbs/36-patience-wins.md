@@ -3,6 +3,7 @@ title: The Patient Ones Win the Earth
 emoji: 🌱⏳
 summary: Poruththaar boomi aalvaar: those who are patient will rule the earth. Arun plants a mango seed and wants a mango by lunchtime.
 moral: Good things grow slowly. Give them time.
+ask: What was worth waiting a long time for?
 riddle: What did Arun plant behind the house, and then dig up to look at?
 hint: Every tree was one of these once.
 answer: seed

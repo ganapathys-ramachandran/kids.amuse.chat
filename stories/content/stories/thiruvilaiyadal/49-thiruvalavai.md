@@ -3,6 +3,7 @@ title: 49. How Madurai Got the Name Thiruvalavai
 emoji: 🐍🏰
 summary: A great flood washes the old city away. When the king asks where Madurai's borders should be, a snake draws them for him.
 moral: When we ask God sincerely, the way forward becomes clear.
+ask: If you drew a map of our street, what would you put on it first?
 riddle: Who drew a great ring around the city?
 hint: It has no legs, and it says hiss.
 answer: snake

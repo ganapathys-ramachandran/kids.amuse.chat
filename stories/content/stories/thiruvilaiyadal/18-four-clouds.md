@@ -3,6 +3,7 @@ title: 18. Varuna's Sea
 emoji: ☁️🌊
 summary: Varuna, the god of the sea, wants to test Lord Shiva, and sends the sea to flood Madurai.
 moral: Pride is washed away, but faith and kindness stand firm.
+ask: What do you like about the sea? Is there anything that feels too big about it?
 riddle: Who drank up all the sea water and kept Madurai safe?
 hint: They are soft and grey, and they live in the sky.
 answer: clouds

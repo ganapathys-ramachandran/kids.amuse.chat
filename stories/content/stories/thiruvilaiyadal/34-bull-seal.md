@@ -3,6 +3,7 @@ title: 34. The Bull Seal on the Temple Door
 emoji: 🐂🚪
 summary: A Chola king longs to worship in Madurai, but the two kingdoms are not friends. Lord Shiva finds a way.
 moral: God belongs to everyone, friend and stranger alike.
+ask: How could we make a new child at school feel welcome?
 riddle: Which animal was on the new seal on the temple door?
 hint: It has horns, and Lord Shiva rides on it.
 answer: bull

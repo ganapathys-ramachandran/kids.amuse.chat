@@ -3,6 +3,7 @@ title: Sow Your Seeds in Aadi
 emoji: 🌱🌧️
 summary: Aadi pattam thedi vidhai: look for the Aadi season to sow your seeds. Two farmers, two kinds of waiting.
 moral: Do things at the right time; good timing makes hard work worth it.
+ask: What are you waiting for right now? What could you do while you wait?
 riddle: Ramu shared a sack of something at harvest time. What was in it?
 hint: It is white, and we cook it for lunch.
 answer: rice

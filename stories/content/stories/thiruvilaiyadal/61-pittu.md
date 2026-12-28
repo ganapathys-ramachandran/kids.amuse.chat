@@ -3,6 +3,7 @@ title: 61. Lord Shiva Works for a Plate of Pittu
 emoji: 🍚🧺
 summary: The flooded river must be stopped. Old Vanthi cannot work, but a cheerful young labourer offers to help her, for pittu.
 moral: God is in every living being, so be kind to all.
+ask: Which food would you happily do a job for?
 riddle: What did the young man ask old Vanthi for?
 hint: It is soft and sweet, and made of steamed rice.
 answer: pittu

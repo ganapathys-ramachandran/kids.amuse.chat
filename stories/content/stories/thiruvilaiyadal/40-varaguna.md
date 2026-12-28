@@ -3,6 +3,7 @@ title: 40. King Varaguna Sees Shiva's World
 emoji: 👑✨
 summary: After a sad accident, King Varaguna's heart is heavy. Lord Shiva shows him the way to peace, and then something wonderful.
 moral: When we make a mistake, we can seek forgiveness and grow better.
+ask: What do you do to make things right after a mistake?
 riddle: Which gate did the king go in by?
 hint: It is where the sun comes up.
 answer: east

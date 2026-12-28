@@ -3,6 +3,7 @@ title: What We Know Is a Handful of Sand
 emoji: 🤲🌍
 summary: Katradhu kaimann alavu, kallaadhadhu ulagalavu: what we have learned is a handful of sand; what we have not learned is as big as the world. Meena wins a quiz and meets a fisherman.
 moral: However much we know, there is always more to learn, so stay humble.
+ask: What would you love to learn about next? Who might know?
 riddle: What did Thatha scoop up from the beach?
 hint: You can build a castle with it.
 answer: sand

@@ -3,6 +3,7 @@ title: A Kind Heart Shows on the Face
 emoji: 😊💖
 summary: Agaththin azhagu mugaththil theriyum: the beauty of the heart shows on the face. A new girl comes to school, and Meena learns where real beauty is.
 moral: Kindness inside makes a face truly beautiful.
+ask: Whose face makes you feel happy? What do they do that is kind?
 riddle: Which flower did Kanniammal give the children for free?
 hint: It is small and white, and smells lovely.
 answer: jasmine

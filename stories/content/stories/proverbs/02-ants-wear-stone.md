@@ -3,6 +3,7 @@ title: Even Ants Can Wear Down a Stone
 emoji: 🐜🪨
 summary: Erumbu oora kallum theyum: when ants keep walking on it, even a stone wears down. Arun learns that practice works slowly but surely.
 moral: Keep trying a little every day, and even hard things become easy.
+ask: What was hard for you once, and is easy now?
 riddle: Who made the little groove in the stone step?
 hint: They are tiny, and they walk in a line.
 answer: ants

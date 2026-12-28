@@ -3,6 +3,7 @@ title: 62. The Boy Saint Cures the King's Fever
 emoji: 🌿👑
 summary: A brave queen invites the boy saint Sambandar to Madurai. When the king falls ill, only Sambandar can help.
 moral: Kindness and calm can heal what anger cannot.
+ask: What makes you feel better when you have a fever?
 riddle: What made the king feel so hot and ill?
 hint: A doctor checks for it with a thermometer.
 answer: fever

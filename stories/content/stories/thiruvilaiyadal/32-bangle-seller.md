@@ -3,6 +3,7 @@ title: 32. The Bangle Seller
 emoji: 🛍️💍
 summary: Some proud ladies lose their bangles to a mysterious holy man. Later, a cheerful bangle seller comes to their street.
 moral: Beauty and goodness are gifts. Pride spoils them.
+ask: What do you like to wear on a festival day?
 riddle: What did the ladies drop into the holy man's bowl?
 hint: They go round your wrist and jingle.
 answer: bangles

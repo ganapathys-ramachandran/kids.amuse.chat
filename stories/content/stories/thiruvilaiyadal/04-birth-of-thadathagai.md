@@ -3,6 +3,7 @@ title: 4. The Birth of Princess Thadathagai
 emoji: 👧🔥
 summary: A king and queen pray for a child, and a wonderful little girl appears from the sacred fire. She is the goddess herself!
 moral: Prayers made with a pure heart are answered in wonderful ways.
+ask: What do you know about the day you were born?
 riddle: Meenakshi's eyes have a beautiful shape. What are they shaped like?
 hint: It swims in the river.
 answer: fish

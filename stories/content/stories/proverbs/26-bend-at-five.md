@@ -3,6 +3,7 @@ title: Bend It While It Is Young
 emoji: 🌱🌳
 summary: Ainthil valaiyaadhadhu aimbadhil valaiyumaa: what does not bend at five, will it bend at fifty? Thatha shows Arun a young plant and an old tree.
 moral: Good habits are easiest to learn when we are young.
+ask: Which habit would you like to grow, like a little plant?
 riddle: Arun pushed with all his might, but it would not bend. What was it?
 hint: It has a trunk, branches and leaves.
 answer: tree

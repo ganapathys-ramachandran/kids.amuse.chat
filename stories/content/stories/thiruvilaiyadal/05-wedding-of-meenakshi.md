@@ -3,6 +3,7 @@ title: 5. The Wedding of Meenakshi
 emoji: 💐🔱
 summary: Brave Princess Thadathagai wins every land, until she meets Lord Shiva on Mount Kailash.
 moral: True love and true strength recognise each other.
+ask: What do you remember from a wedding, or a big family party?
 riddle: On which mountain did the young queen meet Lord Shiva?
 hint: It is his snowy home.
 answer: Kailash

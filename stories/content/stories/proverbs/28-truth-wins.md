@@ -3,6 +3,7 @@ title: Truth Always Wins
 emoji: ⚖️🌟
 summary: Vaaimaiye vellum: truth alone wins. Arun breaks a window and has to choose what to say.
 moral: Telling the truth may be hard, but it always makes things right.
+ask: What makes it easier to tell the truth when something goes wrong?
 riddle: What did Arun's football break?
 hint: It is made of glass, and you look out of it.
 answer: window

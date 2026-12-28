@@ -3,6 +3,7 @@ title: 22. The Elephant Hill
 emoji: 🏹⛰️
 summary: A huge, fierce elephant made by dark magic marches on Madurai. Lord Shiva comes as a hunter to stop it.
 moral: When we pray together, help comes, and fear turns into peace.
+ask: Do you know a hill or a rock that looks like an animal?
 riddle: What did the hunter shoot, only once?
 hint: It flies from a bow.
 answer: arrow

@@ -3,6 +3,7 @@ title: A Full Pot Does Not Splash
 emoji: 🏺💧
 summary: Niraikudam thalumbaadhu: a full pot does not splash. Two new boys join the cricket team: one boasts and one practises.
 moral: People who truly know a lot are usually quiet and humble.
+ask: Who do you know who is very good at something, and never boasts?
 riddle: How many runs did quiet Kumar score?
 hint: Count to ten, five times.
 answer: fifty

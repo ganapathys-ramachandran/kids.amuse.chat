@@ -5,6 +5,7 @@ by: The Buddha, a teacher in ancient India
 credit: The saying: The Buddha, a teacher in ancient India, from the Dhammapada, verse 5. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Words of the Buddha: hatred never ends by hatred, only by love. Two neighbours stop talking over one coconut.
 moral: Somebody has to be kind first. It can be you.
+ask: After a quarrel, what is a nice way to be friends again?
 riddle: What fell from Raju Mama's tree and started the quarrel?
 hint: It is hard and brown, with sweet water inside.
 answer: coconut

@@ -3,6 +3,7 @@ title: 19. The City of Four Clouds
 emoji: ☁️🏯
 summary: Varuna is still upset, and sends nine rain clouds to soak Madurai. Lord Shiva's four clouds stand guard over the city.
 moral: When we are kind even to those who trouble us, things can be put right.
+ask: What do the clouds look like today?
 riddle: How many clouds did Lord Shiva send to guard the city?
 hint: One for each side.
 answer: four

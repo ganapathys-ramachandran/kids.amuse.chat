@@ -3,6 +3,7 @@ title: 59. Jackals Become Horses
 emoji: 🦊🐎
 summary: The horses have not arrived and the king is angry. Then Lord Shiva leads a wonderful parade of horses into Madurai.
 moral: Keep faith even when things are hard.
+ask: If you could lead a parade, who would be in it?
 riddle: What were the splendid horses before?
 hint: They look a little like dogs, and they howl at night.
 answer: jackals

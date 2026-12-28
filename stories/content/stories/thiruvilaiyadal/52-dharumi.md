@@ -3,6 +3,7 @@ title: 52. Dharumi and the Bag of Gold
 emoji: 💰📜
 summary: A poor temple priest needs a poem to win a prize. Lord Shiva writes one, and then the great poet Nakkeerar says it is wrong.
 moral: Being proud of what we know can make us forget to listen.
+ask: How do you like people to tell you about a mistake?
 riddle: What did Lord Shiva write for Dharumi on a palm leaf?
 hint: Its lines are short, and it often rhymes.
 answer: poem

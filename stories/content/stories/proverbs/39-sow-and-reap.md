@@ -3,6 +3,7 @@ title: What You Sow Is What You Reap
 emoji: 🌾🫱
 summary: Vinai vidhaiththavan vinai aruppaan, thinai vidhaiththavan thinai aruppaan: sow mischief and you reap mischief, sow millet and you reap millet. Arun plays a trick, and Meena does a small kindness.
 moral: What we give to others finds its way back to us.
+ask: What small kindness did somebody do for you today?
 riddle: What did Arun lose on Friday?
 hint: You hit the ball with it in cricket.
 answer: bat

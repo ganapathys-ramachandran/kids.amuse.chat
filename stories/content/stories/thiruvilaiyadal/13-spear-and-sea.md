@@ -3,6 +3,7 @@ title: 13. The Spear and the Sea
 emoji: 🌊🔱
 summary: Jealous Indra sends the sea to flood Madurai. Young King Ukkira must use his spear.
 moral: Stay calm, and use what you have been given when trouble comes.
+ask: When something feels too big, who do you go to?
 riddle: What came roaring towards the city in the middle of the night?
 hint: It is salty, and full of waves.
 answer: sea

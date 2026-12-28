@@ -3,6 +3,7 @@ title: 64. The Tree, the Well and the Lingam
 emoji: 🌳🪣
 summary: A young couple are married in the forest with no one to watch. Later, when no one believes them, three silent witnesses come to Madurai.
 moral: Truth may be quiet, but it always finds its voice.
+ask: Which tree do you know well? What has it seen, do you think?
 riddle: The tree was one witness, and the lingam was one. What was the other?
 hint: It is deep, and we draw water from it.
 answer: well

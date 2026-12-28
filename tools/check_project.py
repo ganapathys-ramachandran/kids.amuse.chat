@@ -10,7 +10,8 @@ a warning asks a person to look. What it checks:
   words    every table in <part>/content/data against <part>/content/rules.json: columns, lengths, a friend with
            a face, no repeats, no links or contact details, kind words, vegetarian food friends
   pieces   every part has tests, notes, a place in the published site, the sections bar and the CI; every test
-           file really runs in CI; every table is checked by something; every script is used by a page
+           file really runs in CI; every table is checked by something; every script is used by a page; a story
+           without a picture, a question or a riddle is pointed out, and still welcome
   changes  code changed without tests, tests that got shorter, safety files touched
 """
 
@@ -230,7 +231,16 @@ def check_pieces(root: Path) -> list[Problem]:
     for md in sorted((root / "stories" / "content" / "stories").glob("*/[0-9][0-9]-*.md")):
         if md.stem.count(".") == 0 and not (pictures / md.parent.name / f"{md.stem[3:]}.webp").exists():
             out.append(warning(build.rel(md), 1, "this story has no picture yet (the page shows its emoji instead)"))
+        out += [warning(build.rel(md), 1, text) for text in missing_from_story(md.read_text(encoding="utf-8"))]
     return out
+
+
+def missing_from_story(text: str) -> list[str]:
+    """What a story can do without, but is nicer with."""
+    front = text.split("---")[1] if text.startswith("---") else ""
+    return [f"this story has no {key}: line yet ({why})" for key, why in (
+        ("ask", "a question to talk about together"), ("riddle", "with hint: and answer:, for the Stories book"),
+    ) if not re.search(rf"^{key}: \S", front, re.M)]
 
 
 def check_changes(numstat: str) -> list[Problem]:

@@ -3,6 +3,7 @@ title: The Other Bank Looks Greener
 emoji: 🏞️🌿
 summary: Ikkaraikku akkarai pachai: from this bank, the other bank always looks greener. Meena wishes she lived in the big city.
 moral: Be thankful for what you have; other places have their own troubles.
+ask: What is the best thing about where we live?
 riddle: Divya counted a thousand of them in the village. What were they?
 hint: They come out at night, high up in the sky.
 answer: stars

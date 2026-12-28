@@ -156,8 +156,9 @@ class StoriesSiteTests(unittest.TestCase):
     def test_something_to_talk_about_in_every_language_of_a_story(self):
         shelf = SITE.parent / "content" / "stories"
         asks = {p: re.search(r"^ask: (.*)$", p.read_text(encoding="utf-8"), re.M) for p in shelf.glob("*/[0-9]*.md")}
-        for book in ("panchatantra", "tenali-raman", "ramayana", "mahabharata", "little-gods"):
-            self.assertTrue(all(q for p, q in asks.items() if p.parent.name == book), f"{book}: every story has a question")
+        for code in ("", ".ta"):
+            said = [q.group(1) for p, q in asks.items() if p.stem.partition(".")[1] + p.stem.partition(".")[2] == code]
+            self.assertEqual(sorted({q for q in said if said.count(q) > 1}), [], "no question twice")
         for p, q in asks.items():
             stem, _, code = p.stem.partition(".")
             rel = f"{p.parent.name}/{stem[3:]}/{code + '/' if code else ''}index.html"
@@ -175,8 +176,9 @@ class StoriesSiteTests(unittest.TestCase):
             stem, _, code = p.stem.partition(".")
             rel = f"{p.parent.name}/{stem[3:]}/{code + '/' if code else ''}index.html"
             html = html_lib.unescape(self.pages[rel].html)
-            self.assertIn("riddle", meta, rel)
-            self.assertEqual(html.count('<div class="riddle">'), 1, rel)
+            self.assertEqual(html.count('<div class="riddle">'), 1 if "riddle" in meta else 0, rel)
+            if "riddle" not in meta:
+                continue  # tools/check_project.py points it out
             block = html[html.index('<div class="riddle">'):html.index("</article>", html.index('<div class="riddle">'))]
             for key in ("riddle", "hint", "answer"):
                 self.assertIn(meta[key], block, rel)

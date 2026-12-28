@@ -3,6 +3,7 @@ title: A Barking Dog Does Not Bite
 emoji: 🐕👴
 summary: Kuraikkira naai kadikkaadhu: a dog that barks does not bite. The children are scared of grumpy old Ponnusamy.
 moral: Loud and gruff does not always mean unkind; get to know people before you judge.
+ask: Did somebody ever turn out to be nicer than you first thought?
 riddle: Ponnusamy shouted because the ball broke something. What?
 hint: They grow in the garden, and bees visit them.
 answer: flowers

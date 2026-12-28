@@ -3,6 +3,7 @@ title: 3. The Founding of Madurai
 emoji: 🏙️🌙
 summary: A merchant sees the gods worshipping in a Kadamba forest. Soon a great city rises around the shrine: Madurai.
 moral: A city built around goodness becomes a blessing for everyone.
+ask: If you could build a city, what would you put in the middle?
 riddle: What shines on Lord Shiva's head, and blessed the new city?
 hint: Look up at the night sky.
 answer: moon

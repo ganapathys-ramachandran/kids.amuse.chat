@@ -3,6 +3,7 @@ title: 39. Shiva Comes as the Uncle
 emoji: ⚖️🧔
 summary: A widow and her son have everything taken from them by greedy relatives. In court, a surprise witness arrives: the boy's uncle.
 moral: Truth and kindness always find a way to help those who are wronged.
+ask: Which uncle, aunt or grown-up friend can you always count on?
 riddle: Who did the man in court say he was?
 hint: He is your mother's brother.
 answer: uncle

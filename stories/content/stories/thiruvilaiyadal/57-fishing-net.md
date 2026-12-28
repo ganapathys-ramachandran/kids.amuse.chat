@@ -3,6 +3,7 @@ title: 57. The Fisherman and the Great Shark
 emoji: 🎣🦈
 summary: The Goddess is born as a fisherman's daughter, and a giant shark troubles the sea. A fisherman with a net comes to the shore.
 moral: Paying attention is a way of showing love and respect.
+ask: How do you show somebody that you are really listening?
 riddle: What did the handsome fisherman throw into the sea?
 hint: It is made of string, and it is full of holes.
 answer: net

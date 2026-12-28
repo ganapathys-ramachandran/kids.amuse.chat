@@ -3,6 +3,7 @@ title: 2. The White Elephant's Curse
 emoji: 🐘🪷
 summary: Indra's white elephant, Airavatam, carelessly tramples a sacred flower, and is sent down to the earth, where it finds Lord Shiva.
 moral: Treat precious gifts with care and respect.
+ask: Which present do you take the most care of?
 riddle: What gift did the sage give Indra?
 hint: It has petals, and it smells sweet.
 answer: flower

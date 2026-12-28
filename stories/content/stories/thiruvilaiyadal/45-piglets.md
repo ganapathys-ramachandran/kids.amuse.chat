@@ -3,6 +3,7 @@ title: 45. Shiva Feeds the Little Piglets
 emoji: 🐗🍼
 summary: Twelve rude brothers are turned into piglets. When the piglets are left alone and crying, Meenakshi hears them.
 moral: Be respectful to everyone, and kindness will find you even in hard times.
+ask: Have you ever looked after a little animal, or would you like to?
 riddle: What did the kind mother boar give the hungry piglets?
 hint: It is white, and babies drink it.
 answer: milk

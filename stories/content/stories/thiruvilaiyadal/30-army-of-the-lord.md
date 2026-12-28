@@ -3,6 +3,7 @@ title: 30. The Lord's Own Army
 emoji: 🐎✨
 summary: A general spends the army's money on temples and devotees. Now an enemy is coming. What will he do?
 moral: Good deeds done with love are never wasted.
+ask: What good thing did you do that made you happy inside?
 riddle: What did Lord Shiva ride at the centre of the army?
 hint: It gallops, and it says neigh.
 answer: horse

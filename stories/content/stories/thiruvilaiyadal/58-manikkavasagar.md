@@ -3,6 +3,7 @@ title: 58. Manikkavasagar Meets His Guru
 emoji: 🐎🌳
 summary: The king's minister sets out with gold to buy horses. On the way he meets a teacher under a tree, and his life changes.
 moral: What we give with a loving heart is never wasted.
+ask: Who taught you something you will never forget?
 riddle: What did the king ask his minister to buy?
 hint: They gallop, and they love carrots.
 answer: horses

@@ -3,6 +3,7 @@ title: 7. Kundodharan's Big Hunger
 emoji: 🍛😋
 summary: After the wedding, there is so much food left over. Then a little helper with a giant appetite comes to eat!
 moral: Do not be proud. There is always something greater than us.
+ask: What could you eat and eat, and still want more?
 riddle: Kundodharan finished mountains of something. What was it?
 hint: You have it at breakfast, lunch and dinner.
 answer: food

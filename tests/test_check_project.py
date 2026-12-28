@@ -75,6 +75,12 @@ class ProjectTests(unittest.TestCase):
             (data / "movies.md").write_text(table(*GOOD), encoding="utf-8")
             self.assertIn("no rules yet", texts(c.check_content(part)))
 
+    def test_a_story_without_a_question_or_a_riddle_is_welcome_but_pointed_out(self):
+        story = "---\ntitle: T\nmoral: M\n{}---\n\n## 🌳\nask: this is not the front matter\n"
+        self.assertEqual(c.missing_from_story(story.format("ask: Why?\nriddle: Who?\n")), [])
+        self.assertIn("no ask:", " ".join(c.missing_from_story(story.format("riddle: Who?\n"))))
+        self.assertIn("no riddle:", " ".join(c.missing_from_story(story.format("ask: Why?\nriddle:\n"))))
+
     def test_a_part_with_missing_pieces_is_flagged(self):
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".check-") as tmp:
             root = Path(tmp)

@@ -3,6 +3,7 @@ title: 23. Old Man, Young Man, Little Child
 emoji: 👴👦👶
 summary: Gauri loves Lord Shiva with all her heart. One day a hungry old devotee comes to her door.
 moral: Kindness to a hungry guest is kindness to God.
+ask: When friends or family visit us, what do you like to give them?
 riddle: The old man became a young man. What did he become next?
 hint: It is tiny, and it loves to be held.
 answer: baby

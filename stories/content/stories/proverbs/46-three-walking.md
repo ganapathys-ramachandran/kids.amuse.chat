@@ -5,6 +5,7 @@ by: Confucius, a teacher in China
 credit: The saying: Confucius, a teacher in China, from the Analects, book 7. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Words of Confucius: when three people walk together, one of them can always be your teacher. Meena is sure she knows it all.
 moral: Everybody knows something you don't. Ask them!
+ask: What did you learn from somebody younger than you, or from a friend?
 riddle: Old Mani watched the ants. What did he know was coming?
 hint: Take an umbrella!
 answer: rain

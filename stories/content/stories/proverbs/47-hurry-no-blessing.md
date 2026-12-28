@@ -5,6 +5,7 @@ by: A Swahili proverb from East Africa
 credit: The saying: A Swahili proverb from East Africa, from an old saying, haraka haraka haina baraka. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Haraka haraka haina baraka, they say in East Africa: hurry, hurry has no blessing. Arun wants to get to the river fast.
 moral: Going slowly and carefully is often the quickest way.
+ask: What gets spilled or forgotten when we hurry?
 riddle: Arun opened the box at the river. What was inside?
 hint: They keep your shirt closed.
 answer: buttons

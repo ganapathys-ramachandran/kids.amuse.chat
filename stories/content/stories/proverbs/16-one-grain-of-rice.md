@@ -3,6 +3,7 @@ title: One Grain Tells About the Whole Pot
 emoji: 🍚🍲
 summary: Oru paanai sotrukku oru sooru padham: to know if a whole pot of rice is cooked, test one grain. Meena learns that small things show the big picture.
 moral: Small things show a lot about us, so do even the small things well.
+ask: What small thing do you like to do really well?
 riddle: What was Paati cooking in the big pot?
 hint: It is white and soft, and goes well with sambar.
 answer: rice
