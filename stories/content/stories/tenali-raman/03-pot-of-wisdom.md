@@ -7,6 +7,7 @@ ask: What took you a long time to learn? Who was patient with you?
 riddle: What grew inside the pot of wisdom?
 hint: It is big, round and orange.
 answer: pumpkin
+colour: pumpkinpot
 ---
 
 ## 👑😏

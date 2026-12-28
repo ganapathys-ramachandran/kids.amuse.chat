@@ -7,6 +7,7 @@ ask: When did you find an answer that was right in front of you all the time?
 riddle: The king's face was at the market all day. What was it on?
 hint: It is small, round and shiny, and it jingles in a bag.
 answer: coin
+colour: kingscoin
 ---
 
 ## 👑💰

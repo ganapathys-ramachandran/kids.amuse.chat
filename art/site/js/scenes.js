@@ -657,6 +657,41 @@
       ...t.move("twinkle", null, t.star(128, 108, 14), t.star(146, 44, 11), t.star(94, 44, 10), t.star(274, 38, 12)),
       ...[[34, 256], [272, 268], [138, 262]].flatMap(([x, y]) => t.move("sway", [x, y], ...[0, 1, 2, 3, 4].map((k) => t.circle(+(x + 11 * Math.cos(k * 1.257)).toFixed(1), +(y + 11 * Math.sin(k * 1.257)).toFixed(1), 7)), t.circle(x, y, 6))),
     ] },
+    pumpkinpot: { label: "🏺 Pot of wisdom", group: "stories", story: "tenali-raman/pot-of-wisdom", draw: (t) => [
+      t.sky(), ...t.move("twinkle", null, t.circle(46, 44, 22)), t.ground(236),
+      t.path("M 118 72 L 182 72 L 178 108 Q 262 128 262 198 Q 260 258 206 282 L 94 282 Q 40 258 38 198 Q 38 128 122 108 Z"), t.ellipse(150, 70, 40, 13), // the pot
+      t.path("M 144 70 Q 142 40 168 34 Q 212 30 222 52 L 212 56 Q 202 42 170 46 Q 156 50 156 70 Z"), // the vine that grew out
+      ...t.move("sway", [222, 54], t.path("M 214 52 Q 212 26 236 22 Q 246 30 262 26 Q 262 44 274 52 Q 262 62 260 78 Q 244 72 232 80 Q 228 64 214 52 Z")),
+      ...t.move("sway", [146, 50], t.path("M 146 52 Q 128 58 118 46 Q 108 44 98 34 Q 110 26 110 14 Q 122 20 134 12 Q 138 26 148 32 Z")),
+      t.ellipse(150, 200, 86, 62), // a peep inside
+      t.ellipse(98, 204, 26, 42), t.ellipse(202, 204, 26, 42), t.ellipse(122, 203, 27, 48), t.ellipse(178, 203, 27, 48), t.ellipse(150, 203, 26, 51), // the pumpkin
+      t.path("M 142 158 Q 144 144 138 138 L 158 138 Q 156 146 160 158 Z"),
+      ...t.move("bob", null, t.circle(136, 194, 10), t.circle(164, 194, 10), t.circle(137, 196, 4.5), t.circle(163, 196, 4.5)), t.path("M 126 216 Q 150 226 174 216 Q 168 238 150 238 Q 132 238 126 216 Z"),
+    ] },
+    citycrows: { label: "🐦 City crows", group: "stories", story: "tenali-raman/counting-crows", draw: (t) => {
+      const crow = (x, y, d) => t.move("bob", null, // d is 1 when it looks right, -1 when it looks left
+        t.path(`M ${x - d * 18} ${y - 4} L ${x - d * 42} ${y + 8} L ${x - d * 36} ${y + 18} L ${x - d * 12} ${y + 10} Z`), t.ellipse(x, y, 25, 18),
+        t.path(`M ${x + d * 30} ${y - 26} L ${x + d * 48} ${y - 17} L ${x + d * 29} ${y - 12} Z`), t.circle(x + d * 19, y - 19, 15),
+        t.path(`M ${x + d * 10} ${y - 4} Q ${x - d * 6} ${y + 20} ${x - d * 30} ${y + 8} Q ${x - d * 18} ${y - 12} ${x + d * 10} ${y - 4} Z`), t.circle(x + d * 22, y - 22, 6));
+      return [
+        t.sky(), ...t.move("twinkle", null, t.circle(262, 36, 20)), t.ground(270),
+        t.path("M 112 152 Q 96 96 150 66 Q 204 96 188 152 Z"), t.path("M 144 68 L 144 44 L 156 44 L 156 68 Z"), ...t.move("wag", [156, 40], t.path("M 156 26 L 192 36 L 156 48 Z")), // dome and flag
+        t.rect(20, 164, 260, 108), t.rect(10, 148, 280, 18), // the palace and its roof
+        ...[52, 248].map((x) => t.path(`M ${x - 24} 272 L ${x - 24} 218 Q ${x - 24} 190 ${x} 182 Q ${x + 24} 190 ${x + 24} 218 L ${x + 24} 272 Z`)),
+        t.path("M 92 272 L 92 214 Q 94 184 150 172 Q 206 184 208 214 L 208 272 Z"), t.rect(86, 248, 128, 24), // the wide window, its sill
+        ...crow(56, 130, 1), ...crow(244, 130, -1), ...crow(146, 230, 1), ...crow(76, 52, 1),
+      ];
+    } },
+    kingscoin: { label: "👑 King's coin", group: "stories", story: "tenali-raman/kings-face", draw: (t) => [
+      t.sky(), ...[[34, 34], [266, 34], [34, 266], [266, 266]].flatMap(([x, y]) => [t.circle(x, y, 27), ...t.move("twinkle", null, t.star(x, y, 15))]), // little coins
+      t.circle(150, 150, 122), t.circle(150, 150, 104),
+      t.path("M 104 118 Q 78 170 92 214 Q 104 226 120 216 L 180 216 Q 196 226 208 214 Q 222 170 196 118 Z"), t.circle(98, 160, 11), t.circle(202, 160, 11), // hair, ears
+      t.ellipse(150, 152, 46, 48), t.path("M 105 164 Q 108 222 150 232 Q 192 222 195 164 Q 184 182 150 180 Q 116 182 105 164 Z"), // face, beard
+      ...t.move("bob", null, t.path("M 98 118 L 90 68 L 118 90 L 150 54 L 182 90 L 210 68 L 202 118 Q 150 102 98 118 Z"), t.circle(90, 66, 8), t.circle(150, 53, 8), t.circle(210, 66, 8), t.circle(150, 92, 10)), // crown
+      t.path("M 112 130 Q 126 116 140 128 L 138 135 Q 126 126 115 137 Z"), t.path("M 188 130 Q 174 116 160 128 L 162 135 Q 174 126 185 137 Z"),
+      t.circle(130, 148, 12), t.circle(132, 149, 5), t.path("M 158 150 Q 171 136 185 150 L 183 159 Q 171 148 160 159 Z"), // he winks
+      t.ellipse(150, 162, 7, 9), t.path("M 150 174 Q 126 162 104 178 Q 126 192 150 183 Q 174 192 196 178 Q 174 162 150 174 Z"), t.path("M 134 192 Q 150 196 166 192 Q 164 208 150 208 Q 136 208 134 192 Z"),
+    ] },
 
     veena: { label: "🪕 Veena", group: "music", draw: (t) => [
       t.sky(), t.ellipse(150, 268, 142, 26), t.ellipse(150, 266, 112, 16), // a mat

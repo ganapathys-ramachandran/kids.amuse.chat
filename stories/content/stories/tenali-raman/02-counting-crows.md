@@ -7,6 +7,7 @@ ask: Was Raman's answer true, or only funny? What would you have said to the kin
 riddle: The king asked Raman to count something. What was it?
 hint: They are black, and they shout caw, caw!
 answer: crows
+colour: citycrows
 bedtime: yes
 ---
 
