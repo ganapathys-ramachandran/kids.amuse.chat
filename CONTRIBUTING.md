@@ -61,6 +61,7 @@ Every story is one Markdown file in `stories/content/stories/<book>/`. Drop a fi
 - A story can be in any mix of languages: Tamil only is fine, and translations don't need the same pages.
 - Inside: front matter (`title`, `emoji`, `summary`, `moral`), then one `## 🌳🐒` line per page (the page's
   picture, emoji only) with a few short sentences under it. Retell old stories in your own words.
+- Optional `ask:` in the front matter is one question for the child and the grown-up to talk about, with no right answer.
 - A **new language** works straight away: it gets its own bookshelf and a place in the 🌐 menu. Until someone
   adds a column for it to `stories/content/stories/languages.md`, its buttons use English words; add
   `language: हिन्दी` to the front matter so the menu shows its name. Optional `book.<code>.md` gives the

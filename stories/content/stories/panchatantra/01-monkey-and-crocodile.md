@@ -3,6 +3,7 @@ title: The Monkey and the Crocodile
 emoji: 🐒🐊
 summary: A crocodile carries his friend across the river, but halfway he has a sneaky plan. Can quick thinking save the monkey?
 moral: Stay calm and think fast in trouble. And a true friend never tricks you.
+ask: When did you last stay calm, even though something was scary?
 ---
 
 ## 🌳🐒🌊

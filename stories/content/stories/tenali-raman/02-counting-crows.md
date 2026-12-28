@@ -3,6 +3,7 @@ title: How Many Crows in the City?
 emoji: 🐦‍⬛🔢
 summary: The king asks a question nobody can answer: how many crows live in Vijayanagara? Raman has an answer, and an answer for every doubt.
 moral: A quick, cheerful mind can solve even silly problems.
+ask: Was Raman's answer true, or only funny? What would you have said to the king?
 ---
 
 ## 👑❓

@@ -17,6 +17,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   (with the source text). Only sayings with a real source: name the book and verse, never an internet quote. The builder spreads them
   among the Tamil ones. 42-51 are the first ten, in English and Tamil; pictures drawn on the Mac the same day.
 
+- **💬 Talk about it** (loop round 12, 2026-12-28): optional `ask:` in a story's front matter, shown under the lesson: one open question with no right
+  answer, never a quiz. Panchatantra and Tenali Raman have one, in both languages; the other books don't yet.
+
 ## No reading aloud (user, 2026-12-07: "Voice is not right. Remove voice option for stories")
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the
   speech engine and show no listen buttons. If narration comes back, it should be recorded human audio.

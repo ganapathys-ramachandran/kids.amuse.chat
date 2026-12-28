@@ -3,6 +3,7 @@ title: The Brahmin and the Three Tricksters
 emoji: 🐐🧔
 summary: A man carries a goat home from the market. Three tricksters try to fool him into thinking it's a dog.
 moral: Trust your own eyes, and don't believe something just because many people say it.
+ask: If everybody says something, does that make it true? How could you find out?
 ---
 
 ## 🐐🚶

@@ -3,6 +3,7 @@ title: The Pot of Wisdom
 emoji: 🏺🎃
 summary: The king asks Raman to send him a pot full of wisdom. Raman thinks for a while and then sends a very strange pot.
 moral: Wisdom grows slowly, with patience, and cannot be taken out in a hurry.
+ask: What took you a long time to learn? Who was patient with you?
 ---
 
 ## 👑😏

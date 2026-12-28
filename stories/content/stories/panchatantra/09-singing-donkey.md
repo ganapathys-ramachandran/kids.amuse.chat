@@ -3,6 +3,7 @@ title: The Donkey Who Wanted to Sing
 emoji: 🫏🎵
 summary: A donkey and a jackal sneak into a cucumber field at night. The full moon is shining, and the donkey feels like singing.
 moral: There is a right time and place for everything.
+ask: Where can you be as loud as you like? Where is it better to whisper?
 ---
 
 ## 🫏🦊

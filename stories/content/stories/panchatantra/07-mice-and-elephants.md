@@ -3,6 +3,7 @@ title: The Mice Who Freed the Elephants
 emoji: 🐭🐘
 summary: Elephants walk through a town of mice and squash their homes. The mice ask the elephants kindly, and one day the tiny mice repay the favour.
 moral: No one is too small to help. Kindness comes back to you.
+ask: Who did you help this week? Who helped you?
 ---
 
 ## 🏚️🐭

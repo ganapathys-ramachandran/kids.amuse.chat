@@ -3,6 +3,7 @@ title: The Proud Scholar and the Very Long Word
 emoji: 📜🐃
 summary: A proud scholar challenges everyone at court. Raman arrives with a bundle and a word so long that the scholar has never heard of it.
 moral: Being proud of what you know can make you look silly; stay humble.
+ask: What don't you know yet, but would love to find out?
 ---
 
 ## 👳📚

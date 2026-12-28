@@ -180,6 +180,8 @@ a.potd-card:hover { border-color: var(--accent); }
 .page p { font-size: 1.22rem; line-height: 1.65; margin: 0 0 0.7rem; }
 .page.moral { background: var(--moral-bg); border-color: var(--moral-edge); text-align: center; }
 .page.moral h2 { margin: 0 0 0.4rem; }
+.page .ask { margin: 1rem 0 0; padding-top: 0.8rem; border-top: 2px dashed var(--moral-edge); font-size: 1.1rem; }
+.ask strong { display: block; }
 .reading .book { display: block; }
 .reading .page { min-height: 20rem; }
 .reader-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: center; margin: 0.4rem 0 0.8rem; }

@@ -43,7 +43,7 @@ TEMPLATE = ROOT / "engine" / "templates" / "lesson.html"
 STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
-UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "retold", "pages", "stories", "readStory", "aiPicture",
+UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "retold", "pages", "stories", "readStory", "aiPicture",
            "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
@@ -632,6 +632,9 @@ def stories_for(part: Path) -> dict[Path, str]:
         for key in ("title", "emoji", "summary", "moral"):
             if not meta.get(key):
                 fail(rel(md), f"missing {key}")
+        ask = meta.get("ask", "")  # optional: something to talk about afterwards
+        if ask and (not ask.endswith("?") or len(ask) > 160 or re.search(r"[<>`*_]|https?:", ask)):
+            fail(rel(md), "ask is one plain question, up to 160 characters, ending with ?")
         pages = []
         for art, text in sections(body, "## "):
             paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
@@ -736,6 +739,8 @@ def stories_for(part: Path) -> dict[Path, str]:
                 values = {**site, "credit": esc(credit), "cover": cover, "aiNote": (" " + esc(word("aiPicture", code))) if pic.exists() else "", "lang": code, "root": root, "shelf": shelf, "title": esc(v["meta"]["title"]),
                           "by": f'    <p class="said-by">{esc(by)}</p>\n' if by else "", "emoji": esc(v["meta"]["emoji"]), "description": esc(v["meta"]["summary"]),
                           "bookTitle": esc(book_meta["title"]), "moral": esc(v["meta"]["moral"]), "pages": pages,
+                          "ask": (f'        <p class="ask"><strong>{esc(word("talk", code))}</strong> {esc(v["meta"]["ask"])}</p>\n'
+                                  if v["meta"].get("ask") else ""),
                           "next": next_html, "count": count, "langs": lang_menu,
                           "ui": esc(json.dumps({key: word(key, code) for key in ("back", "next")}, ensure_ascii=False)),
                           "lessonWord": esc(word("lesson", code)), "allStories": esc(word("allStories", code)),

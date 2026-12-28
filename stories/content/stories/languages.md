@@ -12,6 +12,7 @@ for it is added here, its pages use the English words. {n} is a number.
 | back | ◀ Back | ◀ பின் |
 | next | Next ▶ | அடுத்து ▶ |
 | lesson | The lesson | கதை சொல்லும் பாடம் |
+| talk | 💬 Talk about it: | 💬 பேசுவோம்: |
 | allStories | ← All stories | ← எல்லாக் கதைகளும் |
 | nextStory | Next story | அடுத்த கதை |
 | lastOne | That was the last one in this book. Pick another story → | இந்தப் புத்தகத்தின் கடைசிக் கதை இது. வேறு கதையைத் தேர்ந்தெடுங்கள் → |

@@ -153,6 +153,20 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertIn(f'<p class="said-by">{by}</p>', page)
             self.assertIn(f"The saying: {by}, from ", page, "the source is named")
 
+    def test_something_to_talk_about_in_every_language_of_a_story(self):
+        shelf = SITE.parent / "content" / "stories"
+        asks = {p: re.search(r"^ask: (.*)$", p.read_text(encoding="utf-8"), re.M) for p in shelf.glob("*/[0-9]*.md")}
+        for book in ("panchatantra", "tenali-raman"):
+            self.assertTrue(all(q for p, q in asks.items() if p.parent.name == book), f"{book}: every story has a question")
+        for p, q in asks.items():
+            stem, _, code = p.stem.partition(".")
+            rel = f"{p.parent.name}/{stem[3:]}/{code + '/' if code else ''}index.html"
+            html = self.pages[rel].html
+            self.assertEqual(html.count('<p class="ask">'), 1 if q else 0, rel)
+            if q:
+                self.assertIn(q.group(1), html_lib.unescape(html), rel)
+                self.assertLess(html.index('<article class="page moral">'), html.index('<p class="ask">'), rel)
+
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
         for rel, page in self.pages.items():
             if rel in SHELVES:
@@ -363,6 +377,7 @@ class StoryContentTests(unittest.TestCase):
             "06-no-moral.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\n---\n\n" + good_pages,
             "06-too-short.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nOnly one page.\n",
             "06-words-as-art.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## A tree\nText.\n\n" + good_pages,
+            "06-ask-tells.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nask: Tell me.\n---\n\n" + good_pages,
             "06-html.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n<b>Bold</b> text.\n\n" + good_pages,
             "06-link.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nSee https://example.com now.\n\n" + good_pages,
             "06-empty-page.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\n\n" + good_pages,

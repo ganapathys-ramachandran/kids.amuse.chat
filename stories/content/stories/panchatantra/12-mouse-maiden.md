@@ -3,6 +3,7 @@ title: The Mouse Maiden
 emoji: 🐭👰
 summary: A sage turns a little mouse into a girl and raises her as his daughter. When she grows up, who will she choose to marry?
 moral: Be proud of who you are; we are happiest being ourselves.
+ask: Sun, cloud, wind, mountain or mouse: which would you like to be, and why?
 ---
 
 ## 🦅🐭
