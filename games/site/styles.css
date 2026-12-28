@@ -469,7 +469,7 @@ a.corner:hover { border-color: var(--accent); }
   .chess-options > :nth-last-child(n + 6), .chess-options > :nth-last-child(n + 6) ~ * { padding: 0.3rem 0; font-size: 0.74rem; line-height: 1.3; border-radius: 12px; word-spacing: 100vw; }
 }
 .chess { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; max-width: 26rem; margin: 0.5rem auto; border: 4px solid #5c3d2e; border-radius: 8px; overflow: hidden; }
-.cb { aspect-ratio: 1; border: 0; padding: 0; font: inherit; font-size: clamp(1.5rem, 8.5vw, 2.4rem); line-height: 1; cursor: pointer; position: relative; display: grid; place-items: center; }
+.cb { aspect-ratio: 1; min-width: 0; min-height: 0; /* a big piece never stretches its row */ border: 0; padding: 0; font: inherit; font-size: clamp(1.5rem, 8.5vw, 2.4rem); line-height: 1; cursor: pointer; position: relative; display: grid; place-items: center; }
 .cb.light { background: #f3e2c7; }
 .cb.dark { background: #b58863; }
 .cb.pw { color: #fff; text-shadow: 0 0 2px #222, 0 0 2px #222, 0 1px 2px #222; }
@@ -482,8 +482,8 @@ a.corner:hover { border-color: var(--accent); }
 .chess > .cb.hit:focus-visible { box-shadow: inset 0 0 0 3px #1c1917, inset 0 0 0 9px rgb(224, 49, 49); }
 .cb.check { background: radial-gradient(circle, #ff6b6b 0 45%, transparent 70%), #b58863; }
 .cb.star { font-size: clamp(1.1rem, 6vw, 1.7rem); }
-.cb.hint { animation: glow 0.8s ease-in-out infinite alternate; }
-@keyframes glow { to { box-shadow: inset 0 0 0 5px #fab005; } }
+.cb.look { box-shadow: inset 0 0 0 5px #fab005, inset 0 0 14px 6px #fab005; animation: glow 0.8s ease-in-out infinite alternate; }
+@keyframes glow { from { box-shadow: inset 0 0 0 5px #fab00500, inset 0 0 14px 6px #fab00500; } }
 .puzzle-count { font-weight: 800; }
 
 /* A little party when a game is won (games-ui.js celebrate) */
@@ -565,6 +565,8 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 @media (min-width: 34.01rem) and (max-height: 56rem) {
   .ladders { max-width: clamp(15rem, 100vh - 20rem, 26rem); }
   .chess { max-width: clamp(16rem, 100vh - 23.5rem, 26rem); }
+  .cb { font-size: clamp(1.6rem, (100vh - 23.5rem) / 10, 2.4rem); }
+  .cb.star { font-size: clamp(1.1rem, (100vh - 23.5rem) / 14, 1.7rem); }
 }
 
 /* Magic pencil on a wide screen: the letter on the left, buttons and the alphabet beside it */

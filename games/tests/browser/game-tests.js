@@ -1252,7 +1252,10 @@
       await waitFor(() => !CG.busy(), "the board to reset");
       eq(CG.state().board, s.board, "back to the puzzle");
       button("💡 Hint").click();
-      eq($$(".cb.hint", stage).length, 1);
+      eq($$(".cb.look", stage).length, 1);
+      const [high, wide] = [$$(".cb", stage).reduce((sum, b, i) => sum + (i % 8 ? 0 : b.offsetHeight), 0), $(".chess", stage)];
+      assert(Math.abs(high - wide.clientHeight) <= 8, `no gap in the board: the squares are ${high} high, the board ${wide.clientHeight}`);
+      assert(getComputedStyle($(".cb.look", stage)).margin === "0px" && getComputedStyle($(".cb.look", stage)).boxShadow !== "none", "it glows in its place");
       const m = CL.matingMoves(CG.state())[0];
       sq(m.from).click();
       sq(m.to).click();

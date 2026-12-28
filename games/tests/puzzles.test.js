@@ -636,12 +636,30 @@ test("chess: castling, en passant and promotion move the right pieces", () => {
 });
 
 test("chess: every puzzle is a real mate in one, from a legal position", () => {
-  assert.equal(CH.PUZZLES.length, 10);
+  assert.equal(CH.PUZZLES.length, 30);
+  // The same position turned round or in a mirror is not a new puzzle (pawns only go up, so theirs are only mirrored).
+  const rows = (b) => Array.from({ length: 8 }, (_, r) => Array.from({ length: 8 }, (_, c) => b[r * 8 + c] || "."));
+  const mirror = (g) => g.map((r) => r.slice().reverse());
+  const turn = (g) => g[0].map((_, c) => g.map((r) => r[c]).reverse());
+  const views = (b) => {
+    let g = rows(b);
+    if (b.some((p) => p === "P" || p === "p")) return [g, mirror(g)];
+    const all = [];
+    for (let i = 0; i < 4; i++, g = turn(g)) all.push(g, mirror(g));
+    return all;
+  };
+  const seen = new Set(CH.PUZZLES.map((p) => views(CH.fromFEN(p.fen).board).map((g) => g.join()).sort()[0]));
+  assert.equal(seen.size, 30, "no two are the same, turned or mirrored");
+  assert.equal(new Set(CH.PUZZLES.map((p) => p.tip)).size, 30);
+  assert.deepEqual([..."RQBNP"].filter((k) => !CH.PUZZLES.some((p) => CH.matingMoves(CH.fromFEN(p.fen))[0].piece === k)), [], "every piece gets to win");
   for (const p of CH.PUZZLES) {
     const s = CH.fromFEN(p.fen);
     assert.equal(s.turn, "w");
     assert.ok(!CH.inCheck(s, "b"), `${p.fen}: Black isn't already in check`);
-    assert.ok(CH.matingMoves(s).length >= 1, p.fen);
+    assert.ok(!CH.inCheck(s, "w"), p.fen);
+    assert.equal([...s.board].sort().join("").replace(/[^kK]/g, ""), "Kk", "one king each");
+    assert.equal(CH.matingMoves(s).length, 1, `${p.fen}: one answer, so the hint always fits`);
+    assert.ok(p.tip.length <= 78, `${p.tip}: with "Look at the glowing piece." it must fit its box`);
     assert.ok(CH.legalMoves(s).some((m) => CH.status(CH.makeMove(s, m)) !== "checkmate"), "there are wrong answers too");
     assert.ok(p.tip.length > 10);
   }

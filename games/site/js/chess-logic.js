@@ -232,17 +232,38 @@
 
   /* ---------- Mate in one ---------- */
 
+  // Ours, easiest first. Each has exactly one answer, so the hint always fits (tested).
   const PUZZLES = Object.freeze([
     { fen: "4k3/8/4K3/8/8/8/8/7R w - - 0 1", tip: "The kings face each other. Can your rook reach the back row?" },
+    { fen: "8/8/8/5K1k/8/8/8/R7 w - - 0 1", tip: "The same trick, turned on its side. Slide to the edge!" },
+    { fen: "4k3/8/4K3/8/2Q5/8/8/8 w - - 0 1", tip: "Your king guards the squares in front of Black's king." },
+    { fen: "7k/8/5K2/8/8/8/6Q1/8 w - - 0 1", tip: "Put the queen right next to Black's king, where your king guards her." },
+    { fen: "7Q/8/8/8/8/2K5/8/2k5 w - - 0 1", tip: "The queen can slide a long way. Which row is the king stuck on?" },
+    { fen: "8/8/8/8/8/2K5/4Q3/k7 w - - 0 1", tip: "Very close, but safe: your king must be able to guard her." },
+    { fen: "k7/8/K7/8/8/8/8/2Q5 w - - 0 1", tip: "Use the back row. A quiet move could leave Black stuck, and that's a draw!" },
     { fen: "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", tip: "Black's own pawns are in the way of the king. A back-row trick!" },
     { fen: "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1", tip: "Same trick, now with the queen." },
-    { fen: "4k3/Q7/4K3/8/8/8/8/8 w - - 0 1", tip: "Your king guards the squares in front of Black's king." },
-    { fen: "8/8/8/8/8/1Q6/2K5/k7 w - - 0 1", tip: "Put the queen right next to Black's king, where your king can guard her." },
-    { fen: "k7/1R6/2K5/8/8/8/8/7R w - - 0 1", tip: "One rook already guards a row. Bring the other one in!" },
+    { fen: "3r2k1/5ppp/8/8/8/8/8/3R2K1 w - - 0 1", tip: "A rook is guarding the back row. Can you take it?" },
+    { fen: "6k1/6p1/6P1/8/8/8/8/1R4K1 w - - 0 1", tip: "Your little pawn guards two squares. Now the back row!" },
     { fen: "7k/8/8/8/8/2K5/6R1/R7 w - - 0 1", tip: "Two rooks side by side make a ladder." },
-    { fen: "6rk/6pp/8/6N1/8/8/8/K7 w - - 0 1", tip: "Black's king is boxed in by its own pieces. Which piece can jump?" },
+    { fen: "k7/7R/8/8/8/2K5/8/6R1 w - - 0 1", tip: "One rook already guards a row. Bring the other one in!" },
+    { fen: "8/8/8/8/k7/8/1R6/2R4K w - - 0 1", tip: "The ladder again, but this time it goes up and down." },
+    { fen: "6k1/Q7/5P2/8/8/8/8/2K5 w - - 0 1", tip: "The queen needs a friend to guard her. Is a pawn enough? Yes!" },
+    { fen: "5rk1/5p1p/5P1Q/8/8/8/8/6K1 w - - 0 1", tip: "Queen and pawn are a good team. Look right next to the king." },
     { fen: "5rk1/5pp1/8/7Q/8/3B4/8/6K1 w - - 0 1", tip: "The bishop can guard a square right next to Black's king." },
+    { fen: "5rk1/5p1p/8/6N1/8/3Q4/8/6K1 w - - 0 1", tip: "The knight guards a square near the king. Who goes there?" },
+    { fen: "3rkr2/8/1Q6/8/8/8/8/6K1 w - - 0 1", tip: "Black's rooks stand in their own king's way. Come from the front!" },
+    { fen: "6k1/5p1p/8/8/8/8/1B6/3R2K1 w - - 0 1", tip: "The bishop far away guards the king's only way out." },
+    { fen: "7k/1R6/5N2/8/8/8/8/6K1 w - - 0 1", tip: "The knight guards two squares by the king. The rook does the rest." },
+    { fen: "8/4N1pk/8/8/8/3R4/8/6K1 w - - 0 1", tip: "The knight has shut two doors. Which way can the rook come in?" },
+    { fen: "6rk/6pp/8/6N1/8/8/8/K7 w - - 0 1", tip: "Black's king is boxed in by its own pieces. Which piece can jump?" },
+    { fen: "k1K5/p7/8/3N4/8/8/8/8 w - - 0 1", tip: "The king is in the corner, with its own pawn in the way. Jump!" },
+    { fen: "6bk/7p/8/8/8/8/3B4/6K1 w - - 0 1", tip: "Black's king has no room at all. Any check will do!" },
+    { fen: "7k/8/6K1/8/2B5/8/3B4/8 w - - 0 1", tip: "One bishop shuts the door. The other one says check." },
     { fen: "k7/2P5/1K6/8/8/8/8/8 w - - 0 1", tip: "A pawn that reaches the end becomes a queen…" },
+    { fen: "3r2k1/2P2ppp/8/8/8/8/8/6K1 w - - 0 1", tip: "A pawn takes sideways. Look who is standing on the last row!" },
+    { fen: "6bk/8/6PK/8/8/8/8/8 w - - 0 1", tip: "Even the smallest piece can win the game." },
+    { fen: "8/3N4/p7/k7/8/K7/1P6/5B2 w - - 0 1", tip: "A pawn's very first move can be a big one." },
   ]);
   const matingMoves = (s) => legalMoves(s).filter((m) => status(makeMove(s, m)) === "checkmate");
 

@@ -71,7 +71,7 @@
       if (last && (i === last.from || i === last.to)) cls.push("last");
       if (inCheck && i === check) cls.push("check");
       if (stars.includes(i)) cls.push("star");
-      if (i === hintAt) cls.push("hint");
+      if (i === hintAt) cls.push("look");
       b.className = cls.join(" ");
       b.textContent = p ? GLYPH[p.toUpperCase()] + "︎" : stars.includes(i) ? "⭐" : "";
       const name = p ? `${C.colourOf(p) === "w" ? "white" : "black"} ${C.NAMES[p.toUpperCase()]}` : stars.includes(i) ? "a star" : "empty";
