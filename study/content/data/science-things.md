@@ -77,3 +77,19 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | wire | 🎈 | A rubber balloon | Stays dark | Rubber is an insulator. |
 | wire | 🔮 | A glass marble | Stays dark | Glass is an insulator. |
 | wire | 🧦 | A dry sock | Stays dark | Dry cloth is an insulator. |
+| bend | 🪞 | A mirror | Bounces off | That's a reflection. |
+| bend | 🥄 | Your face in a spoon | Bounces off | A shiny spoon works like a curved mirror. |
+| bend | 🏞️ | A mountain in a still lake | Bounces off | The flat water reflects it, upside down. |
+| bend | 🚲 | A bicycle's back reflector | Bounces off | It sends a car's light back, so the driver sees you. |
+| bend | 🥤 | A straw that looks broken | Bends | Light bends when it goes from water into air. |
+| bend | 🔍 | A magnifying glass | Bends | Its curved glass bends the light, so things look bigger. |
+| bend | 👓 | Reading glasses | Bends | They bend the light, so letters look clear. |
+| bend | ⭐ | A twinkling star | Bends | Moving air bends its light, this way and that. |
+| atoms | 🥇 | Pure gold | One kind | Only gold atoms. It's an element. |
+| atoms | 🎈 | Helium in a balloon | One kind | Only helium atoms. It's an element. |
+| atoms | 🟤 | Pure copper | One kind | Only copper atoms. It's an element. |
+| atoms | 💎 | A diamond | One kind | It's all carbon atoms, packed very tightly. |
+| atoms | 💧 | Water | More than one | Hydrogen and oxygen: H₂O. |
+| atoms | 🧂 | Salt | More than one | Sodium and chlorine, holding on to each other. |
+| atoms | 🍬 | Sugar | More than one | Carbon, hydrogen and oxygen. |
+| atoms | 🔩 | Rust | More than one | Iron with oxygen and a bit of water. |

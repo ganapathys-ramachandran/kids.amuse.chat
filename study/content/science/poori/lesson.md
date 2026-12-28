@@ -3,11 +3,11 @@ lesson: science
 start: start
 narrator: poori
 count: /study/science
-widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame
+widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame
 order: 1
 page: science
 pageTitle: Lesson 4: Science
-description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity and food chains with Poori. Tap-only games for curious kids, free, no sign-up.
+description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity, food chains, atoms and fair tests with Poori. Tap-only games for curious kids, free, no sign-up.
 face: poori
 subtitle: Lesson 4 · science with Poori
 subtitleShort: Science
@@ -15,7 +15,7 @@ heading: Amuse: learn Science with Poori
 chatWith: Poori
 games: data-science-things.js | data-science-steps.js | quiz-logic.js | quiz-games.js
 cardName: Science
-card: Poori has a big question: **why do I puff up?** Find out in twelve chapters, then play with **magnets**, **shadows** and **sounds**, meet your own **heart**, follow the **rain**, fly past the **planets**, and light up a **dark kitchen**.
+card: Poori has a big question: **why do I puff up?** Find out in fifteen chapters, in three levels. Play with **magnets**, **shadows** and **sounds**, meet your own **heart**, follow the **rain**, fly past the **planets**, and light up a **dark kitchen**. Older scientists meet **atoms** and twinkling **stars**.
 cardGo: Start the story →
 ---
 
@@ -50,10 +50,11 @@ So let's be scientists, you and me.
 
 ## menu
 
-Pick a level! 🔬 Start at Beginner if you're new here. There are 12 chapters in all.
+Pick a level! 🔬 Start at Beginner if you're new here. There are 15 chapters in all.
 
 → [🌱 Beginner](#menuE)
 → [🌿 Intermediate](#menuM)
+→ [🌳 High](#menuH)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
@@ -74,7 +75,17 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 12 chapters i
 → [Chapter 10 · Dough again?](#science10)
 → [Chapter 11 · Dark kitchen](#science11)
 → [Chapter 12 · Garden munch](#science12)
-→ [🌱 Beginner](#menuE)
+→ [🌳 High](#menuH)
+→ [All levels](#menu)
+
+## menuH
+
+🌳 **High**: winking stars, the smallest crumb in the world, and a great paper race. 🛩️
+
+→ [Chapter 13 · Twinkling stars](#science13)
+→ [Chapter 14 · Smallest crumb](#science14)
+→ [Chapter 15 · Paper race](#science15)
+→ [🌿 Intermediate](#menuM)
 → [All levels](#menu)
 
 ## menuA
@@ -126,7 +137,11 @@ Here are my science friends! 🍽️
 
 Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.
 
-**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. **Intermediate** adds changes that can and can't go back, electric circuits and food chains.
+**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space.
+
+**Intermediate** adds changes that can and can't go back, electric circuits and food chains. **High** adds how light bends, atoms and molecules, and fair tests.
+
+From chapter 10 on, look for 🏠 **Do it together**: a small thing to try with your child, away from the screen.
 
 The ideas for home use simple things. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.
 

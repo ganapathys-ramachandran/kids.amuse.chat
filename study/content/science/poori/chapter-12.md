@@ -138,16 +138,16 @@ Who turns old leaves into good soil?
 
 Correct! ✅ And tiny living things you can't see.
 
-🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? **The end.** (For now.) 🎉
+🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? ✨
 
+→ [Chapter 13 ▶](#science13)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c12q3No @pongal
 
 Not the eagle! It's worms, mushrooms, and tiny living things you can't see.
 
-🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? **The end.** (For now.) 🎉
+🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? ✨
 
+→ [Chapter 13 ▶](#science13)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

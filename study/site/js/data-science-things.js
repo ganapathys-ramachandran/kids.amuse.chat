@@ -485,6 +485,118 @@
   "name": "A dry sock",
   "group": "Stays dark",
   "why": "Dry cloth is an insulator."
+ },
+ {
+  "set": "bend",
+  "emoji": "🪞",
+  "name": "A mirror",
+  "group": "Bounces off",
+  "why": "That's a reflection."
+ },
+ {
+  "set": "bend",
+  "emoji": "🥄",
+  "name": "Your face in a spoon",
+  "group": "Bounces off",
+  "why": "A shiny spoon works like a curved mirror."
+ },
+ {
+  "set": "bend",
+  "emoji": "🏞️",
+  "name": "A mountain in a still lake",
+  "group": "Bounces off",
+  "why": "The flat water reflects it, upside down."
+ },
+ {
+  "set": "bend",
+  "emoji": "🚲",
+  "name": "A bicycle's back reflector",
+  "group": "Bounces off",
+  "why": "It sends a car's light back, so the driver sees you."
+ },
+ {
+  "set": "bend",
+  "emoji": "🥤",
+  "name": "A straw that looks broken",
+  "group": "Bends",
+  "why": "Light bends when it goes from water into air."
+ },
+ {
+  "set": "bend",
+  "emoji": "🔍",
+  "name": "A magnifying glass",
+  "group": "Bends",
+  "why": "Its curved glass bends the light, so things look bigger."
+ },
+ {
+  "set": "bend",
+  "emoji": "👓",
+  "name": "Reading glasses",
+  "group": "Bends",
+  "why": "They bend the light, so letters look clear."
+ },
+ {
+  "set": "bend",
+  "emoji": "⭐",
+  "name": "A twinkling star",
+  "group": "Bends",
+  "why": "Moving air bends its light, this way and that."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🥇",
+  "name": "Pure gold",
+  "group": "One kind",
+  "why": "Only gold atoms. It's an element."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🎈",
+  "name": "Helium in a balloon",
+  "group": "One kind",
+  "why": "Only helium atoms. It's an element."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🟤",
+  "name": "Pure copper",
+  "group": "One kind",
+  "why": "Only copper atoms. It's an element."
+ },
+ {
+  "set": "atoms",
+  "emoji": "💎",
+  "name": "A diamond",
+  "group": "One kind",
+  "why": "It's all carbon atoms, packed very tightly."
+ },
+ {
+  "set": "atoms",
+  "emoji": "💧",
+  "name": "Water",
+  "group": "More than one",
+  "why": "Hydrogen and oxygen: H₂O."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🧂",
+  "name": "Salt",
+  "group": "More than one",
+  "why": "Sodium and chlorine, holding on to each other."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🍬",
+  "name": "Sugar",
+  "group": "More than one",
+  "why": "Carbon, hydrogen and oxygen."
+ },
+ {
+  "set": "atoms",
+  "emoji": "🔩",
+  "name": "Rust",
+  "group": "More than one",
+  "why": "Iron with oxygen and a bit of water."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

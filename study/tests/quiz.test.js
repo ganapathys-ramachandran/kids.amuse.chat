@@ -154,7 +154,8 @@ test("maths: the clock says the time in words, and quarter to 1 comes after 12",
 test("science: every thing has its group; every game has something from each group", () => {
   for (const [set, names] of [["state", ["Solid", "Liquid", "Gas"]], ["sink", ["Sink", "Float"]], ["magnet", ["Sticks", "Doesn't stick"]],
     ["light", ["All of it", "Some of it", "None of it"]], ["sound", ["High", "Low"]], ["body", ["Heart", "Lungs", "Brain", "Bones"]],
-    ["change", ["Can go back", "Can't go back"]], ["wire", ["Lights up", "Stays dark"]]]) {
+    ["change", ["Can go back", "Can't go back"]], ["wire", ["Lights up", "Stays dark"]],
+    ["bend", ["Bounces off", "Bends"]], ["atoms", ["One kind", "More than one"]]]) {
     for (let seed = 1; seed < 60; seed++) {
       const rounds = Q.groups(THINGS, set, "?", seeded(seed));
       wellFormed(rounds, 6, names.length);
@@ -165,7 +166,7 @@ test("science: every thing has its group; every game has something from each gro
   }
   const steps = (set) => STEPS.filter((s) => s.set === set).map((s) => s.step);
   assert.deepEqual(steps("planets"), ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]);
-  for (const set of ["seed", "rain", "chain"]) assert.equal(steps(set).length, 6);
+  for (const set of ["seed", "rain", "chain", "test"]) assert.equal(steps(set).length, 6);
 });
 
 test("languages: the same words in each, no duplicates, in their own script", () => {

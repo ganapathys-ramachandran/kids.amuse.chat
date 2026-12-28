@@ -330,6 +330,9 @@
     wireGame: quiz("Mend the torch 🔦", "Metals let electricity through. Most other things stop it.", things("wire", "what does the torch do?"), "Let there be light! 🎉"),
     chainGame: inOrder("Who eats what? 🔗", "Tap the links in order. Each one needs the one before.", "chain", "Every link counts! 🎉",
       { first: "Where does it all begin?", early: "Not yet! What does that one need first? 🔍", next: "Yes! ✅ And who comes next?" }),
+    bendGame: quiz("Bounce or bend? 💡", "Off something shiny, it bounces. Through something clear, it bends.", things("bend", "what does the light do?"), "Brilliant! 🎉"),
+    atomGame: quiz("How many kinds? ⚛️", "One kind of atom is an element.", things("atoms", "how many kinds of atom?"), "Small atoms, big brain! 🎉"),
+    testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
   };
   const letterGame = (lang, set, title) =>
     quiz(title, `Look closely at the ${lang === "zh" ? "picture" : "letter"}, then tap.`, (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");

@@ -49,7 +49,7 @@ together); private, free, no ads.
 - **Sections bar** (user, 2026-12-13: "when i'm within study, i should go back to some other section"): Home, Study, Games,
   Stories, Fun, Art, Music on every section's first page and inside every lesson. Written once in `engine/build.py` (`SECTIONS`),
   filled between `<!-- sections -->` markers; its styles are the same block in each part's `styles.css` (tested).
-- 2026-12-13: Study gained Maths, Science (9 chapters each since 2026-12-14; Science 12 since 2026-12-28) and a Tamil, Hindi, Sanskrit, Spanish, German and Mandarin school (15 each, as Elementary/Middle/High, since 2026-12-27, see study/CLAUDE.md); 10 more proverbs
+- 2026-12-13: Study gained Maths, Science (9 chapters each since 2026-12-14; both 15 now) and a Tamil, Hindi, Sanskrit, Spanish, German and Mandarin school (15 each, as Elementary/Middle/High, since 2026-12-27, see study/CLAUDE.md); 10 more proverbs
   (32-41, pictures drawn on the Mac the same day); colouring pages come alive.
 - **Letters of our own** (user, 2026-12-27, photo: "Tamil is not rendering in Tesla"; approved the download): that browser has no Tamil font, so
   `home/fonts/` has Noto Sans for Tamil and Devanagari, and for just the Chinese characters we use (`han.txt`), as "Amuse Letters" in the

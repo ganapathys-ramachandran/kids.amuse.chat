@@ -20,7 +20,10 @@
   "planetGame",
   "changeBackGame",
   "wireGame",
-  "chainGame"
+  "chainGame",
+  "bendGame",
+  "atomGame",
+  "testGame"
  ],
  "characters": {
   "idly": {
@@ -493,6 +496,111 @@
     "c12q3Yes",
     "c12q3No"
    ]
+  },
+  {
+   "n": 13,
+   "title": "Why stars twinkle",
+   "hub": "science13",
+   "ends": [
+    "c13q3Yes",
+    "c13q3No"
+   ],
+   "solved": [
+    "c13game"
+   ],
+   "secrets": [],
+   "words": [
+    "reflection",
+    "refraction",
+    "atmosphere"
+   ],
+   "scenes": [
+    "science13",
+    "c13a",
+    "c13b",
+    "c13c",
+    "c13home",
+    "c13game",
+    "c13q1",
+    "c13q1Yes",
+    "c13q1No",
+    "c13q2",
+    "c13q2Yes",
+    "c13q2No",
+    "c13q3",
+    "c13q3Yes",
+    "c13q3No"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "The smallest crumb",
+   "hub": "science14",
+   "ends": [
+    "c14q3Yes",
+    "c14q3No"
+   ],
+   "solved": [
+    "c14game"
+   ],
+   "secrets": [],
+   "words": [
+    "atom",
+    "molecule",
+    "element"
+   ],
+   "scenes": [
+    "science14",
+    "c14a",
+    "c14b",
+    "c14c",
+    "c14home",
+    "c14game",
+    "c14q1",
+    "c14q1Yes",
+    "c14q1No",
+    "c14q2",
+    "c14q2Yes",
+    "c14q2No",
+    "c14q3",
+    "c14q3Yes",
+    "c14q3No"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "The great paper race",
+   "hub": "science15",
+   "ends": [
+    "c15q3Yes",
+    "c15q3No"
+   ],
+   "solved": [
+    "c15game"
+   ],
+   "secrets": [],
+   "words": [
+    "fair test",
+    "evidence",
+    "conclusion"
+   ],
+   "scenes": [
+    "science15",
+    "c15a",
+    "c15b",
+    "c15c",
+    "c15home",
+    "c15game",
+    "c15q1",
+    "c15q1Yes",
+    "c15q1No",
+    "c15q2",
+    "c15q2Yes",
+    "c15q2No",
+    "c15q3",
+    "c15q3Yes",
+    "c15q3No"
+   ]
   }
  ],
  "scenes": {
@@ -523,7 +631,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔬 Start at Beginner if you're new here. There are 12 chapters in all."
+    "Pick a level! 🔬 Start at Beginner if you're new here. There are 15 chapters in all."
    ],
    "replies": [
     {
@@ -533,6 +641,10 @@
     {
      "label": "🌿 Intermediate",
      "to": "menuM"
+    },
+    {
+     "label": "🌳 High",
+     "to": "menuH"
     },
     {
      "label": "Meet the gang",
@@ -589,8 +701,35 @@
      "to": "science12"
     },
     {
-     "label": "🌱 Beginner",
-     "to": "menuE"
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuH": {
+   "say": [
+    "🌳 **High**: winking stars, the smallest crumb in the world, and a great paper race. 🛩️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 · Twinkling stars",
+     "to": "science13"
+    },
+    {
+     "label": "Chapter 14 · Smallest crumb",
+     "to": "science14"
+    },
+    {
+     "label": "Chapter 15 · Paper race",
+     "to": "science15"
+    },
+    {
+     "label": "🌿 Intermediate",
+     "to": "menuM"
     },
     {
      "label": "All levels",
@@ -714,7 +853,9 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.",
-    "**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. **Intermediate** adds changes that can and can't go back, electric circuits and food chains.",
+    "**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space.",
+    "**Intermediate** adds changes that can and can't go back, electric circuits and food chains. **High** adds how light bends, atoms and molecules, and fair tests.",
+    "From chapter 10 on, look for 🏠 **Do it together**: a small thing to try with your child, away from the screen.",
     "The ideas for home use simple things. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
@@ -4479,7 +4620,871 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ And tiny living things you can't see.",
-    "🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? **The end.** (For now.) 🎉"
+    "🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? ✨"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "science13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12q3No": {
+   "who": "pongal",
+   "say": [
+    "Not the eagle! It's worms, mushrooms, and tiny living things you can't see.",
+    "🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? ✨"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 ▶",
+     "to": "science13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science13": {
+   "say": [
+    "📖 **Chapter 13: Why stars twinkle**",
+    "*Poori couldn't sleep. The stars kept winking.* Hello? Are you winking at *me*? ✨",
+    {
+     "who": "dosa",
+     "text": "Maybe somebody up there is playing with the switch. Click, click."
+    },
+    {
+     "who": "vada",
+     "text": "Let's ask the light itself. It had a very long trip to get here. 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Let's find out ▶",
+     "to": "c13a"
+    },
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Light loves to go straight. But two things can change its way."
+    },
+    {
+     "who": "vada",
+     "text": "One: it hits something shiny, and bounces off. That's a **reflection**. Mirrors do it, and spoons, and still water."
+    },
+    "I look very round in a spoon. *Rounder than usual.* 🥄"
+   ],
+   "replies": [
+    {
+     "label": "And the other one? ▶",
+     "to": "c13b"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Two: it goes from one clear thing into another, like from water into air, and it **bends**. That's called **refraction**."
+    },
+    {
+     "who": "vada",
+     "text": "Put a straw in a glass of water and look from the side. It looks broken! The straw is fine. The *light* bent. 🥤"
+    },
+    {
+     "who": "idly",
+     "text": "My reading glasses do that on purpose, to make letters clear."
+    }
+   ],
+   "replies": [
+    {
+     "label": "So why do stars twinkle? ▶",
+     "to": "c13c"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Around the Earth there's a blanket of air. It's called the **atmosphere**. Some of it is warm, some is cold, and it never stops moving."
+    },
+    {
+     "who": "vada",
+     "text": "So the starlight gets bent a tiny bit this way, a tiny bit that way, all the way down to your eye. Twinkle, twinkle! ⭐"
+    },
+    {
+     "who": "vada",
+     "text": "Out in space, there's no air in the way. There, stars don't twinkle at all."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13home": {
+   "say": [
+    "🏠 **Do it together:** put a coin in an empty bowl. Step back until the edge *just* hides it, and stay there. Now somebody slowly pours in water. The coin comes back! 🪙",
+    "One rule: never look at the Sun, not even for a second, and never through glass. And don't leave a magnifying glass lying in the sun: it can start a fire."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c13game"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13game": {
+   "say": [
+    "Does the light bounce off, or does it bend on its way through? 💡",
+    {
+     "widget": "bendGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz ▶",
+     "to": "c13q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What makes stars twinkle?"
+   ],
+   "replies": [
+    {
+     "label": "They switch on and off",
+     "to": "c13q1No"
+    },
+    {
+     "label": "Moving air bends their light",
+     "to": "c13q1Yes"
+    }
+   ]
+  },
+  "c13q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It wobbles on its way through our atmosphere."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13q1No": {
+   "who": "pongal",
+   "say": [
+    "Fun idea! But stars shine all the time. The moving air bends their light a little."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q2"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13q2": {
+   "who": "pongal",
+   "say": [
+    "You see yourself in a spoon. What is that?"
+   ],
+   "replies": [
+    {
+     "label": "A reflection",
+     "to": "c13q2Yes"
+    },
+    {
+     "label": "A refraction",
+     "to": "c13q2No"
+    }
+   ]
+  },
+  "c13q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The light bounces off the shiny spoon."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13q2No": {
+   "who": "pongal",
+   "say": [
+    "Close! Refraction is bending. Here the light bounces off, so it's a reflection."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c13q3"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "science13"
+    }
+   ]
+  },
+  "c13q3": {
+   "who": "pongal",
+   "say": [
+    "Do stars twinkle when you're out in space?"
+   ],
+   "replies": [
+    {
+     "label": "Yes, even more",
+     "to": "c13q3No"
+    },
+    {
+     "label": "No, there's no air there",
+     "to": "c13q3Yes"
+    }
+   ]
+  },
+  "c13q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ They shine quite steadily.",
+    "*\"So they aren't winking at me,\" said Poori. \"But I'll wink back anyway.\" Then a tiny crumb fell off. Poori looked at it. Could it get even smaller? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "science14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13q3No": {
+   "who": "pongal",
+   "say": [
+    "It's the other way round! No air, no twinkling.",
+    "*\"So they aren't winking at me,\" said Poori. \"But I'll wink back anyway.\" Then a tiny crumb fell off. Poori looked at it. Could it get even smaller? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 ▶",
+     "to": "science14"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science14": {
+   "say": [
+    "📖 **Chapter 14: The smallest crumb**",
+    "*Poori broke the crumb in half. And that half in half. And that one in half again.*",
+    "I can't see it any more! Can I go on *forever*? 🔍",
+    {
+     "who": "vada",
+     "text": "People have asked that for more than two thousand years. The answer is: no!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Let's find out ▶",
+     "to": "c14a"
+    },
+    {
+     "label": "Chapter 14 quiz",
+     "to": "c14q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "After a lot of halves, you'd come to a tiny, tiny building block: an **atom**. Everything you can touch is made of atoms. You, me, the Moon, the chutney."
+    },
+    {
+     "who": "idly",
+     "text": "How tiny?"
+    },
+    {
+     "who": "vada",
+     "text": "Look at one hair. Hundreds of thousands of atoms fit side by side across it. Not along it. *Across!* 😮"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Are they all the same? ▶",
+     "to": "c14b"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "No, there are around a hundred kinds. Something made of only one kind is called an **element**. Gold is one. So is the helium in a party balloon. 🎈"
+    },
+    {
+     "who": "dosa",
+     "text": "Only a hundred? For *everything* in the world?"
+    },
+    {
+     "who": "vada",
+     "text": "How many letters do you need for every story in English? Just 26!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "How do atoms make words? ▶",
+     "to": "c14c"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "They hold on to each other. A little group of atoms that sticks together is a **molecule**."
+    },
+    {
+     "who": "vada",
+     "text": "Two hydrogen atoms and one oxygen atom: that's a molecule of water. H, H, O. People write it H₂O. 💧"
+    },
+    "So water is a *word*! And I'm… a very long, crispy book. 📖"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14home": {
+   "say": [
+    "🏠 **Do it together:** make water out of dough or fruit. One big ball for oxygen, two small ones for hydrogen, and two toothpicks to hold them. (Mind the points!)",
+    "Now make another, and another. In one drop of real water there are more of these than all the people who ever lived, many, many times over!"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c14game"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14game": {
+   "say": [
+    "One kind of atom, or more than one? 🔬",
+    {
+     "widget": "atomGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 14 quiz ▶",
+     "to": "c14q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c14home"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What is everything you can touch made of?"
+   ],
+   "replies": [
+    {
+     "label": "Tiny crumbs",
+     "to": "c14q1No"
+    },
+    {
+     "label": "Atoms",
+     "to": "c14q1Yes"
+    }
+   ]
+  },
+  "c14q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Even you. Hello, atoms!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14q1No": {
+   "who": "pongal",
+   "say": [
+    "Good thinking, but crumbs are made of something, too. It's atoms!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q2"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14q2": {
+   "who": "pongal",
+   "say": [
+    "What's in a molecule of water?"
+   ],
+   "replies": [
+    {
+     "label": "Hydrogen and oxygen",
+     "to": "c14q2Yes"
+    },
+    {
+     "label": "Only water atoms",
+     "to": "c14q2No"
+    }
+   ]
+  },
+  "c14q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Two hydrogen, one oxygen: H₂O."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14q2No": {
+   "who": "pongal",
+   "say": [
+    "There's no such thing as a water atom! It's two hydrogen atoms and one oxygen atom."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c14q3"
+    },
+    {
+     "label": "Chapter 14 start",
+     "to": "science14"
+    }
+   ]
+  },
+  "c14q3": {
+   "who": "pongal",
+   "say": [
+    "Gold is made of one kind of atom. So it's…"
+   ],
+   "replies": [
+    {
+     "label": "A molecule",
+     "to": "c14q3No"
+    },
+    {
+     "label": "An element",
+     "to": "c14q3Yes"
+    }
+   ]
+  },
+  "c14q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ One kind only.",
+    "*\"I'm made of atoms,\" Poori told everybody. \"Prove it!\" said Dosai. \"And prove that my paper plane isn't the best!\" Hmm. How do you prove a thing? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "science15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c14q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! One kind of atom only: that's called an element.",
+    "*\"I'm made of atoms,\" Poori told everybody. \"Prove it!\" said Dosai. \"And prove that my paper plane isn't the best!\" Hmm. How do you prove a thing? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 ▶",
+     "to": "science15"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science15": {
+   "say": [
+    "📖 **Chapter 15: The great paper race**",
+    "*In the courtyard, Dosai held up a flat sheet of paper, as high as possible. Poori had squeezed the same kind of sheet into a ball.*",
+    {
+     "who": "dosa",
+     "text": "Mine will win. Flat is elegant! 📄"
+    },
+    "Mine! Round is *always* better! Ready? Drop! 🎈"
+   ],
+   "replies": [
+    {
+     "label": "Let's find out ▶",
+     "to": "c15a"
+    },
+    {
+     "label": "Chapter 15 quiz",
+     "to": "c15q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15a": {
+   "say": [
+    "*Plop. The ball landed. The flat one was still sailing about, very elegantly.*",
+    "I won! Because mine is heavier!",
+    {
+     "who": "vada",
+     "text": "Is it? You both had the same kind of sheet. Same paper, same weight. Only the **shape** is different. The flat one has to push more air out of its way."
+    }
+   ],
+   "replies": [
+    {
+     "label": "How can we be sure? ▶",
+     "to": "c15b"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "By changing only **one thing**, and keeping all the rest the same. That's a **fair test**."
+    },
+    {
+     "who": "vada",
+     "text": "Same paper, same height, dropped at the same time. If one sheet were also bigger, *and* dropped from higher up, you'd never know what made the difference."
+    },
+    {
+     "who": "dosa",
+     "text": "So no blowing from below, Poori. I saw you. 👀"
+    }
+   ],
+   "replies": [
+    {
+     "label": "And one try is enough? ▶",
+     "to": "c15c"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Once could be luck. So do it again, and again. What you see and measure is your **evidence**."
+    },
+    {
+     "who": "vada",
+     "text": "Then you say what you learned. That's your **conclusion**. And if the evidence says you were wrong?"
+    },
+    {
+     "who": "idly",
+     "text": "Then you change your mind. That's not losing. That's *learning*! 🌟"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15home": {
+   "say": [
+    "🏠 **Do it together:** make two paper planes that are the same, but for one thing: longer wings, or a paper clip on the nose. Everybody says a guess first. 🛩️",
+    "Throw each one five times and measure with your feet. Which one won? And who changed their mind?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c15game"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15game": {
+   "say": [
+    "Put a good test in order. What do scientists do first? 🧪",
+    {
+     "widget": "testGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 15 quiz ▶",
+     "to": "c15q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c15home"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What do you change in a fair test?"
+   ],
+   "replies": [
+    {
+     "label": "As much as you can",
+     "to": "c15q1No"
+    },
+    {
+     "label": "Only one thing",
+     "to": "c15q1Yes"
+    }
+   ]
+  },
+  "c15q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ So you know what made the difference."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15q1No": {
+   "who": "pongal",
+   "say": [
+    "Then you'd never know what did it! Change only one thing."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q2"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15q2": {
+   "who": "pongal",
+   "say": [
+    "Why do you try it more than once?"
+   ],
+   "replies": [
+    {
+     "label": "Once could be luck",
+     "to": "c15q2Yes"
+    },
+    {
+     "label": "Because it's boring",
+     "to": "c15q2No"
+    }
+   ]
+  },
+  "c15q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ More tries make better evidence."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15q2No": {
+   "who": "pongal",
+   "say": [
+    "Ha! No, it's because once could be just luck."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c15q3"
+    },
+    {
+     "label": "Chapter 15 start",
+     "to": "science15"
+    }
+   ]
+  },
+  "c15q3": {
+   "who": "pongal",
+   "say": [
+    "The evidence says your guess was wrong. Now?"
+   ],
+   "replies": [
+    {
+     "label": "Hide the paper plane",
+     "to": "c15q3No"
+    },
+    {
+     "label": "Change my mind",
+     "to": "c15q3Yes"
+    }
+   ]
+  },
+  "c15q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ That's what real scientists do.",
+    "🎓 You did it, scientist: 15 chapters! *Poori went out to the courtyard with a new sheet of paper and a new question. \"I wonder,\" said Poori, and that's how it always starts.* **The end.** 🎉"
    ],
    "replies": [
     {
@@ -4492,11 +5497,11 @@
     }
    ]
   },
-  "c12q3No": {
+  "c15q3No": {
    "who": "pongal",
    "say": [
-    "Not the eagle! It's worms, mushrooms, and tiny living things you can't see.",
-    "🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? **The end.** (For now.) 🎉"
+    "Poor plane! A wrong guess is fine. Scientists look at the evidence and change their mind.",
+    "🎓 You did it, scientist: 15 chapters! *Poori went out to the courtyard with a new sheet of paper and a new question. \"I wonder,\" said Poori, and that's how it always starts.* **The end.** 🎉"
    ],
    "replies": [
     {

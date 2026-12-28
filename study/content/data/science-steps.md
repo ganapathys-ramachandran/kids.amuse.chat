@@ -34,3 +34,9 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | chain | 🐸 | A frog eats the grasshopper |
 | chain | 🐍 | A snake eats the frog |
 | chain | 🦅 | An eagle eats the snake |
+| test | ❓ | Ask a question |
+| test | 💭 | Say your guess |
+| test | ☝️ | Plan a test that changes one thing |
+| test | 📏 | Do it, and measure |
+| test | 🔁 | Do it again, to be sure |
+| test | 📣 | Tell everybody what you found |

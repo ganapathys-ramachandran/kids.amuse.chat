@@ -64,7 +64,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
-- Science has 12 chapters, Maths and each language 15. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
+- Maths, Science and each language have 15 chapters. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
   - Maths (Vadai): 1 times tables as rows, 2 fractions, 3 patterns/odd/even; then one mystery (Pongal's golden spoon; a crow took it):
     4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart. Those are Beginner; since 2026-12-27
     (user: "beginner intermediate and high") Intermediate = 10 percentages, 11 area/perimeter, 12 below zero; High = 13 x, 14 angles, 15 chance.
@@ -72,7 +72,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,
     6 sound, 7 the body, 8 water cycle, 9 space. Home experiments carry a safety line where one is needed.
   - Science Intermediate (loop round 6, 2026-12-28): 10 reversible/irreversible, 11 circuits (never sockets, wet hands or broken wires), 12 food chains;
-    each with a 🏠 `c<n>home`. Menu = `menuE` (A/B/C) and `menuM`. Next: High, chapters 13-15.
+    each with a 🏠 `c<n>home`. High (round 7): 13 reflection/refraction and twinkling, 14 atoms, 15 fair tests.
+    Menu = `menuE` (A/B/C), `menuM`, `menuH`, as in Maths. Lines without `@who` are Poori's, who asks; Vadai explains, so tag every line of his.
   - Game pictures (clock, shapes, bar chart, crates) are drawn in `quiz-games.js` with SVG/CSS. Square and Rectangle are never both buttons.
 - `js/quiz-logic.js` (pure, `tests/quiz.test.js`) makes the rounds; `js/quiz-games.js` shows them (one generic quiz card +
   one steps-in-order card). Words and things are tables in `content/data/` -> `js/data-*.js`.

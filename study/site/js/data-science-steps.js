@@ -132,6 +132,36 @@
   "set": "chain",
   "emoji": "🦅",
   "step": "An eagle eats the snake"
+ },
+ {
+  "set": "test",
+  "emoji": "❓",
+  "step": "Ask a question"
+ },
+ {
+  "set": "test",
+  "emoji": "💭",
+  "step": "Say your guess"
+ },
+ {
+  "set": "test",
+  "emoji": "☝️",
+  "step": "Plan a test that changes one thing"
+ },
+ {
+  "set": "test",
+  "emoji": "📏",
+  "step": "Do it, and measure"
+ },
+ {
+  "set": "test",
+  "emoji": "🔁",
+  "step": "Do it again, to be sure"
+ },
+ {
+  "set": "test",
+  "emoji": "📣",
+  "step": "Tell everybody what you found"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
