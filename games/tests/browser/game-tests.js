@@ -28,6 +28,18 @@
   }
   const shown = (el) => !!el && getComputedStyle(el).display !== "none";
   const button = (text, root = document) => $$("button", root).find((b) => b.textContent === text || b.getAttribute("aria-label") === text);
+  // Puzzles: the words are above the board, and the board stays put when they change (three lines always fit).
+  function aboveBoard(board) {
+    const line = $(".bot-line.above", stage);
+    const at = $(board, stage);
+    assert(line.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_FOLLOWING, "how to play comes before the board");
+    const was = line.textContent;
+    line.textContent = "Yes!";
+    const top = at.getBoundingClientRect().top;
+    line.textContent = "word ".repeat(18);
+    eq(at.getBoundingClientRect().top, top, "the board never moves");
+    line.textContent = was;
+  }
   const noNull = () => assert(!/\bnull\b|\bundefined\b/.test(stage.textContent), `stray text: ${stage.textContent.slice(0, 80)}`);
 
   /* ---------- Botty's maze runs ---------- */
@@ -663,6 +675,10 @@
       button(`Put ${n}`).click();
     };
     test("starts with a 6x6 puzzle whose givens can't be changed", async () => {
+      aboveBoard(".sudoku");
+      eq(button("4×4 · Beginner").getAttribute("aria-pressed"), "true", "a gentle first puzzle");
+      eq(sq().length, 16);
+      button("6×6 · Intermediate").click();
       eq(sq().length, 36);
       const g = S.game();
       eq(sq().filter((b) => b.disabled).length, g.puzzle.filter(Boolean).length);
@@ -768,6 +784,10 @@
     const TL = window.TrailLogic;
     const sq = () => $$(".tc", stage);
     test("a 5x5 grid with numbers 1 to 6; three sizes", async () => {
+      aboveBoard(".trail");
+      eq(button("4×4 · Beginner").getAttribute("aria-pressed"), "true", "a gentle first puzzle");
+      eq(sq().length, 16);
+      button("5×5 · Intermediate").click();
       eq(sq().length, 25);
       eq(sq().filter((b) => b.textContent).map((b) => Number(b.textContent)).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6]);
       eq(button("5×5 · Intermediate").getAttribute("aria-pressed"), "true");
@@ -814,6 +834,10 @@
     const sq = () => $$(".qc", stage);
     const corners = (size, r) => [r.r * size + r.c, (r.r + r.h - 1) * size + (r.c + r.w - 1)];
     test("a 5x5 quilt whose numbers add up to 25; three sizes", async () => {
+      aboveBoard(".quilt");
+      eq(button("4×4 · Beginner").getAttribute("aria-pressed"), "true", "a gentle first puzzle");
+      eq(sq().length, 16);
+      button("5×5 · Intermediate").click();
       eq(sq().length, 25);
       eq(sq().reduce((n, b) => n + Number(b.textContent || 0), 0), 25);
       eq(button("5×5 · Intermediate").getAttribute("aria-pressed"), "true");
@@ -1045,6 +1069,7 @@
     const CG = window.ChessGame;
     const CL = window.ChessLogic;
     const sq = (i) => $$(".cb", stage)[i];
+    test("how to play is above the board", async () => aboveBoard(".chess"));
     // Shortest path for a lone piece from `from` to `to` (moves on an empty board).
     function route(kind, from, to) {
       const prev = new Map([[from, -1]]);

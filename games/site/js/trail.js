@@ -14,7 +14,7 @@
     sizes[n] = b;
   }
   const board = el("div", { className: "trail", role: "group", "aria-label": "Snail trail grid" });
-  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
   const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Back" });
   const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
@@ -138,17 +138,17 @@
   });
   const daily = el("button", { type: "button", className: "btn small", textContent: "📅 Today's puzzle" });
   daily.addEventListener("click", () => {
-    const size = puzzle ? puzzle.size : 5;
+    const size = puzzle ? puzzle.size : 4;
     start(size, root.GamesUI.dailyRand("trail", size));
     say(line, root.GamesUI.DAILY_NOTE);
   });
-  fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 5));
+  fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 4));
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...T.SIZES.map((n) => sizes[n])),
+    line,
     board,
-    el("div", { className: "row-buttons" }, undo, clear, hint, fresh, daily),
-    line
+    el("div", { className: "row-buttons" }, undo, clear, hint, fresh, daily)
   );
-  start(5);
+  start(4);
   root.TrailGame = { puzzle: () => puzzle, path: () => path.slice(), hints: () => hints, tap: (i) => tap(i, true) }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

@@ -16,7 +16,7 @@
     sizes[n] = b;
   }
   const board = el("div", { className: "quilt", role: "group", "aria-label": "Quilt grid" });
-  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
   const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
   const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "New puzzle 🔄" });
@@ -176,17 +176,17 @@
   });
   const daily = el("button", { type: "button", className: "btn small", textContent: "📅 Today's puzzle" });
   daily.addEventListener("click", () => {
-    const size = puzzle ? puzzle.size : 5;
+    const size = puzzle ? puzzle.size : 4;
     start(size, root.GamesUI.dailyRand("quilt", size));
     say(line, root.GamesUI.DAILY_NOTE);
   });
-  fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 5));
+  fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 4));
   stage.replaceChildren(
     el("div", { className: "row-buttons" }, ...Q.SIZES.map((n) => sizes[n])),
+    line,
     board,
-    el("div", { className: "row-buttons" }, clear, hint, fresh, daily),
-    line
+    el("div", { className: "row-buttons" }, clear, hint, fresh, daily)
   );
-  start(5);
+  start(4);
   root.QuiltGame = { puzzle: () => puzzle, patches: () => patches.slice(), hints: () => hints, tap }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

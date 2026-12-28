@@ -80,6 +80,6 @@
   );
   sync();
   draw();
-  line.textContent = "Pick a colour, then tap the dots. Your pattern mirrors itself! 🌸";
+  line.textContent = "Tap the dots. It mirrors itself! 🌸";
   root.RangoliGame = { grid: () => grid.slice(), mode: () => mode, colour: () => colour }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

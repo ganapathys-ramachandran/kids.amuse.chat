@@ -27,6 +27,8 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 
 - **Start is on the board** (2026-12-28): on a small phone the arcade games' ▶ Start and how-to were below the screen. `GamesUI.playBox` puts both on the board, and
   the score at the end; while playing they move below it, and it scrolls so board and buttons fit. Arcade games open on Beginner. Look at a new game at 375x667.
+- **Puzzle words are above the board** (2026-12-28; `.bot-line.above`: quilt, snail, sudoku, chess), in a box with room for three lines so the board never jumps.
+  Keep each message under about 110 letters. Quilt, snail and sudoku open on 4×4 Beginner; Today's puzzle follows the size chosen.
 - The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore
   (user, 2026-12-06). No ages anywhere: levels are named Beginner / Intermediate / Advanced (tested).
 - 📅 Puzzle of the day (2026-12-06): Sudoku, Snail trail and Paati's quilt have a "Today's puzzle" button;

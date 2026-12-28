@@ -16,7 +16,7 @@
     b.addEventListener("click", () => setMode(k));
     modeButtons[k] = b;
   }
-  const options = el("div", { className: "row-buttons" });
+  const options = el("div", { className: "row-buttons chess-options" });
   const board = el("div", { className: "chess", role: "grid", "aria-label": "Chess board" });
   const squares = Array.from({ length: 64 }, (_, i) => {
     const b = el("button", { type: "button", className: `cb ${(Math.floor(i / 8) + (i % 8)) % 2 ? "dark" : "light"}`, "data-i": String(i) });
@@ -24,7 +24,7 @@
     return b;
   });
   board.append(...squares);
-  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const actions = el("div", { className: "row-buttons" });
 
   let mode = "meet";
@@ -264,7 +264,7 @@
     draw();
   }
 
-  stage.replaceChildren(el("div", { className: "row-buttons" }, ...Object.values(modeButtons)), options, board, actions, line);
+  stage.replaceChildren(el("div", { className: "row-buttons chess-modes" }, ...Object.values(modeButtons)), options, line, board, actions);
   setMode("meet");
   root.ChessGame = { mode: () => mode, state: () => state, stars: () => stars.slice(), puzzle: () => puzzle, solved: () => solved.size, busy: () => busy, tap }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

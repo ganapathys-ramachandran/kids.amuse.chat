@@ -106,7 +106,7 @@
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   };
   const dailyRand = (game, size) => root.GamesLogic.seeded(today() * 97 + [...String(game)].reduce((n, ch) => n * 31 + ch.charCodeAt(0), size) % 1000003);
-  const DAILY_NOTE = "📅 Today's puzzle! Everyone who plays today gets this same one, so you can compare with friends. A new one comes tomorrow.";
+  const DAILY_NOTE = "📅 Today's puzzle! Everyone gets this same one, so compare with friends. A new one comes tomorrow.";
 
   root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, playBox, today, dailyRand, DAILY_NOTE };
 })(typeof window !== "undefined" ? window : undefined);

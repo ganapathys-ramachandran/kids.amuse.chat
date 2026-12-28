@@ -14,7 +14,7 @@
   }
   const board = el("div", { className: "sudoku", role: "group", "aria-label": "Sudoku grid" });
   const pad = el("div", { className: "numpad", role: "group", "aria-label": "Numbers" });
-  const line = el("p", { className: "bot-line", "aria-live": "polite" });
+  const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
   const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "New puzzle 🔄" });
   let game = null;
@@ -115,12 +115,12 @@
   });
   const daily = el("button", { type: "button", className: "btn small", textContent: "📅 Today's puzzle" });
   daily.addEventListener("click", () => {
-    const size = game ? game.size : 6;
+    const size = game ? game.size : 4;
     start(size, root.GamesUI.dailyRand("sudoku", size));
     say(line, root.GamesUI.DAILY_NOTE);
   });
-  fresh.addEventListener("click", () => start(game ? game.size : 6));
-  stage.replaceChildren(el("div", { className: "row-buttons" }, ...S.SIZES.map((n) => sizes[n])), board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily), line);
-  start(6);
+  fresh.addEventListener("click", () => start(game ? game.size : 4));
+  stage.replaceChildren(el("div", { className: "row-buttons" }, ...S.SIZES.map((n) => sizes[n])), line, board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily));
+  start(4);
   root.SudokuGame = { game: () => game, grid: () => grid.slice(), hints: () => hints }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);
