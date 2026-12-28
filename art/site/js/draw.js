@@ -1,6 +1,7 @@
 // Draw pad: draw with a finger or mouse. Pick a colour and a brush, or stamp stickers. 🪞 Mirror draws on
 // both sides at once; ✳️ Kaleidoscope draws 8 ways around the middle. ✨ Magic pattern makes one for you.
-// 🎲 Idea says what you could draw (js/ideas.js). ↩️ Undo, 🧹 Clear, 💾 Save picture (a PNG, saved on this device). Nothing else is kept.
+// 🎲 Idea says what you could draw (js/ideas.js). 🎬 Watch it again draws the whole picture once more, from the first line.
+// ↩️ Undo, 🧹 Clear, 💾 Save picture (a PNG, saved on this device). Nothing else is kept.
 (function (root) {
   "use strict";
   const A = root.ArtLogic;
@@ -31,6 +32,13 @@
   let W = 0;
   let H = 0;
   let last = null;
+  // For 🎬: the picture is `base` (a white page, or how it looked at the start of `steps`) with `steps` drawn on top.
+  const RAINBOW = "rainbow";
+  const MANY = 20000; // steps kept; a longer drawing is watched from later on
+  let base = null;
+  let steps = [];
+  let far = 0; // how long the rainbow line is so far
+  let playing = null;
 
   const swatches = A.COLOURS.map((c, k) => {
     const b = el("button", { type: "button", className: "swatch" + (k === A.COLOURS.length - 1 ? " eraser" : ""), "aria-label": NAMES[k] });
@@ -43,6 +51,13 @@
       line.textContent = k === A.COLOURS.length - 1 ? "Eraser: draw over a line to rub it out." : `${NAMES[k]}! Draw away.`;
     });
     return b;
+  });
+  const rainbow = el("button", { type: "button", className: "swatch rainbow", "aria-label": "Rainbow" });
+  rainbow.addEventListener("click", () => {
+    colour = RAINBOW;
+    sticker = "";
+    sync();
+    line.textContent = "🌈 Rainbow! The colour changes as you draw.";
   });
   const sizes = Object.keys(A.SIZES).map((k) => {
     const b = el("button", { type: "button", className: "btn ghost small", textContent: SIZE_LABELS[k] });
@@ -77,10 +92,12 @@
   const magic = el("button", { type: "button", className: "btn small", textContent: "✨ Magic pattern" });
   const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
   const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
+  const watch = el("button", { type: "button", className: "btn small", textContent: "🎬 Watch it again" });
   const save = el("button", { type: "button", className: "btn small", textContent: "💾 Save picture" });
 
   function sync() {
     swatches.forEach((b, k) => b.setAttribute("aria-pressed", String(!sticker && A.COLOURS[k] === colour)));
+    rainbow.setAttribute("aria-pressed", String(!sticker && colour === RAINBOW));
     for (const [k, b] of sizes) {
       b.className = "btn small" + (k === size ? "" : " ghost");
       b.setAttribute("aria-pressed", String(k === size));
@@ -91,6 +108,8 @@
     }
     for (const [s, b] of stickers) b.setAttribute("aria-pressed", String(s === sticker));
     undoBtn.disabled = !undo.length;
+    watch.disabled = !steps.length;
+    watch.textContent = playing ? "⏹️ Stop" : "🎬 Watch it again";
   }
 
   // Once, at the start. After that the page may only scale the pad (styles.css keeps its shape), so turning a
@@ -104,14 +123,24 @@
     canvas.height = Math.round(H * dpr);
     canvas.style.width = `${W}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    blank();
+  }
+
+  function blank() {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
   }
 
+  // Before every change: keep the picture for ↩️, and how far its steps had got.
   function remember() {
-    undo.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    finish();
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    undo.push({ img, base, steps, count: steps.length });
     if (undo.length > 15) undo.shift();
-    sync();
+    if (steps.length > MANY) {
+      base = img;
+      steps = [];
+    }
   }
 
   function point(e) {
@@ -119,7 +148,15 @@
     return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H];
   }
 
-  function stamp(x, y) {
+  // Every mark on the page is a step, so 🎬 can make it again.
+  function mark(step) {
+    steps.push(step);
+    draw(step);
+  }
+
+  const draw = (step) => (step.to ? drawLine(step) : drawSticker(step));
+
+  function drawSticker({ sticker, at: [x, y], size, mode }) {
     ctx.font = `${A.SIZES[size] * 3 + 18}px system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -127,6 +164,11 @@
   }
 
   function segment(from, to) {
+    if (colour === RAINBOW) far += Math.hypot(to[0] - from[0], to[1] - from[1]);
+    mark({ from, to, size, mode, colour: colour === RAINBOW ? A.rainbowAt(far) : colour });
+  }
+
+  function drawLine({ from, to, colour, size, mode }) {
     const a = A.mirrorPoints(from[0], from[1], W, H, mode);
     const b = A.mirrorPoints(to[0], to[1], W, H, mode);
     ctx.strokeStyle = colour;
@@ -147,11 +189,13 @@
     strokes += 1;
     const p = point(e);
     if (sticker) {
-      stamp(...p);
+      mark({ sticker, at: p, size, mode });
+      sync();
       return;
     }
     last = p;
     segment(p, [p[0] + 0.01, p[1]]);
+    sync();
     if (canvas.setPointerCapture) {
       try {
         canvas.setPointerCapture(e.pointerId);
@@ -195,35 +239,75 @@
     line.textContent = "✨ Ta-da! Add your own lines, or tap ✨ again.";
   }
 
+  function replay() {
+    const plan = A.replayPlan(steps);
+    const done = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const began = root.performance.now();
+    let n = 0;
+    last = null;
+    if (base) ctx.putImageData(base, 0, 0);
+    else blank();
+    const frame = () => {
+      const t = root.performance.now() - began;
+      for (const to = plan.upTo(t); n < to; n++) draw(steps[n]);
+      if (t >= plan.ms) {
+        finish();
+        line.textContent = "🎬 The end! Made by you.";
+      } else playing.id = root.setTimeout(frame, 16);
+    };
+    playing = { done, id: root.setTimeout(frame, 16) };
+    sync();
+    line.textContent = "🎬 Here comes your picture, from the very first line…";
+  }
+
+  // Stops 🎬 (at the end, or because the child taps something) and puts the whole picture back.
+  function finish() {
+    if (!playing) return;
+    root.clearTimeout(playing.id);
+    ctx.putImageData(playing.done, 0, 0);
+    playing = null;
+    line.textContent = "";
+    sync();
+  }
+
   magic.addEventListener("click", magicPattern);
+  watch.addEventListener("click", () => (playing ? finish() : replay()));
   undoBtn.addEventListener("click", () => {
-    const img = undo.pop();
-    if (img) ctx.putImageData(img, 0, 0);
+    finish();
+    const was = undo.pop();
+    if (was) {
+      ctx.putImageData(was.img, 0, 0);
+      ({ base, steps } = was);
+      steps.length = was.count;
+    }
     sync();
   });
   clear.addEventListener("click", () => {
     remember();
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, W, H);
+    blank();
+    base = null;
+    steps = [];
+    sync();
     line.textContent = "A fresh page. 🖍️";
   });
   save.addEventListener("click", () => {
+    finish();
     root.ArtSave.savePng(canvas, "my-amuse-drawing.png", (ok) => {
       line.textContent = ok ? "💾 Saved to this device as my-amuse-drawing.png. Nothing was sent anywhere." : "Sorry, this browser can't save pictures. Try a screenshot!";
     });
   });
 
   stage.replaceChildren(
-    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches),
+    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches.slice(0, -1), rainbow, swatches.at(-1)),
     el("div", { className: "row-buttons brushes" }, ...sizes.map((x) => x[1])),
     el("div", { className: "row-buttons brushes" }, ...modes.map((x) => x[1])),
     el("div", { className: "idea" }, idea, line), // above the paper, where it is seen
     canvas,
     el("div", { className: "stickers", role: "group", "aria-label": "Stickers" }, ...stickers.map((x) => x[1])),
-    el("div", { className: "row-buttons" }, undoBtn, clear, magic, save)
+    el("div", { className: "row-buttons" }, undoBtn, clear, magic, watch, save)
   );
   fit();
   sync();
   line.textContent = "Nothing in your head? Roll the dice for an idea!";
-  root.DrawPad = { canvas, mode: () => mode, colour: () => colour, strokes: () => strokes, undo: () => undo.length, size: () => [W, H] }; // hooks for tests
+  root.DrawPad = { canvas, mode: () => mode, colour: () => colour, strokes: () => strokes, undo: () => undo.length, steps: () => steps.length, playing: () => Boolean(playing), size: () => [W, H] }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

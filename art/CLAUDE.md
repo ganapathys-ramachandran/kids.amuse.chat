@@ -7,7 +7,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 | Page | What | Code |
 |---|---|---|
 | `site/index.html` | Two cards (Draw pad, Colouring pages) and a link to the Rangoli maker in Games | |
-| `site/draw/` | Canvas draw pad: 9 colours + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
+| `site/draw/` | Canvas draw pad: 9 colours, 🌈 rainbow + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
 | `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 41 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
@@ -21,6 +21,9 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
   butter pot, blue jackal, singing donkey, Raman's laddus, veena, mridangam, piano). Look at each picture large before committing; keep shapes at least about 9 units thick, or a small finger can't hit them.
 - **🎲 Idea** (2026-12-28): 50 silly things to draw, in `js/ideas.js` (only the Draw pad loads it), said above the paper; a blank page gave a stuck child no help.
   The feedback line lives there too, and colours and brushes take three rows, so the paper is higher on a small phone. New idea = one line.
+- **🎬 Watch it again, 🌈 rainbow** (2026-12-28): the pad had no ending, while a coloured picture comes alive. Every mark is a step (`mark` in `draw.js`), kept in
+  memory only; `replayPlan` paces them (1.5 to 9 s) and the finished pixels are put back at the end. ↩️ goes back to the steps of that moment too. New ways to draw must
+  go through `mark`, or 🎬 will miss them.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or

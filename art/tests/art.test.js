@@ -26,6 +26,30 @@ test("colours, sizes and stickers are ready to use", () => {
   assert.ok(A.STICKERS.length >= 8);
 });
 
+test("rainbow paint goes all the way round", () => {
+  assert.equal(A.rainbowAt(0), A.rainbowAt(360));
+  assert.equal(new Set(Array.from({ length: 36 }, (_, k) => A.rainbowAt(k * 10))).size, 36);
+  for (const far of [0, 7.4, 359.6, 12345.678]) assert.match(A.rainbowAt(far), /^hsl\(([0-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]), 85%, 52%\)$/);
+});
+
+test("🎬 a drawing is watched from its first step to its last, never too fast or too long", () => {
+  const bit = (n) => ({ from: [0, 0], to: [n, 0] });
+  assert.deepEqual([A.replayPlan([]).ms, A.replayPlan([]).upTo(0)], [0, 0], "nothing to watch");
+  const stickers = A.replayPlan([{ at: [1, 1] }, { at: [2, 2] }, { at: [3, 3] }]);
+  assert.equal(stickers.ms, 1500);
+  assert.deepEqual([0, 600, 1100, 1500, 9999].map(stickers.upTo), [0, 1, 2, 3, 3], "one sticker at a time");
+  const long = Array.from({ length: 20000 }, () => bit(9));
+  const plan = A.replayPlan(long);
+  assert.equal(plan.ms, 9000);
+  let before = 0;
+  for (let t = 0; t <= plan.ms; t += 100) {
+    const n = plan.upTo(t);
+    assert.ok(n >= before && Math.abs(n / long.length - t / plan.ms) < 0.01, `${n} steps at ${t} ms`);
+    before = n;
+  }
+  assert.equal(before, long.length);
+});
+
 test("every colouring page has numbered, drawable shapes inside the picture", () => {
   for (const name of A.PAGES) {
     for (let seed = 1; seed < 15; seed++) {

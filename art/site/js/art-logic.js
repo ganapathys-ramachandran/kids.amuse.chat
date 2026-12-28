@@ -23,6 +23,24 @@
     return out;
   }
 
+  // 🌈 paint for the draw pad: the colour after `far` page units of line, going round once every 360.
+  const rainbowAt = (far) => `hsl(${Math.round(far) % 360}, 85%, 52%)`;
+
+  // 🎬 Watch it again. `steps` are the drawing's steps, oldest first: a bit of line ({ from, to }) or a sticker.
+  // Long lines and stickers take longer. Short drawings are slow enough to see, and long ones last 9 seconds at most.
+  function replayPlan(steps) {
+    let sum = 0;
+    const ends = steps.map((s) => (sum += s.to ? 1 + Math.hypot(s.to[0] - s.from[0], s.to[1] - s.from[1]) / 8 : 25));
+    const ms = steps.length ? Math.min(9000, Math.max(1500, sum * 12)) : 0;
+    const upTo = (t) => { // how many steps are drawn t milliseconds in
+      if (t >= ms) return steps.length;
+      let n = 0;
+      while (n < ends.length && ends[n] <= (t / ms) * sum) n++;
+      return n;
+    };
+    return { ms, upTo };
+  }
+
   /* ---------- Colouring pages ---------- */
   // A page is { name, viewBox: [w, h], shapes: [{ id, kind, ...geometry }] }. kind is "path", "circle",
   // "rect" or "ellipse". Every shape starts white and can be filled by a tap. A shape may have a `move`
@@ -109,7 +127,7 @@
   const PAGE_LIST = Object.freeze([{ id: "mandala", label: "🌸 Mandala", group: "new" }, ...Object.entries(SCENES).map(([id, s]) => ({ id, label: s.label, group: s.group, story: s.story }))]);
   const PAGES = Object.freeze(PAGE_LIST.map((p) => p.id));
 
-  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, mandala, page };
+  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, rainbowAt, replayPlan, mandala, page };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ArtLogic = api;
 })(typeof window !== "undefined" ? window : undefined);
