@@ -6,7 +6,7 @@
  {
   "topic": "hello",
   "who": "poori",
-  "say": "I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! What shall we try?",
+  "say": "I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! Is there a baby about? Keep the small things up high. What shall we try?",
   "tap": "-"
  },
  {
@@ -60,7 +60,7 @@
  {
   "topic": "🌈 Walking water",
   "who": "dosa",
-  "say": "You need: three glasses in a row, food colour, and two strips of kitchen paper. Fill the outside glasses with water: one yellow, one blue. The middle one stays empty.",
+  "say": "You need: three glasses in a row, food colour, and two strips of kitchen paper. Fill the outside glasses nearly to the top: one yellow, one blue. The middle one stays empty. *Food colour stains, so put a tray underneath.*",
   "tap": "All set"
  },
  {
@@ -156,13 +156,13 @@
  {
   "topic": "🧻 Dry paper",
   "who": "onigiri",
-  "say": "You need: a glass, a deep bowl of water, and a paper tissue. Push the tissue into the bottom of the glass, tight enough to stay there upside down.",
+  "say": "You need: a clear plastic cup, a deep bowl of water, and a paper tissue. Push the tissue into the bottom of the cup, tight enough to stay there upside down.",
   "tap": "Stuck in"
  },
  {
   "topic": "🧻 Dry paper",
   "who": "onigiri",
-  "say": "Now we'll push the glass under the water, upside down and very straight. **Guess first:** what will happen to the tissue?",
+  "say": "Now we'll push the cup under the water, upside down and very straight. **Guess first:** what will happen to the tissue?",
   "tap": "I've got a guess"
  },
  {
@@ -174,7 +174,7 @@
  {
   "topic": "🧻 Dry paper",
   "who": "onigiri",
-  "say": "The glass was never empty. It was full of air, and the air kept the water out. Do it again, but tip the glass a little. *Blub!* That's the air moving out. And now the tissue needs a holiday.",
+  "say": "The cup was never empty. It was full of air, and the air kept the water out. Do it again, but tip the cup a little. *Blub!* That's the air moving out. And now the tissue needs a holiday.",
   "tap": "Blub blub"
  },
  {
@@ -234,7 +234,7 @@
  {
   "topic": "📄 Paper race",
   "who": "injera",
-  "say": "Hold them up high, one in each hand, the flat one lying down like a tray. **Guess first:** if you let go together, which one lands first?",
+  "say": "Stand on the floor and hold them up high, one in each hand, the flat one lying down like a tray. **Guess first:** if you let go together, which one lands first?",
   "tap": "I've got a guess"
  },
  {

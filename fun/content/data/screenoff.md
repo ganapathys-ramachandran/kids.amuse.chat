@@ -21,7 +21,7 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 🍽️ At the table | idly | **Swap!** For one minute, the kids are the parents and the parents are the kids. *Finish your spinach, Appa!* | Dinner time! |
 | 🌧️ Rainy day | brezel | **Sock ball.** Roll up some socks. Put a basket far away. One point for each sock that lands in it. Then put the basket further away. | Another one |
 | 🌧️ Rainy day | brezel | **The floor is a river.** Put cushions on the floor, flat, and cross the room without getting your feet wet. Mind the crocodile. (It's a grown-up.) | Another one |
-| 🌧️ Rainy day | brezel | **Shadow theatre.** One lamp, one wall, two hands. A dog is easy. Can you make an elephant? | Another one |
+| 🌧️ Rainy day | brezel | **Shadow theatre.** One lamp, one wall, two hands. (Lamps get hot, so only the shadows may touch things.) A dog is easy. Can you make an elephant? | Another one |
 | 🌧️ Rainy day | brezel | **Freeze!** Somebody hums or claps while you all dance. When it stops, nobody moves. Not even a nose. | Let's dance! |
 | ⏳ Waiting | onigiri | **Something is different.** Look at me carefully. Now close your eyes. I change one little thing. What is it? | Another one |
 | ⏳ Waiting | onigiri | **Finger numbers.** On three, everybody shows some fingers of one hand. Before that, say how many there'll be all together! | Another one |

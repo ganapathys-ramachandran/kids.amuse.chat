@@ -17,15 +17,15 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🌾 Pongal | pongal | **Make it:** draw a kolam, a pattern of dots and loops, with chalk outside your door. We've got a Rangoli maker in Games, too. **Ask at home:** what are we thankful for today? | Next festival |
 | 🪔 Diwali | idly | The festival of lights! It's in October or November, on the darkest night of the month, when there's no Moon. Say **Happy Diwali!** or **Shubh Deepavali!** | Shubh Deepavali! |
 | 🪔 Diwali | idly | Many families remember how Rama and Sita came home, and people lit rows of lamps to show them the way. Others tell of Krishna, and Jains and Sikhs have their own stories for this day. | So many stories |
-| 🪔 Diwali | idly | All of them are about light winning over darkness. That's why there's a lamp in every window. And sweets. *So many sweets.* | How many? |
+| 🪔 Diwali | idly | All of them are about light winning over darkness. That's why lamps shine in so many windows. And sweets. *So many sweets.* | How many? |
 | 🪔 Diwali | idly | **Make it:** shape a little lamp out of clay or dough, and paint it. Only a grown-up lights it, or you can put a battery light in it. **Ask at home:** who is a light in our family? | Next festival |
 | 🧧 Lunar New Year | bao | Xīnnián kuàilè! (*shin-nyen kwhy-luh*) That's *Happy New Year* in Mandarin. It's in January or February, at a new Moon. | Xīnnián kuàilè! |
 | 🧧 Lunar New Year | bao | An old story says a monster called Nian came every winter. Then people found out that it was afraid of red, of light and of loud noise. | So they made noise! |
 | 🧧 Lunar New Year | bao | And they still do! Red paper, lanterns, drums, and dumplings with the whole family. Each year has an animal. People in Korea and Vietnam have their own New Year parties then, too. | Which animal am I? |
-| 🧧 Lunar New Year | bao | **Find out:** with a grown-up, look up the animal for the year you were born. **Make it:** cut a lantern out of red paper. **Ask at home:** what do we want to do better this year? | Next festival |
+| 🧧 Lunar New Year | bao | **Find out:** with a grown-up, look up the animal for the year you were born. (Born in January or February? Look twice!) **Make it:** cut a lantern out of red paper. **Ask at home:** what do we want to do better this year? | Next festival |
 | 🌙 Eid al-Fitr | falafel | **Eid Mubarak!** (*eed moo-bah-rak*) It means *blessed Eid*. Muslim families all over the world celebrate it at the end of the month of Ramadan. | Eid Mubarak! |
 | 🌙 Eid al-Fitr | falafel | In Ramadan, many grown-ups don't eat or drink from dawn to sunset. They think of God, and of people who have less. Then somebody sees the thin new Moon, and it's Eid! | Look, the Moon! |
-| 🌙 Eid al-Fitr | falafel | There are prayers in the morning, new clothes, visits, sweets, and gifts for children. And everybody gives something, so that nobody goes without. | That's kind |
+| 🌙 Eid al-Fitr | falafel | There are prayers in the morning, new clothes, visits, sweets, and gifts for children. And before the prayers, families who can give something, so that nobody goes without. | That's kind |
 | 🌙 Eid al-Fitr | falafel | **Make it:** a card with a Moon and a star, for a neighbour. **Ask at home:** what could we share this week, and with whom? | Next festival |
 | 🎄 Christmas | brezel | **Merry Christmas!** Or, as they say in Germany, **Frohe Weihnachten!** (*froh-eh vy-nakh-ten*) For many people it's on 25 December. For some, it's in January. | Frohe Weihnachten! |
 | 🎄 Christmas | brezel | Christians celebrate that Jesus was born. The story says there was no room at the inn, so his first bed was a manger, a box for the animals' hay. A star showed the way. | A bed of hay |

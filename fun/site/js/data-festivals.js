@@ -48,7 +48,7 @@
  {
   "topic": "🪔 Diwali",
   "who": "idly",
-  "say": "All of them are about light winning over darkness. That's why there's a lamp in every window. And sweets. *So many sweets.*",
+  "say": "All of them are about light winning over darkness. That's why lamps shine in so many windows. And sweets. *So many sweets.*",
   "tap": "How many?"
  },
  {
@@ -78,7 +78,7 @@
  {
   "topic": "🧧 Lunar New Year",
   "who": "bao",
-  "say": "**Find out:** with a grown-up, look up the animal for the year you were born. **Make it:** cut a lantern out of red paper. **Ask at home:** what do we want to do better this year?",
+  "say": "**Find out:** with a grown-up, look up the animal for the year you were born. (Born in January or February? Look twice!) **Make it:** cut a lantern out of red paper. **Ask at home:** what do we want to do better this year?",
   "tap": "Next festival"
  },
  {
@@ -96,7 +96,7 @@
  {
   "topic": "🌙 Eid al-Fitr",
   "who": "falafel",
-  "say": "There are prayers in the morning, new clothes, visits, sweets, and gifts for children. And everybody gives something, so that nobody goes without.",
+  "say": "There are prayers in the morning, new clothes, visits, sweets, and gifts for children. And before the prayers, families who can give something, so that nobody goes without.",
   "tap": "That's kind"
  },
  {

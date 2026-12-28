@@ -5,12 +5,12 @@ name: tryit
 # Try it!
 
 The chat at /fun/tryit/ (shown by `site/js/guide.js`): small experiments with things from the kitchen. Each topic goes the same way: get your things,
-**guess first**, do it, look, and the why. No heat, no flames, no sharp tools, nothing to swallow. A wrong guess is never wrong, only interesting.
+**guess first**, do it, look, and the why. No heat, no flames, no sharp tools, nothing to swallow, no climbing; small things (coins, raisins, peas) stay away from babies. A wrong guess is never wrong, only interesting.
 Science in Study has the longer story. A new topic needs no code: add its rows.
 
 | topic | who | say | tap |
 |---|---|---|---|
-| hello | poori | I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! What shall we try? | - |
+| hello | poori | I have so many questions, and the kitchen is full of answers. 🔬 Three rules: bring a grown-up, always guess first, and don't eat or drink the experiment! Is there a baby about? Keep the small things up high. What shall we try? | - |
 | 🌶️ Running pepper | vada | You need: a plate with a little water, ground pepper, and a drop of washing-up liquid. Shake the pepper over the water, till it's nicely freckled. | Freckled! |
 | 🌶️ Running pepper | vada | **Guess first:** what will the pepper do when a soapy finger touches the water? Will it sink, swim over to you, or run away? | I've got a guess |
 | 🌶️ Running pepper | vada | Now dip a finger in the soap, and touch the middle of the water. | Whoa! 😮 |
@@ -19,7 +19,7 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 | 🍇 Dancing raisins | poori | **Guess first:** will the raisins float, or sink? | I've got a guess |
 | 🍇 Dancing raisins | poori | Drop them in, and wait a minute. Watch closely. Put on some music, if you like. | They're dancing! |
 | 🍇 Dancing raisins | poori | Bubbles stick to the wrinkles and lift the raisin, like tiny armbands. At the top they pop, and down it goes again. Try something smooth, like a pea. Does it dance as well? | Let me check |
-| 🌈 Walking water | dosa | You need: three glasses in a row, food colour, and two strips of kitchen paper. Fill the outside glasses with water: one yellow, one blue. The middle one stays empty. | All set |
+| 🌈 Walking water | dosa | You need: three glasses in a row, food colour, and two strips of kitchen paper. Fill the outside glasses nearly to the top: one yellow, one blue. The middle one stays empty. *Food colour stains, so put a tray underneath.* | All set |
 | 🌈 Walking water | dosa | Fold the strips long and thin. Each one goes from a full glass into the empty one, like a little bridge. | Two bridges |
 | 🌈 Walking water | dosa | **Guess first:** what will be in the middle glass after a few hours? | I've got a guess |
 | 🌈 Walking water | dosa | This one is slow. Go and play, and come back later. The water climbs through the tiny gaps in the paper, all by itself. Plants use tiny tubes, too, to help water climb. And yellow and blue make… | Green! 💚 |
@@ -35,10 +35,10 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 | 🖍️ Secret message | pierog | **Guess first:** what will happen when they paint over it? | I've got a guess |
 | 🖍️ Secret message | pierog | Give them the paper and a brush, and say: *paint this*. | There it is! |
 | 🖍️ Secret message | pierog | Crayon is made of wax, and wax and water don't mix. The paint stays off the letters. Raindrops roll off some leaves for the same reason: they have a thin coat of wax! | Clever leaves |
-| 🧻 Dry paper | onigiri | You need: a glass, a deep bowl of water, and a paper tissue. Push the tissue into the bottom of the glass, tight enough to stay there upside down. | Stuck in |
-| 🧻 Dry paper | onigiri | Now we'll push the glass under the water, upside down and very straight. **Guess first:** what will happen to the tissue? | I've got a guess |
+| 🧻 Dry paper | onigiri | You need: a clear plastic cup, a deep bowl of water, and a paper tissue. Push the tissue into the bottom of the cup, tight enough to stay there upside down. | Stuck in |
+| 🧻 Dry paper | onigiri | Now we'll push the cup under the water, upside down and very straight. **Guess first:** what will happen to the tissue? | I've got a guess |
 | 🧻 Dry paper | onigiri | Down it goes, straight as a lift, right to the bottom. Count to five. Then straight up again, and feel the tissue. | It's dry! 😮 |
-| 🧻 Dry paper | onigiri | The glass was never empty. It was full of air, and the air kept the water out. Do it again, but tip the glass a little. *Blub!* That's the air moving out. And now the tissue needs a holiday. | Blub blub |
+| 🧻 Dry paper | onigiri | The cup was never empty. It was full of air, and the air kept the water out. Do it again, but tip the cup a little. *Blub!* That's the air moving out. And now the tissue needs a holiday. | Blub blub |
 | 🔔 Singing spoon | churro | You need: a metal spoon and a string about as long as you are. Tie the spoon to the middle of the string. The string is for hands and ears, never for necks. | Tied on |
 | 🔔 Singing spoon | churro | Hold both ends, let the spoon swing against a table, and listen. *Ting.* A small, ordinary spoon. **Guess first:** will it change if the string touches your ears? | I've got a guess |
 | 🔔 Singing spoon | churro | Wind each end round a pointing finger. Press those fingers on the little flaps in front of your ears, not inside. Lean forward, and swing the spoon against the table again. | It's a big bell! 🔔 |
@@ -48,7 +48,7 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 | 🎨 Secret in black | bao | Wait a few minutes. No poking. | Colours! 🌈 |
 | 🎨 Secret in black | bao | Many black inks are a mix of colours. The water carries some of them further than others, so they come apart. Did yours stay black? Then try a different pen. *I've got a secret in the middle, too. It's mushrooms.* | Hello, mushrooms |
 | 📄 Paper race | injera | You need: two sheets of the same paper. That's all! Scrunch one into a tight ball. Leave the other one flat. | Scrunched |
-| 📄 Paper race | injera | Hold them up high, one in each hand, the flat one lying down like a tray. **Guess first:** if you let go together, which one lands first? | I've got a guess |
+| 📄 Paper race | injera | Stand on the floor and hold them up high, one in each hand, the flat one lying down like a tray. **Guess first:** if you let go together, which one lands first? | I've got a guess |
 | 📄 Paper race | injera | Three, two, one… drop! | The ball won! |
 | 📄 Paper race | injera | Both weigh the same. But the flat one has to push a lot more air out of the way. *I'm flat, so I know.* There's no air on the Moon: an astronaut dropped a hammer and a feather there, and they landed together! | A feather! 🪶 |
 | bye | poori | Did your guess come true? If not, even better: now you know something new! What shall we try next? | - |

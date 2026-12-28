@@ -78,7 +78,7 @@
  {
   "topic": "🌧️ Rainy day",
   "who": "brezel",
-  "say": "**Shadow theatre.** One lamp, one wall, two hands. A dog is easy. Can you make an elephant?",
+  "say": "**Shadow theatre.** One lamp, one wall, two hands. (Lamps get hot, so only the shadows may touch things.) A dog is easy. Can you make an elephant?",
   "tap": "Another one"
  },
  {
