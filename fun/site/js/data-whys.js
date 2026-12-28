@@ -40,6 +40,30 @@
   "tap": "I will!"
  },
  {
+  "topic": "🌈 Why are there rainbows?",
+  "who": "poori",
+  "say": "Because it's sunny and rainy at the same time! Sunlight goes into a raindrop, bounces off the back, and comes out again.",
+  "tap": "But why the colours?"
+ },
+ {
+  "topic": "🌈 Why are there rainbows?",
+  "who": "poori",
+  "say": "Sunlight has all the colours hiding in it. Going in and out of the drop bends each one a little differently, so they come out side by side.",
+  "tap": "Why is it a bow?"
+ },
+ {
+  "topic": "🌈 Why are there rainbows?",
+  "who": "poori",
+  "say": "It's really a whole circle! The ground gets in the way of the bottom half. People in aeroplanes sometimes see all of it.",
+  "tap": "A round rainbow!"
+ },
+ {
+  "topic": "🌈 Why are there rainbows?",
+  "who": "poori",
+  "say": "Make one! On a sunny morning or evening, stand with your back to the Sun, and ask a grown-up to spray a fine mist in front of you. Whose rainbow is it? Everybody sees their own.",
+  "tap": "Mine!"
+ },
+ {
   "topic": "🌙 Does the Moon follow me?",
   "who": "poori",
   "say": "It looks as if it does! You walk, it walks. You stop, it stops. But it isn't following you.",
@@ -184,6 +208,30 @@
   "tap": "I'll ask!"
  },
  {
+  "topic": "💨 Why do I burp and toot?",
+  "who": "poori",
+  "say": "Finally, a proper question! When you eat and drink, you swallow air, too. And what goes in must come out. If it comes back up: *buuurp!*",
+  "tap": "And the other end?"
+ },
+ {
+  "topic": "💨 Why do I burp and toot?",
+  "who": "poori",
+  "say": "Some of the air goes the long way round. And deep in your tummy live tiny helpers, far too small to see. They eat your leftovers, and they make gas.",
+  "tap": "So that's a toot?"
+ },
+ {
+  "topic": "💨 Why do I burp and toot?",
+  "who": "poori",
+  "say": "That's a toot! Most people do it about ten times a day. Teachers. Kings. Grandmothers. *Everybody.*",
+  "tap": "Even you?"
+ },
+ {
+  "topic": "💨 Why do I burp and toot?",
+  "who": "poori",
+  "say": "I'm a poori. I'm *nothing but* hot air. Now ask at home: what does your family call it? Every family has its own word. (And then we say *excuse me*.)",
+  "tap": "Excuse me!"
+ },
+ {
   "topic": "🍬 Why not sweets all day?",
   "who": "poori",
   "say": "I asked this, too. Every day. Here's the trouble: you aren't the only one who likes sugar.",
@@ -314,6 +362,156 @@
   "who": "poori",
   "say": "Next time a grown-up cuts one, stand near, then far away. Who cries first? And look at the rings: how many can you count?",
   "tap": "I'm not crying!"
+ },
+ {
+  "topic": "⚡ Why does thunder boom?",
+  "who": "poori",
+  "say": "Because of lightning! A flash makes the air around it hotter than the outside of the Sun, all in a blink.",
+  "tap": "Why does that boom?"
+ },
+ {
+  "topic": "⚡ Why does thunder boom?",
+  "who": "poori",
+  "say": "Hot air needs more room, and it wants it *now*. It pushes out so fast that the air goes BOOM. Thunder is the sound of lightning.",
+  "tap": "Why does it come late?"
+ },
+ {
+  "topic": "⚡ Why does thunder boom?",
+  "who": "poori",
+  "say": "Light is much, much faster than sound. The flash reaches you at once. The boom comes puffing along behind.",
+  "tap": "How far away is it?"
+ },
+ {
+  "topic": "⚡ Why does thunder boom?",
+  "who": "poori",
+  "say": "From *inside* the house, count the seconds from flash to boom. Every three seconds is about a kilometre. And if you're outside and hear thunder, go in straight away!",
+  "tap": "One, two, three…"
+ },
+ {
+  "topic": "🫢 Why do I get hiccups?",
+  "who": "poori",
+  "say": "Under your lungs is a big, flat muscle that helps you breathe. Sometimes it gives a sudden jump, and you gulp in air.",
+  "tap": "Why does it go hic?"
+ },
+ {
+  "topic": "🫢 Why do I get hiccups?",
+  "who": "poori",
+  "say": "A little door in your throat snaps shut in the middle of the gulp. *Hic!* That's the door.",
+  "tap": "But what is it for?"
+ },
+ {
+  "topic": "🫢 Why do I get hiccups?",
+  "who": "poori",
+  "say": "Nobody knows for sure! Babies even hiccup *before* they're born. Scientists have ideas, but no answer yet. Maybe you'll find it.",
+  "tap": "How do I stop it?"
+ },
+ {
+  "topic": "🫢 Why do I get hiccups?",
+  "who": "poori",
+  "say": "They nearly always stop by themselves. Everybody has a trick, and no trick works every time. Ask three people for theirs. Whose is the silliest?",
+  "tap": "Hic! I'll ask!"
+ },
+ {
+  "topic": "🛁 Why do fingers wrinkle?",
+  "who": "poori",
+  "say": "You've been in the bath a long time, haven't you? People used to think that skin just soaks up water, like a sponge.",
+  "tap": "Doesn't it?"
+ },
+ {
+  "topic": "🛁 Why do fingers wrinkle?",
+  "who": "poori",
+  "say": "That isn't the whole story. Your *body* does it! It makes the tiny blood tubes in your fingertips narrower, and the skin on top folds up.",
+  "tap": "But why?"
+ },
+ {
+  "topic": "🛁 Why do fingers wrinkle?",
+  "who": "poori",
+  "say": "Perhaps to help you hold wet things. The wrinkles let the water run away, like the grooves on a tyre. Scientists are still arguing about it.",
+  "tap": "Clever fingers!"
+ },
+ {
+  "topic": "🛁 Why do fingers wrinkle?",
+  "who": "poori",
+  "say": "Next bath time, be a wrinkle scientist. Which wrinkle first, your fingers or your toes? Does your tummy ever wrinkle?",
+  "tap": "Off to the bath!"
+ },
+ {
+  "topic": "🥶 Why do I get goosebumps?",
+  "who": "poori",
+  "say": "Look closely at one. There's a tiny hair in the middle! Under every little hair is a tiny muscle. When it pulls, the hair stands up, and the skin makes a bump.",
+  "tap": "But why?"
+ },
+ {
+  "topic": "🥶 Why do I get goosebumps?",
+  "who": "poori",
+  "say": "It works very well if you're furry. A cat's fur stands up and keeps warm air in, like a thick blanket. And a scared cat looks *twice* as big!",
+  "tap": "But I'm not furry!"
+ },
+ {
+  "topic": "🥶 Why do I get goosebumps?",
+  "who": "poori",
+  "say": "No. Long, long ago, our family was much hairier. The fur went, but the little muscles stayed. They're still trying to help.",
+  "tap": "Why with music, too?"
+ },
+ {
+  "topic": "🥶 Why do I get goosebumps?",
+  "who": "poori",
+  "say": "Big feelings can do it, too: a fright, or a song you love. Which song gives your grown-up goosebumps? Play it, and watch their arms!",
+  "tap": "Let's play it!"
+ },
+ {
+  "topic": "🌶️ Why are chillies hot?",
+  "who": "poori",
+  "say": "They aren't really hot. You can keep one in the fridge, and it still burns! It plays a trick on your tongue.",
+  "tap": "What trick?"
+ },
+ {
+  "topic": "🌶️ Why are chillies hot?",
+  "who": "poori",
+  "say": "Your mouth has little alarms that shout *hot!* when your soup is too hot. Something in the chilli sets off the very same alarms.",
+  "tap": "Why is it so mean?"
+ },
+ {
+  "topic": "🌶️ Why are chillies hot?",
+  "who": "poori",
+  "say": "To stop animals from chewing up its seeds. But birds hardly feel it! They swallow the seeds whole, and drop them far away, to grow. So the chilli is choosy.",
+  "tap": "How do I stop the fire?"
+ },
+ {
+  "topic": "🌶️ Why are chillies hot?",
+  "who": "poori",
+  "say": "Try yoghurt or milk. They work better than water. And wash your hands before you touch your eyes! Now ask: who at home eats the hottest food? Who only says so?",
+  "tap": "Pass the yoghurt!"
+ },
+ {
+  "topic": "🌍 Why don't we fall off?",
+  "who": "poori",
+  "say": "The Earth is a ball, and there are people all the way round it. So why doesn't anybody drop off the bottom?",
+  "tap": "Yes, why?"
+ },
+ {
+  "topic": "🌍 Why don't we fall off?",
+  "who": "poori",
+  "say": "Because the Earth pulls everything towards its *middle*. That pull is called gravity. \"Down\" just means \"towards the middle of the Earth\".",
+  "tap": "So nobody's upside down?"
+ },
+ {
+  "topic": "🌍 Why don't we fall off?",
+  "who": "poori",
+  "say": "Nobody! Everybody's feet point to the middle, and everybody's sky is up. People on the other side may be wondering about *you*.",
+  "tap": "Why does it pull?"
+ },
+ {
+  "topic": "🌍 Why don't we fall off?",
+  "who": "poori",
+  "say": "Everything pulls on everything, even you, a tiny bit. The bigger the thing, the bigger the pull. *Why* it's like that is one of the biggest questions there is.",
+  "tap": "I like big questions!"
+ },
+ {
+  "topic": "🌍 Why don't we fall off?",
+  "who": "poori",
+  "say": "Take an orange and two small toys. Stand them on it, feet towards the middle, one on each side. Now turn the orange. Which one is upside down?",
+  "tap": "It depends!"
  },
  {
   "topic": "bye",

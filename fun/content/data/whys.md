@@ -15,6 +15,10 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | 🔵 Why is the sky blue? | poori | Light travels in waves, and blue ones are short and quick. Tiny bits of air bounce the short waves about most easily. | Then why red sunsets? |
 | 🔵 Why is the sky blue? | poori | In the evening, sunlight comes through much more air. Most of the blue gets thrown away on the journey, and the reds are what's left for you. | Ohhh! |
 | 🔵 Why is the sky blue? | poori | Next time the sky turns orange, find ten different colours in it. (Never look straight at the Sun, though. It's rude, and it hurts your eyes.) | I will! |
+| 🌈 Why are there rainbows? | poori | Because it's sunny and rainy at the same time! Sunlight goes into a raindrop, bounces off the back, and comes out again. | But why the colours? |
+| 🌈 Why are there rainbows? | poori | Sunlight has all the colours hiding in it. Going in and out of the drop bends each one a little differently, so they come out side by side. | Why is it a bow? |
+| 🌈 Why are there rainbows? | poori | It's really a whole circle! The ground gets in the way of the bottom half. People in aeroplanes sometimes see all of it. | A round rainbow! |
+| 🌈 Why are there rainbows? | poori | Make one! On a sunny morning or evening, stand with your back to the Sun, and ask a grown-up to spray a fine mist in front of you. Whose rainbow is it? Everybody sees their own. | Mine! |
 | 🌙 Does the Moon follow me? | poori | It looks as if it does! You walk, it walks. You stop, it stops. But it isn't following you. | Then why does it look so? |
 | 🌙 Does the Moon follow me? | poori | Because it's so far away. When you walk, near things slide past quickly, like a wall or a tree. Far things hardly seem to move. | But why? |
 | 🌙 Does the Moon follow me? | poori | A few steps change a lot for a tree that's two steps away. For the Moon, they change almost nothing: it's further than going round the whole Earth nine times! | Wow! |
@@ -39,6 +43,10 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | 🦷 Why do my teeth fall out? | poori | The new tooth grows underneath. As it comes up, the root of the baby tooth slowly melts away. With no root to hold it, it wobbles. | Does it hurt? |
 | 🦷 Why do my teeth fall out? | poori | Mostly not much, because there's hardly any root left. Let it wobble until it's ready. And look after the new ones: there isn't a third set! | Not even one? |
 | 🦷 Why do my teeth fall out? | poori | Not even one. Sharks get thousands. It's not fair at all. Ask your grown-ups: who remembers their first wobbly tooth, and where did it go? | I'll ask! |
+| 💨 Why do I burp and toot? | poori | Finally, a proper question! When you eat and drink, you swallow air, too. And what goes in must come out. If it comes back up: *buuurp!* | And the other end? |
+| 💨 Why do I burp and toot? | poori | Some of the air goes the long way round. And deep in your tummy live tiny helpers, far too small to see. They eat your leftovers, and they make gas. | So that's a toot? |
+| 💨 Why do I burp and toot? | poori | That's a toot! Most people do it about ten times a day. Teachers. Kings. Grandmothers. *Everybody.* | Even you? |
+| 💨 Why do I burp and toot? | poori | I'm a poori. I'm *nothing but* hot air. Now ask at home: what does your family call it? Every family has its own word. (And then we say *excuse me*.) | Excuse me! |
 | 🍬 Why not sweets all day? | poori | I asked this, too. Every day. Here's the trouble: you aren't the only one who likes sugar. | Who else does? |
 | 🍬 Why not sweets all day? | poori | Tiny germs live on your teeth, far too small to see. They eat the sugar, and make sour acid. The acid can make holes in your teeth. | Naughty germs! |
 | 🍬 Why not sweets all day? | poori | And a tummy full of sweets has no room for the things that help you grow, like beans, fruit, rice and vegetables. | But why are they so nice? |
@@ -61,4 +69,29 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | 🧅 Why do onions sting? | poori | The gas floats up to your eyes, and they don't like it. So they make tears, to wash it away. You aren't sad. Your eyes are doing the dishes. | Why does it do that? |
 | 🧅 Why do onions sting? | poori | To say *don't eat me!* An onion can't run away. So it stings anybody who takes a bite. It hasn't met a cook before. | Poor onion! |
 | 🧅 Why do onions sting? | poori | Next time a grown-up cuts one, stand near, then far away. Who cries first? And look at the rings: how many can you count? | I'm not crying! |
+| ⚡ Why does thunder boom? | poori | Because of lightning! A flash makes the air around it hotter than the outside of the Sun, all in a blink. | Why does that boom? |
+| ⚡ Why does thunder boom? | poori | Hot air needs more room, and it wants it *now*. It pushes out so fast that the air goes BOOM. Thunder is the sound of lightning. | Why does it come late? |
+| ⚡ Why does thunder boom? | poori | Light is much, much faster than sound. The flash reaches you at once. The boom comes puffing along behind. | How far away is it? |
+| ⚡ Why does thunder boom? | poori | From *inside* the house, count the seconds from flash to boom. Every three seconds is about a kilometre. And if you're outside and hear thunder, go in straight away! | One, two, three… |
+| 🫢 Why do I get hiccups? | poori | Under your lungs is a big, flat muscle that helps you breathe. Sometimes it gives a sudden jump, and you gulp in air. | Why does it go hic? |
+| 🫢 Why do I get hiccups? | poori | A little door in your throat snaps shut in the middle of the gulp. *Hic!* That's the door. | But what is it for? |
+| 🫢 Why do I get hiccups? | poori | Nobody knows for sure! Babies even hiccup *before* they're born. Scientists have ideas, but no answer yet. Maybe you'll find it. | How do I stop it? |
+| 🫢 Why do I get hiccups? | poori | They nearly always stop by themselves. Everybody has a trick, and no trick works every time. Ask three people for theirs. Whose is the silliest? | Hic! I'll ask! |
+| 🛁 Why do fingers wrinkle? | poori | You've been in the bath a long time, haven't you? People used to think that skin just soaks up water, like a sponge. | Doesn't it? |
+| 🛁 Why do fingers wrinkle? | poori | That isn't the whole story. Your *body* does it! It makes the tiny blood tubes in your fingertips narrower, and the skin on top folds up. | But why? |
+| 🛁 Why do fingers wrinkle? | poori | Perhaps to help you hold wet things. The wrinkles let the water run away, like the grooves on a tyre. Scientists are still arguing about it. | Clever fingers! |
+| 🛁 Why do fingers wrinkle? | poori | Next bath time, be a wrinkle scientist. Which wrinkle first, your fingers or your toes? Does your tummy ever wrinkle? | Off to the bath! |
+| 🥶 Why do I get goosebumps? | poori | Look closely at one. There's a tiny hair in the middle! Under every little hair is a tiny muscle. When it pulls, the hair stands up, and the skin makes a bump. | But why? |
+| 🥶 Why do I get goosebumps? | poori | It works very well if you're furry. A cat's fur stands up and keeps warm air in, like a thick blanket. And a scared cat looks *twice* as big! | But I'm not furry! |
+| 🥶 Why do I get goosebumps? | poori | No. Long, long ago, our family was much hairier. The fur went, but the little muscles stayed. They're still trying to help. | Why with music, too? |
+| 🥶 Why do I get goosebumps? | poori | Big feelings can do it, too: a fright, or a song you love. Which song gives your grown-up goosebumps? Play it, and watch their arms! | Let's play it! |
+| 🌶️ Why are chillies hot? | poori | They aren't really hot. You can keep one in the fridge, and it still burns! It plays a trick on your tongue. | What trick? |
+| 🌶️ Why are chillies hot? | poori | Your mouth has little alarms that shout *hot!* when your soup is too hot. Something in the chilli sets off the very same alarms. | Why is it so mean? |
+| 🌶️ Why are chillies hot? | poori | To stop animals from chewing up its seeds. But birds hardly feel it! They swallow the seeds whole, and drop them far away, to grow. So the chilli is choosy. | How do I stop the fire? |
+| 🌶️ Why are chillies hot? | poori | Try yoghurt or milk. They work better than water. And wash your hands before you touch your eyes! Now ask: who at home eats the hottest food? Who only says so? | Pass the yoghurt! |
+| 🌍 Why don't we fall off? | poori | The Earth is a ball, and there are people all the way round it. So why doesn't anybody drop off the bottom? | Yes, why? |
+| 🌍 Why don't we fall off? | poori | Because the Earth pulls everything towards its *middle*. That pull is called gravity. "Down" just means "towards the middle of the Earth". | So nobody's upside down? |
+| 🌍 Why don't we fall off? | poori | Nobody! Everybody's feet point to the middle, and everybody's sky is up. People on the other side may be wondering about *you*. | Why does it pull? |
+| 🌍 Why don't we fall off? | poori | Everything pulls on everything, even you, a tiny bit. The bigger the thing, the bigger the pull. *Why* it's like that is one of the biggest questions there is. | I like big questions! |
+| 🌍 Why don't we fall off? | poori | Take an orange and two small toys. Stand them on it, feet towards the middle, one on each side. Now turn the orange. Which one is upside down? | It depends! |
 | bye | poori | And if somebody asks you a *why* you can't answer, say the cleverest words I know: "I don't know. Let's find out!" What else shall we wonder about? | - |
