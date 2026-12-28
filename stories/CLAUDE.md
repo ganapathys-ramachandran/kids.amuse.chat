@@ -31,7 +31,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   its entry in `art/site/js/scenes.js` names the story back with `story:`, for "📖 Read its story". `tests/links.test.js` checks both ways. Seven so far.
 
 - **🌙 A story for tonight** (loop, 2026-12-28): the home page's "Bedtime" opened the whole bookshelf, so a tired parent still had to choose. Stories with
-  `bedtime: yes` (14: 11 proverbs, 2 Little Stories, 1 Tenali Raman) take turns on a second card under the proverb, `#tonight`; `of-the-day.js` picks both by
+  `bedtime: yes` (15: 11 proverbs, 2 Little Stories, 2 Tenali Raman) take turns on a second card under the proverb, `#tonight`; `of-the-day.js` picks both by
   date and never shows one story in both. Read each in full before adding it: calm, warm ending, no danger (tested words). Left out on purpose: the
   Ramayana's battle, the toothache, the hunters' trap.
 
@@ -107,7 +107,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - 🪔 Little Stories of the Gods (`little-gods/`, sacred): mango of wisdom, laughing moon, butter pot, Govardhana,
   Sudama, Dhruva, Prahlada (Narasimha: "the proud king's power came to an end").
 - 😄 Tenali Raman (`tenali-raman/`, new category `funny`): thieves water the garden, counting crows, pot of wisdom,
-  the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). Skipped cruel ones (golden mangoes, hot milk cat).
+  the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). 6 (2026-12-28): the root of the laddu
+  (told online as the root of the rasgulla, a sweet far younger than this king; the visitor is a guest, never the joke). Skipped cruel ones (golden mangoes, hot milk cat).
 
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise

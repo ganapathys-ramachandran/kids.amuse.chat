@@ -291,6 +291,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "root-of-the-laddu",
+  "title": "The Root of the Laddu",
+  "picture": "🍬🌱",
+  "riddle": "The visitor looked under his laddu. What was he hoping to find?",
+  "hint": "Every plant has one, and it hides under the ground.",
+  "answer": "root"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "root-of-the-laddu",
+  "title": "லட்டின் வேர்",
+  "picture": "🍬🌱",
+  "riddle": "விருந்தினர் லட்டின் அடியில் எதைத் தேடினார்?",
+  "hint": "ஒவ்வொரு செடிக்கும் இருக்கும். மண்ணுக்கு அடியில் ஒளிந்திருக்கும்.",
+  "answer": "வேர்"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
