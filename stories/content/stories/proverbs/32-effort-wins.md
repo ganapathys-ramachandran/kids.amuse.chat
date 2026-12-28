@@ -3,6 +3,9 @@ title: Effort Brings the Prize
 emoji: 🪁💪
 summary: Muyarchi thiruvinai aakkum: effort brings success. (This one comes from the Thirukkural!) Arun's kite will not fly, however hard he runs.
 moral: Keep trying, and change a little each time.
+riddle: Arun made it from old newspaper, and it flew on the seventh try. What was it?
+hint: It has a tail and a string, and it loves the wind.
+answer: kite
 ---
 
 ## 🪁😞

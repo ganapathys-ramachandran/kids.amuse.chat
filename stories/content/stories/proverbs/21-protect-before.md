@@ -3,6 +3,9 @@ title: Take Care Before Trouble Comes
 emoji: 🪥🦷
 summary: Varumun kaappom: protect yourself before trouble comes. Arun says brushing at night is a waste of time.
 moral: Good habits today keep troubles away tomorrow.
+riddle: What did Arun forget to brush at night?
+hint: You need them to bite and to smile.
+answer: teeth
 ---
 
 ## 🌙😴

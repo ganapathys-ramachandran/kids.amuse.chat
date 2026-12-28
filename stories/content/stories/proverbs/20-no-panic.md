@@ -3,6 +3,9 @@ title: Work Done Calmly Does Not Scatter
 emoji: 🧘🌾
 summary: Padharaadha kaariyam sidharaadhu: a job done without panic will not fall apart. Meena has a big project due tomorrow.
 moral: Stay calm and go step by step; panic spoils good work.
+riddle: Meena was in a panic. What did Thatha tell her to drink first?
+hint: It has no colour at all.
+answer: water
 ---
 
 ## 📚😱

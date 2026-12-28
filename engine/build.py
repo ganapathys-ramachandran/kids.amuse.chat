@@ -616,13 +616,19 @@ def riddle_of(meta: dict, where: str) -> dict | None:
 def riddles_js(shelf: Path) -> tuple[str, str]:
     """Every story's riddle -> data-trace-tales.js, the Magic pencil's Stories book."""
     rows = []
-    for book in sorted(shelf.glob("*/book.md"), key=lambda b: (int(front_matter(b.read_text(encoding="utf-8"), rel(b))[0]["order"]), b.parent.name)):
+    def place(book: Path) -> tuple:  # the same order as the bookshelf, with the daily proverbs last
+        meta = front_matter(book.read_text(encoding="utf-8"), rel(book))[0]
+        return meta.get("daily") == "yes", int(meta["order"]), book.parent.name
+
+    for book in sorted(shelf.glob("*/book.md"), key=place):
         for md in sorted(book.parent.glob("[0-9]*.md")):
             m = STORY_FILE_RX.fullmatch(md.name)
             meta = front_matter(md.read_text(encoding="utf-8"), rel(md))[0]
             riddle, lang = riddle_of(meta, rel(md)), (m.group(3) or "en") if m else ""
             if riddle and lang in PENCIL_LANGS:
-                rows.append({"lang": lang, "book": book.parent.name, "story": m.group(2), "title": meta["title"], "picture": meta["emoji"], **riddle})
+                own = book.with_name(f"book.{lang}.md")
+                named = front_matter((own if own.exists() else book).read_text(encoding="utf-8"), rel(book))[0]
+                rows.append({"lang": lang, "book": book.parent.name, "shelf": f'{named.get("emoji") or front_matter(book.read_text(encoding="utf-8"), rel(book))[0]["emoji"]} {named["title"]}', "story": m.group(2), "title": meta["title"], "picture": meta["emoji"], **riddle})
     return data_file("trace-tales", f"the stories in {rel(shelf)}", rows)
 
 

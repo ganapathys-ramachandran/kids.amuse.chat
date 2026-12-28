@@ -3,6 +3,9 @@ title: Live Together, Gain a Crore
 emoji: 🤝🏘️
 summary: Koodi vaazhndhaal kodi nanmai: living together brings a crore of good things. The well runs dry and the village has to share.
 moral: When we share and live together, everyone is better off.
+riddle: Where did everyone in Poonthottam get water that summer?
+hint: It is a deep, round hole with water at the bottom.
+answer: well
 ---
 
 ## 🏜️🪣

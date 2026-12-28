@@ -3,6 +3,9 @@ title: Remember Those Who Gave You Salt
 emoji: 🧂🙏
 summary: Uppittavarai ullalavum ninai: remember all your life the ones who gave you salt. Meena wins a prize and remembers who helped her.
 moral: Never forget those who helped you; gratitude makes the heart rich.
+riddle: What did Meena get on the stage for her drawing?
+hint: It is shiny, and it hangs round your neck.
+answer: medal
 ---
 
 ## 🏆🎉

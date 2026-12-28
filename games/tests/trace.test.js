@@ -178,9 +178,11 @@ test("writing the strokes in order is noticed, for every letter", () => {
 });
 
 test("on rails a very shaky finger still writes every letter, and the ink never leaves it", () => {
-  let seed = 7;
+  let seed = 1;
   const shake = () => (((seed = (seed * 16807) % 2147483647) / 2147483647) - 0.5) * 44; // up to 22 each way
-  for (const [letter, raw] of STROKES) {
+  // Each letter gets the same wobbles whatever else is in the table: three different shaky fingers.
+  for (const [letter, raw, first] of [...STROKES].flatMap(([l, r]) => [7, 77, 777].map((n) => [l, r, n]))) {
+    seed = first;
     const { strokes, scale } = L.fitStrokes(raw, 600, 440, 62, 3.2);
     const g = L.follower(strokes, RAILS * Math.max(0.8, Math.min(1, scale / 3.2)));
     for (const s of strokes) {
@@ -192,6 +194,19 @@ test("on rails a very shaky finger still writes every letter, and the ink never 
     const own = strokes.flatMap((s) => L.evenly(s, 1));
     for (const p of g.inked().flat()) assert.ok(own.some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.5), letter);
   }
+});
+
+test("on rails: a tiny stroke is done once it is started in the right place", () => {
+  const g = L.follower([[[300, 50], [300, 85]], [[100, 50], [500, 50]]], RAILS);
+  g.add([500, 380], [500, 380]);
+  g.lift();
+  assert.equal(g.stroke(), 0, "not from far away");
+  g.add([300, 50], [300, 50]);
+  g.lift();
+  assert.equal(g.stroke(), 1);
+  g.add([100, 50], [100, 50]);
+  g.lift();
+  assert.equal(g.stroke(), 1, "a long stroke needs more than a tap");
 });
 
 test("on rails: the wrong place gets nowhere, most of a stroke is enough, a short try is not", () => {
@@ -338,14 +353,14 @@ test("the Stories book: a page and an address for every riddle, an answer we can
   assert.equal(books[0].letters.find((r) => r.key === "en-tales/jackal-and-drum").riddleTitle, "The Jackal and the ____");
   assert.equal(books[1].letters.find((r) => r.key === "ta-tales/blue-jackal").riddleTitle, "____ நரி");
   for (const s of books) {
-    assert.ok(s.letters.length >= 41, s.key);
+    assert.ok(s.letters.length >= 92, s.key);
     assert.equal(new Set(s.letters.map((r) => r.key)).size, s.letters.length, "each story has its own address");
     for (const r of s.letters) {
       assert.ok(L.strokesOf(r.letter, STROKES, SIGNS), `${r.key}: ${r.letter} has a letter with no row in trace-strokes.md`);
       assert.match(r.key, new RegExp(`^${s.key}/[a-z0-9-]+$`));
       assert.match(r.read, s.lang === "en" ? /^\.\.\/\.\.\/stories\/[a-z-]+\/[a-z0-9-]+\/$/ : /^\.\.\/\.\.\/stories\/[a-z-]+\/[a-z0-9-]+\/ta\/$/);
       assert.ok(!r.riddleTitle.toLowerCase().includes(r.letter.toLowerCase()), `${r.key}: the title gives it away`);
-      assert.ok(r.title && r.picture && r.question.endsWith("?") && r.hint.length <= 190 && !r.question.includes(r.letter), r.key);
+      assert.ok(r.title && r.picture && r.shelf && r.question.endsWith("?") && r.hint.length <= 190 && !r.question.includes(r.letter), r.key);
       assert.doesNotMatch(JSON.stringify(r), /undefined|null/);
     }
   }

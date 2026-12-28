@@ -3,6 +3,9 @@ title: Know How Deep Before You Step In
 emoji: 🏞️🦶
 summary: Aazham theriyaamal kaalai vidaadhe: don't put your foot in until you know how deep it is. Arun is about to jump into the pond.
 moral: Think and check before you rush in.
+riddle: What did Thatha push into the pond to see how deep it was?
+hint: It is long and thin, and made of wood.
+answer: stick
 ---
 
 ## ☀️🏞️

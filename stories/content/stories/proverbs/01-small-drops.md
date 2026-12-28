@@ -3,6 +3,9 @@ title: Small Drops Make a Big Flood
 emoji: 💧🌊
 summary: Siru thuli peru vellam: small drops make a big flood. Meena wants a cycle, and a little tin box helps.
 moral: Little things, done every day, add up to something big.
+riddle: What did Meena drop into the tin box every day?
+hint: It is small, round and made of metal.
+answer: coin
 ---
 
 ## 🚲😢

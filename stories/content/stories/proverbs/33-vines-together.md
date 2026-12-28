@@ -3,6 +3,9 @@ title: Even Thin Vines Are Strong Together
 emoji: 🌿🤝
 summary: Adamban kodiyum thirandaal midukku: even the thin adamban vine is strong when it is bundled together. A fallen branch blocks the way to school.
 moral: Small strengths, joined together, become a big one.
+riddle: Muthu Anna twisted many vines together. What did they become?
+hint: You can pull things with it, or skip with it.
+answer: rope
 ---
 
 ## 🌳🛤️

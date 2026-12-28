@@ -3,6 +3,9 @@ title: Why Is a Fly at the Blacksmith's?
 emoji: 🔨🪰
 summary: Irumbu adikkira idaththil eekku enna velai: what work does a fly have where they hammer iron? Arun pokes his nose into the grown-ups' work.
 moral: Don't meddle in things you don't understand; ask, watch and learn instead.
+riddle: Who was buzzing around the hot forge?
+hint: It has two wings, and it loves your mango.
+answer: fly
 ---
 
 ## 🔨🔥

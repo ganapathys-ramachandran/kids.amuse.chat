@@ -3,6 +3,9 @@ title: The Frog Gives Itself Away
 emoji: 🐸📢
 summary: Nunalum than vaayaal kedum: the frog gets into trouble through its own mouth. Arun hides the last laddu and then cannot stop talking about it.
 moral: Think before you speak; our own words can give us away.
+riddle: What did Arun hide in his schoolbag?
+hint: It is a sweet, round like a ball.
+answer: laddu
 ---
 
 ## 🐸🌙

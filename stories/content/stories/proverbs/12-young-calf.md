@@ -3,6 +3,9 @@ title: The Young Calf Knows No Fear
 emoji: 🐄🎤
 summary: Ilankandru bayam ariyaadhu: a young calf does not know fear. Little Selvi is brave on stage when the big children are shy.
 moral: Be brave like the young calf, and let the old cow's wisdom guide your courage.
+riddle: Selvi sang a song on the stage. What was it about?
+hint: It shines at night, and it changes its shape.
+answer: moon
 ---
 
 ## 🐄🐮

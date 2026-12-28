@@ -337,6 +337,7 @@
   // Follows the strokes in order: the ink runs along the letter towards the finger, only forwards. Lifting half way is
   // fine, wobbling is fine, and the wrong end or the wrong stroke simply gets nowhere.
   const AHEAD = 7; // how many points further on the ink may run to in one step
+  const TINY = 4; // points on a path, each a third of the finger's reach apart
   function follower(strokes, reach) {
     const paths = strokes.map((s) => evenly(s, reach / 3));
     const total = paths.reduce((n, p) => n + p.length, 0);
@@ -355,9 +356,10 @@
       if (i >= path.length - 1) [k, i] = [k + 1, -1];
     }
     const add = (a, b) => evenly([a, b], reach / 3).forEach(step);
-    // The finger is up: a stroke that is nearly finished counts as finished.
+    // The finger is up: a stroke that is nearly finished counts as finished. So does a tiny one, like a dot, that was
+    // started in the right place: it is shorter than a finger's own wobble.
     function lift() {
-      if (paths[k] && i >= 0 && (i + 1) / paths[k].length >= PASS) [k, i] = [k + 1, -1];
+      if (paths[k] && i >= 0 && ((i + 1) / paths[k].length >= PASS || paths[k].length <= TINY)) [k, i] = [k + 1, -1];
     }
     // Is this a sensible place to put the pencil down?
     const starts = (p) => k >= paths.length || apart(paths[k][Math.max(0, i)], p) <= reach * 1.5;
@@ -394,7 +396,7 @@
       // One page for each story that has a riddle. Its own address (#ta-tales/blue-jackal) is what the story links to.
       const told = tales.filter((r) => r.lang === lang).map((r) => ({
         letter: r.answer, say: lang === "ta" ? `${r.answer}! ${r.picture}` : `You wrote ${r.answer}! ${r.picture}`, picture: r.picture, about: "", title: r.title, riddleTitle: blankOut(r.title, r.answer),
-        question: r.riddle, hint: `${r.hint} ${begins(r.answer, lang)}`, key: `${lang}-tales/${r.story}`, read: `../../stories/${r.book}/${r.story}/${lang === "en" ? "" : `${lang}/`}`,
+        question: r.riddle, hint: `${r.hint} ${begins(r.answer, lang)}`, key: `${lang}-tales/${r.story}`, shelf: r.shelf, read: `../../stories/${r.book}/${r.story}/${lang === "en" ? "" : `${lang}/`}`,
       }));
       if (told.length) list.push({ key: `${lang}-tales`, label, lang, kind: "tales", letters: told });
     }

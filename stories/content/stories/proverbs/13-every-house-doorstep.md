@@ -3,6 +3,9 @@ title: Every House Has a Doorstep
 emoji: 🏠🚪
 summary: Veettukku veedu vaasappadi: every house has a doorstep. Meena thinks her friend's family has no troubles at all.
 moral: Every family has its own troubles, so be kind and do not compare.
+riddle: Paati sent hot idlis to Priya's family. What else did she send?
+hint: It is thin, hot and peppery, and good for a cold.
+answer: rasam
 ---
 
 ## 🏠✨

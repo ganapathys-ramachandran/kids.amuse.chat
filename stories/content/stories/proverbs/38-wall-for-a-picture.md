@@ -3,6 +3,9 @@ title: You Need a Wall to Paint a Picture
 emoji: 🧱🎨
 summary: Suvar irundhaaldhaan siththiram varaiya mudiyum: only if there is a wall can you paint a picture. Meena is too busy painting to eat or sleep.
 moral: Look after your body first. Everything else is painted on it.
+riddle: What do you need first of all to paint a big picture on?
+hint: A house has four of them, or more.
+answer: wall
 ---
 
 ## 🎨🌙

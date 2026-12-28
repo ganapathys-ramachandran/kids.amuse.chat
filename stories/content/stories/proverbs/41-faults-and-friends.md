@@ -3,6 +3,9 @@ title: If You Count Faults, You Lose Your Family
 emoji: 🔍👨‍👩‍👧
 summary: Kutram paarkkil sutram illai: if you keep looking for faults, you will have no family left. Arun writes a list of everything that is wrong with everyone.
 moral: Nobody is perfect. Love them anyway, as they love you.
+riddle: What did Arun make out of his silly list?
+hint: It is made of paper, and it floats.
+answer: boat
 ---
 
 ## 📝😤

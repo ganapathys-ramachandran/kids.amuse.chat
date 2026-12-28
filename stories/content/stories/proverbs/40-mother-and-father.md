@@ -3,6 +3,9 @@ title: Mother and Father, the First Gods We Know
 emoji: 👨‍👩‍👧‍👦🪔
 summary: Annaiyum pidhaavum munnari dheivam: mother and father are the first gods we know. Meena's teacher asks the class to draw a god they have seen.
 moral: Notice the people who care for you every day, and thank them.
+riddle: Amma always kept the softest one for Meena. What was it?
+hint: It is white and round, and steamed for breakfast.
+answer: idli
 ---
 
 ## 🛕❓

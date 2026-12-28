@@ -3,6 +3,9 @@ title: Even an Elephant Can Slip
 emoji: 🐘🍌
 summary: Yaanaikkum adi sarukkum: even an elephant can slip. Meena makes one mistake in the spelling contest, and Thatha tells her about the temple elephant.
 moral: Everyone makes mistakes, even the best. Get up and try again.
+riddle: Lakshmi the elephant slipped on a peel. Which fruit was it from?
+hint: It is long and yellow, and monkeys love it.
+answer: banana
 ---
 
 ## 📝😞

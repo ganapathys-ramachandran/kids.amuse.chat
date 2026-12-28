@@ -5,6 +5,9 @@ by: A Japanese proverb
 credit: The saying: A Japanese proverb, from an old saying, nana korobi ya oki. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Nana korobi ya oki, they say in Japan: fall seven times, stand up eight. Arun borrows some roller skates.
 moral: Falling down is part of learning. Getting up is the part that counts.
+riddle: What rolled right up again whenever Paati pushed it over?
+hint: It is a toy, and this one came from Japan.
+answer: doll
 ---
 
 ## 🛼😃

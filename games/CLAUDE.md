@@ -65,5 +65,6 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   - Long words and sentences come in finger-sized bits (`bits()`), the next one by itself. The book: blank lines (never marked), 💡 hint,
     🔑 answer to trace, ✍️ on my own. Same spelling and sounds as Study's `language-words.md` (tested).
   - **📚 Stories** (fifth mode, same day): a page for each story's riddle, in English and Tamil, built from the stories' own front matter
-    (`stories/content/stories` in `shared.txt` -> `data-trace-tales.js`). `#ta-tales`, or `#ta-tales/<story>` for one page; "📖 Read this story" goes back.
+    (`stories/content/stories` in `shared.txt` -> `data-trace-tales.js`). `#ta-tales`, or `#ta-tales/<story>` for one page; "📖 Read this story" goes back. A button per book; the shelf shows one book at a time. A title that
+    holds the answer shows a blank while the riddle is open (`blankOut`).
   - Check new shapes against the real font on a grid before trusting them. A fluent reader's check is still welcome.

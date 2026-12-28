@@ -3,6 +3,9 @@ title: Time Is Like Gold
 emoji: ⏰🪙
 summary: Kaalam pon pondradhu: time is like gold. Arun says just five more minutes and then just five more.
 moral: Use time well; once it is gone, nobody can bring it back.
+riddle: What did Arun pull over his head every morning?
+hint: It keeps you warm in bed.
+answer: blanket
 ---
 
 ## ⏰😴

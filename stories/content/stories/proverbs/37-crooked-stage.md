@@ -3,6 +3,9 @@ title: The Stage Is Crooked!
 emoji: 💃🪵
 summary: Aada theriyaadhaval medai konal endraalaam: the one who could not dance said the stage was crooked. Meena's dance goes wrong, and she blames everything but herself.
 moral: When something goes wrong, look at yourself first. Then you can fix it.
+riddle: Meena said something was too fast. What was it?
+hint: You beat it with your hands, and people dance.
+answer: drum
 ---
 
 ## 🎭🪘

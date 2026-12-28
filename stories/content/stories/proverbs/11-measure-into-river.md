@@ -3,6 +3,9 @@ title: Measure, Even When It Goes in the River
 emoji: 🌊🥄
 summary: Aatril pottaalum alandhu podu: even if you are pouring it into the river, measure it. Arun learns to be careful with what he has.
 moral: Use things with care, even when there seems to be plenty.
+riddle: Who ate up all the puffed rice in the temple tank?
+hint: They have fins, and they never get tired of swimming.
+answer: fish
 ---
 
 ## 🍚🐟

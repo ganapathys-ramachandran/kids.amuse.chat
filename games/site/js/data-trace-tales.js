@@ -6,6 +6,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "four-princes",
   "title": "The Four Princes of Ayodhya",
   "picture": "👑👶",
@@ -16,6 +17,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "four-princes",
   "title": "அயோத்தியின் நான்கு இளவரசர்கள்",
   "picture": "👑👶",
@@ -26,6 +28,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "sage-vishwamitra",
   "title": "Rama and Sage Vishwamitra",
   "picture": "🧘🏹",
@@ -36,6 +39,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "sage-vishwamitra",
   "title": "ராமரும் விசுவாமித்திர முனிவரும்",
   "picture": "🧘🏹",
@@ -46,6 +50,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "sita-swayamvara",
   "title": "Rama Wins Sita's Hand",
   "picture": "🏹💐",
@@ -56,6 +61,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "sita-swayamvara",
   "title": "ராமர் சீதையை மணந்தது",
   "picture": "🏹💐",
@@ -66,6 +72,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "to-the-forest",
   "title": "Fourteen Years in the Forest",
   "picture": "🌲👣",
@@ -76,6 +83,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "to-the-forest",
   "title": "காட்டில் பதினான்கு ஆண்டுகள்",
   "picture": "🌲👣",
@@ -86,6 +94,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "golden-deer",
   "title": "The Golden Deer",
   "picture": "🦌✨",
@@ -96,6 +105,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "golden-deer",
   "title": "பொன்மான்",
   "picture": "🦌✨",
@@ -106,6 +116,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "hanuman",
   "title": "Hanuman's Great Leap",
   "picture": "🐒🌊",
@@ -116,6 +127,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "hanuman",
   "title": "அனுமனின் பெரும் தாவல்",
   "picture": "🐒🌊",
@@ -126,6 +138,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "bridge",
   "title": "The Bridge to Lanka",
   "picture": "🌉🐿️",
@@ -136,6 +149,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "bridge",
   "title": "இலங்கைக்குப் பாலம்",
   "picture": "🌉🐿️",
@@ -146,6 +160,7 @@
  {
   "lang": "en",
   "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "return-home",
   "title": "Rama Comes Home",
   "picture": "🪔🏰",
@@ -156,6 +171,7 @@
  {
   "lang": "ta",
   "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
   "story": "return-home",
   "title": "ராமர் வீடு திரும்புதல்",
   "picture": "🪔🏰",
@@ -166,6 +182,7 @@
  {
   "lang": "en",
   "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
   "story": "thieves-water-garden",
   "title": "The Thieves Who Watered the Garden",
   "picture": "🦹💧",
@@ -176,6 +193,7 @@
  {
   "lang": "ta",
   "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
   "story": "thieves-water-garden",
   "title": "தோட்டத்துக்குத் தண்ணீர் இறைத்த திருடர்கள்",
   "picture": "🦹💧",
@@ -186,6 +204,7 @@
  {
   "lang": "en",
   "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
   "story": "counting-crows",
   "title": "How Many Crows in the City?",
   "picture": "🐦‍⬛🔢",
@@ -196,6 +215,7 @@
  {
   "lang": "ta",
   "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
   "story": "counting-crows",
   "title": "நகரத்தில் எத்தனை காகங்கள்?",
   "picture": "🐦‍⬛🔢",
@@ -206,6 +226,7 @@
  {
   "lang": "en",
   "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
   "story": "pot-of-wisdom",
   "title": "The Pot of Wisdom",
   "picture": "🏺🎃",
@@ -216,6 +237,7 @@
  {
   "lang": "ta",
   "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
   "story": "pot-of-wisdom",
   "title": "அறிவுப் பானை",
   "picture": "🏺🎃",
@@ -226,6 +248,7 @@
  {
   "lang": "en",
   "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
   "story": "the-portrait",
   "title": "Raman Paints a Picture",
   "picture": "🎨🖼️",
@@ -236,6 +259,7 @@
  {
   "lang": "ta",
   "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
   "story": "the-portrait",
   "title": "ராமன் வரைந்த ஓவியம்",
   "picture": "🎨🖼️",
@@ -246,6 +270,7 @@
  {
   "lang": "en",
   "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
   "story": "longest-word",
   "title": "The Proud Scholar and the Very Long Word",
   "picture": "📜🐃",
@@ -256,6 +281,7 @@
  {
   "lang": "ta",
   "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
   "story": "longest-word",
   "title": "கர்வமுள்ள பண்டிதரும் நீண்ட சொல்லும்",
   "picture": "📜🐃",
@@ -266,6 +292,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
   "title": "The Monkey and the Crocodile",
   "picture": "🐒🐊",
@@ -276,6 +303,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "monkey-and-crocodile",
   "title": "குரங்கும் முதலையும்",
   "picture": "🐒🐊",
@@ -286,6 +314,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "clever-rabbit",
   "title": "The Clever Rabbit and the Lion",
   "picture": "🐇🦁",
@@ -296,6 +325,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "clever-rabbit",
   "title": "புத்திசாலி முயலும் சிங்கமும்",
   "picture": "🐇🦁",
@@ -306,6 +336,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "talkative-tortoise",
   "title": "The Talkative Tortoise",
   "picture": "🐢🦢",
@@ -316,6 +347,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "talkative-tortoise",
   "title": "வாயாடி ஆமை",
   "picture": "🐢🦢",
@@ -326,6 +358,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "crows-and-snake",
   "title": "The Crows and the Snake",
   "picture": "🐦🐍",
@@ -336,6 +369,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "crows-and-snake",
   "title": "காகங்களும் பாம்பும்",
   "picture": "🐦🐍",
@@ -346,6 +380,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "blue-jackal",
   "title": "The Blue Jackal",
   "picture": "🦊💙",
@@ -356,6 +391,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "blue-jackal",
   "title": "நீல நரி",
   "picture": "🦊💙",
@@ -366,6 +402,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "four-friends",
   "title": "The Four Friends and the Hunter",
   "picture": "🦌🐢",
@@ -376,6 +413,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "four-friends",
   "title": "நான்கு நண்பர்களும் வேடனும்",
   "picture": "🦌🐢",
@@ -386,6 +424,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "mice-and-elephants",
   "title": "The Mice Who Freed the Elephants",
   "picture": "🐭🐘",
@@ -396,6 +435,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "mice-and-elephants",
   "title": "யானைகளை விடுவித்த எலிகள்",
   "picture": "🐭🐘",
@@ -406,6 +446,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "dreamer-and-the-pot",
   "title": "The Daydreamer and the Pot of Flour",
   "picture": "🏺💭",
@@ -416,6 +457,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "dreamer-and-the-pot",
   "title": "மாவுப் பானையும் பகல் கனவும்",
   "picture": "🏺💭",
@@ -426,6 +468,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "singing-donkey",
   "title": "The Donkey Who Wanted to Sing",
   "picture": "🫏🎵",
@@ -436,6 +479,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "singing-donkey",
   "title": "பாட விரும்பிய கழுதை",
   "picture": "🫏🎵",
@@ -446,6 +490,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "jackal-and-drum",
   "title": "The Jackal and the Drum",
   "picture": "🦊🥁",
@@ -456,6 +501,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "jackal-and-drum",
   "title": "நரியும் முரசும்",
   "picture": "🦊🥁",
@@ -466,6 +512,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "three-tricksters",
   "title": "The Brahmin and the Three Tricksters",
   "picture": "🐐🧔",
@@ -476,6 +523,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "three-tricksters",
   "title": "அந்தணரும் மூன்று ஏமாற்றுக்காரர்களும்",
   "picture": "🐐🧔",
@@ -486,6 +534,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "mouse-maiden",
   "title": "The Mouse Maiden",
   "picture": "🐭👰",
@@ -496,6 +545,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "mouse-maiden",
   "title": "எலிப் பெண்",
   "picture": "🐭👰",
@@ -506,6 +556,7 @@
  {
   "lang": "en",
   "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
   "story": "monkey-and-wedge",
   "title": "The Monkey and the Wedge",
   "picture": "🐒🪵",
@@ -516,6 +567,7 @@
  {
   "lang": "ta",
   "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "monkey-and-wedge",
   "title": "குரங்கும் ஆப்பும்",
   "picture": "🐒🪵",
@@ -526,6 +578,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "five-brothers",
   "title": "1. The Five Brothers",
   "picture": "👦🏽👦🏽",
@@ -536,6 +589,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "five-brothers",
   "title": "1. ஐந்து சகோதரர்கள்",
   "picture": "👦🏽👦🏽",
@@ -546,6 +600,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "birds-eye",
   "title": "2. Arjuna and the Bird's Eye",
   "picture": "🏹🐦",
@@ -556,6 +611,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "birds-eye",
   "title": "2. அர்ஜுனனும் பறவையின் கண்ணும்",
   "picture": "🏹🐦",
@@ -566,6 +622,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "house-of-wax",
   "title": "3. Escape from the House of Wax",
   "picture": "🏠🕯️",
@@ -576,6 +633,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "house-of-wax",
   "title": "3. அரக்கு மாளிகையிலிருந்து தப்பித்தல்",
   "picture": "🏠🕯️",
@@ -586,6 +644,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "draupadi",
   "title": "4. The Fish on the Ceiling",
   "picture": "🐟🏹",
@@ -596,6 +655,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "draupadi",
   "title": "4. சுழலும் மீன்",
   "picture": "🐟🏹",
@@ -606,6 +666,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "akshaya-patra",
   "title": "5. Krishna and the Last Grain of Rice",
   "picture": "🍚🙏",
@@ -616,6 +677,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "akshaya-patra",
   "title": "5. கிருஷ்ணரும் கடைசி அரிசியும்",
   "picture": "🍚🙏",
@@ -626,6 +688,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "yaksha",
   "title": "6. The Questions at the Lake",
   "picture": "❓🌊",
@@ -636,6 +699,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "yaksha",
   "title": "6. ஏரிக்கரைக் கேள்விகள்",
   "picture": "❓🌊",
@@ -646,6 +710,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "gita",
   "title": "7. Krishna's Song",
   "picture": "🐚📖",
@@ -656,6 +721,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "gita",
   "title": "7. கிருஷ்ணரின் பாடல்",
   "picture": "🐚📖",
@@ -666,6 +732,7 @@
  {
   "lang": "en",
   "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
   "story": "faithful-dog",
   "title": "8. Yudhishthira and the Faithful Dog",
   "picture": "🐕🏔️",
@@ -676,6 +743,7 @@
  {
   "lang": "ta",
   "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
   "story": "faithful-dog",
   "title": "8. யுதிஷ்டிரரும் விசுவாசமான நாயும்",
   "picture": "🐕🏔️",
@@ -686,6 +754,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "mango-of-wisdom",
   "title": "Ganesha, Murugan and the Mango of Wisdom",
   "picture": "🥭🦚",
@@ -696,6 +765,7 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "mango-of-wisdom",
   "title": "விநாயகரும் முருகனும் ஞானப்பழமும்",
   "picture": "🥭🦚",
@@ -706,6 +776,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "laughing-moon",
   "title": "Ganesha and the Laughing Moon",
   "picture": "🌙🐭",
@@ -716,6 +787,7 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "laughing-moon",
   "title": "விநாயகரும் சிரித்த நிலாவும்",
   "picture": "🌙🐭",
@@ -726,6 +798,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "butter-thief",
   "title": "Little Krishna and the Butter Pot",
   "picture": "🧈🏺",
@@ -736,6 +809,7 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "butter-thief",
   "title": "குட்டிக் கிருஷ்ணனும் வெண்ணெய்ப் பானையும்",
   "picture": "🧈🏺",
@@ -746,6 +820,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "govardhana",
   "title": "Krishna Lifts the Mountain",
   "picture": "⛰️☔",
@@ -756,6 +831,7 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "govardhana",
   "title": "மலையைத் தூக்கிய கிருஷ்ணன்",
   "picture": "⛰️☔",
@@ -766,6 +842,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "sudama",
   "title": "Sudama's Handful of Rice",
   "picture": "🍚🤝",
@@ -776,6 +853,7 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "sudama",
   "title": "குசேலரின் ஒரு பிடி அவல்",
   "picture": "🍚🤝",
@@ -786,6 +864,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "dhruva",
   "title": "Dhruva, the Star Who Never Moves",
   "picture": "⭐👦",
@@ -796,6 +875,7 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "dhruva",
   "title": "அசையாத நட்சத்திரம் துருவன்",
   "picture": "⭐👦",
@@ -806,6 +886,7 @@
  {
   "lang": "en",
   "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
   "story": "prahlada",
   "title": "Prahlada Who Was Never Afraid",
   "picture": "🦁🙏",
@@ -816,12 +897,1135 @@
  {
   "lang": "ta",
   "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
   "story": "prahlada",
   "title": "பயமே அறியாத பிரகலாதன்",
   "picture": "🦁🙏",
   "riddle": "நரசிம்மர் பாதி மனிதன். மறு பாதி என்ன?",
   "hint": "பிடரி மயிர் இருக்கும். சத்தமாகக் கர்ஜிக்கும்.",
   "answer": "சிங்கம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "small-drops",
+  "title": "Small Drops Make a Big Flood",
+  "picture": "💧🌊",
+  "riddle": "What did Meena drop into the tin box every day?",
+  "hint": "It is small, round and made of metal.",
+  "answer": "coin"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "small-drops",
+  "title": "சிறு துளி பெரு வெள்ளம்",
+  "picture": "💧🌊",
+  "riddle": "மீனா தினமும் பெட்டியில் எதைப் போட்டாள்?",
+  "hint": "சின்னது, வட்டமானது. கடையில் கொடுப்போம்.",
+  "answer": "காசு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "ants-wear-stone",
+  "title": "Even Ants Can Wear Down a Stone",
+  "picture": "🐜🪨",
+  "riddle": "Who made the little groove in the stone step?",
+  "hint": "They are tiny, and they walk in a line.",
+  "answer": "ants"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "ants-wear-stone",
+  "title": "எறும்பு ஊரக் கல்லும் தேயும்",
+  "picture": "🐜🪨",
+  "riddle": "கல் படியில் அந்தச் சின்னப் பள்ளத்தை உண்டாக்கியது யார்?",
+  "hint": "மிகச் சின்னது. வரிசையாகப் போகும்.",
+  "answer": "எறும்பு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "elephant-slips",
+  "title": "Even an Elephant Can Slip",
+  "picture": "🐘🍌",
+  "riddle": "Lakshmi the elephant slipped on a peel. Which fruit was it from?",
+  "hint": "It is long and yellow, and monkeys love it.",
+  "answer": "banana"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "elephant-slips",
+  "title": "யானைக்கும் அடி சறுக்கும்",
+  "picture": "🐘🍌",
+  "riddle": "லட்சுமி யானை எந்தப் பழத்தின் தோலில் சறுக்கியது?",
+  "hint": "மஞ்சளாக, நீளமாக இருக்கும். குரங்குக்குப் பிடிக்கும்.",
+  "answer": "வாழை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "one-tree",
+  "title": "One Tree Is Not a Grove",
+  "picture": "🌳🌳",
+  "riddle": "Muthu Anna pulled and pulled, but it did not move. What was it?",
+  "hint": "It has big wheels, and flags and flowers on top.",
+  "answer": "chariot"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "one-tree",
+  "title": "தனிமரம் தோப்பாகாது",
+  "picture": "🌳🌳",
+  "riddle": "முத்து அண்ணன் இழுத்தும் நகராதது எது?",
+  "hint": "பெரிய சக்கரங்கள், மேலே கொடிகளும் பூக்களும்!",
+  "answer": "தேர்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "know-the-depth",
+  "title": "Know How Deep Before You Step In",
+  "picture": "🏞️🦶",
+  "riddle": "What did Thatha push into the pond to see how deep it was?",
+  "hint": "It is long and thin, and made of wood.",
+  "answer": "stick"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "know-the-depth",
+  "title": "ஆழம் தெரியாமல் காலை விடாதே",
+  "picture": "🏞️🦶",
+  "riddle": "குளத்தின் ஆழத்தைப் பார்க்கத் தாத்தா எதை நீரில் இறக்கினார்?",
+  "hint": "நீளமாக, மெல்லியதாக இருக்கும். மரத்தால் ஆனது.",
+  "answer": "கம்பு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "handful-of-sand",
+  "title": "What We Know Is a Handful of Sand",
+  "picture": "🤲🌍",
+  "riddle": "What did Thatha scoop up from the beach?",
+  "hint": "You can build a castle with it.",
+  "answer": "sand"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "handful-of-sand",
+  "title": "கற்றது கைம்மண் அளவு, கல்லாதது உலகளவு",
+  "picture": "🤲🌍",
+  "riddle": "தாத்தா கடற்கரையில் எதை அள்ளினார்?",
+  "hint": "இதில் வீடு கட்டி விளையாடலாம்.",
+  "answer": "மணல்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "big-greed",
+  "title": "Big Greed, Big Loss",
+  "picture": "🥭😋",
+  "riddle": "Arun stuffed his shirt, his pockets and his cap. What with?",
+  "hint": "They are golden, sweet and juicy.",
+  "answer": "mangoes"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "big-greed",
+  "title": "பேராசை பெருநஷ்டம்",
+  "picture": "🥭😋",
+  "riddle": "அருண் சட்டையிலும் பையிலும் தொப்பியிலும் எதை நிரப்பினான்?",
+  "hint": "பொன்னிறமாக, மிகவும் இனிப்பாக இருக்கும்.",
+  "answer": "மாம்பழம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "frog-and-mouth",
+  "title": "The Frog Gives Itself Away",
+  "picture": "🐸📢",
+  "riddle": "What did Arun hide in his schoolbag?",
+  "hint": "It is a sweet, round like a ball.",
+  "answer": "laddu"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "frog-and-mouth",
+  "title": "நுணலும் தன் வாயால் கெடும்",
+  "picture": "🐸📢",
+  "riddle": "அருண் பள்ளிப் பையில் எதை ஒளித்து வைத்தான்?",
+  "hint": "உருண்டையான ஓர் இனிப்பு.",
+  "answer": "லட்டு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "sow-in-aadi",
+  "title": "Sow Your Seeds in Aadi",
+  "picture": "🌱🌧️",
+  "riddle": "Ramu shared a sack of something at harvest time. What was in it?",
+  "hint": "It is white, and we cook it for lunch.",
+  "answer": "rice"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "sow-in-aadi",
+  "title": "ஆடிப் பட்டம் தேடி விதை",
+  "picture": "🌱🌧️",
+  "riddle": "அறுவடையில் ராமு ஒரு மூட்டை நிறைய எதைக் கொடுத்தார்?",
+  "hint": "வெள்ளையாக இருக்கும். இதைச் சமைத்தால் சோறு.",
+  "answer": "அரிசி"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "heart-on-face",
+  "title": "A Kind Heart Shows on the Face",
+  "picture": "😊💖",
+  "riddle": "Which flower did Kanniammal give the children for free?",
+  "hint": "It is small and white, and smells lovely.",
+  "answer": "jasmine"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "heart-on-face",
+  "title": "அகத்தின் அழகு முகத்தில் தெரியும்",
+  "picture": "😊💖",
+  "riddle": "கன்னியம்மாள் குழந்தைகளுக்கு என்ன பூ கொடுத்தாள்?",
+  "hint": "சின்னது, வெள்ளையானது, நல்ல மணம் வீசும்.",
+  "answer": "மல்லிகை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "measure-into-river",
+  "title": "Measure, Even When It Goes in the River",
+  "picture": "🌊🥄",
+  "riddle": "Who ate up all the puffed rice in the temple tank?",
+  "hint": "They have fins, and they never get tired of swimming.",
+  "answer": "fish"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "measure-into-river",
+  "title": "ஆற்றில் போட்டாலும் அளந்து போடு",
+  "picture": "🌊🥄",
+  "riddle": "கோயில் குளத்தில் அருண் யாருக்கு உணவு போட்டான்?",
+  "hint": "நீந்திக்கொண்டே இருக்கும். துடுப்புகள் உண்டு.",
+  "answer": "மீன்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "young-calf",
+  "title": "The Young Calf Knows No Fear",
+  "picture": "🐄🎤",
+  "riddle": "Selvi sang a song on the stage. What was it about?",
+  "hint": "It shines at night, and it changes its shape.",
+  "answer": "moon"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "young-calf",
+  "title": "இளங்கன்று பயம் அறியாது",
+  "picture": "🐄🎤",
+  "riddle": "செல்வி மேடையில் எதைப் பற்றிப் பாடினாள்?",
+  "hint": "இரவில் ஒளிரும். தேய்ந்து வளரும்.",
+  "answer": "நிலா"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "every-house-doorstep",
+  "title": "Every House Has a Doorstep",
+  "picture": "🏠🚪",
+  "riddle": "Paati sent hot idlis to Priya's family. What else did she send?",
+  "hint": "It is thin, hot and peppery, and good for a cold.",
+  "answer": "rasam"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "every-house-doorstep",
+  "title": "வீட்டுக்கு வீடு வாசப்படி",
+  "picture": "🏠🚪",
+  "riddle": "பாட்டி இட்லியோடு வேறு என்ன அனுப்பினாள்?",
+  "hint": "சூடாக, புளிப்பாக இருக்கும். சளிக்கு நல்லது.",
+  "answer": "ரசம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "wash-and-wear",
+  "title": "Simple Food, Clean Hands",
+  "picture": "🥣👕",
+  "riddle": "What was all over Arun's hands when he came home?",
+  "hint": "You make it with earth and water.",
+  "answer": "mud"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "wash-and-wear",
+  "title": "கூழானாலும் குளித்துக் குடி, கந்தையானாலும் கசக்கிக் கட்டு",
+  "picture": "🥣👕",
+  "riddle": "வீட்டுக்கு வந்த அருணின் கையெல்லாம் என்ன?",
+  "hint": "மண்ணும் தண்ணீரும் சேர்ந்தால் வரும்.",
+  "answer": "சேறு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "time-is-gold",
+  "title": "Time Is Like Gold",
+  "picture": "⏰🪙",
+  "riddle": "What did Arun pull over his head every morning?",
+  "hint": "It keeps you warm in bed.",
+  "answer": "blanket"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "time-is-gold",
+  "title": "காலம் பொன் போன்றது",
+  "picture": "⏰🪙",
+  "riddle": "தினமும் காலையில் அருண் எதை இழுத்துக்கொண்டான்?",
+  "hint": "தூங்கும்போது குளிராமல் காக்கும்.",
+  "answer": "போர்வை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "one-grain-of-rice",
+  "title": "One Grain Tells About the Whole Pot",
+  "picture": "🍚🍲",
+  "riddle": "What was Paati cooking in the big pot?",
+  "hint": "It is white and soft, and goes well with sambar.",
+  "answer": "rice"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "one-grain-of-rice",
+  "title": "ஒரு பானை சோற்றுக்கு ஒரு சோறு பதம்",
+  "picture": "🍚🍲",
+  "riddle": "பாட்டி பெரிய பானையில் என்ன சமைத்தாள்?",
+  "hint": "வெள்ளையாக, மென்மையாக இருக்கும். சாம்பாரோடு சாப்பிடலாம்.",
+  "answer": "சோறு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "too-much-nectar",
+  "title": "Too Much, Even of a Good Thing",
+  "picture": "🍯🤢",
+  "riddle": "Paati gave Arun some warm water for his tummy. What was in it?",
+  "hint": "It is a knobbly root, and it tastes hot.",
+  "answer": "ginger"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "too-much-nectar",
+  "title": "அளவுக்கு மிஞ்சினால் அமிர்தமும் நஞ்சு",
+  "picture": "🍯🤢",
+  "riddle": "பாட்டி அருணுக்கு எந்தத் தண்ணீர் கொடுத்தாள்?",
+  "hint": "மண்ணுக்கு அடியில் விளையும். காரமாக இருக்கும்.",
+  "answer": "இஞ்சி"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "other-bank-greener",
+  "title": "The Other Bank Looks Greener",
+  "picture": "🏞️🌿",
+  "riddle": "Divya counted a thousand of them in the village. What were they?",
+  "hint": "They come out at night, high up in the sky.",
+  "answer": "stars"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "other-bank-greener",
+  "title": "இக்கரைக்கு அக்கரை பச்சை",
+  "picture": "🏞️🌿",
+  "riddle": "திவ்யா இரவில் ஆயிரம் எண்ணினாள். எதை?",
+  "hint": "இரவு வானத்தில் மின்னும்.",
+  "answer": "நட்சத்திரம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "own-hand-helps",
+  "title": "Your Own Hand Is Your Best Helper",
+  "picture": "✋🧹",
+  "riddle": "What was under Arun's bed all the time?",
+  "hint": "You throw it, catch it and hit it.",
+  "answer": "ball"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "own-hand-helps",
+  "title": "தன் கையே தனக்கு உதவி",
+  "picture": "✋🧹",
+  "riddle": "அருணின் கட்டிலுக்கு அடியில் என்ன இருந்தது?",
+  "hint": "உருண்டு ஓடும். இதை வைத்து விளையாடலாம்.",
+  "answer": "பந்து"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "no-panic",
+  "title": "Work Done Calmly Does Not Scatter",
+  "picture": "🧘🌾",
+  "riddle": "Meena was in a panic. What did Thatha tell her to drink first?",
+  "hint": "It has no colour at all.",
+  "answer": "water"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "no-panic",
+  "title": "பதறாத காரியம் சிதறாது",
+  "picture": "🧘🌾",
+  "riddle": "பதறிய மீனாவைத் தாத்தா என்ன குடிக்கச் சொன்னார்?",
+  "hint": "அதற்கு நிறமே இல்லை.",
+  "answer": "தண்ணீர்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "protect-before",
+  "title": "Take Care Before Trouble Comes",
+  "picture": "🪥🦷",
+  "riddle": "What did Arun forget to brush at night?",
+  "hint": "You need them to bite and to smile.",
+  "answer": "teeth"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "protect-before",
+  "title": "வருமுன் காப்போம்",
+  "picture": "🪥🦷",
+  "riddle": "அருண் இரவில் எதைத் துலக்கவில்லை?",
+  "hint": "கடிக்கவும் சிரிக்கவும் வேண்டும்.",
+  "answer": "பல்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "mustard-seed",
+  "title": "The Mustard Seed Is Small but Strong",
+  "picture": "🌶️💪",
+  "riddle": "What did Selvi pull out of the narrow crack?",
+  "hint": "It opens a lock.",
+  "answer": "key"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "mustard-seed",
+  "title": "கடுகு சிறுத்தாலும் காரம் குறையாது",
+  "picture": "🌶️💪",
+  "riddle": "குறுகிய இடுக்கிலிருந்து செல்வி எதை எடுத்தாள்?",
+  "hint": "பூட்டைத் திறக்கும்.",
+  "answer": "சாவி"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "barking-dog",
+  "title": "A Barking Dog Does Not Bite",
+  "picture": "🐕👴",
+  "riddle": "Ponnusamy shouted because the ball broke something. What?",
+  "hint": "They grow in the garden, and bees visit them.",
+  "answer": "flowers"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "barking-dog",
+  "title": "குரைக்கிற நாய் கடிக்காது",
+  "picture": "🐕👴",
+  "riddle": "பொன்னுசாமி அருணுக்கு என்ன பழம் கொடுத்தார்?",
+  "hint": "கோடையில் பழுக்கும். உள்ளே பெரிய கொட்டை இருக்கும்.",
+  "answer": "மாம்பழம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "not-all-gold",
+  "title": "All That Glitters Is Not Gold",
+  "picture": "✨🪙",
+  "riddle": "Thatha carved a toy from tamarind wood. What was it?",
+  "hint": "It spins and hums like a bee.",
+  "answer": "top"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "not-all-gold",
+  "title": "மின்னுவதெல்லாம் பொன்னல்ல",
+  "picture": "✨🪙",
+  "riddle": "தாத்தா புளிய மரத்தில் என்ன செதுக்கினார்?",
+  "hint": "சுற்றிச் சுற்றி ஆடும். கயிற்றால் சுழற்றுவோம்.",
+  "answer": "பம்பரம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "full-pot",
+  "title": "A Full Pot Does Not Splash",
+  "picture": "🏺💧",
+  "riddle": "How many runs did quiet Kumar score?",
+  "hint": "Count to ten, five times.",
+  "answer": "fifty"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "full-pot",
+  "title": "நிறைகுடம் தளும்பாது",
+  "picture": "🏺💧",
+  "riddle": "அமைதியான குமார் எத்தனை ரன்கள் எடுத்தான்?",
+  "hint": "பத்தை ஐந்து முறை எண்ணுங்கள்.",
+  "answer": "ஐம்பது"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "bend-at-five",
+  "title": "Bend It While It Is Young",
+  "picture": "🌱🌳",
+  "riddle": "Arun pushed with all his might, but it would not bend. What was it?",
+  "hint": "It has a trunk, branches and leaves.",
+  "answer": "tree"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "bend-at-five",
+  "title": "ஐந்தில் வளையாதது ஐம்பதில் வளையுமா",
+  "picture": "🌱🌳",
+  "riddle": "அருண் முழு பலத்தோடு தள்ளியும் வளையாதது எது?",
+  "hint": "கிளைகளும் இலைகளும் நிறைய உண்டு.",
+  "answer": "மரம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "remember-salt",
+  "title": "Remember Those Who Gave You Salt",
+  "picture": "🧂🙏",
+  "riddle": "What did Meena get on the stage for her drawing?",
+  "hint": "It is shiny, and it hangs round your neck.",
+  "answer": "medal"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "remember-salt",
+  "title": "உப்பிட்டவரை உள்ளளவும் நினை",
+  "picture": "🧂🙏",
+  "riddle": "ஓவியப் போட்டியில் வென்ற மீனாவுக்கு மேடையில் என்ன கிடைத்தது?",
+  "hint": "பளபளக்கும். கழுத்தில் தொங்கும்.",
+  "answer": "பதக்கம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "truth-wins",
+  "title": "Truth Always Wins",
+  "picture": "⚖️🌟",
+  "riddle": "What did Arun's football break?",
+  "hint": "It is made of glass, and you look out of it.",
+  "answer": "window"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "truth-wins",
+  "title": "வாய்மையே வெல்லும்",
+  "picture": "⚖️🌟",
+  "riddle": "பள்ளி அலுவலகக் கண்ணாடியை உடைத்தது எது?",
+  "hint": "அருண் அதைக் காலால் உதைத்தான்.",
+  "answer": "பந்து"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "fly-at-the-forge",
+  "title": "Why Is a Fly at the Blacksmith's?",
+  "picture": "🔨🪰",
+  "riddle": "Who was buzzing around the hot forge?",
+  "hint": "It has two wings, and it loves your mango.",
+  "answer": "fly"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "fly-at-the-forge",
+  "title": "இரும்பு அடிக்கிற இடத்தில் ஈக்கு என்ன வேலை",
+  "picture": "🔨🪰",
+  "riddle": "சூடான பட்டறையைச் சுற்றிப் பறந்தது யார்?",
+  "hint": "மிகவும் சின்னது. உணவின் மேல் உட்காரும்.",
+  "answer": "ஈ"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "together-good",
+  "title": "Live Together, Gain a Crore",
+  "picture": "🤝🏘️",
+  "riddle": "Where did everyone in Poonthottam get water that summer?",
+  "hint": "It is a deep, round hole with water at the bottom.",
+  "answer": "well"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "together-good",
+  "title": "கூடி வாழ்ந்தால் கோடி நன்மை",
+  "picture": "🤝🏘️",
+  "riddle": "கோடையில் எல்லோரும் எங்கிருந்து நீர் எடுத்தார்கள்?",
+  "hint": "ஆழமான வட்டக் குழி. வாளியால் இறைப்போம்.",
+  "answer": "கிணறு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "easy-to-say",
+  "title": "Easy to Say, Hard to Do",
+  "picture": "🗣️✅",
+  "riddle": "What grew on the plants when Arun watered them every day?",
+  "hint": "They are round and red, and they go into rasam.",
+  "answer": "tomatoes"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "easy-to-say",
+  "title": "சொல்லுதல் யார்க்கும் எளிய",
+  "picture": "🗣️✅",
+  "riddle": "அருண் தினமும் தண்ணீர் ஊற்றியதும் என்ன காய்த்தது?",
+  "hint": "சிவப்பாக, உருண்டையாக இருக்கும்.",
+  "answer": "தக்காளி"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "effort-wins",
+  "title": "Effort Brings the Prize",
+  "picture": "🪁💪",
+  "riddle": "Arun made it from old newspaper, and it flew on the seventh try. What was it?",
+  "hint": "It has a tail and a string, and it loves the wind.",
+  "answer": "kite"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "effort-wins",
+  "title": "முயற்சி திருவினை ஆக்கும்",
+  "picture": "🪁💪",
+  "riddle": "செய்தித்தாளில் அருண் செய்தது என்ன?",
+  "hint": "வாலும் நூலும் உண்டு. வானில் பறக்கும்.",
+  "answer": "பட்டம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "vines-together",
+  "title": "Even Thin Vines Are Strong Together",
+  "picture": "🌿🤝",
+  "riddle": "Muthu Anna twisted many vines together. What did they become?",
+  "hint": "You can pull things with it, or skip with it.",
+  "answer": "rope"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "vines-together",
+  "title": "அடம்பன் கொடியும் திரண்டால் மிடுக்கு",
+  "picture": "🌿🤝",
+  "riddle": "முத்து அண்ணன் கொடிகளை முறுக்கி என்ன செய்தார்?",
+  "hint": "இதைப் பிடித்து இழுக்கலாம்.",
+  "answer": "கயிறு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "while-the-wind-blows",
+  "title": "Winnow While the Wind Blows",
+  "picture": "🌾🌬️",
+  "riddle": "Paati lifted the grain high. What carried the husk away?",
+  "hint": "You can feel it, but you can't see it.",
+  "answer": "wind"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "while-the-wind-blows",
+  "title": "காற்றுள்ளபோதே தூற்றிக்கொள்",
+  "picture": "🌾🌬️",
+  "riddle": "உமியைத் தூக்கிக்கொண்டு போனது எது?",
+  "hint": "உணரலாம், ஆனால் பார்க்க முடியாது.",
+  "answer": "காற்று"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "the-cats-turn",
+  "title": "The Cat's Turn Will Come Too",
+  "picture": "🐘🐈",
+  "riddle": "Who sat with Arun under the neem tree?",
+  "hint": "It is small and sleepy, and it says meow.",
+  "answer": "cat"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "the-cats-turn",
+  "title": "ஆனைக்கு ஒரு காலம் வந்தால் பூனைக்கு ஒரு காலம் வரும்",
+  "picture": "🐘🐈",
+  "riddle": "வேப்ப மரத்தடியில் அருணோடு இருந்தது யார்?",
+  "hint": "மியாவ் என்று சொல்லும்.",
+  "answer": "பூனை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "patience-wins",
+  "title": "The Patient Ones Win the Earth",
+  "picture": "🌱⏳",
+  "riddle": "What did Arun plant behind the house, and then dig up to look at?",
+  "hint": "Every tree was one of these once.",
+  "answer": "seed"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "patience-wins",
+  "title": "பொறுத்தார் பூமி ஆள்வார்",
+  "picture": "🌱⏳",
+  "riddle": "அருண் வீட்டுக்குப் பின்னால் எதை நட்டான்?",
+  "hint": "மாம்பழத்தின் நடுவில் இருக்கும்.",
+  "answer": "கொட்டை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "crooked-stage",
+  "title": "The Stage Is Crooked!",
+  "picture": "💃🪵",
+  "riddle": "Meena said something was too fast. What was it?",
+  "hint": "You beat it with your hands, and people dance.",
+  "answer": "drum"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "crooked-stage",
+  "title": "ஆடத் தெரியாதவள் மேடை கோணல் என்றாளாம்",
+  "picture": "💃🪵",
+  "riddle": "வேகமாக இருக்கிறது என்று மீனா எதைச் சொன்னாள்?",
+  "hint": "தட்டி வாசிப்பார்கள். கேட்டால் ஆடத் தோன்றும்.",
+  "answer": "மேளம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "wall-for-a-picture",
+  "title": "You Need a Wall to Paint a Picture",
+  "picture": "🧱🎨",
+  "riddle": "What do you need first of all to paint a big picture on?",
+  "hint": "A house has four of them, or more.",
+  "answer": "wall"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "wall-for-a-picture",
+  "title": "சுவர் இருந்தால்தான் சித்திரம் வரைய முடியும்",
+  "picture": "🧱🎨",
+  "riddle": "பெரிய சித்திரம் வரைய முதலில் எது வேண்டும்?",
+  "hint": "வீட்டைச் சுற்றி நிற்கும்.",
+  "answer": "சுவர்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "sow-and-reap",
+  "title": "What You Sow Is What You Reap",
+  "picture": "🌾🫱",
+  "riddle": "What did Arun lose on Friday?",
+  "hint": "You hit the ball with it in cricket.",
+  "answer": "bat"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "sow-and-reap",
+  "title": "வினை விதைத்தவன் வினை அறுப்பான், தினை விதைத்தவன் தினை அறுப்பான்",
+  "picture": "🌾🫱",
+  "riddle": "வெள்ளிக்கிழமை அருண் எதைத் தேடினான்?",
+  "hint": "கிரிக்கெட்டில் பந்தை அடிப்போம்.",
+  "answer": "மட்டை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "mother-and-father",
+  "title": "Mother and Father, the First Gods We Know",
+  "picture": "👨‍👩‍👧‍👦🪔",
+  "riddle": "Amma always kept the softest one for Meena. What was it?",
+  "hint": "It is white and round, and steamed for breakfast.",
+  "answer": "idli"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "mother-and-father",
+  "title": "அன்னையும் பிதாவும் முன்னறி தெய்வம்",
+  "picture": "👨‍👩‍👧‍👦🪔",
+  "riddle": "அம்மா மீனாவுக்காக மென்மையான எதை எடுத்து வைத்தார்?",
+  "hint": "ஆவியில் வேகும். வெள்ளையாக, வட்டமாக இருக்கும்.",
+  "answer": "இட்லி"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "faults-and-friends",
+  "title": "If You Count Faults, You Lose Your Family",
+  "picture": "🔍👨‍👩‍👧",
+  "riddle": "What did Arun make out of his silly list?",
+  "hint": "It is made of paper, and it floats.",
+  "answer": "boat"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "faults-and-friends",
+  "title": "குற்றம் பார்க்கில் சுற்றம் இல்லை",
+  "picture": "🔍👨‍👩‍👧",
+  "riddle": "அருண் அந்தப் பட்டியலை என்னவாக மடித்தான்?",
+  "hint": "காகிதத்தால் செய்தது. மழை நீரில் மிதக்கும்.",
+  "answer": "கப்பல்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "first-step",
+  "title": "A Journey of a Thousand Miles Begins with One Step",
+  "picture": "👣🗻",
+  "riddle": "Who was fast asleep on the way up the hill?",
+  "hint": "It has horns and a little beard.",
+  "answer": "goat"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "first-step",
+  "title": "ஆயிரம் மைல் பயணமும் ஓர் அடியில்தான் தொடங்கும்",
+  "picture": "👣🗻",
+  "riddle": "மலை ஏறும் வழியில் தூங்கிக்கொண்டிருந்தது யார்?",
+  "hint": "கொம்பும் சின்னத் தாடியும் உண்டு.",
+  "answer": "ஆடு"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "golden-rule",
+  "title": "Don't Do to Others What You Wouldn't Like Yourself",
+  "picture": "🪞🤝",
+  "riddle": "What did Meena wear inside out to school?",
+  "hint": "It has buttons and two sleeves.",
+  "answer": "shirt"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "golden-rule",
+  "title": "உனக்குப் பிடிக்காததைப் பிறருக்குச் செய்யாதே",
+  "picture": "🪞🤝",
+  "riddle": "மீனா பள்ளிக்கு எதை மாற்றிப் போட்டுக்கொண்டு போனாள்?",
+  "hint": "பொத்தான்களும் இரண்டு கைகளும் உண்டு.",
+  "answer": "சட்டை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "fall-seven",
+  "title": "Fall Seven Times, Stand Up Eight",
+  "picture": "🎎🛼",
+  "riddle": "What rolled right up again whenever Paati pushed it over?",
+  "hint": "It is a toy, and this one came from Japan.",
+  "answer": "doll"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "fall-seven",
+  "title": "ஏழு முறை விழு, எட்டு முறை எழு",
+  "picture": "🎎🛼",
+  "riddle": "பாட்டி தள்ளியதும் மீண்டும் எழுந்து நின்றது எது?",
+  "hint": "ஜப்பானிலிருந்து வந்த ஒரு விளையாட்டுப் பொருள்.",
+  "answer": "பொம்மை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "hatred-ends",
+  "title": "Anger Is Not Ended by Anger",
+  "picture": "🕊️🧊",
+  "riddle": "What fell from Raju Mama's tree and started the quarrel?",
+  "hint": "It is hard and brown, with sweet water inside.",
+  "answer": "coconut"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "hatred-ends",
+  "title": "கோபத்தால் கோபம் தீராது",
+  "picture": "🕊️🧊",
+  "riddle": "ராஜு மாமாவின் மரத்திலிருந்து விழுந்தது எது?",
+  "hint": "வெளியே ஓடு, உள்ளே இனிப்பான நீர்.",
+  "answer": "தேங்காய்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "three-walking",
+  "title": "Everyone You Walk With Can Teach You",
+  "picture": "🚶📚",
+  "riddle": "Old Mani watched the ants. What did he know was coming?",
+  "hint": "Take an umbrella!",
+  "answer": "rain"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "three-walking",
+  "title": "உடன் நடப்பவர் ஒவ்வொருவரும் ஓர் ஆசிரியர்",
+  "picture": "🚶📚",
+  "riddle": "எறும்புகளைப் பார்த்த மணி எது வரும் என்றார்?",
+  "hint": "குடை எடுத்துக்கொள்ளுங்கள்!",
+  "answer": "மழை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "hurry-no-blessing",
+  "title": "Hurry, Hurry Has No Blessing",
+  "picture": "🐌🍚",
+  "riddle": "Arun opened the box at the river. What was inside?",
+  "hint": "They keep your shirt closed.",
+  "answer": "buttons"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "hurry-no-blessing",
+  "title": "அவசரத்தில் ஆசி இல்லை",
+  "picture": "🐌🍚",
+  "riddle": "ஆற்றங்கரையில் அருண் திறந்த பெட்டியில் என்ன இருந்தது?",
+  "hint": "சட்டையை மூடி வைக்கும்.",
+  "answer": "பொத்தான்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "teach-and-learn",
+  "title": "When We Teach, We Learn",
+  "picture": "🧑‍🏫💡",
+  "riddle": "What did Meena cut in two to show Arun a half?",
+  "hint": "It is thin, round and crispy, and you eat it with chutney.",
+  "answer": "dosai"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "teach-and-learn",
+  "title": "கற்றுக்கொடுக்கும்போது நாமும் கற்கிறோம்",
+  "picture": "🧑‍🏫💡",
+  "riddle": "பாதி என்றால் என்ன என்று காட்ட மீனா எதை வெட்டினாள்?",
+  "hint": "வட்டமாக, மெல்லியதாக இருக்கும். சட்டினியோடு சாப்பிடலாம்.",
+  "answer": "தோசை"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "calm-beats-anger",
+  "title": "Win Over Anger with Calm",
+  "picture": "😤🍃",
+  "riddle": "What did Thatha buy for the angry man?",
+  "hint": "It is hot and sweet, and served in a glass.",
+  "answer": "tea"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "calm-beats-anger",
+  "title": "கோபத்தை அமைதியால் வெல்",
+  "picture": "😤🍃",
+  "riddle": "கோபமாக இருந்தவருக்குத் தாத்தா என்ன வாங்கிக் கொடுத்தார்?",
+  "hint": "சூடாகக் குடிப்போம். பாலும் சர்க்கரையும் சேரும்.",
+  "answer": "தேநீர்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "practice-master",
+  "title": "Practice Makes the Master",
+  "picture": "🥨👩‍🍳",
+  "riddle": "What did Arun say Meena's first dosai looked like?",
+  "hint": "It shows you where places are.",
+  "answer": "map"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "practice-master",
+  "title": "பழகப் பழகக் கைவரும்",
+  "picture": "🥨👩‍🍳",
+  "riddle": "மீனாவின் முதல் தோசை எதைப் போல இருந்தது?",
+  "hint": "ஊர்களும் நாடுகளும் எங்கே என்று காட்டும்.",
+  "answer": "வரைபடம்"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "learn-and-think",
+  "title": "Learn, and Then Think",
+  "picture": "🧠📖",
+  "riddle": "What was the bright dot over the coconut trees?",
+  "hint": "It is a planet, but people call it the evening star.",
+  "answer": "Venus"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "learn-and-think",
+  "title": "கற்றுக்கொள், பிறகு சிந்தி",
+  "picture": "🧠📖",
+  "riddle": "தென்னை மரங்களுக்கு மேலே ஒளிர்ந்த கோள் எது?",
+  "hint": "வாரத்தின் ஒரு நாளுக்கும் அதே பெயர்.",
+  "answer": "வெள்ளி"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

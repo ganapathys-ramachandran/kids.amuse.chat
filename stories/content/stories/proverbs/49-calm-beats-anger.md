@@ -5,6 +5,9 @@ by: The Buddha, a teacher in ancient India
 credit: The saying: The Buddha, a teacher in ancient India, from the Dhammapada, verse 223. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Words of the Buddha: win over anger with calm, and meanness with giving. A cross man comes to the tea shop.
 moral: You don't have to shout back. Calm is strong.
+riddle: What did Thatha buy for the angry man?
+hint: It is hot and sweet, and served in a glass.
+answer: tea
 ---
 
 ## 🍵😡

@@ -54,6 +54,8 @@
   root.addEventListener("beforeprint", fillSheet);
   const kindButtons = L.KINDS.map(([kind, label]) => button(label, () => pickKind(kind)));
   const setRow = el("div", { className: "row-buttons trace-sets", role: "group", "aria-label": "Alphabet or language" });
+  // The Stories book is many books: a button for each, and the shelf below shows one at a time.
+  const bookRow = el("div", { className: "row-buttons trace-sets", role: "group", "aria-label": "Pick a book" });
   const levelButtons = Object.keys(L.LEVELS).map((name) => button(name, () => pickLevel(name)));
   const levelRow = el("div", { className: "row-buttons trace-buttons", role: "group", "aria-label": "Level" }, ...levelButtons);
 
@@ -202,12 +204,14 @@
 
   function showTally() {
     tally.textContent = `${{ letters: "Letters", words: "Words", lines: "Sentences", book: "Pages", tales: "Stories" }[set.kind]} lit: ${lit[set.key].size} of ${set.letters.length}`;
+    mark([...bookRow.children], set.letters[at].shelf);
     const tiles = [...shelf.children];
     tiles.forEach((b, i) => {
       const stars = lit[set.key].get(i);
       b.className = `trace-tile${stars ? " lit" : ""}`;
       b.setAttribute("aria-label", `${set.kind === "book" ? `Page ${i + 1}` : set.letters[i].riddleTitle || set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
       b.setAttribute("aria-pressed", String(i === at));
+      b.hidden = set.letters[i].shelf !== set.letters[at].shelf;
     });
   }
 
@@ -446,13 +450,17 @@
     shelf.className = `trace-shelf${{ letters: "", words: " words", lines: " lines", book: "", tales: "" }[s.kind]}`;
     shelf.setAttribute("aria-label", { letters: "Pick a letter", words: "Pick a word", lines: "Pick a sentence", book: "Pick a page", tales: "Pick a story" }[s.kind]);
     shelf.replaceChildren(...s.letters.map((r, i) => button(s.kind === "tales" ? r.picture : book ? String(i + 1) : r.picture ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
+    const books = [...new Set(s.letters.map((r) => r.shelf))].filter(Boolean);
+    bookRow.replaceChildren(...books.map((name) => button(name, () => start(s.letters.findIndex((r) => r.shelf === name)))));
+    bookRow.lang = s.lang;
+    bookRow.hidden = !books.length;
     start(first);
   }
 
   stage.replaceChildren(
     el("div", { className: "row-buttons trace-kinds", role: "group", "aria-label": "What to write" }, ...kindButtons),
     setRow, page, pad, bar, line,
-    el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next), levelRow, tally, shelf, sheet);
+    el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next), levelRow, tally, bookRow, shelf, sheet);
   mark(levelButtons, level);
   // trace/#ta opens on Tamil, #ta-book on its book, and #ta-tales/blue-jackal on that story's page.
   const places = SETS.flatMap((s) => [[s, 0, s.key], ...s.letters.map((r, i) => [s, i, r.key])]);

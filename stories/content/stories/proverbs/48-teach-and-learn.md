@@ -5,6 +5,9 @@ by: Seneca, a writer in ancient Rome
 credit: The saying: Seneca, a writer in ancient Rome, from his Letters to Lucilius, letter 7. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Words of Seneca: people learn while they teach. Meena doesn't really understand fractions, until Arun asks her to explain.
 moral: Want to understand something? Explain it to somebody else.
+riddle: What did Meena cut in two to show Arun a half?
+hint: It is thin, round and crispy, and you eat it with chutney.
+answer: dosai
 ---
 
 ## 📖😵

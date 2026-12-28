@@ -3,6 +3,9 @@ title: The Mustard Seed Is Small but Strong
 emoji: 🌶️💪
 summary: Kadugu siruththaalum kaaram kuraiyaadhu: the mustard seed may be small, but its heat is not less. Little Selvi solves a big problem.
 moral: Being small does not make you weak; everyone has something special to give.
+riddle: What did Selvi pull out of the narrow crack?
+hint: It opens a lock.
+answer: key
 ---
 
 ## 🌶️🍳

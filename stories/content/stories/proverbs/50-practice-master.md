@@ -5,6 +5,9 @@ by: A German proverb
 credit: The saying: A German proverb, from an old saying, Übung macht den Meister. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Übung macht den Meister, they say in Germany: practice makes the master. Meena's first dosai looks like a map.
 moral: Nobody starts out good at it. Do it again, and again, and smile at the funny ones.
+riddle: What did Arun say Meena's first dosai looked like?
+hint: It shows you where places are.
+answer: map
 ---
 
 ## 🥞🗺️
