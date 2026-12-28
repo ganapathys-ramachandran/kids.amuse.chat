@@ -118,6 +118,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **German read** (2026-12-28): der/die/das is shown in chapter 6 (spoon, fork, knife: one of each), bitte in 4, soft *ch* (ich) in 3, Sie and *Wie geht es Ihnen?*
   in 13. Sounds an English reader would get wrong are split (*hah loh*, *eye neh*, *shry beh*, *fee lykht*); *tsch* is *tch*, because "ch" in the sound game looked
   like the letters ch. möchte is "would like" (the word table says "I want water", the same in every language). The moon song is spelt out in sounds.
+- **Mandarin read** (2026-12-28): the tone marks held up. Added what an English reader trips over: two dips (*ní hǎo*) and 不是 in chapter 4, the buzz in 四, 十, 是
+  (*shrr*, not *shee*) in 4 and 5, 一 the chameleon, 只 and 两 in 9, no hat = light in 4, *ui* and *ian* in 2 (chapter 1 has no room: 260 words before the first game); 弟弟/妹妹 and Bao's own 包 in 7, 他/她 in 10, 您好 in 13. Pinyin is written with
+  the tone a word has alone, except 一 and 不, which are written as said.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

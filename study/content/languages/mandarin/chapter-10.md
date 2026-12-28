@@ -47,6 +47,8 @@ Three more:
 
 One word for everybody. 🎉
 
+And **他**, he, and **她**, she, sound exactly the same: *tā*! Only the writing tells. Can you spot the woman, 女, in 她? 🔍
+
 → [Play the word game ▶](#c10game)
 → [Chapter 10 start](#mandarin10)
 

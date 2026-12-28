@@ -42,6 +42,8 @@ And the next five:
 - 9 · **九** (*jiǔ*)
 - 10 · **十** (*shí*)
 
+Careful, a buzz! In **四** the *i* isn't *ee*. Say *sss* and let it hum. In **十**, do the same with *shh*. Now try: **四是四，十是十** (*sì shì sì, shí shì shí*). Four is four, ten is ten! 🐝
+
 @poori: 十 dumplings! That's a plus sign. I want ten *plus* more! 🎈
 
 → [Did you know? ▶](#c5c)
@@ -49,7 +51,7 @@ And the next five:
 
 ## c5c
 
-Big numbers are like building bricks. 11 is **十一**: *ten one*. 20 is **二十**: *two ten*. 21? **二十一**!
+Big numbers are like building bricks. 11 is **十一** (*shíyī*): *ten one*. 20 is **二十** (*èrshí*): *two ten*. 21? **二十一**!
 
 Many people love **8**, 八 (*bā*), because it sounds like a word for getting rich. 🎉
 

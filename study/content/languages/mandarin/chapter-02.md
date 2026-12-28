@@ -63,6 +63,10 @@ There's an order for drawing them: **top before bottom, left before right**. It 
 
 In China, children learn a few every day. To read a newspaper you need about 2,000. You've already met 24!
 
+Two sound tips: **ui** is *way*, so 水 is *shway*. And **ian** is *yen*, so 天 is *tyen*.
+
+A few, like **目** and **木**, are very old words. Today they mostly live inside other characters. You'll see them move in soon!
+
 → [Draw the pictures ▶](#c2write)
 → [Chapter 2 start](#mandarin2)
 

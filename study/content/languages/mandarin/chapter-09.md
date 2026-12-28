@@ -27,6 +27,8 @@ Point at things and ask!
 - **这是一只猫** (*zhè shì yì zhī māo*) · this is a cat 🐱
 - **我叫米娜** (*wǒ jiào mǐnà*) · my name is Meena 🙋
 
+**只** (*zhī*) is a counting word. We say a *slice* of bread, and Chinese says a *zhī* of cat! Two cats are **两只猫** (*liǎng zhī māo*): with counting words, two is **两**, not 二.
+
 → [More sentences ▶](#c9b)
 → [Chapter 9 start](#mandarin9)
 
@@ -42,6 +44,8 @@ And three more to use every day:
 → [Chapter 9 start](#mandarin9)
 
 ## c9c
+
+Did **一** sound different? It's a chameleon! Alone it's *yī*. Before a drop it goes up, *yí*. Before the others it drops, *yì*. 🦎
 
 See the little **吗** (*ma*)? Stick it on the end, and *anything* becomes a question. 你好, hello. **你好吗？** How are you?
 

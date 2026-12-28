@@ -1312,7 +1312,9 @@
   "c2c": {
    "say": [
     "There's an order for drawing them: **top before bottom, left before right**. It makes them faster to write, and nicer to look at.",
-    "In China, children learn a few every day. To read a newspaper you need about 2,000. You've already met 24!"
+    "In China, children learn a few every day. To read a newspaper you need about 2,000. You've already met 24!",
+    "Two sound tips: **ui** is *way*, so 水 is *shway*. And **ian** is *yen*, so 天 is *tyen*.",
+    "A few, like **目** and **木**, are very old words. Today they mostly live inside other characters. You'll see them move in soon!"
    ],
    "replies": [
     {
@@ -1852,7 +1854,8 @@
       "**谢谢** (*xièxie*) · thank you 💛"
      ]
     },
-    "**你** is *you* and **好** is *good*. You good! In 你好, the first word goes up instead of dipping: *ní hǎo*."
+    "**你** is *you* and **好** is *good*. You good!",
+    "Two dips in a row are hard work. So the first one goes **up** instead: you write *nǐ hǎo*, and say *ní hǎo*. That works everywhere!"
    ],
    "replies": [
     {
@@ -1876,7 +1879,7 @@
       "**爸爸** (*bàba*) · father 👨"
      ]
     },
-    "**是** really means *it is*. That's how you say yes to *is it…?*"
+    "**是** (say *shrr*, not *shee*) really means *it is*. That's how you say yes to *is it…?* For no, say **不是** (*bú shì*), *it isn't*. See? Before a drop, 不 goes up."
    ],
    "replies": [
     {
@@ -1892,7 +1895,7 @@
   "c4c": {
    "say": [
     "Mandarin has more first-language speakers than any other language: more than 900 million people!",
-    "And **妈妈** sounds like *mama*, and **爸爸** like *baba*. Babies everywhere seem to have agreed on it."
+    "And **妈妈** sounds like *mama*, and **爸爸** like *baba*. Babies everywhere seem to have agreed on it. The second half has no little hat, so say it light and quick, like a hop."
    ],
    "replies": [
     {
@@ -2145,6 +2148,7 @@
       "10 · **十** (*shí*)"
      ]
     },
+    "Careful, a buzz! In **四** the *i* isn't *ee*. Say *sss* and let it hum. In **十**, do the same with *shh*. Now try: **四是四，十是十** (*sì shì sì, shí shì shí*). Four is four, ten is ten! 🐝",
     {
      "who": "poori",
      "text": "十 dumplings! That's a plus sign. I want ten *plus* more! 🎈"
@@ -2163,7 +2167,7 @@
   },
   "c5c": {
    "say": [
-    "Big numbers are like building bricks. 11 is **十一**: *ten one*. 20 is **二十**: *two ten*. 21? **二十一**!",
+    "Big numbers are like building bricks. 11 is **十一** (*shíyī*): *ten one*. 20 is **二十** (*èrshí*): *two ten*. 21? **二十一**!",
     "Many people love **8**, 八 (*bā*), because it sounds like a word for getting rich. 🎉"
    ],
    "replies": [
@@ -2687,6 +2691,10 @@
       "**宝宝** (*bǎobao*) · baby 👶",
       "**朋友** (*péngyou*) · friend 🤝"
      ]
+    },
+    {
+     "who": "bao",
+     "text": "**宝宝** isn't me! I'm **包** (*bāo*), a bun: sing it high. The baby dips: *bǎo*. Mix us up, and Grandmother laughs. 🥟"
     }
    ],
    "replies": [
@@ -2702,6 +2710,7 @@
   },
   "c7c": {
    "say": [
+    "Somebody smaller than you? A little brother is **弟弟** (*dìdi*), and a little sister is **妹妹** (*mèimei*).",
     "Chinese has a different word for each side of the family. **爷爷** and **奶奶** are your *dad's* parents. Your *mum's* are often called **外公** (*wàigōng*) and **外婆** (*wàipó*).",
     "Tamil and Hindi do that too, with uncles and aunts!"
    ],
@@ -3194,7 +3203,8 @@
       "**这是一只猫** (*zhè shì yì zhī māo*) · this is a cat 🐱",
       "**我叫米娜** (*wǒ jiào mǐnà*) · my name is Meena 🙋"
      ]
-    }
+    },
+    "**只** (*zhī*) is a counting word. We say a *slice* of bread, and Chinese says a *zhī* of cat! Two cats are **两只猫** (*liǎng zhī māo*): with counting words, two is **两**, not 二."
    ],
    "replies": [
     {
@@ -3231,6 +3241,7 @@
   },
   "c9c": {
    "say": [
+    "Did **一** sound different? It's a chameleon! Alone it's *yī*. Before a drop it goes up, *yí*. Before the others it drops, *yì*. 🦎",
     "See the little **吗** (*ma*)? Stick it on the end, and *anything* becomes a question. 你好, hello. **你好吗？** How are you?",
     "Idly's riddle said: *White as the moon, soft as a cloud, sleeps in steam. 这是什么？* Meena laughed. \"Idly!\""
    ],
@@ -3499,7 +3510,8 @@
      "who": "bao",
      "text": "Here's the best news in this whole school: action words **never change**! 我**看**, I look. 你**看**, you look. **他看** (*tā kàn*), he looks. 我们**看**, we look."
     },
-    "One word for everybody. 🎉"
+    "One word for everybody. 🎉",
+    "And **他**, he, and **她**, she, sound exactly the same: *tā*! Only the writing tells. Can you spot the woman, 女, in 她? 🔍"
    ],
    "replies": [
     {
@@ -3763,7 +3775,7 @@
   "c11c": {
    "say": [
     "**什么** (*shénme*) means *what*. Now look closely! **什么时候**: *what time*, so **when**. **为什么**: *for what*, so **why**. 🤯",
-    "And you don't move anything around. *You are who?* is a perfectly good question: **你是谁？**"
+    "And you don't move anything around. *You are who?* is a perfectly good question: **你是谁？** (*nǐ shì shéi?*)"
    ],
    "replies": [
     {
@@ -4186,7 +4198,7 @@
   "c12q3": {
    "who": "pongal",
    "say": [
-    "**明天我要玩.** When is that?"
+    "**明天我要玩。** When is that?"
    ],
    "replies": [
     {
@@ -4307,7 +4319,8 @@
       "下雨了，**但是**我在玩。 It's raining, but I'm playing."
      ]
     },
-    "Be polite, too! Say **你** to a friend, and **您** (*nín*) to a grandparent."
+    "In sounds: *yīnwèi xià yǔ, suǒyǐ wǒ kàn shū*. And: *xià yǔ le, dànshì wǒ zài wán*.",
+    "Be polite, too! Say **你** to a friend, and **您** (*nín*) to a grandparent or a teacher. Hello becomes **您好** (*nín hǎo*)."
    ],
    "replies": [
     {

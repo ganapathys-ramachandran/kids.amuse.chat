@@ -48,7 +48,9 @@ Glue words, part two:
 - **因为**下雨，**所以**我看书。 Because it's raining, (so) I'm reading.
 - 下雨了，**但是**我在玩。 It's raining, but I'm playing.
 
-Be polite, too! Say **你** to a friend, and **您** (*nín*) to a grandparent.
+In sounds: *yīnwèi xià yǔ, suǒyǐ wǒ kàn shū*. And: *xià yǔ le, dànshì wǒ zài wán*.
+
+Be polite, too! Say **你** to a friend, and **您** (*nín*) to a grandparent or a teacher. Hello becomes **您好** (*nín hǎo*).
 
 → [Play the word game ▶](#c13game)
 → [Chapter 13 start](#mandarin13)

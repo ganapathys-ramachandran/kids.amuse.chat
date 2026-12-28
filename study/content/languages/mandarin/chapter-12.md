@@ -115,7 +115,7 @@ Not quite! It could be! But 了 says it's done.
 
 ## c12q3 @pongal
 
-**明天我要玩.** When is that?
+**明天我要玩。** When is that?
 
 → [Tomorrow](#c12q3Yes)
 → [Yesterday](#c12q3No)

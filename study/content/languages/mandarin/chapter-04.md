@@ -26,7 +26,9 @@ It's like looking in a mirror! What do I say? 🤍
 - **你好** (*nǐ hǎo*) · hello 👋
 - **谢谢** (*xièxie*) · thank you 💛
 
-**你** is *you* and **好** is *good*. You good! In 你好, the first word goes up instead of dipping: *ní hǎo*.
+**你** is *you* and **好** is *good*. You good!
+
+Two dips in a row are hard work. So the first one goes **up** instead: you write *nǐ hǎo*, and say *ní hǎo*. That works everywhere!
 
 → [More words ▶](#c4b)
 → [Chapter 4 start](#mandarin4)
@@ -40,7 +42,7 @@ And four more:
 - **妈妈** (*māma*) · mother 👩
 - **爸爸** (*bàba*) · father 👨
 
-**是** really means *it is*. That's how you say yes to *is it…?*
+**是** (say *shrr*, not *shee*) really means *it is*. That's how you say yes to *is it…?* For no, say **不是** (*bú shì*), *it isn't*. See? Before a drop, 不 goes up.
 
 → [Did you know? ▶](#c4c)
 → [Chapter 4 start](#mandarin4)
@@ -49,7 +51,7 @@ And four more:
 
 Mandarin has more first-language speakers than any other language: more than 900 million people!
 
-And **妈妈** sounds like *mama*, and **爸爸** like *baba*. Babies everywhere seem to have agreed on it.
+And **妈妈** sounds like *mama*, and **爸爸** like *baba*. Babies everywhere seem to have agreed on it. The second half has no little hat, so say it light and quick, like a hop.
 
 → [Play the word game ▶](#c4game)
 → [Chapter 4 start](#mandarin4)

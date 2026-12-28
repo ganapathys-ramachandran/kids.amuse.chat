@@ -45,7 +45,7 @@ And three more for the notebook:
 
 **什么** (*shénme*) means *what*. Now look closely! **什么时候**: *what time*, so **when**. **为什么**: *for what*, so **why**. 🤯
 
-And you don't move anything around. *You are who?* is a perfectly good question: **你是谁？**
+And you don't move anything around. *You are who?* is a perfectly good question: **你是谁？** (*nǐ shì shéi?*)
 
 → [Play the word game ▶](#c11game)
 → [Chapter 11 start](#mandarin11)

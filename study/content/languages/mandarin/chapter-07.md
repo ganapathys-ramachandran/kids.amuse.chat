@@ -40,10 +40,14 @@ And on that side:
 - **宝宝** (*bǎobao*) · baby 👶
 - **朋友** (*péngyou*) · friend 🤝
 
+@bao: **宝宝** isn't me! I'm **包** (*bāo*), a bun: sing it high. The baby dips: *bǎo*. Mix us up, and Grandmother laughs. 🥟
+
 → [Did you know? ▶](#c7c)
 → [Chapter 7 start](#mandarin7)
 
 ## c7c
+
+Somebody smaller than you? A little brother is **弟弟** (*dìdi*), and a little sister is **妹妹** (*mèimei*).
 
 Chinese has a different word for each side of the family. **爷爷** and **奶奶** are your *dad's* parents. Your *mum's* are often called **外公** (*wàigōng*) and **外婆** (*wàipó*).
 
