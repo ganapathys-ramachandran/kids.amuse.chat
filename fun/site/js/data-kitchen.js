@@ -208,6 +208,96 @@
   "tap": "Yum! 😋"
  },
  {
+  "topic": "🧆 Hummus, no stove",
+  "who": "falafel",
+  "say": "Marhaba! My cousin hummus needs no stove. You need: a tin of chickpeas, two spoons of tahini (that's sesame), half a lemon, a little olive oil and salt. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🧆 Hummus, no stove",
+  "who": "falafel",
+  "say": "🧑‍🍳 Open the tin: the edge of the lid is sharp. Then you rinse the chickpeas in a sieve, until the bubbles are gone.",
+  "tap": "No more bubbles"
+ },
+ {
+  "topic": "🧆 Hummus, no stove",
+  "who": "falafel",
+  "say": "Squeeze the lemon, and put everything into a big bowl. Keep three chickpeas for later. They're the audience.",
+  "tap": "They're watching"
+ },
+ {
+  "topic": "🧆 Hummus, no stove",
+  "who": "falafel",
+  "say": "Now mash! A fork or a potato masher makes it lumpy. 🧑‍🍳 A blender makes it smooth, and that's a job for the grown-up. Too thick? Add a spoon of water.",
+  "tap": "Mash, mash, mash"
+ },
+ {
+  "topic": "🧆 Hummus, no stove",
+  "who": "falafel",
+  "say": "Spread it on a plate, make a swirl with a spoon, and pour a little oil into the swirl. The audience sits in the middle. Dip in bread or cucumber!",
+  "tap": "Yum! 😋"
+ },
+ {
+  "topic": "🍉 Fruit chaat",
+  "who": "vada",
+  "say": "A detective salad from India: sweet, sour and salty, all at once. You need: soft fruit you like, half a lemon, a pinch of salt and a pinch of roasted cumin powder. Wash your hands, and the fruit.",
+  "tap": "All washed! 🧼"
+ },
+ {
+  "topic": "🍉 Fruit chaat",
+  "who": "vada",
+  "say": "You can cut a banana with a butter knife. 🧑‍🍳 The grown-up cuts anything hard, and cuts grapes the long way, into quarters.",
+  "tap": "Chop, chop"
+ },
+ {
+  "topic": "🍉 Fruit chaat",
+  "who": "vada",
+  "say": "Everything goes into a bowl. Squeeze the lemon over it. It also keeps the banana from turning brown. *Case closed.*",
+  "tap": "Clever lemon"
+ },
+ {
+  "topic": "🍉 Fruit chaat",
+  "who": "vada",
+  "say": "Now the secret: a tiny pinch of salt and a tiny pinch of cumin. Stir, and taste with your eyes closed. What do you notice first?",
+  "tap": "Sweet! No, sour!"
+ },
+ {
+  "topic": "🍉 Fruit chaat",
+  "who": "vada",
+  "say": "Give somebody a spoonful, and let them guess the secret. Don't tell them till they've had three tries.",
+  "tap": "My lips are sealed 😋"
+ },
+ {
+  "topic": "🥒 Cool cucumber raita",
+  "who": "dosa",
+  "say": "When something is spicy, raita comes to the rescue. You need: a small bowl of plain yoghurt, half a cucumber, a pinch of salt and a few mint leaves. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🥒 Cool cucumber raita",
+  "who": "dosa",
+  "say": "🧑‍🍳 Grate the cucumber together. The grown-up does the last bit, near the fingers. Graters can't tell a cucumber from a thumb.",
+  "tap": "Fingers safe"
+ },
+ {
+  "topic": "🥒 Cool cucumber raita",
+  "who": "dosa",
+  "say": "Take the grated cucumber in your hands and squeeze it over the sink. So much water! Now you know why it's so refreshing.",
+  "tap": "Squeeeeze"
+ },
+ {
+  "topic": "🥒 Cool cucumber raita",
+  "who": "dosa",
+  "say": "Stir it into the yoghurt with the salt. Tear the mint with your fingers, and smell them. Better than any perfume.",
+  "tap": "Mmm, minty"
+ },
+ {
+  "topic": "🥒 Cool cucumber raita",
+  "who": "dosa",
+  "say": "Eat it with rice, or with me. In Greece they make something very like it, with garlic, and call it *tzatziki*. Good ideas travel.",
+  "tap": "Yum! 😋"
+ },
+ {
   "topic": "bye",
   "who": "pongal",
   "say": "And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next?",

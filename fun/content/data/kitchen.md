@@ -44,4 +44,19 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🍞 Cinnamon stars | churro | Press shapes out of the bread with a cookie cutter or a cup. Keep the edges for the cook. | Stars! ⭐ |
 | 🍞 Cinnamon stars | churro | Spread butter on both sides. 🧑‍🍳 Toast them in a warm pan until they're golden, and take them out. | Golden |
 | 🍞 Cinnamon stars | churro | While they're still warm, dip them in the sugar. Flip. Now they look a bit like me! | Yum! 😋 |
+| 🧆 Hummus, no stove | falafel | Marhaba! My cousin hummus needs no stove. You need: a tin of chickpeas, two spoons of tahini (that's sesame), half a lemon, a little olive oil and salt. Wash your hands. | Washed! 🧼 |
+| 🧆 Hummus, no stove | falafel | 🧑‍🍳 Open the tin: the edge of the lid is sharp. Then you rinse the chickpeas in a sieve, until the bubbles are gone. | No more bubbles |
+| 🧆 Hummus, no stove | falafel | Squeeze the lemon, and put everything into a big bowl. Keep three chickpeas for later. They're the audience. | They're watching |
+| 🧆 Hummus, no stove | falafel | Now mash! A fork or a potato masher makes it lumpy. 🧑‍🍳 A blender makes it smooth, and that's a job for the grown-up. Too thick? Add a spoon of water. | Mash, mash, mash |
+| 🧆 Hummus, no stove | falafel | Spread it on a plate, make a swirl with a spoon, and pour a little oil into the swirl. The audience sits in the middle. Dip in bread or cucumber! | Yum! 😋 |
+| 🍉 Fruit chaat | vada | A detective salad from India: sweet, sour and salty, all at once. You need: soft fruit you like, half a lemon, a pinch of salt and a pinch of roasted cumin powder. Wash your hands, and the fruit. | All washed! 🧼 |
+| 🍉 Fruit chaat | vada | You can cut a banana with a butter knife. 🧑‍🍳 The grown-up cuts anything hard, and cuts grapes the long way, into quarters. | Chop, chop |
+| 🍉 Fruit chaat | vada | Everything goes into a bowl. Squeeze the lemon over it. It also keeps the banana from turning brown. *Case closed.* | Clever lemon |
+| 🍉 Fruit chaat | vada | Now the secret: a tiny pinch of salt and a tiny pinch of cumin. Stir, and taste with your eyes closed. What do you notice first? | Sweet! No, sour! |
+| 🍉 Fruit chaat | vada | Give somebody a spoonful, and let them guess the secret. Don't tell them till they've had three tries. | My lips are sealed 😋 |
+| 🥒 Cool cucumber raita | dosa | When something is spicy, raita comes to the rescue. You need: a small bowl of plain yoghurt, half a cucumber, a pinch of salt and a few mint leaves. Wash your hands. | Washed! 🧼 |
+| 🥒 Cool cucumber raita | dosa | 🧑‍🍳 Grate the cucumber together. The grown-up does the last bit, near the fingers. Graters can't tell a cucumber from a thumb. | Fingers safe |
+| 🥒 Cool cucumber raita | dosa | Take the grated cucumber in your hands and squeeze it over the sink. So much water! Now you know why it's so refreshing. | Squeeeeze |
+| 🥒 Cool cucumber raita | dosa | Stir it into the yoghurt with the salt. Tear the mint with your fingers, and smell them. Better than any perfume. | Mmm, minty |
+| 🥒 Cool cucumber raita | dosa | Eat it with rice, or with me. In Greece they make something very like it, with garlic, and call it *tzatziki*. Good ideas travel. | Yum! 😋 |
 | bye | pongal | And now, the most important step: wash up together. One washes, one dries, and both of them sing. 🎶 What shall we cook next? | - |
