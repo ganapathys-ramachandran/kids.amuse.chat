@@ -11,7 +11,7 @@ words: ஒரு காகம் பறந்தது | பானை | -இல�
 
 📖 **Chapter 14: Read a story**
 
-*The crow on the roof cleared its throat. "Kaa. This happened to my grandmother."*
+*The crow on the terrace cleared its throat. "Kaa. This happened to my grandmother."*
 
 Today you read a whole story in Tamil! 📖
 

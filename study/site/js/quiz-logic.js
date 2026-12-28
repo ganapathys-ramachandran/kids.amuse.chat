@@ -249,6 +249,9 @@
     }));
   }
 
+  // A word this long (விளையாடுகிறேன்) would break in the middle on a phone, so it's drawn smaller.
+  const isLong = (text) => text.split(" ").some((w) => w.length > 10);
+
   const SENTENCES = ["talk", "actions", "time", "story"]; // word sets whose rows are whole sentences
   /* Languages: match the word to its meaning. Rows: { lang, set, word, sound, emoji, meaning }. */
   function words(rows, lang, set, rand, n = 6) {
@@ -289,7 +292,7 @@
         r.letter, own.map((o) => o.letter), rand));
   }
 
-  const api = { SENTENCES, shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, percents, areas, temps, boxes, angles, chances, groups, words, letters, joins, FRACTIONS };
+  const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, percents, areas, temps, boxes, angles, chances, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

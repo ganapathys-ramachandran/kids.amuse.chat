@@ -63,7 +63,9 @@ And the last six.
 
 ## c2d
 
-These 18 letters are called **மெய்** (*mey*), which means **body**. The vowels are life, and these are the body. Put them together and the language wakes up! ✨
+First, a secret. Without a vowel, each of these 18 wears a dot: **க்** is just *k*. That's a **மெய்** (*mey*) letter, and it means **body**.
+
+A body needs breath! Give க் the life letter அ, the dot pops off, and it says க, *ka*. Now the language wakes up! ✨
 
 Some letters sound nearly the same, like ந, ண and ன. Don't worry. Your ears learn them slowly, by listening.
 

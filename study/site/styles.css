@@ -388,6 +388,7 @@ body { word-spacing: 0.06em; }
 .quiz-count { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
 .quiz-ask { margin: 0.4rem 0 0.5rem; font-weight: 700; }
 .quiz-big { margin: 0.5rem 0; text-align: center; font-size: 1.7rem; font-weight: 800; line-height: 1.4; }
+.quiz-long { font-size: clamp(1rem, 5.3vw, 1.7rem); }
 .quiz-big small { display: block; font-size: 1rem; font-weight: 600; color: var(--muted); }
 .quiz-emoji { font-size: 3.2rem; line-height: 1.2; }
 .quiz-tray { width: fit-content; margin: 0.6rem auto; padding: 0.5rem; background: #ced4da; border-radius: 12px; }

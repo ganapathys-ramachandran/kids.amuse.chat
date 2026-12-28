@@ -844,6 +844,10 @@
     {
      "who": "poori",
      "text": "**பூரி**. *Poori*! Puff! 🎈"
+    },
+    {
+     "who": "pongal",
+     "text": "And I'm **பொங்கல்**. *Pongal*. Soft, warm, and happy to have you. 🥣"
     }
    ],
    "replies": [
@@ -1287,7 +1291,8 @@
   },
   "c2d": {
    "say": [
-    "These 18 letters are called **மெய்** (*mey*), which means **body**. The vowels are life, and these are the body. Put them together and the language wakes up! ✨",
+    "First, a secret. Without a vowel, each of these 18 wears a dot: **க்** is just *k*. That's a **மெய்** (*mey*) letter, and it means **body**.",
+    "A body needs breath! Give க் the life letter அ, the dot pops off, and it says க, *ka*. Now the language wakes up! ✨",
     "Some letters sound nearly the same, like ந, ண and ன. Don't worry. Your ears learn them slowly, by listening."
    ],
    "replies": [
@@ -1523,7 +1528,7 @@
   },
   "c3a": {
    "say": [
-    "**க** (*ka*) meets the vowels. Watch what it wears! க plus ஆ is கா.",
+    "Remember **க்**, with its dot? Give it அ and it's க. Give it ஆ and it's கா! Watch what it wears:",
     {
      "list": [
       "**கா** (*kaa*)",
@@ -1558,7 +1563,7 @@
       "**கௌ** (*kau*)"
      ]
     },
-    "And a dot on top takes the *a* away: **க்** is just *k*."
+    "Body and life, hand in hand: that's an **உயிர்மெய்** (*uyirmey*) letter. And if the vowel lets go? The dot comes back: **க்**, just *k*."
    ],
    "replies": [
     {
@@ -1635,7 +1640,7 @@
   "c3q1": {
    "who": "pongal",
    "say": [
-    "Quiz time! 🥣 க plus ஆ makes…"
+    "Quiz time! 🥣 க் plus ஆ makes…"
    ],
    "replies": [
     {
@@ -1667,7 +1672,7 @@
   "c3q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! கி is க plus இ. With ஆ you get கா (kaa)."
+    "Not quite! கி is க் plus இ. With ஆ you get கா (kaa)."
    ],
    "replies": [
     {
@@ -2357,8 +2362,8 @@
   },
   "c6c": {
    "say": [
-    "The English word *peacock* has nothing to do with மயில். But some English words did come from Tamil!",
-    "*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶"
+    "English borrowed some words from Tamil, and never gave them back!",
+    "*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶 Can you spot மரம், *tree*, hiding in it?"
    ],
    "replies": [
     {
@@ -2604,7 +2609,8 @@
       "**குழந்தை** (*kuzhandhai*) · baby 👶",
       "**நண்பன்** (*nanban*) · friend 🤝"
      ]
-    }
+    },
+    "Is your friend a girl? Then she's your **தோழி** (*thohzhi*)."
    ],
    "replies": [
     {
@@ -3128,7 +3134,8 @@
       "**தண்ணீர் வேண்டும்** (*thanneer vaendum*) · I want water 💧",
       "**வா, விளையாடலாம்** (*vaa, vilaiyaadalaam*) · come, let's play ⚽"
      ]
-    }
+    },
+    "**நீ** is for friends. To Paatti, be polite: **நீங்கள் எப்படி இருக்கிறீர்கள்?** (*neengal eppadi irukkireergal?*) She may give you an extra murukku."
    ],
    "replies": [
     {
@@ -4127,7 +4134,7 @@
   "tamil13": {
    "say": [
     "📖 **Chapter 13: Joining ideas**",
-    "*High school! Pongal's class sat on the roof, under the stars.*",
+    "*High school! Pongal's class sat with Paatti on the wide, flat terrace, under the stars.*",
     "Small sentences are nice. Joined-up ones can say what you really think. 💭"
    ],
    "replies": [
@@ -4363,7 +4370,7 @@
   "c13q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Writing is long, talking is quick. Both are right. *A crow landed on the roof and listened. It had a story of its own. To be continued…*"
+    "Correct! ✅ Writing is long, talking is quick. Both are right. *A crow landed on the terrace wall and listened. It had a story of its own. To be continued…*"
    ],
    "replies": [
     {
@@ -4379,7 +4386,7 @@
   "c13q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Both are right! Talking just likes a shorter word. *A crow landed on the roof and listened. It had a story of its own. To be continued…*"
+    "Not quite! Both are right! Talking just likes a shorter word. *A crow landed on the terrace wall and listened. It had a story of its own. To be continued…*"
    ],
    "replies": [
     {
@@ -4395,7 +4402,7 @@
   "tamil14": {
    "say": [
     "📖 **Chapter 14: Read a story**",
-    "*The crow on the roof cleared its throat. \"Kaa. This happened to my grandmother.\"*",
+    "*The crow on the terrace cleared its throat. \"Kaa. This happened to my grandmother.\"*",
     "Today you read a whole story in Tamil! 📖"
    ],
    "replies": [
@@ -4724,7 +4731,8 @@
     "Each poem, a **குறள்** (*kural*), has just seven words: four, then three. There are 1,330 of them! Try this one:",
     "*கற்க கசடறக் கற்பவை கற்றபின்*",
     "*நிற்க அதற்குத் தக.*",
-    "Learn well what is worth learning. Then **live by it**. 🌟"
+    "Say it like a drum: *karka kasadarak karpavai katrapin, nirka adharkuth thaga.* 🥁",
+    "It means: learn well what is worth learning. Then **live by it**. 🌟"
    ],
    "replies": [
     {

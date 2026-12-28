@@ -49,7 +49,9 @@ Each poem, a **குறள்** (*kural*), has just seven words: four, then thr
 
 *நிற்க அதற்குத் தக.*
 
-Learn well what is worth learning. Then **live by it**. 🌟
+Say it like a drum: *karka kasadarak karpavai katrapin, nirka adharkuth thaga.* 🥁
+
+It means: learn well what is worth learning. Then **live by it**. 🌟
 
 → [Play the word game ▶](#c15game)
 → [Chapter 15 start](#tamil15)

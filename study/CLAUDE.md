@@ -107,6 +107,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   friend says hello. Idlis are steamed, never baked. No jumping on the stairs.
 - **Science read** (2026-12-28): facts and home experiments held up. Each sorting game has at least 10 things (tested); the body game now asks about muscles, which
   the chapter teaches. The lights go out in chapter 11 because of a power cut.
+- **Tamil read** (2026-12-28): மெய் letters wear a dot (க்), and க is already க் + அ, so it's க் plus ஆ that makes கா (the lesson had called க, ங, ச… மெய்).
+  நண்பன் is a boy (தோழி a girl), நீ is for friends (நீங்கள் for elders), the kural is spelt out in sounds. A word over 10 letters is drawn smaller
+  (`isLong`), or it broke in the middle on a phone.
 - Scene ids: `c<n>game`, `c<n>q1..3`; hubs `maths1`, `tamil2`... No story pieces or secrets yet.
 - Tests check each word is taught (`**word** (*sound*)`) before its game asks it, and that all languages teach the same set.
   `tests/browser/lesson-tests.js` plays every scene and game of each lesson's real page.

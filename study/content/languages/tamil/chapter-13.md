@@ -11,7 +11,7 @@ words: ஆனால் | அதனால் | ஏனென்றால்
 
 📖 **Chapter 13: Joining ideas**
 
-*High school! Pongal's class sat on the roof, under the stars.*
+*High school! Pongal's class sat with Paatti on the wide, flat terrace, under the stars.*
 
 Small sentences are nice. Joined-up ones can say what you really think. 💭
 
@@ -121,14 +121,14 @@ Why do books say சாப்பிடுகிறேன், but people say ச�
 
 ## c13q3Yes @pongal
 
-Correct! ✅ Writing is long, talking is quick. Both are right. *A crow landed on the roof and listened. It had a story of its own. To be continued…*
+Correct! ✅ Writing is long, talking is quick. Both are right. *A crow landed on the terrace wall and listened. It had a story of its own. To be continued…*
 
 → [Chapter 14 ▶](#tamil14)
 → [Show me the menu](#menu)
 
 ## c13q3No @pongal
 
-Not quite! Both are right! Talking just likes a shorter word. *A crow landed on the roof and listened. It had a story of its own. To be continued…*
+Not quite! Both are right! Talking just likes a shorter word. *A crow landed on the terrace wall and listened. It had a story of its own. To be continued…*
 
 → [Chapter 14 ▶](#tamil14)
 → [Show me the menu](#menu)

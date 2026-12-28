@@ -21,7 +21,7 @@ This is the magic part: now we can read. ✨
 
 ## c3a
 
-**க** (*ka*) meets the vowels. Watch what it wears! க plus ஆ is கா.
+Remember **க்**, with its dot? Give it அ and it's க. Give it ஆ and it's கா! Watch what it wears:
 
 - **கா** (*kaa*)
 - **கி** (*ki*)
@@ -43,7 +43,7 @@ Look where the sign goes: in front, or on both sides like a hug! 🤗
 - **கோ** (*koh*)
 - **கௌ** (*kau*)
 
-And a dot on top takes the *a* away: **க்** is just *k*.
+Body and life, hand in hand: that's an **உயிர்மெய்** (*uyirmey*) letter. And if the vowel lets go? The dot comes back: **க்**, just *k*.
 
 → [Read real words ▶](#c3c)
 → [Chapter 3 start](#tamil3)
@@ -81,7 +81,7 @@ Read the sound, then find the letter. 👂
 
 ## c3q1 @pongal
 
-Quiz time! 🥣 க plus ஆ makes…
+Quiz time! 🥣 க் plus ஆ makes…
 
 → [கி (ki)](#c3q1No)
 → [கா (kaa)](#c3q1Yes)
@@ -95,7 +95,7 @@ Correct! ✅ The long *aa* stands behind it.
 
 ## c3q1No @pongal
 
-Not quite! கி is க plus இ. With ஆ you get கா (kaa).
+Not quite! கி is க் plus இ. With ஆ you get கா (kaa).
 
 → [Next question ▶](#c3q2)
 → [Chapter 3 start](#tamil3)

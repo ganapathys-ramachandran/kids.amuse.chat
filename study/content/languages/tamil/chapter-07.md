@@ -38,6 +38,8 @@ And there are more at the gate.
 - **குழந்தை** (*kuzhandhai*) · baby 👶
 - **நண்பன்** (*nanban*) · friend 🤝
 
+Is your friend a girl? Then she's your **தோழி** (*thohzhi*).
+
 → [Did you know? ▶](#c7c)
 → [Chapter 7 start](#tamil7)
 

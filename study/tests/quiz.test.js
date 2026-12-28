@@ -271,3 +271,8 @@ test("maths: the reasons read well, and no angle is bigger than a whole turn", (
     for (const r of Q.angles(seeded(seed))) for (const o of r.options) assert.ok(parseInt(o, 10) > 0 && parseInt(o, 10) <= 360, `${r.ask} ${o}`);
   }
 });
+
+test("long words are drawn smaller, so none breaks in the middle on a phone", () => {
+  for (const w of ["விளையாடுகிறேன்", "நாளை விளையாடுவேன்", "क्रीडिष्यामि"]) assert.ok(Q.isLong(w), w);
+  for (const w of ["வணக்கம்", "தண்ணீர் மேலே வந்தது", "你好"]) assert.ok(!Q.isLong(w), w);
+});

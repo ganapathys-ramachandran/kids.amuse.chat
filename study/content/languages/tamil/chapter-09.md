@@ -38,6 +38,8 @@ And three more to use every day:
 - **தண்ணீர் வேண்டும்** (*thanneer vaendum*) · I want water 💧
 - **வா, விளையாடலாம்** (*vaa, vilaiyaadalaam*) · come, let's play ⚽
 
+**நீ** is for friends. To Paatti, be polite: **நீங்கள் எப்படி இருக்கிறீர்கள்?** (*neengal eppadi irukkireergal?*) She may give you an extra murukku.
+
 → [Did you know? ▶](#c9c)
 → [Chapter 9 start](#tamil9)
 

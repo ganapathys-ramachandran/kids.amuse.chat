@@ -138,7 +138,7 @@
     if (round.big) return el("p", { className: `quiz-big${round.big.small ? " quiz-pile" : ""}`, role: "img", "aria-label": round.big.label, textContent: round.big.text });
     if (round.trail) return el("p", { className: "quiz-big", textContent: `${round.trail.join("  →  ")}  →  ❓` });
     if (round.word) {
-      return el("p", { className: "quiz-big" }, el("span", { textContent: round.word.text, lang: round.word.lang }), ...(round.word.sound ? [el("small", { textContent: round.word.sound })] : []));
+      return el("p", { className: `quiz-big${Q.isLong(round.word.text) ? " quiz-long" : ""}` }, el("span", { textContent: round.word.text, lang: round.word.lang }), ...(round.word.sound ? [el("small", { textContent: round.word.sound })] : []));
     }
     return el("p", { className: "quiz-big quiz-emoji", textContent: round.emoji, "aria-hidden": "true" });
   }

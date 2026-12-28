@@ -39,9 +39,9 @@ Now you can say hello to all of them: வணக்கம், யானை!
 
 ## c6c
 
-The English word *peacock* has nothing to do with மயில். But some English words did come from Tamil!
+English borrowed some words from Tamil, and never gave them back!
 
-*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶
+*Catamaran*, the boat, comes from **கட்டுமரம்** (*kattumaram*): logs tied together. 🛶 Can you spot மரம், *tree*, hiding in it?
 
 → [Play the word game ▶](#c6game)
 → [Chapter 6 start](#tamil6)

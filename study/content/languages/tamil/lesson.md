@@ -142,6 +142,8 @@ Guess what? Our names are from South Indian kitchens! 🍽️
 
 @poori: **பூரி**. *Poori*! Puff! 🎈
 
+@pongal: And I'm **பொங்கல்**. *Pongal*. Soft, warm, and happy to have you. 🥣
+
 → [Start the story ▶](#tamil1)
 → [Show me the menu](#menu)
 
