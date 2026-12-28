@@ -124,25 +124,42 @@ class StoriesSiteTests(unittest.TestCase):
         for rel, code in SHELVES.items():
             page = self.pages[rel]
             self.assertIn('<section class="potd" id="potd"', page.html, rel)
+            daily = re.search(r'id="potd".*?</section>', page.html, re.S).group(0)
             self.assertLess(page.html.index('id="potd"'), page.html.index('class="category"'), f"{rel}: the card comes first")
-            links = re.findall(r'<li(?: class="today")?><a class="potd-card" href="([^"]+)"', page.html)
+            links = re.findall(r'<li(?: class="today")?><a class="potd-card" href="([^"]+)"', daily)
             prefix = "" if code == "en" else "../"
             want = sorted(prefix + r.removesuffix("index.html") for r in PAGES
                           if LANG.get(r) == code and r.startswith("proverbs/"))
             self.assertEqual(sorted(links), want, f"{rel}: every {code} proverb, once")
             self.assertGreaterEqual(len(links), 7, f"{rel}: at least a week of proverbs")
-            self.assertEqual(page.html.count('<li class="today">'), 1, rel)
+            self.assertEqual(daily.count('<li class="today">'), 1, rel)
             self.assertIn('js/of-the-day.js" defer></script>', page.html, rel)
         for rel in PAGES:
             if rel.startswith("proverbs/"):
                 self.assertIn("Thenkachi" if LANG.get(rel) == "en" else "தென்கச்சி", self.pages[rel].html, f"{rel}: credits him")
+
+    def test_a_story_for_tonight(self):
+        # For a tired parent: one gentle story a night (`bedtime: yes`), the first without JavaScript. No danger, fights or hunters before lights out.
+        folder = SITE.parent / "content" / "stories"
+        gentle = [p for p in folder.glob("*/*.md") if re.search(r"^bedtime: yes$", p.read_text(encoding="utf-8"), re.M)]
+        self.assertGreaterEqual(len(gentle), 14, "two weeks of them")
+        for p in gentle:
+            text = p.read_text(encoding="utf-8")
+            self.assertLessEqual(len(text.split()), 320, f"{p.name}: short enough for a tired evening")
+            self.assertNotRegex(text, r"(?i)\b(hunters?|snakes?|battles?|wars?|monsters?|thie(f|ves)|fought|trap(ped)?)\b(?!: )", p.name)
+        want = sorted(f"{p.parent.name}/{p.name[3:].split('.')[0]}/" for p in gentle)
+        for rel, code in SHELVES.items():
+            card = re.search(r'id="tonight".*?</section>', self.pages[rel].html, re.S).group(0)
+            links = re.findall(r'class="potd-card" href="([^"]+)"', card)
+            self.assertEqual(sorted(re.sub(r"^\.\./|(?<=/)[a-z]{2}/$", "", x) for x in links), want, rel)
+            self.assertEqual(card.count('<li class="today">'), 1, rel)
 
     def test_sayings_from_known_people_name_them_and_the_source(self):
         # User, 2026-12-27: "if it's from some one like Buddha or Confucius mention them, with a story".
         folder = SITE.parent / "content" / "stories" / "proverbs"
         named = [p for p in sorted(folder.glob("*.md")) if lang_of(p) == "en" and re.search(r"^by: ", p.read_text(encoding="utf-8"), re.M)]
         self.assertGreaterEqual(len(named), 10)
-        shelf = self.pages["index.html"].html
+        shelf = re.search(r'id="potd".*?</section>', self.pages["index.html"].html, re.S).group(0)
         cards = re.findall(r'<a class="potd-card"(.*?)</a>', shelf, re.S)
         has = [i for i, c in enumerate(cards) if "potd-by" in c]
         self.assertEqual(len(has), len(named))
@@ -241,7 +258,7 @@ class StoriesSiteTests(unittest.TestCase):
 
         self.assertIn(".page.moral { background: var(--moral-bg);", css, "the lesson card must change with dark mode")
         for name, tokens in (("light", light), ("dark", {**light, **dark})):
-            for card in ("--bg", "--card", "--potd-bg", "--moral-bg"):
+            for card in ("--bg", "--card", "--potd-bg", "--night-bg", "--moral-bg"):
                 low, high = sorted((brightness(tokens["--fg"]), brightness(tokens[card])))
                 self.assertGreaterEqual((high + 0.05) / (low + 0.05), 7, f"{name}: --fg on {card}")
 
@@ -398,6 +415,7 @@ class StoryContentTests(unittest.TestCase):
             "06-too-short.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## 🌳\nOnly one page.\n",
             "06-words-as-art.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\n---\n\n## A tree\nText.\n\n" + good_pages,
             "06-ask-tells.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nask: Tell me.\n---\n\n" + good_pages,
+            "06-bedtime-maybe.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nbedtime: maybe\n---\n\n" + good_pages,
             "06-half-a-riddle.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nriddle: Who?\nanswer: cat\n---\n\n" + good_pages,
             "06-riddle-tells.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nriddle: Is it a cat?\nhint: It purrs.\nanswer: cat\n---\n\n" + good_pages,
             "06-long-answer.md": "---\ntitle: T\nemoji: 🐒\nsummary: S\nmoral: M\nriddle: Who?\nhint: It purrs.\nanswer: the little cat\n---\n\n" + good_pages,

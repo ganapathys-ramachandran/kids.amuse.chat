@@ -3,14 +3,18 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const D = require("../site/js/of-the-day.js");
 
-function fakeList(n) {
-  const items = Array.from({ length: n }, (_, i) => {
+// A page with one list per argument: a number of cards, or the addresses of its stories.
+function fakePage(...lists) {
+  const made = lists.map((list) => (Array.isArray(list) ? list : Array.from({ length: list }, (_, i) => `story-${i}/`)).map((href, i) => {
     const classes = new Set(i === 0 ? ["today"] : []);
-    return { classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), has: (c) => classes.has(c) } };
-  });
-  const doc = { querySelector: (sel) => (sel === ".potd-list" ? { children: items } : null) };
-  return { doc, items };
+    return {
+      classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), has: (c) => classes.has(c) },
+      querySelector: () => ({ getAttribute: () => href }),
+    };
+  }));
+  return { doc: { querySelectorAll: () => made.map((children) => ({ children })) }, made };
 }
+const showing = (items) => items.map((it, i) => (it.classList.has("today") ? i : -1)).filter((i) => i >= 0);
 
 test("the day number is the calendar date, not the clock time", () => {
   assert.equal(D.dayNumber(new Date(2026, 11, 7, 0, 1)), D.dayNumber(new Date(2026, 11, 7, 23, 59)));
@@ -25,20 +29,29 @@ test("each day picks one proverb, and they all come round in turn", () => {
   assert.equal(D.pick(5, 0), -1, "no proverbs, no pick");
 });
 
-test("exactly one card shows: today's", () => {
-  const { doc, items } = fakeList(16);
+test("exactly one card of each list shows: today's", () => {
+  const { doc, made } = fakePage(16, ["a/", "b/", "c/"]);
   const date = new Date(2026, 11, 7);
   const chosen = D.show(doc, date);
-  assert.equal(chosen, D.pick(D.dayNumber(date), 16));
-  assert.deepEqual(items.map((it, i) => it.classList.has("today") ? i : -1).filter((i) => i >= 0), [chosen]);
+  assert.deepEqual(chosen, [D.pick(D.dayNumber(date), 16), D.pick(D.dayNumber(date), 3)]);
+  assert.deepEqual(made.map(showing), chosen.map((c) => [c]));
 });
 
 test("tomorrow shows a different proverb", () => {
-  const a = D.show(fakeList(16).doc, new Date(2026, 11, 7));
-  const b = D.show(fakeList(16).doc, new Date(2026, 11, 8));
-  assert.notEqual(a, b);
+  const a = D.show(fakePage(16).doc, new Date(2026, 11, 7));
+  const b = D.show(fakePage(16).doc, new Date(2026, 11, 8));
+  assert.notDeepEqual(a, b);
 });
 
-test("with no card list on the page, nothing happens", () => {
-  assert.equal(D.show({ querySelector: () => null }, new Date()), -1);
+test("the proverb and tonight's story are never the same story", () => {
+  const proverbs = ["a/", "b/", "c/", "d/", "e/"], bedtime = ["b/", "x/", "d/"];
+  for (let d = 1; d <= 30; d++) {
+    const [p, t] = D.show(fakePage(proverbs, bedtime).doc, new Date(2027, 0, d));
+    assert.notEqual(proverbs[p], bedtime[t], `day ${d}`);
+  }
+});
+
+test("with no card list on the page, or an empty one, nothing breaks", () => {
+  assert.deepEqual(D.show(fakePage().doc, new Date()), []);
+  assert.deepEqual(D.show(fakePage(0).doc, new Date()), [-1]);
 });

@@ -9,6 +9,7 @@ ask: What did you learn from somebody younger than you, or from a friend?
 riddle: Old Mani watched the ants. What did he know was coming?
 hint: Take an umbrella!
 answer: rain
+bedtime: yes
 ---
 
 ## 🏆😌

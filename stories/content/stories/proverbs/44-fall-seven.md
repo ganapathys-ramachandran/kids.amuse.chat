@@ -9,6 +9,7 @@ ask: What did you fall down learning, and get up again?
 riddle: What rolled right up again whenever Paati pushed it over?
 hint: It is a toy, and this one came from Japan.
 answer: doll
+bedtime: yes
 ---
 
 ## 🛼😃

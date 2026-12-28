@@ -7,6 +7,7 @@ ask: Who helped you learn something? How could you thank them?
 riddle: What did Meena get on the stage for her drawing?
 hint: It is shiny, and it hangs round your neck.
 answer: medal
+bedtime: yes
 ---
 
 ## 🏆🎉

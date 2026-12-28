@@ -7,6 +7,7 @@ ask: Which habit would you like to grow, like a little plant?
 riddle: Arun pushed with all his might, but it would not bend. What was it?
 hint: It has a trunk, branches and leaves.
 answer: tree
+bedtime: yes
 ---
 
 ## 🌱🪢

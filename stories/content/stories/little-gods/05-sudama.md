@@ -7,6 +7,7 @@ ask: What could you give a friend that costs nothing at all?
 riddle: What was in the little bag that Sudama took to Krishna?
 hint: It is a grain, beaten flat.
 answer: rice
+bedtime: yes
 ---
 
 ## 🏚️👨

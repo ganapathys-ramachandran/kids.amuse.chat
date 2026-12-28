@@ -7,6 +7,7 @@ ask: What would you love to learn about next? Who might know?
 riddle: What did Thatha scoop up from the beach?
 hint: You can build a castle with it.
 answer: sand
+bedtime: yes
 ---
 
 ## 🏆😎

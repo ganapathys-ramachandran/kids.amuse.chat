@@ -7,6 +7,7 @@ ask: What is the best thing about where we live?
 riddle: Divya counted a thousand of them in the village. What were they?
 hint: They come out at night, high up in the sky.
 answer: stars
+bedtime: yes
 ---
 
 ## 🏙️😍

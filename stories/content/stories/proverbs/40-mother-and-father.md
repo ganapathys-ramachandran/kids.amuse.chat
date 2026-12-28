@@ -7,6 +7,7 @@ ask: Who takes care of you, and what do they do that nobody notices?
 riddle: Amma always kept the softest one for Meena. What was it?
 hint: It is white and round, and steamed for breakfast.
 answer: idli
+bedtime: yes
 ---
 
 ## 🛕❓

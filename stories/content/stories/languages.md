@@ -32,3 +32,5 @@ for it is added here, its pages use the English words. {n} is a number.
 | aiPicture | The picture was made with an AI image model. | படம் ஒரு AI பட மாதிரியால் உருவாக்கப்பட்டது. |
 | potdHeading | 📅 Proverb of the day | 📅 இன்று ஒரு பழமொழி |
 | potdGo | Read today's story | இன்றைய கதையைப் படி |
+| tonightHeading | 🌙 A story for tonight | 🌙 இன்றிரவுக்கு ஒரு கதை |
+| tonightGo | Read it together | சேர்ந்து படிக்கலாம் |

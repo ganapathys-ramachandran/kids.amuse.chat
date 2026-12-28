@@ -44,7 +44,7 @@ STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
 UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "riddle", "hint", "answer", "write", "retold", "pages", "stories", "readStory", "aiPicture",
-           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo")
+           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
 SHELF_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor")
@@ -681,6 +681,8 @@ def stories_for(part: Path) -> dict[Path, str]:
         ask = meta.get("ask", "")  # optional: something to talk about afterwards
         if ask and (not ask.endswith("?") or len(ask) > 160 or re.search(r"[<>`*_]|https?:", ask)):
             fail(rel(md), "ask is one plain question, up to 160 characters, ending with ?")
+        if meta.get("bedtime", "yes") != "yes":
+            fail(rel(md), "bedtime: is yes (a gentle story for 🌙 A story for tonight) or left out")
         riddle = riddle_of(meta, rel(md))
         pages = []
         for art, text in sections(body, "## "):
@@ -854,27 +856,30 @@ def stories_for(part: Path) -> dict[Path, str]:
                            + "\n".join(cards) + "\n      </ul>\n    </details>")
         shelves.append("    </div>")
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))
-        # 📅 Of the day: every story of the daily book, sayings with a `by:` spread among the rest; the first shows without JavaScript and
-        # js/of-the-day.js shows the one for today's date (the same for everyone, nothing stored).
-        potd = ""
-        for book in (b for b in books if b["daily"]):
-            mine = [s for s in book["stories"] if code in s["versions"]]
-            if not mine:
-                continue
+        # 📅 Of the day: every story of the daily book, sayings with a `by:` spread among the rest. 🌙 Tonight: every `bedtime: yes` story, ones
+        # from other books spread among the proverbs. In both, the first shows without JavaScript and js/of-the-day.js shows the one for
+        # today's date (the same for everyone, nothing stored).
+        def day_card(ident: str, chosen: list) -> str:
             items = []
-            for k, story in enumerate(spread(mine, code)):
-                v = story["versions"][code]
-                href = f'{book["id"]}/{story["id"]}/' if en else f'../{book["id"]}/{story["id"]}/{code}/'
+            for k, (book_id, story) in enumerate(chosen):
+                v = story["versions"][code]["meta"]
+                href = f'{book_id}/{story["id"]}/' if en else f'../{book_id}/{story["id"]}/{code}/'
                 items.append(f'        <li{" class=\"today\"" if k == 0 else ""}><a class="potd-card" href="{href}">'
-                             f'<span class="potd-emoji" aria-hidden="true">{esc(v["meta"]["emoji"])}</span> '
-                             f'<span class="potd-name">{esc(v["meta"]["title"])}</span> '
-                             + (f'<span class="potd-by">{esc(v["meta"]["by"])}</span> ' if v["meta"].get("by") else "") +
-                             f'<span class="potd-desc">{esc(v["meta"]["summary"])}</span> '
-                             f'<span class="potd-go">{esc(word("potdGo", code))} →</span></a></li>')
-            potd = (f'    <section class="potd" id="potd" aria-labelledby="potd-h">\n      <h2 id="potd-h">{esc(word("potdHeading", code))}</h2>\n'
-                    f'      <ul class="potd-list">\n' + "\n".join(items) + "\n      </ul>\n    </section>")
-            break
-        values = {**site, "potd": potd, "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
+                             f'<span class="potd-emoji" aria-hidden="true">{esc(v["emoji"])}</span> '
+                             f'<span class="potd-name">{esc(v["title"])}</span> '
+                             + (f'<span class="potd-by">{esc(v["by"])}</span> ' if v.get("by") else "") +
+                             f'<span class="potd-desc">{esc(v["summary"])}</span> '
+                             f'<span class="potd-go">{esc(word(ident + "Go", code))} →</span></a></li>')
+            return (f'    <section class="potd{" tonight" if ident == "tonight" else ""}" id="{ident}" aria-labelledby="{ident}-h">\n'
+                    f'      <h2 id="{ident}-h">{esc(word(ident + "Heading", code))}</h2>\n      <ul class="potd-list">\n'
+                    + "\n".join(items) + "\n      </ul>\n    </section>") if items else ""
+
+        told = [(b, s) for b in books for s in b["stories"] if code in s["versions"]]
+        proverbs = [(b["id"], s) for b, s in told if b["daily"]]
+        potd = day_card("potd", spread(proverbs, lambda x: x[1]["versions"][code]["meta"].get("by")))
+        gentle = [(b, s) for b, s in told if any(v["meta"].get("bedtime") for v in s["versions"].values())]
+        tonight = day_card("tonight", [(b["id"], s) for b, s in spread(gentle, lambda x: not x[0]["daily"])])
+        values = {**site, "potd": potd, "tonight": tonight, "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
                   "pageTitle": esc(word("shelfTitle", code)), "description": esc(word("shelfDescription", code)),
                   "heading": esc(word("heading", code)), "lead": esc(word("lead", code)), "langs": lang_menu,
                   "shelves": "\n".join(shelves), "backHome": esc(word("backHome", code))}
@@ -883,10 +888,12 @@ def stories_for(part: Path) -> dict[Path, str]:
     return out
 
 
-def spread(stories: list, code: str) -> list:
-    """Sayings with a named source (`by:`) dealt out evenly among the others, so they don't all come in one week."""
-    named = [s for s in stories if s["versions"][code]["meta"].get("by")]
-    rest = [s for s in stories if s not in named]
+def spread(stories: list, special) -> list:
+    """The special ones dealt out evenly among the others, so they don't all come in one week."""
+    named = [s for s in stories if special(s)]
+    rest = [s for s in stories if not special(s)]
+    if not rest:
+        return named
     out = []
     for k, story in enumerate(rest):
         out.append(story)

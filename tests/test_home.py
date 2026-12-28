@@ -73,8 +73,12 @@ class HomeTests(unittest.TestCase):
         self.assertGreaterEqual(len(moments), 6)
         self.assertEqual(len(moments), len(set(moments)), "each moment leads somewhere of its own")
         for href in moments:
-            part, _, rest = href.partition("/")
-            self.assertTrue((ROOT / part / "site" / rest / "index.html").is_file(), href)
+            address, _, place = href.partition("#")
+            part, _, rest = address.partition("/")
+            page = ROOT / part / "site" / rest / "index.html"
+            self.assertTrue(page.is_file(), href)
+            if place:
+                self.assertIn(f'id="{place}"', page.read_text(encoding="utf-8"), f"{href}: that place is on the page")
 
     def test_only_the_visit_total_script_nothing_to_type_strict_csp(self):
         tags = {t for t, _ in self.page.tags}

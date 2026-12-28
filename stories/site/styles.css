@@ -23,6 +23,8 @@
   --max: 44rem;
   --potd-bg: #fff4e0;
   --potd-edge: #f08c00;
+  --night-bg: #edf1ff;
+  --night-edge: #7c8fe0;
   --moral-bg: #fff9db;
   --moral-edge: #fcc419;
   color-scheme: light dark;
@@ -44,6 +46,8 @@
     --idly: #f6efe2;
     --potd-bg: #33281c;
     --potd-edge: #e8590c;
+    --night-bg: #20263c;
+    --night-edge: #7c8fe0;
     --moral-bg: #37301a;
     --moral-edge: #b8860b;
   }
@@ -166,6 +170,8 @@ a.corner:hover { border-color: var(--accent); }
   display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem; border-radius: 18px;
   background: var(--potd-bg); border: 2px solid var(--potd-edge); color: var(--fg); text-decoration: none;
 }
+#potd, #tonight { scroll-margin-top: 8rem; } /* clear of the sticky header */
+.tonight .potd-card { background: var(--night-bg); border-color: var(--night-edge); }
 a.potd-card:hover { border-color: var(--accent); }
 .potd-emoji { font-size: 2.2rem; line-height: 1; }
 .potd-name { font-size: 1.35rem; font-weight: 800; }

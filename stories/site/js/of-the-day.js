@@ -1,6 +1,6 @@
-// 📅 Of the day: the bookshelf lists every proverb, and the first shows without JavaScript. This picks the
-// one for today's date, so everyone sees the same proverb today and a new one tomorrow. Nothing is stored
-// or sent: it only reads the date and shows one card.
+// 📅 Proverb of the day and 🌙 a story for tonight: the bookshelf lists them all, and the first shows without
+// JavaScript. This picks the ones for today's date, so everyone sees the same today and new ones tomorrow.
+// Nothing is stored or sent: it only reads the date and shows one card of each list.
 (function (root) {
   "use strict";
 
@@ -14,12 +14,16 @@
   }
 
   function show(doc, date) {
-    const list = doc.querySelector(".potd-list");
-    if (!list) return -1;
-    const items = Array.from(list.children);
-    const chosen = pick(dayNumber(date), items.length);
-    items.forEach((li, i) => li.classList.toggle("today", i === chosen));
-    return chosen;
+    const shown = new Set(); // some proverbs are bedtime stories, too: never the same story twice on one day
+    return Array.from(doc.querySelectorAll(".potd-list"), (list) => {
+      const items = Array.from(list.children);
+      const story = (i) => items[i].querySelector("a").getAttribute("href");
+      let chosen = pick(dayNumber(date), items.length);
+      if (chosen >= 0 && items.length > 1 && shown.has(story(chosen))) chosen = (chosen + 1) % items.length;
+      if (chosen >= 0) shown.add(story(chosen));
+      items.forEach((li, i) => li.classList.toggle("today", i === chosen));
+      return chosen;
+    });
   }
 
   const api = { dayNumber, pick, show };

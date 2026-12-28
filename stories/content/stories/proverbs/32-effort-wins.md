@@ -7,6 +7,7 @@ ask: When something will not work, what do you like to change first?
 riddle: Arun made it from old newspaper, and it flew on the seventh try. What was it?
 hint: It has a tail and a string, and it loves the wind.
 answer: kite
+bedtime: yes
 ---
 
 ## 🪁😞

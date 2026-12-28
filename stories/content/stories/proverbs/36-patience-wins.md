@@ -7,6 +7,7 @@ ask: What was worth waiting a long time for?
 riddle: What did Arun plant behind the house, and then dig up to look at?
 hint: Every tree was one of these once.
 answer: seed
+bedtime: yes
 ---
 
 ## 🥭🌱

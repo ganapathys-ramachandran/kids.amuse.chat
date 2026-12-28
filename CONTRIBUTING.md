@@ -63,6 +63,7 @@ Every story is one Markdown file in `stories/content/stories/<book>/`. Drop a fi
   picture, emoji only) with a few short sentences under it. Retell old stories in your own words.
 - Optional `ask:` in the front matter is one question for the child and the grown-up to talk about, with no right answer.
   In a sacred story, ask about the child's own life. Without it (or a riddle, or a picture) the project check leaves a friendly note, not an error.
+- Optional `bedtime: yes` (in one language is enough) adds the story to 🌙 A story for tonight: only calm ones with a warm ending, no danger or fights.
 - Optional `riddle:`, `hint:` and `answer:` (all three together) ask about the story itself. The answer is **one short word** from the story;
   the riddle and hint must not contain it. It appears after the lesson, and as a page in Magic pencil's 📚 Stories book to trace and write.
   If a test says a letter isn't in `games/content/data/trace-strokes.md`, pick another word or ask us to draw it.

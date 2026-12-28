@@ -7,6 +7,7 @@ ask: What would you like to save up for, one little coin at a time?
 riddle: What did Meena drop into the tin box every day?
 hint: It is small, round and made of metal.
 answer: coin
+bedtime: yes
 ---
 
 ## 🚲😢

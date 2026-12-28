@@ -9,6 +9,7 @@ ask: What big thing would you like to do? What is the very first step?
 riddle: Who was fast asleep on the way up the hill?
 hint: It has horns and a little beard.
 answer: goat
+bedtime: yes
 ---
 
 ## ⛰️😟
