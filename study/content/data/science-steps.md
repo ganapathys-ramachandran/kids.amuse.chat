@@ -28,3 +28,9 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | planets | 🪐 | Saturn |
 | planets | 🧊 | Uranus |
 | planets | 🔵 | Neptune |
+| chain | ☀️ | The Sun shines |
+| chain | 🌿 | Grass makes food from the light |
+| chain | 🦗 | A grasshopper eats the grass |
+| chain | 🐸 | A frog eats the grasshopper |
+| chain | 🐍 | A snake eats the frog |
+| chain | 🦅 | An eagle eats the snake |

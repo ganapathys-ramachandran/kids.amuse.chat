@@ -359,6 +359,132 @@
   "name": "Make a hard hat for your brain",
   "group": "Bones",
   "why": "Your skull is made of bone."
+ },
+ {
+  "set": "change",
+  "emoji": "🧊",
+  "name": "A melted ice cube",
+  "group": "Can go back",
+  "why": "Freeze the water, and it's ice again."
+ },
+ {
+  "set": "change",
+  "emoji": "🍫",
+  "name": "Melted chocolate",
+  "group": "Can go back",
+  "why": "Cool it down, and it's hard again."
+ },
+ {
+  "set": "change",
+  "emoji": "🧂",
+  "name": "Salt stirred into water",
+  "group": "Can go back",
+  "why": "Let the water dry up, and the salt is back."
+ },
+ {
+  "set": "change",
+  "emoji": "🧺",
+  "name": "A wet towel",
+  "group": "Can go back",
+  "why": "Hang it up, and it's dry again."
+ },
+ {
+  "set": "change",
+  "emoji": "🍞",
+  "name": "Toast",
+  "group": "Can't go back",
+  "why": "You can't un-toast bread."
+ },
+ {
+  "set": "change",
+  "emoji": "🎂",
+  "name": "A baked cake",
+  "group": "Can't go back",
+  "why": "You'll never get the flour back out."
+ },
+ {
+  "set": "change",
+  "emoji": "🔩",
+  "name": "A rusty nail",
+  "group": "Can't go back",
+  "why": "Rust is something new, made from iron, water and air."
+ },
+ {
+  "set": "change",
+  "emoji": "🥭",
+  "name": "A ripe mango",
+  "group": "Can't go back",
+  "why": "It won't turn green and hard again. Eat it!"
+ },
+ {
+  "set": "change",
+  "emoji": "🔥",
+  "name": "Ash from a bonfire",
+  "group": "Can't go back",
+  "why": "Ash can't turn back into wood."
+ },
+ {
+  "set": "wire",
+  "emoji": "🥄",
+  "name": "A steel spoon",
+  "group": "Lights up",
+  "why": "Steel is a metal, so it's a conductor."
+ },
+ {
+  "set": "wire",
+  "emoji": "🪙",
+  "name": "A coin",
+  "group": "Lights up",
+  "why": "Coins are metal, so they're conductors."
+ },
+ {
+  "set": "wire",
+  "emoji": "🔑",
+  "name": "A metal key",
+  "group": "Lights up",
+  "why": "Metal is a conductor."
+ },
+ {
+  "set": "wire",
+  "emoji": "🧻",
+  "name": "Kitchen foil",
+  "group": "Lights up",
+  "why": "It's aluminium, a metal. A thin one, but it works!"
+ },
+ {
+  "set": "wire",
+  "emoji": "📏",
+  "name": "A plastic ruler",
+  "group": "Stays dark",
+  "why": "Plastic is an insulator."
+ },
+ {
+  "set": "wire",
+  "emoji": "🪵",
+  "name": "A dry stick",
+  "group": "Stays dark",
+  "why": "Dry wood is an insulator."
+ },
+ {
+  "set": "wire",
+  "emoji": "🎈",
+  "name": "A rubber balloon",
+  "group": "Stays dark",
+  "why": "Rubber is an insulator."
+ },
+ {
+  "set": "wire",
+  "emoji": "🔮",
+  "name": "A glass marble",
+  "group": "Stays dark",
+  "why": "Glass is an insulator."
+ },
+ {
+  "set": "wire",
+  "emoji": "🧦",
+  "name": "A dry sock",
+  "group": "Stays dark",
+  "why": "Dry cloth is an insulator."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

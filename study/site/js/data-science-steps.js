@@ -102,6 +102,36 @@
   "set": "planets",
   "emoji": "🔵",
   "step": "Neptune"
+ },
+ {
+  "set": "chain",
+  "emoji": "☀️",
+  "step": "The Sun shines"
+ },
+ {
+  "set": "chain",
+  "emoji": "🌿",
+  "step": "Grass makes food from the light"
+ },
+ {
+  "set": "chain",
+  "emoji": "🦗",
+  "step": "A grasshopper eats the grass"
+ },
+ {
+  "set": "chain",
+  "emoji": "🐸",
+  "step": "A frog eats the grasshopper"
+ },
+ {
+  "set": "chain",
+  "emoji": "🐍",
+  "step": "A snake eats the frog"
+ },
+ {
+  "set": "chain",
+  "emoji": "🦅",
+  "step": "An eagle eats the snake"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

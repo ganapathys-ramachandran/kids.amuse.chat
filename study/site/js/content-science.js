@@ -17,7 +17,10 @@
   "soundGame",
   "bodyGame",
   "rainGame",
-  "planetGame"
+  "planetGame",
+  "changeBackGame",
+  "wireGame",
+  "chainGame"
  ],
  "characters": {
   "idly": {
@@ -384,6 +387,112 @@
     "c9q3Yes",
     "c9q3No"
    ]
+  },
+  {
+   "n": 10,
+   "title": "Poori wants to be dough",
+   "hub": "science10",
+   "ends": [
+    "c10q3Yes",
+    "c10q3No"
+   ],
+   "solved": [
+    "c10game"
+   ],
+   "secrets": [],
+   "words": [
+    "reversible",
+    "irreversible"
+   ],
+   "scenes": [
+    "science10",
+    "c10a",
+    "c10b",
+    "c10c",
+    "c10home",
+    "c10game",
+    "c10q1",
+    "c10q1Yes",
+    "c10q1No",
+    "c10q2",
+    "c10q2Yes",
+    "c10q2No",
+    "c10q3",
+    "c10q3Yes",
+    "c10q3No"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "The dark kitchen",
+   "hub": "science11",
+   "ends": [
+    "c11q3Yes",
+    "c11q3No"
+   ],
+   "solved": [
+    "c11game"
+   ],
+   "secrets": [],
+   "words": [
+    "circuit",
+    "conductor",
+    "insulator"
+   ],
+   "scenes": [
+    "science11",
+    "c11a",
+    "c11b",
+    "c11c",
+    "c11d",
+    "c11home",
+    "c11game",
+    "c11q1",
+    "c11q1Yes",
+    "c11q1No",
+    "c11q2",
+    "c11q2Yes",
+    "c11q2No",
+    "c11q3",
+    "c11q3Yes",
+    "c11q3No"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Munch in the garden",
+   "hub": "science12",
+   "ends": [
+    "c12q3Yes",
+    "c12q3No"
+   ],
+   "solved": [
+    "c12game"
+   ],
+   "secrets": [],
+   "words": [
+    "producer",
+    "consumer",
+    "food chain"
+   ],
+   "scenes": [
+    "science12",
+    "c12a",
+    "c12b",
+    "c12c",
+    "c12d",
+    "c12home",
+    "c12game",
+    "c12q1",
+    "c12q1Yes",
+    "c12q1No",
+    "c12q2",
+    "c12q2Yes",
+    "c12q2No",
+    "c12q3",
+    "c12q3Yes",
+    "c12q3No"
+   ]
   }
  ],
  "scenes": {
@@ -399,7 +508,7 @@
      "to": "science1"
     },
     {
-     "label": "Pick a chapter",
+     "label": "Pick a level",
      "to": "menu"
     },
     {
@@ -414,7 +523,30 @@
   },
   "menu": {
    "say": [
-    "Pick a question! 🔬 There are 9 chapters in all."
+    "Pick a level! 🔬 Start at Beginner if you're new here. There are 12 chapters in all."
+   ],
+   "replies": [
+    {
+     "label": "🌱 Beginner",
+     "to": "menuE"
+    },
+    {
+     "label": "🌿 Intermediate",
+     "to": "menuM"
+    },
+    {
+     "label": "Meet the gang",
+     "to": "friends"
+    },
+    {
+     "label": "I'm a grown-up",
+     "to": "grownups"
+    }
+   ]
+  },
+  "menuE": {
+   "say": [
+    "🌱 **Beginner**: steam, magnets, shadows, your heart, rain and space. Chapters 1 to 9."
    ],
    "replies": [
     {
@@ -430,12 +562,39 @@
      "to": "menuC"
     },
     {
-     "label": "Meet the gang",
-     "to": "friends"
+     "label": "🌿 Intermediate",
+     "to": "menuM"
     },
     {
-     "label": "I'm a grown-up",
-     "to": "grownups"
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuM": {
+   "say": [
+    "🌿 **Intermediate**: a photo of some dough, a dark kitchen, and a munching noise in the garden. 🔦"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 · Dough again?",
+     "to": "science10"
+    },
+    {
+     "label": "Chapter 11 · Dark kitchen",
+     "to": "science11"
+    },
+    {
+     "label": "Chapter 12 · Garden munch",
+     "to": "science12"
+    },
+    {
+     "label": "🌱 Beginner",
+     "to": "menuE"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
     }
    ]
   },
@@ -461,8 +620,8 @@
      "to": "menuB"
     },
     {
-     "label": "All chapters",
-     "to": "menu"
+     "label": "Beginner",
+     "to": "menuE"
     }
    ]
   },
@@ -488,8 +647,8 @@
      "to": "menuC"
     },
     {
-     "label": "All chapters",
-     "to": "menu"
+     "label": "Beginner",
+     "to": "menuE"
     }
    ]
   },
@@ -515,8 +674,8 @@
      "to": "menuA"
     },
     {
-     "label": "All chapters",
-     "to": "menu"
+     "label": "Beginner",
+     "to": "menuE"
     }
    ]
   },
@@ -555,7 +714,8 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.",
-    "It covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. The ideas for home use simple things. Please stay close, above all with water, glass and magnets.",
+    "**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. **Intermediate** adds changes that can and can't go back, electric circuits and food chains.",
+    "The ideas for home use simple things. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
     "It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.",
     "No accounts, ads or cookies. We only keep **counts**: visits, and how often each chapter is opened, finished and its game won. No names, answers or locations.",
     "Made by Ganapathy Subramanian Ramachandran. The lessons, stories and characters are **CC BY 4.0**: you're welcome to reuse them, with credit. The code is MIT, and fixes are welcome on GitHub.",
@@ -3409,7 +3569,917 @@
   "c9q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Its grey rock bounces sunlight down to us. Well done, scientist. *The end.* 🎉"
+    "Correct! ✅ Its grey rock bounces sunlight down to us. 🌱 That's Beginner done! *And then, one morning, Poori found an old photo…* 📷"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "science10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c9q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! It has no light of its own. The Sun lights it up. 🌱 That's Beginner done! *And then, one morning, Poori found an old photo…* 📷"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 ▶",
+     "to": "science10"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science10": {
+   "say": [
+    "📖 **Chapter 10: Poori wants to be dough**",
+    "*Poori found an old photo. In it was a small, soft, round ball of dough.* Aww. Is that *me*? 🥹",
+    "I want to be dough again, just for one day! How do I go back?",
+    {
+     "who": "vada",
+     "text": "Hmm. Can you un-cook a poori? 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Let's find out ▶",
+     "to": "c10a"
+    },
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Some changes can go back. We call them **reversible**."
+    },
+    {
+     "who": "vada",
+     "text": "Ice melts. Put the water in the freezer, and it's ice again! 🧊"
+    },
+    {
+     "who": "vada",
+     "text": "Chocolate melts in your pocket. Cool it down, and it's hard again. A funny shape, but still chocolate. 🍫"
+    }
+   ],
+   "replies": [
+    {
+     "label": "And the others? ▶",
+     "to": "c10b"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Other changes can't go back. They're **irreversible**. Something **new** was made, and it won't turn back."
+    },
+    {
+     "who": "vada",
+     "text": "Bread turns into toast. You can't un-toast it. 🍞"
+    },
+    {
+     "who": "vada",
+     "text": "Batter turns into an idli. A nail turns rusty."
+    },
+    {
+     "who": "idly",
+     "text": "I was batter once. It was nice. But I like being an idli. 😌"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What about salt? ▶",
+     "to": "c10c"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10c": {
+   "say": [
+    "I know a hard one! Salt in water is *gone*. So that's irreversible!",
+    {
+     "who": "vada",
+     "text": "Taste the water, detective. It's salty! The salt is still there, in bits too small to see. Let the water dry up, and the salt stays behind. **Reversible**! 🧂"
+    },
+    {
+     "who": "pongal",
+     "text": "Kitchen salt is fine. But never taste anything unless a grown-up says it's food."
+    },
+    {
+     "who": "vada",
+     "text": "So the question is: *can I get the old thing back?*"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10home": {
+   "say": [
+    "🏠 **Do it together:** stir a spoon of salt into a little warm water until you can't see it. Pour it on a dark plate and leave it in the sun.",
+    "Come back tomorrow. What's on the plate? Then look around the kitchen together: what in here can never go back?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c10game"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10game": {
+   "say": [
+    "Can we get the old thing back? You decide! 🔁",
+    {
+     "widget": "changeBackGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz ▶",
+     "to": "c10q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c10home"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does **reversible** mean?"
+   ],
+   "replies": [
+    {
+     "label": "It's very fast",
+     "to": "c10q1No"
+    },
+    {
+     "label": "It can go back",
+     "to": "c10q1Yes"
+    }
+   ]
+  },
+  "c10q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Like ice and water."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Fast or slow doesn't matter. Reversible means it can go back."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q2"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10q2": {
+   "who": "pongal",
+   "say": [
+    "Which one can never go back?"
+   ],
+   "replies": [
+    {
+     "label": "Toast",
+     "to": "c10q2Yes"
+    },
+    {
+     "label": "Melted chocolate",
+     "to": "c10q2No"
+    }
+   ]
+  },
+  "c10q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Once it's toast, it's toast!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10q2No": {
+   "who": "pongal",
+   "say": [
+    "Good news: cool it down, and it's hard again! But toast stays toast."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c10q3"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "science10"
+    }
+   ]
+  },
+  "c10q3": {
+   "who": "pongal",
+   "say": [
+    "Salt is stirred into water. Where is it?"
+   ],
+   "replies": [
+    {
+     "label": "Gone forever",
+     "to": "c10q3No"
+    },
+    {
+     "label": "Still there, very tiny",
+     "to": "c10q3Yes"
+    }
+   ]
+  },
+  "c10q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Dry up the water, and you'll see it again.",
+    "*So Poori can't be dough again. \"Never mind,\" said Poori. \"Dough can't puff.\" And just then, all the lights went out. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "science11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c10q3No": {
+   "who": "pongal",
+   "say": [
+    "It looks that way! But taste it: salty. The salt is still there, in tiny bits.",
+    "*So Poori can't be dough again. \"Never mind,\" said Poori. \"Dough can't puff.\" And just then, all the lights went out. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 ▶",
+     "to": "science11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science11": {
+   "say": [
+    "📖 **Chapter 11: The dark kitchen**",
+    "*Click. Click, click. Nothing. The kitchen was dark.*",
+    "Who turned off the light? I can't see my own puff! 🌑",
+    {
+     "who": "dosa",
+     "text": "I have a torch. But it doesn't work either. Somebody took it apart. 🔦"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Let's find out ▶",
+     "to": "c11a"
+    },
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Let's look. A battery, a tiny bulb, two wires."
+    },
+    {
+     "who": "vada",
+     "text": "Electricity only flows if it can go **all the way round**: out of the battery, through the bulb, and back again. That loop is called a **circuit**."
+    },
+    {
+     "who": "dosa",
+     "text": "So a gap anywhere stops it? Like a missing bridge! 🌉"
+    }
+   ],
+   "replies": [
+    {
+     "label": "So what's a switch? ▶",
+     "to": "c11b"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "A switch is just a little gap you can open and close. Click: closed, light on. Click: open, light off! 💡"
+    },
+    "*Dosai put the wires back.* Still dark! There's one more gap, and no more wire. What can we put in it?"
+   ],
+   "replies": [
+    {
+     "label": "Try things! ▶",
+     "to": "c11c"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Electricity flows easily through metal. A metal is a **conductor**. A steel spoon will do!"
+    },
+    {
+     "who": "vada",
+     "text": "Rubber, plastic, glass and dry wood stop it. Each one is an **insulator**. That's why wires wear a plastic coat. 🧥"
+    },
+    "*Dosai put the spoon in the gap, and…* LIGHT! 🔦✨"
+   ],
+   "replies": [
+    {
+     "label": "One important thing ▶",
+     "to": "c11d"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11d": {
+   "say": [
+    {
+     "who": "pongal",
+     "text": "Now listen, because this matters. A small torch battery is fine to explore with a grown-up."
+    },
+    {
+     "who": "pongal",
+     "text": "But the electricity in the **wall** is much, much stronger, and it can hurt you badly. Never put anything into a socket, and never touch plugs or switches with wet hands. 🚫"
+    },
+    {
+     "who": "vada",
+     "text": "And if a wire is broken, don't touch it. Tell a grown-up."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11home": {
+   "say": [
+    "🏠 **Do it together:** rub a plastic comb on dry hair, or on a woolly jumper, ten times. Hold it close to some tiny bits of paper. Jump! 🪄",
+    "That's **static** electricity: it sits still, instead of running round a circuit. Then count the switches in your home. How many little gaps is that?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c11game"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11game": {
+   "say": [
+    "Will the torch light up if we put this in the gap? 🔦",
+    {
+     "widget": "wireGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz ▶",
+     "to": "c11q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What does electricity need to flow?"
+   ],
+   "replies": [
+    {
+     "label": "A very long wire",
+     "to": "c11q1No"
+    },
+    {
+     "label": "A loop all the way round",
+     "to": "c11q1Yes"
+    }
+   ]
+  },
+  "c11q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ That loop is a circuit."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Long or short is fine, as long as it goes all the way round. That's a circuit."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q2"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11q2": {
+   "who": "pongal",
+   "say": [
+    "Why do wires have a plastic coat?"
+   ],
+   "replies": [
+    {
+     "label": "Plastic stops electricity",
+     "to": "c11q2Yes"
+    },
+    {
+     "label": "To keep them warm",
+     "to": "c11q2No"
+    }
+   ]
+  },
+  "c11q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It's an insulator, and it keeps you safe."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11q2No": {
+   "who": "pongal",
+   "say": [
+    "Cosy idea! But it's there because plastic stops electricity, so it keeps you safe."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c11q3"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "science11"
+    }
+   ]
+  },
+  "c11q3": {
+   "who": "pongal",
+   "say": [
+    "You see a broken wire. What do you do?"
+   ],
+   "replies": [
+    {
+     "label": "Fix it myself",
+     "to": "c11q3No"
+    },
+    {
+     "label": "Tell a grown-up",
+     "to": "c11q3Yes"
+    }
+   ]
+  },
+  "c11q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Don't touch it. That's what clever scientists do.",
+    "*With the torch on, they looked out of the window. In the garden, something was going munch, munch, munch. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "science12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11q3No": {
+   "who": "pongal",
+   "say": [
+    "Please don't! Never touch it. Clever scientists tell a grown-up.",
+    "*With the torch on, they looked out of the window. In the garden, something was going munch, munch, munch. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 ▶",
+     "to": "science12"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science12": {
+   "say": [
+    "📖 **Chapter 12: Munch in the garden**",
+    "*Munch, munch, munch.* Something is eating the garden! 🌿",
+    "*Dosai pointed the torch.* A grasshopper! It looked up, still chewing.",
+    "Hey! That's our grass! Is there anybody who eats only *light*? 🦗"
+   ],
+   "replies": [
+    {
+     "label": "Let's find out ▶",
+     "to": "c12a"
+    },
+    {
+     "label": "Chapter 12 quiz",
+     "to": "c12q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c12a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Yes, there is. You're standing on it!"
+    },
+    {
+     "who": "vada",
+     "text": "Grass makes its own food, from sunlight, water and air. So we call it a **producer**. All green plants do it! ☀️🌿"
+    },
+    {
+     "who": "idly",
+     "text": "They *eat sunshine*? That's the best breakfast I ever heard of."
+    }
+   ],
+   "replies": [
+    {
+     "label": "And the grasshopper? ▶",
+     "to": "c12b"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Animals can't do that. They have to eat something. An eater is called a **consumer**."
+    },
+    {
+     "who": "vada",
+     "text": "The grasshopper eats the grass. A frog may eat the grasshopper. A snake may eat the frog. And an eagle may eat the snake."
+    },
+    {
+     "who": "vada",
+     "text": "One after the other, like the links of a chain. It's a **food chain**! 🔗"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Isn't that a bit sad? ▶",
+     "to": "c12c"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12c": {
+   "say": [
+    "Poor grasshopper! Can't the eagle have a dosa instead?",
+    {
+     "who": "vada",
+     "text": "Eagles can't live on dosa. Nobody is being mean: each one eats what its body needs. And they all need each other."
+    },
+    {
+     "who": "vada",
+     "text": "Think: with no frogs, there'd be grasshoppers *everywhere*. Soon there'd be no grass left!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "And at the very end? ▶",
+     "to": "c12d"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12d": {
+   "say": [
+    {
+     "who": "idly",
+     "text": "What about old leaves? Who eats those?"
+    },
+    {
+     "who": "vada",
+     "text": "Mushrooms, worms, and living things too small to see. They turn old leaves into good soil, and the grass grows in it. Then it all starts again! 🍄🪱"
+    },
+    "So *everything* in the garden is somebody's friend. Even the munching."
+   ],
+   "replies": [
+    {
+     "label": "Build the chain ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12home": {
+   "say": [
+    "🏠 **Do it together:** pick one thing on your plate and follow it back. Rice? A plant, and then the Sun! Cheese? Milk, a cow, grass… and the Sun!",
+    "Can you find any food that *doesn't* go back to the Sun? (Look closely at the salt.)"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c12game"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12game": {
+   "say": [
+    "Build the chain. Start with the one that needs nobody! 🔗",
+    {
+     "widget": "chainGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz ▶",
+     "to": "c12q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c12home"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Where does grass get its food?"
+   ],
+   "replies": [
+    {
+     "label": "It eats tiny insects",
+     "to": "c12q1No"
+    },
+    {
+     "label": "It makes it from sunlight",
+     "to": "c12q1Yes"
+    }
+   ]
+  },
+  "c12q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ With water and air. That's a producer!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Grass makes its own food, from sunlight, water and air."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q2"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12q2": {
+   "who": "pongal",
+   "say": [
+    "What happens if all the frogs go away?"
+   ],
+   "replies": [
+    {
+     "label": "Too many grasshoppers",
+     "to": "c12q2Yes"
+    },
+    {
+     "label": "Nothing at all",
+     "to": "c12q2No"
+    }
+   ]
+  },
+  "c12q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And then the grass is in trouble, too."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12q2No": {
+   "who": "pongal",
+   "say": [
+    "It would change a lot! Too many grasshoppers, and soon not enough grass."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c12q3"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "science12"
+    }
+   ]
+  },
+  "c12q3": {
+   "who": "pongal",
+   "say": [
+    "Who turns old leaves into good soil?"
+   ],
+   "replies": [
+    {
+     "label": "The eagle",
+     "to": "c12q3No"
+    },
+    {
+     "label": "Worms and mushrooms",
+     "to": "c12q3Yes"
+    }
+   ]
+  },
+  "c12q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And tiny living things you can't see.",
+    "🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? **The end.** (For now.) 🎉"
    ],
    "replies": [
     {
@@ -3422,10 +4492,11 @@
     }
    ]
   },
-  "c9q3No": {
+  "c12q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! It has no light of its own. The Sun lights it up. Well done, scientist. *The end.* 🎉"
+    "Not the eagle! It's worms, mushrooms, and tiny living things you can't see.",
+    "🌿 That's Intermediate done! *Poori switched off the torch. The grasshopper went on munching, the stars came out, and for once Poori had no more questions.* …Wait. *Why* do stars twinkle? **The end.** (For now.) 🎉"
    ],
    "replies": [
     {

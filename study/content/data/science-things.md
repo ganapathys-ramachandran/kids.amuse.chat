@@ -59,3 +59,21 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | body | 🌙 | Makes your dreams | Brain | Your brain is busy even when you sleep. |
 | body | 🏗️ | Hold you up | Bones | Without bones you'd be very floppy! |
 | body | 🪖 | Make a hard hat for your brain | Bones | Your skull is made of bone. |
+| change | 🧊 | A melted ice cube | Can go back | Freeze the water, and it's ice again. |
+| change | 🍫 | Melted chocolate | Can go back | Cool it down, and it's hard again. |
+| change | 🧂 | Salt stirred into water | Can go back | Let the water dry up, and the salt is back. |
+| change | 🧺 | A wet towel | Can go back | Hang it up, and it's dry again. |
+| change | 🍞 | Toast | Can't go back | You can't un-toast bread. |
+| change | 🎂 | A baked cake | Can't go back | You'll never get the flour back out. |
+| change | 🔩 | A rusty nail | Can't go back | Rust is something new, made from iron, water and air. |
+| change | 🥭 | A ripe mango | Can't go back | It won't turn green and hard again. Eat it! |
+| change | 🔥 | Ash from a bonfire | Can't go back | Ash can't turn back into wood. |
+| wire | 🥄 | A steel spoon | Lights up | Steel is a metal, so it's a conductor. |
+| wire | 🪙 | A coin | Lights up | Coins are metal, so they're conductors. |
+| wire | 🔑 | A metal key | Lights up | Metal is a conductor. |
+| wire | 🧻 | Kitchen foil | Lights up | It's aluminium, a metal. A thin one, but it works! |
+| wire | 📏 | A plastic ruler | Stays dark | Plastic is an insulator. |
+| wire | 🪵 | A dry stick | Stays dark | Dry wood is an insulator. |
+| wire | 🎈 | A rubber balloon | Stays dark | Rubber is an insulator. |
+| wire | 🔮 | A glass marble | Stays dark | Glass is an insulator. |
+| wire | 🧦 | A dry sock | Stays dark | Dry cloth is an insulator. |

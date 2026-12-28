@@ -326,6 +326,10 @@
     rainGame: inOrder("The puddle's trip 🌦️", "Tap the steps in the right order. Start with the puddle.", "rain", "Up, down, and round again: the water cycle! 🎉"),
     planetGame: inOrder("Fly past the planets 🪐", "Tap them in order, starting nearest the Sun.", "planets", "All eight! What a trip! 🎉",
       { first: "Which planet is nearest the Sun?", early: "Not yet! Another planet comes before that one. 🔭", next: "Yes! ✅ And the next one out?" }),
+    changeBackGame: quiz("Can it go back? 🔁", "Could you get the old thing back again?", things("change", "can it go back?"), "No going back: you're a scientist now! 🎉"),
+    wireGame: quiz("Mend the torch 🔦", "Metals let electricity through. Most other things stop it.", things("wire", "what does the torch do?"), "Let there be light! 🎉"),
+    chainGame: inOrder("Who eats what? 🔗", "Tap the links in order. Each one needs the one before.", "chain", "Every link counts! 🎉",
+      { first: "Where does it all begin?", early: "Not yet! What does that one need first? 🔍", next: "Yes! ✅ And who comes next?" }),
   };
   const letterGame = (lang, set, title) =>
     quiz(title, `Look closely at the ${lang === "zh" ? "picture" : "letter"}, then tap.`, (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");

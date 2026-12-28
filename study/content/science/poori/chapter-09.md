@@ -157,14 +157,14 @@ What makes the Moon shine?
 
 ## c9q3Yes @pongal
 
-Correct! ✅ Its grey rock bounces sunlight down to us. Well done, scientist. *The end.* 🎉
+Correct! ✅ Its grey rock bounces sunlight down to us. 🌱 That's Beginner done! *And then, one morning, Poori found an old photo…* 📷
 
+→ [Chapter 10 ▶](#science10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c9q3No @pongal
 
-Not quite! It has no light of its own. The Sun lights it up. Well done, scientist. *The end.* 🎉
+Not quite! It has no light of its own. The Sun lights it up. 🌱 That's Beginner done! *And then, one morning, Poori found an old photo…* 📷
 
+→ [Chapter 10 ▶](#science10)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

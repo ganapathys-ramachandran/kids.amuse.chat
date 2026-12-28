@@ -3,11 +3,11 @@ lesson: science
 start: start
 narrator: poori
 count: /study/science
-widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame
+widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame
 order: 1
 page: science
 pageTitle: Lesson 4: Science
-description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain and space with Poori. Tap-only games for curious kids, free, no sign-up.
+description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity and food chains with Poori. Tap-only games for curious kids, free, no sign-up.
 face: poori
 subtitle: Lesson 4 · science with Poori
 subtitleShort: Science
@@ -15,7 +15,7 @@ heading: Amuse: learn Science with Poori
 chatWith: Poori
 games: data-science-things.js | data-science-steps.js | quiz-logic.js | quiz-games.js
 cardName: Science
-card: Poori has a big question: **why do I puff up?** Find out in nine chapters, then play with **magnets**, **shadows** and **sounds**, meet your own **heart**, follow the **rain**, and fly past the **planets**.
+card: Poori has a big question: **why do I puff up?** Find out in twelve chapters, then play with **magnets**, **shadows** and **sounds**, meet your own **heart**, follow the **rain**, fly past the **planets**, and light up a **dark kitchen**.
 cardGo: Start the story →
 ---
 
@@ -44,19 +44,38 @@ Pongal says people who ask questions and then **go and check** have a name: scie
 So let's be scientists, you and me.
 
 → [Start the story ▶](#science1)
-→ [Pick a chapter](#menu)
+→ [Pick a level](#menu)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
 ## menu
 
-Pick a question! 🔬 There are 9 chapters in all.
+Pick a level! 🔬 Start at Beginner if you're new here. There are 12 chapters in all.
+
+→ [🌱 Beginner](#menuE)
+→ [🌿 Intermediate](#menuM)
+→ [Meet the gang](#friends)
+→ [I'm a grown-up](#grownups)
+
+## menuE
+
+🌱 **Beginner**: steam, magnets, shadows, your heart, rain and space. Chapters 1 to 9.
 
 → [Part 1 · Puff and grow](#menuA)
 → [Part 2 · Pull, shine, boing](#menuB)
 → [Part 3 · Me, rain and space](#menuC)
-→ [Meet the gang](#friends)
-→ [I'm a grown-up](#grownups)
+→ [🌿 Intermediate](#menuM)
+→ [All levels](#menu)
+
+## menuM
+
+🌿 **Intermediate**: a photo of some dough, a dark kitchen, and a munching noise in the garden. 🔦
+
+→ [Chapter 10 · Dough again?](#science10)
+→ [Chapter 11 · Dark kitchen](#science11)
+→ [Chapter 12 · Garden munch](#science12)
+→ [🌱 Beginner](#menuE)
+→ [All levels](#menu)
 
 ## menuA
 
@@ -66,7 +85,7 @@ Pick a question! 🔬 There are 9 chapters in all.
 → [Chapter 2 · Sink or float?](#science2)
 → [Chapter 3 · Sleeping seed](#science3)
 → [Part 2 · Pull, shine, boing](#menuB)
-→ [All chapters](#menu)
+→ [Beginner](#menuE)
 
 ## menuB
 
@@ -76,7 +95,7 @@ Pick a question! 🔬 There are 9 chapters in all.
 → [Chapter 5 · Wall monster](#science5)
 → [Chapter 6 · Mystery boing](#science6)
 → [Part 3 · Me, rain and space](#menuC)
-→ [All chapters](#menu)
+→ [Beginner](#menuE)
 
 ## menuC
 
@@ -86,7 +105,7 @@ Pick a question! 🔬 There are 9 chapters in all.
 → [Chapter 8 · The puddle](#science8)
 → [Chapter 9 · Space trip](#science9)
 → [Part 1 · Puff and grow](#menuA)
-→ [All chapters](#menu)
+→ [Beginner](#menuE)
 
 ## friends
 
@@ -107,7 +126,9 @@ Here are my science friends! 🍽️
 
 Hello, grown-up! 👋 This is **Science**, part of **Amuse**, a small hobby project for kids.
 
-It covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. The ideas for home use simple things. Please stay close, above all with water, glass and magnets.
+**Beginner** covers solids, liquids and gases, floating, seeds, magnets, light, sound, the body, the water cycle and space. **Intermediate** adds changes that can and can't go back, electric circuits and food chains.
+
+The ideas for home use simple things. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.
 
 It's scripted, not a real AI, so it can't say anything unexpected. There's nothing to type, and your child's answers never leave the device.
 
