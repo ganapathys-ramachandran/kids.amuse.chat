@@ -109,6 +109,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   a push?) and sorts things before the water clue; Maths counts trays before the turning trick. `every-lesson.test.js` keeps every lesson's first
   game within 6 taps and 260 words. Prefer a guess or a game early; explain after.
 
+- **Long answers** (2026-12-28): on a small phone about 170 scenes, and the grown-ups' note on every phone, scrolled past their own first line. `chat.js` now
+  never scrolls past the start of the newest answer (or the top of its game) and shows "More ↓" while something is hidden under the replies.
+
 ## Brand and content (decided by the user)
 - **Amuse** is the umbrella brand (header, page title). **Idly** is the guide character.
 - IDLY = **Intelligence, Data, Learning & You**. The menu is those four letters, 3 lessons each:

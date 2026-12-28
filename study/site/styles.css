@@ -189,6 +189,14 @@ a { color: var(--accent); }
 }
 .chip:hover { background: var(--accent); color: var(--accent-ink); }
 
+/* "More ↓" floats over the end of the chat while something is hidden under the replies (engine/js/chat.js). */
+.more {
+  position: absolute; left: 50%; bottom: calc(100% + 0.5rem); transform: translateX(-50%); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  min-height: 36px; padding: 0.2em 1em; border: 0; border-radius: 999px; background: var(--fg); color: var(--bg); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+.more[hidden] { display: none; }
+@media (max-width: 30rem) { .more { left: auto; right: 0.5rem; transform: none; } } /* beside the bubbles, not on the words */
+
 /* Game widgets */
 .widget h3 { font-size: 1.05rem; margin: 0.2rem 0 0.5rem; }
 .widget h3 + .hint { margin-top: -0.3rem; }

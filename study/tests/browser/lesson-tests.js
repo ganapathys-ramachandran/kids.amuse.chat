@@ -52,6 +52,38 @@
     assert(!/\bnull\b|\bundefined\b|\*\*/.test(document.getElementById("log").textContent), "stray text");
   });
 
+  test("a long answer is read from its start, and More goes to the rest of it", async () => {
+    const header = document.querySelector(".site-header");
+    const more = document.querySelector(".more");
+    const below = () => document.getElementById("log").getBoundingClientRect().bottom - document.querySelector(".replies-bar").getBoundingClientRect().top;
+    // On a tall window nothing is long, so this one is made longer than any screen.
+    const scene = F.FLOW[F.START];
+    const say = scene.say;
+    // Smooth scrolling never moves under the test's fast-forwarded clock, so these jump there.
+    const { scrollTo, scrollBy } = window;
+    window.scrollTo = (o) => scrollTo.call(window, { top: o.top, behavior: "instant" });
+    window.scrollBy = (o) => scrollBy.call(window, { top: o.top, behavior: "instant" });
+    try {
+      scene.say = Array.from({ length: 40 }, (_, i) => `Line ${i + 1}`);
+      window.IdlyChat.startOver();
+      await waitChips();
+      await sleep(2000);
+      const first = $$("#log .msg.bot")[0].getBoundingClientRect().top;
+      assert(first >= header.getBoundingClientRect().bottom - 1, `the first line is hidden: ${first}`);
+      assert(!more.hidden && below() > 24, "there is more, and it says so");
+      for (let i = 0; i < 30 && !more.hidden; i++) {
+        more.click();
+        await sleep(2000);
+      }
+      assert(more.hidden && below() < 24, `More ends at the end: ${below()}`);
+    } finally {
+      scene.say = say;
+      Object.assign(window, { scrollTo, scrollBy });
+    }
+    window.IdlyChat.startOver();
+    await waitChips();
+  });
+
   for (const ch of F.CHAPTERS) {
     test(`chapter ${ch.n}: a wrong tap is gentle, the game can be won, and winning is counted once`, async () => {
       const scene = ch.solved[0].replace(":solved", "");

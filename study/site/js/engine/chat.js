@@ -90,10 +90,40 @@
     throw new Error("Unknown chat item");
   }
 
-  // Scroll the whole page to the bottom so the newest message sits just above the reply bar
-  // (scrolling the message itself into view would tuck it under the sticky bar).
-  function scrollToEnd() {
-    root.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+  // Scroll the whole page down so the newest message sits just above the reply bar, but never past `readFrom`, where the
+  // newest answer (or its game) begins: a long one would hide its own first lines. Never scrolls up: a reader may be ahead.
+  let readFrom = null;
+  const header = document.querySelector(".site-header");
+  const GAP = 10;
+  const calmly = reduceMotion ? "auto" : "smooth";
+  function scrollToNewest() {
+    const end = document.documentElement.scrollHeight - root.innerHeight;
+    const start = readFrom ? readFrom.getBoundingClientRect().top + root.scrollY - (header ? header.offsetHeight : 0) - GAP : end;
+    const top = Math.max(root.scrollY, Math.min(end, start));
+    more.hidden = hiddenBelow() - (top - root.scrollY) < 24; // where the scroll will land, so it doesn't flash on the way
+    root.scrollTo({ top, behavior: calmly });
+  }
+
+  // "More" floats above the replies while something is still hidden under them.
+  const dock = bar.parentElement;
+  const more = el("button", { type: "button", className: "more", hidden: true, textContent: "More ↓" });
+  dock.append(more);
+  const hiddenBelow = () => log.getBoundingClientRect().bottom - dock.getBoundingClientRect().top;
+  let settling = 0;
+  function showMore() {
+    clearTimeout(settling);
+    settling = setTimeout(() => { more.hidden = hiddenBelow() < 24; }, 150); // once the page has stopped moving
+  }
+  more.addEventListener("click", () => {
+    root.scrollBy({ top: Math.min(hiddenBelow() + GAP, root.innerHeight * 0.6), behavior: calmly });
+    showMore();
+  });
+  root.addEventListener("scroll", showMore, { passive: true });
+  root.addEventListener("resize", showMore);
+  if (typeof root.ResizeObserver === "function") {
+    const watch = new root.ResizeObserver(showMore);
+    watch.observe(log);
+    watch.observe(dock);
   }
 
   async function play(id) {
@@ -102,20 +132,24 @@
     // Level hubs and graduation are counted (fixed paths only, once per page load). See counter.js.
     if (root.IdlyCount) root.IdlyCount.seen(id);
     bar.replaceChildren();
+    readFrom = null;
     for (const item of node.say) {
       const who = speakerOf(item, node);
       const dots = el("span", { className: "dots", "aria-label": `${CHARACTERS[who].name} is typing` }, el("i"), el("i"), el("i"));
       const typing = botMessage(dots, who, "typing");
       log.append(typing);
       groupWithPrevious(typing);
-      scrollToEnd();
+      const first = !readFrom;
+      if (first) readFrom = typing;
+      scrollToNewest();
       const text = fill(typeof item === "string" ? item : item.text);
       await sleep(Math.min(1100, 350 + (text ? text.length : 60) * 8));
       if (token !== run) return;
       const msg = renderItem(item, who, id);
       typing.replaceWith(msg);
       groupWithPrevious(msg);
-      scrollToEnd();
+      if (first || item.widget) readFrom = msg; // a game is seen from its top, with as much of it as fits
+      scrollToNewest();
     }
     showReplies(S.visibleReplies(node.replies, story.flags), token);
   }
@@ -135,7 +169,7 @@
       return b;
     });
     bar.replaceChildren(...buttons);
-    scrollToEnd();
+    scrollToNewest();
   }
 
   // Every start (and "Start over") is a new play: a new story is picked. Tests may pass a fixed story.
