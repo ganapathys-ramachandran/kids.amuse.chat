@@ -98,7 +98,8 @@ a.corner:hover { border-color: var(--accent); }
 .corner-name { font-size: 1.3rem; font-weight: 800; }
 .corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
 .corner-go { font-weight: 700; color: var(--accent); }
-.back { margin: 1rem 0 0; }
+.back { margin: 0.4rem 0 0; }
+.back a { display: inline-block; padding: 0.6rem 0.6rem 0.6rem 0; } /* room for a finger */
 .small-print { color: var(--muted); font-size: 0.85rem; }
 .site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
 .copyright { font-size: 0.8rem; }
@@ -125,6 +126,8 @@ a.corner:hover { border-color: var(--accent); }
 .idea .art-line { text-align: left; margin: 0; line-height: 1.35; }
 .swatches { scroll-margin-top: 4rem; display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin: 0.4rem 0; }
 .swatch { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--rule); background: var(--c); cursor: pointer; padding: 0; font-size: 1rem; }
+.swatch { position: relative; }
+.swatch::after { content: ""; position: absolute; inset: -9px -4px; } /* the circle is small on a phone: a tap just above, below or beside it counts, too */
 .swatch.eraser, .swatch.white { box-shadow: 0 0 0 2px #adb5bd; }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.1); }
 .pad { display: block; margin: 0.5rem auto; border-radius: 14px; border: 3px solid var(--rule); background: #fff; touch-action: none; cursor: crosshair; max-width: 100%; height: auto; }
@@ -289,5 +292,6 @@ body { word-spacing: 0.06em; }
   #art > :is(.swatches, .row-buttons, .art-line) { margin-block: 0.2rem; }
   #art > .swatches { flex-wrap: nowrap; gap: 0.2rem; align-items: center; }
   .swatches .swatch { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; line-height: 1; font-size: 0.7rem; }
+  .swatches .swatch::after { inset: -8px -4px; } /* the rows are close here: never take a tap from the buttons */
   #art .btn { font-size: 0.78rem; padding: 0.3em 0.6em; }
 }

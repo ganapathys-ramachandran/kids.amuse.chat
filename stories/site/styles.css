@@ -128,7 +128,8 @@ a.corner:hover { border-color: var(--accent); }
   .shelf .corner-desc, .shelf .go-read { display: none; }
 }
 @media (max-width: 22.5rem) { .shelf .corner { padding-inline: 0.5rem; } .shelf .card-cover { width: calc(100% + 1rem); margin-inline: -0.5rem; } .shelf .corner-name:lang(ta) { font-size: 0.76rem; } .shelf .corner-go:lang(ta) { font-size: 0.75rem; } }
-.back { margin: 1rem 0 0; }
+.back { margin: 0.4rem 0 0; }
+.back a { display: inline-block; padding: 0.6rem 0.6rem 0.6rem 0; } /* room for a finger */
 .small-print { color: var(--muted); font-size: 0.85rem; }
 .site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
 .copyright { font-size: 0.8rem; }

@@ -325,8 +325,10 @@ button { font: inherit; color: inherit; }
   .panel-head .hint { width: 100%; }
   .advanced .key.extra { display: flex; }
   .advanced .key-note { font-size: 0.95rem; }
-  .grid-row { grid-template-columns: 3rem repeat(16, minmax(0, 1fr)); gap: 2px; }
-  .cell { height: 26px; border-radius: 4px; }
+  .grid { gap: 0.7rem; }
+  .grid-row { grid-template-columns: 3rem repeat(8, minmax(0, 1fr)); gap: 3px; } /* two rows of eight: sixteen in one row were half as wide as a finger */
+  .grid-name { grid-row: 1 / 3; }
+  .cell { height: 32px; }
   .loop-buttons { gap: 0.25rem; }
   .loop-btn { font-size: 0.8rem; padding: 0 0.1rem; border-radius: 0.75rem; }
   .loop-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; min-height: 50px; }

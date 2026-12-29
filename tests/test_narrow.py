@@ -392,6 +392,50 @@ for (const [page, [tap, ...parts]] of Object.entries(pages)) {
         self.assertTrue(found, "the harness did not finish")
         self.assertEqual(json.loads(html.unescape(found.group(1))), [])
 
+    def test_a_finger_can_hit_it(self):
+        # Colours, back links and the beat maker's squares were 15 to 22 px: easy to miss. What answers around each middle must be 30 px tall and 22 px wide.
+        chrome = find_chrome()
+        if not chrome:
+            self.skipTest("Chrome not found; set CHROME=/path/to/chrome")
+        script = """
+const out = [], pages = [["art/colour/index.html#fish", ".swatch"], ["art/draw/index.html", ".swatch"], ["art/draw/index.html", ".back a"], ["games/chess/index.html", ".back a"],
+  ["fun/jokes/index.html", ".back a"], ["stories/tenali-raman/the-portrait/index.html", ".back a"], ["music/index.html", "#grid .cell"]];
+let open = 0;
+for (const [page, what] of pages) for (const [w, h] of [[375, 667], [667, 375]]) {
+  const f = document.createElement("iframe");
+  open++;
+  f.style.cssText = `width:${w}px;height:${h}px;border:0`;
+  f.onload = () => setTimeout(() => {
+    const d = f.contentDocument;
+    if (page.startsWith("music")) [...d.querySelectorAll("button")].find((b) => b.textContent.trim() === "Advanced").click();
+    const all = [...d.querySelectorAll(what)].filter((e) => e.getClientRects().length);
+    if (!all.length) out.push(`${page}: no ${what}`);
+    for (const e of [...new Set([all[0], all[1], all[all.length - 1]])].filter(Boolean)) {
+      e.scrollIntoView({ block: "center" });
+      const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const miss = [[0, -14], [0, 14], [-10, 0], [10, 0]].filter(([a, c]) => { const hit = d.elementFromPoint(x + a, y + c); return !hit || !e.contains(hit); });
+      if (miss.length) out.push(`${page} ${w}: ${what} is only ${Math.round(r.width)} by ${Math.round(r.height)}`);
+    }
+    if (--open === 0) { const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify([...new Set(out)]); document.body.append(o); }
+  }, 600);
+  f.src = page;
+  document.body.append(f);
+}
+"""
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            site = (Path(tmp) / "site").resolve()
+            assemble_site.assemble(site)
+            harness = site / "_finger.html"
+            harness.write_text(f"<!doctype html><body><script>{script}</script>", encoding="utf-8")
+            args = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--host-resolver-rules=MAP * 127.0.0.1:9",
+                    f"--user-data-dir={tmp}/profile", "--virtual-time-budget=20000", "--dump-dom", harness.as_uri()]
+            if os.environ.get("CI"):
+                args.insert(1, "--no-sandbox")
+            dom = headless.run(args, 170).stdout
+        found = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
+        self.assertTrue(found, "the harness did not finish")
+        self.assertEqual(json.loads(html.unescape(found.group(1))), [])
+
 
 if __name__ == "__main__":
     unittest.main()
