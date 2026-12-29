@@ -2667,6 +2667,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "bhagiratha-and-the-river",
+  "title": "The King Who Brought a River",
+  "picture": "🏔️🌊",
+  "riddle": "Shiva caught a whole river in it. What was it?",
+  "hint": "It grows on your head, and you comb it.",
+  "answer": "hair"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "bhagiratha-and-the-river",
+  "title": "நதியைக் கொண்டு வந்த அரசர்",
+  "picture": "🏔️🌊",
+  "riddle": "சிவபெருமான் ஒரு முழு நதியையே அதில் பிடித்து வைத்தார். அது என்ன?",
+  "hint": "அது அவர் தலையில் இருக்கிறது. அடர்த்தியாகச் சுருண்டிருக்கும்.",
+  "answer": "சடை"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",

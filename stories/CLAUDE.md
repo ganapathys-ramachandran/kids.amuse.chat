@@ -118,7 +118,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   Sudama, Dhruva, Prahlada (Narasimha: "the proud king's power came to an end"),
   the fruit seller (2026-12-28; Bhagavata Purana 10.11.10-11: grain spilled on the way, a basket of jewels. She has no name there),
   roasted fruit (2026-12-29; Avvaiyar and Murugan at Pazhamudircholai, a folk tale told in many ways. "What I have learnt is a handful of sand" is the saying linked to her. She laughs at herself: nobody is put to shame),
-  Andal and the garland (2026-12-29; from the tradition of Srivilliputhur: found under a tulasi plant, the garland that slipped down, the dream. In popular tellings she looks into a well: here a stone water tub, so nobody leans over one. Her marriage to Ranganatha is left out).
+  Andal and the garland (2026-12-29; from the tradition of Srivilliputhur: found under a tulasi plant, the garland that slipped down, the dream. In popular tellings she looks into a well: here a stone water tub, so nobody leans over one. Her marriage to Ranganatha is left out),
+  the king who brought a river (2026-12-29; Bhagiratha and Ganga: Valmiki, Bala Kanda 42-44. The 60,000 sons burnt to ash are only "family from long ago who could find no peace". Jahnu let her out through his ears).
 - 😄 Tenali Raman (`tenali-raman/`, new category `funny`): thieves water the garden, counting crows, pot of wisdom,
   the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). 6 (2026-12-28): the root of the laddu
   (told online as the root of the rasgulla, a sweet far younger than this king; the visitor is a guest, never the joke). 7-8 (2026-12-28):
