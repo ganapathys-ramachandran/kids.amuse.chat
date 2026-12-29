@@ -428,9 +428,11 @@
     return list;
   }
   // A story's title while its riddle is open: any word that holds the answer becomes a blank to fill.
+  // Words change their endings: நீலம் is நீல in front of another word, வால் is வாலும், காடு is காட்டில், சோறு is சோற்றுக்கு, bangles is Bangle.
   function blankOut(title, answer) {
-    const root = answer.toLowerCase().replace(/ம்$/, ""); // நீலம் becomes நீல in front of another word
-    return title.split(" ").map((w) => (w.toLowerCase().includes(root) ? "____" : w)).join(" ");
+    const word = answer.toLowerCase();
+    const roots = [word.replace(/ம்$|்$|ு$|s$/, ""), word.replace(/டு$/, "ட்ட").replace(/று$/, "ற்ற")];
+    return title.split(" ").map((w) => (roots.some((r) => w.toLowerCase().includes(r)) ? "____" : w)).join(" ");
   }
   // How the answer starts: its first word if it's a sentence, else its first letter.
   function begins(text, lang) {

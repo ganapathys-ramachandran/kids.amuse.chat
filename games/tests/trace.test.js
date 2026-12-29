@@ -406,6 +406,9 @@ test("the Stories book: a page and an address for every riddle, an answer we can
   assert.equal(books.reduce((n, s) => n + s.letters.length, 0), TALES.length);
   assert.equal(books[0].letters.find((r) => r.key === "en-tales/jackal-and-drum").riddleTitle, "The Jackal and the ____");
   assert.equal(books[1].letters.find((r) => r.key === "ta-tales/blue-jackal").riddleTitle, "____ நரி");
+  // A Tamil word with another ending is still the answer: வால் in வாலும், காடு in காட்டில்.
+  const blanked = { "ta-tales/bhima-and-the-tail": /குரங்கின் ____$/, "ta-tales/to-the-forest": /^____ பதினான்கு/, "ta-tales/faithful-dog": /விசுவாசமான ____$/, "ta-tales/one-grain-of-rice": /^ஒரு பானை ____ ஒரு ____ பதம்$/, "en-tales/bangle-seller": /The ____ Seller$/ };
+  for (const [key, title] of Object.entries(blanked)) assert.match(books.flatMap((s) => s.letters).find((r) => r.key === key).riddleTitle, title);
   for (const s of books) {
     assert.ok(s.letters.length >= 154, s.key);
     assert.equal(new Set(s.letters.map((r) => r.key)).size, s.letters.length, "each story has its own address");
