@@ -210,6 +210,18 @@ class AssembleTests(unittest.TestCase):
         self.assertEqual(len(blocks), 1, "the big screen styles differ between parts")
         self.assertRegex(blocks.pop(), r"@media screen and \(min-width: 62rem\).*html \{ font-size: 1\d\d(\.\d+)?%; \}")
 
+    def test_the_words_for_grown_ups_are_there_and_true(self):
+        def words(page):
+            return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (ROOT / page).read_text(encoding="utf-8")))
+        for part in ("home", "study/site", "games/site", "stories/site", "fun/site", "art/site", "music/site"):
+            with self.subTest(part=part):
+                self.assertRegex(words(f"{part}/index.html"), r"For grown-ups: free, no ads.{0,260}?visits")
+        for page in ("home/index.html", "study/site/index.html"):  # lessons count more than visits (engine/js/counter.js), so these two say so
+            with self.subTest(page=page):
+                self.assertRegex(words(page), r"counts: visits, and how often a chapter is opened or finished, a puzzle solved or a secret found")
+        self.assertIn("unless you tap Save", words("music/site/index.html"))
+        self.assertNotRegex((ROOT / "study/site/index.html").read_text(encoding="utf-8"), "More subjects on the way")
+
     def test_narrow_phones_get_the_same_small_header_everywhere(self):
         rx = re.compile(r"/\* A narrow phone, .*?/\* end of the narrow phone \*/", re.S)
         blocks = {css: rx.findall(css.read_text(encoding="utf-8")) for css in [HOME / "styles.css", *ROOT.glob("*/site/styles.css")]}
