@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "engine"), str(ROOT / "tests")]
 import assemble_site  # noqa: E402
 import headless  # noqa: E402
-from test_narrow import find_chrome  # noqa: E402
+from test_narrow import WIDE, find_chrome  # noqa: E402
 
 PAGES = ["index.html", "study/index.html", "games/index.html", "games/chess/index.html", "games/ladders/index.html", "stories/index.html",
          "stories/panchatantra/little-birds-and-the-sea/ta/index.html", "fun/index.html", "art/index.html", "music/index.html"]
@@ -56,6 +56,8 @@ class BigLettersTest(unittest.TestCase):
             assemble_site.assemble(site)
             home = site / "index.html"  # it names its stylesheet from the root; there is none on file://
             home.write_text(home.read_text(encoding="utf-8").replace('"/', '"'), encoding="utf-8")
+            for css in site.rglob("styles.css"):  # letters as wide as on Linux and some phones: with a Mac's own the test passed here and failed on GitHub (2026-12-29)
+                css.write_text(css.read_text(encoding="utf-8") + WIDE, encoding="utf-8")
             harness = site / "_big.html"
             harness.write_text(f"<!doctype html><body><script>{SCRIPT.replace('PAGES', json.dumps(PAGES))}</script>", encoding="utf-8")
             for size in (24, 32):

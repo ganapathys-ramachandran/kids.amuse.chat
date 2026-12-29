@@ -613,9 +613,10 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .header-row .brand small { font-size: 0.7rem; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
-@media screen and (max-width: 14rem) { /* letters twice as big: the button goes under the name, the sections take two rows, and the header scrolls away */
+@media screen and (max-width: 18rem) { /* letters set to 150% or more: the button may go under the name, the sections take two rows, and the header scrolls away */
   .site-header { position: static; }
   .header-row, .sections { flex-wrap: wrap; }
+  .sections a { flex-basis: 22%; } /* four, then three */
 }
 /* end of the narrow phone */
 

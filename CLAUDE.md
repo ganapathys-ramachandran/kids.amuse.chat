@@ -71,7 +71,7 @@ together); private, free, no ads.
 - **Finger-sized** (2026-12-28): the colours in Art, the small "← back" links and the beat maker's squares answer to a finger at least 30 px tall and 22 px wide on a phone, even where
   they look smaller (`test_a_finger_can_hit_it` in `tests/test_narrow.py`). The beat maker shows two rows of eight on a narrow phone. A bigger touch area must never cover the button beside it.
 - **Big letters** (2026-12-29): a phone whose letters are set to 150% or 200% (many grandparents'). `rem` follows that setting, in media queries too, so `max-width: 18rem`
-  and `14rem` rules are only for them, never for an ordinary phone. The header scrolls away at 200%. `tests/test_big_letters.py` opens ten kinds of page both ways. Use `min(13rem, 100%)` for a column's smallest width.
+  and `14rem` rules are only for them, never for an ordinary phone. The header scrolls away from 150% up. `tests/test_big_letters.py` opens ten kinds of page both ways, with letters as wide as GitHub's and some phones' (`WIDE` in `tests/test_narrow.py`; without them it passed on a Mac and stopped the 14:34 ship: any new test that measures a page needs them). Use `min(13rem, 100%)` for a column's smallest width.
 - **Weight** (measured 2026-12-28, compressed): a story page is at most 130 KB, nearly all its picture; Magic pencil 97 KB, a lesson 66 KB, the bookshelf 32 KB
   (its 173 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).

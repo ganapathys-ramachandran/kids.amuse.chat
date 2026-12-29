@@ -289,6 +289,7 @@ a.brand { color: var(--fg); text-decoration: none; }
 .lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
 .lessons > li { display: flex; min-width: 0; }
 .lessons > li:has(.shared) { grid-column: 1 / -1; }
+@media (max-width: 14rem) { .lessons { grid-template-columns: minmax(0, 1fr); } } /* letters twice as big */
 @media (min-width: 48rem) { .lessons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .lesson { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; padding: 0.8rem 0.85rem; background: var(--card); border: 2px solid var(--rule); border-radius: 16px; color: var(--fg); text-decoration: none; }
 a.lesson { border-color: var(--idly-edge); }
@@ -464,8 +465,9 @@ body { word-spacing: 0.06em; }
   .header-row .brand small { font-size: 0.7rem; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
-@media screen and (max-width: 14rem) { /* letters twice as big: the button goes under the name, the sections take two rows, and the header scrolls away */
+@media screen and (max-width: 18rem) { /* letters set to 150% or more: the button may go under the name, the sections take two rows, and the header scrolls away */
   .site-header { position: static; }
   .header-row, .sections { flex-wrap: wrap; }
+  .sections a { flex-basis: 22%; } /* four, then three */
 }
 /* end of the narrow phone */
