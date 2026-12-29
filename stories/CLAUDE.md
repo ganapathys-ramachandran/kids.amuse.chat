@@ -130,7 +130,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 Elephants 8. The Daydreamer and the Pot of Flour 9. The Donkey Who Wanted to Sing 10. The Jackal and the Drum
 11. The Brahmin and the Three Tricksters 12. The Mouse Maiden 13. The Monkey and the Wedge
 14. The Mice That Ate Iron (2026-12-28; in the old tale the boy is shut in a cave: here he goes to his own grandmother's). 15. The Cave That Talked (2026-12-28;
-book 3; Dadhipuchcha means curd-tail. The Moon Lake was left out: it opens like number 7). (The Lion and the Mouse is
+book 3; Dadhipuchcha means curd-tail. The Moon Lake was left out: it opens like number 7). 16. The Little Birds and the Sea (2026-12-29;
+book 1, the tittibha birds. In the old tale Garuda or Vishnu threatens the sea; here Vishnu asks, and the sea is sorry. The chicks at the end are ours). (The Lion and the Mouse is
 Aesop, not Panchatantra; The Brahmin and the Mongoose is too sad.) Ideas next: Hindu mythology for kids (Ganesha and the race around the world, Krishna and the butter, Prahlada), Akbar–Birbal,
 Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 30 words; < 700 words a story).
 

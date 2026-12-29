@@ -819,6 +819,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "little-birds-and-the-sea",
+  "title": "The Little Birds and the Sea",
+  "picture": "🐦🌊",
+  "riddle": "The sea carried them away, and then had to bring them back. What were they?",
+  "hint": "They lay in a nest on the sand, and at the end they went tap, tap, crack.",
+  "answer": "eggs"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "little-birds-and-the-sea",
+  "title": "சின்னப் பறவைகளும் பெரிய கடலும்",
+  "picture": "🐦🌊",
+  "riddle": "கடல் இவற்றை எடுத்துக்கொண்டு போனது, பிறகு திருப்பிக் கொண்டுவந்தது. இவை என்ன?",
+  "hint": "மணலில் ஒரு கூட்டில் இருந்தன. கடைசியில் டக், டக், பட் என்று உடைந்தன.",
+  "answer": "முட்டைகள்"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
