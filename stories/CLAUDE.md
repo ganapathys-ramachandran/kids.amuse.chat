@@ -63,8 +63,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   looks only for characters the story names (`LOOKS`) + summary + first page with speech removed; and `--local` runs
   `tools/has_text.swift` (Apple Vision OCR, on-device) on each picture and retries with a new seed if it finds words,
   skipping the story after 3 tries. Pictures are 1200x800 (made at that size, ~12 min each on this Mac). Every picture
-  is still looked at by Claude before it is committed. `--dry-run`, `--only book/story`, `--limit N`. Key: Keychain service `openai-api` (or
-  OPENAI_API_KEY), never printed or stored. The user will add the key; make 3 samples for review first.
+  is still looked at by Claude before it is committed. `--dry-run`, `--only book/story`, `--limit N`. An API key, if ever used, is read when the
+  tool runs, and never printed or stored. Make 3 samples for review first.
 - Until a picture exists, pages and cards show a coloured placeholder with the story's emoji. With a picture: an
   <img> plus "The picture was made with an AI image model" (tested). Tests: pictures are small WebP files for real stories.
 

@@ -80,13 +80,8 @@ together); private, free, no ads.
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the
   `test` and `secrets` checks; the owner can still push directly; no force-push or deletion).
 
-## Domains and DNS
-- `amuse.chat` is a Route 53 hosted zone (`(removed)`) in the user's AWS account.
-  `kids` should be a CNAME to `ganapathys-ramachandran.github.io`. Change DNS only after the user approves
-  the exact record.
-- Old addresses `study.amuse.chat` and `music.amuse.chat`: repos and DNS records deleted on 2026-12-05
-  at the user's request (DNS removed first, to prevent subdomain takeover). `kids` CNAME is the only record.
-
-## How the user works
-- Often on a phone: phone-sized screenshots, skimmable messages. Ask before committing, pushing,
-  creating/deleting repos, or changing DNS. Commit with the GitHub no-reply email.
+## Private notes stay private (2026-12-28)
+- This repo is public. Never commit account or infrastructure ids, DNS details, home folder paths, email addresses or anything else private, not even in notes like this one.
+  They go in `CLAUDE.local.md` or `TODO.local.md`, which git ignores. `check_private` in `tools/check_project.py` (the first step of every build) refuses the usual kinds.
+- Changing DNS, creating or deleting repos, and anything that costs money needs the owner's approval first.
+- Commit with a GitHub no-reply email.

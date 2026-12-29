@@ -12,6 +12,7 @@ a warning asks a person to look. What it checks:
   pieces   every part has tests, notes, a place in the published site, the sections bar and the CI; every test
            file really runs in CI; every table is checked by something; every script is used by a page; a story
            without a picture, a question or a riddle is pointed out, and still welcome
+  private  no account ids, home folders or private notes in what git publishes
   changes  code changed without tests, tests that got shorter, safety files touched
 """
 
@@ -38,6 +39,13 @@ NOT_VEGETARIAN = re.compile(r"\b(chicken|beef|pork|ham|bacon|sausages?|meat|mutt
 CONTACT = re.compile(r"https?://|www\.|[\w.+-]+@[\w-]+\.\w+|\+?\d[\d ()-]{8,}\d")
 PERSONAL = re.compile(r"\b(your (?:full name|surname|last name|address|phone|school'?s name|password|email)|where do you live)\b", re.I)
 PLACEHOLDER = re.compile(r"\{([a-z]+)\}")
+# Private things that don't belong in a public repo. (Keys and passwords: .github/scripts/secrets_audit.py.)
+PRIVATE = {
+    "a hosted zone id": re.compile(r"\bZ(?=[A-Z]*\d)[0-9A-Z]{12,31}\b"),
+    "a cloud account's resource name": re.compile(r"\barn:aws[\w-]*:[\w-]*:[\w-]*:\d{12}:"),
+    "a cloud network or server id": re.compile(r"\b(?:vpc|subnet|sg|eni|i|ami|vol)-[0-9a-f]{8}(?:[0-9a-f]{9})?\b"),
+    "somebody's home folder": re.compile(r"/Users/[a-z][\w.-]*"),
+}
 # Files where a small change can undo a promise to parents: always worth a careful look by the owner.
 SAFETY = (WORKFLOW, ".github/scripts/", "tools/check_project.py", "shared/js/visits.js", "engine/js/counter.js", "home/CNAME", "/rules.json")
 
@@ -235,6 +243,27 @@ def check_pieces(root: Path) -> list[Problem]:
     return out
 
 
+def check_private(files: dict[str, str]) -> list[Problem]:
+    """Private notes and ids in what git would publish. Says where, never what."""
+    out = [error(name, 1, "private notes: keep this file out of git") for name in files if re.search(r"\.local(\.|$)", Path(name).name)]
+    for name, text in files.items():
+        for n, ln in enumerate(text.splitlines(), 1):
+            out += [error(name, n, f"this looks like {what}: move it to CLAUDE.local.md, which git ignores") for what, rx in PRIVATE.items() if rx.search(ln)]
+    return out
+
+
+def tracked_files(root: Path) -> dict[str, str]:
+    """Every text file git publishes, or would with the next commit."""
+    names = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root, capture_output=True, text=True, check=True).stdout.split("\0")
+    out = {}
+    for name in filter(None, names):
+        path = root / name
+        data = path.read_bytes() if path.is_file() else b""
+        if b"\0" not in data[:8000]:
+            out[name] = data.decode("utf-8", "replace")
+    return out
+
+
 def missing_from_story(text: str) -> list[str]:
     """What a story can do without, but is nicer with."""
     front = text.split("---")[1] if text.startswith("---") else ""
@@ -274,7 +303,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", default="", help="compare with this commit (a pull request's base)")
     args = ap.parse_args(argv)
-    problems = [p for part in build.parts() for p in check_content(part)] + check_pieces(ROOT)
+    problems = [p for part in build.parts() for p in check_content(part)] + check_pieces(ROOT) + check_private(tracked_files(ROOT))
     if args.base:
         if not re.fullmatch(r"[0-9a-f]{7,40}", args.base):
             raise SystemExit("--base must be a commit id")

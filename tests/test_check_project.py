@@ -96,6 +96,23 @@ class ProjectTests(unittest.TestCase):
                           "no step runs the tests", "movies.test.js never runs", "no page uses this script", "not mentioned"):
                 self.assertIn(words, found)
 
+    def test_private_things_are_refused_without_repeating_them(self):
+        zone, account = "Z" + "0123456789" + "ABCDEF", "1234" * 3
+        for line, words in ((f"zone `{zone}`", "hosted zone"), (f"arn:aws:iam::{account}:role/x", "resource name"),
+                            ("in vpc-" + "0a1b2c3d", "network or server"), ("see /Users" + "/somebody/notes", "home folder")):
+            with self.subTest(words=words):
+                found = c.check_private({"CLAUDE.md": f"fine\n{line}\n"})
+                self.assertIn(words, texts(found))
+                self.assertEqual([(p.level, p.line) for p in found], [("error", 2)])
+                self.assertNotIn(zone, texts(found))
+        self.assertIn("keep this file out of git", texts(c.check_private({"TODO.local.md": "hello"})))
+        self.assertEqual(c.check_private({"a.md": "ZZZZZZZZZZZZZZ, i-am-a-robot, a zebra crossing, vpc-less"}), [])
+
+    def test_nothing_private_is_published(self):
+        files = c.tracked_files(ROOT)
+        self.assertGreater(len(files), 300)
+        self.assertEqual(c.check_private(files), [])
+
     def test_changes_without_tests_are_flagged(self):
         flagged = lambda s: texts(c.check_changes(s))
         self.assertIn("no test did", flagged("5\t1\tfun/site/js/riddles.js"))
