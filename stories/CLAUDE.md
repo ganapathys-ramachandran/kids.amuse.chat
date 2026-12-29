@@ -101,7 +101,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - His radio stories are his own work (not copied). The user chose: old Tamil proverbs (folk sayings) with short
   stories of our own in his warm everyday spirit, credited "in loving memory" (book.md `credit:` line, tested).
 - `content/stories/proverbs/` is a normal book with `daily: yes` and category 💬 proverbs. Recurring cast in the
-  village of Poonthottam: Thatha on the thinnai, Meena (about ten), little brother Arun, Paati, Muthu Anna's tea
+  village of Poonthottam: Thatha on the thinnai, Meena (about ten), little brother Arun, Paati, little Selvi (the smallest girl; give nobody else that name), Muthu Anna's tea
   shop. English title = meaning; Tamil title = the proverb; English summary starts with the transliteration.
 - The shelf template's `{{potd}}` lists every proverb as a card; the first shows without JS and `site/js/of-the-day.js`
   shows today's (days since 1970 by local date, mod count; same for everyone, nothing stored). Home page has a
