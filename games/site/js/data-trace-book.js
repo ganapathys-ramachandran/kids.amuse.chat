@@ -66,7 +66,7 @@
  {
   "meaning": "star",
   "question": "I twinkle at night. By day I'm still there, but you can't see me. What am I?",
-  "hint": "People make a wish when they see one of me fall."
+  "hint": "The Sun is one of me. The others are much, much further away."
  },
  {
   "meaning": "tree",

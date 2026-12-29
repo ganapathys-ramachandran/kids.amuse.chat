@@ -22,7 +22,7 @@ perfect one is AI. `real` needs somebody who was there, or several sources you t
 | A cat in a chef's hat tosses a pancake. In the corner, in tiny letters: "Made with AI". | ai | It says so itself! Always look for a label. But a label can be cut off, so no label proves nothing. |
 | Your cousin typed "purple elephant on the Moon, eating a dosa", and this picture popped out. | ai | Words in, picture out: that's how AI pictures are made. And it's fun, when you say that it's AI. |
 | Your own two shoes, and one has toothpaste on it. You took the photo yourself this morning. | real | You were there, and you pressed the button. That's the best proof there is. |
-| A photo in Grandma's old album, from 1975. She's on a bicycle with no hands. | real | Nobody had picture-making AI in 1975. And Grandma was there, so ask her. There's a story in it! |
+| A photo in Grandma's old album, from 1975. She's on a bicycle with no hands. | real | In 1975, no computer could make up a photo like that. And Grandma was there, so ask her. There's a story in it! |
 | Your class photo. The photographer came to school, and you all shouted "Cheese!" | real | You remember that day, and so does your whole class. Lots of people who were there: that's strong proof. |
 | A very blurry photo of a cake. Dad took it at your party, just when you blew out the candles. | real | The blur isn't the proof, because AI can make blur too. The proof is everybody who was at the party. |
 | A rocket taking off. It's on the space agency's own website, on the TV news and in the newspaper. | real | Several places you can trust all show the same launch. That's how grown-up detectives check, too. |

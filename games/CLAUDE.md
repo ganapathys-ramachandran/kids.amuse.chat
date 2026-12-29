@@ -31,6 +31,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   their square and never stretch it: before, the Advanced board's tenth column was cut off on a phone. Test with everybody on one square.
   Grids inside a box with `overflow: hidden` need `minmax(0, 1fr)`, or wide letters push the last column out of sight (Sudoku 9×9 too). `tests/test_narrow.py` opens each
   game's Advanced board and fails if a box hides something at its side.
+- **Tables read for facts** (2026-12-29): every word table and riddle. Fixed: the camel "carried water" and a star "fell" (our own Fibs call both fibs), and AARON was already drawing in the 1970s.
 - **Letter snake** waits for the first arrow after ▶ Start (it used to hit the wall while a child was still reading). **Word search** has three
   levels (`LEVELS` in `words-logic.js`): 6×6 with four words, 8×8 with six, and 8×8 with some words downhill; 💡 Hint glows on a first letter.
 - **Spot the AI** (2026-12-28): it used to teach "messy or blurry means real", which is no longer true (School Library Journal, News Literacy Project,

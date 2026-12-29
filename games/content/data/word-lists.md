@@ -12,7 +12,7 @@ word, using the clue). Words: capitals A to Z only, 3 to 8 letters. Clues: short
 | Animals | LION | King of the jungle 🦁 |
 | Animals | ZEBRA | A horse in stripy pyjamas 🦓 |
 | Animals | PANDA | Black and white, loves bamboo 🐼 |
-| Animals | CAMEL | Carries water across the desert 🐪 |
+| Animals | CAMEL | Keeps a packed lunch in its hump 🐪 |
 | Animals | TIGER | India's national animal 🐯 |
 | Animals | MONKEY | Swings from tree to tree 🐒 |
 | Animals | RABBIT | Long ears, loves carrots 🐰 |

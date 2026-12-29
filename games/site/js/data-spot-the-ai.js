@@ -51,7 +51,7 @@
  {
   "picture": "A photo in Grandma's old album, from 1975. She's on a bicycle with no hands.",
   "answer": "real",
-  "clue": "Nobody had picture-making AI in 1975. And Grandma was there, so ask her. There's a story in it!"
+  "clue": "In 1975, no computer could make up a photo like that. And Grandma was there, so ask her. There's a story in it!"
  },
  {
   "picture": "Your class photo. The photographer came to school, and you all shouted \"Cheese!\"",

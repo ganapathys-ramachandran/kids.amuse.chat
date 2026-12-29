@@ -22,7 +22,7 @@ Never put the answer in its own question.
 | pen | I'm full of ink, and I know every word, but only you can let them out. What am I? | You write with me. |
 | fish | I'm in the water all day, and I never need a towel. Who am I? | I have fins. |
 | ball | Throw me, kick me, roll me. I always come back for more! What am I? | I'm round, and I bounce. |
-| star | I twinkle at night. By day I'm still there, but you can't see me. What am I? | People make a wish when they see one of me fall. |
+| star | I twinkle at night. By day I'm still there, but you can't see me. What am I? | The Sun is one of me. The others are much, much further away. |
 | tree | I stand in one place all my life, and birds come to visit me. What am I? | I have leaves, and I give you shade. |
 | book | I have lots of pages and no feet, but I can take you anywhere. What am I? | You're using a tiny one right now! |
 | kite | I fly without wings, and you hold me on a string. What am I? | I need some wind. |

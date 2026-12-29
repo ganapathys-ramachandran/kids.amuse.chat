@@ -21,7 +21,7 @@
  {
   "theme": "Animals",
   "word": "CAMEL",
-  "clue": "Carries water across the desert 🐪"
+  "clue": "Keeps a packed lunch in its hump 🐪"
  },
  {
   "theme": "Animals",
