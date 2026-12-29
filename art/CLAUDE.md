@@ -47,3 +47,6 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - **Colouring on a small phone** (2026-12-28): the bottom of the picture and all the words were below the screen, so a child never saw "Every shape is coloured". Now the colours are one row, the
   words sit above the picture (room for two lines, so it never jumps), and a chosen picture scrolls to its colours. `tests/test_narrow.py` colours a whole picture at 375x553 and checks.
 - **A phone turned sideways** (2026-12-28, 667x375): the wide-screen layout (picture left, buttons right) is used there too, the header scrolls away, and the script brings the whole paper into view: `(min-width: 35rem) and (max-height: 28rem)` in `styles.css`, `draw.js`, `colour.js` and `dots.js`. `tests/test_narrow.py` checks.
+- **No hidden shapes** (2026-12-28): a picture comes alive when every shape is coloured, so some of each shape must show for a finger. `every picture can be finished` in the
+  browser tests looks. (The butter pot had one nearly all behind the butter; the peacock was redrawn, with legs, for the story of the red peacocks.)
+- **Tiny shapes** (2026-12-28): an eye is 8 px wide on a phone, a finger far more. A tap on something already coloured, just beside a tiny shape that is still white, colours the tiny one (`tinyNear` in `art-logic.js`).

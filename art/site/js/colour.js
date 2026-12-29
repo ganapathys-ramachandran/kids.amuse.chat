@@ -186,6 +186,14 @@
     }
   }
 
+  // A finger is bigger than an eye: a tap on something already coloured, just beside a tiny shape that is still white, means the tiny one.
+  function aimed(id, e) {
+    if (!e.detail || colour === WHITE) return id; // Enter or Space, or rubbing out: exactly this one
+    const box = picture.getBoundingClientRect();
+    const size = page.viewBox[0] / box.width;
+    return A.tinyNear(page.shapes, fills.map((f) => f === WHITE), id, [(e.clientX - box.left) * size, (e.clientY - box.top) * size], 14 * size);
+  }
+
   const count = () => (line.textContent = `${fills.filter((f) => f !== WHITE).length} of ${fills.length} shapes coloured.`);
 
   function draw() {
@@ -200,7 +208,7 @@
       n.setAttribute("role", "button");
       n.setAttribute("aria-label", `Shape ${s.id + 1} of ${page.shapes.length}`);
       n.setAttribute("data-id", String(s.id));
-      n.addEventListener("click", () => fillShape(s.id));
+      n.addEventListener("click", (e) => fillShape(aimed(s.id, e)));
       n.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();

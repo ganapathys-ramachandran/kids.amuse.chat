@@ -11,17 +11,15 @@
 
   const GROUPS = Object.freeze({ new: "✨ New", animals: "🐾 Animals", stories: "📖 From the stories", music: "🎵 Music", go: "🚂 Go", places: "🏡 Outdoors", festive: "🎉 Festive", yummy: "🍦 Yummy" });
 
-  // The peacock's fan: feathers on an arc above its body, each with an eye.
-  function feathers() {
-    const out = [];
-    for (let i = 0; i < 9; i++) {
-      const a = Math.PI + (i + 0.5) * (Math.PI / 9);
-      const x = 150 + 92 * Math.cos(a);
-      const y = 205 + 92 * Math.sin(a);
-      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 20, move: "twinkle" });
-      out.push({ kind: "circle", cx: +x.toFixed(1), cy: +y.toFixed(1), r: 8, move: "twinkle" });
-    }
-    return out;
+  // The peacock's open tail: long feathers from behind its body (each with an eye), and a row of short ones in front.
+  function feathers(t) {
+    const row = (count, long, round) => Array.from({ length: count }, (_, i) => {
+      const a = Math.PI + (i + 0.5) * (Math.PI / count);
+      const at = (r, turn = 0) => `${(150 + r * Math.cos(a + turn)).toFixed(1)} ${(192 + r * Math.sin(a + turn)).toFixed(1)}`;
+      const half = (Math.PI / count) * 0.48;
+      return { feather: t.path(`M 150 192 L ${at(long, -half)} A ${round} ${round} 0 0 1 ${at(long, half)} Z`), eye: t.circle(...at(long).split(" ").map(Number), 9) };
+    });
+    return [...t.move("twinkle", null, ...row(10, 112, 18).flatMap((r) => [r.feather, r.eye])), ...row(6, 66, 17).map((r) => r.feather)];
   }
 
   // A music note that floats up; (x, y) is the middle of its head.
@@ -135,17 +133,15 @@
       { kind: "circle", cx: 78, cy: 115, r: 6 }, // eye
       { kind: "path", d: "M 70 90 L 92 74 L 114 90 Q 92 100 70 90 Z" }, // forehead jewel
     ] },
-    peacock: { label: "🦚 Peacock", group: "animals", draw: (t) => [
-      { kind: "rect", x: 0, y: 0, w: 300, h: 300, back: true }, // garden
-      { kind: "path", d: "M 45 205 A 105 105 0 0 1 255 205 Z" }, // tail fan
-      ...feathers(),
-      { kind: "path", d: "M 138 245 Q 124 175 150 140 Q 176 175 162 245 Z" }, // body
-      { kind: "circle", cx: 150, cy: 128, r: 15, move: "bob" }, // head
-      { kind: "path", d: "M 163 124 L 180 129 L 163 134 Z", move: "bob" }, // beak
-      { kind: "circle", cx: 141, cy: 106, r: 4, move: "bob" }, // crest
-      { kind: "circle", cx: 150, cy: 102, r: 4, move: "bob" }, // crest
-      { kind: "circle", cx: 159, cy: 106, r: 4, move: "bob" }, // crest
-      { kind: "ellipse", cx: 150, cy: 282, rx: 150, ry: 18 }, // grass
+    peacock: { label: "🦚 Peacock", group: "animals", story: "tenali-raman/red-peacocks", draw: (t) => [
+      t.sky(), t.ground(248),
+      ...feathers(t),
+      t.path("M 133 238 L 141 238 L 141 262 L 150 268 L 122 268 L 133 262 Z"), t.path("M 159 238 L 167 238 L 167 262 L 178 268 L 150 268 L 159 262 Z"), // legs
+      t.path("M 150 248 Q 106 242 115 200 Q 121 174 139 156 L 139 104 L 161 104 L 161 156 Q 179 174 185 200 Q 194 242 150 248 Z"), // body and neck
+      t.path("M 119 190 Q 106 228 140 238 Q 142 208 119 190 Z"), t.path("M 181 190 Q 194 228 160 238 Q 158 208 181 190 Z"), // wings
+      ...t.move("bob", null,
+        t.path("M 132 62 L 150 88 L 168 62 L 150 72 Z"), t.circle(130, 57, 6), t.circle(150, 50, 6), t.circle(170, 57, 6), // crest
+        t.circle(150, 96, 19), t.path("M 166 90 L 188 99 L 165 104 Z"), t.circle(156, 92, 5)), // head, beak, eye
     ] },
     cat: { label: "🐱 Cat", group: "animals", draw: (t) => [
       t.sky(), t.ground(235),
@@ -501,7 +497,7 @@
       ...t.move("sway", [172, 236], t.path("M 164 244 Q 262 252 262 160 Q 260 92 206 96 Q 178 100 186 122 Q 216 116 212 158 Q 206 200 160 204 Z"), t.path("M 184 230 Q 240 226 240 162 Q 238 126 214 114 Q 230 150 222 178 Q 212 212 184 230 Z")), // tail
       t.ellipse(146, 200, 36, 48), t.ellipse(130, 208, 18, 32), // body and tummy
       t.path("M 152 158 Q 176 176 174 212 L 168 212 Q 168 180 148 164 Z"), t.path("M 142 156 Q 162 178 162 218 L 156 218 Q 156 182 138 162 Z"), // the stripes
-      ...t.move("bob", null, t.ellipse(110, 104, 9, 15), t.ellipse(140, 104, 9, 15), t.circle(122, 134, 30), t.circle(112, 128, 6), t.circle(111, 128, 2.5), t.circle(93, 138, 5), t.ellipse(118, 148, 9, 6)),
+      ...t.move("bob", null, t.ellipse(110, 104, 9, 15), t.ellipse(140, 104, 9, 15), t.circle(122, 134, 30), t.circle(112, 128, 7.5), t.circle(111, 128, 4), t.circle(93, 138, 5), t.ellipse(118, 148, 9, 6)),
       ...t.move("bob", null, t.path("M 134 176 Q 108 172 92 184 L 96 196 Q 114 188 136 192 Z"), t.path("M 66 182 Q 72 162 90 168 Q 104 180 96 196 Q 78 208 66 196 Z")), // a pebble for the bridge
       t.ellipse(126, 246, 28, 10),
       t.path("M 0 256 Q 30 244 62 254 L 66 286 L 0 288 Z"), t.path("M 68 256 Q 104 246 138 254 L 140 288 L 70 286 Z"), t.path("M 144 254 Q 184 246 218 256 L 216 286 L 146 288 Z"), t.path("M 224 256 Q 262 244 300 254 L 300 288 L 222 286 Z"), // the bridge
@@ -510,7 +506,7 @@
       t.sky(), t.rect(0, 0, 300, 20), t.ground(262), // beam and floor
       ...t.move("sway", [150, 20],
         t.path("M 146 20 L 152 20 L 98 134 L 90 130 Z"), t.path("M 148 20 L 154 20 L 210 130 L 202 134 Z"), t.circle(150, 26, 9), // ropes
-        t.rect(110, 112, 80, 24), t.ellipse(150, 170, 74, 54),
+        t.ellipse(150, 170, 74, 54),
         t.path("M 78 158 Q 150 190 222 158 L 224 176 Q 150 208 76 176 Z"), t.circle(104, 180, 6), t.circle(134, 188, 6), t.circle(166, 188, 6), t.circle(196, 180, 6), // a painted band
         t.ellipse(150, 112, 48, 12), t.path("M 108 112 Q 104 84 132 82 Q 146 58 168 80 Q 196 82 192 112 Q 184 126 178 112 Q 172 146 160 114 Q 130 122 108 112 Z")), // butter
       ...t.move("wag", [92, 270], t.path("M 96 266 Q 176 236 236 238 L 238 243 Q 176 244 98 271 Z"), t.path("M 208 250 Q 214 212 254 216 Q 286 226 270 252 Q 246 276 208 250 Z"), t.ellipse(246, 240, 17, 13), t.ellipse(248, 240, 8, 6)), // a peacock feather

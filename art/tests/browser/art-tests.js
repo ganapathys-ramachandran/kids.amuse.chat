@@ -270,6 +270,16 @@
       for (const p of L.PAGE_LIST) {
         button(p.label).click();
         eq(!button("✨ Another one").hidden, p.group === "new", `${p.label}: only a new kind has another`);
+        const svg = $(".colour-svg"); // a finger can find each shape: some of it shows, however much is drawn on top
+        svg.scrollIntoView({ block: "center" });
+        const box = svg.getBoundingClientRect();
+        const showing = new Map($$(".colour-svg [data-id]").map((s) => [s, 0]));
+        for (let x = 1; x < 150; x++) for (let y = 1; y < 150; y++) {
+          const s = document.elementFromPoint(box.left + (x / 150) * box.width, box.top + (y / 150) * box.height);
+          if (showing.has(s)) showing.set(s, showing.get(s) + 1);
+        }
+        const lost = [...showing.values()].findIndex((n) => n < 9);
+        assert(lost < 0 || p.group === "new", `${p.label}: shape ${lost} is hidden behind the others`);
         for (const s of $$(".colour-svg [data-id]")) s.dispatchEvent(new MouseEvent("click", { bubbles: true }));
         assert(/Every shape is coloured/.test($(".art-line").textContent), p.label);
       }
@@ -280,6 +290,18 @@
       }
       button("Blue").click();
       noNull();
+    });
+    test("a near miss still colours an eye", async () => {
+      button("🐿️ Bridge squirrel").click();
+      button("Red").click();
+      const [face, eye, pupil] = [12, 13, 14].map((d) => d - 1).map((d) => $(`.colour-svg [data-id="${d}"]`));
+      const r = pupil.getBoundingClientRect();
+      const tap = (n) => n.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1, clientX: r.right + 7, clientY: r.top + r.height / 2 }));
+      tap(face);
+      tap(face);
+      assert([eye, pupil].filter((n) => n.getAttribute("fill") !== "#ffffff").length === 1, "one of the two, still white, beside the finger");
+      tap(face);
+      assert([eye, pupil].every((n) => n.getAttribute("fill") !== "#ffffff"), "then the other");
     });
     test("a picture from a story links to it; the others don't", async () => {
       const link = $(".story-link");

@@ -127,7 +127,23 @@
   const PAGE_LIST = Object.freeze([{ id: "mandala", label: "🌸 Mandala", group: "new" }, ...Object.entries(SCENES).map(([id, s]) => ({ id, label: s.label, group: s.group, story: s.story }))]);
   const PAGES = Object.freeze(PAGE_LIST.map((p) => p.id));
 
-  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, rainbowAt, replayPlan, mandala, page };
+  // Which shape a finger at (x, y) meant: `id`, the one under it, or, if that one is coloured already, the nearest
+  // tiny round shape (an eye, a button) that is still white and at most `reach` away.
+  const TINY = 9;
+  function tinyNear(shapes, white, id, [x, y], reach) {
+    if (white[id]) return id;
+    let best = id;
+    let nearest = reach;
+    for (const s of shapes) {
+      const [rx, ry] = s.kind === "circle" ? [s.r, s.r] : s.kind === "ellipse" ? [s.rx, s.ry] : [Infinity, Infinity];
+      if (!white[s.id] || Math.min(rx, ry) > TINY || Math.max(rx, ry) > 2 * TINY) continue;
+      const far = Math.max(0, Math.hypot(x - s.cx, y - s.cy) - Math.min(rx, ry));
+      if (far < nearest) [best, nearest] = [s.id, far];
+    }
+    return best;
+  }
+
+  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, rainbowAt, replayPlan, mandala, page, tinyNear };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ArtLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

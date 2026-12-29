@@ -116,6 +116,17 @@ test("every page has something that moves when it is finished, and styles.css kn
   assert.deepEqual([...used].sort(), [...A.MOVES].sort(), "every move is used");
 });
 
+test("a tap just beside a tiny eye colours the eye, once what is under the finger is coloured", () => {
+  const shapes = [{ id: 0, kind: "circle", cx: 100, cy: 100, r: 60 }, { id: 1, kind: "circle", cx: 80, cy: 90, r: 4 }, { id: 2, kind: "ellipse", cx: 120, cy: 90, rx: 4, ry: 5 }];
+  const at = (white, id, spot) => A.tinyNear(shapes, white, id, spot, 14);
+  assert.equal(at([true, true, true], 0, [88, 90]), 0, "a white face: the face itself");
+  assert.equal(at([false, true, true], 0, [88, 90]), 1, "the face is coloured: the eye beside the finger");
+  assert.equal(at([false, true, true], 0, [110, 92]), 2, "the nearest of two");
+  assert.equal(at([false, false, true], 0, [88, 90]), 0, "that eye is done: the face again");
+  assert.equal(at([false, true, true], 0, [100, 140]), 0, "too far from both");
+  assert.equal(at([true, false, true], 1, [80, 90]), 1, "a coloured eye stays the eye when nothing tiny is near");
+});
+
 test("patterned and rainbow paints", () => {
   assert.deepEqual(Object.keys(A.PATTERNS), ["dots", "stripes", "stars"]);
   for (const [name, p] of Object.entries(A.PATTERNS)) assert.ok(p.size > 0 && p.marks.length > 0, name);

@@ -7,6 +7,7 @@ ask: What do you like about yourself, just the way you are?
 riddle: It fell from the sky, and it took all the red away. What was it?
 hint: Peacocks love to dance in it, and you may need an umbrella.
 answer: rain
+colour: peacock
 ---
 
 ## 👑🎁
