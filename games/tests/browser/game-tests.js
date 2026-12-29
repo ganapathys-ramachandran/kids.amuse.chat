@@ -502,6 +502,20 @@
         noNull();
       }
     });
+    test("an easier level half way through a paragraph keeps the words already written", async () => {
+      button("📝 Paragraphs").click();
+      button("English").click();
+      button("Advanced").click();
+      eq(T.bit(), 0);
+      trace();
+      await waitFor(() => T.bit() === 1 && !T.done(), "the second bit");
+      button("Beginner").click();
+      eq([T.bit(), T.done()], [1, false], "still on the second bit");
+      trace();
+      button("Intermediate").click(); // just after a bit is finished
+      eq([T.bit(), T.done()], [2, false], "on to the next one");
+      button("Beginner").click();
+    });
     test("Words has a shelf for each Study chapter, one at a time", async () => {
       button("🐱 Words").click();
       button("தமிழ்").click();

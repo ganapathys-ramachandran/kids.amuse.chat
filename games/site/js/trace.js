@@ -454,7 +454,10 @@
   function pickLevel(name) {
     level = name;
     mark(levelButtons, name);
-    start(at);
+    // Half way through a sentence or a paragraph, the words already written stay written.
+    const now = done ? bit + 1 : bit;
+    if (now > 0 && now < bits.length) startBit(now);
+    else start(at);
   }
   // The same language again, if there is one, when you go from letters to words to the book.
   function pickKind(kind) {
