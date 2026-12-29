@@ -2689,6 +2689,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "little-hanuman-and-the-sun",
+  "title": "Little Hanuman and the Sun",
+  "picture": "🐒🌅",
+  "riddle": "Little Hanuman saw the sun. Which fruit did he think it was?",
+  "hint": "It is sweet and juicy, and it has one big stone inside.",
+  "answer": "mango"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "little-hanuman-and-the-sun",
+  "title": "குட்டி அனுமனும் சூரியனும்",
+  "picture": "🐒🌅",
+  "riddle": "குட்டி அனுமன் சூரியனைப் பார்த்து என்ன பழம் என்று நினைத்தான்?",
+  "hint": "இனிப்பாக, சாறு நிறைந்திருக்கும். உள்ளே ஒரு பெரிய கொட்டை இருக்கும்.",
+  "answer": "மாம்பழம்"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
