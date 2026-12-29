@@ -326,8 +326,10 @@
       if (longer && across(longer)[1] <= 760) rows[rows.length - 1] += ` ${word}`;
       else rows.push(word);
     }
-    return rows.flatMap((row, i) => shift(strokesOf(row, table, signs), 0, i * 210));
+    return linesOf(rows, table, signs);
   }
+  // Each text on a line of its own.
+  const linesOf = (rows, table, signs) => rows.flatMap((row, i) => shift(strokesOf(row, table, signs), 0, i * 210));
 
   // Strokes made as big as fits in w by h (up to max times) and put in the middle. Returns { scale, strokes }.
   function fitStrokes(strokes, w, h, margin, max) {
@@ -386,12 +388,13 @@
     return { add, lift, starts, full, inked, inOrder: () => k >= paths.length, stroke: () => k, from: () => Math.max(0, i), path: () => paths[k] || null };
   }
 
-  // Everything there is to write: sets of { letter, say } in order. kind: letters, words, lines (short sentences) or
+  // Everything there is to write: sets of { letter, say } in order. kind: letters, words, lines (short sentences), paras (a few
+  // sentences that belong together: `parts`, one { text, about } each) or
   // book (a question and a hint for each word and sentence; the answer is what you write).
   const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
   const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
-  const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["book", "📖 Book"], ["tales", "📚 Stories"]];
-  function sets({ words, letters, spell, lines, book, tales = [], shelves = [], taught = [] }) {
+  const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["paras", "📝 Paragraphs"], ["book", "📖 Book"], ["tales", "📚 Stories"]];
+  function sets({ words, letters, spell, lines, paras = [], book, tales = [], shelves = [], taught = [] }) {
     const english = (which) => words.map((r) => ({ letter: r[which], say: `${r[which]} is for ${r.word} ${r.picture}` }));
     const list = [
       { key: "ABC", label: "ABC", lang: "en", kind: "letters", letters: english("capital") },
@@ -416,6 +419,12 @@
       };
       list.push({ key: `${lang}-words`, label, lang, kind: "words", letters: withShelves("words", short) });
       list.push({ key: `${lang}-lines`, label, lang, kind: "lines", letters: withShelves("lines", long) });
+      const longer = paras.filter((r) => r.lang === lang).map((r) => {
+        const [texts, sounds, means] = [r.text, r.sound, r.meaning].map((t) => t.split(" / "));
+        const parts = texts.map((text, i) => ({ text, about: lang === "en" ? "" : `${sounds[i]} · ${means[i]}` }));
+        return { letter: texts.join(lang === "zh" ? "" : " "), parts, name: r.title, say: `You wrote a whole paragraph! ${r.picture}`, picture: r.picture, about: "", key: `${lang}-paras/${r.key}` };
+      });
+      if (longer.length) list.push({ key: `${lang}-paras`, label, lang, kind: "paras", letters: longer });
       const pages = [...short, ...long].map((r) => ({ ...r, question: (page.get(r.meaning) || {}).question, hint: `${(page.get(r.meaning) || {}).hint} ${begins(r.letter)}` }));
       list.push({ key: `${lang}-book`, label, lang, kind: "book", letters: pages });
       // One page for each story that has a riddle. Its own address (#ta-tales/blue-jackal) is what the story links to.
@@ -446,7 +455,7 @@
     return r.word === "-" ? says : `${says}, as in ${r.word} (${r.wordsound}) ${r.emoji}, ${r.meaning}`;
   }
 
-  const api = { LEVELS, PASS, KINDS, pieces, tracer, readStrokes, readSigns, clusters, strokesOf, bits, rowsOf, fitStrokes, evenly, follower, sets };
+  const api = { LEVELS, PASS, KINDS, pieces, tracer, readStrokes, readSigns, clusters, strokesOf, bits, rowsOf, linesOf, fitStrokes, evenly, follower, sets };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TraceLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

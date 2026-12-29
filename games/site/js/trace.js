@@ -7,7 +7,7 @@
   const L = root.TraceLogic;
   const { el, say, starsText } = root.GamesUI;
   const D = root.AmuseData;
-  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], book: D["trace-book"], tales: D["trace-tales"], shelves: D["trace-sets"], taught: D["language-words"] });
+  const SETS = L.sets({ words: D["trace-words"], letters: D["language-letters"], spell: D["trace-spell"], lines: D["trace-lines"], paras: D["trace-paras"], book: D["trace-book"], tales: D["trace-tales"], shelves: D["trace-sets"], taught: D["language-words"] });
   // How every letter is drawn. We draw them ourselves, not with the device's font, so the guide fits everywhere.
   const STROKES = new Map(D["trace-strokes"].map((r) => [r.letter, L.readStrokes(r.strokes)]));
   const SIGNS = L.readSigns(D["trace-signs"]);
@@ -50,9 +50,9 @@
     el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next));
   function fillSheet() {
     const now = set.letters[at];
-    const title = el("p", { className: "sheet-title", textContent: set.kind === "letters" ? now.say : `${now.picture} ${now.letter}${now.about ? ` (${now.about})` : ""}` });
+    const title = el("p", { className: "sheet-title", textContent: set.kind === "letters" ? now.say : `${now.picture} ${now.name || now.letter}${now.about ? ` (${now.about})` : ""}` });
     title.lang = "en";
-    sheet.replaceChildren(el("p", { className: "sheet-name", textContent: "Name: ____________________" }), title, root.TraceSheet.draw(document, strokesFor(now.letter)));
+    sheet.replaceChildren(el("p", { className: "sheet-name", textContent: "Name: ____________________" }), title, root.TraceSheet.draw(document, strokesFor(now.letter), now.parts && now.parts.map((p) => strokesFor(p.text))));
   }
   root.addEventListener("beforeprint", fillSheet);
   const kindButtons = L.KINDS.map(([kind, label]) => button(label, () => pickKind(kind)));
@@ -72,6 +72,7 @@
   let hinted = false;
   let bits = []; // the word or sentence in finger-sized bits
   let bit = 0;
+  let homes = []; // in a paragraph: which sentence each bit is in
   let stars = []; // for each bit
   const rules = () => L.LEVELS[isBook() ? "Beginner" : level];
   let shape = null; // { scale, strokes }: the letter's strokes on the pad
@@ -207,13 +208,13 @@
   }
 
   function showTally() {
-    tally.textContent = `${{ letters: "Letters", words: "Words", lines: "Sentences", book: "Pages", tales: "Stories" }[set.kind]} lit: ${lit[set.key].size} of ${set.letters.length}`;
+    tally.textContent = `${{ letters: "Letters", words: "Words", lines: "Sentences", paras: "Paragraphs", book: "Pages", tales: "Stories" }[set.kind]} lit: ${lit[set.key].size} of ${set.letters.length}`;
     mark([...bookRow.children], set.letters[at].shelf);
     const tiles = [...shelf.children];
     tiles.forEach((b, i) => {
       const stars = lit[set.key].get(i);
       b.className = `trace-tile${stars ? " lit" : ""}`;
-      b.setAttribute("aria-label", `${set.kind === "book" ? `Page ${i + 1}` : set.letters[i].riddleTitle || set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
+      b.setAttribute("aria-label", `${set.kind === "book" ? `Page ${i + 1}` : set.letters[i].riddleTitle || set.letters[i].name || set.letters[i].letter}${stars ? `, lit with ${stars} ${stars === 1 ? "star" : "stars"}` : ""}`);
       b.setAttribute("aria-pressed", String(i === at));
       b.hidden = set.letters[i].shelf !== set.letters[at].shelf;
     });
@@ -231,7 +232,9 @@
     at = i;
     hinted = false;
     const text = set.letters[at].letter;
-    bits = set.kind === "letters" ? [text] : L.bits(text, STROKES, SIGNS);
+    const parts = (set.letters[at].parts || [{ text }]).map((p) => (set.kind === "letters" ? [p.text] : L.bits(p.text, STROKES, SIGNS)));
+    bits = parts.flat();
+    homes = parts.flatMap((p, i) => p.map(() => i));
     if (isBook()) return blank("ask");
     step = "trace";
     startBit(0);
@@ -287,21 +290,26 @@
       if (hinted) parts.push(el("p", { className: "page-hint", lang: now.title ? set.lang : "en", textContent: `💡 ${now.hint}` }));
     }
     if (set.kind !== "letters" && step !== "ask") {
-      const words = el("p", { className: "page-words", lang: set.lang }, el("span", { "aria-hidden": "true", textContent: `${now.picture} ` }));
-      let rest = now.letter;
+      // A paragraph shows the sentence you're writing, so the paper stays on the screen, and all of it at the end.
+      const part = now.parts && !done ? homes[bit] : -1;
+      if (part >= 0) parts.push(el("p", { className: "page-number", textContent: `Sentence ${part + 1} of ${now.parts.length}` }));
+      const words = el("p", { className: `page-words${now.parts && done ? " whole" : ""}`, lang: set.lang }, el("span", { "aria-hidden": "true", textContent: `${now.picture} ` }));
+      let rest = part >= 0 ? now.parts[part].text : now.letter;
       bits.forEach((b, i) => {
+        if (part >= 0 && homes[i] !== part) return;
         const from = rest.indexOf(b);
         if (from > 0) words.append(rest.slice(0, from));
         rest = rest.slice(from + b.length);
         words.append(el("span", { className: step === "trace" && !done && i === bit && bits.length > 1 ? "now" : "", textContent: b }));
       });
       parts.push(words);
-      if (now.about) parts.push(el("p", { className: "page-about", textContent: now.about }));
+      const about = part >= 0 ? now.parts[part].about : now.about;
+      if (about) parts.push(el("p", { className: "page-about", textContent: about }));
     }
     if (now.read && (step !== "trace" || done)) parts.push(el("p", { className: "page-about" }, el("a", { href: now.read, textContent: "📖 Read this story" })));
     page.replaceChildren(...parts);
     page.hidden = !parts.length;
-    page.className = `trace-page${book ? " book" : ""}`;
+    page.className = `trace-page${book ? " book" : now.parts ? " paras" : ""}`;
     const tracing = step === "trace";
     hintButton.hidden = !book || step !== "ask" || hinted;
     answer.hidden = !book || step !== "ask";
@@ -338,13 +346,14 @@
       root.GamesUI.celebrate({ small: true });
       draw();
       const more = bit + 1;
-      line.textContent = `Lovely! Now the next bit: ${bits[more]}`;
+      line.textContent = homes[more] === homes[bit] ? `Lovely! Now the next bit: ${bits[more]}` : `A whole sentence! 🎉 Now the next one: ${bits[more]}`;
       soon = setTimeout(() => startBit(more), NEXT_BIT);
       return;
     }
     if (bits.length > 1) { // now all of it together
-      shape = L.fitStrokes(L.rowsOf(set.letters[at].letter, STROKES, SIGNS), W, H, 50, 1.6);
-      small = Math.max(0.3, shape.scale / 3.2);
+      const { letter, parts } = set.letters[at];
+      shape = L.fitStrokes(parts ? L.linesOf(parts.map((p) => p.text), STROKES, SIGNS) : L.rowsOf(letter, STROKES, SIGNS), W, H, 50, 1.6);
+      small = Math.max(parts ? 0.16 : 0.3, shape.scale / 3.2);
     }
     traced += 1;
     const best = Math.round(stars.reduce((n, s) => n + s, 0) / stars.length);
@@ -463,9 +472,9 @@
     mark(setButtons, s.label);
     levelRow.hidden = book;
     shelf.lang = s.lang;
-    shelf.className = `trace-shelf${{ letters: "", words: " words", lines: " lines", book: "", tales: "" }[s.kind]}`;
-    shelf.setAttribute("aria-label", { letters: "Pick a letter", words: "Pick a word", lines: "Pick a sentence", book: "Pick a page", tales: "Pick a story" }[s.kind]);
-    shelf.replaceChildren(...s.letters.map((r, i) => button(s.kind === "tales" ? r.picture : book ? String(i + 1) : r.picture ? `${r.picture} ${r.letter}` : r.letter, () => start(i), "trace-tile")));
+    shelf.className = `trace-shelf${{ letters: "", words: " words", lines: " lines", paras: " lines", book: "", tales: "" }[s.kind]}`;
+    shelf.setAttribute("aria-label", { letters: "Pick a letter", words: "Pick a word", lines: "Pick a sentence", paras: "Pick a paragraph", book: "Pick a page", tales: "Pick a story" }[s.kind]);
+    shelf.replaceChildren(...s.letters.map((r, i) => button(s.kind === "tales" ? r.picture : book ? String(i + 1) : r.picture ? `${r.picture} ${r.name || r.letter}` : r.letter, () => start(i), "trace-tile")));
     const books = [...new Set(s.letters.map((r) => r.shelf))].filter(Boolean);
     bookRow.replaceChildren(...books.map((name) => button(name, () => start(s.letters.findIndex((r) => r.shelf === name)))));
     bookRow.lang = s.kind === "tales" ? s.lang : "en";

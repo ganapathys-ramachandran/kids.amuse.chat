@@ -43,7 +43,19 @@
     return { size: [W, H], model: { strokes: big.strokes, width: Math.min(46, 14.4 * big.scale), signs: signs(big.strokes, 13) }, boxes };
   }
 
-  function draw(doc, strokes) {
+  // A paragraph: each sentence pale with dots down its middle, and an empty line below it to write it alone.
+  function planRows(rows) {
+    const h = Math.min(110, H / (rows.length * 2));
+    const fit = (s, most) => L.fitStrokes(s, W, h, 16, most);
+    const scale = Math.min(...rows.map((s) => fit(s, 1.3).scale)); // all the same size
+    const boxes = rows.flatMap((s, i) => [
+      { x: 0, y: i * 2 * h, w: W, h: h - 6, look: "both", strokes: move(fit(s, scale).strokes, 0, i * 2 * h - 3), width: 14.4 * scale },
+      { x: 0, y: (i * 2 + 1) * h - 4, w: W, h: h - 6, look: "empty", strokes: [], width: 0 },
+    ]);
+    return { size: [W, H], model: { strokes: [], width: 0, signs: [] }, boxes };
+  }
+
+  function draw(doc, strokes, rows) {
     const node = (tag, attrs, ...kids) => {
       const n = doc.createElementNS("http://www.w3.org/2000/svg", tag);
       for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
@@ -54,7 +66,7 @@
     const ink = (points, colour, width, dash) => node("path", {
       d: `M ${points.map((p) => `${f(p[0])} ${f(p[1])}`).join(" L ")} l 0.1 0`, fill: "none", stroke: colour, "stroke-width": f(width),
       "stroke-linecap": "round", "stroke-linejoin": "round", ...(dash ? { "stroke-dasharray": dash } : {}) });
-    const p = plan(strokes);
+    const p = rows ? planRows(rows) : plan(strokes);
     const out = node("svg", { viewBox: `0 0 ${p.size[0]} ${p.size[1]}`, "aria-hidden": "true" });
     for (const s of p.model.strokes) out.append(ink(s, "#d9d9d9", p.model.width));
     for (const s of p.model.strokes) out.append(ink(s, "#222", 3, "1 9"));
@@ -69,12 +81,13 @@
     }
     for (const b of p.boxes) {
       out.append(node("rect", { x: f(b.x) + 1, y: f(b.y) + 1, width: f(b.w) - 2, height: b.h - 2, rx: 10, fill: "none", stroke: "#bbb", "stroke-width": 1.5 }));
-      for (const s of b.strokes) out.append(b.look === "pale" ? ink(s, "#d9d9d9", b.width) : ink(s, "#777", 3, "0.1 8"));
+      if (b.look !== "dots") for (const s of b.strokes) out.append(ink(s, "#d9d9d9", b.width));
+      if (b.look === "dots" || b.look === "both") for (const s of b.strokes) out.append(ink(s, "#777", b.look === "both" ? 1.6 : 3, b.look === "both" ? "0.1 4" : "0.1 8"));
     }
     return out;
   }
 
-  const api = { plan, draw };
+  const api = { plan, planRows, draw };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TraceSheet = api;
 })(typeof window !== "undefined" ? window : undefined);

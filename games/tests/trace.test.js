@@ -5,6 +5,7 @@ const L = require("../site/js/trace-logic.js");
 const WORDS = require("../site/js/data-trace-words.js");
 const SPELL = require("../site/js/data-trace-spell.js");
 const LINES = require("../site/js/data-trace-lines.js");
+const PARAS = require("../site/js/data-trace-paras.js");
 const BOOK = require("../site/js/data-trace-book.js");
 const TALES = require("../site/js/data-trace-tales.js");
 const SHELVES = require("../site/js/data-trace-sets.js");
@@ -73,10 +74,10 @@ test("a wander costs a star, a big scribble costs two, but both still pass", () 
 });
 
 test("nine alphabets, and words, sentences and a book in all seven languages, each once and with something to say", () => {
-  const all = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
+  const all = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
   assert.equal(new Set(all.map((s) => s.key)).size, all.length);
   for (const [kind] of L.KINDS.slice(1, -1)) assert.deepEqual(all.filter((s) => s.kind === kind).map((s) => s.lang), ["en", "ta", "hi", "sa", "es", "de", "zh"], kind);
-  for (const s of all.filter((x) => !["letters", "tales"].includes(x.kind))) {
+  for (const s of all.filter((x) => !["letters", "tales", "paras"].includes(x.kind))) {
     assert.ok(s.letters.length >= 5, s.key);
     assert.equal(new Set(s.letters.map((r) => `${r.shelf} ${r.letter}`)).size, s.letters.length, `${s.key}: no repeats on a shelf`);
     for (const r of s.letters) {
@@ -123,7 +124,7 @@ test("stroke notation: ~ makes a smooth curve through every point", () => {
 test("every letter of every alphabet has strokes, each letter once", () => {
   const rows = require("../site/js/data-trace-strokes.js");
   assert.equal(new Set(rows.map((r) => r.letter)).size, rows.length);
-  for (const s of L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT }).filter((x) => x.kind === "letters")) {
+  for (const s of L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT }).filter((x) => x.kind === "letters")) {
     const [top, bottom] = ["ta", "hi", "sa"].includes(s.key) ? [-60, 155] : [-1, 141];
     for (const r of s.letters) {
       const strokes = L.strokesOf(r.letter, STROKES);
@@ -133,7 +134,7 @@ test("every letter of every alphabet has strokes, each letter once", () => {
 });
 
 test("Hindi and Sanskrit: the line on top runs left to right", () => {
-  for (const s of L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT }).filter((x) => ["hi", "sa"].includes(x.key))) {
+  for (const s of L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT }).filter((x) => ["hi", "sa"].includes(x.key))) {
     for (const r of s.letters) {
       const lines = STROKES.get(r.letter).filter((k) => k.length === 2 && k[0][1] === 0 && k[1][1] === 0);
       assert.equal(lines.length, 1, r.letter);
@@ -280,7 +281,7 @@ test("English words: short, no repeats, big enough for a finger, letters never t
 
 test("🖨️ a practice sheet for every letter and word stays on the paper, with a dot and number for each stroke", () => {
   const S = require("../site/js/trace-sheet.js");
-  const sets = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
+  const sets = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
   let sheets = 0;
   for (const set of sets) {
     for (const { letter } of set.letters) {
@@ -308,10 +309,41 @@ test("🖨️ a practice sheet for every letter and word stays on the paper, wit
 
 const OWN = [...SPELL, ...LINES]; // ours; the book has a page for each
 const CHAPTERS = SHELVES.flatMap((s) => TAUGHT.filter((r) => r.set === s.set && s.langs.split(" ").includes(r.lang)));
-const TEXTS = [...OWN, ...CHAPTERS];
+const SENTENCES = PARAS.flatMap((r) => r.text.split(" / ").map((word) => ({ lang: r.lang, word })));
+const TEXTS = [...OWN, ...CHAPTERS, ...SENTENCES];
+
+test("📝 paragraphs: the same ones in every language, three or four sentences, each with its sound and meaning", () => {
+  const S = require("../site/js/trace-sheet.js");
+  const sets = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, shelves: SHELVES, taught: TAUGHT }).filter((s) => s.kind === "paras");
+  const keys = sets[0].letters.map((r) => r.key.split("/")[1]);
+  assert.ok(sets.length === 7 && keys.length >= 3);
+  for (const r of PARAS) {
+    const n = r.text.split(" / ").length;
+    assert.ok(n >= 3 && n <= 4, r.text);
+    for (const other of [r.sound, r.meaning]) assert.equal(other.split(" / ").length, r.lang === "en" ? 1 : n, `${r.lang} ${r.key}: one for each sentence`);
+    for (const t of r.text.split(" / ")) assert.match(t, /[.!?।。！？]$/, t);
+  }
+  for (const s of sets) {
+    assert.deepEqual(s.letters.map((r) => r.key), keys.map((k) => `${s.lang}-paras/${k}`));
+    for (const r of s.letters) {
+      assert.equal(r.parts.map((p) => p.text).join(s.lang === "zh" ? "" : " "), r.letter);
+      assert.doesNotMatch(JSON.stringify(r), /undefined|null| \/ /);
+      const rows = r.parts.map((p) => L.strokesOf(p.text, STROKES, SIGNS));
+      const all = L.fitStrokes(L.linesOf(r.parts.map((p) => p.text), STROKES, SIGNS), 600, 440, 50, 1.6);
+      assert.ok(all.scale >= 0.17, `${r.key}: ${all.scale} on the finished page`);
+      const sheet = S.planRows(rows);
+      const [w, h] = sheet.size;
+      assert.equal(sheet.boxes.length, rows.length * 2, "a line to trace and an empty one, for each sentence");
+      for (const b of sheet.boxes) {
+        assert.ok(b.x >= 0 && b.x + b.w <= w && b.y >= 0 && b.y + b.h <= h, `${r.key}: a box off the paper`);
+        for (const q of b.strokes.flat()) assert.ok(q[0] > b.x && q[0] < b.x + b.w && q[1] > b.y && q[1] < b.y + b.h, `${r.key} leaves its box`);
+      }
+    }
+  }
+});
 
 test("a shelf for each Study chapter: its own words, after the easy ones, at its own address", () => {
-  const all = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
+  const all = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
   assert.equal(new Set(SHELVES.map((s) => s.name)).size, SHELVES.length);
   for (const { kind, set, name, langs } of SHELVES) {
     assert.ok(["words", "lines"].includes(kind) && name, set);
@@ -401,7 +433,7 @@ test("Chinese sentences come a word or two at a time, big enough for all those s
 });
 
 test("the Stories book: a page and an address for every riddle, an answer we can draw, and a way back to the story", () => {
-  const books = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT }).filter((s) => s.kind === "tales");
+  const books = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT }).filter((s) => s.kind === "tales");
   assert.deepEqual(books.map((s) => s.key), ["en-tales", "ta-tales"]);
   assert.equal(books.reduce((n, s) => n + s.letters.length, 0), TALES.length);
   assert.equal(books[0].letters.find((r) => r.key === "en-tales/jackal-and-drum").riddleTitle, "The Jackal and the ____");

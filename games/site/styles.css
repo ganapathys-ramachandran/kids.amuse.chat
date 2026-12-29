@@ -235,11 +235,10 @@ a.corner:hover { border-color: var(--accent); }
 .trace-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--good); transition: width 0.2s; }
 .trace-buttons, .trace-levels { justify-content: center; }
 .trace-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.35rem; }
-.trace-kinds { display: grid; grid-template-columns: repeat(5, auto); gap: 0.25rem; }
+.trace-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; } /* two rows of three */
 .trace-kinds .btn { padding: 0.35rem 0.1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.25; }
 .trace-kinds .btn::first-letter { font-size: 1.2rem; }
-@media (max-width: 26rem) { .trace-kinds .btn { font-size: 0.72rem; word-spacing: 100vw; } } /* the picture above its word: five in one row */
-@media (max-width: 22.5rem) { .trace-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .trace-kinds .btn { font-size: 0.74rem; } } /* each name on one line */
 @media (max-width: 34rem) { /* ▶ Show me, 💡 Hint and Next stay on a phone's screen while a finger writes */
   .trace-foot { position: sticky; bottom: 0; z-index: 2; margin: 0 -0.6rem; padding: 0.2rem 0 0.45rem; background: var(--card); }
   .trace-buttons { gap: 0.25rem; margin: 0; }
@@ -256,11 +255,15 @@ a.corner:hover { border-color: var(--accent); }
 @media (max-width: 34rem) and (max-height: 40rem) { /* a small phone: the question, all of the paper, the words and the buttons together */
   .trace-page.book { padding: 0.3rem 0.8rem; margin-bottom: 0; }
   .trace-page.book p { margin: 0.1rem 0; }
-  .trace-page.book + .trace-pad { max-width: 18rem; margin-top: 0.3rem; }
+  .trace-page.paras { margin: 0.1rem auto 0; }
+  .trace-page.paras p { margin: 0; line-height: 1.25; }
+  .trace-page.paras .page-words { line-height: 1.4; }
+  .trace-page:is(.book, .paras) + .trace-pad { max-width: 18rem; margin-top: 0.3rem; }
 }
 .page-number, .page-about { color: var(--muted); font-size: 0.9rem; }
 .page-ask { font-size: 1.15rem; font-weight: 700; }
 .page-words { font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.page-words.whole { font-size: 1.1rem; line-height: 1.45; }
 .page-words .now { background: #ffe066; color: #2b2622; border-radius: 6px; padding: 0 0.15em; }
 .trace-shelf.words { grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); }
 .trace-tile { min-height: 2.75rem; padding: 0; border-radius: 10px; border: 2px solid var(--rule); background: var(--bg); color: var(--muted); font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
@@ -616,7 +619,6 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 @media screen and (min-width: 35rem) and (max-height: 28rem) {
   .site-header { position: static; }
   #game > .trace-pad { max-width: min(100%, 136svh - 1rem); }
-  .trace-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trace-foot .bot-line { padding: 0; margin: 0.2rem 0; border: 0; background: none; font-size: 0.9rem; line-height: 1.25; }
   #game:has(> .trace-pad) .row-buttons { gap: 0.25rem; margin: 0.25rem 0; }
   #game:has(> .trace-pad) .btn { font-size: 0.75rem; padding: 0.3rem 0.5rem; }

@@ -91,6 +91,8 @@ function next() {
         press("🔤 Letters").click(); whole("Letters");
         press("🐱 Words").click(); whole("Words");
         press("💬 Sentences").click(); whole("Sentences");
+        press("📝 Paragraphs").click(); whole("Paragraphs");
+        press("தமிழ்").click(); whole("Tamil paragraphs"); press("English").click();
         press("📚 Stories").click(); whole("Stories");
         press("Next ▶").click(); whole("the next page");
         d.defaultView.scrollTo(0, 9999); d.querySelector(".trace-tile:not([hidden])").click(); whole("a page picked below the paper");

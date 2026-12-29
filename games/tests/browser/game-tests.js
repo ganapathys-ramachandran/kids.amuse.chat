@@ -485,6 +485,23 @@
         }
       }
     });
+    test("📝 a paragraph in every language: one sentence at a time, and all of it at the end", async () => {
+      button("📝 Paragraphs").click();
+      for (const name of LANGUAGES) {
+        button(name).click();
+        const text = () => $(".trace-page", stage).textContent;
+        assert(/^Sentence 1 of 4/.test(text()) && !/ \/ /.test(text()), text());
+        const first = $(".page-words", stage).textContent;
+        eq($(".trace-page .now").textContent, T.bits()[0]);
+        await writeAll();
+        assert(/⭐⭐⭐ You wrote a whole paragraph! \S+ Right order/.test(says()), `${name}: ${says()}`);
+        const all = $(".page-words.whole", stage).textContent;
+        assert(all.startsWith(first) && all.length > 2 * first.length && !/Sentence/.test(text()), all);
+        assert(T.strokes().flat().every(([x, y]) => x > 30 && x < T.size[0] - 30 && y > 30 && y < T.size[1] - 30), "all of it, inside the page");
+        eq(T.lit().length, 1);
+        noNull();
+      }
+    });
     test("Words has a shelf for each Study chapter, one at a time", async () => {
       button("🐱 Words").click();
       button("தமிழ்").click();
