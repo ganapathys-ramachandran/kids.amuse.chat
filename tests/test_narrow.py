@@ -329,6 +329,10 @@ const out = [], pages = {
   "games/trail/index.html": ["", ".trail", ".bot-line", ".trail ~ .row-buttons"],
   "games/words/index.html": ["", ".word-grid", ".word-list", ".bot-line"],
   "games/rangoli/index.html": ["", ".rangoli", ".swatches"],
+  "games/rhythm/index.html": ["", ".pads", "#game .btn", ".bot-line"],
+  "games/tamil/index.html": ["", ".tiles", ".train", ".bot-line"],
+  "games/abc/index.html": ["", ".tiles", ".train", ".bot-line"],
+  "games/maze/index.html#solved": ["", ".result", ".result + .row-buttons .btn"],
   "music/index.html": ["#songs button", ".keyboard", ".lesson-notes", ".lesson-status"],
   "music/index.html#rhythm": ["#rhythms button", ".pad.guide", ".lesson-notes", ".lesson-status"],
   "games/trace/index.html#ta-tales/blue-jackal": ["", ".trace-pad", ".page-ask, .trace-page", ".bot-line", ".trace-buttons"],
@@ -352,15 +356,21 @@ for (const [page, [tap, ...parts]] of Object.entries(pages)) {
       for (const s of T.strokes()) { send("pointerdown", s[0]); s.slice(1).forEach((p) => send("pointermove", p)); send("pointerup", s[s.length - 1]); }
       if (!/⭐/.test(d.querySelector(".bot-line").textContent)) out.push("the letter was not finished");
     }
+    if (page.endsWith("#solved")) { // Botty gets there: the stars and "Next maze" are on the screen
+      const by = (name) => [...d.querySelectorAll("#game button")].find((x) => (x.getAttribute("aria-label") || x.textContent) === name);
+      for (const s of w.CodingLogic.solve(d.querySelector(".widget.robot").puzzle)) { by(`Add step: ${s.dir}`).click(); if (s.times > 1) by(`Repeat the last step ${s.times} times`).click(); }
+      by("▶ Run").click();
+    }
     setTimeout(() => {
+      if (page.endsWith("#solved") && !/Perfect/.test(d.querySelector(".result").textContent)) out.push("the maze was not solved");
       for (const what of parts) {
         const r = d.querySelector(what).getBoundingClientRect(), y = `${Math.round(r.top)} to ${Math.round(r.bottom)}`;
         if (r.top < -1 || r.bottom > 376 || r.right > 668) out.push(`${page}: ${what} is off the screen (${y})`);
-        if (what === parts[0] && !page.startsWith("music") && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
+        if (what === parts[0] && !/^music|rhythm|tamil|abc|#solved/.test(page) && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
       }
       if (d.documentElement.scrollWidth > 667) out.push(`${page} slides sideways`);
       if (--open === 0) { const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify(out); document.body.append(o); }
-    }, 900);
+    }, page.endsWith("#solved") ? 9000 : 900);
   }, 600);
   f.src = page;
   document.body.append(f);
