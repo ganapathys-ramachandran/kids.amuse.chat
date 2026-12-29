@@ -58,6 +58,30 @@
   "tap": "Next festival"
  },
  {
+  "topic": "🎎 Navaratri",
+  "who": "vada",
+  "say": "**Navaratri vaazhthukkal!** (*nuh-vuh-raa-three vaazh-thook-kal*) That's *Happy Navaratri* in Tamil. The name means *nine nights*. It comes in September or October.",
+  "tap": "Nine nights!"
+ },
+ {
+  "topic": "🎎 Navaratri",
+  "who": "vada",
+  "say": "Many Hindu families thank the great goddess: brave Durga, generous Lakshmi, and Saraswati, who loves music and learning. In Gujarat people dance in big circles. In Bengal there are huge, beautiful statues.",
+  "tap": "And in Tamil Nadu?"
+ },
+ {
+  "topic": "🎎 Navaratri",
+  "who": "vada",
+  "say": "Dolls! *Golu* is a staircase full of them: gods on top, and lower down a wedding, a market, a cricket match. I counted the steps. It's nearly always an odd number! Neighbours come to look, and get a bowl of chickpeas with coconut.",
+  "tap": "Can I come, too?"
+ },
+ {
+  "topic": "🎎 Navaratri",
+  "who": "vada",
+  "say": "Near the end, books and instruments get a rest beside Saraswati. *No homework. Case closed.* **Make it:** cover three boxes with a cloth, like steps, and let your toys tell a story. **Ask at home:** which story shall they tell?",
+  "tap": "Next festival"
+ },
+ {
   "topic": "🧧 Lunar New Year",
   "who": "bao",
   "say": "Xīnnián kuàilè! (*shin-nyen kwhy-luh*) That's *Happy New Year* in Mandarin. It's in January or February, at a new Moon.",
