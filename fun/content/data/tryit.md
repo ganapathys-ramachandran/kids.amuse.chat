@@ -63,4 +63,9 @@ Science in Study has the longer story. A new topic needs no code: add its rows.
 | 🚰 Bendy water | falafel | Comb your dry hair ten times, quickly. Now you'll hold the comb *near* the water, without touching it. **Guess first:** what will the water do? | I've got a guess |
 | 🚰 Bendy water | falafel | Closer… closer… but no touching! | It's bending! 😮 |
 | 🚰 Bendy water | falafel | Combing leaves a tiny bit of electricity on the comb, and it pulls the water over. Nothing happened? Dry the comb, and try on a dry day. This electricity is tiny. The kind in the wall is strong and dangerous, so we never play with that. | Only the comb |
+| 🌱 Clever seed | pongal | You need: a clear jar, kitchen paper, and a few dried beans or whole green gram, soaked in water overnight. Line the jar with damp paper, and tuck the seeds between the paper and the glass, so you can see them. | Tucked in |
+| 🌱 Clever seed | pongal | This is the slowest one of all, so close me and come back. Keep the paper damp, and say good morning every day. After a few days, something small and white peeps out. It's a root, and it goes down. Then tap **Clever seed** again! | Good morning, root |
+| 🌱 Clever seed | pongal | Now lay the jar on its side, so the root points sideways. **Guess first:** which way will it grow tomorrow? | I've got a guess |
+| 🌱 Clever seed | pongal | Leave it lying there, and look again after a day or two. | It bent down! 😮 |
+| 🌱 Clever seed | pongal | It has no eyes, but it can feel which way is down. That's where the water usually is. The green shoot does the opposite: up, up, up to the light! Leave these ones for growing, not eating. *There's gram in me too, so we're cousins.* | Grow, cousin! |
 | bye | poori | Did your guess come true? If not, even better: now you know something new! What shall we try next? | - |
