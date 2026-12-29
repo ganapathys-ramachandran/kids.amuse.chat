@@ -100,13 +100,14 @@ function next() {
       }
       f.style.width = "WIDTHpx"; f.style.height = "700px";
     }
-    const fast = { "games/slice/index.html": [".slice-rule", ".slice-hud", ".slice-area", ".bot-line"], "games/snake/index.html": [".snake-board", ".dpad-grid"], "games/tumble/index.html": [".tumble-hud", ".tumble", ".tumble-pad"] }[page];
+    const fast = { "games/slice/index.html": [".slice-rule", ".slice-hud", ".slice-area", ".bot-line"], "games/snake/index.html": [".snake-board", ".dpad-grid"], "games/tumble/index.html": [".tumble-hud", ".tumble", ".tumble-pad"], "games/bike/index.html": [".bike-road", ".bike-controls"] }[page];
     if (fast) { // a small phone, while a fast game runs: nobody can scroll then, so all that matters is on the screen
       const d = f.contentDocument, w = f.contentWindow, head = d.querySelector(".site-header");
       f.style.width = "375px"; f.style.height = "553px";
       const scroll = w.Element.prototype.scrollIntoView;
       w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); }; // at once, not smoothly
-      const start = [...d.querySelectorAll("main button")].find((b) => b.textContent === "▶ Start");
+      const start = [...d.querySelectorAll("main button")].find((b) => ["▶ Start", "▶ Ride!"].includes(b.textContent));
+      w.dispatchEvent(new w.Event("resize")); // a drawn board takes its size from the screen
       if (w.SliceGame) for (let k = 0, level = d.querySelectorAll(".levels button")[2]; k < 400 && !d.querySelector(".slice-rule").textContent.includes("square"); k++) level.click(); // the longest rule
       start.click();
       for (const what of fast) {

@@ -71,7 +71,9 @@
   /* ---------- Drawing ---------- */
 
   function size() {
-    const tall = root.innerHeight < 448 ? (root.innerHeight - 16) / 1.25 : 360; // a phone turned sideways: the whole road
+    // A phone turned sideways shows the whole road; an upright one the road between the header and the two arrows (hearts and all).
+    const upright = root.innerWidth < 544;
+    const tall = upright ? Math.floor((root.innerHeight - 148) / 1.25) : root.innerHeight < 448 ? (root.innerHeight - 16) / 1.25 : 360;
     const w = Math.min(360, Math.max(240, Math.min(tall, stage.clientWidth || 300)));
     const h = Math.round(w * 1.25);
     const dpr = Math.min(2, root.devicePixelRatio || 1);
