@@ -715,7 +715,7 @@
   "title": "The Mouse Maiden",
   "picture": "🐭👰",
   "riddle": "The girl turned back into something small and happy. What was it?",
-  "hint": "It loves cheese, and it has a long tail.",
+  "hint": "It squeaks, and it has a long tail.",
   "answer": "mouse"
  },
  {
