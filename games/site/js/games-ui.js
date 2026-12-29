@@ -99,7 +99,8 @@
       hide() {
         cover.hidden = true;
         (below || box).after(line);
-        (below || line).scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" }); // all of it in view on a phone
+        const sideways = root.matchMedia && root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches; // a phone on its side: the board is as tall as the screen
+        (sideways ? box : below || line).scrollIntoView({ block: sideways ? "center" : "end", behavior: reduceMotion ? "auto" : "smooth" }); // all of it in view on a phone
       },
     };
   }

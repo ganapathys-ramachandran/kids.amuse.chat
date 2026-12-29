@@ -315,6 +315,11 @@ const out = [], pages = {
   "art/colour/index.html": [".thumb:nth-child(2)", ".colour-svg", ".swatches", ".paints", ".art-line"],
   "art/dots/index.html": ["", ".dots-pad", ".dots-line"],
   "games/trace/index.html": ["", ".trace-pad", ".bot-line", ".trace-buttons"],
+  "games/snake/index.html": [".play-cover .btn", ".snake-board", ".snake-word", ".dpad-grid", ".bot-line"],
+  "games/tumble/index.html": [".play-cover .btn", ".tumble", ".tumble-hud", ".tumble-pad", ".bot-line"],
+  "games/slice/index.html": [".play-cover .btn", ".slice-area", ".slice-rule", ".slice-hud", ".bot-line"],
+  "music/index.html": ["#songs button", ".keyboard", ".lesson-notes", ".lesson-status"],
+  "music/index.html#rhythm": ["#rhythms button", ".pad.guide", ".lesson-notes", ".lesson-status"],
   "games/trace/index.html#ta-tales/blue-jackal": ["", ".trace-pad", ".page-ask, .trace-page", ".bot-line", ".trace-buttons"],
 };
 let open = 0;
@@ -324,6 +329,8 @@ for (const [page, [tap, ...parts]] of Object.entries(pages)) {
   f.style.cssText = "width:667px;height:375px;border:0";
   f.onload = () => setTimeout(() => {
     const d = f.contentDocument, w = f.contentWindow;
+    const scroll = w.Element.prototype.scrollIntoView;
+    w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); }; // at once, not smoothly
     if (tap) d.querySelector(tap).click();
     if (page === "games/trace/index.html") { // a finished letter: its stars are still on the screen
       const T = w.TraceGame, pad = d.querySelector(".trace-pad");
@@ -338,7 +345,7 @@ for (const [page, [tap, ...parts]] of Object.entries(pages)) {
       for (const what of parts) {
         const r = d.querySelector(what).getBoundingClientRect(), y = `${Math.round(r.top)} to ${Math.round(r.bottom)}`;
         if (r.top < -1 || r.bottom > 376 || r.right > 668) out.push(`${page}: ${what} is off the screen (${y})`);
-        if (what === parts[0] && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
+        if (what === parts[0] && !page.startsWith("music") && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
       }
       if (d.documentElement.scrollWidth > 667) out.push(`${page} slides sideways`);
       if (--open === 0) { const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify(out); document.body.append(o); }

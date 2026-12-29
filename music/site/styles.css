@@ -337,8 +337,16 @@ button { font: inherit; color: inherit; }
 @media (max-width: 34rem) and (max-height: 46rem) { .lesson:not([hidden]) + .keyboard { height: 11.5rem; } }
 
 /* …and the recording bar steps aside while a lesson is open, unless something is recorded or playing (it took a quarter of the screen) */
-@media (max-width: 34rem) and (max-height: 46rem) {
+@media (max-width: 34rem) and (max-height: 46rem), (min-width: 35rem) and (max-height: 28rem) {
   body:has(.lesson:not([hidden])):not(:has(#loop-play:enabled, #loop-stop:enabled)) .loop-bar { display: none; }
+}
+/* A phone turned sideways: the header scrolls away, and a lesson's words fit above the whole piano */
+@media (min-width: 35rem) and (max-height: 28rem) {
+  .site-header { position: static; }
+  .lesson { scroll-margin-top: 0.3rem; margin-bottom: 0.3rem; }
+  .lesson-from { margin-bottom: 0.2rem; }
+  .lesson-status { min-height: 1.4em; margin: 0.2rem 0; }
+  .lesson:not([hidden]) + .keyboard { height: clamp(8.5rem, 100svh - 13rem, 11.5rem); }
 }
 /* A phone or tablet has no computer keys, so nothing about them */
 @media (hover: none) and (pointer: coarse) { .key-code, .on-computer { display: none; } }

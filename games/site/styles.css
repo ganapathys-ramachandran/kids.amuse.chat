@@ -623,4 +623,13 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   body:has(#game > .trace-pad) { overflow-anchor: none; } /* or the browser moves the page when the buttons change */
   #game > .trace-page { order: -2; margin-top: 0; } /* the question, the words and the buttons first; what else to write is below them */
   #game > .trace-foot { order: -1; }
+  /* The fast games: the board on the left, as tall as the screen; the rest beside it */
+  #game:has(> .play-box > :is(.snake-board, .tumble-wrap, .slice-area)) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 1rem; align-items: start; }
+  #game:has(> .play-box > :is(.snake-board, .tumble-wrap, .slice-area)) > * { grid-column: 2; min-width: 0; }
+  #game > .play-box:has(> :is(.snake-board, .tumble-wrap, .slice-area)) { grid-column: 1; grid-row: 1 / -1; margin-block: 0; }
+  .play-box:has(> .snake-board), .snake-board { max-width: min(22rem, 100svh - 1rem); }
+  .snake-word { white-space: normal; font-size: 1.15rem; letter-spacing: 0.08em; margin-top: 0; }
+  .tumble { width: min(16rem, 57svh - 0.6rem); } /* 14 rows of 8 */
+  .slice-area { aspect-ratio: auto; height: calc(100svh - 1rem); max-height: none; margin: 0; }
+  .play-cover { padding-top: 1.2rem; }
 }
