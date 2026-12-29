@@ -2645,6 +2645,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "andals-garland",
+  "title": "Andal and the Garland",
+  "picture": "🌺🦜",
+  "riddle": "Kodhai's father made one every day, with flowers and tulasi leaves. What was it?",
+  "hint": "It is long and sweet-smelling, and you wear it round your neck.",
+  "answer": "garland"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "andals-garland",
+  "title": "ஆண்டாளும் மாலையும்",
+  "picture": "🌺🦜",
+  "riddle": "கோதையின் அப்பா பூக்களாலும் துளசியாலும் தினமும் ஒன்றைக் கட்டினார். அது என்ன?",
+  "hint": "நீளமாக, வாசனையாக இருக்கும். கழுத்தில் போட்டுக்கொள்வோம்.",
+  "answer": "மாலை"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
