@@ -183,6 +183,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "sampati",
+  "title": "The Old Eagle by the Sea",
+  "picture": "🦅🌅",
+  "riddle": "What did Sampati get back at the end?",
+  "hint": "A bird needs two of them to fly.",
+  "answer": "wings"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "sampati",
+  "title": "கடற்கரையில் ஒரு முதிய கழுகு",
+  "picture": "🦅🌅",
+  "riddle": "கடைசியில் சம்பாதிக்கு எது மீண்டும் வளர்ந்தது?",
+  "hint": "பறவை பறக்க இரண்டு வேண்டும்.",
+  "answer": "சிறகு"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "bridge",
   "title": "The Bridge to Lanka",
   "picture": "🌉🐿️",

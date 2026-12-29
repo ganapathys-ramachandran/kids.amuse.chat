@@ -94,6 +94,7 @@ function next() {
         press("📝 Paragraphs").click(); whole("Paragraphs");
         press("தமிழ்").click(); whole("Tamil paragraphs"); press("English").click();
         press("📚 Stories").click(); whole("Stories");
+        card.style.paddingTop = "25px"; d.fonts.dispatchEvent(new Event("loadingdone")); whole("letters that arrive late"); card.style.paddingTop = "";
         press("Next ▶").click(); whole("the next page");
         d.defaultView.scrollTo(0, 9999); d.querySelector(".trace-tile:not([hidden])").click(); whole("a page picked below the paper");
       }

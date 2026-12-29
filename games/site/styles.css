@@ -264,7 +264,7 @@ a.corner:hover { border-color: var(--accent); }
 .page-ask { font-size: 1.15rem; font-weight: 700; }
 .page-words { font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
 .page-words.whole { font-size: 1.1rem; line-height: 1.45; }
-.page-words .now { background: #ffe066; color: #2b2622; border-radius: 6px; padding: 0 0.15em; }
+.page-words .now { background: #ffe066; color: #2b2622; border-radius: 6px; padding: 0.02em 0.15em 0.22em; } /* room for the tail of இது: dark on dark can't be seen */
 .trace-shelf.words { grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); }
 .trace-tile { min-height: 2.75rem; padding: 0; border-radius: 10px; border: 2px solid var(--rule); background: var(--bg); color: var(--muted); font: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
 .trace-tile.lit { background: #ffe066; border-color: #f08c00; color: #2b2622; }

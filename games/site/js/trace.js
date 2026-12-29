@@ -333,6 +333,8 @@
     const by = sideways ? top : Math.min(top, Math.max(0, pad.getBoundingClientRect().bottom - to));
     if (Math.abs(by) > 1) root.scrollBy(0, by);
   }
+  // Letters of our own can arrive after that and make a title a line longer: settle again, but never under a moving finger.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { if (!stroke) settle(); });
 
   function finish(got) {
     clearTimeout(soon);
