@@ -1,7 +1,7 @@
 ---
 title: Raman Paints a Picture
 emoji: 🎨🖼️
-summary: The king's painter says a painting shows only one side. Raman says he can do better, and paints something no one expected.
+summary: The king's painter shows only one side of people. Raman says he can do better, and paints something no one expected.
 moral: Imagination is powerful, but a good joke must also be kind.
 ask: How can you tell if a joke is kind?
 riddle: Raman painted a hand here and a foot there. What did he paint them on?
