@@ -82,8 +82,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   *inside* the details, so the browser opens that book. A new book gets a default cover colour; add its own in `styles.css`.
 - **An open book on a phone** (loop, 2026-12-28): small covers two in a row, with the name and the number of pages (the summary shows on wider screens). Each
   story was a card a whole phone tall, so Thiruvilaiyadal's 62 were one endless scroll. `tests/test_narrow.py` checks.
-- 🕉️ Ramayana (`ramayana/`, 9 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
-  words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, golden deer, Shabari's berries (2026-12-28; her welcome is in Valmiki, Aranya Kanda 74; the tasted berries are later, and the story's `credit:` says so; her end is left out), Hanuman's leap,
+- 🕉️ Ramayana (`ramayana/`, 10 episodes, English + Tamil, from Valmiki and Kamban, told gently: no violent
+  words, "Ravana fell"): four princes, Vishwamitra, Sita's swayamvara, the forest, Guha and the boat (2026-12-28; Valmiki, Ayodhya Kanda 50-52: only fodder for the horses, the night watch; "now we are five" is from Kamban's Guha chapter, குகப் படலம்; his fish is left out), golden deer, Shabari's berries (2026-12-28; her welcome is in Valmiki, Aranya Kanda 74; the tasted berries are later, and the story's `credit:` says so; her end is left out), Hanuman's leap,
   the bridge (squirrel), coming home (lamps).
 - 🐚 Mahabharata (`mahabharata/`, 9 episodes, en+ta, written 2026-12-07 in the autonomous run): five brothers, bird's eye,
   house of wax, Draupadi's swayamvara (fish), Bhima and the old monkey's tail (2026-12-28; Ganguli's Vana Parva, sections 145-150: the left hand, the hug, Arjuna's flag), akshaya patra, Yaksha's questions (brothers fall asleep, not die), the Gita,

@@ -95,6 +95,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "guha",
+  "title": "Guha and the Boat",
+  "picture": "🛶💛",
+  "riddle": "What did Guha bring to the river in the morning?",
+  "hint": "It floats, and it needs an oar.",
+  "answer": "boat"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "guha",
+  "title": "குகனும் ஓடமும்",
+  "picture": "🛶💛",
+  "riddle": "காலையில் குகன் ஆற்றுக்கு எதைக் கொண்டுவந்தான்?",
+  "hint": "அது தண்ணீரில் மிதக்கும். அதற்குத் துடுப்பு வேண்டும்.",
+  "answer": "ஓடம்"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "golden-deer",
   "title": "The Golden Deer",
   "picture": "🦌✨",
