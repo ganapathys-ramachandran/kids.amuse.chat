@@ -48,4 +48,4 @@ Served at https://kids.amuse.chat/fun/.
 - **Try it, 13 experiments** (2026-12-28): the last three were checked first: turning arrow (a round glass of water is a lens: FLEET "Moving Arrows", Science Sparks),
   orange's jacket (air pockets in the peel: CSIRO Double Helix, FLEET "Sinking Oranges"), bendy water (static on a comb: UCL, National Geographic Kids;
   no balloon, because a burst one is a choking danger, and the last line keeps children away from wall sockets).
-- **Screen off, 11 places** (2026-12-28): 🛒 At the shops (stay within reach of the trolley) and 🤒 Ill in bed (quiet, lying down; feeling worse means telling a grown-up).
+- **Screen off, 13 places** (2026-12-28; the newest: 🚆 Train, bus or plane, quiet and in your seat, and 🧹 Tidying up, nothing sharp or glass): 🛒 At the shops (stay within reach of the trolley) and 🤒 Ill in bed (quiet, lying down; feeling worse means telling a grown-up).

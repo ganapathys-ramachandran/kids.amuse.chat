@@ -15,6 +15,11 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 🚗 In the car | falafel | **I went to the market.** *I went to the market and bought a mango.* The next one says that, and adds something. How long can the bag get? | Another one |
 | 🚗 In the car | falafel | **Yes or no.** Think of an animal. The others may ask twenty questions, and you say only yes or no. *Are you a camel?* | Another one |
 | 🚗 In the car | falafel | **One word each.** Tell a story together, one word at a time. *Once… a… very… sleepy… samosa…* | Let's play! |
+| 🚆 Train, bus or plane | poori | Sitting still, and still going somewhere! These games are quiet, because somebody near you may be asleep. *I puff very softly.* | Whispering |
+| 🚆 Train, bus or plane | poori | **Window story.** Choose a house or a cloud outside. Who lives there? What's for dinner? Everybody adds one thing, until it's out of sight. | Another one |
+| 🚆 Train, bus or plane | poori | **Pass the face.** Make a face at the person beside you. They copy it, then change it into a new one. No sounds! The first to laugh starts the next round. | Another one |
+| 🚆 Train, bus or plane | poori | **Finger dance.** Tap three fingers on your knee, in any order. Your friend copies it and adds one more tap. How long can the dance get? | Another one |
+| 🚆 Train, bus or plane | poori | **Are we nearly there?** Everybody whispers a guess: how many minutes till the next stop, or till we land? A grown-up watches the clock. The closest guess chooses the next game. | Tickets, please! |
 | 🍽️ At the table | idly | **The best bit.** Everybody tells the best bit of the day, the silliest bit, and one thing they'd do again. Grown-ups, too! | Another one |
 | 🍽️ At the table | idly | **Mystery bite.** Close your eyes. Somebody gives you a small bite of something from your own plate. What is it? | Another one |
 | 🍽️ At the table | idly | **Two truths and a fib.** Say three things about yourself. One is made up. Can they spot it? | Another one |
@@ -39,6 +44,11 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 🌙 Before bed | pongal | **Three good things.** Lie down. Say three good things about today. Very small ones count: *the soup was warm.* | One more, please |
 | 🌙 Before bed | pongal | **Cloud trip.** Close your eyes. We're sitting on a cloud. Where is it going? You say one thing we see, then I say one. Slowly… | One more, please |
 | 🌙 Before bed | pongal | **Sleepy toes.** Say good night to your toes, then your knees, then your tummy… all the way up. Not many people get to the ears. | Good night, toes |
+| 🧹 Tidying up | pierog | Tidying up? *Oh no.* Wait, I know how to make it a game. Things with a sharp edge, or made of glass, are for the grown-ups. Ready? | If I must |
+| 🧹 Tidying up | pierog | **Beat the song.** Sing a song together, not too fast. Can everything on the floor be home before the last line? If not, sing it again. | Another one |
+| 🧹 Tidying up | pierog | **Secret thing.** A grown-up secretly picks one thing on the floor. Nobody knows which! Whoever puts it away gets a loud cheer. So you'd better tidy everything. | Another one |
+| 🧹 Tidying up | pierog | **Colour call.** Somebody shouts a colour, and you all put away things in that colour. *Blue! Red! Stripes!* What's left at the end? | Another one |
+| 🧹 Tidying up | pierog | **Sock wedding.** All the clean socks are lost in a big heap. Help each one find its partner. The one left over gets to be the guest. | Look, the floor! |
 | 🤒 Ill in bed | dosa | Oh dear. Here are small games for a slow day. You can play them all lying down. If you fall asleep in the middle, you win. And if you feel worse, tell your grown-up straight away. | Lying down |
 | 🤒 Ill in bed | dosa | **Squeeze for yes.** No voice needed! Somebody holds your hand and asks silly questions. One squeeze is yes, two are no. *Is there a camel under your bed?* | Another one |
 | 🤒 Ill in bed | dosa | **Blanket hills.** Your knees are mountains. Two fingers go for a walk over them. Who are they, and where are they going? Mind the landslide! | Another one |

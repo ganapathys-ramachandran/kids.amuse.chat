@@ -40,6 +40,36 @@
   "tap": "Let's play!"
  },
  {
+  "topic": "🚆 Train, bus or plane",
+  "who": "poori",
+  "say": "Sitting still, and still going somewhere! These games are quiet, because somebody near you may be asleep. *I puff very softly.*",
+  "tap": "Whispering"
+ },
+ {
+  "topic": "🚆 Train, bus or plane",
+  "who": "poori",
+  "say": "**Window story.** Choose a house or a cloud outside. Who lives there? What's for dinner? Everybody adds one thing, until it's out of sight.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🚆 Train, bus or plane",
+  "who": "poori",
+  "say": "**Pass the face.** Make a face at the person beside you. They copy it, then change it into a new one. No sounds! The first to laugh starts the next round.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🚆 Train, bus or plane",
+  "who": "poori",
+  "say": "**Finger dance.** Tap three fingers on your knee, in any order. Your friend copies it and adds one more tap. How long can the dance get?",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🚆 Train, bus or plane",
+  "who": "poori",
+  "say": "**Are we nearly there?** Everybody whispers a guess: how many minutes till the next stop, or till we land? A grown-up watches the clock. The closest guess chooses the next game.",
+  "tap": "Tickets, please!"
+ },
+ {
   "topic": "🍽️ At the table",
   "who": "idly",
   "say": "**The best bit.** Everybody tells the best bit of the day, the silliest bit, and one thing they'd do again. Grown-ups, too!",
@@ -182,6 +212,36 @@
   "who": "pongal",
   "say": "**Sleepy toes.** Say good night to your toes, then your knees, then your tummy… all the way up. Not many people get to the ears.",
   "tap": "Good night, toes"
+ },
+ {
+  "topic": "🧹 Tidying up",
+  "who": "pierog",
+  "say": "Tidying up? *Oh no.* Wait, I know how to make it a game. Things with a sharp edge, or made of glass, are for the grown-ups. Ready?",
+  "tap": "If I must"
+ },
+ {
+  "topic": "🧹 Tidying up",
+  "who": "pierog",
+  "say": "**Beat the song.** Sing a song together, not too fast. Can everything on the floor be home before the last line? If not, sing it again.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🧹 Tidying up",
+  "who": "pierog",
+  "say": "**Secret thing.** A grown-up secretly picks one thing on the floor. Nobody knows which! Whoever puts it away gets a loud cheer. So you'd better tidy everything.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🧹 Tidying up",
+  "who": "pierog",
+  "say": "**Colour call.** Somebody shouts a colour, and you all put away things in that colour. *Blue! Red! Stripes!* What's left at the end?",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🧹 Tidying up",
+  "who": "pierog",
+  "say": "**Sock wedding.** All the clean socks are lost in a big heap. Help each one find its partner. The one left over gets to be the guest.",
+  "tap": "Look, the floor!"
  },
  {
   "topic": "🤒 Ill in bed",
