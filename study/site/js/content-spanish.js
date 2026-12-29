@@ -3963,7 +3963,7 @@
     {
      "list": [
       "**Ayer leí** (*ah yer leh ee*) · yesterday I read 📕",
-      "**Hoy leh o** (*oy leh o*) · today I am reading 📖",
+      "**Hoy leo** (*oy leh o*) · today I am reading 📖",
       "**Mañana leeré** (*manyana leh eh reh*) · tomorrow I will read 🔖"
      ]
     }

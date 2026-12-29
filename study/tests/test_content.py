@@ -194,6 +194,34 @@ class GeneratedFilesTests(unittest.TestCase):
             self.assertFalse((ROOT / "site" / "js" / old).exists(), f"{old} should be gone")
 
 
+class LanguageWordTests(unittest.TestCase):
+    """The table once taught "Hoy leh o" (how it sounds) where the Spanish is "Hoy leo"."""
+
+    def test_the_word_is_never_its_sound_spelling(self):
+        table = (ROOT / "content/data/language-words.md").read_text(encoding="utf-8")
+        rows = [[c.strip() for c in line.strip("|").split("|")]
+                for line in table.splitlines() if line.startswith("| ")]
+        spanish = [r[2] for r in rows if r[0] == "es"]
+        self.assertGreater(len(spanish), 50)
+        for path in sorted((ROOT / "content/languages/spanish").glob("chapter-*.md")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                row = re.match(r"- \*\*(.+?)\*\* \(\*", line)
+                if row and int(path.stem[-2:]) >= 4:  # earlier chapters teach pieces of words
+                    spanish.append(row[1])
+        for word in spanish:
+            with self.subTest(word=word):
+                # No Spanish word here ends in h; the sound spellings (leh, reh) do.
+                self.assertNotRegex(word.lower(), r"h\b")
+
+    def test_indian_words_stay_in_their_own_letters(self):
+        table = (ROOT / "content/data/language-words.md").read_text(encoding="utf-8")
+        for line in table.splitlines():
+            row = [c.strip() for c in line.strip("|").split("|")]
+            if line.startswith("| ") and row[0] in ("ta", "hi", "sa"):
+                with self.subTest(word=row[2]):
+                    self.assertNotRegex(row[2], r"[A-Za-z]")
+
+
 class BuildTests(unittest.TestCase):
     def setUp(self):
         self.demo = DemoLesson()

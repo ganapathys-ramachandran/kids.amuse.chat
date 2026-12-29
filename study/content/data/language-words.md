@@ -293,7 +293,7 @@ English readers. A fluent reader is welcome to check and add more.
 | es | time | Hoy juego | oy hwego | ⚽ | today I am playing |
 | es | time | Mañana jugaré | manyana hoogareh | ⏩ | tomorrow I will play |
 | es | time | Ayer leí | ah yer leh ee | 📕 | yesterday I read |
-| es | time | Hoy leh o | oy leh o | 📖 | today I am reading |
+| es | time | Hoy leo | oy leh o | 📖 | today I am reading |
 | es | time | Mañana leeré | manyana leh eh reh | 🔖 | tomorrow I will read |
 | es | joining | pero | pero | ↩️ | but |
 | es | joining | así que | asee keh | ➡️ | so |

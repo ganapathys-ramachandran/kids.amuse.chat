@@ -2278,7 +2278,7 @@
  {
   "lang": "es",
   "set": "time",
-  "word": "Hoy leh o",
+  "word": "Hoy leo",
   "sound": "oy leh o",
   "emoji": "📖",
   "meaning": "today I am reading"
