@@ -1,5 +1,5 @@
 ---
-title: 9. Yudhishthira and the Faithful Dog
+title: 10. Yudhishthira and the Faithful Dog
 emoji: 🐕🏔️
 summary: Long after the war, Yudhishthira walks towards the heavens. A little dog follows him all the way, and Yudhishthira will not leave it behind.
 moral: Never abandon a friend who trusts you; loyalty and kindness are true greatness.
