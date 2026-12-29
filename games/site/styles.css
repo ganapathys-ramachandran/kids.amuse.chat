@@ -601,7 +601,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .dot:not(.on) { border-radius: 0; } /* the corners of an empty dot can be tapped, too */
 }
 /* A short phone: the whole chess board in sight, down to the last row */
-@media (max-width: 34rem) and (max-height: 46rem) { .chess { --w: max(16rem, min(100vw - 8px, 100vh - 22rem)); width: var(--w); margin-inline: calc((100% - var(--w)) / 2); } /* in the middle even when wider than its column */ }
+@media (max-width: 34rem) and (max-height: 46rem) { .chess { --w: min(100vw - 8px, max(16rem, 100vh - 22rem)); width: var(--w); margin-inline: calc((100% - var(--w)) / 2); } /* in the middle even when wider than its column */ }
 
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
 .brand, .brand > span:last-child { min-width: 0; }
@@ -612,6 +612,10 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .header-row .brand { gap: 0.35rem; }
   .header-row .brand small { font-size: 0.7rem; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
+}
+@media screen and (max-width: 14rem) { /* letters twice as big: the button goes under the name, the sections take two rows, and the header scrolls away */
+  .site-header { position: static; }
+  .header-row, .sections { flex-wrap: wrap; }
 }
 /* end of the narrow phone */
 
@@ -650,4 +654,9 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .tumble { width: min(16rem, 57svh - 0.6rem); } /* 14 rows of 8 */
   .slice-area { aspect-ratio: auto; height: calc(100svh - 1rem); max-height: none; margin: 0; }
   .play-cover { padding-top: 1.2rem; }
+}
+/* Very large letters (a phone set to 150% text): rem follows the reader's own size, so 18rem is never an ordinary phone. */
+@media (max-width: 18rem) {
+  .chess-modes { grid-template-columns: minmax(0, 1fr); }
+  .chess-options:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

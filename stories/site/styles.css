@@ -305,6 +305,10 @@ body { word-spacing: 0.06em; }
   .header-row .brand small { font-size: 0.7rem; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
+@media screen and (max-width: 14rem) { /* letters twice as big: the button goes under the name, the sections take two rows, and the header scrolls away */
+  .site-header { position: static; }
+  .header-row, .sections { flex-wrap: wrap; }
+}
 /* end of the narrow phone */
 
 /* On paper: the whole story, not just the page that is open, and nothing that is only for tapping */
@@ -318,3 +322,10 @@ body { word-spacing: 0.06em; }
   .story .page, .story .page[hidden] { display: block !important; min-height: 0; margin: 0 0 0.5rem; padding: 0; border: 0; background: none; font-size: 1rem; break-inside: avoid; }
   .story .moral { margin-top: 0.9rem; padding: 0.6rem 0.9rem; border: 1px solid #999; }
 }
+/* Very large letters (a phone set to 150% text): rem follows the reader's own size, so 18rem is never an ordinary phone. Back and Next stay on the screen. */
+@media screen and (max-width: 18rem) {
+  .reader-bar { gap: 0.25rem; }
+  .reader-bar .btn { font-size: 0.8rem; padding-inline: 0.5rem; }
+  .page-count { font-size: 0.85rem; min-width: 0; white-space: nowrap; }
+}
+@media screen and (max-width: 14rem) { .reader-bar .btn, .page-count { font-size: 0.62rem; } .reader-bar .btn { min-height: 2rem; } }

@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; }
 
 /* Standard / Advanced */
 .mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
-.mode-bar .hint { flex: 1; min-width: 12rem; }
+.mode-bar .hint { flex: 1; min-width: min(12rem, 100%); }
 .adv-jumps { display: flex; flex-wrap: wrap; gap: 0.4rem; flex-basis: 100%; }
 .chip.chip-adv { border-color: var(--accent); }
 /* Everything Advanced adds wears a small ADV tag, so the difference is easy to spot */
@@ -390,7 +390,16 @@ a.brand { color: var(--fg); text-decoration: none; }
   .header-row .brand small { font-size: 0.7rem; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
+@media screen and (max-width: 14rem) { /* letters twice as big: the button goes under the name, the sections take two rows, and the header scrolls away */
+  .site-header { position: static; }
+  .header-row, .sections { flex-wrap: wrap; }
+}
 /* end of the narrow phone */
 
 /* "Lots of energy" on the home page links to the drums: clear of the sticky header */
 #drums-title { scroll-margin-top: 8rem; }
+/* Letters twice as big: "Advanced" still fits in its switch, and the loop recorder doesn't sit on half the screen. */
+@media (max-width: 14rem) {
+  .mode-bar .seg-btn { font-size: 0.75rem; padding-inline: 0.6rem; }
+  .loop-bar { position: static; }
+}
