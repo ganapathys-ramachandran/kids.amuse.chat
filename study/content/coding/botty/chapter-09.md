@@ -75,7 +75,7 @@ Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to bi
 
 *Vadai visited the Tiffin Town library. The librarian found a book among thousands in seconds!* 📚🕵️
 
-Her trick: open the shelf in the middle. Too far? Look in the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍
+Her trick works because the books are **sorted**! Look in the middle. Too far? Try the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍
 
 🔍 *Secret 9 of 10 found! The last one is hiding in Chapter 10.*
 
