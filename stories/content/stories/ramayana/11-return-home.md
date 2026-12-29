@@ -10,7 +10,7 @@ answer: lamps
 ---
 
 ## 🏹🛡️
-A great battle began in Lanka. The vanaras were brave, and Lakshmana and Hanuman were true heroes. Day after day, Rama's army stood firm.
+The great battle in Lanka went on. The vanaras were brave, and Lakshmana and Hanuman were true heroes. Day after day, Rama's army stood firm.
 
 ## 🏹👑
 At last Rama faced Ravana himself. Ravana was mighty, with ten heads and twenty arms, but his heart was full of pride. With a blessed arrow, Rama won the battle, and Ravana fell. Good had won over evil.

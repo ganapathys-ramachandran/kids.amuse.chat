@@ -205,6 +205,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "flying-mountain",
+  "title": "The Flying Mountain",
+  "picture": "⛰️💨",
+  "riddle": "What did Hanuman carry through the sky?",
+  "hint": "It is very tall, with trees on its sides.",
+  "answer": "mountain"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "flying-mountain",
+  "title": "பறந்து வந்த மலை",
+  "picture": "⛰️💨",
+  "riddle": "அனுமன் வானத்தில் எதைச் சுமந்து வந்தார்?",
+  "hint": "மிக உயரமானது. அதில் மரங்கள் வளரும்.",
+  "answer": "மலை"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "return-home",
   "title": "Rama Comes Home",
   "picture": "🪔🏰",

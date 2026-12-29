@@ -154,8 +154,8 @@
   "topic": "space",
   "true1": "We always see the same side of the Moon.",
   "true2": "Astronauts get a little bit taller in space.",
-  "fib": "It's summer when the Earth is closest to the Sun.",
-  "why": "The Earth is closest in January! We have seasons because the Earth leans a little to one side."
+  "fib": "We have summer because the Earth comes closer to the Sun.",
+  "why": "The Earth is closest in January, when half the world has winter! We have seasons because the Earth leans a little to one side."
  },
  {
   "topic": "body",
