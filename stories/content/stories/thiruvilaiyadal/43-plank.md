@@ -22,4 +22,4 @@ But he did not stop. Standing in the mud, he went on singing for the Lord with a
 Lord Shiva was moved by his devotion. A wooden plank appeared in front of Panabhadrar, and a voice said, "Stand on this, and sing."
 
 ## 😊🎶
-Panabhadrar stood on the plank, dry and safe, and sang his songs of praise all through the night.
+Panabhadrar stood on the plank, safe above the cold mud, and sang his songs of praise all through the night.
