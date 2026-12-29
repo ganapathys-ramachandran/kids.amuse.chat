@@ -71,7 +71,8 @@
   /* ---------- Drawing ---------- */
 
   function size() {
-    const w = Math.min(360, Math.max(240, stage.clientWidth || 300));
+    const tall = root.innerHeight < 448 ? (root.innerHeight - 16) / 1.25 : 360; // a phone turned sideways: the whole road
+    const w = Math.min(360, Math.max(240, Math.min(tall, stage.clientWidth || 300)));
     const h = Math.round(w * 1.25);
     const dpr = Math.min(2, root.devicePixelRatio || 1);
     if (canvas.width !== Math.round(w * dpr)) {

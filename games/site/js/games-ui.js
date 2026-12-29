@@ -80,6 +80,18 @@
   }
   const celebrations = () => ({ parties, stickers: won.slice() }); // for tests
 
+  // A phone turned sideways: the board is as tall as the screen (styles.css, at the end), so bring it there: when the page opens, and when the phone turns.
+  const BOARDS = ".chess, .sudoku, .ladders, .memory, .quilt, .trail:not(.cell), .word-grid, .rangoli, .robot-grid, .play-box";
+  const onItsSide = root.matchMedia && root.matchMedia("(min-width: 35rem) and (max-height: 28rem)");
+  function showBoard() {
+    const board = onItsSide.matches && document.querySelector(BOARDS);
+    if (board) board.scrollIntoView({ block: "center" });
+  }
+  if (onItsSide && onItsSide.addEventListener) {
+    root.addEventListener("load", showBoard);
+    onItsSide.addEventListener("change", showBoard);
+  }
+
   // At the end of a game the way on is often below the screen on a phone. Brings it (or the words) into sight, moving as little as it can.
   function inSight(node) {
     node.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
@@ -99,7 +111,7 @@
       hide() {
         cover.hidden = true;
         (below || box).after(line);
-        const sideways = root.matchMedia && root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches; // a phone on its side: the board is as tall as the screen
+        const sideways = onItsSide && onItsSide.matches;
         (sideways ? box : below || line).scrollIntoView({ block: sideways ? "center" : "end", behavior: reduceMotion ? "auto" : "smooth" }); // all of it in view on a phone
       },
     };
