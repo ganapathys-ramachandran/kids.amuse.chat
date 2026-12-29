@@ -237,7 +237,7 @@ body { word-spacing: 0.06em; }
 /* end of the big screen */
 
 /* Colouring and drawing on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
-@media screen and (min-width: 56rem) {
+@media screen and (min-width: 56rem), screen and (min-width: 35rem) and (max-height: 28rem) { /* …and on a phone turned sideways */
   body:has(#art > .colour-page, #art > .pad) { --max: 62rem; }
   #art:has(> .colour-page, > .pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1.2rem; align-items: start; }
   #art > :not(.colour-page, .pad) { grid-column: 2; min-width: 0; }
@@ -280,3 +280,14 @@ body { word-spacing: 0.06em; }
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
 /* end of the narrow phone */
+
+/* A phone turned sideways: the header scrolls away, and the whole paper fits the low screen (scripts bring it into view) */
+@media screen and (min-width: 35rem) and (max-height: 28rem) {
+  .site-header { position: static; }
+  #art > :is(.colour-page, .dots-pad) { max-width: min(100%, 100svh - 0.8rem); }
+  #art > .pad:not(.dots-pad) { max-width: min(100%, 125svh - 1rem); }
+  #art > :is(.swatches, .row-buttons, .art-line) { margin-block: 0.2rem; }
+  #art > .swatches { flex-wrap: nowrap; gap: 0.2rem; align-items: center; }
+  .swatches .swatch { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; line-height: 1; font-size: 0.7rem; }
+  #art .btn { font-size: 0.78rem; padding: 0.3em 0.6em; }
+}

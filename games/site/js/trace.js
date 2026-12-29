@@ -317,11 +317,12 @@
 
   // The paper doesn't scroll under a finger, so bring it into view with the words above it: just as far as needed.
   function settle() {
+    const sideways = root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches; // a phone on its side: the header scrolls away, and the paper is nearly as tall as the screen
     const header = document.querySelector(".site-header");
-    const from = (header ? header.getBoundingClientRect().bottom : 0) + 6;
+    const from = (header && !sideways ? header.getBoundingClientRect().bottom : 0) + 6;
     const to = root.innerHeight - (root.getComputedStyle(foot).position === "sticky" ? foot.offsetHeight : 0);
-    const top = (page.hidden ? pad : page).getBoundingClientRect().top - from;
-    const by = Math.min(top, Math.max(0, pad.getBoundingClientRect().bottom - to));
+    const top = Math.min(...[pad, page].filter((n) => !n.hidden).map((n) => n.getBoundingClientRect().top)) - from; // the page is above the pad, or beside it
+    const by = sideways ? top : Math.min(top, Math.max(0, pad.getBoundingClientRect().bottom - to));
     if (Math.abs(by) > 1) root.scrollBy(0, by);
   }
 

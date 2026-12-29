@@ -180,5 +180,6 @@
     caption
   );
   another();
+  if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) board.scrollIntoView({ block: "center" }); // a phone turned sideways: all of the paper
   root.JoinDots = { picture: () => picture.id, dots: () => picture.dots.map((p) => p.slice()), joined: () => joined, step: () => step, start: (id) => start(D.PICTURES.find((p) => p.id === id)) }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

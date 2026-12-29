@@ -581,7 +581,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 }
 
 /* Magic pencil on a wide screen: the letter on the left, buttons and the alphabet beside it */
-@media screen and (min-width: 56rem) {
+@media screen and (min-width: 56rem), screen and (min-width: 35rem) and (max-height: 28rem) { /* …and on a phone turned sideways */
   body:has(#game > .trace-pad) { --max: 62rem; }
   #game:has(> .trace-pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.2rem; align-items: start; }
   #game > :not(.trace-pad) { grid-column: 2; min-width: 0; }
@@ -610,3 +610,17 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
 }
 /* end of the narrow phone */
+
+/* A phone turned sideways: the header scrolls away, and Magic pencil's whole paper sits beside its words and buttons */
+@media screen and (min-width: 35rem) and (max-height: 28rem) {
+  .site-header { position: static; }
+  #game > .trace-pad { max-width: min(100%, 136svh - 1rem); }
+  .trace-kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trace-foot .bot-line { padding: 0; margin: 0.2rem 0; border: 0; background: none; font-size: 0.9rem; line-height: 1.25; }
+  #game:has(> .trace-pad) .row-buttons { gap: 0.25rem; margin: 0.25rem 0; }
+  #game:has(> .trace-pad) .btn { font-size: 0.75rem; padding: 0.3rem 0.5rem; }
+  .trace-page.book { margin-top: 0; padding: 0.3rem 0.8rem; }
+  body:has(#game > .trace-pad) { overflow-anchor: none; } /* or the browser moves the page when the buttons change */
+  #game > .trace-page { order: -2; margin-top: 0; } /* the question, the words and the buttons first; what else to write is below them */
+  #game > .trace-foot { order: -1; }
+}

@@ -105,6 +105,7 @@
     pictures.hidden = on && !page;
     another.hidden = on || !isNew(name);
     root.scrollTo(0, 0);
+    if (!on && root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) return holder.scrollIntoView({ block: "center" }); // a phone turned sideways
     const box = holder.getBoundingClientRect(); // a small phone: from the colours down, so the whole picture shows (on a wide screen they are side by side)
     if (!on && box.bottom > root.innerHeight && palette.getBoundingClientRect().bottom <= box.top) palette.scrollIntoView({ block: "start" });
   }

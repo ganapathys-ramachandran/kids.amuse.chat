@@ -115,7 +115,7 @@
   // Once, at the start. After that the page may only scale the pad (styles.css keeps its shape), so turning a
   // tablet round never squashes or loses a drawing.
   function fit() {
-    const wide = root.matchMedia("(min-width: 56rem)").matches; // the pad sits beside its buttons
+    const wide = root.matchMedia("(min-width: 56rem), (min-width: 35rem) and (max-height: 28rem)").matches; // the pad sits beside its buttons
     W = Math.round(Math.min(wide ? 720 : 560, Math.max(260, stage.clientWidth || 320)));
     // On a short phone the paper is a little lower, so the stickers and ↩️ Undo are on the screen with it.
     const room = root.innerHeight - 385;
@@ -309,6 +309,7 @@
     el("div", { className: "row-buttons" }, undoBtn, clear, magic, watch, save)
   );
   fit();
+  if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) canvas.scrollIntoView({ block: "center" }); // a phone turned sideways: all of the paper
   sync();
   line.textContent = "Nothing in your head? Roll the dice for an idea!";
   root.DrawPad = { canvas, mode: () => mode, colour: () => colour, strokes: () => strokes, undo: () => undo.length, steps: () => steps.length, playing: () => Boolean(playing), size: () => [W, H] }; // hooks for tests

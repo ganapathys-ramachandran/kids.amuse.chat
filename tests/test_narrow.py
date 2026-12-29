@@ -304,6 +304,66 @@ f.src = "music/index.html"; document.body.append(f);
         self.assertTrue(out, "the harness did not finish")
         self.assertEqual(json.loads(html.unescape(out.group(1))), [])
 
+    def test_a_phone_turned_sideways(self):
+        # Low and wide (667x375): the whole paper beside its buttons, because nobody can scroll with a finger that draws.
+        chrome = find_chrome()
+        if not chrome:
+            self.skipTest("Chrome not found; set CHROME=/path/to/chrome")  # the first test above fails in CI without it
+        script = """
+const out = [], pages = {
+  "art/draw/index.html": ["", ".pad", ".swatches", ".brushes"],
+  "art/colour/index.html": [".thumb:nth-child(2)", ".colour-svg", ".swatches", ".paints", ".art-line"],
+  "art/dots/index.html": ["", ".dots-pad", ".dots-line"],
+  "games/trace/index.html": ["", ".trace-pad", ".bot-line", ".trace-buttons"],
+  "games/trace/index.html#ta-tales/blue-jackal": ["", ".trace-pad", ".page-ask, .trace-page", ".bot-line", ".trace-buttons"],
+};
+let open = 0;
+for (const [page, [tap, ...parts]] of Object.entries(pages)) {
+  const f = document.createElement("iframe");
+  open++;
+  f.style.cssText = "width:667px;height:375px;border:0";
+  f.onload = () => setTimeout(() => {
+    const d = f.contentDocument, w = f.contentWindow;
+    if (tap) d.querySelector(tap).click();
+    if (page === "games/trace/index.html") { // a finished letter: its stars are still on the screen
+      const T = w.TraceGame, pad = d.querySelector(".trace-pad");
+      const send = (type, [x, y]) => {
+        const r = pad.getBoundingClientRect();
+        pad.dispatchEvent(new w.PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, clientX: r.left + (x / T.size[0]) * r.width, clientY: r.top + (y / T.size[1]) * r.height }));
+      };
+      for (const s of T.strokes()) { send("pointerdown", s[0]); s.slice(1).forEach((p) => send("pointermove", p)); send("pointerup", s[s.length - 1]); }
+      if (!/⭐/.test(d.querySelector(".bot-line").textContent)) out.push("the letter was not finished");
+    }
+    setTimeout(() => {
+      for (const what of parts) {
+        const r = d.querySelector(what).getBoundingClientRect(), y = `${Math.round(r.top)} to ${Math.round(r.bottom)}`;
+        if (r.top < -1 || r.bottom > 376 || r.right > 668) out.push(`${page}: ${what} is off the screen (${y})`);
+        if (what === parts[0] && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
+      }
+      if (d.documentElement.scrollWidth > 667) out.push(`${page} slides sideways`);
+      if (--open === 0) { const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify(out); document.body.append(o); }
+    }, 900);
+  }, 600);
+  f.src = page;
+  document.body.append(f);
+}
+"""
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+            site = (Path(tmp) / "site").resolve()
+            assemble_site.assemble(site)
+            for css in site.rglob("styles.css"):
+                css.write_text(css.read_text(encoding="utf-8") + WIDE, encoding="utf-8")
+            harness = site / "_side.html"
+            harness.write_text(f"<!doctype html><body><script>{script}</script>", encoding="utf-8")
+            args = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--host-resolver-rules=MAP * 127.0.0.1:9",
+                    f"--user-data-dir={tmp}/profile", "--virtual-time-budget=20000", "--dump-dom", harness.as_uri()]
+            if os.environ.get("CI"):
+                args.insert(1, "--no-sandbox")
+            dom = headless.run(args, 170).stdout
+        found = re.search(r'<pre id="out">(.*?)</pre>', dom, re.S)
+        self.assertTrue(found, "the harness did not finish")
+        self.assertEqual(json.loads(html.unescape(found.group(1))), [])
+
 
 if __name__ == "__main__":
     unittest.main()
