@@ -51,6 +51,12 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🍏 Sleepy muesli | brezel | Good morning! Look into the bowl. What happened to the milk? The oats drank it, and now they're soft and fat. | Thirsty oats |
 | 🍏 Sleepy muesli | brezel | 🧑‍🍳 Grate the apple together. The grown-up does the last bit, near the fingers. Then you squeeze the lemon over it at once, so the apple doesn't turn brown. | Still white |
 | 🍏 Sleepy muesli | brezel | Stir in the apple and the yoghurt. Put some soft fruit on top. A Swiss doctor thought of this more than a hundred years ago, and for him the apple was the most important part. What's yours? | The top bit! 😋 |
+| 🍲 Sweet pongal | pongal | At last, me! You need: half a cup of rice, a quarter cup of split moong dal, a cup of crumbled jaggery (that's dark cane sugar), ghee, raisins and a pinch of cardamom. Wash your hands. | Washed! 🧼 |
+| 🍲 Sweet pongal | pongal | Put the rice and dal in a bowl of water, and swish them with your fingers. The water goes cloudy. Pour it away, and do it again, till it's nearly clear. | Swish, swish |
+| 🍲 Sweet pongal | pongal | 🧑‍🍳 Cook them together in plenty of water, till they're soft all the way through. A pressure cooker is quicker. Meanwhile, you're the official taster of jaggery. One crumb! | Mmm, one more? |
+| 🍲 Sweet pongal | pongal | 🧑‍🍳 Melt the jaggery in a little hot water, and pour it through a sieve into the rice. Stir it on a low heat, till it's thick and shiny. *Hot sugar sticks, so watch from a step back.* | It's turning gold |
+| 🍲 Sweet pongal | pongal | 🧑‍🍳 Warm two spoons of ghee in a small pan, and drop in the raisins. Watch from a step back: they blow up like little balloons! They go into the pot, with the cardamom. | Pop, pop, puff |
+| 🍲 Sweet pongal | pongal | Let it cool a bit, and share it out. At my festival, the first spoonful is a thank-you to the Sun. The second one's yours. Shout it with me: **Pongalo Pongal!** | Pongalo Pongal! 😋 |
 | 🍥 Idlis with a face | idly | Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands. | Washed! 🧼 |
 | 🍥 Idlis with a face | idly | Rub a drop of oil into each hollow of the idli plate. A finger is the best tool for this job. | All shiny ✨ |
 | 🍥 Idlis with a face | idly | Spoon in the batter, but not up to the top. We puff up! It's the bubbles. | Filled |

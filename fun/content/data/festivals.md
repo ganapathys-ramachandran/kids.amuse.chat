@@ -14,7 +14,7 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 🌾 Pongal | pongal | My very own festival! In January, in Tamil Nadu and in Tamil homes all over the world. Say **Pongal vaazhthukkal!** (*vaazh-thook-kal*). | Pongal vaazhthukkal! |
 | 🌾 Pongal | pongal | It's a thank-you party for the harvest. Thank you, Sun! Thank you, rain! There's a day for the cows, too. They get flowers and painted horns. | Lucky cows |
 | 🌾 Pongal | pongal | New rice and milk cook in a pot until it all boils over, and then everybody shouts **Pongalo Pongal!** Spilling is the whole point. I love this festival. | Pongalo Pongal! |
-| 🌾 Pongal | pongal | **Make it:** draw a kolam, a pattern of dots and loops, with chalk outside your door. We've got a Rangoli maker in Games, too. **Ask at home:** what are we thankful for today? | Next festival |
+| 🌾 Pongal | pongal | **Make it:** draw a kolam, a pattern of dots and loops, with chalk outside your door. We've got a Rangoli maker in Games, too. Or cook sweet pongal: it's in our Kitchen corner. **Ask at home:** what are we thankful for today? | Next festival |
 | 🪔 Diwali | idly | The festival of lights! It's in October or November, on the darkest night of the month, when there's no Moon. Say **Happy Diwali!** or **Shubh Deepavali!** | Shubh Deepavali! |
 | 🪔 Diwali | idly | Many families remember how Rama and Sita came home, and people lit rows of lamps to show them the way. Others tell of Krishna, and Jains and Sikhs have their own stories for this day. | So many stories |
 | 🪔 Diwali | idly | All of them are about light winning over darkness. That's why lamps shine in so many windows. And sweets. *So many sweets.* | How many? |

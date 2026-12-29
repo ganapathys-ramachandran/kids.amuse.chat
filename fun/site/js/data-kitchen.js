@@ -250,6 +250,42 @@
   "tap": "The top bit! 😋"
  },
  {
+  "topic": "🍲 Sweet pongal",
+  "who": "pongal",
+  "say": "At last, me! You need: half a cup of rice, a quarter cup of split moong dal, a cup of crumbled jaggery (that's dark cane sugar), ghee, raisins and a pinch of cardamom. Wash your hands.",
+  "tap": "Washed! 🧼"
+ },
+ {
+  "topic": "🍲 Sweet pongal",
+  "who": "pongal",
+  "say": "Put the rice and dal in a bowl of water, and swish them with your fingers. The water goes cloudy. Pour it away, and do it again, till it's nearly clear.",
+  "tap": "Swish, swish"
+ },
+ {
+  "topic": "🍲 Sweet pongal",
+  "who": "pongal",
+  "say": "🧑‍🍳 Cook them together in plenty of water, till they're soft all the way through. A pressure cooker is quicker. Meanwhile, you're the official taster of jaggery. One crumb!",
+  "tap": "Mmm, one more?"
+ },
+ {
+  "topic": "🍲 Sweet pongal",
+  "who": "pongal",
+  "say": "🧑‍🍳 Melt the jaggery in a little hot water, and pour it through a sieve into the rice. Stir it on a low heat, till it's thick and shiny. *Hot sugar sticks, so watch from a step back.*",
+  "tap": "It's turning gold"
+ },
+ {
+  "topic": "🍲 Sweet pongal",
+  "who": "pongal",
+  "say": "🧑‍🍳 Warm two spoons of ghee in a small pan, and drop in the raisins. Watch from a step back: they blow up like little balloons! They go into the pot, with the cardamom.",
+  "tap": "Pop, pop, puff"
+ },
+ {
+  "topic": "🍲 Sweet pongal",
+  "who": "pongal",
+  "say": "Let it cool a bit, and share it out. At my festival, the first spoonful is a thank-you to the Sun. The second one's yours. Shout it with me: **Pongalo Pongal!**",
+  "tap": "Pongalo Pongal! 😋"
+ },
+ {
   "topic": "🍥 Idlis with a face",
   "who": "idly",
   "say": "Hello, it's me! You need: idli batter (from a shop is fine), a little oil, and soft boiled peas, boiled carrot and grated coconut for the faces. First, wash your hands.",
