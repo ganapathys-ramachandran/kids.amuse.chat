@@ -401,6 +401,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "red-peacocks",
+  "title": "The Red Peacocks",
+  "picture": "🦚🔴",
+  "riddle": "It fell from the sky, and it took all the red away. What was it?",
+  "hint": "Peacocks love to dance in it, and you may need an umbrella.",
+  "answer": "rain"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "red-peacocks",
+  "title": "சிவப்பு மயில்கள்",
+  "picture": "🦚🔴",
+  "riddle": "அது வானத்திலிருந்து விழுந்தது. சிவப்பை எல்லாம் எடுத்துக்கொண்டு போனது. அது என்ன?",
+  "hint": "அது வந்தால் மயில்கள் ஆடும். உங்களுக்குக் குடை வேண்டும்.",
+  "answer": "மழை"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
