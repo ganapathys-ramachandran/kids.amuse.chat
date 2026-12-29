@@ -83,6 +83,13 @@ class ContrastTests(unittest.TestCase):
             faint += [f"{part}: {who} {contrast(c, light):.2f}" for who, c in first.items() if contrast(c, light) < 4.5]
         self.assertEqual(faint, [])
 
+    def test_a_dark_emoji_has_a_light_edge_in_the_dark(self):
+        """Footprints, paw prints, the new moon, music notes and a black cat vanished on a dark card (2026-12-29)."""
+        for sheet, pictures in {"stories": [".page .art"], "study": [".who", ".quiz-emoji"], "games": [".abc-picture", ".page-words > [aria-hidden]"]}.items():
+            css = (ROOT / sheet / "site" / "styles.css").read_text(encoding="utf-8")
+            edged = re.findall(r"@media screen and \(prefers-color-scheme: dark\) \{\s*([^{}]+)\{ filter: drop-shadow\(0 0 1px rgba\(255, 246, 230", css)
+            self.assertEqual([[s.strip() for s in e.split(",")] for e in edged], [pictures], sheet)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -78,6 +78,8 @@ together); private, free, no ads.
 - **On paper** (2026-12-28): dark colours are `@media screen and (prefers-color-scheme: dark)`, so paper is always black on white (tested). A story prints whole,
   with its picture, the lesson and the question, without buttons or answers (two sheets); a colouring page, Join the dots and a tracing sheet take one sheet each.
 - In dark mode a colour that changes must never meet one that doesn't (white words on `--good`, `--fg` on a pale spot): `tests/test_contrast.py` finds them.
+- **Dark emoji in the dark** (2026-12-29): 👣 🐾 🌑 🎶 🐜 and a black cat all but vanished on a dark card. An element that holds only emoji (`.page .art`, `.who`, `.quiz-emoji`, `.abc-picture`,
+  the picture beside Magic pencil's words) gets a thin light edge in dark mode (tested). Add a new one to its rule at the end of that part's `styles.css`.
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the

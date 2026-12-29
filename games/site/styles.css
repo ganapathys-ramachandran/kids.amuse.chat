@@ -661,3 +661,8 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   .chess-modes { grid-template-columns: minmax(0, 1fr); }
   .chess-options:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* In dark mode a dark emoji (👣 🐾 🌑 🎶, a black cat) would vanish on its card: a thin light edge brings it back. For elements that hold only emoji. */
+@media screen and (prefers-color-scheme: dark) {
+  .abc-picture, .page-words > [aria-hidden] { filter: drop-shadow(0 0 1px rgba(255, 246, 230, 0.95)) drop-shadow(0 0 1.5px rgba(255, 246, 230, 0.6)); }
+}
