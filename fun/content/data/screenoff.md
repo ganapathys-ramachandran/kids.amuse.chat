@@ -44,6 +44,11 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 🌙 Before bed | pongal | **Three good things.** Lie down. Say three good things about today. Very small ones count: *the soup was warm.* | One more, please |
 | 🌙 Before bed | pongal | **Cloud trip.** Close your eyes. We're sitting on a cloud. Where is it going? You say one thing we see, then I say one. Slowly… | One more, please |
 | 🌙 Before bed | pongal | **Sleepy toes.** Say good night to your toes, then your knees, then your tummy… all the way up. Not many people get to the ears. | Good night, toes |
+| 🛁 Bath time | idly | First, the rule: your grown-up stays with you the whole time, and bottoms stay on the bottom. Now put me far from the water. *I've been steamed. That was plenty.* | Bottoms down! |
+| 🛁 Bath time | idly | **Sink or swim?** Pick a sponge, a plastic cup, a spoon. Guess first: will it float, or go down? Then let go. *Now squeeze the sponge under water and try again.* | Another one |
+| 🛁 Bath time | idly | **Foam café.** Scoop up some bubbles. *One strawberry foam, please!* Your grown-up has to pretend it's delicious. Nobody eats the bubbles, not even the cook. | Another one |
+| 🛁 Bath time | idly | **Weather in the bath.** One of you says the weather, and fingers make it on the water: drizzle, rain, big fat drops. Then the sun comes out, and it all goes still. | Another one |
+| 🛁 Bath time | idly | **Good evening, toes.** Wash one toe at a time, and say something nice to each. *You ran very well today.* The little one likes to be asked twice. | Ten clean toes! |
 | 🧹 Tidying up | pierog | Tidying up? *Oh no.* Wait, I know how to make it a game. Things with a sharp edge, or made of glass, are for the grown-ups. Ready? | If I must |
 | 🧹 Tidying up | pierog | **Beat the song.** Sing a song together, not too fast. Can everything on the floor be home before the last line? If not, sing it again. | Another one |
 | 🧹 Tidying up | pierog | **Secret thing.** A grown-up secretly picks one thing on the floor. Nobody knows which! Whoever puts it away gets a loud cheer. So you'd better tidy everything. | Another one |

@@ -214,6 +214,36 @@
   "tap": "Good night, toes"
  },
  {
+  "topic": "🛁 Bath time",
+  "who": "idly",
+  "say": "First, the rule: your grown-up stays with you the whole time, and bottoms stay on the bottom. Now put me far from the water. *I've been steamed. That was plenty.*",
+  "tap": "Bottoms down!"
+ },
+ {
+  "topic": "🛁 Bath time",
+  "who": "idly",
+  "say": "**Sink or swim?** Pick a sponge, a plastic cup, a spoon. Guess first: will it float, or go down? Then let go. *Now squeeze the sponge under water and try again.*",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🛁 Bath time",
+  "who": "idly",
+  "say": "**Foam café.** Scoop up some bubbles. *One strawberry foam, please!* Your grown-up has to pretend it's delicious. Nobody eats the bubbles, not even the cook.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🛁 Bath time",
+  "who": "idly",
+  "say": "**Weather in the bath.** One of you says the weather, and fingers make it on the water: drizzle, rain, big fat drops. Then the sun comes out, and it all goes still.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "🛁 Bath time",
+  "who": "idly",
+  "say": "**Good evening, toes.** Wash one toe at a time, and say something nice to each. *You ran very well today.* The little one likes to be asked twice.",
+  "tap": "Ten clean toes!"
+ },
+ {
   "topic": "🧹 Tidying up",
   "who": "pierog",
   "say": "Tidying up? *Oh no.* Wait, I know how to make it a game. Things with a sharp edge, or made of glass, are for the grown-ups. Ready?",
