@@ -49,6 +49,7 @@
     hint.disabled = false;
     line.textContent = "Tap two corners to make a patch (or drag). Each patch holds one number: that's how many squares it covers.";
     draw();
+    root.GamesUI.inSight(board); // a finger draws on it, so it can't scroll there
   }
 
   function draw() {

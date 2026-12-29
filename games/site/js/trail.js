@@ -43,6 +43,7 @@
     hint.disabled = false;
     line.textContent = `Start on 1 and drag through every square. Pass the numbers in order and finish on ${puzzle.last}. 🐌`;
     draw();
+    root.GamesUI.inSight(board); // a finger draws on it, so it can't scroll there
   }
 
   function draw() {

@@ -94,6 +94,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   `tests/test_narrow.py` checks them. Magic pencil's words and buttons (`.trace-foot`) stick to the bottom of a phone, too (one row of buttons: keep their names short; the words were hidden under them until 2026-12-28), its five kinds
   and sudoku's, the snail's and the quilt's levels fit one row, and sudoku's numbers sit beside the grid on a wide screen. Bike and Tiffin Tumble scroll their buttons into view when play starts. `.trail` is the snail's board, and
   `.cell.trail` Botty's path: the first once pushed the second's squares out of line.
+- **A board a finger draws on can't be scrolled** (2026-12-28): the snail's and the quilt's come into sight whole when a puzzle starts (`GamesUI.inSight(board)`; tested at every size).
 - **While a fast game runs, nobody can scroll** (2026-12-28): so the rule, the hearts, the clock, the board, its buttons and the words must all be on a small phone (375x553) after ▶ Start.
   `playBox` scrolls there (set the words before `hide()`); `tests/test_narrow.py` starts Snack Slice (with its longest rule), Letter snake and Tiffin Tumble to check.
 - **The end of a game** (2026-12-28): after a win the button for the next one was below the screen on a phone, in seven games. `GamesUI.inSight(button)` brings it up

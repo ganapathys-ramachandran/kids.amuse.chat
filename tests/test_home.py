@@ -68,6 +68,12 @@ class HomeTests(unittest.TestCase):
         for part in ("study", "music", "games", "stories", "fun", "art"):
             self.assertTrue((ROOT / part / "site" / "index.html").is_file(), part)
 
+    def test_two_of_us_says_how_two_can_play(self):
+        # Snakes & Ladders opens on a child and the robot, so the link names the button for two.
+        page = (ROOT / "home" / "index.html").read_text(encoding="utf-8")
+        words = re.search(r'href="games/ladders/">.*?</a>', page, re.S).group(0)
+        self.assertIn("🐘🦚", words)
+
     def test_every_moment_leads_to_a_real_page(self):
         moments = [a["href"] for a in self.page.all("a") if a.get("class") == "moment"]
         self.assertEqual(len(moments) % 4, 0, "two or four in a row, with no gap at the end")

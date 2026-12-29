@@ -340,7 +340,7 @@ a.corner:hover { border-color: var(--accent); }
 
 /* Snail trail */
 /* (Botty's path in the maze is .cell.trail, and not this board) */
-.trail:not(.cell) { display: grid; width: 100%; margin: 0.5rem 0; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; touch-action: none; --trail: #2f9e44; }
+.trail:not(.cell) { display: grid; width: 100%; margin: 0.5rem 0; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; touch-action: none; scroll-margin-bottom: 0.4rem; --trail: #2f9e44; }
 .trail.size-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 17rem; }
 .trail.size-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 20rem; }
 .trail.size-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 22rem; }
@@ -362,7 +362,7 @@ a.corner:hover { border-color: var(--accent); }
 .trail:has(.won) { --trail: #f08c00; }
 
 /* Paati's quilt */
-.quilt { display: grid; width: 100%; margin: 0.5rem 0; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; touch-action: none; }
+.quilt { display: grid; width: 100%; margin: 0.5rem 0; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; touch-action: none; scroll-margin-bottom: 0.4rem; }
 .quilt.size-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 17rem; }
 .quilt.size-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 20rem; }
 .quilt.size-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 22rem; }

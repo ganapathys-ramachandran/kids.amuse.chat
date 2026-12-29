@@ -153,6 +153,16 @@ function next() {
         if (e.hidden || r.top < top - 1 || r.bottom > 554) cuts.push(`won: ${what} off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (/games.(trail|quilt)/.test(page)) { // a finger draws on these boards, so it can't scroll there: all of the board is on a small phone from the start
+      const d = f.contentDocument, w = f.contentWindow, scroll = w.Element.prototype.scrollIntoView;
+      w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };
+      f.style.width = "375px"; f.style.height = "553px";
+      for (const b of d.querySelectorAll(".sizes button")) {
+        w.scrollTo(0, 0); b.click();
+        const r = d.querySelector(".trail:not(.cell), .quilt").getBoundingClientRect();
+        if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > 554) cuts.push(`${b.textContent}: the board is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
+      }
+    }
     if (page === "art/colour/index.html") { // a small phone: colours, words and the whole picture together, while colouring and when it's done
       f.style.width = "375px"; f.style.height = "553px";
       const d = f.contentDocument, w = f.contentWindow, frame = () => new Promise((r) => setTimeout(r, 50));
@@ -263,7 +273,7 @@ f.onload = async () => {
   w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };
   const press = (id) => d.getElementById(id).click(), seen = (e) => e && e.getClientRects().length > 0;
   if (!w.matchMedia("(hover: none) and (pointer: coarse)").matches) out.push("this browser does not pretend to be a phone");
-  const computer = (when) => { if (/computer|keys 1 to 4/.test(d.querySelector("main").innerText)) out.push(`${when}: words about a computer`); if ([...d.querySelectorAll(".key-code")].some(seen)) out.push(`${when}: a computer's key names`); };
+  const computer = (when) => { if (/computer|keys 1/.test(d.querySelector("main").innerText)) out.push(`${when}: words about a computer`); if ([...d.querySelectorAll(".key-code")].some(seen)) out.push(`${when}: a computer's key names`); };
   const whole = (what, e) => {
     const bar = d.querySelector(".loop-bar"), low = seen(bar) ? bar.getBoundingClientRect().top : 553, r = e.getBoundingClientRect();
     if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > low + 1) out.push(`${what} is cut off: ${Math.round(r.top)} to ${Math.round(r.bottom)}, the screen ends at ${Math.round(low)}`);
