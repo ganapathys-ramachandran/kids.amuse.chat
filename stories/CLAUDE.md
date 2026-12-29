@@ -116,7 +116,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 ## Other books (autonomous run, 2026-12-07)
 - 🪔 Little Stories of the Gods (`little-gods/`, sacred): mango of wisdom, laughing moon, butter pot, Govardhana,
   Sudama, Dhruva, Prahlada (Narasimha: "the proud king's power came to an end"),
-  the fruit seller (2026-12-28; Bhagavata Purana 10.11.10-11: grain spilled on the way, a basket of jewels. She has no name there).
+  the fruit seller (2026-12-28; Bhagavata Purana 10.11.10-11: grain spilled on the way, a basket of jewels. She has no name there),
+  roasted fruit (2026-12-29; Avvaiyar and Murugan at Pazhamudircholai, a folk tale told in many ways. "What I have learnt is a handful of sand" is the saying linked to her. She laughs at herself: nobody is put to shame).
 - 😄 Tenali Raman (`tenali-raman/`, new category `funny`): thieves water the garden, counting crows, pot of wisdom,
   the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). 6 (2026-12-28): the root of the laddu
   (told online as the root of the rasgulla, a sweet far younger than this king; the visitor is a guest, never the joke). 7-8 (2026-12-28):

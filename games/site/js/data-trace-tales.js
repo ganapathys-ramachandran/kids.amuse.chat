@@ -2601,6 +2601,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "roasted-fruit",
+  "title": "Roasted Fruit, or Not Roasted?",
+  "picture": "🌳🫐",
+  "riddle": "The soft fruit fell on the ground. What stuck to it, so that Avvaiyar had to blow?",
+  "hint": "You build castles with it on the beach.",
+  "answer": "sand"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "roasted-fruit",
+  "title": "சுட்ட பழமா, சுடாத பழமா?",
+  "picture": "🌳🫐",
+  "riddle": "கனிந்த பழம் தரையில் விழுந்தது. ஔவையார் ஊதும்படி அதில் என்ன ஒட்டியிருந்தது?",
+  "hint": "கடற்கரையில் இதை வைத்து வீடு கட்டி விளையாடுவோம்.",
+  "answer": "மணல்"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
