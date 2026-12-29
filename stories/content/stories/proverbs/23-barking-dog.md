@@ -22,4 +22,4 @@ Ponnusamy opened the gate, frowning. Then he held out the ball, and a bag of rip
 After that, the children helped Ponnusamy water his flowers, and he taught them the names of every plant. He still grumbled, but his eyes were smiling.
 
 ## 👴😊
-"Kuraikkira naai kadikkaadhu," said Thatha. "A barking dog doesn't bite. Some people have loud voices and soft hearts. Knock on the gate and find out."
+"Kuraikkira naai kadikkaadhu," said Thatha. "A barking dog doesn't bite. Some people have loud voices and soft hearts." "And real dogs?" asked Arun. "Leave a barking one alone," said Thatha, "and always ask the owner before you say hello."

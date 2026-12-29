@@ -106,7 +106,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - The shelf template's `{{potd}}` lists every proverb as a card; the first shows without JS and `site/js/of-the-day.js`
   shows today's (days since 1970 by local date, mod count; same for everyone, nothing stored). Home page has a
   static 📅 card linking to `stories/#potd` above the corners. Tests: tests/of-the-day.test.js and test_site.py.
-- 41 proverbs; 32-41 added 2026-12-13 (new stories of our own; Tamil by Claude, ask a fluent reader to check).
+- 51 proverbs; 32-41 added 2026-12-13 (new stories of our own; Tamil by Claude, ask a fluent reader to check), 42-51 are the sayings from known people.
+- All read in full on 2026-12-28. The barking dog (23) is about gruff people, so it ends with what to do near a real dog: a proverb a child could take
+  literally needs a line like that.
 - Add a proverb by dropping `NN-slug.md` (+ `.ta.md`) in proverbs/; it joins the daily rotation automatically.
 
 ## Other books (autonomous run, 2026-12-07)
