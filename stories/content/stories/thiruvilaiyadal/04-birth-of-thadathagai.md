@@ -16,10 +16,10 @@ King Malayadhwaja Pandyan and Queen Kanchanamalai ruled Madurai, but they had no
 The king held a great prayer ceremony to Lord Shiva, asking for a child. He prayed with all his heart.
 
 ## 👧✨
-From the sacred fire stepped a little girl, glowing like the sun! She was most unusual: she had three breasts. The girl went straight to the queen and sat in her lap.
+From the sacred fire stepped a little girl, glowing like the sun! She was most unusual: she was born with a special mark. The girl went straight to the queen and sat in her lap.
 
 ## 🗣️🌟
-A voice from the sky said, "Name her Thadathagai. When she meets the one she will marry, her third breast will disappear." The king and queen were overjoyed.
+A voice from the sky said, "Name her Thadathagai. When she meets the one she will marry, her special mark will disappear." The king and queen were overjoyed.
 
 ## 👑👧
 The princess was really Goddess Parvati herself, come to Madurai. She is loved today as Meenakshi, the goddess with beautiful fish-shaped eyes.

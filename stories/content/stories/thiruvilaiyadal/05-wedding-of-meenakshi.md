@@ -16,7 +16,7 @@ Thadathagai grew up brave and wise, and became queen of Madurai. Her mother wish
 She set out with her army, and kingdom after kingdom bowed to her. She even won against Indra, the king of the gods!
 
 ## 🏔️🔱
-At last she reached Mount Kailash, the home of Lord Shiva. His followers ran from her. Then Shiva himself appeared. The moment she saw him, her third breast disappeared, and she knew he was the one she would marry.
+At last she reached Mount Kailash, the home of Lord Shiva. His followers ran from her. Then Shiva himself appeared. The moment she saw him, the special mark she was born with disappeared, and she knew he was the one she would marry.
 
 ## 🏰💬
 Shy and happy, she returned to Madurai and told her mother everything. Her mother was overjoyed.

@@ -96,6 +96,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   choice). Batches: 1-18 done; then 19-33, 34-48, 49-64. Kids' site leaves out #26 (மாபாதகம்) and #63
   (சமணரைக் கழுவேற்றிய) per the user; the book blurb says so. User idea: a separate grown-ups site for the
   complete traditional tellings (needs its own domain and DNS: ask before setting up).
+  In 4 and 5 the princess is born with "a special mark" that disappears when she meets Shiva (user, 2026-12-29), not the legend's three breasts.
 
 ## 📅 Proverb of the day (user, 2026-12-07: "proverb of the day through Thenkachi Ko. Swaminathan stories")
 - His radio stories are his own work (not copied). The user chose: old Tamil proverbs (folk sayings) with short
