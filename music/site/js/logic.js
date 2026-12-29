@@ -343,7 +343,8 @@
   // Songs are written as notes from middle C: C D E F G A B, "#" for sharp, "'" for the next octave
   // up, "," for one down, and one "-" per extra beat. "|" separates phrases. Only traditional and
   // public-domain tunes.
-  const SONG_GROUPS = { start: "Good to start with", more: "More tunes", carnatic: "Carnatic practice" };
+  // The Carnatic exercises are taught in raga Mayamalavagowla: the lower Ri and Da, two black keys (C# and G#).
+  const SONG_GROUPS = { start: "Good to start with", more: "More tunes", carnatic: "Carnatic practice, in raga Mayamalavagowla" };
   const SONGS = [
     { id: "buns", group: "start", title: "Hot Cross Buns", from: "an old English street cry", bpm: 90,
       notes: "E D C- | E D C- | C C C C D D D D | E D C-" },
@@ -372,13 +373,13 @@
     { id: "lullaby", group: "more", title: "Brahms' Lullaby", from: "Johannes Brahms, 1868", bpm: 140,
       notes: "E E G-- E E- G--- | E G C'- B-- A A- G- | D E F- D- D E F--- | D F B A G- B- C'--- | C C C'--- A F G--- | E C F- G- A- G--- | C C C'--- A F G--- | E C F- E- D- C---" },
     { id: "sarali1", group: "carnatic", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,
-      notes: "C D E F G A B C' | C' B A G F E D C" },
+      notes: "C C# E F G G# B C' | C' B G# G F E C# C" },
     { id: "sarali2", group: "carnatic", title: "Sarali varisai 2", from: "the second Carnatic practice exercise", bpm: 80,
-      notes: "C D C D C D E F | C D E F G A B C' | C' B C' B C' B A G | C' B A G F E D C" },
+      notes: "C C# C C# C C# E F | C C# E F G G# B C' | C' B C' B C' B G# G | C' B G# G F E C# C" },
     { id: "sarali3", group: "carnatic", title: "Sarali varisai 3", from: "the third Carnatic practice exercise", bpm: 80,
-      notes: "C D E C D E C D | C D E F G A B C' | C' B A C' B A C' B | C' B A G F E D C" },
+      notes: "C C# E C C# E C C# | C C# E F G G# B C' | C' B G# C' B G# C' B | C' B G# G F E C# C" },
     { id: "janta1", group: "carnatic", title: "Janta varisai 1", from: "the first Carnatic double-note exercise", bpm: 90,
-      notes: "C C D D E E F F | G G A A B B C' C' | C' C' B B A A G G | F F E E D D C C" },
+      notes: "C C C# C# E E F F | G G G# G# B B C' C' | C' C' B B G# G# G G | F F E E C# C# C C" },
   ];
 
   const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

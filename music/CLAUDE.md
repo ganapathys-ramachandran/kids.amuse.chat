@@ -32,6 +32,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   London Bridge, When the Saints, This Old Man, Brahms' Lullaby (2026-12-28: notes checked against Wikipedia's scores, a harmonica tab and
   karnatik.com's lesson book; how long to hold each note in Saints and This Old Man is from memory). Buttons are in `SONG_GROUPS`, easy first. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
   `|` phrase); tests check every song fits the phone keyboard.
+- **The Carnatic exercises are in raga Mayamalavagowla** (2026-12-29): they were written on the white keys only, which is another scale. Checked with
+  NIOS's Carnatic course and Wikipedia: Sa Ri₁ Ga₃ Ma₁ Pa Da₁ Ni₃, so C# and G#. A test keeps every exercise to those notes.
+- In the browser tests `eq` compares elements themselves (2026-12-29): as text every element was "{}", so a check like "this key glows" could never fail.
 - **🙈 By heart** (2026-12-28): a learnt song ended in one plain sentence. Now a light runs along the keys (`lightWave`, off with reduced motion) and the lesson offers
   the same song by heart: notes are question marks, only the first key glows, and a note missed twice glows (`lessonGlows` in `logic.js`), so nobody is stuck.
   The button takes Listen's place, so the keys don't move. Rhythms too. The end counts the glow's help kindly; nothing is kept.

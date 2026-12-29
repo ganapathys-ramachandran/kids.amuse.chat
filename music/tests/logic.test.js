@@ -460,9 +460,11 @@ test("the newer tunes fill whole bars, so Listen keeps time", () => {
   }
 });
 
-test("Sarali varisai 1 goes up the scale and back down", () => {
-  const names = L.parseSong(L.songById("sarali1").notes).map((n) => L.sargamName(n.midi));
-  assert.deepEqual(names, ["Sa", "Ri", "Ga", "Ma", "Pa", "Da", "Ni", "Sa", "Sa", "Ni", "Da", "Pa", "Ma", "Ga", "Ri", "Sa"]);
+test("Sarali varisai 1 goes up raga Mayamalavagowla and back down, and every Carnatic exercise keeps to its notes", () => {
+  const names = (id) => L.parseSong(L.songById(id).notes).map((n) => L.sargamName(n.midi));
+  const raga = ["Sa", "Ri₁", "Ga", "Ma", "Pa", "Da₁", "Ni"];
+  assert.deepEqual(names("sarali1"), [...raga, "Sa", "Sa", ...raga.slice().reverse()]);
+  for (const s of L.SONGS.filter((x) => x.group === "carnatic")) assert.deepEqual([...new Set(names(s.id))].sort(), raga.slice().sort(), s.id);
 });
 
 test("a lesson waits for the right note, counts tries, and finishes", () => {

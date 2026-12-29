@@ -12,6 +12,10 @@
     if (!c) throw new Error(msg || "assertion failed");
   }
   function eq(a, b, msg) {
+    if (a instanceof Node || b instanceof Node) { // as text, every element is "{}"
+      if (a !== b) throw new Error(`${msg || "not the same element"}: got ${a && a.outerHTML || a}, want ${b && b.outerHTML || b}`);
+      return;
+    }
     const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
     if (x !== y) throw new Error(`${msg || "not equal"}: got ${x}, want ${y}`);
   }

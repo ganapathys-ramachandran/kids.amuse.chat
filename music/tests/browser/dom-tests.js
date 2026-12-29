@@ -30,6 +30,10 @@
     if (!cond) throw new Error(msg || "assertion failed");
   }
   function eq(a, b, msg) {
+    if (a instanceof Node || b instanceof Node) { // as text, every element is "{}"
+      if (a !== b) throw new Error(`${msg || "not the same element"}: got ${a && a.outerHTML || a}, want ${b && b.outerHTML || b}`);
+      return;
+    }
     const [x, y] = [JSON.stringify(a), JSON.stringify(b)];
     if (x !== y) throw new Error(`${msg || "not equal"}: got ${x}, want ${y}`);
   }
@@ -732,7 +736,7 @@
     eq($("#keyboard .key.guide"), keys()[0], "still waiting for C");
     pointer("pointerdown", kb(), center(keys()[0]));
     pointer("pointerup", kb(), center(keys()[0]));
-    eq($("#keyboard .key.guide"), keys()[2], "now D");
+    eq($("#keyboard .key.guide"), keys()[1], "now C#, the lower Ri");
     eq($$("#lesson-notes .done").length, 1);
     assert($$("#lesson-notes .lesson-note")[1].classList.contains("now"));
   });
@@ -750,7 +754,7 @@
     assert(app.lesson.done);
     eq($$("#keyboard .key.guide").length, 0);
     assert($("#lesson-status").textContent.startsWith("👏 You played all 16 notes!"), $("#lesson-status").textContent);
-    eq($$("#lesson-notes .lesson-note").slice(0, 3).map((n) => n.textContent), ["Sa", "Ri", "Ga"]);
+    eq($$("#lesson-notes .lesson-note").slice(0, 3).map((n) => n.textContent), ["Sa", "Ri₁", "Ga"]);
     assert(callsOf("noteOn").every((c) => c.voice === "veena"));
   });
 
