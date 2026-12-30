@@ -335,3 +335,6 @@ body { word-spacing: 0.06em; }
 @media screen and (prefers-color-scheme: dark) {
   .page .art { filter: drop-shadow(0 0 1px rgba(255, 246, 230, 0.95)) drop-shadow(0 0 1.5px rgba(255, 246, 230, 0.6)); }
 }
+
+/* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
+a, button, summary { touch-action: manipulation; }

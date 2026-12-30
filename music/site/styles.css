@@ -411,3 +411,6 @@ a.brand { color: var(--fg); text-decoration: none; }
 @media (max-width: 14rem) {
   .loop-bar { position: static; }
 }
+
+/* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
+a, button, summary { touch-action: manipulation; }

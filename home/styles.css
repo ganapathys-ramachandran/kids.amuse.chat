@@ -116,3 +116,6 @@ body { word-spacing: 0.06em; }
 /* end of the narrow phone */
 /* Letters twice as big: one corner in a row */
 @media (max-width: 14rem) { .corners, .moments ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
+a, button, summary { touch-action: manipulation; }
