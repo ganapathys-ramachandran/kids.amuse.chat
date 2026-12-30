@@ -50,7 +50,7 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   Thickness (detune), Keys volume.
 - **Beat maker** (Advanced): tempo 60–160 bpm, loop length 1/2/4 bars (both locked while the loop
   plays, with a note why), metronome, and a 16-step grid per drum of the current kit. Grid hits are
-  loop events with `grid: true` and play in every bar; the playhead lights the current column.
+  loop events with `grid: true` and play in every bar; 🎲 **Give me a beat** (2026-12-30; `BEATS` in `logic.js`) fills and plays a ready-made one to change; the playhead lights the current column.
 - **Loop**: Record (overdubs, clicks while recording or with the metronome on), Play, Stop, Clear
   (also clears the grid), "Tidy timing". In memory only; gone on reload.
 - **Save my song** (v4, 2026-12-06, user asked for a way to download what they played): `#loop-save`

@@ -692,6 +692,21 @@
       $("metronome").setAttribute("aria-pressed", String(state.metronome));
     });
 
+    const turn = {}; // which beat comes next, for each kit
+    $("give-beat").addEventListener("click", () => {
+      const beats = L.BEATS.filter((b) => b.kit === state.kit);
+      const beat = beats[(turn[state.kit] || 0) % beats.length];
+      if (!L.layBeat(loop, beat)) {
+        $("groove-status").textContent = "The loop is full. Clear it first, then ask again.";
+        return;
+      }
+      turn[state.kit] = (turn[state.kit] || 0) + 1;
+      renderGrid();
+      play();
+      updateLoopUi();
+      $("groove-status").textContent = `${beat.name}! Now change a square or two, and it's yours.`;
+    });
+
     const grid = $("grid");
     for (let s = 0; s < L.STEPS_PER_BAR; s++) gridCols.push([]);
     for (const d of L.DRUMS) {

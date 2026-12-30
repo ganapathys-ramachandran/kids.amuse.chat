@@ -399,6 +399,30 @@ test("step grid respects the loop's size limit", () => {
   assert.ok(loop.events.length <= 5);
 });
 
+test("ready-made beats: each fits its kit, a new one takes the old one's place, and recorded sounds stay", () => {
+  for (const kit of ["drums", "mridangam"]) assert.ok(L.BEATS.filter((b) => b.kit === kit).length >= 3, kit);
+  assert.equal(new Set(L.BEATS.map((b) => b.name)).size, L.BEATS.length);
+  const loop = L.createLoop();
+  loop.events.push({ type: "note", midi: 64, at: 0.3, dur: 0.2, bornPass: -1 }, { type: "drum", drum: "kick", at: 0.7, bornPass: -1 });
+  L.toggleStep(loop, "thom", 7);
+  for (const beat of L.BEATS) {
+    for (const [drum, row] of Object.entries(beat.steps)) {
+      assert.match(row, /^[x.]{16}$/, beat.name);
+      assert.equal(L.DRUMS.find((d) => d.id === drum).kit, beat.kit, beat.name);
+    }
+    assert.ok(Object.values(beat.steps).some((row) => row[0] === "x"), `${beat.name} starts on the first beat`);
+    assert.equal(L.layBeat(loop, beat), true);
+    const on = L.gridSteps(loop).filter(([d]) => L.DRUMS.find((x) => x.id === d).kit === beat.kit);
+    assert.equal(on.length, Object.values(beat.steps).join("").replace(/[.]/g, "").length, beat.name);
+    if (beat.kit === "drums") assert.ok(L.stepIsOn(loop, "thom", 7), "the other kit's squares stay");
+    assert.equal(loop.events.filter((e) => !e.grid).length, 2, "what was recorded stays");
+  }
+  const small = L.createLoop(Object.assign({}, L.LOOP, { maxEvents: 5 }));
+  L.toggleStep(small, "hat", 1);
+  assert.equal(L.layBeat(small, L.BEATS[1]), false, "no room: nothing changes");
+  assert.deepEqual(L.gridSteps(small), [["hat", 1]]);
+});
+
 test("the playhead's step runs 0..15 within each bar", () => {
   const loop = running();
   assert.equal(L.stepAt(loop, T0), 0);

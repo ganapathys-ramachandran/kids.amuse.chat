@@ -228,6 +228,29 @@
     return stepIsOn(loop, drum, step);
   }
 
+  // Beats to start from, for a child in front of 64 empty squares. One letter per step: "x" is a hit. Our own, from patterns everybody shares.
+  const BEATS = [
+    { kit: "drums", name: "Stomp, stomp, clap", steps: { kick: "x.x.....x.x.....", clap: "....x.......x..." } },
+    { kit: "drums", name: "Good old pop song", steps: { kick: "x.......x.......", snare: "....x.......x...", hat: "x.x.x.x.x.x.x.x." } },
+    { kit: "drums", name: "Choo-choo train", steps: { kick: "x.......x.......", snare: "x.xxx.xxx.xxx.xx" } },
+    { kit: "drums", name: "Robot party", steps: { kick: "x...x...x...x...", clap: "....x.......x...", hat: "..x...x...x...x." } },
+    { kit: "drums", name: "Marching ants", steps: { kick: "x...x...x...x...", snare: "x.x.xxx.x.x.xxx." } },
+    { kit: "mridangam", name: "Slow elephant", steps: { thom: "x.......x.x.....", nam: "....x.......x..." } },
+    { kit: "mridangam", name: "Tha dhi thom nam", steps: { tha: "x.......x.......", dhi: "..x.......x.....", thom: "....x.......x...", nam: "......x.......x." } },
+    { kit: "mridangam", name: "Dancing feet", steps: { thom: "x.......x.x.....", tha: "..x......x.x....", dhi: "...x..x.....x...", nam: "....x..x......x." } },
+  ];
+
+  /** Put a ready-made beat on its kit's squares. What was recorded, and the other kit's squares, stay. False if the loop has no room. */
+  function layBeat(loop, beat) {
+    const mine = drumsOf(beat.kit).map((d) => d.id);
+    const kept = loop.events.filter((ev) => !(ev.grid && mine.includes(ev.drum)));
+    const hits = Object.entries(beat.steps).flatMap(([drum, row]) => [...row].flatMap((c, step) => (c === "x" ? [[drum, step]] : [])));
+    if (kept.length + hits.length * loop.cfg.bars > loop.cfg.maxEvents) return false;
+    loop.events = kept;
+    for (const [drum, step] of hits) addGridHits(loop, drum, step);
+    return true;
+  }
+
   const stepAt = (loop, t) => Math.floor((positionAt(loop, t) + EPS) / stepSeconds(loop.cfg)) % STEPS_PER_BAR;
 
   const isRunning = (loop) => loop.startedAt !== null;
@@ -527,7 +550,7 @@
     KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, pct, knobParams, faderGain, knobWord,
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
-    clampTempo, setTempo, setBars, STEPS_PER_BAR, gridSteps, stepIsOn, toggleStep, stepAt,
+    clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline,

@@ -1047,6 +1047,26 @@
     eq(app.loop.events.length, 0);
   });
 
+  test("Give me a beat: fills the squares and plays; the next tap brings another; Mridangam has its own", () => {
+    fresh();
+    $("#layout-advanced").click();
+    const lit = () => $$("#grid .cell[aria-pressed=true]").map((c) => c.id);
+    $("#give-beat").click();
+    const one = lit();
+    assert(one.length > 4 && one.every((id) => /kick|snare|hat|clap/.test(id)), one.join(" "));
+    assert(L.isRunning(app.loop), "it plays at once");
+    assert(/it's yours/.test($("#groove-status").textContent), $("#groove-status").textContent);
+    $("#give-beat").click();
+    assert(lit().join() !== one.join(), "another one");
+    $("#kit-mridangam").click();
+    const drums = lit();
+    $("#give-beat").click();
+    assert(lit().some((id) => /thom|nam/.test(id)), "strokes");
+    eq(lit().filter((id) => drums.includes(id)), drums, "and the drums stay");
+    $("#loop-clear").click();
+    eq(lit(), []);
+  });
+
   test("beat grid plays on time, and the playhead walks the steps", async () => {
     fresh();
     $("#layout-advanced").click();
