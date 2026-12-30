@@ -182,3 +182,12 @@ test("join the dots: the right number of dots, far enough apart for a finger, wi
     assert.ok(read(file).includes(`${n} ${words}`), `${file} should say ${n} ${words}`);
   }
 });
+
+test("the pages say how many colouring pictures there really are", () => {
+  const scenes = Object.keys(require("../site/js/scenes.js").SCENES).length; // and the mandala, which is new every time
+  const read = (f) => require("node:fs").readFileSync(require("node:path").join(__dirname, "../..", f), "utf8");
+  for (const [file, words] of [["home/index.html", `colour ${scenes + 1} pictures`], ["README.md", `${scenes + 1} colouring pages`],
+    ["art/site/index.html", `${scenes + 1} colouring pages`], ["art/site/index.html", `${scenes + 1} pictures to tap`], ["art/CLAUDE.md", `${scenes} more pictures`]]) {
+    assert.ok(read(file).includes(words), `${file} should say "${words}"`);
+  }
+});
