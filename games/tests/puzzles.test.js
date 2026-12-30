@@ -735,3 +735,30 @@ test("chess: Botty always takes a mate in one, plays only legal moves, and Cleve
     s = CH.makeMove(s, m);
   }
 });
+
+test("chess: a piece that can't move says why, in words a child can use", () => {
+  const at = CH.sqIndex;
+  const why = (fen, from, to) => CH.whyNot(CH.fromFEN(fen), at(from), to ? at(to) : -1);
+  const pinned = "k3r3/8/8/8/8/8/4N3/4K3 w - - 0 1";
+  assert.match(why(pinned, "e2"), /knight is guarding your king.*If it moves/);
+  assert.match(why(pinned, "e2", "c3"), /If it goes there/);
+  assert.equal(why(pinned, "e2", "h8"), "", "no knight goes there anyway");
+  const check = "k3r3/8/8/8/8/8/R7/4K2N w - - 0 1";
+  assert.match(why(check, "h1"), /^Check! That knight can't help/);
+  assert.equal(why(check, "a2", "e2"), "", "blocking is allowed");
+  assert.match(why(check, "a2", "a3"), /^Check! That doesn't help/);
+  assert.match(why(check, "e1", "e2"), /Not there!/);
+  assert.match(why("k7/8/8/8/8/5q2/7P/7K w - - 0 1", "h1", "g1"), /^$/);
+  assert.match(why(CH.START, "a1"), /something is in its way/);
+  assert.equal(why(CH.START, "b1"), "");
+  // in every position of a few games: words exactly for the pieces that can't move
+  const rand = seeded(4);
+  let s = CH.fromFEN(CH.START);
+  for (let n = 0; n < 200 && CH.status(s) === "play"; n++) {
+    const moves = CH.legalMoves(s);
+    s.board.forEach((p, i) => {
+      if (p && CH.colourOf(p) === s.turn) assert.equal(CH.whyNot(s, i) === "", moves.some((m) => m.from === i));
+    });
+    s = CH.makeMove(s, moves[Math.floor(rand() * moves.length)]);
+  }
+});

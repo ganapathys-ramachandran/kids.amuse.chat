@@ -260,10 +260,13 @@
         else playMove(m);
         return;
       }
+      const why = mine ? "" : C.whyNot(state, selected, i);
+      if (why) return say(line, why); // the piece stays picked, to try another square
     }
     if (mine) {
       selected = i;
-      if (!C.legalMoves(state).some((m) => m.from === i)) line.textContent = `That ${C.NAMES[state.board[i].toUpperCase()]} can't move right now.`;
+      const why = C.whyNot(state, i);
+      if (why) line.textContent = why;
     } else if (mode !== "meet") selected = -1;
     draw();
   }

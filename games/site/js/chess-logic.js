@@ -177,6 +177,17 @@
     return out;
   }
 
+  // Why this piece can't move, or can't go to that square, in a child's words; "" if the rules of the piece itself forbid it, or if it can.
+  function whyNot(s, from, to = -1) {
+    const name = NAMES[s.board[from].toUpperCase()];
+    const there = (list) => list.some((m) => m.from === from && (to < 0 || m.to === to));
+    if (there(legalMoves(s))) return "";
+    if (!there(pieceMoves(s, from))) return to < 0 ? `That ${name} can't move right now: something is in its way.` : "";
+    if (name === "king") return to < 0 ? "Your king has no safe square to go to. Try another piece." : "Not there! Your king would be in danger. ⚠️";
+    if (inCheck(s)) return `Check! That ${to < 0 ? `${name} can't help` : "doesn't help"}. Move the king, block the way, or take the attacker.`;
+    return `That ${name} is guarding your king! 🛡️ ${to < 0 ? "If it moves" : "If it goes there"}, the king is in danger.`;
+  }
+
   function insufficient(board) {
     const left = board.filter((p) => p && p.toUpperCase() !== "K").map((p) => p.toUpperCase());
     return left.length === 0 || (left.length === 1 && "NB".includes(left[0]));
@@ -325,7 +336,7 @@
 
   const api = {
     START, VALUE, NAMES, TIPS, PUZZLES, BOTTIES, MATE, colourOf, other, sqName, sqIndex, fromFEN, attacked, inCheck,
-    pieceMoves, makeMove, legalMoves, status, describe, starHunt, matingMoves, evaluate, search, bottyMove,
+    pieceMoves, makeMove, legalMoves, whyNot, status, describe, starHunt, matingMoves, evaluate, search, bottyMove,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ChessLogic = api;

@@ -1460,6 +1460,20 @@
       button("Next puzzle").click();
       eq(CG.puzzle(), 1);
     });
+    test("play Botty: a square the king can't spare says why, and the piece stays picked", async () => {
+      button("🤖 Play Botty · Advanced").click();
+      const s = CG.state();
+      const before = s.board.slice();
+      const at = (name) => CL.sqIndex(name);
+      // a rook on e2 between the king on e1 and a black rook on e8
+      s.board.fill("");
+      for (const [name, p] of [["e1", "K"], ["e2", "R"], ["e8", "r"], ["a8", "k"]]) s.board[at(name)] = p;
+      sq(at("e2")).click();
+      sq(at("c2")).click();
+      assert(/guarding your king/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert($$(".cb.dot", stage).length > 0, "still picked, with its dots");
+      s.board.splice(0, 64, ...before);
+    });
     test("play Botty: you move, Botty answers, take back undoes it", async () => {
       button("🤖 Play Botty · Advanced").click();
       const start = CG.state().board.slice();
