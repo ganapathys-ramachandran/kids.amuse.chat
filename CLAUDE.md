@@ -73,7 +73,7 @@ together); private, free, no ads.
 - **Big letters** (2026-12-29): a phone whose letters are set to 150% or 200% (many grandparents'). `rem` follows that setting, in media queries too, so `max-width: 18rem`
   and `14rem` rules are only for them, never for an ordinary phone. The header scrolls away from 150% up. `tests/test_big_letters.py` opens ten kinds of page both ways, with letters as wide as GitHub's and some phones' (`WIDE` in `tests/test_narrow.py`; without them it passed on a Mac and stopped the 14:34 ship: any new test that measures a page needs them). Use `min(13rem, 100%)` for a column's smallest width.
 - **Weight** (measured 2026-12-28, compressed): a story page is at most 130 KB, nearly all its picture; Magic pencil 97 KB, a lesson 66 KB, the bookshelf 32 KB
-  (its 174 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
+  (its 175 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - **On paper** (2026-12-28): dark colours are `@media screen and (prefers-color-scheme: dark)`, so paper is always black on white (tested). A story prints whole,
   with its picture, the lesson and the question, without buttons or answers (two sheets); a colouring page, Join the dots and a tracing sheet take one sheet each.

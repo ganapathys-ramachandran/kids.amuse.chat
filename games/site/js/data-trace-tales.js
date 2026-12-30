@@ -841,6 +841,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "bird-with-two-heads",
+  "title": "The Bird with Two Heads",
+  "picture": "🐦🐦",
+  "riddle": "Bharunda the bird had two heads and two beaks, but only one of these. What is it?",
+  "hint": "Yours rumbles when you are hungry.",
+  "answer": "tummy"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "bird-with-two-heads",
+  "title": "இரண்டு தலைப் பறவை",
+  "picture": "🐦🐦",
+  "riddle": "பாருண்டப் பறவைக்கு இரண்டு தலைகள், இரண்டு அலகுகள். ஆனால் இது மட்டும் ஒன்றுதான். என்ன அது?",
+  "hint": "பசித்தால் உங்களுக்கும் இது கடமுடா என்று சத்தம் போடும்.",
+  "answer": "வயிறு"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
