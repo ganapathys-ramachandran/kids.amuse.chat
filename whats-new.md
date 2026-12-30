@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🦁 | The home-made lion | a story: clever spells, no plan | stories/panchatantra/friends-who-made-a-lion/ |
 | 2026-12-30 | 🐮 | Pongal cow | colour her horns, flowers and bell | art/colour/#pongalcow |
 | 2026-12-30 | 🔦 | Shadow show | a dog on the wall, made with hands | fun/shadows/ |
 | 2026-12-30 | 🔔 | New Year's Day | grapes, bells and a big jump | fun/festivals/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 🎆 | Fireworks | colour them over a little town | art/colour/#fireworks |
 | 2026-12-29 | 🖋️ | Ganesha's pen | a story: a very, very long one | stories/little-gods/ganesha-writes/ |
 | 2026-12-29 | 🍚 | Kubera's feast | a story: can anyone fill up Ganesha? | stories/little-gods/kuberas-feast/ |
-| 2026-12-29 | ✏️ | Write a paragraph | Magic pencil, in seven languages | games/trace/ |
