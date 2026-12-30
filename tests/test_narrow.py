@@ -26,6 +26,8 @@ WIDE = """
 @font-face { font-family: "Wide Emoji"; src: local("Apple Color Emoji"); size-adjust: 125%; unicode-range: U+2190-2BFF, U+FE0F, U+1F000-1FAFF; }
 html, body, button { font-family: "Wide Emoji", Verdana, "DejaVu Sans", "Amuse Letters", sans-serif; }
 """
+if sys.platform == "darwin":  # Linux's letters are a little wider still: one more line above the chess board stopped a ship on 2026-12-30
+    WIDE += "html, body, button { letter-spacing: 0.1px; }\n"
 CANDIDATES = [os.environ.get("CHROME", ""), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
               "/Applications/Chromium.app/Contents/MacOS/Chromium", "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
 SCRIPT = """

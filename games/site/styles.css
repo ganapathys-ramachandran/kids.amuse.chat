@@ -610,6 +610,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 }
 /* A short phone: the whole chess board in sight, down to the last row */
 @media (max-width: 34rem) and (max-height: 46rem) { .chess { --w: min(100vw - 8px, max(16rem, 100vh - 22rem)); width: var(--w); margin-inline: calc((100% - var(--w)) / 2); } /* in the middle even when wider than its column */ }
+@media (max-width: 21rem) and (max-height: 46rem) { .chess { --w: min(100vw - 8px, max(16rem, 100vh - 26.5rem)); } } /* a very narrow one: the words above the board need more lines */
 
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
 .brand, .brand > span:last-child { min-width: 0; }
