@@ -32,11 +32,19 @@
 
   function newSnake(word, rand) {
     const body = [[4, 5], [3, 5], [2, 5]];
-    return Object.freeze({ word, got: 0, body, dir: "right", letters: spawnLetters(word, body, rand), alive: true, won: false, last: "" });
+    return Object.freeze({ word, got: 0, body, dir: "right", then: "", letters: spawnLetters(word, body, rand), alive: true, won: false, last: "" });
   }
 
-  // Change direction (never straight back into yourself).
-  const turn = (state, dir) => (DIRS[dir] && dir !== OPPOSITE[state.dir] ? Object.freeze({ ...state, dir }) : state);
+  // Change direction (never straight back into yourself). Two quick turns between two steps, up and then left while going right, are a U-turn:
+  // the second one waits in `then` for the next step.
+  function turn(state, dir) {
+    if (!DIRS[dir]) return state;
+    const [[x, y], [nx, ny]] = state.body;
+    const going = Object.keys(DIRS).find((d) => DIRS[d][0] === x - nx && DIRS[d][1] === y - ny);
+    if (state.dir === going) return dir === OPPOSITE[going] ? state : Object.freeze({ ...state, dir, then: "" });
+    if (dir === state.dir || dir === OPPOSITE[state.dir]) return Object.freeze({ ...state, dir, then: "" });
+    return Object.freeze({ ...state, then: dir });
+  }
 
   // One step. `last` says what happened: "" (moved), "letter" (right letter: grow), "wrong" (wrong
   // letter: it pops back somewhere else), "wall", "self" (game over) or "won" (whole word eaten).
@@ -62,7 +70,7 @@
       letters = letters.map((l) => (l === hit ? moved || l : l));
       last = "wrong";
     }
-    return Object.freeze({ ...state, body, letters, got, last, won: last === "won" });
+    return Object.freeze({ ...state, dir: state.then || state.dir, then: "", body, letters, got, last, won: last === "won" });
   }
 
   const api = { SIZE, DIRS, OPPOSITE, newSnake, turn, step, spawnLetters };

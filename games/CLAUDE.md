@@ -37,6 +37,8 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - **Spot the AI** (2026-12-28): it used to teach "messy or blurry means real", which is no longer true (School Library Journal, News Literacy Project,
   Malwarebytes). Now there's a third answer, 🔍 Check first, and three questions: who made it, where was it first, who else shows it. The rules for a
   new round are in its table. AI Chapter 1's fake-spotting scenes say the same.
+- **Word search's empty squares** (2026-12-29) follow a spelling rule (`fillIn`): never a vowel between two consonants, never a doubled letter, so no rude word or second copy of a
+  hidden word turns up by chance; and no list of rude words in the project. **Letter snake**: a second quick turn waits in `then` for the next step.
 - **Puzzle words are above the board** (2026-12-28; `.bot-line.above`: quilt, snail, sudoku, chess, word search), in a box with room for three lines so the board never jumps.
   Keep each message under about 110 letters. Quilt, snail and sudoku open on 4×4 Beginner; Today's puzzle follows the size chosen.
 - The index lists each game once, by category: 🧩 Puzzles, 🔤 Words and letters, 🏁 Arcade, 🎨 Make and explore

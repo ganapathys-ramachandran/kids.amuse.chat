@@ -44,6 +44,30 @@ test("word lists: every theme has at least 5 words that fit an 8x8 grid, with sh
   assert.equal(new Set(LISTS.map((r) => r.word)).size, LISTS.length, "no word twice");
 });
 
+test("word search: the empty squares never make a word by accident", () => {
+  const vowel = (c) => "AEIOU".includes(c);
+  const themes = W.byTheme(LISTS);
+  for (const level of Object.values(W.LEVELS))
+    for (const list of Object.values(themes))
+      for (let s = 1; s <= 40; s++) {
+        const r = seeded(s);
+        const words = W.wordsFor(list.map((w) => w.word), level, r);
+        for (const a of words) for (const b of words) assert.ok(a === b || !a.includes(b), `${b} is inside ${a}`);
+        const ws = W.makeWordSearch(words, level.size, r, level.dirs);
+        assert.ok(ws, "there is always a grid");
+        const own = new Set(ws.placed.flatMap((p) => p.cells.map(String)));
+        ws.grid.forEach((row, y) => row.forEach((_, x) => {
+          for (const [dx, dy] of Object.values(W.DIRS)) {
+            const three = [0, 1, 2].map((k) => [x + dx * k, y + dy * k]);
+            const [a, b, c] = three.map(([i, j]) => (ws.grid[j] || [])[i]);
+            if (!a || !b || !c || three.every((at) => own.has(String(at)))) continue;
+            assert.ok(vowel(a) || !vowel(b) || vowel(c), `${a}${b}${c} looks like a word`);
+            assert.ok(!(a === b && vowel(a) !== vowel(c)) && !(b === c && vowel(a) !== vowel(c)), `${a}${b}${c} has a doubled letter`);
+          }
+        }));
+      }
+});
+
 /* ---------- ABC train ---------- */
 
 test("ABC train: letter runs stay inside A to Z, and only the next letter counts", () => {
@@ -155,6 +179,27 @@ test("snake: letters start off the snake and away from its head; it moves, turns
   const moved = N.step(s, seeded(1));
   assert.deepEqual(moved.body[0], [4, 4]);
   assert.equal(moved.body.length, 3);
+});
+
+test("snake: two quick turns make a U-turn, never a bump into its own neck", () => {
+  const r = seeded(1);
+  let s = N.turn(N.turn(N.newSnake("CAT", r), "up"), "left"); // both before the next step
+  s = Object.freeze({ ...s, letters: [] });
+  s = N.step(N.step(s, r), r);
+  assert.deepEqual([s.alive, s.body], [true, [[3, 4], [4, 4], [4, 5]]]);
+  // a slip: up, then down before the step, just goes down
+  s = N.step(N.turn(N.turn(N.newSnake("CAT", r), "up"), "down"), r);
+  assert.deepEqual(s.body[0], [4, 6]);
+  // any tapping at all: it may hit a wall or its long tail, but a three-square snake never bumps into itself
+  for (let seed = 1; seed < 200; seed++) {
+    const rand = seeded(seed);
+    s = Object.freeze({ ...N.newSnake("CAT", rand), letters: [] });
+    for (let k = 0; k < 60 && s.alive; k++) {
+      for (let t = Math.floor(rand() * 4); t > 0; t--) s = N.turn(s, Object.keys(N.DIRS)[Math.floor(rand() * 4)]);
+      s = N.step(s, rand);
+    }
+    assert.notEqual(s.last, "self", `seed ${seed}`);
+  }
 });
 
 test("snake: right letters grow it and spell the word; wrong ones hop away; walls end the game", () => {

@@ -45,13 +45,37 @@
     hard: { name: "🌳 Advanced", size: 8, words: 6, dirs: ["across", "down", "diagonal"] },
   };
   // A theme's words that fit a level's grid; they change from one game to the next.
-  const wordsFor = (list, level, rand) => shuffle(list.filter((w) => w.length <= level.size), rand).slice(0, level.words);
+  // Never one inside another (RAIN in RAINBOW): it would stand there twice, and only one of them would count.
+  function wordsFor(list, level, rand) {
+    const fits = list.filter((w) => w.length <= level.size);
+    return shuffle(fits.filter((w) => !fits.some((o) => o !== w && o.includes(w))), rand).slice(0, level.words);
+  }
+
+  // Would these three letters in a row look like a little word? A vowel between two consonants, or a doubled letter with a vowel or consonant beside it.
+  const isVowel = (c) => "AEIOU".includes(c);
+  const wordish = (a, b, c) => (isVowel(b) && !isVowel(a) && !isVowel(c)) || ((a === b || b === c) && (a === c || isVowel(a) !== isVowel(c))) || ["DIE", "EID"].includes(a + b + c);
+
+  // Fill the empty squares, so that no word turns up by accident (it could be a rude one, or a second copy of a hidden word). False if a square is stuck.
+  function fillIn(grid, rand) {
+    const at = (x, y) => (grid[y] && grid[y][x]) || "";
+    for (let y = 0; y < grid.length; y++) {
+      for (let x = 0; x < grid.length; x++) {
+        if (grid[y][x]) continue;
+        grid[y][x] = shuffle(ABC.split(""), rand).find((letter) => Object.values(DIRS).every(([dx, dy]) => [-2, -1, 0].every((from) => {
+          const three = [0, 1, 2].map((k) => (from + k ? at(x + dx * (from + k), y + dy * (from + k)) : letter));
+          return !three.every(Boolean) || !wordish(...three);
+        })));
+        if (!grid[y][x]) return false;
+      }
+    }
+    return true;
+  }
 
   // Hide `words` in a `size` x `size` grid, reading forwards. Returns { grid, placed } or null if
   // they don't fit after many tries. `placed` = [{ word, cells: [[x, y], ...] }].
   function makeWordSearch(words, size, rand, dirs = ["across", "down"]) {
     const list = words.filter(isWord).filter((w) => w.length <= size);
-    for (let attempt = 0; attempt < 200; attempt++) {
+    for (let attempt = 0; attempt < 1000; attempt++) {
       const grid = Array.from({ length: size }, () => Array(size).fill(""));
       const placed = [];
       let ok = true;
@@ -73,8 +97,7 @@
           break;
         }
       }
-      if (!ok) continue;
-      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!grid[y][x]) grid[y][x] = ABC[pick(rand, 26)];
+      if (!ok || !fillIn(grid, rand)) continue;
       return { grid, placed };
     }
     return null;
