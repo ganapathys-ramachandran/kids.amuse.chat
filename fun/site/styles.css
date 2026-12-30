@@ -235,3 +235,8 @@ a.corner:hover { border-color: var(--accent); }
   .sections a { flex-basis: 22%; } /* four, then three */
 }
 /* end of the narrow phone */
+
+/* A slow or patchy connection: if the script that fills this box hasn't come after a while, say so (no script needed) */
+#fun:empty::before { content: "Still on the way… If nothing comes, load this page again. 🐢"; display: block; padding: 0.75rem; opacity: 0; animation: patient 0.3s 6s forwards !important; }
+@keyframes patient { to { opacity: 1; } }
+@media (scripting: none) { #fun:empty::before { content: none; } } /* the line about JavaScript is there instead */
