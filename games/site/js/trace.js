@@ -85,6 +85,8 @@
   let tracer = null;
   let strokes = [];
   let stroke = null;
+  let finger = null; // whose stroke it is
+  const resting = new Map(); // touches that are down but have not moved: the first to move is the finger, the rest are a palm
   let hidden = false;
   let lost = false; // did this stroke start somewhere else than the green dot?
   let done = false;
@@ -245,6 +247,7 @@
     clearTimeout(soon);
     strokes = [];
     stroke = null;
+    resting.clear();
     done = false;
     hidden = false;
     hint = false;
@@ -339,6 +342,7 @@
   function finish(got) {
     clearTimeout(soon);
     stroke = null;
+    resting.clear();
     done = true;
     fill.style.width = "100%";
     hidden = false;
@@ -379,7 +383,7 @@
   const progress = () => (rules().rails ? guide.full() : tracer.full() * L.PASS);
   const showProgress = () => { fill.style.width = `${Math.round(Math.min(0.95, progress()) * 100)}%`; };
   pad.addEventListener("pointerdown", (e) => {
-    if (!e.isPrimary || done) return;
+    if (done || (stroke && stroke.length > 1)) return; // one finger traces at a time
     e.preventDefault();
     clearTimeout(soon);
     if (e.isTrusted) pad.setPointerCapture(e.pointerId); // keep drawing if the finger slips off the edge
@@ -388,21 +392,32 @@
       line.textContent = "Your turn! Start at the green dot. 🟢";
     }
     const p = point(e);
+    resting.set(e.pointerId, p);
+    if (!stroke) begin(e.pointerId, p);
+  });
+  function begin(id, p) {
+    finger = id;
     stroke = [p];
     strokes.push(stroke);
     if (step !== "trace") return draw();
     if (rules().memory) hidden = true;
     lost = !guide.starts(p);
     hint = lost && !hidden;
-    tracer.add(p, p);
     guide.add(p, p);
     draw();
-  });
+  }
   pad.addEventListener("pointermove", (e) => {
-    if (!stroke || !e.isPrimary) return;
     const p = point(e);
+    const from = resting.get(e.pointerId);
+    if (from && e.pointerId !== finger || from && !stroke) { // the other touch was a palm: this one is the finger
+      if (Math.hypot(p[0] - from[0], p[1] - from[1]) < 4) return;
+      if (stroke) strokes.pop();
+      begin(e.pointerId, from);
+    }
+    if (!stroke || e.pointerId !== finger) return;
     const last = stroke[stroke.length - 1];
     if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
+    resting.clear();
     if (step !== "trace") {
       stroke.push(p);
       return draw();
@@ -415,10 +430,18 @@
     else draw();
   });
   for (const end of ["pointerup", "pointercancel"]) {
-    pad.addEventListener(end, () => {
-      if (!stroke) return;
+    pad.addEventListener(end, (e) => {
+      resting.delete(e.pointerId);
+      if (!stroke || e.pointerId !== finger) return;
+      const [p] = stroke;
+      const tap = stroke.length === 1;
       stroke = null;
+      if (tap && resting.size) { // it never moved, and another touch is still down: a palm
+        strokes.pop();
+        return draw();
+      }
       if (step !== "trace") return;
+      if (tap) tracer.add(p, p);
       hint = false;
       guide.lift();
       if (rules().rails) liftOnRails();

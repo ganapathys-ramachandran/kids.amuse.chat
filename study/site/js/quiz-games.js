@@ -248,7 +248,7 @@
     return () => {
       const letters = data["language-letters"].filter((r) => r.lang === lang && r.set === set);
       let at = 0;
-      let line = null;
+      const lines = new Map(); // a line for each finger that is down: a resting palm stops nobody
       const count = el("p", { className: "quiz-count" });
       const guide = svg("text", { x: 150, y: 130, class: "trace-guide", lang });
       const ink = svg("g", { class: "trace-ink" });
@@ -265,7 +265,7 @@
 
       function show(i) {
         at = i;
-        line = null;
+        lines.clear();
         const r = letters[at];
         ink.replaceChildren();
         guide.textContent = r.letter;
@@ -280,17 +280,18 @@
         return `${(((e.clientX - box.left) / box.width) * 300).toFixed(1)},${(((e.clientY - box.top) / box.height) * 200).toFixed(1)}`;
       };
       pad.addEventListener("pointerdown", (e) => {
-        if (!e.isPrimary) return;
         e.preventDefault();
         if (e.isTrusted) pad.setPointerCapture(e.pointerId); // keep drawing if the finger slips off the edge
         const p = point(e);
-        line = svg("polyline", { points: `${p} ${p}` }); // twice, so a tap makes a dot
+        const line = svg("polyline", { points: `${p} ${p}` }); // twice, so a tap makes a dot
+        lines.set(e.pointerId, line);
         ink.append(line);
       });
       pad.addEventListener("pointermove", (e) => {
-        if (line && e.isPrimary) line.setAttribute("points", `${line.getAttribute("points")} ${point(e)}`);
+        const line = lines.get(e.pointerId);
+        if (line) line.setAttribute("points", `${line.getAttribute("points")} ${point(e)}`);
       });
-      for (const end of ["pointerup", "pointercancel"]) pad.addEventListener(end, () => (line = null));
+      for (const end of ["pointerup", "pointercancel"]) pad.addEventListener(end, (e) => lines.delete(e.pointerId));
       show(0);
       return el("div", { className: "widget quiz trace" }, el("h3", { textContent: "Trace the letters ✍️" }),
         el("p", { className: "hint", textContent: "Draw over the pale letter. Wobbly is fine!" }), count, pad, sound,

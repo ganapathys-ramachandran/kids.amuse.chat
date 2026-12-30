@@ -322,6 +322,38 @@
       eq([ink()[3], T.full()], [0, 0], "Beginner: no ink away from the letter");
       assert(/green dot/.test(says()), says());
     });
+    test("a palm resting on the pad doesn't stop the finger, or end its line", async () => {
+      const touch = (type, pointerId, [x, y]) => {
+        const box = pad.getBoundingClientRect();
+        pad.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: pointerId === 7, pointerId, clientX: box.left + (x / T.size[0]) * box.width, clientY: box.top + (y / T.size[1]) * box.height }));
+      };
+      const palm = [T.size[0] - 12, T.size[1] - 12];
+      const [from, to] = [T.strokes()[0][0], T.strokes()[0].slice(-1)[0]]; // the first line of an A is straight
+      const first = Array.from({ length: 11 }, (_, k) => [0, 1].map((i) => from[i] + ((to[i] - from[i]) * k) / 10));
+      button("🧽 Rub out").click();
+      touch("pointerdown", 7, palm); // the palm comes first
+      touch("pointerdown", 8, first[0]);
+      for (const p of first.slice(1, 6)) touch("pointermove", 8, p);
+      touch("pointerup", 7, palm); // and leaves first
+      for (const p of first.slice(6)) touch("pointermove", 8, p);
+      touch("pointerup", 8, first[first.length - 1]);
+      eq([T.stroke(), T.ink()], [1, 1], "the first line of the A is done, in one go, and the palm left nothing");
+      button("🧽 Rub out").click();
+      touch("pointerdown", 7, first[0]); // the finger comes first, the palm second
+      touch("pointerdown", 8, palm);
+      for (const p of first.slice(1)) touch("pointermove", 7, p);
+      touch("pointerup", 8, palm);
+      touch("pointerup", 7, first[first.length - 1]);
+      eq([T.stroke(), T.ink()], [1, 1], "the other way round, too");
+      button("🧽 Rub out").click();
+      touch("pointerdown", 7, palm);
+      touch("pointerdown", 8, first[0]);
+      touch("pointerup", 7, palm); // the palm is gone before the finger moves
+      for (const p of first.slice(1)) touch("pointermove", 8, p);
+      touch("pointerup", 8, first[10]);
+      eq([T.stroke(), T.ink()], [1, 1], "and a palm that only taps");
+      button("🧽 Rub out").click();
+    });
     test("80% is enough: an A without its bar waits a moment for it, then lights up anyway", async () => {
       button("Intermediate").click();
       const [left, right, bar] = T.strokes();
@@ -982,6 +1014,22 @@
       assert(QL.isSolved(pz, QG.patches()), "solved");
       assert(/⭐⭐⭐/.test($(".bot-line").textContent), $(".bot-line").textContent);
       assert(button("💡 Hint").disabled);
+    });
+    test("a second finger lifting lays no patch", async () => {
+      button("New puzzle 🔄").click();
+      const touch = (type, pointerId, b) => {
+        const r = b.getBoundingClientRect();
+        b.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+      };
+      sq()[0].scrollIntoView({ block: "center" });
+      touch("pointerdown", 1, sq()[0]);
+      touch("pointerup", 2, sq()[7]);
+      eq(QG.patches().length, 0);
+      touch("pointerup", 1, sq()[1]);
+      eq(QG.patches().length, 1);
+      sq()[0].click();
+      sq()[0].click();
+      eq(QG.patches().length, 0);
     });
     test("hints finish a 6x6 quilt", async () => {
       button("6×6 · Advanced").click();

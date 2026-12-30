@@ -77,6 +77,8 @@ together); private, free, no ads.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - **On paper** (2026-12-28): dark colours are `@media screen and (prefers-color-scheme: dark)`, so paper is always black on white (tested). A story prints whole,
   with its picture, the lesson and the question, without buttons or answers (two sheets); a colouring page, Join the dots and a tracing sheet take one sheet each.
+- **Two fingers, or a resting palm** (2026-12-29): anything drawn or dragged follows `e.pointerId`, never "some finger is down". On the Draw pad and in the lessons every finger draws its own
+  line; in Magic pencil the first touch to move is the finger and the others are a palm (`resting` in trace.js).
 - **Quick taps** (2026-12-29): an iPhone takes two quick taps as "zoom in", so every part's links and buttons are `touch-action: manipulation` (`tests/test_quick_taps.py`). Pinching to zoom is never switched off.
 - **Patchy connection** (2026-12-29): a story needs no script. A game, chat, lesson or art page whose script never arrives stays an empty box; after six seconds its stylesheet
   says so and suggests loading the page again (`tests/test_patient.py`). A new empty box needs the same rule.

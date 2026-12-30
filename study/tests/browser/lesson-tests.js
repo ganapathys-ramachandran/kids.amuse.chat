@@ -160,6 +160,14 @@
       assert(lines().length === 0 && card.querySelector(".trace-guide").textContent !== first, "a new letter on a clean page");
       button("Back").click();
       assert(card.querySelector(".trace-guide").textContent === first && button("Back").disabled, "back to the first");
+      const touch = (type, pointerId, x, y) => pad.dispatchEvent(new PointerEvent(type, { isPrimary: pointerId === 1, pointerId, bubbles: true, clientX: box.left + box.width * x, clientY: box.top + box.height * y }));
+      touch("pointerdown", 1, 0.9, 0.9); // a resting palm
+      touch("pointerdown", 2, 0.25, 0.5);
+      touch("pointerup", 1, 0.9, 0.9);
+      touch("pointermove", 2, 0.5, 0.5);
+      touch("pointerup", 2, 0.5, 0.5);
+      assert(lines().length === 2 && lines()[1].getAttribute("points") === "75.0,100.0 75.0,100.0 150.0,100.0", "the finger draws while a palm rests");
+      button("Rub out").click();
       const total = Number(card.querySelector(".quiz-count").textContent.split(" of ")[1]);
       for (let i = 1; i < total; i++) button("Next").click();
       button("Start again").click();

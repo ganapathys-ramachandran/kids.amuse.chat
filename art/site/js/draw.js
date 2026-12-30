@@ -31,7 +31,7 @@
   let strokes = 0;
   let W = 0;
   let H = 0;
-  let last = null;
+  const lasts = new Map(); // where each finger was: two of them draw two lines
   // For 🎬: the picture is `base` (a white page, or how it looked at the start of `steps`) with `steps` drawn on top.
   const RAINBOW = "rainbow";
   const MANY = 20000; // steps kept; a longer drawing is watched from later on
@@ -195,7 +195,7 @@
       sync();
       return;
     }
-    last = p;
+    lasts.set(e.pointerId, p);
     segment(p, [p[0] + 0.01, p[1]]);
     sync();
     if (canvas.setPointerCapture) {
@@ -207,12 +207,13 @@
     }
   });
   canvas.addEventListener("pointermove", (e) => {
+    const last = lasts.get(e.pointerId);
     if (!last) return;
     const p = point(e);
     segment(last, p);
-    last = p;
+    lasts.set(e.pointerId, p);
   });
-  for (const ev of ["pointerup", "pointercancel"]) canvas.addEventListener(ev, () => (last = null));
+  for (const ev of ["pointerup", "pointercancel"]) canvas.addEventListener(ev, (e) => lasts.delete(e.pointerId));
 
   // A random kaleidoscope pattern: loops and dots in a few colours, drawn 8 ways.
   function magicPattern() {
@@ -246,7 +247,7 @@
     const done = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const began = root.performance.now();
     let n = 0;
-    last = null;
+    lasts.clear();
     if (base) ctx.putImageData(base, 0, 0);
     else blank();
     const frame = () => {

@@ -26,6 +26,7 @@
   let cells = [];
   let anchor = -1; // first corner, waiting for the second
   let dragFrom = -1;
+  let finger = null; // the one that is dragging: the newest one
   let preview = null;
 
   function start(size, r = rand) {
@@ -131,9 +132,10 @@
     if (i < 0 || !puzzle || Q.isSolved(puzzle, patches)) return;
     e.preventDefault();
     dragFrom = i;
+    finger = e.pointerId;
   });
   board.addEventListener("pointermove", (e) => {
-    if (dragFrom < 0) return;
+    if (dragFrom < 0 || e.pointerId !== finger) return;
     const i = cellAt(e);
     const next = i >= 0 && i !== dragFrom ? Q.rectBetween(puzzle.size, dragFrom, i) : null;
     if (JSON.stringify(next) !== JSON.stringify(preview)) {
@@ -142,7 +144,7 @@
     }
   });
   board.addEventListener("pointerup", (e) => {
-    if (dragFrom < 0) return;
+    if (dragFrom < 0 || e.pointerId !== finger) return;
     const from = dragFrom;
     const i = cellAt(e);
     dragFrom = -1;
@@ -154,7 +156,8 @@
     draw();
     check();
   });
-  board.addEventListener("pointercancel", () => {
+  board.addEventListener("pointercancel", (e) => {
+    if (e.pointerId !== finger) return;
     dragFrom = -1;
     preview = null;
     draw();

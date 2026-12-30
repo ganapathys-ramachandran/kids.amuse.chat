@@ -23,7 +23,7 @@
   let path = [];
   let hints = 0;
   let cells = [];
-  let dragging = false;
+  let dragging = null; // the finger that draws the trail: the newest one
 
   function start(size, r = rand) {
     puzzle = T.makePuzzle(size, r);
@@ -109,16 +109,16 @@
   board.addEventListener("pointerdown", (e) => {
     const i = cellAt(e);
     if (i < 0) return;
-    dragging = true;
+    dragging = e.pointerId;
     e.preventDefault();
     tap(i, true);
   });
   board.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
+    if (dragging !== e.pointerId) return;
     const i = cellAt(e);
     if (i >= 0) tap(i, false);
   });
-  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) board.addEventListener(ev, () => (dragging = false));
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) board.addEventListener(ev, (e) => { if (dragging === e.pointerId) dragging = null; });
 
   hint.addEventListener("click", () => {
     if (!puzzle || T.isSolved(puzzle, path)) return;

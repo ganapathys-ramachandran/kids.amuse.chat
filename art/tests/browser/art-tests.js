@@ -72,6 +72,23 @@
       button("↩️ Undo").click();
       assert(!inked(w * 0.72, h * 0.8), "undone");
     });
+    test("two fingers draw two lines, never one between them", async () => {
+      const [w, h] = D.size();
+      const r = c.getBoundingClientRect();
+      const touch = (type, pointerId, x, y) => c.dispatchEvent(new PointerEvent(type, { clientX: r.left + x * r.width, clientY: r.top + y * r.height, pointerId, bubbles: true }));
+      touch("pointerdown", 1, 0.2, 0.1);
+      touch("pointerdown", 2, 0.8, 0.1); // a second child, or a resting palm
+      touch("pointermove", 1, 0.2, 0.2);
+      touch("pointermove", 2, 0.8, 0.2);
+      touch("pointerup", 2, 0.8, 0.2);
+      touch("pointermove", 1, 0.2, 0.3);
+      touch("pointerup", 1, 0.2, 0.3);
+      eq([[0.2, 0.15], [0.8, 0.15], [0.2, 0.25]].map(([x, y]) => inked(w * x, h * y)), [true, true, true], "both lines, and the first goes on when the second finger lifts");
+      eq([0.1, 0.12, 0.15, 0.18, 0.2].map((y) => inked(w * 0.5, h * y)), [false, false, false, false, false], "nothing between them");
+      button("↩️ Undo").click();
+      button("↩️ Undo").click();
+      assert(!inked(w * 0.2, h * 0.15) && !inked(w * 0.8, h * 0.15), "undone");
+    });
     test("🎲 Idea says what to draw, right above the paper, and leaves the drawing alone", async () => {
       const [w, h] = D.size();
       const line = $(".art-line");
@@ -407,6 +424,13 @@
       point("pointermove", J.dots()[0]);
       eq(J.joined(), 0);
       point("pointerdown", J.dots()[0]);
+      J.dots().slice(1).forEach((at) => point("pointermove", at));
+      assert(/A fish!/.test(said()), said());
+    });
+    test("another finger lifting doesn't stop the slide", async () => {
+      J.start("fish");
+      point("pointerdown", J.dots()[0]);
+      window.dispatchEvent(new PointerEvent("pointerup", { pointerId: 2 }));
       J.dots().slice(1).forEach((at) => point("pointermove", at));
       assert(/A fish!/.test(said()), said());
     });

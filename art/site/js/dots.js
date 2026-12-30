@@ -33,7 +33,7 @@
   let step = 1;
   let picture = null;
   let joined = 0; // how many dots are joined
-  let sliding = false;
+  const sliding = new Set(); // the fingers that are down
   let colour = 0;
   let nodes = [];
   let path = null;
@@ -82,7 +82,7 @@
   function start(p) {
     picture = p;
     joined = 0;
-    sliding = false;
+    sliding.clear();
     path = svg("path", { class: "dots-path", d: "", fill: "none" });
     nodes = p.dots.map(([x, y], i) => {
       const [tx, ty] = D.labelAt(p.dots, i);
@@ -135,7 +135,7 @@
   }
 
   function finish() {
-    sliding = false;
+    sliding.clear();
     path.setAttribute("fill", picture.fill);
     board.append(svg("g", { class: "dots-more" }, ...picture.more.map(([tag, attrs]) => svg(tag, attrs))));
     board.classList.add("done");
@@ -154,7 +154,7 @@
       path.setAttribute("fill", COLOURS[colour++ % COLOURS.length]);
       return;
     }
-    sliding = true;
+    sliding.add(e.pointerId);
     const [x, y] = place(e);
     if (nearNext(x, y, TAP)) return join();
     const other = D.dotNear(picture.dots, x, y, TAP);
@@ -167,9 +167,9 @@
     }
   });
   board.addEventListener("pointermove", (e) => {
-    if (sliding && !finished() && nearNext(...place(e), SLIDE)) join();
+    if (sliding.has(e.pointerId) && !finished() && nearNext(...place(e), SLIDE)) join();
   });
-  for (const over of ["pointerup", "pointercancel"]) root.addEventListener(over, () => { sliding = false; });
+  for (const over of ["pointerup", "pointercancel"]) root.addEventListener(over, (e) => sliding.delete(e.pointerId));
 
   stage.replaceChildren(
     el("div", { className: "row-buttons brushes", role: "group", "aria-label": "How many dots" }, ...levels.map((x) => x[1])),

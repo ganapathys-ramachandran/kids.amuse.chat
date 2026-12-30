@@ -24,7 +24,7 @@
   let running = false;
   let lastTime = 0;
   let frame = 0;
-  let swiping = false;
+  const swiping = new Set(); // the fingers that are down
   const nodes = new Map();
 
   function pickLevel(k) {
@@ -134,17 +134,17 @@
     return b && area.contains(b) ? Number(b.dataset.id) : 0;
   };
   area.addEventListener("pointerdown", (e) => {
-    swiping = true;
+    swiping.add(e.pointerId);
     e.preventDefault();
     const id = snackAt(e);
     if (id) cut(id);
   });
   area.addEventListener("pointermove", (e) => {
-    if (!swiping) return;
+    if (!swiping.has(e.pointerId)) return;
     const id = snackAt(e);
     if (id) cut(id);
   });
-  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) area.addEventListener(ev, () => (swiping = false));
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) area.addEventListener(ev, (e) => swiping.delete(e.pointerId));
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && running) {
       running = false;
