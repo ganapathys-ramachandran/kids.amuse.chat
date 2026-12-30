@@ -1454,30 +1454,38 @@
       eq(SG.state().hearts, 2);
       assert(/^Yuck! \d+ isn't one of the/.test($(".bot-line").textContent), $(".bot-line").textContent);
     });
-    test("two fingers slice: lifting one does not stop the other", async () => {
+    test("two fingers slice, even in one quick jump over a snack; lifting one does not stop the other", async () => {
       const area = $(".slice-area", stage);
       area.scrollIntoView({ block: "center" });
-      area.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 1, clientX: 0, clientY: 0 }));
-      area.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 2, clientX: 0, clientY: 0 }));
-      area.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1, clientX: 0, clientY: 0 }));
-      const inView = (x) => {
+      const at = (type, x, y, pointerId) => area.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId, clientX: x, clientY: y }));
+      const snackAt = (x, y) => { const hit = document.elementFromPoint(x, y); return hit && hit.closest(".snack"); };
+      // From just left of a good snack to just right of it, with nothing else in the way.
+      const across = (x) => {
         const n = $(`.snack[data-id="${x.id}"]`, stage);
         const r = n && n.getBoundingClientRect();
-        return r && n.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) ? n : null;
+        if (!r) return null;
+        const [from, to, y] = [r.left - 6, r.right + 6, r.top + r.height / 2];
+        if (snackAt(from, y) || snackAt(to, y) || !n.contains(snackAt(r.left + r.width / 2, y))) return null;
+        for (let k = from; k <= to; k += 2) if (snackAt(k, y) && snackAt(k, y) !== n) return null;
+        return [from, to, y];
       };
-      let node = null;
-      for (let k = 0; k < 200 && !node; k++) {
-        const good = SG.state().snacks.find((x) => x.good && !x.sliced && inView(x));
-        node = good && inView(good);
-        if (!node) SG.advance(0.1);
+      let way = null;
+      for (let k = 0; k < 200 && !way; k++) {
+        const good = SG.state().snacks.find((x) => x.good && !x.sliced && across(x));
+        way = good && across(good);
+        if (!way) SG.advance(0.1);
       }
-      assert(node, "a good snack in sight");
+      assert(way, "a good snack in sight");
+      const [from, to, y] = way;
       const before = SG.state().right;
-      finger("pointermove", node, 1);
+      at("pointerdown", from, y, 1);
+      at("pointerdown", from, y, 2);
+      at("pointerup", from, y, 1);
+      at("pointermove", to, y, 1);
       eq(SG.state().right, before, "the lifted finger slices nothing");
-      finger("pointermove", node, 2);
-      eq(SG.state().right, before + 1, "the other one does");
-      finger("pointerup", node, 2);
+      at("pointermove", to, y, 2);
+      eq(SG.state().right, before + 1, "the other one does, though it was never seen on the snack");
+      at("pointerup", to, y, 2);
     });
     test("a paused round carries on, even when the browser has translated the page", async () => {
       leaveAndReturn();

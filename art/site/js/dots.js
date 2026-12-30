@@ -33,7 +33,7 @@
   let step = 1;
   let picture = null;
   let joined = 0; // how many dots are joined
-  const sliding = new Set(); // the fingers that are down
+  const sliding = new Map(); // the fingers that are down, and where each one was last
   let colour = 0;
   let nodes = [];
   let path = null;
@@ -154,8 +154,8 @@
       path.setAttribute("fill", COLOURS[colour++ % COLOURS.length]);
       return;
     }
-    sliding.add(e.pointerId);
     const [x, y] = place(e);
+    sliding.set(e.pointerId, [x, y]);
     if (nearNext(x, y, TAP)) return join();
     const other = D.dotNear(picture.dots, x, y, TAP);
     if (other >= joined) {
@@ -167,7 +167,15 @@
     }
   });
   board.addEventListener("pointermove", (e) => {
-    if (sliding.has(e.pointerId) && !finished() && nearNext(...place(e), SLIDE)) join();
+    const from = sliding.get(e.pointerId);
+    if (!from || finished()) return;
+    const to = place(e);
+    sliding.set(e.pointerId, to);
+    // A quick finger jumps right over a dot: look at the places in between, too.
+    const steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 10));
+    for (let k = 1; k <= steps && !finished(); k++) {
+      if (nearNext(from[0] + ((to[0] - from[0]) * k) / steps, from[1] + ((to[1] - from[1]) * k) / steps, SLIDE)) join();
+    }
   });
   for (const over of ["pointerup", "pointercancel"]) root.addEventListener(over, (e) => sliding.delete(e.pointerId));
 

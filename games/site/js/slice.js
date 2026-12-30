@@ -25,7 +25,7 @@
   let lastTime = 0;
   let paused = false;
   let frame = 0;
-  const swiping = new Set(); // the fingers that are down
+  const swiping = new Map(); // the fingers that are down, and where each one was last
   const nodes = new Map();
 
   function pickLevel(k) {
@@ -134,21 +134,30 @@
   }
 
   // Tap or swipe: anything the finger passes over gets sliced.
-  const snackAt = (e) => {
-    const hit = document.elementFromPoint(e.clientX, e.clientY);
+  const snackAt = (x, y) => {
+    const hit = document.elementFromPoint(x, y);
     const b = hit && hit.closest ? hit.closest(".snack") : null;
     return b && area.contains(b) ? Number(b.dataset.id) : 0;
   };
   area.addEventListener("pointerdown", (e) => {
-    swiping.add(e.pointerId);
+    swiping.set(e.pointerId, { x: e.clientX, y: e.clientY });
     e.preventDefault();
-    const id = snackAt(e);
+    const id = snackAt(e.clientX, e.clientY);
     if (id) cut(id);
   });
   area.addEventListener("pointermove", (e) => {
-    if (!swiping.has(e.pointerId)) return;
-    const id = snackAt(e);
-    if (id) cut(id);
+    const f = swiping.get(e.pointerId);
+    if (!f) return;
+    // A quick finger jumps right over a snack: look at the places in between, too.
+    const steps = Math.ceil(Math.hypot(e.clientX - f.x, e.clientY - f.y) / 10);
+    const done = new Set(); // each snack once in a move
+    for (let k = 1; k <= steps; k++) {
+      const id = snackAt(f.x + ((e.clientX - f.x) * k) / steps, f.y + ((e.clientY - f.y) * k) / steps);
+      if (id && !done.has(id)) cut(id);
+      done.add(id);
+    }
+    f.x = e.clientX;
+    f.y = e.clientY;
   });
   for (const ev of ["pointerup", "pointercancel", "pointerleave"]) area.addEventListener(ev, (e) => swiping.delete(e.pointerId));
   document.addEventListener("visibilitychange", () => {

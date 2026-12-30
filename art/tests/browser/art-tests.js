@@ -446,6 +446,17 @@
       J.dots().slice(1).forEach((at) => point("pointermove", at));
       assert(/A fish!/.test(said()), said());
     });
+    test("a quick finger that shoots past every dot still joins them", async () => {
+      J.start("fish");
+      const dots = J.dots();
+      point("pointerdown", dots[0]);
+      for (let i = 1; i < dots.length; i++) { // from one side of each dot to the other, never seen on it
+        const [x, y] = dots[i];
+        point("pointermove", [x - 40, y]);
+        point("pointermove", [x + 40, y]);
+      }
+      assert(/A fish!/.test(said()), said());
+    });
     test("another finger lifting doesn't stop the slide", async () => {
       J.start("fish");
       point("pointerdown", J.dots()[0]);
