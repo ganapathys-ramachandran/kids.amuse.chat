@@ -1163,6 +1163,37 @@
       finger("pointermove", sq()[sol[3]], 2);
       eq(TG.path(), sol.slice(0, 3), "lifted: no more");
     });
+    test("a quick finger that skips squares leaves no gap, and a quick U-turn rubs nothing out", async () => {
+      const board = $(".trail", stage);
+      const at = (type, i, dx = 0, dy = 0) => { // dx, dy: how far from the middle of the square, in squares
+        const r = sq()[i].getBoundingClientRect();
+        board.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, clientX: r.left + r.width * (0.5 + dx), clientY: r.top + r.height * (0.5 + dy) }));
+      };
+      // A U-turn: a, b, c, d go round in a ring, and the finger is seen on b, then on d, having cut across a.
+      let k = -1;
+      for (let n = 0; n < 60 && k < 0; n++) {
+        button("New puzzle 🔄").click();
+        k = TG.puzzle().solution.findIndex((x, i, sol) => i + 3 < sol.length && TL.adjacent(TG.puzzle().size, x, sol[i + 3]));
+      }
+      assert(k >= 0, "a puzzle with a U-turn");
+      board.scrollIntoView({ block: "center" });
+      const { solution: sol, size } = TG.puzzle();
+      for (const i of sol.slice(0, k + 2)) sq()[i].click();
+      const [a, b, , d] = sol.slice(k, k + 4);
+      const [dx, dy] = [a, b].reduce(([x, y], i, n) => [x + (n ? -1 : 1) * (i % size), y + (n ? -1 : 1) * Math.floor(i / size)], [0, 0]); // the way from b to a
+      const [ex, ey] = [(d % size) - (a % size), Math.floor(d / size) - Math.floor(a / size)]; // and from a to d
+      at("pointerdown", b, dx * 0.4 - ex * 0.4, dy * 0.4 - ey * 0.4);
+      at("pointermove", d, dx * 0.4 - ex * 0.4, dy * 0.4 - ey * 0.4);
+      at("pointerup", d);
+      eq(TG.path().slice(0, k + 2), sol.slice(0, k + 2), "the trail is still there");
+      // Only the corners of the answer are seen, not the squares between them.
+      button("🧹 Clear").click();
+      const corners = sol.filter((x, i) => i === 0 || i === sol.length - 1 || sol[i + 1] - x !== x - sol[i - 1]);
+      corners.forEach((x, i) => at(i ? "pointermove" : "pointerdown", x));
+      at("pointerup", corners[corners.length - 1]);
+      eq(TG.path(), sol, "the whole trail");
+      button("New puzzle 🔄").click();
+    });
     test("a finger taps the right squares and is never scolded (its press and its click are one tap)", async () => {
       button("🧹 Clear").click();
       const sol = TG.puzzle().solution;

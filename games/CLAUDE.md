@@ -32,7 +32,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   Grids inside a box with `overflow: hidden` need `minmax(0, 1fr)`, or wide letters push the last column out of sight (Sudoku 9×9 too). `tests/test_narrow.py` opens each
   game's Advanced board and fails if a box hides something at its side.
 - **Tables read for facts** (2026-12-29): every word table and riddle. Fixed: the camel "carried water" and a star "fell" (our own Fibs call both fibs), and AARON was already drawing in the 1970s.
-- **A quick finger jumps**: a phone tells us only a few places on its way. Whatever a finger slides over (Rangoli, Snack Slice, Join the dots in Art) looks at the places in between, too (2026-12-30: a fast swipe cut no snack).
+- **A quick finger jumps**: a phone tells us only a few places on its way. Whatever a finger slides over (Rangoli, Snack Slice, Snail trail, Join the dots in Art) looks at the places in between, too (2026-12-30: a fast swipe cut no snack). In the trail they only add squares, never rub back.
 - **Letter snake** waits for the first arrow after ▶ Start (it used to hit the wall while a child was still reading). **Word search** has three
   levels (`LEVELS` in `words-logic.js`): 6×6 with four words, 8×8 with six, and 8×8 with some words downhill; 💡 Hint glows on a first letter.
   Slide a finger along a word, as on paper, or tap its two ends (2026-12-30; `lineTo` forgives a wobble).

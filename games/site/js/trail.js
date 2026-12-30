@@ -25,6 +25,7 @@
   let cells = [];
   let touched = false; // a finger or mouse has already moved the snail; the click that follows is the same tap
   let dragging = null; // the finger that draws the trail: the newest one
+  let last = null; // where that finger was last
 
   function start(size, r = rand) {
     puzzle = T.makePuzzle(size, r);
@@ -107,22 +108,31 @@
   }
 
   // Dragging: follow the finger (or mouse) across the squares.
-  const cellAt = (e) => {
-    const hit = document.elementFromPoint(e.clientX, e.clientY);
+  const cellAt = (x, y) => {
+    const hit = document.elementFromPoint(x, y);
     const b = hit && hit.closest ? hit.closest(".tc") : null;
     return b && board.contains(b) ? Number(b.dataset.i) : -1;
   };
   board.addEventListener("pointerdown", (e) => {
-    const i = cellAt(e);
+    const i = cellAt(e.clientX, e.clientY);
     if (i < 0) return;
     dragging = e.pointerId;
+    last = { x: e.clientX, y: e.clientY };
     e.preventDefault();
     touched = true;
     tap(i, true);
   });
   board.addEventListener("pointermove", (e) => {
     if (dragging !== e.pointerId) return;
-    const i = cellAt(e);
+    // A quick finger jumps over squares: look at the places in between, too. They only make the trail longer;
+    // rubbing back is for a square the finger was really seen on (a quick U-turn cuts across the trail).
+    const steps = Math.ceil(Math.hypot(e.clientX - last.x, e.clientY - last.y) / 8);
+    for (let k = 1; k < steps; k++) {
+      const between = cellAt(last.x + ((e.clientX - last.x) * k) / steps, last.y + ((e.clientY - last.y) * k) / steps);
+      if (between >= 0 && !path.includes(between)) tap(between, false);
+    }
+    last = { x: e.clientX, y: e.clientY };
+    const i = cellAt(e.clientX, e.clientY);
     if (i >= 0) tap(i, false);
   });
   for (const ev of ["pointerup", "pointercancel", "pointerleave"]) board.addEventListener(ev, (e) => { if (dragging === e.pointerId) dragging = null; });

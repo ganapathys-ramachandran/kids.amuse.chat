@@ -122,7 +122,7 @@ class BrowserTests(unittest.TestCase):
         self.check("rangoli", 8)
 
     def test_trail(self):
-        self.check("trail", 6)
+        self.check("trail", 7)
 
     def test_quilt(self):
         self.check("quilt", 6)
