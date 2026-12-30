@@ -478,7 +478,7 @@ test("songs come in groups, the easy ones first, and an easy one is short on not
 
 test("the newer tunes fill whole bars, so Listen keeps time", () => {
   // [beats in a bar, beats before the first full bar when the last bar is a full one]
-  for (const [id, bar, before] of [["haenschen", 8, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0]]) {
+  for (const [id, bar, before] of [["haenschen", 8, 0], ["clair", 16, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0]]) {
     const beats = L.parseSong(L.songById(id).notes).reduce((n, x) => n + x.beats, 0);
     assert.equal(beats % bar, before, `${id}: ${beats} beats`);
   }
@@ -489,6 +489,14 @@ test("Sarali varisai 1 goes up raga Mayamalavagowla and back down, and every Car
   const raga = ["Sa", "Ri₁", "Ga", "Ma", "Pa", "Da₁", "Ni"];
   assert.deepEqual(names("sarali1"), [...raga, "Sa", "Sa", ...raga.slice().reverse()]);
   for (const s of L.SONGS.filter((x) => x.group === "carnatic")) assert.deepEqual([...new Set(names(s.id))].sort(), raga.slice().sort(), s.id);
+});
+
+test("Au clair de la lune: the same line three times, another one third, and it ends where it began", () => {
+  const n = L.parseSong(L.songById("clair").notes).map((x) => `${x.midi}:${x.beats}`);
+  const [one, two, three, four] = [0, 11, 22, 33].map((i) => n.slice(i, i + 11).join(" "));
+  assert.equal(n.length, 44);
+  assert.ok(one === two && one === four && one !== three);
+  assert.equal(n[0].split(":")[0], n[43].split(":")[0]);
 });
 
 test("a lesson waits for the right note, counts tries, and finishes", () => {

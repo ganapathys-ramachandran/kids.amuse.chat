@@ -32,6 +32,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   London Bridge, When the Saints, This Old Man, Brahms' Lullaby (2026-12-28: notes checked against Wikipedia's scores, a harmonica tab and
   karnatik.com's lesson book; how long to hold each note in Saints and This Old Man is from memory). Buttons are in `SONG_GROUPS`, easy first. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
   `|` phrase); tests check every song fits the phone keyboard.
+  Au clair de la lune (2026-12-30): from the score on French Wikipedia, moved down from C to F so it needs only the white keys C to A. Auld Lang Syne doesn't fit: it spans 14 semitones, and the phone
+  keyboard has 12.
 - **The Carnatic exercises are in raga Mayamalavagowla** (2026-12-29): they were written on the white keys only, which is another scale. Checked with
   NIOS's Carnatic course and Wikipedia: Sa Ri₁ Ga₃ Ma₁ Pa Da₁ Ni₃, so C# and G#. A test keeps every exercise to those notes.
 - In the browser tests `eq` compares elements themselves (2026-12-29): as text every element was "{}", so a check like "this key glows" could never fail.
