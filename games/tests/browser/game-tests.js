@@ -1558,6 +1558,37 @@
       eq(CG.stars().length, 0);
       assert(/All the stars in \d+ moves/.test($(".bot-line").textContent), $(".bot-line").textContent);
     });
+    test("a piece can be dragged; a shaky tap is still a tap, and a wrong square leaves it where it was", async () => {
+      button("♜ Rook").click();
+      $(".chess").scrollIntoView({ block: "center", behavior: "instant" });
+      const at = (i) => { const r = sq(i).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const finger = (type, i, [x, y]) => sq(i).dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 3, pointerType: "touch", clientX: x, clientY: y }));
+      const click = (i) => sq(i).dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
+      const rook = () => CG.state().board.indexOf("R");
+      const drag = (from, to) => { finger("pointerdown", from, at(from)); finger("pointermove", from, at(to)); finger("pointerup", from, at(to)); click(from); };
+      const from = rook();
+      const to = CL.legalMoves(CG.state()).find((m) => m.from === from && !CG.stars().includes(m.to)).to;
+      eq([getComputedStyle(sq(from)).touchAction, getComputedStyle(sq(to)).touchAction], ["none", "manipulation"], "only a piece holds the page still");
+      finger("pointerdown", from, at(from));
+      finger("pointermove", from, at(from).map((v) => v + 3));
+      eq($$(".ghost-piece").length, 0, "a finger that shakes");
+      finger("pointermove", from, at(to));
+      eq([$$(".ghost-piece").length, $$(".cb.lifted").length], [1, 1], "the piece is in the hand");
+      finger("pointerup", from, at(to));
+      click(from); // some browsers send one: it must not bring the rook back
+      eq([rook(), $$(".ghost-piece").length, $$(".cb.lifted").length], [to, 0, 0]);
+      const no = [...Array(64).keys()].find((i) => i !== to && !CL.legalMoves(CG.state()).some((m) => m.to === i));
+      drag(to, no);
+      eq(rook(), to, "a rook doesn't go there");
+      finger("pointerdown", to, at(to));
+      finger("pointermove", to, [-50, -50]);
+      finger("pointerup", to, [-50, -50]);
+      eq([rook(), $$(".ghost-piece").length], [to, 0], "let go beside the board");
+      finger("pointerdown", from, at(from)); // a plain tap on another square
+      finger("pointerup", from, at(from));
+      click(from);
+      eq(rook(), from);
+    });
     test("mate in one: a wrong move is undone, the right one is checkmate", async () => {
       button("🧩 Mate in one · Intermediate").click();
       eq(CG.puzzle(), 0);

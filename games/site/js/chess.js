@@ -1,5 +1,5 @@
 // Chess corner: ♞ Meet the pieces (collect stars to learn how each piece moves), 🧩 Mate in one
-// (puzzles), and 🤖 Play Botty (a full game against Gentle or Clever Botty). Tap a piece, then a square.
+// (puzzles), and 🤖 Play Botty (a full game against Gentle or Clever Botty). Tap a piece, then a square, or drag it there.
 // Nothing is saved.
 (function (root) {
   "use strict";
@@ -20,7 +20,10 @@
   const board = root.GamesUI.boardKeys(el("div", { className: "chess", role: "group", "aria-label": "Chess board" }));
   const squares = Array.from({ length: 64 }, (_, i) => {
     const b = el("button", { type: "button", className: `cb ${(Math.floor(i / 8) + (i % 8)) % 2 ? "dark" : "light"}`, "data-i": String(i) });
-    b.addEventListener("click", () => tap(i));
+    b.addEventListener("click", (e) => {
+      if (!e.detail || !dropped) tap(i);
+      dropped = false;
+    });
     return b;
   });
   board.append(...squares);
@@ -40,6 +43,8 @@
   let solved = new Set();
   let hintAt = -1;
   let busy = false;
+  let drag = null; // the finger that carries a piece
+  let dropped = false; // the click after a drag is not a tap
   // Play Botty
   let botty = "gentle";
   let past = [];
@@ -67,6 +72,7 @@
       const cls = [`cb ${(Math.floor(i / 8) + (i % 8)) % 2 ? "dark" : "light"}`];
       if (p) cls.push(C.colourOf(p) === "w" ? "pw" : "pb");
       if (i === selected) cls.push("sel");
+      if (drag && drag.ghost && i === drag.from) cls.push("lifted");
       if (targets.has(i)) cls.push(p || targets.get(i).ep ? "hit" : "dot");
       if (last && (i === last.from || i === last.to)) cls.push("last");
       if (inCheck && i === check) cls.push("check");
@@ -200,7 +206,7 @@
     undo.addEventListener("click", takeBack);
     fresh.addEventListener("click", () => !busy && startGame());
     actions.replaceChildren(undo, fresh);
-    line.textContent = `You're White, ${C.BOTTIES[botty].label} is Black. Tap a piece, then where it should go.`;
+    line.textContent = `You're White, ${C.BOTTIES[botty].label} is Black. Drag a piece, or tap it and then a square.`;
     draw();
   }
 
@@ -246,12 +252,17 @@
 
   /* ---------- Tapping ---------- */
 
+  function yourTurn() {
+    if (busy || !state) return false;
+    if (mode === "meet") return stars.length > 0;
+    if (mode === "mate") return C.status(state) !== "checkmate";
+    return state.turn === "w" && C.status(state) === "play";
+  }
+  const isMine = (i) => Boolean(state.board[i]) && C.colourOf(state.board[i]) === "w";
+
   function tap(i) {
-    if (busy || !state) return;
-    if (mode === "meet" && !stars.length) return;
-    if (mode === "mate" && C.status(state) === "checkmate") return;
-    if (mode === "play" && (state.turn !== "w" || C.status(state) !== "play")) return;
-    const mine = state.board[i] && C.colourOf(state.board[i]) === "w";
+    if (!yourTurn()) return;
+    const mine = isMine(i);
     if (selected >= 0) {
       const m = C.legalMoves(state).find((x) => x.from === selected && x.to === i);
       if (m) {
@@ -269,6 +280,45 @@
       if (why) line.textContent = why;
     } else if (mode !== "meet") selected = -1;
     draw();
+  }
+
+  /* ---------- Dragging: the same as tapping the piece, then the square where it lands ---------- */
+
+  const squareAt = (e) => squares.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+  board.addEventListener("pointerdown", (e) => {
+    dropped = false;
+    const i = squareAt(e);
+    if (drag || i < 0 || e.button > 0 || !yourTurn() || !isMine(i)) return;
+    drag = { id: e.pointerId, from: i, x: e.clientX, y: e.clientY, ghost: null };
+    // Followed on the whole page: a mouse may leave the board and come back.
+    for (const ev of ["pointermove", "pointerup", "pointercancel"]) document.addEventListener(ev, carry);
+  });
+  function carry(e) {
+    if (e.pointerId !== drag.id) return;
+    const side = squares[0].offsetWidth;
+    if (e.type === "pointermove") {
+      if (!drag.ghost) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < side / 3) return; // a finger that shakes while it taps
+        const { from } = drag;
+        if (selected !== from) tap(from);
+        drag.ghost = el("span", { className: "cb pw ghost-piece", "aria-hidden": "true", textContent: squares[from].textContent });
+        drag.ghost.style.width = `${side}px`;
+        stage.append(drag.ghost);
+        draw();
+      }
+      drag.ghost.style.left = `${e.clientX - side / 2}px`;
+      drag.ghost.style.top = `${e.clientY - side * (e.pointerType === "touch" ? 0.9 : 0.5)}px`; // a finger would hide it
+      return;
+    }
+    for (const ev of ["pointermove", "pointerup", "pointercancel"]) document.removeEventListener(ev, carry);
+    const { from, ghost } = drag;
+    drag = null;
+    if (!ghost) return; // a tap: its click comes next
+    ghost.remove();
+    draw();
+    dropped = true;
+    const to = squareAt(e);
+    if (e.type === "pointerup" && to >= 0 && to !== from && selected === from) tap(to);
   }
 
   stage.replaceChildren(el("div", { className: "row-buttons chess-modes" }, ...Object.values(modeButtons)), options, line, board, actions);
