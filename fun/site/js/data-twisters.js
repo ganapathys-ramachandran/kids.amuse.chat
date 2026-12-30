@@ -217,7 +217,7 @@
   "lang": "🥟 Mandarin",
   "who": "bao",
   "line": "吃葡萄不吐葡萄皮。",
-  "sound": "chī pútáo bù tǔ pútáo pí",
+  "sound": "chī pútao bù tǔ pútao pí",
   "meaning": "Eat grapes, and don't spit out the grape skins."
  },
  {

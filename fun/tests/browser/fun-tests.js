@@ -191,6 +191,21 @@
       await ready();
       assert(/The next morning/.test(lastBubble()) && labels().some((l) => /Make it a book/.test(l)) && labels().some((l) => /A new story/.test(l)), labels().join());
     });
+  } else if (TOOL === "riddles") {
+    test("a child can make a riddle of their own, and go back to the others", async () => {
+      await tap("Make my own");
+      for (const step of ["Got one", "It's got something", "I know"]) {
+        assert(labels().length === 1, labels().join());
+        await tap(step);
+      }
+      assert(/What am I\?$/.test(lastBubble()) && labels().length === 2, lastBubble());
+      await tap("gave up");
+      await tap("Make another one");
+      for (const step of ["Got one", "It's got something", "I know", "They got it", "Riddle me"]) await tap(step);
+      assert(rows.some((r) => plain(r.riddle) === lastBubble()), lastBubble());
+      for (const step of ["I know it", "Show me", "I was wrong"]) await tap(step);
+      assert(labels().some((l) => /Make my own/.test(l)), "also after an answer");
+    });
   } else if (TOOL === "fib") {
     test("a true thing is never called a fib, and the fib is caught", async () => {
       await tap("ready");

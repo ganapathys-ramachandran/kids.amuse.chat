@@ -38,7 +38,7 @@ The chat at /fun/twisters/. Mostly old ones that belong to everybody. `sound` sa
 | 🥨 German | brezel | In Ulm, um Ulm und um Ulm herum. | in oolm, oom oolm oont oom oolm hehroom | In Ulm, around Ulm, and all the way round Ulm. (Ulm is a real city!) |
 | 🥨 German | brezel | Zwischen zwei Zwetschgenzweigen zwitschern zwei Schwalben. | tsvishen tsvy tsvetshgen-tsvygen tsvitshern tsvy shvalben | Between two plum tree twigs, two swallows are twittering. |
 | 🥟 Mandarin | bao | 四是四，十是十。 | sì shì sì, shí shì shí | Four is four, ten is ten. |
-| 🥟 Mandarin | bao | 吃葡萄不吐葡萄皮。 | chī pútáo bù tǔ pútáo pí | Eat grapes, and don't spit out the grape skins. |
+| 🥟 Mandarin | bao | 吃葡萄不吐葡萄皮。 | chī pútao bù tǔ pútao pí | Eat grapes, and don't spit out the grape skins. |
 | 🥟 Mandarin | bao | 妈妈骑马，马慢，妈妈骂马。 | māma qí mǎ, mǎ màn, māma mà mǎ | Mum rides a horse, the horse is slow, Mum tells off the horse. (Poor horse!) |
 | 🥟 Mandarin | bao | 红凤凰，粉凤凰，红粉凤凰。 | hóng fènghuáng, fěn fènghuáng, hóngfěn fènghuáng | A red phoenix, a pink phoenix, a rosy pink phoenix. |
 | 🍕 Italian | pizza | Trentatré trentini entrarono a Trento, tutti e trentatré trotterellando. | trenta-treh trenteenee entrarono ah trento, toottee eh trenta-treh trotterellando | Thirty-three people from Trento came into Trento, all thirty-three of them trotting. |
