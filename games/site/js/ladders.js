@@ -138,7 +138,7 @@
   function describe(m) {
     const kid = m.who === "kid";
     const { token, name: plain } = L.PLAYERS[m.who];
-    const name = together() ? `${token} ${plain}` : plain;
+    const name = `${token} ${plain}`; // the face from the board, for those who don't read yet
     const deed = L.noteAbout(plain, m.note);
     const bounce = m.bounced ? " Too far! Bounced back." : "";
     if (m.via === "ladder") return `${name} rolled ${m.roll}.${bounce} 🪜 ${deed}! Climb up to ${m.to}.`;
@@ -146,14 +146,15 @@
     return `${name} rolled ${m.roll}.${bounce} Now on ${m.to}.`;
   }
 
-  async function turn(who) {
+  // `before` is what your own turn said: Botty's goes under it, or your good deed is gone before you have read it.
+  async function turn(who, before = "") {
     const n = L.rollDie(rand);
     die.textContent = FACES[n - 1];
     const r = L.play(state, n);
     state = r.state;
     const m = r.move;
     await animate(m);
-    const text = describe(m);
+    const text = before + describe(m);
     say(line, text);
     root.GamesUI.inSight(line); // it's below the dice: on a small phone nobody saw who climbed or slid
     if (state.winner) {
@@ -163,16 +164,17 @@
         : `${text} ${who === "kid" ? "🎉 You win! Well played!" : "🤖 Botty wins this time! Rematch?"}`);
       roll.disabled = true;
     }
+    return text;
   }
 
   roll.addEventListener("click", async () => {
     if (busy || !state || state.winner || state.turn === "botty") return;
     busy = true;
     roll.disabled = true;
-    await turn(state.turn);
+    const mine = await turn(state.turn);
     if (state.turn === "botty" && !state.winner) {
       await sleep(700);
-      await turn("botty");
+      await turn("botty", `${mine}\n`);
     }
     busy = false;
     if (!state.winner) ready();

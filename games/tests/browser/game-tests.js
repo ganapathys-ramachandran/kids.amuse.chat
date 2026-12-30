@@ -1557,7 +1557,9 @@
       button("🎲 Roll").click();
       await waitFor(() => !LG.busy(), "both turns");
       eq(LG.state().turns, 2);
-      assert(/Botty rolled \d/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      const words = $(".bot-line");
+      assert(/^🧒 You rolled \d.+\n🤖 Botty rolled \d/.test(words.textContent), `your turn is still there to read: ${words.textContent}`);
+      eq(getComputedStyle(words).whiteSpace, "pre-line", "each on a line of its own");
       const p = LG.state().pos;
       eq(LG.shown(), p);
       assert($$(".tokens", stage).some((x) => x.textContent.includes("🤖")), "Botty's token is on the board");

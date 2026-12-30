@@ -140,7 +140,7 @@ function next() {
       words: (w, $) => { const g = w.WordsGame, c = ([x, y]) => $(".letter")[y * g.size + x]; for (const p of g.placed) { c(p.cells[0]).click(); c(p.cells.at(-1)).click(); } return "New grid 🔄"; },
       memory: (w, $) => { const at = {}; w.MemoryGame.state().deck.forEach((id, i) => (at[id] = at[id] || []).push(i)); for (const pair of Object.values(at)) for (const i of pair) $(".card")[i].click(); return "Play again 🔄"; },
       chess: (w, $, b) => { b("🧩 Mate in one · Intermediate").click(); const m = w.ChessLogic.matingMoves(w.ChessGame.state())[0]; w.ChessGame.tap(m.from); w.ChessGame.tap(m.to); return "Next puzzle"; },
-      ladders: async (w, $, b) => { b("🎲 Roll").click(); for (let k = 0; k < 80 && !/^Botty rolled/.test($(".bot-line")[0].textContent); k++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 200)); return "🎲 Roll"; },
+      ladders: async (w, $, b) => { b("🎲 Roll").click(); for (let k = 0; k < 80 && !/Botty rolled/.test($(".bot-line")[0].textContent); k++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 200)); return "🎲 Roll"; },
       spot: (w, $, b) => { for (let k = 0; k < 8; k++) { b("🤖 AI-made").click(); if (k < 7) b("Next picture ▶").click(); } return "Play again 🔄"; },
     }[(page.match(/^games\\/(\\w+)\\/index/) || [])[1]];
     if (wins) {
