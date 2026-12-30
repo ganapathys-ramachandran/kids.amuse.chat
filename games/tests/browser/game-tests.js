@@ -1198,6 +1198,24 @@
       button("Drop").click();
       eq(TG.state().board.filter(Boolean).length, squares, "landed");
     });
+    test("two rows at once are cheered once, not again with every move of the next block", async () => {
+      const s = TG.state();
+      const before = s.board.slice();
+      s.piece = { kind: "box", colour: "yellow", cells: [[0, 0], [0, 1], [1, 0], [1, 1]] };
+      s.pos = { r: 0, c: 3 };
+      s.board.fill("");
+      for (let c = 0; c < 8; c++) if (c !== 3 && c !== 4) s.board[12 * 8 + c] = s.board[13 * 8 + c] = "red";
+      const parties = () => window.GamesUI.celebrations().parties;
+      const had = parties();
+      button("Drop").click();
+      eq(TG.state().lines, s.lines + 2);
+      eq(parties(), had + 1, "one party");
+      button("Move left").click();
+      button("Turn").click();
+      button("Move right").click();
+      eq(parties(), had + 1, "and only one");
+      TG.state().board.splice(0, before.length, ...before);
+    });
     test("a paused game carries on, even when the browser has translated the page", async () => {
       const before = JSON.stringify(TG.state().board);
       leaveAndReturn();

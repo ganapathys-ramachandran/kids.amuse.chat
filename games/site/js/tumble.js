@@ -93,7 +93,9 @@
 
   function act(fn) {
     if (!timer || state.over) return;
-    state = fn(state);
+    const next = fn(state);
+    if (next === state) return; // against the wall: nothing happened, so nothing to say or cheer again
+    state = next;
     after();
   }
 

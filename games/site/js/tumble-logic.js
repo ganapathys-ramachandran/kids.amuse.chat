@@ -66,7 +66,7 @@
 
   function shift(s, dc) {
     if (s.over || !fits(s.board, s.piece.cells, s.pos.r, s.pos.c + dc)) return s;
-    return { ...s, pos: { r: s.pos.r, c: s.pos.c + dc } };
+    return { ...s, pos: { r: s.pos.r, c: s.pos.c + dc }, last: -1 };
   }
 
   // Turn the piece; if it bumps a wall or block, try nudging it sideways a little.
@@ -74,7 +74,7 @@
     if (s.over) return s;
     const cells = turn(s.piece.cells);
     for (const dc of [0, -1, 1, -2, 2]) {
-      if (fits(s.board, cells, s.pos.r, s.pos.c + dc)) return { ...s, piece: { ...s.piece, cells }, pos: { r: s.pos.r, c: s.pos.c + dc } };
+      if (fits(s.board, cells, s.pos.r, s.pos.c + dc)) return { ...s, piece: { ...s.piece, cells }, pos: { r: s.pos.r, c: s.pos.c + dc }, last: -1 };
     }
     return s;
   }
