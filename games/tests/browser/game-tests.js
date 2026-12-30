@@ -1308,6 +1308,23 @@
       sq()[0].click();
       eq(QG.patches().length, 0);
     });
+    test("the words count the squares while a finger drags", async () => {
+      const said = () => $(".bot-line").textContent;
+      const at = (type, b, dx = 0) => {
+        const r = b.getBoundingClientRect();
+        b.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX: r.left + r.width / 2 + dx, clientY: r.top + r.height / 2 }));
+      };
+      sq()[0].scrollIntoView({ block: "center" });
+      at("pointerdown", sq()[0]);
+      for (const [i, words] of [[1, "2 squares."], [6, "4 squares."], [12, "9 squares."], [0, "1 square."]]) {
+        at("pointermove", sq()[i]);
+        assert(said().startsWith(words), said());
+      }
+      at("pointermove", sq()[1]);
+      at("pointerup", sq()[0], -2000); // let go beside the quilt
+      eq(QG.patches().length, 0);
+      assert(/^No patch/.test(said()), said());
+    });
     test("hints finish a 6x6 quilt", async () => {
       button("6×6 · Advanced").click();
       eq(sq().length, 36);

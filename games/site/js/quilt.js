@@ -140,6 +140,8 @@
     const next = i >= 0 && i !== dragFrom ? Q.rectBetween(puzzle.size, dragFrom, i) : null;
     if (JSON.stringify(next) !== JSON.stringify(preview)) {
       preview = next;
+      const n = next ? Q.cellsOf(puzzle.size, next).length : 1;
+      line.textContent = `${n} square${n === 1 ? "" : "s"}. Let go when it's right! 🧵`; // counts along, so nobody lets go to find out
       draw();
     }
   });
@@ -149,7 +151,10 @@
     const i = cellAt(e);
     dragFrom = -1;
     preview = null;
-    if (i < 0) return draw();
+    if (i < 0) {
+      line.textContent = "No patch this time. Try again!";
+      return draw();
+    }
     if (i === from) return tap(i);
     anchor = -1;
     lay(from, i);
