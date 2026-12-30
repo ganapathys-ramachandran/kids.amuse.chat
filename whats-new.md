@@ -6,6 +6,8 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 😴 | The sleeping giant | a story: even drums can't wake him | stories/ramayana/sleeping-giant/ |
+| 2026-12-30 | 🥁 | Give me a beat | Music's beat maker, under Advanced | music/ |
 | 2026-12-30 | 🥣 | Narada's bowl of oil | a story: don't spill a drop! | stories/little-gods/narada-and-the-oil/ |
 | 2026-12-30 | 🔔 | New Year's Day | grapes, bells and a big jump | fun/festivals/ |
 | 2026-12-30 | 🎆 | Fireworks | colour them over a little town | art/colour/#fireworks |
