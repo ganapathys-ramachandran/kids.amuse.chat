@@ -962,6 +962,8 @@
     setLayout("standard");
     for (const name of ["standard", "advanced"]) $("layout-" + name).addEventListener("click", () => setLayout(name));
     // Jump to what Advanced added. Scrolling only: no #anchors, so the address never changes.
+    $("jump-learn").addEventListener("click", () => jumpTo($("learn-title")));
+    $("jump-drums").addEventListener("click", () => jumpTo($("drums-title")));
     $("jump-knobs").addEventListener("click", () => jumpTo($("knobs-title")));
     $("jump-groove").addEventListener("click", () => jumpTo($("groove-title")));
     for (const name of L.NAMINGS) $("names-" + name).addEventListener("click", () => setNaming(name));

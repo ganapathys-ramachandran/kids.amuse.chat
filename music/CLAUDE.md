@@ -24,6 +24,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   Choir (saws through an "aah" formant bank), Bubble Bass (pitch drops an octave into each note). Each
   has a one-line "about"; originals say they were made up with help from an AI. **Note names**: `C D E` or Carnatic sargam
   `Sa Ri Ga` with C as Sa (black keys Ri₁, Ga₁, Ma₂, Da₁, Ni₁).
+- **Two buttons under the keys** (2026-12-30: "🎵 Learn a song ↓", "🥁 Drums ↓"): the first screen of a phone shows only the piano, and nothing said there was more below. They also
+  lead from a finished song back to the list.
 - **Learn a song** (both layouts): pick a song, the next key glows (`.key.guide`), the lesson waits for
   the right key (gentle "a little higher/lower" hint, no timer or score), note strip shows progress,
   Listen plays it on the current instrument (Done cancels), From the top restarts. Songs are only

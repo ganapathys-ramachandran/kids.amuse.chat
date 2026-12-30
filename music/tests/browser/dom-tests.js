@@ -939,6 +939,21 @@
     eq(location.href, before, "jumping never changes the address");
   });
 
+  test("the songs and the drums can be seen from the piano: two buttons under the keys go there and keep the address", () => {
+    fresh();
+    const before = location.href;
+    for (const [button, title] of [["#jump-learn", "#learn-title"], ["#jump-drums", "#drums-title"]]) {
+      const at = $(button).getBoundingClientRect().top;
+      assert(at > $("#keyboard").getBoundingClientRect().bottom && at < $(".sound-title").getBoundingClientRect().top, button + " is right under the keys");
+      let went = null;
+      $(title).scrollIntoView = () => { went = title; };
+      $(button).click();
+      delete $(title).scrollIntoView;
+      eq(went, title);
+    }
+    eq(location.href, before);
+  });
+
   /* ---------- v3: learn a mridangam rhythm ---------- */
 
   const pad = (id) => $("#pad-" + id);

@@ -226,6 +226,8 @@ button { font: inherit; color: inherit; }
 /* The lesson moves right above the keys or the pads it is played on (app.js). Its notes are one line that follows the tune,
    and its words always take two lines, so the keys never shift under a finger. */
 .lesson { margin: 0 0 0.6rem; scroll-margin-top: 7.5rem; }
+.further { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.5rem; } /* the songs and drums are below the first screen */
+#learn-title { scroll-margin-top: 8rem; }
 .sound-title { margin: 0.8rem 0 0.4rem; font-size: 0.95rem; }
 .lesson-title { margin: 0; font-size: 1rem; }
 .lesson-from { margin: 0.1rem 0 0.5rem; color: var(--muted); font-size: 0.85rem; }
