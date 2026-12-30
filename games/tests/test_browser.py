@@ -101,10 +101,10 @@ class BrowserTests(unittest.TestCase):
         self.check("rhythm", 5)
 
     def test_abc(self):
-        self.check("abc", 4)
+        self.check("abc", 5)
 
     def test_tamil(self):
-        self.check("tamil", 4)
+        self.check("tamil", 5)
 
     def test_trace(self):
         self.check("trace", 18)

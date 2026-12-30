@@ -720,6 +720,25 @@
       assert(!shown(button("Next train ▶")));
       noNull();
     });
+    test("nobody gets stuck: two misses, and the right letter glows; the next word is another one", () => {
+      let last = null;
+      for (let k = 0; k < 12; k++) {
+        button("Next train ▶").hidden = false;
+        button("Next train ▶").click();
+        const t = G.target();
+        assert(t.join("") !== last, `${last} twice in a row`);
+        last = t.join("");
+      }
+      const t = G.target();
+      const wrong = $$(".tile", stage).find((b) => b.textContent !== t[0]);
+      wrong.click();
+      eq($$(".tile.glow", stage).length, 0, "one miss: try again");
+      wrong.click();
+      eq($$(".tile.glow", stage).map((b) => b.textContent), [t[0]]);
+      assert(/is glowing/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      tile(t[0]).click();
+      eq($$(".tile.glow", stage).length, 0, "found: no more glowing");
+    });
   }
 
   /* ---------- ABC train ---------- */
@@ -756,6 +775,25 @@
       button("Next train ▶").click();
       eq(A.placed(), []);
       assert(!shown(button("Next train ▶")));
+    });
+    test("nobody gets stuck: two misses, and the right letter glows; the next word is another one", () => {
+      let last = null;
+      for (let k = 0; k < 12; k++) {
+        button("Next train ▶").hidden = false;
+        button("Next train ▶").click();
+        const t = A.target();
+        assert(t.join("") !== last, `${last} twice in a row`);
+        last = t.join("");
+      }
+      const t = A.target();
+      const wrong = $$(".tile", stage).find((b) => b.textContent !== t[0]);
+      wrong.click();
+      eq($$(".tile.glow", stage).length, 0, "one miss: try again");
+      wrong.click();
+      eq($$(".tile.glow", stage).map((b) => b.textContent), [t[0]]);
+      assert(/is glowing/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      tile(t[0]).click();
+      eq($$(".tile.glow", stage).length, 0, "found: no more glowing");
     });
   }
 

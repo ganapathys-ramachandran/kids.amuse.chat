@@ -34,6 +34,7 @@
   let placed = [];
   let sent = 0;
   let word = null;
+  const help = root.GamesUI.helper(tiles);
 
   function drawTrain() {
     const cars = target.map((_, i) => el("span", { className: "car" + (placed[i] ? " full" : ""), textContent: placed[i] || "" }));
@@ -43,13 +44,13 @@
 
   function round() {
     placed = [];
-    word = null;
+    help.right();
     next.hidden = true;
     train.classList.remove("leaving");
     picture.textContent = "";
     let letters;
     if (mode === "spell" && WORDS.length) {
-      word = WORDS[Math.floor(rand() * WORDS.length)];
+      word = root.GamesUI.another(WORDS, word);
       target = word.list.slice();
       letters = T.spellTiles(target, 2, POOL, rand);
       picture.textContent = word.picture;
@@ -74,14 +75,16 @@
 
   function tap(b, letter) {
     if (!T.nextOk(target, placed, letter)) {
-      say(line, mode === "spell"
+      const psst = help.wrong(target[placed.length]);
+      say(line, (mode === "spell"
         ? `Not that one! Say the word slowly: ${word ? word.word : ""}… ${picture.textContent}`
-        : (placed.length ? `Hmm, which ${mode === "num" ? "number" : "letter"} comes after ${placed[placed.length - 1]}? 🤔` : `Which ${mode === "num" ? "number" : "letter"} comes first? 🤔`));
+        : (placed.length ? `Hmm, which ${mode === "num" ? "number" : "letter"} comes after ${placed[placed.length - 1]}? 🤔` : `Which ${mode === "num" ? "number" : "letter"} comes first? 🤔`)) + psst);
       b.classList.remove("shake");
       void b.offsetWidth;
       b.classList.add("shake");
       return;
     }
+    help.right();
     placed.push(letter);
     b.hidden = true;
     drawTrain();

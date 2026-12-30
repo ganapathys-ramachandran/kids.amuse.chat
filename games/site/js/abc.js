@@ -19,6 +19,8 @@
   let target = [];
   let placed = [];
   let sent = 0;
+  let row = null;
+  const help = root.GamesUI.helper(tiles);
 
   function drawTrain() {
     const cars = target.map((_, i) => el("span", { className: "car" + (placed[i] ? " full" : ""), textContent: placed[i] || "" }));
@@ -28,6 +30,7 @@
 
   function round() {
     placed = [];
+    help.right();
     next.hidden = true;
     train.classList.remove("leaving");
     let letters;
@@ -37,7 +40,7 @@
       picture.textContent = "";
       line.textContent = `Put the letters in ABC order, starting with ${target[0]}! 🚃`;
     } else {
-      const row = WORDS[Math.floor(rand() * WORDS.length)];
+      row = root.GamesUI.another(WORDS, row);
       target = row.word.split("");
       letters = W.spellTiles(row.word, 2, rand);
       picture.textContent = row.picture;
@@ -56,14 +59,16 @@
   function tap(b, letter) {
     if (!W.nextOk(target, placed, letter)) {
       const want = target[placed.length];
-      say(line, mode === "order"
+      const psst = help.wrong(want);
+      say(line, (mode === "order"
         ? (placed.length ? `Hmm, which letter comes after ${placed[placed.length - 1]}? 🤔` : `Which letter comes first? 🤔`)
-        : `Not that one! Look at the picture again. ${picture.textContent}`);
+        : `Not that one! Look at the picture again. ${picture.textContent}`) + psst);
       b.classList.remove("shake");
       void b.offsetWidth;
       b.classList.add("shake");
       return want;
     }
+    help.right();
     placed.push(letter);
     b.hidden = true;
     drawTrain();

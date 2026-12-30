@@ -227,6 +227,7 @@ a.corner:hover { border-color: var(--accent); }
   color: var(--accent); font: inherit; font-size: 1.4rem; font-weight: 800; cursor: pointer;
 }
 .tile:disabled { opacity: 0.45; }
+.tile.glow { background: #ffe066; color: #2b2622; border: 4px solid #2b2622; } /* the letter that is wanted, after two misses */
 .tile.shake { animation: shake 0.3s; }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 

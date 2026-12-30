@@ -163,5 +163,30 @@
   const dailyRand = (game, size) => root.GamesLogic.seeded(today() * 97 + [...String(game)].reduce((n, ch) => n * 31 + ch.charCodeAt(0), size) % 1000003);
   const DAILY_NOTE = "📅 Today's puzzle! Everyone gets this same one, so compare with friends. A new one comes tomorrow.";
 
-  root.GamesUI = { el, rand, sleep, starsText, say, celebrate, celebrations, inSight, playBox, boardKeys, today, dailyRand, DAILY_NOTE };
+  // Nobody gets stuck on a letter train: after two misses in a row, the letter that is wanted glows.
+  function helper(tiles) {
+    let misses = 0;
+    const find = (letter) => [...tiles.children].find((b) => !b.hidden && b.textContent === letter);
+    return {
+      right() {
+        misses = 0;
+        for (const b of tiles.children) b.classList.remove("glow");
+      },
+      wrong(letter) { // what to add to the words: nothing yet, or where to look
+        misses += 1;
+        if (misses < 2 || !find(letter)) return "";
+        find(letter).classList.add("glow");
+        return ` Psst: ${letter} is glowing. ✨`;
+      },
+    };
+  }
+
+  // Any one of the list, but not the one that was just there.
+  function another(list, last) {
+    const others = list.filter((x) => x !== last);
+    const from = others.length ? others : list;
+    return from[Math.floor(rand() * from.length)];
+  }
+
+  root.GamesUI = { helper, another, el, rand, sleep, starsText, say, celebrate, celebrations, inSight, playBox, boardKeys, today, dailyRand, DAILY_NOTE };
 })(typeof window !== "undefined" ? window : undefined);
