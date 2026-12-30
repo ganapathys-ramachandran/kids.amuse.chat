@@ -310,6 +310,25 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertEqual(remote[0].get("referrerpolicy"), "no-referrer", rel)
             self.assertEqual(page.html.count('<p class="visits" hidden>'), 1, rel)
 
+    def test_a_shared_story_shows_its_name_and_picture(self):
+        """What a chat app shows when a story's address is sent to somebody. Only the app reads it: a visitor's browser fetches nothing."""
+        address = "https://" + (ROOT.parent / "home" / "CNAME").read_text(encoding="utf-8").strip()
+        checked = 0
+        for page in SITE.glob("*/*/**/index.html"):
+            html = page.read_text(encoding="utf-8")
+            card = dict(re.findall(r'<meta property="(og:[a-z_:]+)" content="([^"]*)">', html))
+            place = page.parent.relative_to(SITE).as_posix()
+            with self.subTest(page=place):
+                self.assertIn(card["og:title"], html[html.index("<h1>"):])
+                self.assertEqual(card["og:description"], re.search(r'<meta name="description" content="([^"]*)">', html)[1])
+                self.assertEqual(card["og:url"], f"{address}/stories/{place}/")
+                picture = SITE / "pictures" / Path(*page.parent.relative_to(SITE).parts[:2]).with_suffix(".webp")
+                self.assertEqual("og:image" in card, picture.exists())
+                if picture.exists():
+                    self.assertEqual(card["og:image"], f"{address}/stories/{picture.relative_to(SITE).as_posix()}")
+                    checked += 1
+        self.assertGreater(checked, 300)
+
     def test_only_known_external_links_and_safe_new_tabs(self):
         found = set()
         for rel, page in self.pages.items():
