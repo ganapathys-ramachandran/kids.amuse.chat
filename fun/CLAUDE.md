@@ -13,7 +13,7 @@ Served at https://kids.amuse.chat/fun/.
   scolded). `js/fun-logic.js` is pure (dealing without repeats, story filling, of the day). One small script per kind of chat.
 - **One hello, then the choices** (2026-12-28): a step-by-step chat has one `hello` row, with any safety rule in it (tested), so the first tap is already a choice.
   `settle()` in `fun-chat.js` never slides the start of the newest answer under the header (tested).
-- `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
+- `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit, shadows): `hello` rows, topics, `bye`. New ones need no code.
 - Links to other corners go under a chat: the `more` column in `chats.md` (plain links written by the builder, so the scripts still never set an address).
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
 - **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every
@@ -51,3 +51,6 @@ Served at https://kids.amuse.chat/fun/.
   orange's jacket (air pockets in the peel: CSIRO Double Helix, FLEET "Sinking Oranges"), bendy water (static on a comb: UCL, National Geographic Kids;
   no balloon, because a burst one is a choking danger, and the last line keeps children away from wall sockets).
 - **Screen off, 14 places** (2026-12-29: 🛁 Bath time, whose first line is the rule: a grown-up stays the whole time, everybody sits, the phone keeps away from the water. 2026-12-28: 🚆 Train, bus or plane, quiet and in your seat, and 🧹 Tidying up, nothing sharp or glass): 🛒 At the shops (stay within reach of the trolley) and 🤒 Ill in bed (quiet, lying down; feeling worse means telling a grown-up).
+- **Shadow show** (2026-12-30; Screen off only asked "Can you make an elephant?"): a torch, never a flame or a hot lamp (tested). Bird, dog, rabbit and snail
+  are the well-known hand shapes (Art of Manliness, ParentCircle); crocodile, spider and elephant are plain to see. Left out: the deer or fox with two fingers
+  up, which is also a political sign in some countries. Kerala's tholpavakoothu and its 21 days: Wikipedia. Not yet tried on a real wall by a person.

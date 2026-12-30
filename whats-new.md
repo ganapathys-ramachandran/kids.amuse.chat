@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🔦 | Shadow show | a dog on the wall, made with hands | fun/shadows/ |
 | 2026-12-30 | 🔔 | New Year's Day | grapes, bells and a big jump | fun/festivals/ |
 | 2026-12-30 | 🤔 | Make a riddle | your own, from a thing in the room | fun/riddles/ |
 | 2026-12-30 | 📕 | Make it a book | a story you choose, then fold a book | fun/story/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-29 | 🍚 | Kubera's feast | a story: can anyone fill up Ganesha? | stories/little-gods/kuberas-feast/ |
 | 2026-12-29 | ✏️ | Write a paragraph | Magic pencil, in seven languages | games/trace/ |
 | 2026-12-29 | 🦢 | Five Nalas | a story: which one is the real one? | stories/mahabharata/damayanti/ |
-| 2026-12-29 | 🌱 | Clever seed | grow one and see which way is up | fun/tryit/ |

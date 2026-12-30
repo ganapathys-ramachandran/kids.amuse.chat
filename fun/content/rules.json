@@ -12,5 +12,6 @@
  "feelings": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "screenoff": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "tryit": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
- "festivals": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}}
+ "festivals": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
+ "shadows": {"min_rows": 20, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}}
 }

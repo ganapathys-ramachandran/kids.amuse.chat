@@ -127,3 +127,13 @@ test("no chilli in the experiments: its powder hurts in the eyes, and a sign on 
   for (const r of TRYIT) assert.doesNotMatch(r.topic + r.tap, /🌶/u, r.topic);
   assert.match(TRYIT.find((r) => /Running pepper/.test(r.topic)).say, /ground black pepper \(not chilli!\)/);
 });
+
+test("the shadow show is safe in a dark room, and every animal is more than a shape", () => {
+  const SHADOWS = require("../site/js/data-shadows.js");
+  const hello = SHADOWS.filter((r) => r.topic === "hello");
+  assert.equal(hello.length, 1, "one hello, then the choices");
+  for (const rule of [/clear the floor/, /never shine it in anybody's eyes/, /no candles or hot lamps/]) assert.match(hello[0].say, rule);
+  for (const t of L.groups(SHADOWS, "topic").filter((t) => t !== "hello" && t !== "bye")) {
+    assert.ok(SHADOWS.filter((r) => r.topic === t).length >= 3, `${t}: how to hold your hands, make it move, then something to do with it`);
+  }
+});
