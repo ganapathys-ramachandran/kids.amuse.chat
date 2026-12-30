@@ -623,7 +623,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 /* A phone turned sideways: the header scrolls away, and Magic pencil's whole paper sits beside its words and buttons */
 @media screen and (min-width: 35rem) and (max-height: 28rem) {
   .site-header { position: static; }
-  #game > .trace-pad { max-width: min(100%, 136svh - 1rem); }
+  #game > .trace-pad { max-width: min(100%, 136vh - 1rem); max-width: min(100%, 136svh - 1rem); }
   .trace-foot .bot-line { padding: 0; margin: 0.2rem 0; border: 0; background: none; font-size: 0.9rem; line-height: 1.25; }
   #game:has(> .trace-pad) .row-buttons { gap: 0.25rem; margin: 0.25rem 0; }
   #game:has(> .trace-pad) .btn { font-size: 0.75rem; padding: 0.3rem 0.5rem; }
@@ -636,13 +636,14 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game:has(> div > .word-grid) > div:last-child { display: contents; }
   #game:has(> div > .word-grid) > div > :not(.word-grid) { grid-column: 2; min-width: 0; }
   #game > :is(.play-box, .chess, .sudoku, .ladders, .memory, .quilt, .trail, .rangoli), #game > div > .word-grid { grid-column: 1; grid-row: 1 / -1; margin: 0 auto; }
-  #game > :is(.chess, .sudoku, .ladders, .quilt, .trail, .rangoli), #game > div > .word-grid, .play-box:has(> .snake-board), .snake-board { width: 100%; max-width: min(100%, 100svh - 1rem); }
-  #game > .memory { width: 100%; max-width: 75svh; gap: 0.3rem; }
-  .memory .card { aspect-ratio: auto; height: calc(25svh - 0.6rem); gap: 0; }
+  #game > :is(.chess, .sudoku, .ladders, .quilt, .trail, .rangoli), #game > div > .word-grid, .snake-board { width: 100%; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
+  .play-box:has(> .snake-board) { width: 100%; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
+  #game > .memory { width: 100%; max-width: 75vh; max-width: 75svh; gap: 0.3rem; }
+  .memory .card { aspect-ratio: auto; height: calc(25vh - 0.6rem); height: calc(25svh - 0.6rem); gap: 0; }
   .cb { font-size: 1.6rem; }
   .game > .robot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 1rem; align-items: start; }
   .game > .robot > :not(.robot-grid) { grid-column: 2; min-width: 0; }
-  .game > .robot > .robot-grid { grid-column: 1; grid-row: 1 / -1; margin: 0 auto; max-width: min(100%, 100svh - 1rem); }
+  .game > .robot > .robot-grid { grid-column: 1; grid-row: 1 / -1; margin: 0 auto; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
   .game > .robot > .bot-line.above { min-height: 0; }
   /* …in small print, so what a child needs next is on the screen, too */
   #game:not(:has(> .trace-pad)) .btn.small { font-size: 0.78rem; padding: 0.3rem 0.55rem; }
@@ -652,8 +653,8 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game:not(:has(> .trace-pad)) .bot-line { margin: 0.25rem 0; padding: 0.4rem 0.7rem; font-size: 0.95rem; line-height: 1.3; }
   .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } /* Rhythm copycat: all four drums, and the words */
   .snake-word { white-space: normal; font-size: 1.15rem; letter-spacing: 0.08em; margin-top: 0; }
-  .tumble { width: min(16rem, 57svh - 0.6rem); } /* 14 rows of 8 */
-  .slice-area { aspect-ratio: auto; height: calc(100svh - 1rem); max-height: none; margin: 0; }
+  .tumble { width: min(16rem, 57vh - 0.6rem); width: min(16rem, 57svh - 0.6rem); } /* 14 rows of 8 */
+  .slice-area { aspect-ratio: auto; height: calc(100vh - 1rem); height: calc(100svh - 1rem); max-height: none; margin: 0; }
   .play-cover { padding-top: 1.2rem; }
 }
 /* Very large letters (a phone set to 150% text): rem follows the reader's own size, so 18rem is never an ordinary phone. */
@@ -680,3 +681,13 @@ button, summary { -webkit-user-select: none; user-select: none; }
 
 /* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
 @media (forced-colors: active) { .face, .swatch, .rangoli, .quilt, .trail, .sudoku, .snake-board, .tumble, .tumble-next, .chess, .ladders, .word-grid, .slice-area { forced-color-adjust: none; } }
+
+/* A browser from before 2023 cannot mix colours: plain ones (tests/test_older_browsers.py) */
+@supports not (color: color-mix(in srgb, red, red)) {
+  .robot-grid .cell.trail { background: rgba(232, 89, 12, 0.22); }
+  .letter.picked { background: rgba(232, 89, 12, 0.25); }
+  .letter.found { background: rgba(47, 158, 68, 0.3); }
+  .letter.starts { background: rgba(224, 164, 58, 0.45); }
+  .sq.sel { background: rgba(232, 89, 12, 0.25); }
+  .sq.clash { background: rgba(224, 49, 49, 0.18); }
+}

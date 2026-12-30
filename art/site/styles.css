@@ -134,7 +134,7 @@ a.corner:hover { border-color: var(--accent); }
 .stickers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
 .sticker { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }
 .sticker[aria-pressed="true"] { border-color: var(--accent); }
-@media (max-width: 30rem) and (max-height: 40rem) { .art-line + .colour-page { max-width: max(14rem, 100svh - 14.5rem); } } /* a low screen: the whole picture under its colours */
+@media (max-width: 30rem) and (max-height: 40rem) { .art-line + .colour-page { max-width: max(14rem, 100vh - 14.5rem); max-width: max(14rem, 100svh - 14.5rem); } } /* a low screen: the whole picture under its colours */
 @media (max-width: 30rem) { /* colours, brushes and the paper on one small screen */
   .swatches { flex-wrap: nowrap; gap: 0.25rem; align-items: center; }
   .paints + .art-line { min-height: 2.6em; margin: 0.2rem 0; font-size: 0.95rem; line-height: 1.3; display: grid; place-items: center; } /* two lines, so the picture never jumps */
@@ -228,7 +228,8 @@ body { word-spacing: 0.06em; }
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; }
-  body:has(.art-page) > :not(main), .art-page > :not(#art), #art > :not(.colour-page, .pad, .print-only) { display: none !important; }
+  body:has(.art-page) > :not(main) { display: none !important; }
+  .art-page > :not(#art), #art > :not(.colour-page, .pad, .print-only) { display: none !important; }
   .art-page, #art { max-width: none; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   .dots-pad { background: #fff; }
   .colour-page { max-width: min(100%, 80vh); border: 0; break-inside: avoid; }
@@ -292,8 +293,8 @@ body { word-spacing: 0.06em; }
 /* A phone turned sideways: the header scrolls away, and the whole paper fits the low screen (scripts bring it into view) */
 @media screen and (min-width: 35rem) and (max-height: 28rem) {
   .site-header { position: static; }
-  #art > :is(.colour-page, .dots-pad) { max-width: min(100%, 100svh - 0.8rem); }
-  #art > .pad:not(.dots-pad) { max-width: min(100%, 125svh - 1rem); }
+  #art > :is(.colour-page, .dots-pad) { max-width: min(100%, 100vh - 0.8rem); max-width: min(100%, 100svh - 0.8rem); }
+  #art > .pad:not(.dots-pad) { max-width: min(100%, 125vh - 1rem); max-width: min(100%, 125svh - 1rem); }
   #art > :is(.swatches, .row-buttons, .art-line) { margin-block: 0.2rem; }
   #art > .swatches { flex-wrap: nowrap; gap: 0.2rem; align-items: center; }
   .swatches .swatch { flex: 1 1 0; min-width: 0; width: auto; height: auto; aspect-ratio: 1; line-height: 1; font-size: 0.7rem; }

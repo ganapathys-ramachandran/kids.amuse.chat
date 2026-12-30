@@ -317,7 +317,8 @@ body { word-spacing: 0.06em; }
 @media print {
   @page { margin: 14mm; }
   body { background: #fff; }
-  body:has(.story) > :not(main), .story > :is(.lang-menu, .reader-bar, .next-story, .back, .visits), .story .art, .story .btn, .riddle details { display: none !important; }
+  body:has(.story) > :not(main) { display: none !important; }
+  .story > :is(.lang-menu, .reader-bar, .next-story, .back, .visits), .story .art, .story .btn, .riddle details { display: none !important; }
   .story, .story.inside { display: block; max-width: none; margin: 0; padding: 0; }
   .story h1 { float: none; margin: 0 0 0.6rem; font-size: 1.5rem; }
   .story .cover { float: none; display: block; width: auto; max-width: 100%; max-height: 75mm; margin: 0 auto 0.8rem; }

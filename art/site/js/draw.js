@@ -301,7 +301,7 @@
   });
 
   stage.replaceChildren(
-    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches.slice(0, -1), rainbow, swatches.at(-1)),
+    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches.slice(0, -1), rainbow, swatches[swatches.length - 1]),
     el("div", { className: "row-buttons brushes" }, ...sizes.map((x) => x[1])),
     el("div", { className: "row-buttons brushes" }, ...modes.map((x) => x[1])),
     el("div", { className: "idea" }, idea, line), // above the paper, where it is seen

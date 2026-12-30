@@ -54,7 +54,7 @@ body {
   line-height: 1.5;
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: 100vh; min-height: 100dvh;
 }
 
 a { color: var(--accent); }
@@ -489,3 +489,10 @@ button, summary { -webkit-user-select: none; user-select: none; }
 
 /* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
 @media (forced-colors: active) { .face, .pixels, .meter, .quiz-tray, .quiz-blocks { forced-color-adjust: none; } }
+
+/* A browser from before 2023 cannot mix colours: plain ones (tests/test_older_browsers.py) */
+@supports not (color: color-mix(in srgb, red, red)) {
+  .robot-grid .cell.trail { background: rgba(232, 89, 12, 0.22); }
+  .msg.chapter .bubble { background: rgba(224, 164, 58, 0.14); }
+  .trace-guide { fill: rgba(134, 128, 120, 0.4); }
+}

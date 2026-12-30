@@ -119,7 +119,7 @@
 
   function page(name, rand) {
     if (name === "mandala") return mandala(rand);
-    if (!Object.hasOwn(SCENES, name)) return null;
+    if (!Object.prototype.hasOwnProperty.call(SCENES, name)) return null;
     const { label, draw } = SCENES[name];
     return { name: label.replace(/^\S+ /, ""), viewBox: [300, 300], shapes: number(draw(tools, (n) => pick(rand, n))) };
   }
