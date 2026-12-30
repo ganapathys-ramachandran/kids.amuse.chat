@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const A = require("../site/js/art-logic.js");
+const readFile = (f) => require("node:fs").readFileSync(require("node:path").join(__dirname, "../..", f), "utf8");
 const { IDEAS, dealer } = require("../site/js/ideas.js");
 const Dots = require("../site/js/dots-pictures.js");
 
@@ -137,6 +138,8 @@ test("patterned and rainbow paints", () => {
 test("🎲 ideas are short, all different, and dealt once each before any comes again", () => {
   assert.ok(IDEAS.length >= 40, `${IDEAS.length} ideas`);
   assert.equal(new Set(IDEAS.map((i) => i.toLowerCase())).size, IDEAS.length);
+  assert.ok(IDEAS.filter((i) => i.startsWith("👫 Two of you: ")).length >= 4, "some are for two");
+  assert.ok(readFile("art/CLAUDE.md").includes(`${IDEAS.length} silly things to draw`), "art/CLAUDE.md says how many");
   for (const idea of IDEAS) {
     assert.ok(idea.length <= 60 && idea === idea.trim() && !/[<>]|https?:/.test(idea), idea);
     assert.ok(!/\b(gun|knife|sword|blood|kill|dead|fat|ugly|stupid|meat|chicken|sausage|burger|egg)\b/i.test(idea), idea);
@@ -177,17 +180,15 @@ test("join the dots: the right number of dots, far enough apart for a finger, wi
   }
   assert.equal(Dots.dotNear(Dots.PICTURES[0].dots, 1, 1, 30), -1);
   const n = Dots.PICTURES.length;
-  const read = (f) => require("node:fs").readFileSync(require("node:path").join(__dirname, "../..", f), "utf8");
   for (const [file, words] of [["art/site/index.html", "surprise pictures"], ["README.md", "join-the-dots surprises"], ["art/CLAUDE.md", "hidden pictures"]]) {
-    assert.ok(read(file).includes(`${n} ${words}`), `${file} should say ${n} ${words}`);
+    assert.ok(readFile(file).includes(`${n} ${words}`), `${file} should say ${n} ${words}`);
   }
 });
 
 test("the pages say how many colouring pictures there really are", () => {
   const scenes = Object.keys(require("../site/js/scenes.js").SCENES).length; // and the mandala, which is new every time
-  const read = (f) => require("node:fs").readFileSync(require("node:path").join(__dirname, "../..", f), "utf8");
   for (const [file, words] of [["home/index.html", `colour ${scenes + 1} pictures`], ["README.md", `${scenes + 1} colouring pages`],
     ["art/site/index.html", `${scenes + 1} colouring pages`], ["art/site/index.html", `${scenes + 1} pictures to tap`], ["art/CLAUDE.md", `${scenes} more pictures`]]) {
-    assert.ok(read(file).includes(words), `${file} should say "${words}"`);
+    assert.ok(readFile(file).includes(words), `${file} should say "${words}"`);
   }
 });
