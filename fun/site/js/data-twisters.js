@@ -254,6 +254,48 @@
   "line": "W Szczebrzeszynie chrząszcz brzmi w trzcinie.",
   "sound": "f shcheb-zheh-shinyeh hshonshch bzhmee f tsh-cheenyeh",
   "meaning": "In Szczebrzeszyn, a beetle buzzes in the reeds. (It's a real town, with a statue of a beetle playing the fiddle!)"
+ },
+ {
+  "lang": "🥖 French",
+  "who": "baguette",
+  "line": "Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ?",
+  "sound": "leh shoh-set duh larshee-dooshess son-tell sesh, arshee-sesh?",
+  "meaning": "Are the archduchess's socks dry, really, really dry?"
+ },
+ {
+  "lang": "🥖 French",
+  "who": "baguette",
+  "line": "Trois tortues trottaient sur un trottoir très étroit.",
+  "sound": "trwah tortoo trotteh soor un trottwahr treh-zeh-trwah",
+  "meaning": "Three tortoises were trotting along a very narrow pavement."
+ },
+ {
+  "lang": "🥖 French",
+  "who": "baguette",
+  "line": "Tonton, ton thé t'a-t-il ôté ta toux ?",
+  "sound": "tohn-tohn, tohn teh tah-teel oh-teh tah too?",
+  "meaning": "Uncle, did your tea take away your cough?"
+ },
+ {
+  "lang": "🍙 Japanese",
+  "who": "onigiri",
+  "line": "すもももももももものうち",
+  "sound": "sumomo mo momo mo momo no oochee",
+  "meaning": "Plums and peaches are both a kind of peach. (Count the も: that's mo, eight times!)"
+ },
+ {
+  "lang": "🍙 Japanese",
+  "who": "onigiri",
+  "line": "となりのきゃくは よくかきくうきゃくだ",
+  "sound": "tonaree no kyakoo wa yokoo kakee koo kyakoo da",
+  "meaning": "The guest next door is a guest who eats lots of persimmons."
+ },
+ {
+  "lang": "🍙 Japanese",
+  "who": "onigiri",
+  "line": "うらにわには にわ、にわには にわ、にわとりがいる",
+  "sound": "oora-neewa nee wa neewa, neewa nee wa neewa, neewatoree ga eeroo",
+  "meaning": "Two chickens in the back garden, two in the front garden. (*Niwa* is garden, and *ni wa* is two birds!)"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

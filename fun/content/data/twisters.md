@@ -44,3 +44,9 @@ The chat at /fun/twisters/. Mostly old ones that belong to everybody. `sound` sa
 | 🍕 Italian | pizza | Trentatré trentini entrarono a Trento, tutti e trentatré trotterellando. | trenta-treh trenteenee entrarono ah trento, toottee eh trenta-treh trotterellando | Thirty-three people from Trento came into Trento, all thirty-three of them trotting. |
 | 🥔 Polish | pierog | Stół z powyłamywanymi nogami. | stoow s povi-wami-vanimi nogami | A table with its legs broken off. |
 | 🥔 Polish | pierog | W Szczebrzeszynie chrząszcz brzmi w trzcinie. | f shcheb-zheh-shinyeh hshonshch bzhmee f tsh-cheenyeh | In Szczebrzeszyn, a beetle buzzes in the reeds. (It's a real town, with a statue of a beetle playing the fiddle!) |
+| 🥖 French | baguette | Les chaussettes de l'archiduchesse sont-elles sèches, archi-sèches ? | leh shoh-set duh larshee-dooshess son-tell sesh, arshee-sesh? | Are the archduchess's socks dry, really, really dry? |
+| 🥖 French | baguette | Trois tortues trottaient sur un trottoir très étroit. | trwah tortoo trotteh soor un trottwahr treh-zeh-trwah | Three tortoises were trotting along a very narrow pavement. |
+| 🥖 French | baguette | Tonton, ton thé t'a-t-il ôté ta toux ? | tohn-tohn, tohn teh tah-teel oh-teh tah too? | Uncle, did your tea take away your cough? |
+| 🍙 Japanese | onigiri | すもももももももものうち | sumomo mo momo mo momo no oochee | Plums and peaches are both a kind of peach. (Count the も: that's mo, eight times!) |
+| 🍙 Japanese | onigiri | となりのきゃくは よくかきくうきゃくだ | tonaree no kyakoo wa yokoo kakee koo kyakoo da | The guest next door is a guest who eats lots of persimmons. |
+| 🍙 Japanese | onigiri | うらにわには にわ、にわには にわ、にわとりがいる | oora-neewa nee wa neewa, neewa nee wa neewa, neewatoree ga eeroo | Two chickens in the back garden, two in the front garden. (*Niwa* is garden, and *ni wa* is two birds!) |

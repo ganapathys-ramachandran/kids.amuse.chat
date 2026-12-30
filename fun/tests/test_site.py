@@ -177,5 +177,16 @@ class FunSiteTests(unittest.TestCase):
                          (REPO / "shared" / "js" / "visits.js").read_text(encoding="utf-8"))
 
 
+class FriendsTests(unittest.TestCase):
+    def test_every_friend_who_speaks_has_a_name_a_face_and_a_colour(self):
+        site = Path(__file__).resolve().parents[1] / "site"
+        speakers = {w for f in (site / "js").glob("data-*.js") for w in re.findall(r'"who": "([a-z]+)"', f.read_text(encoding="utf-8"))}
+        chat, css = (site / "js/fun-chat.js").read_text(encoding="utf-8"), (site / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("baguette", speakers)
+        for who in sorted(speakers):
+            for needle, text in ((f'{who}: "', chat), (f".face-{who} {{", css), (f".who-{who}", css)):
+                self.assertIn(needle, text, who)
+
+
 if __name__ == "__main__":
     unittest.main()

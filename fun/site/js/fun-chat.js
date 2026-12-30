@@ -3,7 +3,7 @@
 (function (root) {
   "use strict";
   const NAMES = { idly: "Idly", dosa: "Dosai", poori: "Poori", vada: "Vadai", pongal: "Pongal", churro: "Churro", brezel: "Brezel", bao: "Bao",
-    taco: "Taco", falafel: "Falafel", onigiri: "Onigiri", injera: "Injera", pierog: "Pieróg", pizza: "Margherita" };
+    taco: "Taco", falafel: "Falafel", onigiri: "Onigiri", injera: "Injera", pierog: "Pieróg", pizza: "Margherita", baguette: "Baguette" };
   const PAUSE = 550; // a moment between bubbles, so a punchline can land
   const KEEP = 60; // older bubbles go, so a long giggle doesn't slow the page down
 

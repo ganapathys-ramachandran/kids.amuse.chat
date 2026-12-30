@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🥖 | Slippery French | and Japanese: six new tongue twisters | fun/twisters/ |
 | 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |
 | 2026-12-30 | 🍆 | King Brinjal | colour him, moustache and all | art/colour/#brinjalking |
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 📕 | Make it a book | a story you choose, then fold a book | fun/story/ |
 | 2026-12-30 | 😴 | The sleeping giant | a story: even drums can't wake him | stories/ramayana/sleeping-giant/ |
 | 2026-12-30 | 🥁 | Give me a beat | Music's beat maker, under Advanced | music/ |
-| 2026-12-30 | 🥣 | Narada's bowl of oil | a story: don't spill a drop! | stories/little-gods/narada-and-the-oil/ |
