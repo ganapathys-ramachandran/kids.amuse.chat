@@ -79,6 +79,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
    user chose the name "Sacred stories" and "Ramayana first")
 - `content/stories/categories.md`: key, emoji, name per language (🕉️ sacred "Sacred stories", 🦁 fables). Each
   book.md has `category:`; shelves show category headings (h2) with books (h3) under them, in table order.
+- **Buttons to the bookshelf** (2026-12-30): the main categories, above the two daily cards, made by `build.py` from `categories.md`; on a phone the books start two screens down.
 - **Foldable bookshelf** (user, 2026-12-27: "Sacred stories can be folded… Ithihasa puranangal", "Book shelf is good idea"): a category
   row can sit `under` another: 📜 Itihasas (Ramayana, Mahabharata) and 🌸 Puranas (Thiruvilaiyadal, Little Stories) are under sacred.
   Each book is a `<details>` cover on a wooden shelf, closed at first, no JavaScript. "← All stories" links to `#book-<id>`, which is

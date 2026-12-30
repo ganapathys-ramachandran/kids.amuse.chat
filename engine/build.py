@@ -45,7 +45,7 @@ STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
 UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
-           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo")
+           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "bookshelf")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
 SHELF_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor")
@@ -889,6 +889,10 @@ def stories_for(part: Path) -> dict[Path, str]:
                            f'      <p class="shelf-blurb" id="book-{book["id"]}">{esc(bm["blurb"])}</p>\n      <ul class="corners">\n'
                            + "\n".join(cards) + "\n      </ul>\n    </details>")
         shelves.append("    </div>")
+        # Buttons to the bookshelf: the two daily cards fill a phone's first screen, and the books are below them.
+        jump = "\n".join([f'    <nav class="jump" aria-label="{esc(word("bookshelf", code))}">']
+                         + [f'      <a href="#cat-{key}"><span aria-hidden="true">{esc(row["emoji"])}</span> {esc(row.get(code) or row["en"])}</a>'
+                            for key, row in categories.items() if key in shown and row["under"] == "-"] + ["    </nav>"])
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))
         # 📅 Of the day: every story of the daily book, sayings with a `by:` spread among the rest. 🌙 Tonight: every `bedtime: yes` story, ones
         # from other books spread among the proverbs. In both, the first shows without JavaScript and js/of-the-day.js shows the one for
@@ -915,7 +919,7 @@ def stories_for(part: Path) -> dict[Path, str]:
         tonight = day_card("tonight", [(b["id"], s) for b, s in spread(gentle, lambda x: not x[0]["daily"])])
         values = {**site, "potd": potd, "tonight": tonight, "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
                   "pageTitle": esc(word("shelfTitle", code)), "description": esc(word("shelfDescription", code)),
-                  "heading": esc(word("heading", code)), "lead": esc(word("lead", code)), "langs": lang_menu,
+                  "heading": esc(word("heading", code)), "lead": esc(word("lead", code)), "langs": lang_menu, "jump": jump,
                   "shelves": "\n".join(shelves), "backHome": esc(word("backHome", code))}
         html = re.sub(r"\{\{(\w+)\}\}", lambda mm: values[mm.group(1)], shelf_template)
         out[part / "site" / ("index.html" if en else f"{code}/index.html")] = html

@@ -127,6 +127,16 @@ class StoriesSiteTests(unittest.TestCase):
                 self.assertIn(str(inside.count('class="corner"')), cover, f"{book}: the cover says how many stories")
             self.assertEqual(html.count('<div class="bookcase">'), 5, rel)
 
+    def test_buttons_above_the_daily_cards_lead_to_every_part_of_the_bookshelf(self):
+        # On a phone the two daily cards fill the first screen: without these, nothing says that there are books below.
+        for rel in SHELVES:
+            html = self.pages[rel].html
+            nav = re.search(r'<nav class="jump" aria-label="[^"]+">.*?</nav>', html, re.S)
+            self.assertLess(nav.start(), html.index('id="potd"'), rel)
+            parts = re.findall(r'<h2 class="category" id="([^"]+)"><span aria-hidden="true">[^<]+</span> ([^<]+)</h2>', html)
+            self.assertGreaterEqual(len(parts), 4, rel)
+            self.assertEqual(re.findall(r'<a href="#([^"]+)"><span aria-hidden="true">[^<]+</span> ([^<]+)</a>', nav.group(0)), parts, rel)
+
     def test_proverb_of_the_day_lists_every_proverb_with_one_showing(self):
         # User, 2026-12-07: "proverb of the day through Thenkachi Ko. Swaminathan stories" (our own stories in
         # his spirit, credited). Every proverb is in the card list; the first shows without JavaScript.
