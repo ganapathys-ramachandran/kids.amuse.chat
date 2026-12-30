@@ -21,5 +21,5 @@ So Varuna sent the sea rushing towards Madurai. The frightened people ran to the
 ## ☁️☁️☁️☁️
 Lord Shiva sent four great clouds from his matted hair. The clouds drank up all the sea water, and Madurai was safe.
 
-## 🌸🙏
-Varuna bathed in the golden lotus tank, and his pain went away. He bowed to Lord Shiva and asked to be forgiven.
+## 🎉🙏
+The people were overjoyed, and thanked Lord Shiva. But Varuna was not ready to say sorry. Not yet! He was already looking up at the sky.
