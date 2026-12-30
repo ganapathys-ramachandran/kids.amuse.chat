@@ -674,3 +674,6 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 
 /* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
 a, button, summary { touch-action: manipulation; }
+
+/* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
+@media (forced-colors: active) { .swatch, .rangoli, .quilt, .trail, .sudoku, .snake-board, .tumble, .tumble-next, .chess, .ladders, .word-grid, .slice-area { forced-color-adjust: none; } }

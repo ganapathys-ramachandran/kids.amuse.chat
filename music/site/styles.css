@@ -414,3 +414,6 @@ a.brand { color: var(--fg); text-decoration: none; }
 
 /* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
 a, button, summary { touch-action: manipulation; }
+
+/* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
+@media (forced-colors: active) { .logo, .keyboard, .pad, .fader, .knob { forced-color-adjust: none; } }

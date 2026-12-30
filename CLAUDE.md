@@ -86,6 +86,8 @@ together); private, free, no ads.
   says so and suggests loading the page again (`tests/test_patient.py`). A new empty box needs the same rule.
 - **Colour blindness** (2026-12-29; about 1 boy in 12): never tell anything by colour alone. All games were looked at as with red-green colour blindness: drums have names, a tapped colour says
   its name, Magic pencil's green dot has its number, and a clash in Sudoku has a wavy line as well as red (tested).
+- **High contrast mode** (2026-12-29; Windows and some browsers swap a page's colours for a few strong ones): words and buttons follow it, but where the colour is the thing itself
+  (paint pots, game boards, falling blocks, piano keys) the last rule of that part's `styles.css` keeps ours. Add a new board or palette there; `tests/test_high_contrast.py` compares the main ones.
 - In dark mode a colour that changes must never meet one that doesn't (white words on `--good`, `--fg` on a pale spot): `tests/test_contrast.py` finds them.
 - **Dark emoji in the dark** (2026-12-29): 👣 🐾 🌑 🎶 🐜 and a black cat all but vanished on a dark card. An element that holds only emoji (`.page .art`, `.who`, `.quiz-emoji`, `.abc-picture`,
   the picture beside Magic pencil's words) gets a thin light edge in dark mode (tested). Add a new one to its rule at the end of that part's `styles.css`.
