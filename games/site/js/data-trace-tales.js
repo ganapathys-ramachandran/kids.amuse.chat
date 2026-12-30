@@ -227,6 +227,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "sleeping-giant",
+  "title": "The Giant Who Wouldn't Wake Up",
+  "picture": "😴🥁",
+  "riddle": "Which big animals walked over the giant to wake him?",
+  "hint": "They have long trunks.",
+  "answer": "elephants"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "sleeping-giant",
+  "title": "எழுப்ப முடியாத கும்பகர்ணன்",
+  "picture": "😴🥁",
+  "riddle": "கும்பகர்ணனை எழுப்ப, எந்தப் பெரிய விலங்குகள் அவன் மேல் நடந்தன?",
+  "hint": "அவற்றுக்கு நீளமான தும்பிக்கை இருக்கும்.",
+  "answer": "யானைகள்"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "flying-mountain",
   "title": "The Flying Mountain",
   "picture": "⛰️💨",

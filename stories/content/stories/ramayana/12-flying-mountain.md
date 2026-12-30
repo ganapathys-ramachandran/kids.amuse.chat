@@ -10,7 +10,7 @@ answer: mountain
 ---
 
 ## 🏹😴
-In Lanka, a great battle began. One day, brave Lakshmana was hurt. He lay very still, as if he were fast asleep, and he would not wake up.
+The battle in Lanka grew fierce. One day, brave Lakshmana was hurt. He lay very still, as if he were fast asleep, and he would not wake up.
 
 ## 😢🤲
 Rama sat beside his brother and held him close. "Lakshmana has always been with me," he said, with tears in his eyes. "How can I go on without him?"
