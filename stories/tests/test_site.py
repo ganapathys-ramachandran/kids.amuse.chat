@@ -82,6 +82,15 @@ class StoriesSiteTests(unittest.TestCase):
     def setUp(self):
         self.pages = {rel: Page(rel) for rel in PAGES}
 
+    def test_a_book_does_not_count_its_own_stories(self):
+        # "Ten short episodes" was wrong as soon as the eleventh was written.
+        books = sorted((Path(__file__).resolve().parents[1] / "content" / "stories").glob("*/book*.md"))
+        self.assertGreater(len(books), 10)
+        for book in books:
+            blurb = re.search(r"^blurb: (.+)$", book.read_text(encoding="utf-8"), re.M).group(1)
+            self.assertNotRegex(blurb, r"(?i)\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty)( short| little| small)* (episodes|stories|tales|parts)\b", str(book))
+            self.assertNotRegex(blurb, r"(\d+|பத்து|பதினொரு|பதினொன்று|பன்னிரண்டு|பதின்மூன்று|பதினான்கு|பதினைந்து)( சின்ன\S*| சிறு)* (பகுதி|கதை)", str(book))
+
     def test_every_page_is_known(self):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))
