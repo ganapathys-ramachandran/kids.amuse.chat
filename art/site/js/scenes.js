@@ -397,6 +397,25 @@
       t.star(150, 222, 12), t.circle(116, 216, 6), t.circle(184, 216, 6),
       ...t.move("flicker", [112, 280], t.path("M 112 282 Q 94 266 112 248 Q 130 266 112 282 Z")), ...t.move("flicker", [150, 280], t.path("M 150 284 Q 130 266 150 246 Q 170 266 150 284 Z")), ...t.move("flicker", [188, 280], t.path("M 188 282 Q 170 266 188 248 Q 206 266 188 282 Z")),
     ] },
+    pongalcow: { label: "🐮 Pongal cow", group: "festive", draw: (t) => { // Mattu Pongal: painted horns, flowers and a bell
+      const both = (f) => [1, -1].flatMap((side) => f((x) => 150 - side * x)); // the left one, then the right one
+      const flower = (x, y) => t.move("sway", [x, 286], t.path(`M ${x - 4} ${y} L ${x + 4} ${y} L ${x + 4} 288 L ${x - 4} 288 Z`), t.star(x, y, 17), t.circle(x, y, 7));
+      return [
+        t.sky(), t.ground(232), ...t.move("spin", [266, 34], t.star(266, 34, 30)), t.circle(266, 34, 15), // the sun
+        ...flower(28, 250), ...flower(272, 250),
+        ...t.move("wag", [222, 226], t.path("M 218 232 Q 258 226 250 176 L 262 174 Q 276 240 220 248 Z"), t.path("M 246 180 Q 240 156 254 142 Q 272 156 266 178 Z")), // tail
+        ...both((x) => [t.rect(Math.min(x(52), x(26)), 240, 26, 44), t.rect(Math.min(x(54), x(24)), 278, 30, 14)]), // legs and hooves
+        t.ellipse(150, 216, 82, 50), t.ellipse(94, 239, 15, 11), t.ellipse(218, 217, 11, 16), // body and its patches
+        ...both((x) => [t.circle(x(62), 187, 12), t.circle(x(52), 211, 12), t.circle(x(32), 229, 12)]), // the garland
+        ...t.move("sway", [150, 226], t.path("M 132 256 Q 136 228 150 226 Q 164 228 168 256 Z"), t.circle(150, 261, 7)), // the bell
+        ...both((x) => [ // a horn in two colours, with a ball on its tip
+          t.path(`M ${x(36)} 106 Q ${x(88)} 92 ${x(74)} 38 Q ${x(60)} 74 ${x(14)} 92 Z`), t.path(`M ${x(78)} 64 Q ${x(79)} 50 ${x(74)} 38 Q ${x(68)} 56 ${x(54)} 68 Z`), t.circle(x(74), 34, 11)]),
+        ...both((x) => t.move("wag", [x(42), 124], t.path(`M ${x(38)} 112 Q ${x(76)} 94 ${x(102)} 118 Q ${x(78)} 144 ${x(40)} 136 Z`))),
+        t.path("M 108 106 Q 150 78 192 106 Q 202 150 184 188 Q 150 208 116 188 Q 98 150 108 106 Z"), // head
+        t.star(150, 112, 14), t.circle(126, 138, 9), t.circle(174, 138, 9),
+        t.ellipse(150, 180, 44, 27), t.ellipse(134, 175, 6, 8), t.ellipse(166, 175, 6, 8),
+      ];
+    } },
     fireworks: { label: "🎆 Fireworks", group: "festive", draw: (t) => [
       t.sky(), t.ground(270),
       ...firework(t, 84, 84, 74, 12), ...firework(t, 228, 70, 60, 10), ...firework(t, 168, 162, 42, 8),
