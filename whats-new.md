@@ -6,6 +6,9 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🥣 | Narada's bowl of oil | a story: don't spill a drop! | stories/little-gods/narada-and-the-oil/ |
+| 2026-12-30 | 🔔 | New Year's Day | grapes, bells and a big jump | fun/festivals/ |
+| 2026-12-30 | 🎆 | Fireworks | colour them over a little town | art/colour/#fireworks |
 | 2026-12-29 | 🖋️ | Ganesha's pen | a story: a very, very long one | stories/little-gods/ganesha-writes/ |
 | 2026-12-29 | 🍚 | Kubera's feast | a story: can anyone fill up Ganesha? | stories/little-gods/kuberas-feast/ |
 | 2026-12-29 | ✏️ | Write a paragraph | Magic pencil, in seven languages | games/trace/ |
@@ -13,4 +16,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-29 | 🌱 | Clever seed | grow one and see which way is up | fun/tryit/ |
 | 2026-12-28 | 🔢 | Join the dots | count along: what is hiding? | art/dots/ |
 | 2026-12-28 | 🏆 | Chess puzzles | win in one move, 30 times | games/chess/ |
-| 2026-12-28 | 🎲 | Snakes & Ladders | now for two, three or four | games/ladders/ |

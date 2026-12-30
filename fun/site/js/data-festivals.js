@@ -34,6 +34,30 @@
   "tap": "Next festival"
  },
  {
+  "topic": "🎆 New Year's Day",
+  "who": "taco",
+  "say": "**¡Feliz año nuevo!** (*feh-lees ah-nyo nweh-vo*) That's *Happy New Year* in Spanish. On 1 January, most of the world opens a new calendar. Some calendars begin on other days, so some families have two parties. *Lucky families.*",
+  "tap": "¡Feliz año nuevo!"
+ },
+ {
+  "topic": "🎆 New Year's Day",
+  "who": "taco",
+  "say": "It doesn't start everywhere at once! Kiritimati, an island in the Pacific, gets it first. On other islands, people wait about a whole day longer. So the party travels round the world, and midnight carries it.",
+  "tap": "A travelling party"
+ },
+ {
+  "topic": "🎆 New Year's Day",
+  "who": "taco",
+  "say": "In Spain, people eat twelve grapes at midnight, one for every *dong* of the clock. (For children, a grown-up cuts them up small.) In Japan, temple bells ring 108 times. And in Denmark, some people *jump* into the new year!",
+  "tap": "Ready, steady, jump!"
+ },
+ {
+  "topic": "🎆 New Year's Day",
+  "who": "taco",
+  "say": "**Make it:** a jar of good moments. Write or draw one every week, fold it up and drop it in. Next New Year, open them all. **Ask at home:** what was the funniest thing that happened last year?",
+  "tap": "Next festival"
+ },
+ {
   "topic": "🪔 Diwali",
   "who": "idly",
   "say": "The festival of lights! It's in October or November, on the darkest night of the month, when there's no Moon. Say **Happy Diwali!** or **Shubh Deepavali!**",

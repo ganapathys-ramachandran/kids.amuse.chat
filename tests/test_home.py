@@ -96,7 +96,9 @@ class HomeTests(unittest.TestCase):
             part, _, rest = address.partition("/")
             page = ROOT / part / "site" / rest / "index.html"
             self.assertTrue(page.is_file(), href)
-            if place:
+            if place and address == "art/colour/":  # this page opens the picture of that name
+                self.assertIn(f"\n    {place}: {{ label:", (ROOT / "art/site/js/scenes.js").read_text(encoding="utf-8"), href)
+            elif place:
                 self.assertIn(f'id="{place}"', page.read_text(encoding="utf-8"), href)
             if part == "stories" and rest.count("/") == 2:  # a new story is only news with its picture
                 self.assertTrue((ROOT / "stories/site/pictures" / f"{rest.rstrip('/')}.webp").is_file(), f"{href}: no picture yet")
