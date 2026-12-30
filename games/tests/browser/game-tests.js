@@ -800,6 +800,37 @@
       eq([window.WordsGame.size, window.WordsGame.found().length], [8, 0]);
       noNull();
     });
+    test("a finger slides along a word to find it; a tap is still a tap, and the same letter twice lets go", async () => {
+      button("🌳 Advanced").click(); // words go down the slope, too
+      const says = () => $(".bot-line").textContent;
+      const picked = () => $$(".letter.picked", stage);
+      const at = (b) => { const r = b.getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; };
+      const finger = (type, b) => b.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 5, ...at(b) }));
+      const tapIt = (b) => { finger("pointerdown", b); finger("pointerup", b); b.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 })); };
+      const grid = $(".word-grid");
+      eq(getComputedStyle(grid).touchAction, "none", "the page stays still under the finger");
+      grid.scrollIntoView({ block: "center", behavior: "instant" });
+      const [p, q] = window.WordsGame.placed;
+      tapIt(cell(q.cells[0]));
+      eq(picked(), [cell(q.cells[0])]);
+      finger("pointerdown", cell(p.cells[0]));
+      finger("pointermove", cell(p.cells[1]));
+      eq(picked().length, 2, "a slide starts afresh and shows its letters");
+      finger("pointermove", cell(p.cells.at(-1)));
+      eq(picked().length, p.cells.length);
+      finger("pointerup", cell(p.cells.at(-1)));
+      eq([window.WordsGame.found(), picked().length], [[p.word], 0]);
+      tapIt(cell(q.cells[0]));
+      tapIt(cell(q.cells[0]));
+      assert(/Slide along/.test(says()) && !picked().length, says());
+      tapIt(cell(q.cells[0]));
+      tapIt(cell(q.cells.at(-1)));
+      eq(window.WordsGame.found(), [p.word, q.word]);
+      finger("pointerdown", cell(q.cells[0]));
+      finger("pointermove", cell(q.cells[1]));
+      finger("pointercancel", cell(q.cells[1]));
+      eq(picked().length, 0, "a phone call in the middle leaves nothing behind");
+    });
     test("jumbled words: a wrong order says try again; the right order is solved", async () => {
       button("🔀 Jumbled words").click();
       const g = window.WordsGame;

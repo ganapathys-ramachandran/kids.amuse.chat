@@ -104,6 +104,23 @@ test("word search: every word is really in the grid, reading forwards, and wordA
   assert.equal(W.wordAt([], [0, 0], [1, 1]), null);
 });
 
+test("word search: a sliding finger makes a straight line, forgives a wobble and stays on the grid", () => {
+  assert.deepEqual(W.lineTo(8, [1, 1], [4, 1]), [[1, 1], [2, 1], [3, 1], [4, 1]]);
+  assert.deepEqual(W.lineTo(8, [4, 1], [1, 1]).at(-1), [1, 1], "backwards, too");
+  assert.deepEqual(W.lineTo(8, [1, 1], [5, 2]).at(-1), [5, 1], "a wobble at the end of a word across");
+  assert.deepEqual(W.lineTo(8, [2, 2], [5, 5]).at(-1), [5, 5]);
+  assert.deepEqual(W.lineTo(8, [3, 3], [3, 3]), [[3, 3]]);
+  for (let i = 0; i < 64; i++) {
+    for (let j = 0; j < 64; j++) {
+      const line = W.lineTo(8, [i % 8, i >> 3], [j % 8, j >> 3]);
+      assert.deepEqual(line[0], [i % 8, i >> 3]);
+      assert.ok(line.every(([x, y]) => x >= 0 && y >= 0 && x < 8 && y < 8));
+    }
+  }
+  const ws = W.makeWordSearch(["TIGER", "CAT"], 8, seeded(3));
+  for (const p of ws.placed) assert.deepEqual(W.lineTo(8, p.cells[0], p.cells.at(-1)), p.cells);
+});
+
 test("jumbles are never the word itself (unless every letter is the same)", () => {
   const r = seeded(7);
   for (const row of LISTS) {

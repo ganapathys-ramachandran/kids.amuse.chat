@@ -34,6 +34,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - **Tables read for facts** (2026-12-29): every word table and riddle. Fixed: the camel "carried water" and a star "fell" (our own Fibs call both fibs), and AARON was already drawing in the 1970s.
 - **Letter snake** waits for the first arrow after ▶ Start (it used to hit the wall while a child was still reading). **Word search** has three
   levels (`LEVELS` in `words-logic.js`): 6×6 with four words, 8×8 with six, and 8×8 with some words downhill; 💡 Hint glows on a first letter.
+  Slide a finger along a word, as on paper, or tap its two ends (2026-12-30; `lineTo` forgives a wobble).
 - **Spot the AI** (2026-12-28): it used to teach "messy or blurry means real", which is no longer true (School Library Journal, News Literacy Project,
   Malwarebytes). Now there's a third answer, 🔍 Check first, and three questions: who made it, where was it first, who else shows it. The rules for a
   new round are in its table. AI Chapter 1's fake-spotting scenes say the same.

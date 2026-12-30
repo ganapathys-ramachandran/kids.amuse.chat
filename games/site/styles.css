@@ -272,7 +272,7 @@ a.corner:hover { border-color: var(--accent); }
 .trace-tile[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
 
 /* Word puzzles */
-.word-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-width: 22rem; margin: 0.4rem 0; }
+.word-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; max-width: 22rem; margin: 0.4rem 0; touch-action: none; /* a finger slides along a word */ }
 .letter {
   aspect-ratio: 1; min-height: 0; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg);
   font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; padding: 0;

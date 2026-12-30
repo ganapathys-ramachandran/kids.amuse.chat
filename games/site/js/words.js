@@ -1,4 +1,4 @@
-// Word puzzles: Word search (tap the first and last letter of a hidden word) and Jumbled words.
+// Word puzzles: Word search (slide along a hidden word, or tap its first and last letter) and Jumbled words.
 // Words and clues come from games/content/data/word-lists.md.
 (function (root) {
   "use strict";
@@ -24,7 +24,7 @@
     const found = new Set();
     let first = null;
     const list = el("ul", { className: "word-list", translate: false, "aria-label": "Words to find" });
-    const line = el("p", { className: "bot-line above", "aria-live": "polite", textContent: `Theme: ${theme}. Find a word from the list. Tap its first letter, then its last letter.` });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite", textContent: `Theme: ${theme}. Find a word from the list. Slide along it, or tap its first letter, then its last.` });
     const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
     const levels = Object.entries(W.LEVELS).map(([id, l]) => {
       const b = el("button", { type: "button", className: "btn small" + (id === level ? "" : " ghost"), textContent: l.name, "aria-pressed": String(id === level) });
@@ -40,12 +40,49 @@
     for (let y = 0; y < SIZE; y++) {
       for (let x = 0; x < SIZE; x++) {
         const b = el("button", { type: "button", className: "letter", textContent: ws.grid[y][x], "aria-label": `Row ${y + 1}, column ${x + 1}: ${ws.grid[y][x]}` });
-        b.addEventListener("click", () => pick([x, y]));
+        b.addEventListener("click", (e) => {
+          if (!e.detail || !slide || slide.line.length === 1) pick([x, y]);
+        });
         cells.push(b);
         grid.append(b);
       }
     }
     const cell = ([x, y]) => cells[y * SIZE + x];
+    const show = (line, on) => line.forEach((at) => cell(at).classList.toggle("picked", on));
+    let slide = null; // the finger (or mouse) that draws a line, and the letters under it
+    const letterAt = (e) => {
+      const i = cells.indexOf(document.elementFromPoint(e.clientX, e.clientY));
+      return i < 0 ? null : [i % SIZE, Math.floor(i / SIZE)];
+    };
+    grid.addEventListener("pointerdown", (e) => {
+      const at = letterAt(e);
+      slide = at && !(e.button > 0) ? { id: e.pointerId, from: at, line: [at], on: true } : null;
+    });
+    grid.addEventListener("pointermove", (e) => {
+      const at = slide && slide.on && slide.id === e.pointerId && letterAt(e);
+      if (!at) return;
+      const line = W.lineTo(SIZE, slide.from, at);
+      if (line.length === slide.line.length && cell(line[line.length - 1]) === cell(slide.line[slide.line.length - 1])) return;
+      if (first) cell(first).classList.remove("picked"); // a slide starts afresh
+      first = null;
+      show(slide.line, false);
+      slide.line = line;
+      show(line, true);
+    });
+    const letGo = (e) => {
+      if (!slide || !slide.on || slide.id !== e.pointerId) return;
+      slide.on = false;
+      const { line } = slide;
+      if (line.length === 1) { // a tap: its click comes next
+        if (!first) show(line, false);
+        return;
+      }
+      show(line, false);
+      if (e.type === "pointercancel") return;
+      pick(line[0]);
+      pick(line[line.length - 1]);
+    };
+    for (const ev of ["pointerup", "pointercancel", "pointerleave"]) grid.addEventListener(ev, letGo);
     function drawList() {
       list.replaceChildren(...ws.placed.map((p) => el("li", { className: found.has(p.word) ? "found" : "", textContent: (found.has(p.word) ? "✓ " : "") + p.word })));
     }
@@ -58,6 +95,11 @@
         return;
       }
       cell(first).classList.remove("picked");
+      if (cell(first) === cell(at)) { // the same letter again: let it go
+        first = null;
+        line.textContent = "Slide along a word, or tap its first letter, then its last.";
+        return;
+      }
       const word = W.wordAt(ws.placed, first, at);
       first = null;
       if (word && !found.has(word)) {

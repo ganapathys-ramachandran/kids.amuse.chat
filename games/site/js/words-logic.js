@@ -138,7 +138,16 @@
     return out;
   }
 
-  const api = { ABC, isWord, letterRun, spellTiles, nextOk, DIRS, LEVELS, wordsFor, makeWordSearch, wordAt, jumble, byTheme, shuffle };
+  // The squares under a finger that slides from one letter to another. A wobbly finger is forgiven: the line goes the nearest
+  // of the eight ways, as far as the finger got, and never off the grid.
+  function lineTo(size, [x0, y0], [x1, y1]) {
+    const far = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    const way = Math.round(Math.atan2(y1 - y0, x1 - x0) / (Math.PI / 4)) * (Math.PI / 4);
+    const [dx, dy] = far ? [Math.round(Math.cos(way)), Math.round(Math.sin(way))] : [0, 0];
+    return Array.from({ length: far + 1 }, (_, k) => [x0 + dx * k, y0 + dy * k]).filter(([x, y]) => x >= 0 && y >= 0 && x < size && y < size);
+  }
+
+  const api = { ABC, isWord, letterRun, spellTiles, nextOk, DIRS, LEVELS, wordsFor, makeWordSearch, wordAt, lineTo, jumble, byTheme, shuffle };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.WordsLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

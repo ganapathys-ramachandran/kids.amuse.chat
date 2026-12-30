@@ -110,7 +110,7 @@ class BrowserTests(unittest.TestCase):
         self.check("trace", 18)
 
     def test_words(self):
-        self.check("words", 4)
+        self.check("words", 5)
 
     def test_sudoku(self):
         self.check("sudoku", 5)
