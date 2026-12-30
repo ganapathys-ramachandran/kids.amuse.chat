@@ -212,6 +212,23 @@
       await tap(trivia.right);
       assert(/come back tomorrow/.test(lastBubble()));
     });
+    test("a page left open overnight has tomorrow's fun when somebody comes back to it", async () => {
+      const L = window.FunLogic;
+      const back = () => document.dispatchEvent(new Event("visibilitychange"));
+      const before = lastBubble();
+      back();
+      await ready();
+      assert(lastBubble() === before, "the same day: nobody interrupts the chat");
+      const now = new Date();
+      window.FunToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      back();
+      await ready();
+      assert(/new day/.test(lastBubble()), lastBubble());
+      const joke = L.ofTheDay(TABLES[0], L.dayNumber(window.FunToday));
+      await tap("joke");
+      while (labels().length === 1) await tap(labels()[0]);
+      assert(lastBubble() === plain(joke.punch), lastBubble());
+    });
   }
 
   const RESTS = { jokes: [6, "Another"], riddles: [5, "Another riddle"], rather: [5, "Next one"], fib: [5, "Another one"], twisters: [4, "Another one"] };

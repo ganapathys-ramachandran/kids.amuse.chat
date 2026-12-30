@@ -55,3 +55,20 @@ test("with no card list on the page, or an empty one, nothing breaks", () => {
   assert.deepEqual(D.show(fakePage().doc, new Date()), []);
   assert.deepEqual(D.show(fakePage(0).doc, new Date()), [-1]);
 });
+
+test("a page left open overnight shows the new day's cards when somebody comes back to it", () => {
+  const { doc, made } = fakePage(16);
+  const heard = {};
+  doc.addEventListener = (type, go) => (heard[type] = go);
+  let date = new Date(2026, 11, 31, 21, 0);
+  D.keepUp(doc, () => date);
+  const evening = showing(made[0]);
+  date = new Date(2027, 0, 1, 7, 0);
+  doc.hidden = true;
+  heard.visibilitychange();
+  assert.deepEqual(showing(made[0]), evening, "nobody is looking");
+  doc.hidden = false;
+  heard.visibilitychange();
+  assert.deepEqual(showing(made[0]), [D.pick(D.dayNumber(date), 16)]);
+  assert.notDeepEqual(showing(made[0]), evening);
+});

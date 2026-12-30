@@ -26,7 +26,13 @@
     });
   }
 
-  const api = { dayNumber, pick, show };
+  // A tablet may keep the page open for days: look at the date again whenever somebody comes back to it.
+  function keepUp(doc, now) {
+    show(doc, now());
+    doc.addEventListener("visibilitychange", () => { if (!doc.hidden) show(doc, now()); });
+  }
+
+  const api = { dayNumber, pick, show, keepUp };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
-  if (root && root.document) show(root.document, new Date());
+  if (root && root.document) keepUp(root.document, () => new Date());
 })(typeof window !== "undefined" ? window : undefined);

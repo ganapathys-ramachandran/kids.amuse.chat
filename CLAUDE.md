@@ -80,6 +80,7 @@ together); private, free, no ads.
 - **Two fingers, or a resting palm** (2026-12-29): anything drawn or dragged follows `e.pointerId`, never "some finger is down". On the Draw pad and in the lessons every finger draws its own
   line; in Magic pencil the first touch to move is the finger and the others are a palm (`resting` in trace.js).
 - **Sound after a locked screen** (2026-12-29): an iPhone leaves the sound "interrupted", not "suspended"; the next note or drum wakes it from any state but running or closed (`tests/sound-again.test.js`).
+- **A page left open overnight** (2026-12-29): whatever goes by the date (proverb of the day, tonight's story, Today's fun) looks at it again on `visibilitychange`; the Puzzle of the day looks when it is tapped.
 - **Quick taps** (2026-12-29): an iPhone takes two quick taps as "zoom in", so every part's links and buttons are `touch-action: manipulation` (`tests/test_quick_taps.py`). Pinching to zoom is never switched off, on a story page either (`pan-y pinch-zoom`; zoomed in, a swipe slides instead of turning the page). Only what is drawn on or dragged is `none`.
 - **Patchy connection** (2026-12-29): a story needs no script. A game, chat, lesson or art page whose script never arrives stays an empty box; after six seconds its stylesheet
   says so and suggests loading the page again (`tests/test_patient.py`). A new empty box needs the same rule.

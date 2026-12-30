@@ -3,8 +3,13 @@
   "use strict";
   const L = root.FunLogic;
   const { tables: [JOKES, RIDDLES, TRIVIA], rand, say, guess } = root.FunChat.start();
-  const day = L.dayNumber(root.FunToday || new Date()); // the tests pass their own date
-  const [joke, riddle, trivia] = [JOKES, RIDDLES, TRIVIA].map((rows) => L.ofTheDay(rows, day));
+  const today = () => L.dayNumber(root.FunToday || new Date()); // the tests pass their own date
+  let day, joke, riddle, trivia;
+  function newDay(hello) {
+    day = today();
+    [joke, riddle, trivia] = [JOKES, RIDDLES, TRIVIA].map((rows) => L.ofTheDay(rows, day));
+    say([["poori", `${hello} 🎈 Here's today's fun: a joke, a riddle and a question.`]], [["The joke, please ▶", tellJoke]]);
+  }
 
   function tellJoke() {
     const steps = L.jokeSteps(joke);
@@ -26,5 +31,7 @@
     });
   }
 
-  say([["poori", "Good morning! Or good evening! I'm never sure. 🎈 Here's today's fun: a joke, a riddle and a question."]], [["The joke, please ▶", tellJoke]]);
+  newDay("Good morning! Or good evening! I'm never sure.");
+  // A tablet may keep the page open for days.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && today() !== day) newDay("Hello again! It's a new day!"); });
 })(window);
