@@ -14,6 +14,7 @@ Served at https://kids.amuse.chat/fun/.
 - **One hello, then the choices** (2026-12-28): a step-by-step chat has one `hello` row, with any safety rule in it (tested), so the first tap is already a choice.
   `settle()` in `fun-chat.js` never slides the start of the newest answer under the header (tested).
 - `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit): `hello` rows, topics, `bye`. New ones need no code.
+- Links to other corners go under a chat: the `more` column in `chats.md` (plain links written by the builder, so the scripts still never set an address).
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
 - **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every
   4 to 6, Pongal counts them, suggests something to do with somebody near, and offers more or "👋 Bye for now" (`rests` in `fun-chat.js`; Trivia has its round of five). "Just one more!" after the goodbye is one, then the goodbye comes back.

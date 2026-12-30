@@ -121,6 +121,24 @@ class FunSiteTests(unittest.TestCase):
                         self.assertFalse(v.startswith("/"), f"{rel}: {v} must be relative")
         self.assertTrue(found <= ALLOWED_EXTERNAL, found - ALLOWED_EXTERNAL)
 
+    def test_the_links_under_a_chat_lead_to_real_pages_and_pictures(self):
+        scenes = (REPO / "art/site/js/scenes.js").read_text(encoding="utf-8")
+        found = {rel: re.findall(r'<a href="\.\./\.\./([a-z]+)/([^"#]*)(?:#([a-z]+))?">', page.html) for rel, page in self.pages.items()}
+        self.assertEqual({rel for rel, links in found.items() if links}, {f"{c['id']}/index.html" for c in CHATS if c["more"] != "-"})
+        for rel, links in found.items():
+            for part, folder, place in links:
+                self.assertTrue((REPO / part / "site" / folder / "index.html").is_file(), f"{rel}: {part}/{folder}")
+                if place:
+                    self.assertEqual((part, folder), ("art", "colour/"), rel)
+                    self.assertIn(f"\n    {place}: {{ label:", scenes, rel)
+
+    def test_a_link_under_a_chat_must_stay_on_this_site(self):
+        self.assertEqual(build.chat_more("-", "x"), "")
+        self.assertIn('<a href="../../art/colour/#fish">🐟 A fish</a>', build.chat_more("🐟 A fish = art/colour/#fish", "x"))
+        for bad in ("Go = https://example.com/", "Go = //example.com/", "Go = ../art/", "Go = javascript:x", "art/colour/", ", ".join(["Go = art/"] * 6)):
+            with self.assertRaises(build.ContentError, msg=bad):
+                build.chat_more(bad, "x")
+
     def test_no_storage_network_or_tracking_in_js(self):
         banned = ["localStorage", "sessionStorage", "indexedDB", "caches", "cookie", "fetch", "XMLHttpRequest", "WebSocket",
                   "EventSource", "sendBeacon", "Image", "postMessage", "serviceWorker", "location", "history", "referrer",

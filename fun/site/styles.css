@@ -102,6 +102,8 @@ a.corner:hover { border-color: var(--accent); }
 .corner-name { font-size: 1.3rem; font-weight: 800; }
 .corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
 .corner-go { font-weight: 700; color: var(--accent); }
+.more-here { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0; }
+.more-here a { padding: 0.55rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); }
 .back { margin: 0.4rem 0 0; }
 .back a { display: inline-block; padding: 0.6rem 0.6rem 0.6rem 0; } /* room for a finger */
 .small-print { color: var(--muted); font-size: 0.85rem; }
