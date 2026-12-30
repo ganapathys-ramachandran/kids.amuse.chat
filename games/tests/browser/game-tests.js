@@ -795,6 +795,7 @@
       const clashWith = L.peers(6, empty).find((p) => g.puzzle[p]);
       put(empty, g.puzzle[clashWith]);
       assert(sq()[empty].classList.contains("clash"), "shown in red");
+      assert(getComputedStyle(sq()[empty]).textDecorationLine.includes("underline"), "and underlined, for a child who can't tell red apart");
       assert(/clash/.test($(".bot-line").textContent));
       g.puzzle.forEach((v, i) => { if (!v) put(i, g.solution[i]); });
       assert($(".bot-line").textContent.startsWith("⭐⭐⭐ Solved!"), $(".bot-line").textContent);

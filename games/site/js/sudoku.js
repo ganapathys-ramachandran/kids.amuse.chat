@@ -96,7 +96,7 @@
       selected = -1;
       draw();
     } else if (S.conflicts(grid, game.size).length) {
-      line.textContent = "Some numbers clash (shown in red). A number can only be once in each row, column and box.";
+      line.textContent = "Some numbers clash (red, with a wavy line). A number can only be once in each row, column and box.";
     } else {
       line.textContent = `${grid.filter((x) => !x).length} squares to go.`;
     }

@@ -306,7 +306,7 @@ a.corner:hover { border-color: var(--accent); }
 .sq.box-right { border-right: 3px solid var(--fg); }
 .sq.box-bottom { border-bottom: 3px solid var(--fg); }
 .sq.sel { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
-.sq.clash { color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, var(--card)); }
+.sq.clash { color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, var(--card)); text-decoration: underline wavy 2px; text-underline-offset: 3px; } /* never by colour alone */
 .numpad { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
 .btn.num { min-width: 2.6rem; }
 
