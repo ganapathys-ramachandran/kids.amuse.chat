@@ -31,6 +31,11 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 2. Add a row. A new `kind`, `topic` or `lang` becomes a button by itself: a few `🎬 Movies` rows made the Movies topic.
 3. Run `python3 engine/build.py` and `python3 tools/check_project.py`. The second one tells you, line by line, what to fix.
 
+## Tell everybody: What's new
+
+When something new for a child goes in, add a row at the top of `whats-new.md` and run `python3 engine/build.py`: it shows on the home page.
+The newest four show; keep twelve at most. A story waits for its picture first.
+
 ## Add a whole new chat (still no coding)
 
 Say you want one about movies, where a friend explains step by step how a film is made:

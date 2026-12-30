@@ -1,0 +1,16 @@
+# What's new
+
+The newest things on the site, shown on the home page. Newest first: the first four show, the others wait under "A little earlier".
+Add a row at the top when something new a child can do or read goes in, then run `python3 engine/build.py`. Repairs don't belong here.
+Keep at most twelve: take the oldest off at the bottom.
+
+| date | emoji | title | words | link |
+|---|---|---|---|---|
+| 2026-12-29 | 🍚 | Kubera's feast | a story: can anyone fill up Ganesha? | stories/little-gods/kuberas-feast/ |
+| 2026-12-29 | ✏️ | Write a paragraph | Magic pencil, in seven languages | games/trace/ |
+| 2026-12-29 | 🦢 | Five Nalas | a story: which one is the real one? | stories/mahabharata/damayanti/ |
+| 2026-12-29 | 🌱 | Clever seed | grow one and see which way is up | fun/tryit/ |
+| 2026-12-28 | 🔢 | Join the dots | count along: what is hiding? | art/dots/ |
+| 2026-12-28 | 🏆 | Chess puzzles | win in one move, 30 times | games/chess/ |
+| 2026-12-28 | 🎲 | Snakes & Ladders | now for two, three or four | games/ladders/ |
+| 2026-12-28 | 🎹 | Play it by heart | learn a song, then hide the help | music/ |

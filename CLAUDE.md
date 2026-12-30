@@ -63,6 +63,8 @@ together); private, free, no ads.
   more try if it never answered. A page that answers with failing tests is never tried again.
 - **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
   the top. Keep each corner's description to about ten words. Twelve moments since the same day, so no row is left half empty (keep it a multiple of four).
+- **✨ What's new** (user, 2026-12-29): on the home page, last, with a small link at the top. Written in `whats-new.md` (root), filled in by `engine/build.py`. Add a row there with every
+  new story, game or activity (not repairs; a story once it has its picture; an even number of rows). No JavaScript, nothing stored.
 - **Keyboard and screen readers** (2026-12-28): a pressed button that goes away or is switched off must hand its focus on, or the next Tab starts at the top of the
   page. A click by key has no `detail`; only then is the focus moved (chats: the first new reply; games and the cards inside the lessons: `shared/js/keep-place.js`; stories: Back or Next).
   Only the line of words is `aria-live`, never the section round a game or picture (all tested). A board of squares is one stop

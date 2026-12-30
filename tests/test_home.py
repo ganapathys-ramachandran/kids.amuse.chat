@@ -86,6 +86,40 @@ class HomeTests(unittest.TestCase):
             if place:
                 self.assertIn(f'id="{place}"', page.read_text(encoding="utf-8"), f"{href}: that place is on the page")
 
+    def test_whats_new_leads_to_real_pages_and_the_newest_is_first(self):
+        fresh = [a["href"] for a in self.page.all("a") if a.get("class") == "moment fresh"]
+        self.assertGreaterEqual(len(fresh), 4)
+        self.assertEqual(len(fresh) % 2, 0, "two in a row on a phone, with no gap at the end")
+        self.assertEqual(len(fresh), len(set(fresh)), "each leads somewhere of its own")
+        for href in fresh:
+            address, _, place = href.partition("#")
+            part, _, rest = address.partition("/")
+            page = ROOT / part / "site" / rest / "index.html"
+            self.assertTrue(page.is_file(), href)
+            if place:
+                self.assertIn(f'id="{place}"', page.read_text(encoding="utf-8"), href)
+            if part == "stories" and rest.count("/") == 2:  # a new story is only news with its picture
+                self.assertTrue((ROOT / "stories/site/pictures" / f"{rest.rstrip('/')}.webp").is_file(), f"{href}: no picture yet")
+        days = [a["datetime"] for a in self.page.all("time")]
+        self.assertEqual(days, sorted(days, reverse=True))
+        self.assertIn("#new", [a["href"] for a in self.page.all("a")], "a link near the top")
+
+    def test_whats_new_refuses_what_would_look_wrong(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        import build
+        page = f"<p>{build.NEW_START}{build.NEW_END}</p>"
+        row = {"date": "2026-12-29", "emoji": "🎲", "title": "A game", "words": "for two", "link": "games/ladders/"}
+        self.assertEqual(build.whats_new(page, [row] * 4, "t").count("<li>"), 4)
+        self.assertNotIn("<details>", build.whats_new(page, [row] * 4, "t"))
+        self.assertIn("<details>", build.whats_new(page, [row] * 6, "t"))
+        self.assertIn("&lt;b&gt;", build.whats_new(page, [{**row, "words": "<b>"}] * 4, "t"))
+        for wrong in ({"date": "29 Dec"}, {"link": "https://example.com/"}, {"link": "//example.com/"}, {"title": "t" * 25}, {"words": "w" * 41}):
+            with self.assertRaises(build.ContentError, msg=wrong):
+                build.whats_new(page, [{**row, **wrong}] * 4, "t")
+        for rows in ([row] * 3, [row] * 13, [row] * 3 + [{**row, "date": "2026-12-30"}]):
+            with self.assertRaises(build.ContentError):
+                build.whats_new(page, rows, "t")
+
     def test_the_line_under_each_section_name_is_short(self):
         # "games for curious kids" took two rows beside the coffee button, so the Games header was taller than the others.
         for part in ("art", "fun", "games", "music", "stories", "study"):
