@@ -2821,6 +2821,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "narada-and-the-oil",
+  "title": "Narada and the Bowl of Oil",
+  "picture": "🪕🥣",
+  "riddle": "Narada carried a bowl round the hill and didn't dare to look up. What was in it?",
+  "hint": "A little of this goes in the pan before the dosai. The lamp at home drinks it, too.",
+  "answer": "oil"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "narada-and-the-oil",
+  "title": "நாரதரும் ஒரு கிண்ணம் எண்ணெயும்",
+  "picture": "🪕🥣",
+  "riddle": "நாரதர் ஒரு கிண்ணத்தை மலையைச் சுற்றித் தூக்கிப் போனார். நிமிர்ந்துகூடப் பார்க்கவில்லை. அதில் என்ன இருந்தது?",
+  "hint": "தோசை ஊற்றும் முன் கல்லில் இதைக் கொஞ்சம் விடுவோம். வீட்டு விளக்குக்கும் இது வேண்டும்.",
+  "answer": "எண்ணெய்"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
