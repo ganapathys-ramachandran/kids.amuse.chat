@@ -4949,7 +4949,7 @@
      "who": "pizza",
      "text": "I'm **Margherita**, from Italy. One slice in eight. I know all about luck! 🍕"
     },
-    "No trick, Dosai. But a detective looks at the jar *before* joining the queue. 🫙"
+    "No trick, Dosai. But a detective looks at the jar *before* joining the queue. 🏺"
    ],
    "replies": [
     {
@@ -5019,7 +5019,7 @@
   },
   "c15game": {
    "say": [
-    "Look at the jar. How likely is it? 🫙",
+    "Look at the jar. How likely is it? 🏺",
     {
      "widget": "chanceGame"
     }

@@ -826,7 +826,7 @@
     "Here are my science friends! 🍽️",
     {
      "who": "idly",
-     "text": "I'm **Idly**. I'm soft because I'm full of tiny bubbles. 🫧"
+     "text": "I'm **Idly**. I'm soft because I'm full of tiny bubbles. ☁️"
     },
     {
      "who": "dosa",
@@ -3817,7 +3817,7 @@
   "science10": {
    "say": [
     "📖 **Chapter 10: Poori wants to be dough**",
-    "*Poori found an old photo. In it was a small, soft, round ball of dough.* Aww. Is that *me*? 🥹",
+    "*Poori found an old photo. In it was a small, soft, round ball of dough.* Aww. Is that *me*? 🥺",
     "I want to be dough again, just for one day! How do I go back?",
     {
      "who": "vada",

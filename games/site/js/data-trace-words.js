@@ -61,7 +61,7 @@
   "capital": "J",
   "small": "j",
   "word": "jar",
-  "picture": "🫙"
+  "picture": "🍯"
  },
  {
   "capital": "K",
@@ -84,8 +84,8 @@
  {
   "capital": "N",
   "small": "n",
-  "word": "nest",
-  "picture": "🪺"
+  "word": "nose",
+  "picture": "👃"
  },
  {
   "capital": "O",

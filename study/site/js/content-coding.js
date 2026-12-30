@@ -80,7 +80,7 @@
     {
      "obstacle": "pickle jar",
      "obstacles": "pickle jars",
-     "wall": "🫙"
+     "wall": "🏺"
     }
    ],
    "places": [
@@ -2257,7 +2257,7 @@
      "to": "c5q1Yes"
     },
     {
-     "label": "Bubble 🫧",
+     "label": "Bubble 🧼",
      "to": "c5q1No"
     }
    ]
@@ -2277,7 +2277,7 @@
   "c5q1No": {
    "who": "pongal",
    "say": [
-    "Not quite! 🫧 Bubbles are for bath time. A mistake in a program is a **bug**."
+    "Not quite! 🛁 Bubbles are for bath time. A mistake in a program is a **bug**."
    ],
    "replies": [
     {
@@ -3966,7 +3966,7 @@
   "c10q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! 🪽 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!",
+    "Not quite! 🦅 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!",
     "You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
    ],
    "replies": [

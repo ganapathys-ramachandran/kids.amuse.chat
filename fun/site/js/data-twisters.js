@@ -109,35 +109,35 @@
   "meaning": "The crane is a tall crane, and the egg the tall crane laid is a stumpy egg."
  },
  {
-  "lang": "🪷 Hindi",
+  "lang": "🌸 Hindi",
   "who": "poori",
   "line": "कच्चा पापड़, पक्का पापड़।",
   "sound": "kachcha paapad, pakka paapad",
   "meaning": "Raw papad, cooked papad."
  },
  {
-  "lang": "🪷 Hindi",
+  "lang": "🌸 Hindi",
   "who": "poori",
   "line": "ऊँट ऊँचा, ऊँट की पीठ ऊँची, ऊँची पूँछ ऊँट की।",
   "sound": "oont ooncha, oont kee peeth oonchee, oonchee poonchh oont kee",
   "meaning": "The camel is high, the camel's back is high, and high is the camel's tail."
  },
  {
-  "lang": "🪷 Hindi",
+  "lang": "🌸 Hindi",
   "who": "poori",
   "line": "खड़क सिंह के खड़कने से खड़कती हैं खिड़कियाँ।",
   "sound": "khadak singh ke khadakne se khadaktee hain khidkiyaan",
   "meaning": "When Khadak Singh rattles, the windows rattle."
  },
  {
-  "lang": "🪷 Hindi",
+  "lang": "🌸 Hindi",
   "who": "poori",
   "line": "पके पेड़ पर पका पपीता, पका पेड़ या पका पपीता?",
   "sound": "pake ped par paka papeeta, paka ped ya paka papeeta?",
   "meaning": "A ripe papaya on a ripe tree: is it the tree that's ripe, or the papaya?"
  },
  {
-  "lang": "🪷 Hindi",
+  "lang": "🌸 Hindi",
   "who": "poori",
   "line": "चंदू के चाचा ने चंदू की चाची को चाँदनी चौक में चाँदी के चम्मच से चटनी चटाई।",
   "sound": "chandoo ke chaacha ne chandoo kee chaachee ko chaandnee chauk mein chaandee ke chammach se chatnee chataaee",

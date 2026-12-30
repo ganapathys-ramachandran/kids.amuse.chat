@@ -23,7 +23,7 @@ Five to a row. Let's march! 🥁
 
 The first rows. Hold your hand in front of your mouth: ख and घ blow a puff of air!
 
-- **क** (*ka*) · कमलम्, lotus 🪷
+- **क** (*ka*) · कमलम्, lotus 🌺
 - **ख** (*kha*) · खगः, bird 🐦
 - **ग** (*ga*) · गजः, elephant 🐘
 - **घ** (*gha*) · घटः, pot 🏺
@@ -55,7 +55,7 @@ For ट, curl your tongue back. For त, touch your teeth.
 And the next row:
 
 - **त** (*ta*) · तारा, star ⭐
-- **थ** (*tha*) · रथः, chariot 🛞
+- **थ** (*tha*) · रथः, chariot 🏇
 - **द** (*da*) · दीपः, lamp 🪔
 - **ध** (*dha*) · धेनुः, cow 🐄
 - **न** (*na*) · नौका, boat ⛵

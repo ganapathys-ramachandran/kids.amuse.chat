@@ -122,7 +122,7 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 15 chapters i
 
 Here are my science friends! 🍽️
 
-@idly: I'm **Idly**. I'm soft because I'm full of tiny bubbles. 🫧
+@idly: I'm **Idly**. I'm soft because I'm full of tiny bubbles. ☁️
 
 @dosa: **Dosai**. I start as a liquid and end up crispy! 🥞
 

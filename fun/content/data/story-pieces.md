@@ -17,7 +17,7 @@ The chat shows six of a kind at a time, so there can be as many as you like.
 | hero | idli | 🍥 A brave little idli | Mini | Once there was a very small idli called Mini. All the others were soft and round. Mini was soft and round *and brave*. |
 | hero | tiger | 🐯 A tiger scared of mice | Tara | Once there was a big, stripy tiger called Tara. Tara wasn't afraid of storms, or the dark, or the dentist. Only of mice. |
 | hero | boy | 🥾 A boy who's always late | Sami | Once there was a boy called Sami, who was late for everything. He was even late for his own birthday. By two days. |
-| hero | dragon | 🫧 A dragon with bubbles | Ember | Once there was a young dragon called Ember. The other dragons breathed fire. Ember breathed soap bubbles. |
+| hero | dragon | 🐲 A dragon with bubbles | Ember | Once there was a young dragon called Ember. The other dragons breathed fire. Ember breathed soap bubbles. |
 | hero | queen | 👑 A queen in muddy boots | Queen Tulip | Once there was a queen called Queen Tulip. She had forty crowns and one pair of muddy boots. She liked the boots best. |
 | hero | spider | 🕷️ A spider with cold feet | Webster | Once there was a spider called Webster. He had eight legs and eight cold feet, and he could never find eight socks that matched. |
 | hero | star | ⭐ A star who fell out of bed | Twink | Once there was a little star called Twink, who rolled over in her sleep and fell out of the sky. *Plop!* She landed in a bowl of custard. |

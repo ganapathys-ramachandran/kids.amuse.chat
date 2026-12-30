@@ -55,7 +55,7 @@
  {
   "kind": "hero",
   "id": "dragon",
-  "label": "🫧 A dragon with bubbles",
+  "label": "🐲 A dragon with bubbles",
   "name": "Ember",
   "text": "Once there was a young dragon called Ember. The other dragons breathed fire. Ember breathed soap bubbles."
  },

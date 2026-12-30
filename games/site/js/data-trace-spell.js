@@ -140,7 +140,7 @@
   "lang": "en",
   "word": "jar",
   "sound": "-",
-  "picture": "🫙",
+  "picture": "🍯",
   "meaning": "jar"
  },
  {

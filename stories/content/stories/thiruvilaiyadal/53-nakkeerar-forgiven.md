@@ -1,6 +1,6 @@
 ---
 title: 53. Nakkeerar Is Forgiven
-emoji: 🪷🙏
+emoji: 🌸🙏
 summary: Nakkeerar is in the Golden Lotus tank. His friends ask Lord Shiva for mercy, and the Lord's kindness is even bigger than his anger.
 moral: Forgiveness is greater than anger.
 ask: How does it feel when somebody forgives you?
@@ -9,7 +9,7 @@ hint: It has five fingers.
 answer: hand
 ---
 
-## 🪷😟
+## 🌸😟
 After the argument, Nakkeerar was in the waters of the Golden Lotus tank. The other poets of the Sangam were very worried about their friend.
 
 ## 🙏🗣️

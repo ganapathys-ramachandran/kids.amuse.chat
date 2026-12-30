@@ -18,11 +18,11 @@ Study's `language-letters.md`, so both always match.
 | G | g | grapes | 🍇 |
 | H | h | hat | 🎩 |
 | I | i | igloo | 🧊 |
-| J | j | jar | 🫙 |
+| J | j | jar | 🍯 |
 | K | k | kite | 🪁 |
 | L | l | lion | 🦁 |
 | M | m | moon | 🌙 |
-| N | n | nest | 🪺 |
+| N | n | nose | 👃 |
 | O | o | orange | 🍊 |
 | P | p | penguin | 🐧 |
 | Q | q | queen | 👸 |

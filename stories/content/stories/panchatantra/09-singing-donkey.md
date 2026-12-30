@@ -1,6 +1,6 @@
 ---
 title: The Donkey Who Wanted to Sing
-emoji: 🫏🎵
+emoji: 🐴🎵
 summary: A donkey and a jackal sneak into a cucumber field at night. The full moon is shining, and the donkey feels like singing.
 moral: There is a right time and place for everything.
 ask: Where can you be as loud as you like? Where is it better to whisper?
@@ -10,7 +10,7 @@ answer: song
 colour: donkeysong
 ---
 
-## 🫏🦊
+## 🐴🦊
 A washerman had a donkey named Uddhata. Each night the donkey slipped away and went for a walk with his friend, a clever jackal.
 
 ## 🥒🌙

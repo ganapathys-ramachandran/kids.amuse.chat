@@ -350,7 +350,7 @@
     tempGame: quiz("Take the lift 🌡️", "Colder goes down, warmer goes up. Mind the zero!", (rand) => Q.temps(rand), "Cool work! 🎉"),
     boxGame: quiz("What's in the box? 🎁", "Do the same thing to both sides.", (rand) => Q.boxes(rand), "Case closed, box still shut! 🎉"),
     angleGame: quiz("The missing turn 🧭", "Corner 90°, straight line 180°, all the way round 360°.", (rand) => Q.angles(rand), "You turned out brilliant! 🎉"),
-    chanceGame: quiz("The lucky jar 🫙", "Count the ones you want, then count them all.", (rand) => Q.chances(rand), "What are the chances? You did it! 🎉"),
+    chanceGame: quiz("The lucky jar 🏺", "Count the ones you want, then count them all.", (rand) => Q.chances(rand), "What are the chances? You did it! 🎉"),
     magnetGame: quiz("Magnet test 🧲", "Guess first. Not every metal sticks!", things("magnet", "what will a magnet do?"), "Click! You've got it! 🎉"),
     lightGame: quiz("Light test 💡", "How much light gets through?", things("light", "how much light gets through?"), "Bright thinking! 🎉"),
     soundGame: quiz("High or low? 🎵", "Fast shaking is high. Slow shaking is low.", things("sound", "high or low?"), "What sharp ears! 🎉"),

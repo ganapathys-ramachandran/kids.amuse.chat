@@ -1,6 +1,6 @@
 ---
 title: 48. The Stork in the Golden Lotus Tank
-emoji: 🪷🦩
+emoji: 🌸🦩
 summary: A hungry stork hears sacred stories and changes its ways. It goes to Madurai to pray to Lord Shiva.
 moral: Listening to good stories can change our hearts.
 ask: Which story do you think about again and again?
@@ -18,7 +18,7 @@ Holy sages came to bathe in that pond, and the fish swam around them. The stork 
 ## 📖👂
 The sages sat by the pond telling stories of Madurai and of Lord Shiva's sacred plays. The stork listened, and slowly it came to understand how great and kind the Lord was.
 
-## 🪷🙏
+## 🌸🙏
 The stork flew to Madurai, to the golden lotus tank, and prayed to the Lord for fifteen days without stopping.
 
 ## ✨🔱

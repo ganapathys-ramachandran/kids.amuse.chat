@@ -30,7 +30,7 @@
  },
  {
   "set": "seed",
-  "emoji": "🫘",
+  "emoji": "🌰",
   "step": "New seeds grow"
  },
  {

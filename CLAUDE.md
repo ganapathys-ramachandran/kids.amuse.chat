@@ -94,6 +94,7 @@ together); private, free, no ads.
 - In dark mode a colour that changes must never meet one that doesn't (white words on `--good`, `--fg` on a pale spot): `tests/test_contrast.py` finds them.
 - **Dark emoji in the dark** (2026-12-29): 👣 🐾 🌑 🎶 🐜 and a black cat all but vanished on a dark card. An element that holds only emoji (`.page .art`, `.who`, `.quiz-emoji`, `.abc-picture`,
   the picture beside Magic pencil's words) gets a thin light edge in dark mode (tested). Add a new one to its rule at the end of that part's `styles.css`.
+- **Old phones and emoji** (2026-12-29): a phone shows an empty box for emoji newer than itself, so none here came after 2020 (`tests/test_old_phones.py`): 🌸 not the lotus of 2021, 🐴 not the donkey of 2022.
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'
   lesson card "is not visible").
 - Ads: none, ever. CSP + tests block any outside script; `main` has branch protection (PRs need the

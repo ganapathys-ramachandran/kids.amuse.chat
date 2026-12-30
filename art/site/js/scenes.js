@@ -340,7 +340,7 @@
       out.push(...t.move("bob", null, t.ellipse(104, 262, 18, 12), t.circle(122, 260, 8), t.circle(100, 258, 4))); // ladybird
       return out;
     } },
-    lotus: { label: "🪷 Lotus pond", group: "places", draw: (t) => [
+    lotus: { label: "🌸 Lotus pond", group: "places", draw: (t) => [
       t.sky(), t.path("M 0 128 Q 70 88 150 126 Q 230 92 300 128 L 300 170 L 0 170 Z"), t.rect(0, 160, 300, 140), // hills, pond
       ...t.move("twinkle", null, t.circle(56, 48, 23)),
       ...t.move("drift", null, t.ellipse(62, 262, 46, 16), t.ellipse(246, 270, 42, 15)), t.ellipse(150, 238, 92, 22),

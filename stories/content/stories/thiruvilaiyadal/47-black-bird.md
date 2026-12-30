@@ -15,7 +15,7 @@ A little black bird was always being chased by crows. Tired and sad, it flew far
 ## 🗣️🌳
 Some travellers passed under the tree. "In Madurai," they said, "if you bathe in the golden lotus tank and pray to Lord Somasundarar, your wishes come true."
 
-## 🐦🪷
+## 🐦🌸
 The little bird flew all the way to Madurai. It bathed in the golden lotus tank and prayed to the Lord.
 
 ## 🔱✨

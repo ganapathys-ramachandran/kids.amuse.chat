@@ -149,7 +149,7 @@ You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder.
 
 ## c10q3No @pongal
 
-Not quite! 🪽 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!
+Not quite! 🦅 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!
 
 You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
 

@@ -23,7 +23,7 @@ Row by row, then. Say them like a song! 🎵
 
 The first rows. Put your hand in front of your mouth: ख and घ blow a puff of air!
 
-- **क** (*ka*) · कमल, lotus 🪷
+- **क** (*ka*) · कमल, lotus 🌺
 - **ख** (*kha*) · खरगोश, rabbit 🐰
 - **ग** (*ga*) · गाजर, carrot 🥕
 - **घ** (*gha*) · घर, house 🏠
@@ -134,7 +134,7 @@ Quiz time! 🥣 Which letter starts कमल (kamal), lotus?
 
 ## c2q1Yes @pongal
 
-Correct! ✅ क for कमल. 🪷
+Correct! ✅ क for कमल. 🌺
 
 → [Next question ▶](#c2q2)
 → [Chapter 2 start](#hindi2)

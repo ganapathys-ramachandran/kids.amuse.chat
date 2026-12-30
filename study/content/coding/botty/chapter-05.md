@@ -118,7 +118,7 @@ Fixing one bug is great. But how do you know there aren't more? You try your pro
 Chapter 5 quiz! 🥣 Question 1 of 3: a mistake in a program is called a…
 
 → [Bug 🐛](#c5q1Yes)
-→ [Bubble 🫧](#c5q1No)
+→ [Bubble 🧼](#c5q1No)
 
 ## c5q1Yes @pongal
 
@@ -128,7 +128,7 @@ Correct! ✅ And finding and fixing it is called debugging.
 
 ## c5q1No @pongal
 
-Not quite! 🫧 Bubbles are for bath time. A mistake in a program is a **bug**.
+Not quite! 🛁 Bubbles are for bath time. A mistake in a program is a **bug**.
 
 → [Next question](#c5q2)
 

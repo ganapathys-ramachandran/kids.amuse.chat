@@ -43,7 +43,7 @@ And three more:
 
 ## c8c
 
-You already know one of these! **कृष्णः** (*krishnah*) means *dark* or *black*, and it's also a name: **Krishna**. 🪈
+You already know one of these! **कृष्णः** (*krishnah*) means *dark* or *black*, and it's also a name: **Krishna**. 🎶
 
 Colour words change their ending to match the thing. A blue lotus is **नीलं कमलम्** (*neelam kamalam*).
 
@@ -76,7 +76,7 @@ Quiz time! 🥣 Which colour word is also a famous name?
 
 ## c8q1Yes @pongal
 
-Correct! ✅ Krishna, the dark one. 🪈
+Correct! ✅ Krishna, the dark one. 🎶
 
 → [Next question ▶](#c8q2)
 → [Chapter 8 start](#sanskrit8)

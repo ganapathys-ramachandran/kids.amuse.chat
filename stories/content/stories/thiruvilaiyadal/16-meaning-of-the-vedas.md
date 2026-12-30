@@ -15,7 +15,7 @@ Some wise sages, Kanvar, Karukar and their friends, had learned the holy Vedas b
 ## 🧘👉
 The sage Arapattar said, "Go to Madurai and worship Lord Somasundarar. He will help you."
 
-## 🪷🛁
+## 🌸🛁
 The sages bathed in the golden lotus tank in Madurai and worshipped the Lord with love.
 
 ## 👨‍🏫✨

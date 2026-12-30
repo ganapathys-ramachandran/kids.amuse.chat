@@ -691,7 +691,7 @@
   "shelf": "🦁 Panchatantra",
   "story": "singing-donkey",
   "title": "The Donkey Who Wanted to Sing",
-  "picture": "🫏🎵",
+  "picture": "🐴🎵",
   "riddle": "What did the donkey want to share with the moon?",
   "hint": "It comes out of your mouth, with a tune.",
   "answer": "song"
@@ -702,7 +702,7 @@
   "shelf": "🦁 பஞ்சதந்திரம்",
   "story": "singing-donkey",
   "title": "பாட விரும்பிய கழுதை",
-  "picture": "🫏🎵",
+  "picture": "🐴🎵",
   "riddle": "நிலா வெளிச்சத்தில் கழுதைக்கு என்ன பாட வேண்டும் போல இருந்தது?",
   "hint": "ராகத்தோடு வாயிலிருந்து வரும்.",
   "answer": "பாட்டு"
@@ -889,7 +889,7 @@
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
   "title": "1. Indra Is Forgiven",
-  "picture": "👑🪷",
+  "picture": "👑🌸",
   "riddle": "Which flowers filled the pond in the Kadamba forest?",
   "hint": "They are pink or white, and they grow in water.",
   "answer": "lotus"
@@ -900,7 +900,7 @@
   "shelf": "🔱 திருவிளையாடல்",
   "story": "indra-forgiven",
   "title": "1. இந்திரன் பழி தீர்த்த படலம்",
-  "picture": "👑🪷",
+  "picture": "👑🌸",
   "riddle": "கடம்ப வனத்துக் குளத்தில் என்ன பூக்கள் நிறைந்திருந்தன?",
   "hint": "தண்ணீரில் மலரும் அழகான பெரிய பூ.",
   "answer": "தாமரை"
@@ -911,7 +911,7 @@
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "white-elephant",
   "title": "2. The White Elephant's Curse",
-  "picture": "🐘🪷",
+  "picture": "🐘🌸",
   "riddle": "What gift did the sage give Indra?",
   "hint": "It has petals, and it smells sweet.",
   "answer": "flower"
@@ -922,7 +922,7 @@
   "shelf": "🔱 திருவிளையாடல்",
   "story": "white-elephant",
   "title": "2. வெள்ளையானை சாபம் தீர்த்த படலம்",
-  "picture": "🐘🪷",
+  "picture": "🐘🌸",
   "riddle": "முனிவர் இந்திரனுக்கு என்ன கொடுத்தார்?",
   "hint": "இதழ்கள் உண்டு. நல்ல மணம் வீசும்.",
   "answer": "மலர்"
@@ -1659,7 +1659,7 @@
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "lotus-moat",
   "title": "37. The Lotus Moat",
-  "picture": "🪷🏹",
+  "picture": "🌸🏹",
   "riddle": "What did the chief of the hunters hold in his hand?",
   "hint": "It is bent, and it shoots arrows.",
   "answer": "bow"
@@ -1670,7 +1670,7 @@
   "shelf": "🔱 திருவிளையாடல்",
   "story": "lotus-moat",
   "title": "37. சோழனை மடுவில் வீட்டிய படலம்",
-  "picture": "🪷🏹",
+  "picture": "🌸🏹",
   "riddle": "வேடர் தலைவரின் கையில் என்ன இருந்தது?",
   "hint": "வளைந்திருக்கும். அம்பு எய்ய உதவும்.",
   "answer": "வில்"
@@ -1901,7 +1901,7 @@
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "stork",
   "title": "48. The Stork in the Golden Lotus Tank",
-  "picture": "🪷🦩",
+  "picture": "🌸🦩",
   "riddle": "The stork stopped catching something. What was it?",
   "hint": "They have fins, and they live in water.",
   "answer": "fish"
@@ -1912,7 +1912,7 @@
   "shelf": "🔱 திருவிளையாடல்",
   "story": "stork",
   "title": "48. நாரைக்கு முத்தி கொடுத்த படலம்",
-  "picture": "🪷🦩",
+  "picture": "🌸🦩",
   "riddle": "நாரை எதைப் பிடிப்பதை நிறுத்தியது?",
   "hint": "தண்ணீரில் வாழும். துடுப்புகள் உண்டு.",
   "answer": "மீன்"
@@ -2011,7 +2011,7 @@
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "nakkeerar-forgiven",
   "title": "53. Nakkeerar Is Forgiven",
-  "picture": "🪷🙏",
+  "picture": "🌸🙏",
   "riddle": "What did the Lord stretch out to lift Nakkeerar from the water?",
   "hint": "It has five fingers.",
   "answer": "hand"
@@ -2022,7 +2022,7 @@
   "shelf": "🔱 திருவிளையாடல்",
   "story": "nakkeerar-forgiven",
   "title": "53. கீரனைக் கரையேற்றிய படலம்",
-  "picture": "🪷🙏",
+  "picture": "🌸🙏",
   "riddle": "நக்கீரரைத் தூக்க இறைவன் எதை நீட்டினார்?",
   "hint": "அதில் ஐந்து விரல்கள் உண்டு.",
   "answer": "கை"
@@ -3683,7 +3683,7 @@
   "shelf": "💬 Proverb of the day",
   "story": "sow-and-reap",
   "title": "What You Sow Is What You Reap",
-  "picture": "🌾🫱",
+  "picture": "🌾🤲",
   "riddle": "What did Arun lose on Friday?",
   "hint": "You hit the ball with it in cricket.",
   "answer": "bat"
@@ -3694,7 +3694,7 @@
   "shelf": "💬 இன்று ஒரு பழமொழி",
   "story": "sow-and-reap",
   "title": "வினை விதைத்தவன் வினை அறுப்பான், தினை விதைத்தவன் தினை அறுப்பான்",
-  "picture": "🌾🫱",
+  "picture": "🌾🤲",
   "riddle": "வெள்ளிக்கிழமை அருண் எதைத் தேடினான்?",
   "hint": "கிரிக்கெட்டில் பந்தை அடிப்போம்.",
   "answer": "மட்டை"

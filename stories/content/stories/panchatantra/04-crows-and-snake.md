@@ -30,5 +30,5 @@ At the banyan tree, the crow dropped the shiny necklace right into the snake's h
 ## 💂‍♂️🐍
 The guards poked into the hollow to get the necklace back. Out came the snake, hissing and angry! The guards chased it far, far away, and they never let it come back. Then they took the necklace home to the queen.
 
-## 🪺🐣🐣
+## 🌳🐣🐣
 That spring, the crows' eggs stayed safe. Soon tiny chicks were cheeping in the nest. And the crows told them, again and again, the story of the shiny necklace.

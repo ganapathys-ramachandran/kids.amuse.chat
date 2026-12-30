@@ -52,7 +52,7 @@ Every play picks one row from each table below. Use a column in the story as `{c
 |---|---|---|
 | tiffin tower | tiffin towers | 🍱 |
 | sleeping cat | sleeping cats | 😺 |
-| pickle jar | pickle jars | 🫙 |
+| pickle jar | pickle jars | 🏺 |
 
 ## places
 

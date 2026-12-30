@@ -118,7 +118,7 @@ Correct! ✅ No secret robots.
 
 ## l11q2No @pongal
 
-Not quite! 🫥 It's **transparency**.
+Not quite! 🔍 It's **transparency**.
 
 → [Last question](#l11q3)
 

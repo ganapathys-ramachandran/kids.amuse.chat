@@ -18,7 +18,7 @@ When they were old, the Pandavas and Draupadi set out on a long walk to the Hima
 ## ❄️🐕
 The path was long and cold. One by one, the others rested along the way. Only Yudhishthira and the faithful little dog kept walking, up and up, to the very top of the mountain.
 
-## ✨🛞
+## ✨🐎
 There, Indra, king of the gods, came in a shining chariot. "Come, Yudhishthira! Climb in, and come to heaven." "Thank you," said Yudhishthira. "My dog will come too."
 
 ## 🙅🐕

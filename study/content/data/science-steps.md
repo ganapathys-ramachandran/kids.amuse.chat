@@ -13,7 +13,7 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | seed | 🌱 | A shoot pushes up |
 | seed | 🍃 | Green leaves open |
 | seed | 🌼 | A flower blooms |
-| seed | 🫘 | New seeds grow |
+| seed | 🌰 | New seeds grow |
 | rain | ☀️ | The Sun warms the puddle |
 | rain | 💨 | Water rises as a gas you can't see |
 | rain | 💧 | High up, it cools into tiny drops |

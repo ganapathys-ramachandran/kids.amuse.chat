@@ -28,7 +28,7 @@ The mother bird cried, and the father bird sat close beside her. "We are small,"
 ## 🦅✨
 Soon the sky was full of wings. All the birds flew together to Garuda, the king of the birds, who carries Lord Vishnu on his back. "They are the smallest of us," they said. "But they are ours."
 
-## 🪷🌊
+## 🌸🌊
 Garuda told Lord Vishnu, and Vishnu came to the shore. He looked at the empty nest, and then at the sea. "You are so big," he said. "Big ones must be careful with little ones. Please give back what you took."
 
 ## 🌊😳

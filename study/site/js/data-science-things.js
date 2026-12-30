@@ -54,7 +54,7 @@
  },
  {
   "set": "state",
-  "emoji": "🫧",
+  "emoji": "🧼",
   "name": "The air in a bubble",
   "group": "Gas",
   "why": "A bubble is a thin skin of soapy water with air inside."
@@ -75,7 +75,7 @@
  },
  {
   "set": "state",
-  "emoji": "🫗",
+  "emoji": "🧴",
   "name": "Cooking oil",
   "group": "Liquid",
   "why": "Oil pours. It's just thicker than water."

@@ -90,7 +90,7 @@
  },
  {
   "trouble": "tiny",
-  "label": "🫶 Look after it",
+  "label": "🤗 Look after it",
   "text": "{hero} built a wall of pillows round the town, and {helper} kept the cats away. In the evening they sang it to sleep. Next morning it had grown back. Small things do, when somebody takes care of them."
  },
  {

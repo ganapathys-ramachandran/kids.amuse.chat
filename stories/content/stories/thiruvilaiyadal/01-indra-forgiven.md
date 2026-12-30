@@ -1,6 +1,6 @@
 ---
 title: 1. Indra Is Forgiven
-emoji: 👑🪷
+emoji: 👑🌸
 summary: Indra, king of the gods, did a great wrong and could find no peace, until he came to a lingam in a quiet Kadamba forest.
 moral: When we do wrong, being truly sorry and praying with a pure heart helps us begin again.
 ask: What helps you feel better after you say sorry?
@@ -15,7 +15,7 @@ Long ago, Indra, the king of the gods, made his wise teacher Brihaspathi angry b
 ## 🌍🚶
 Indra could find no peace anywhere in heaven. So he came down to the earth and wandered from place to place, hoping his heavy heart would feel light again.
 
-## 🌳🪷
+## 🌳🌸
 One day he entered a quiet forest of Kadamba trees. In the middle stood a shining Shiva lingam, and beside it a pond full of lotus flowers. As soon as Indra came near, his heart felt lighter.
 
 ## 🛁🙏

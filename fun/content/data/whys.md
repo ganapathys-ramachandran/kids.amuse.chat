@@ -52,10 +52,10 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | 🍬 Why not sweets all day? | poori | And a tummy full of sweets has no room for the things that help you grow, like beans, fruit, rice and vegetables. | But why are they so nice? |
 | 🍬 Why not sweets all day? | poori | Long ago, sweet things like ripe fruit were hard to find, and full of energy. So our tongues learned to cheer for them. They haven't heard about shops yet. | Silly tongue! |
 | 🍬 Why not sweets all day? | poori | A sweet now and then is a treat, and that's what makes it lovely. What's the sweetest *fruit* you know? Mango people and grape people may now argue. | Mango! No, grapes! |
-| 🫧 Why are bubbles round? | poori | A bubble is a very thin skin of soapy water with air inside. And the skin is always pulling itself together, as tight as it can. | But why round? |
-| 🫧 Why are bubbles round? | poori | A ball is the shape that needs the least skin for the air inside. Bubbles are a bit lazy. They always find the smallest skin. | Even from a square wand? |
-| 🫧 Why are bubbles round? | poori | Even then! Bend a square out of wire or a straw, with a grown-up, and try it. The bubble comes out wobbly, and then… round. | Why do they pop? |
-| 🫧 Why are bubbles round? | poori | The skin gets thinner and thinner, because the water in it runs down and dries up. Then, *pop!* Catch one on a wet hand. It lasts longer there. | Pop! |
+| 🧼 Why are bubbles round? | poori | A bubble is a very thin skin of soapy water with air inside. And the skin is always pulling itself together, as tight as it can. | But why round? |
+| 🧼 Why are bubbles round? | poori | A ball is the shape that needs the least skin for the air inside. Bubbles are a bit lazy. They always find the smallest skin. | Even from a square wand? |
+| 🧼 Why are bubbles round? | poori | Even then! Bend a square out of wire or a straw, with a grown-up, and try it. The bubble comes out wobbly, and then… round. | Why do they pop? |
+| 🧼 Why are bubbles round? | poori | The skin gets thinner and thinner, because the water in it runs down and dries up. Then, *pop!* Catch one on a wet hand. It lasts longer there. | Pop! |
 | 🧊 Why does ice float? | poori | Water does something strange. Nearly everything shrinks when it gets cold. But when water freezes, it gets *bigger*. | But why? |
 | 🧊 Why does ice float? | poori | The tiny bits of water line up in a pattern with gaps in it, like children holding hands with their arms stretched out. They take up more room. | Why does that float? |
 | 🧊 Why does ice float? | poori | Same water, more room: so ice is lighter for its size than the water round it. Up it goes! | Why is that good? |
@@ -73,10 +73,10 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | ⚡ Why does thunder boom? | poori | Hot air needs more room, and it wants it *now*. It pushes out so fast that the air goes BOOM. Thunder is the sound of lightning. | Why does it come late? |
 | ⚡ Why does thunder boom? | poori | Light is much, much faster than sound. The flash reaches you at once. The boom comes puffing along behind. | How far away is it? |
 | ⚡ Why does thunder boom? | poori | From *inside* the house, count the seconds from flash to boom. Every three seconds is about a kilometre. And if you're outside and hear thunder, go in straight away! | One, two, three… |
-| 🫢 Why do I get hiccups? | poori | Under your lungs is a big, flat muscle that helps you breathe. Sometimes it gives a sudden jump, and you gulp in air. | Why does it go hic? |
-| 🫢 Why do I get hiccups? | poori | A little door in your throat snaps shut in the middle of the gulp. *Hic!* That's the door. | But what is it for? |
-| 🫢 Why do I get hiccups? | poori | Nobody knows for sure! Babies even hiccup *before* they're born. Scientists have ideas, but no answer yet. Maybe you'll find it. | How do I stop it? |
-| 🫢 Why do I get hiccups? | poori | They nearly always stop by themselves. Everybody has a trick, and no trick works every time. Ask three people for theirs. Whose is the silliest? | Hic! I'll ask! |
+| 🤭 Why do I get hiccups? | poori | Under your lungs is a big, flat muscle that helps you breathe. Sometimes it gives a sudden jump, and you gulp in air. | Why does it go hic? |
+| 🤭 Why do I get hiccups? | poori | A little door in your throat snaps shut in the middle of the gulp. *Hic!* That's the door. | But what is it for? |
+| 🤭 Why do I get hiccups? | poori | Nobody knows for sure! Babies even hiccup *before* they're born. Scientists have ideas, but no answer yet. Maybe you'll find it. | How do I stop it? |
+| 🤭 Why do I get hiccups? | poori | They nearly always stop by themselves. Everybody has a trick, and no trick works every time. Ask three people for theirs. Whose is the silliest? | Hic! I'll ask! |
 | 🛁 Why do fingers wrinkle? | poori | You've been in the bath a long time, haven't you? People used to think that skin just soaks up water, like a sponge. | Doesn't it? |
 | 🛁 Why do fingers wrinkle? | poori | That isn't the whole story. Your *body* does it! It makes the tiny blood tubes in your fingertips narrower, and the skin on top folds up. | But why? |
 | 🛁 Why do fingers wrinkle? | poori | Perhaps to help you hold wet things. The wrinkles let the water run away, like the grooves on a tyre. Scientists are still arguing about it. | Clever fingers! |

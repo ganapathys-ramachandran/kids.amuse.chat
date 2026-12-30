@@ -29,7 +29,7 @@ question in `trace-book.md`. `sound` is `-` in English. A fluent reader is welco
 | en | duck | - | 🦆 | duck |
 | en | frog | - | 🐸 | frog |
 | en | bird | - | 🐦 | bird |
-| en | jar | - | 🫙 | jar |
+| en | jar | - | 🍯 | jar |
 | en | idly | - | ⚪ | idly |
 | en | dosai | - | 🥞 | dosai |
 | en | apple | - | 🍎 | apple |

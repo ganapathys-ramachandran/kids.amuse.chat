@@ -262,25 +262,25 @@
   "tap": "Mango! No, grapes!"
  },
  {
-  "topic": "🫧 Why are bubbles round?",
+  "topic": "🧼 Why are bubbles round?",
   "who": "poori",
   "say": "A bubble is a very thin skin of soapy water with air inside. And the skin is always pulling itself together, as tight as it can.",
   "tap": "But why round?"
  },
  {
-  "topic": "🫧 Why are bubbles round?",
+  "topic": "🧼 Why are bubbles round?",
   "who": "poori",
   "say": "A ball is the shape that needs the least skin for the air inside. Bubbles are a bit lazy. They always find the smallest skin.",
   "tap": "Even from a square wand?"
  },
  {
-  "topic": "🫧 Why are bubbles round?",
+  "topic": "🧼 Why are bubbles round?",
   "who": "poori",
   "say": "Even then! Bend a square out of wire or a straw, with a grown-up, and try it. The bubble comes out wobbly, and then… round.",
   "tap": "Why do they pop?"
  },
  {
-  "topic": "🫧 Why are bubbles round?",
+  "topic": "🧼 Why are bubbles round?",
   "who": "poori",
   "say": "The skin gets thinner and thinner, because the water in it runs down and dries up. Then, *pop!* Catch one on a wet hand. It lasts longer there.",
   "tap": "Pop!"
@@ -388,25 +388,25 @@
   "tap": "One, two, three…"
  },
  {
-  "topic": "🫢 Why do I get hiccups?",
+  "topic": "🤭 Why do I get hiccups?",
   "who": "poori",
   "say": "Under your lungs is a big, flat muscle that helps you breathe. Sometimes it gives a sudden jump, and you gulp in air.",
   "tap": "Why does it go hic?"
  },
  {
-  "topic": "🫢 Why do I get hiccups?",
+  "topic": "🤭 Why do I get hiccups?",
   "who": "poori",
   "say": "A little door in your throat snaps shut in the middle of the gulp. *Hic!* That's the door.",
   "tap": "But what is it for?"
  },
  {
-  "topic": "🫢 Why do I get hiccups?",
+  "topic": "🤭 Why do I get hiccups?",
   "who": "poori",
   "say": "Nobody knows for sure! Babies even hiccup *before* they're born. Scientists have ideas, but no answer yet. Maybe you'll find it.",
   "tap": "How do I stop it?"
  },
  {
-  "topic": "🫢 Why do I get hiccups?",
+  "topic": "🤭 Why do I get hiccups?",
   "who": "poori",
   "say": "They nearly always stop by themselves. Everybody has a trick, and no trick works every time. Ask three people for theirs. Whose is the silliest?",
   "tap": "Hic! I'll ask!"

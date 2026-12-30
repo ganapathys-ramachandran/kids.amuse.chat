@@ -70,7 +70,7 @@ It's like a friend saying "you liked dosa, so you'll love uttapam!" 🥞 Handy�
 
 ## l3bubble @vada
 
-If an app only shows you more of what you already like, you can end up in a **filter bubble**. 🫧 New ideas and other points of view stop getting in.
+If an app only shows you more of what you already like, you can end up in a **filter bubble**. 🔮 New ideas and other points of view stop getting in.
 
 - 🔀 Look for something new on purpose.
 - ⏰ You decide when to stop, not the app.
@@ -140,7 +140,7 @@ Question 2 of 3: only ever seeing what you already like is called a…
 
 ## l3q2Yes @pongal
 
-Correct! ✅ Pop it by trying something new on purpose. 🫧
+Correct! ✅ Pop it by trying something new on purpose. 🔮
 
 → [Last question](#l3q3)
 

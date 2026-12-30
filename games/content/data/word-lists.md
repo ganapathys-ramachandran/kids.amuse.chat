@@ -64,7 +64,7 @@ word, using the clue). Words: capitals A to Z only, 3 to 8 letters. Clues: short
 | Weather | STORM | Rumble, flash, rumble! ⛈️ |
 | Weather | RAINBOW | Sun and showers make seven colours 🌈 |
 | Sea | WHALE | The biggest one is as heavy as many elephants 🐋 |
-| Sea | CORAL | Looks like a plant, but it's tiny animals 🪸 |
+| Sea | CORAL | Looks like a plant, but it's tiny animals 🐠 |
 | Sea | SHELL | Hold it to your ear and listen 🐚 |
 | Sea | CRAB | Walks sideways and pinches 🦀 |
 | Sea | WAVE | Splash! Here comes another one 🌊 |

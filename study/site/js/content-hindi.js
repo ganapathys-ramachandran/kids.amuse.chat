@@ -1210,7 +1210,7 @@
     "The first rows. Put your hand in front of your mouth: ख and घ blow a puff of air!",
     {
      "list": [
-      "**क** (*ka*) · कमल, lotus 🪷",
+      "**क** (*ka*) · कमल, lotus 🌺",
       "**ख** (*kha*) · खरगोश, rabbit 🐰",
       "**ग** (*ga*) · गाजर, carrot 🥕",
       "**घ** (*gha*) · घर, house 🏠",
@@ -1406,7 +1406,7 @@
   "c2q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ क for कमल. 🪷"
+    "Correct! ✅ क for कमल. 🌺"
    ],
    "replies": [
     {
@@ -2577,7 +2577,7 @@
    "say": [
     "📖 **Chapter 7: My family**",
     "*The train rolled into Delhi. On the platform stood a very big family with a very small sign: WELCOME POORI.*",
-    "So many people! Who is who? 🥹"
+    "So many people! Who is who? 🤗"
    ],
    "replies": [
     {

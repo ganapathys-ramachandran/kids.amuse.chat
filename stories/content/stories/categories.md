@@ -10,7 +10,7 @@ group inside that category (its row comes first): Itihasas and Puranas are both 
 |---|---|---|---|---|
 | sacred | - | 🕉️ | Sacred stories | புனிதக் கதைகள் |
 | itihasas | sacred | 📜 | Itihasas, the great epics | இதிகாசங்கள் |
-| puranas | sacred | 🪷 | Puranas, stories of the gods | புராணங்கள் |
+| puranas | sacred | 🌸 | Puranas, stories of the gods | புராணங்கள் |
 | fables | - | 🦁 | Animal fables | விலங்குக் கதைகள் |
 | proverbs | - | 💬 | Proverbs with a story | கதையுடன் பழமொழிகள் |
 | funny | - | 😄 | Funny and clever | சிரிப்பும் சாதுர்யமும் |

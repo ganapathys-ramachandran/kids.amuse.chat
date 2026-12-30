@@ -281,7 +281,7 @@
  {
   "theme": "Sea",
   "word": "CORAL",
-  "clue": "Looks like a plant, but it's tiny animals 🪸"
+  "clue": "Looks like a plant, but it's tiny animals 🐠"
  },
  {
   "theme": "Sea",

@@ -530,7 +530,7 @@
   "sound": "ka",
   "word": "कमल",
   "wordsound": "kamal",
-  "emoji": "🪷",
+  "emoji": "🌺",
   "meaning": "lotus"
  },
  {
@@ -1070,7 +1070,7 @@
   "sound": "ka",
   "word": "कमलम्",
   "wordsound": "kamalam",
-  "emoji": "🪷",
+  "emoji": "🌺",
   "meaning": "lotus"
  },
  {
@@ -1230,7 +1230,7 @@
   "sound": "tha",
   "word": "रथः",
   "wordsound": "rathah",
-  "emoji": "🛞",
+  "emoji": "🏇",
   "meaning": "chariot"
  },
  {

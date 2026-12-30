@@ -138,7 +138,7 @@ Each pixel has three numbers: how much **red**, **green** and **blue**. I look f
 
 ## mistakes @poori
 
-*Puff!* Welcome to **Idly's mistakes jar**! 🫙 Every AI makes mistakes. Here are some favourites:
+*Puff!* Welcome to **Idly's mistakes jar**! 🏺 Every AI makes mistakes. Here are some favourites:
 
 - 🐶 Called a fluffy dog a cat, because it only learned "fluffy = cat".
 - 🧁 Mixed up blueberry muffins and puppy faces. Up close, the dots look like eyes and noses!
@@ -150,7 +150,7 @@ Each pixel has three numbers: how much **red**, **green** and **blue**. I look f
 → [Fair or unfair?](#bias)
 → [Can AI be wrong?](#poori)
 → [Show me the menu](#menu)
-→ [🫙 Shake the jar?](#l1secret) when secret1
+→ [🏺 Shake the jar?](#l1secret) when secret1
 
 ## l1secret @poori
 
@@ -208,7 +208,7 @@ My detective clues for AI-made pictures:
 
 - ✋ **Odd hands:** extra or missing fingers.
 - 🔤 **Wobbly writing:** nonsense letters on signs and shirts.
-- 🫠 **Melting:** things blending into each other.
+- 🍦 **Melting:** things blending into each other.
 
 But newer AI hardly makes these slips. So a picture with **no** mistakes can still be AI!
 

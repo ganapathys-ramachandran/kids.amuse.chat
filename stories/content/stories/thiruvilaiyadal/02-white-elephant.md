@@ -1,6 +1,6 @@
 ---
 title: 2. The White Elephant's Curse
-emoji: 🐘🪷
+emoji: 🐘🌸
 summary: Indra's white elephant, Airavatam, carelessly tramples a sacred flower, and is sent down to the earth, where it finds Lord Shiva.
 moral: Treat precious gifts with care and respect.
 ask: Which present do you take the most care of?
@@ -9,7 +9,7 @@ hint: It has petals, and it smells sweet.
 answer: flower
 ---
 
-## 🧘🪷
+## 🧘🌸
 After Indra was forgiven, the sage Durvasa gave him a lotus flower. It was a sacred flower, offered in worship to Lord Shiva. "Treasure this," said the sage.
 
 ## 🐘👣

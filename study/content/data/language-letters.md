@@ -66,7 +66,7 @@ A fluent reader is welcome to check and fix.
 | hi | vowels | ऐ | ai | ऐनक | ainak | 👓 | glasses |
 | hi | vowels | ओ | o | ओस | os | 💧 | dew |
 | hi | vowels | औ | au | औज़ार | auzaar | 🔧 | tool |
-| hi | consonants | क | ka | कमल | kamal | 🪷 | lotus |
+| hi | consonants | क | ka | कमल | kamal | 🌺 | lotus |
 | hi | consonants | ख | kha | खरगोश | khargosh | 🐰 | rabbit |
 | hi | consonants | ग | ga | गाजर | gaajar | 🥕 | carrot |
 | hi | consonants | घ | gha | घर | ghar | 🏠 | house |
@@ -120,7 +120,7 @@ A fluent reader is welcome to check and fix.
 | sa | vowels | ऐ | ai | ऐरावतः | airaavatah | 🐘 | Indra's elephant |
 | sa | vowels | ओ | o | ओदनम् | odanam | 🍚 | rice |
 | sa | vowels | औ | au | औषधम् | aushadham | 💊 | medicine |
-| sa | consonants | क | ka | कमलम् | kamalam | 🪷 | lotus |
+| sa | consonants | क | ka | कमलम् | kamalam | 🌺 | lotus |
 | sa | consonants | ख | kha | खगः | khagah | 🐦 | bird |
 | sa | consonants | ग | ga | गजः | gajah | 🐘 | elephant |
 | sa | consonants | घ | gha | घटः | ghatah | 🏺 | pot |
@@ -136,7 +136,7 @@ A fluent reader is welcome to check and fix.
 | sa | consonants | ढ | dha | ढक्का | dhakkaa | 🥁 | big drum |
 | sa | consonants | ण | na | बाणः | baanah | 🏹 | arrow |
 | sa | consonants | त | ta | तारा | taaraa | ⭐ | star |
-| sa | consonants | थ | tha | रथः | rathah | 🛞 | chariot |
+| sa | consonants | थ | tha | रथः | rathah | 🏇 | chariot |
 | sa | consonants | द | da | दीपः | deepah | 🪔 | lamp |
 | sa | consonants | ध | dha | धेनुः | dhenuh | 🐄 | cow |
 | sa | consonants | न | na | नौका | naukaa | ⛵ | boat |

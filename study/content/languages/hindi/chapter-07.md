@@ -13,7 +13,7 @@ words: दादी | भैया | दोस्त
 
 *The train rolled into Delhi. On the platform stood a very big family with a very small sign: WELCOME POORI.*
 
-So many people! Who is who? 🥹
+So many people! Who is who? 🤗
 
 → [Let's go ▶](#c7a)
 → [Chapter 7 quiz](#c7q1)

@@ -15,10 +15,10 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | state | 🌧️ | Rain | Liquid | Raindrops are liquid water. |
 | state | 🍯 | Honey | Liquid | Honey pours. It is just very slow! |
 | state | 🎈 | The air in a balloon | Gas | Air spreads out and fills the whole balloon. |
-| state | 🫧 | The air in a bubble | Gas | A bubble is a thin skin of soapy water with air inside. |
+| state | 🧼 | The air in a bubble | Gas | A bubble is a thin skin of soapy water with air inside. |
 | state | 🌬️ | Wind | Gas | Wind is air on the move. |
 | state | 🪵 | A log | Solid | A log keeps its shape, however you roll it. |
-| state | 🫗 | Cooking oil | Liquid | Oil pours. It's just thicker than water. |
+| state | 🧴 | Cooking oil | Liquid | Oil pours. It's just thicker than water. |
 | state | 😮‍💨 | The breath you blow out | Gas | You can feel it on your hand, but it has no shape of its own. |
 | sink | 🪨 | A stone | Sink | A stone is heavy for its size. |
 | sink | 🔑 | An iron key | Sink | Iron is heavy for its size. |

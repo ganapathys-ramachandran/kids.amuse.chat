@@ -1210,7 +1210,7 @@
     "The first rows. Hold your hand in front of your mouth: ख and घ blow a puff of air!",
     {
      "list": [
-      "**क** (*ka*) · कमलम्, lotus 🪷",
+      "**क** (*ka*) · कमलम्, lotus 🌺",
       "**ख** (*kha*) · खगः, bird 🐦",
       "**ग** (*ga*) · गजः, elephant 🐘",
       "**घ** (*gha*) · घटः, pot 🏺",
@@ -1256,7 +1256,7 @@
     {
      "list": [
       "**त** (*ta*) · तारा, star ⭐",
-      "**थ** (*tha*) · रथः, chariot 🛞",
+      "**थ** (*tha*) · रथः, chariot 🏇",
       "**द** (*da*) · दीपः, lamp 🪔",
       "**ध** (*dha*) · धेनुः, cow 🐄",
       "**न** (*na*) · नौका, boat ⛵"
@@ -2912,7 +2912,7 @@
   },
   "c8c": {
    "say": [
-    "You already know one of these! **कृष्णः** (*krishnah*) means *dark* or *black*, and it's also a name: **Krishna**. 🪈",
+    "You already know one of these! **कृष्णः** (*krishnah*) means *dark* or *black*, and it's also a name: **Krishna**. 🎶",
     "Colour words change their ending to match the thing. A blue lotus is **नीलं कमलम्** (*neelam kamalam*)."
    ],
    "replies": [
@@ -2982,7 +2982,7 @@
   "c8q1Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Krishna, the dark one. 🪈"
+    "Correct! ✅ Krishna, the dark one. 🎶"
    ],
    "replies": [
     {

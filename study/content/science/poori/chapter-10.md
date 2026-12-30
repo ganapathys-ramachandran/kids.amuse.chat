@@ -11,7 +11,7 @@ words: reversible | irreversible
 
 📖 **Chapter 10: Poori wants to be dough**
 
-*Poori found an old photo. In it was a small, soft, round ball of dough.* Aww. Is that *me*? 🥹
+*Poori found an old photo. In it was a small, soft, round ball of dough.* Aww. Is that *me*? 🥺
 
 I want to be dough again, just for one day! How do I go back?
 

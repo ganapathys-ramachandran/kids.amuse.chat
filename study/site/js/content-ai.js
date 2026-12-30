@@ -1108,7 +1108,7 @@
   "mistakes": {
    "who": "poori",
    "say": [
-    "*Puff!* Welcome to **Idly's mistakes jar**! 🫙 Every AI makes mistakes. Here are some favourites:",
+    "*Puff!* Welcome to **Idly's mistakes jar**! 🏺 Every AI makes mistakes. Here are some favourites:",
     {
      "list": [
       "🐶 Called a fluffy dog a cat, because it only learned \"fluffy = cat\".",
@@ -1136,7 +1136,7 @@
      "to": "menu"
     },
     {
-     "label": "🫙 Shake the jar?",
+     "label": "🏺 Shake the jar?",
      "to": "l1secret",
      "when": "secret1"
     }
@@ -1245,7 +1245,7 @@
      "list": [
       "✋ **Odd hands:** extra or missing fingers.",
       "🔤 **Wobbly writing:** nonsense letters on signs and shirts.",
-      "🫠 **Melting:** things blending into each other."
+      "🍦 **Melting:** things blending into each other."
      ]
     },
     "But newer AI hardly makes these slips. So a picture with **no** mistakes can still be AI!",
@@ -2287,7 +2287,7 @@
   "l3bubble": {
    "who": "vada",
    "say": [
-    "If an app only shows you more of what you already like, you can end up in a **filter bubble**. 🫧 New ideas and other points of view stop getting in.",
+    "If an app only shows you more of what you already like, you can end up in a **filter bubble**. 🔮 New ideas and other points of view stop getting in.",
     {
      "list": [
       "🔀 Look for something new on purpose.",
@@ -2436,7 +2436,7 @@
   "l3q2Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Pop it by trying something new on purpose. 🫧"
+    "Correct! ✅ Pop it by trying something new on purpose. 🔮"
    ],
    "replies": [
     {
@@ -4998,7 +4998,7 @@
   "l11q2No": {
    "who": "pongal",
    "say": [
-    "Not quite! 🫥 It's **transparency**."
+    "Not quite! 🔍 It's **transparency**."
    ],
    "replies": [
     {
