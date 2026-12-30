@@ -907,6 +907,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "friends-who-made-a-lion",
+  "title": "The Friends Who Made a Lion",
+  "picture": "🦁🌳",
+  "riddle": "Subuddhi asked for one minute before the last spell. What did he climb?",
+  "hint": "It has a trunk, but it isn't an elephant.",
+  "answer": "tree"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "friends-who-made-a-lion",
+  "title": "சிங்கத்தை உருவாக்கிய நண்பர்கள்",
+  "picture": "🦁🌳",
+  "riddle": "கடைசி மந்திரத்துக்கு முன் சுபுத்தி ஒரு நிமிடம் கேட்டான். அவன் எதில் ஏறினான்?",
+  "hint": "கிளைகளும் இலைகளும் இருக்கும். நிழல் தரும்.",
+  "answer": "மரம்"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
