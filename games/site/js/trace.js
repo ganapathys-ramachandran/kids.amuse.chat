@@ -415,20 +415,24 @@
       begin(e.pointerId, from);
     }
     if (!stroke || e.pointerId !== finger) return;
+    // A slow tablet tells us only now and then, but remembers the places in between: without them, small loops are cut off.
+    const between = e.getCoalescedEvents ? e.getCoalescedEvents().map(point) : [];
+    const before = stroke.length;
+    for (const q of between.length ? between : [p]) if (stroke) along(q);
+    if (stroke && stroke.length > before) draw();
+  });
+  // The finger goes on to p.
+  function along(p) {
     const last = stroke[stroke.length - 1];
     if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 4) return;
     resting.clear();
-    if (step !== "trace") {
-      stroke.push(p);
-      return draw();
-    }
+    stroke.push(p);
+    if (step !== "trace") return;
     tracer.add(last, p);
     guide.add(last, p);
-    stroke.push(p);
     showProgress();
     if (rules().rails && guide.inOrder()) finish(3);
-    else draw();
-  });
+  }
   for (const end of ["pointerup", "pointercancel"]) {
     pad.addEventListener(end, (e) => {
       resting.delete(e.pointerId);

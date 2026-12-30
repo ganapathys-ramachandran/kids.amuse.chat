@@ -660,6 +660,22 @@
         }
       }
     });
+    test("a slow tablet tells the pencil only now and then: the places in between still count", async () => {
+      const at = ([x, y]) => {
+        const box = pad.getBoundingClientRect();
+        return { bubbles: true, isPrimary: true, pointerId: 1, clientX: box.left + (x / T.size[0]) * box.width, clientY: box.top + (y / T.size[1]) * box.height };
+      };
+      button("🔤 Letters").click();
+      button("ABC").click();
+      button("Beginner").click();
+      $$(".trace-tile", stage)[14].click(); // O: from its start to its end is no way at all, unless you go round
+      const round = T.strokes()[0];
+      const last = round[round.length - 1];
+      send("pointerdown", round[0]);
+      pad.dispatchEvent(new PointerEvent("pointermove", { ...at(last), coalescedEvents: round.slice(1).map((p) => new PointerEvent("pointermove", at(p))) }));
+      send("pointerup", last);
+      assert(T.done() && T.lit().includes(14), `one long step went all the way round: ${T.full()}`);
+    });
   }
 
   /* ---------- தமிழ் letter train ---------- */

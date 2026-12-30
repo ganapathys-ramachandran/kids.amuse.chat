@@ -111,6 +111,18 @@
       assert(inked(w * 0.25, h * 0.3), "ink on the line");
       assert(!inked(w * 0.75, h * 0.3), "plain: nothing on the other side");
     });
+    test("a slow tablet tells the pencil only now and then: a curve still goes the way the finger went", async () => {
+      const [w, h] = D.size();
+      const r = c.getBoundingClientRect();
+      const at = ([x, y]) => ({ clientX: r.left + x * r.width, clientY: r.top + y * r.height, pointerId: 1, bubbles: true });
+      const hill = [[0.55, 0.85], [0.7, 0.6], [0.85, 0.85]]; // up to the top and down again, all told at once
+      c.dispatchEvent(new PointerEvent("pointerdown", at(hill[0])));
+      c.dispatchEvent(new PointerEvent("pointermove", { ...at(hill[2]), coalescedEvents: hill.slice(1).map((p) => new PointerEvent("pointermove", at(p))) }));
+      c.dispatchEvent(new PointerEvent("pointerup", at(hill[2])));
+      assert(inked(w * 0.7, h * 0.6), "over the top of the hill");
+      assert(!inked(w * 0.7, h * 0.85), "not straight through it");
+      button("↩️ Undo").click();
+    });
     test("the mirror has a dotted line down the middle of the paper, and taps go through it", () => {
       const m = $(".middle");
       assert(m.hidden || getComputedStyle(m).display === "none" || D.mode() !== "plain", "none on plain paper");

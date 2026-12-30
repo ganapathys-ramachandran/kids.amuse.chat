@@ -215,11 +215,18 @@
     }
   });
   canvas.addEventListener("pointermove", (e) => {
-    const last = lasts.get(e.pointerId);
+    let last = lasts.get(e.pointerId);
     if (!last) return;
-    const p = point(e);
-    segment(last, p);
-    lasts.set(e.pointerId, p);
+    // A slow tablet tells us only now and then, but remembers the places in between: with them, a curve stays round.
+    const between = e.getCoalescedEvents ? e.getCoalescedEvents().map(point) : [];
+    const end = point(e);
+    for (const p of between) {
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 6 || Math.hypot(p[0] - end[0], p[1] - end[1]) < 6) continue;
+      segment(last, p);
+      last = p;
+    }
+    segment(last, end);
+    lasts.set(e.pointerId, end);
   });
   for (const ev of ["pointerup", "pointercancel"]) canvas.addEventListener(ev, (e) => lasts.delete(e.pointerId));
 
