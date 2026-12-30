@@ -533,6 +533,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "night-it-rained",
+  "title": "The Night It Rained on One Roof",
+  "picture": "🍆🌧️",
+  "riddle": "It's purple and shiny, and it wears a crown, but it isn't a king. What did Raman climb the wall for?",
+  "hint": "The crown is green, and it goes very well in a curry.",
+  "answer": "brinjal"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "night-it-rained",
+  "title": "ஒரே ஒரு மாடியில் பெய்த மழை",
+  "picture": "🍆🌧️",
+  "riddle": "ஊதா நிறம், பளபளக்கும். தலையில் கிரீடம் உண்டு, ஆனால் அரசர் இல்லை. ராமன் எதற்காகச் சுவர் ஏறினான்?",
+  "hint": "கிரீடத்தின் நிறம் பச்சை. குழம்பில் போட்டால் அருமை!",
+  "answer": "கத்தரிக்காய்"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",

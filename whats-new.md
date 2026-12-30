@@ -6,6 +6,8 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |
+| 2026-12-30 | 🍆 | King Brinjal | colour him, moustache and all | art/colour/#brinjalking |
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
 | 2026-12-30 | 🦁 | The home-made lion | a story: clever spells, no plan | stories/panchatantra/friends-who-made-a-lion/ |
 | 2026-12-30 | 🐮 | Pongal cow | colour her horns, flowers and bell | art/colour/#pongalcow |
@@ -16,5 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 😴 | The sleeping giant | a story: even drums can't wake him | stories/ramayana/sleeping-giant/ |
 | 2026-12-30 | 🥁 | Give me a beat | Music's beat maker, under Advanced | music/ |
 | 2026-12-30 | 🥣 | Narada's bowl of oil | a story: don't spill a drop! | stories/little-gods/narada-and-the-oil/ |
-| 2026-12-30 | 🎆 | Fireworks | colour them over a little town | art/colour/#fireworks |
-| 2026-12-29 | 🖋️ | Ganesha's pen | a story: a very, very long one | stories/little-gods/ganesha-writes/ |

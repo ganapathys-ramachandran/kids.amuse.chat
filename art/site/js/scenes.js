@@ -719,6 +719,25 @@
         ...crow(56, 130, 1), ...crow(244, 130, -1), ...crow(146, 230, 1), ...crow(76, 52, 1),
       ];
     } },
+    brinjalking: { label: "🍆 King Brinjal", group: "stories", story: "tenali-raman/night-it-rained", draw: (t) => { // the rain falls only on him
+      const little = (x) => t.move("bob", null, // one of his little ones, with its own green cap
+        t.path(`M ${x} 206 Q ${x + 27} 206 ${x + 29} 240 Q ${x + 28} 274 ${x} 275 Q ${x - 28} 274 ${x - 29} 240 Q ${x - 27} 206 ${x} 206 Z`),
+        t.path(`M ${x - 3} 202 L ${x - 5} 186 L ${x + 5} 184 L ${x + 4} 202 Z`), t.path(`M ${x - 22} 214 Q ${x} 190 ${x + 22} 214 L ${x + 12} 213 L ${x + 7} 226 L ${x} 214 L ${x - 7} 226 L ${x - 12} 213 Z`),
+        t.circle(x - 9, 240, 5), t.circle(x + 9, 240, 5), t.path(`M ${x - 9} 252 Q ${x} 264 ${x + 9} 252 Q ${x} 256 ${x - 9} 252 Z`));
+      const drop = (x, y) => t.path(`M ${x} ${y - 13} Q ${x + 9} ${y} ${x} ${y + 6} Q ${x - 9} ${y} ${x} ${y - 13} Z`);
+      return [
+        t.sky(), t.ground(254), t.circle(258, 44, 24), ...t.move("twinkle", null, t.star(36, 52, 13), t.star(276, 122, 10), t.star(26, 140, 9)),
+        ...t.move("rise", null, drop(92, 40), drop(78, 92), drop(212, 92), drop(212, 44)),
+        ...little(48), ...little(252),
+        t.path("M 150 92 Q 206 90 214 168 Q 220 264 150 272 Q 80 264 86 168 Q 94 90 150 92 Z"), // the king
+        t.path("M 198 136 Q 208 160 204 184 Q 192 162 198 136 Z"), // his shine
+        t.path("M 98 122 Q 116 82 150 82 Q 184 82 202 122 L 184 116 L 174 142 L 160 116 L 150 146 L 140 116 L 126 142 L 116 116 Z"), // his green cap
+        ...t.move("wag", [150, 84], t.path("M 124 82 L 114 42 L 134 58 L 150 32 L 166 58 L 186 42 L 176 82 Z"), t.path("M 122 74 L 178 74 L 176 88 L 124 88 Z"), t.circle(114, 40, 6), t.circle(150, 29, 7), t.circle(186, 40, 6), t.circle(150, 81, 5)), // his crown
+        ...t.move("twinkle", null, t.circle(128, 170, 10), t.circle(172, 170, 10)), t.circle(130, 172, 4), t.circle(170, 172, 4),
+        t.path("M 150 196 Q 128 184 106 204 Q 128 216 150 204 Z"), t.path("M 150 196 Q 172 184 194 204 Q 172 216 150 204 Z"), t.ellipse(150, 194, 9, 7), // moustache and nose
+        t.path("M 128 220 Q 150 246 172 220 Q 150 230 128 220 Z"),
+      ];
+    } },
     kingscoin: { label: "👑 King's coin", group: "stories", story: "tenali-raman/kings-face", draw: (t) => [
       t.sky(), ...[[34, 34], [266, 34], [34, 266], [266, 266]].flatMap(([x, y]) => [t.circle(x, y, 27), ...t.move("twinkle", null, t.star(x, y, 15))]), // little coins
       t.circle(150, 150, 122), t.circle(150, 150, 104),
