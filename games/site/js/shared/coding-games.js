@@ -228,7 +228,7 @@
       const steps = `${n} step${n === 1 ? "" : "s"}`;
       if (r.outcome === "goal" && bugMode) return `Bug squashed! 🐛✅ Botty reached ${look.friend}. You debugged the program!`;
       if (bugMode && (r.outcome === "wall" || r.outcome === "edge")) {
-        return `${r.outcome === "wall" ? `Bonk! ${look.wall}` : "Whoa! 🙀"} It went wrong on move ${r.move}. Tap that step (or one just before it) to turn it, then Run again.`;
+        return `${r.outcome === "wall" ? `Bonk! ${look.wall}` : "Whoa! 🙀"} It went wrong on move ${r.move}. The mix-up is that step, or one before it. Tap a step to turn it, then Run again.`;
       }
       if (bugMode && r.outcome === "short") return `Botty stopped too early. One step points the wrong way: tap it to turn it.`;
       if (r.outcome === "goal") {

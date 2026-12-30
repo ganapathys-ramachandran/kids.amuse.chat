@@ -189,7 +189,7 @@ class GamesSiteTests(unittest.TestCase):
             if rel in ("index.html", "rangoli/index.html"):  # the index, and the rangoli maker (nothing to win)
                 continue
             own = [s["src"].split("/")[-1] for s in self.pages[rel].all("script")]
-            game = [f for f in own if f not in ("games-logic.js", "games-ui.js", "visits.js")
+            game = [f for f in own if f not in ("games-logic.js", "games-ui.js", "keep-place.js", "visits.js")
                     and not f.endswith("-logic.js") and not f.startswith("data-")]
             self.assertTrue(any("GamesUI.celebrate(" in (js / f).read_text(encoding="utf-8") for f in game if (js / f).exists()),
                             f"{rel}: celebrate a win")
@@ -206,7 +206,7 @@ class GamesSiteTests(unittest.TestCase):
         self.assertIn("[hidden] { display: none !important; }", (SITE / "styles.css").read_text(encoding="utf-8"))
 
     def test_shared_code_matches_shared(self):
-        for name in ("coding-logic.js", "coding-games.js", "visits.js"):
+        for name in ("coding-logic.js", "coding-games.js", "keep-place.js", "visits.js"):
             self.assertEqual((SITE / "js" / "shared" / name).read_text(encoding="utf-8"),
                              (REPO / "shared" / "js" / name).read_text(encoding="utf-8"), name)
 

@@ -92,6 +92,8 @@
     eq(labels(), FLOW[START].replies.map((r) => r.label));
   });
 
+  test("a keyboard keeps its place inside every card", () => window.keepsItsPlace(Object.keys(window.IdlyGames).filter((n) => n !== "el")));
+
   test("every node shows exactly its messages (story details filled in), widgets and replies", async () => {
     for (const id of Object.keys(FLOW)) {
       await goTo(id);

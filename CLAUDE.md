@@ -64,7 +64,7 @@ together); private, free, no ads.
 - **Home page** (2026-12-28): corners two in a row on a phone, three from 40rem, in the sections bar's order (tested), so "What kind of moment is it?" is near
   the top. Keep each corner's description to about ten words. Twelve moments since the same day, so no row is left half empty (keep it a multiple of four).
 - **Keyboard and screen readers** (2026-12-28): a pressed button that goes away or is switched off must hand its focus on, or the next Tab starts at the top of the
-  page. A click by key has no `detail`; only then is the focus moved (chats: the first new reply; games: `keepPlace` in `games-ui.js`; stories: Back or Next).
+  page. A click by key has no `detail`; only then is the focus moved (chats: the first new reply; games and the cards inside the lessons: `shared/js/keep-place.js`; stories: Back or Next).
   Only the line of words is `aria-live`, never the section round a game or picture (all tested). A board of squares is one stop
   for Tab, with arrow keys inside (`boardKeys` in `games-ui.js`: use it for any new board). Drawing and tracing need a finger or mouse.
   Going up with Shift+Tab, the button you reach must not hide behind the sticky header: `:focus-visible` has a `scroll-margin-top` in every part (2026-12-29, tested).

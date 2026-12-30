@@ -85,7 +85,7 @@ def make_lesson_harness(lesson, out):
         if src.endswith("/counter.js"):
             tags += ("<script>window.__countSent = []; window.IdlyCount = Object.assign({}, window.IdlyCount, "
                      "window.IdlyCount.createCounter((url) => window.__countSent.push(url), window.IdlyCount.table));</script>\n")
-    out.write_text(page.replace("</body>", tags + '<script src="lesson-tests.js"></script>\n</body>'), encoding="utf-8")
+    out.write_text(page.replace("</body>", tags + '<script src="keyboard.js"></script>\n<script src="lesson-tests.js"></script>\n</body>'), encoding="utf-8")
     return out
 
 

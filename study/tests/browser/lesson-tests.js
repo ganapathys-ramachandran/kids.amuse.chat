@@ -63,6 +63,8 @@
     assert(first() !== b && document.activeElement === first(), `the focus is on ${document.activeElement.outerHTML.slice(0, 60)}`);
   });
 
+  test("a keyboard keeps its place inside every card", () => window.keepsItsPlace([...new Set(Object.values(F.FLOW).flatMap((n) => n.say.map((s) => s.widget).filter(Boolean)))]));
+
   test("a long answer is read from its start, and More goes to the rest of it", async () => {
     const header = document.querySelector(".site-header");
     const more = document.querySelector(".more");

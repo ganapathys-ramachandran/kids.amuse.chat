@@ -118,6 +118,8 @@
     }
   });
 
+  test("a keyboard keeps its place inside every card", () => window.keepsItsPlace(Object.keys(window.IdlyGames).filter((n) => n !== "el")));
+
   test("each story fills in its own details, and a hidden secret's reply never shows", async () => {
     const last = STORIES[STORIES.length - 1];
     await goTo("level8", last);

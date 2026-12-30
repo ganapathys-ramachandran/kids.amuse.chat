@@ -380,7 +380,7 @@ def page_html(site: dict, meta: dict, where: str) -> str:
         if not re.fullmatch(r"(shared/)?[a-z][a-z0-9-]*\.js", g):
             fail(where, f"games: {g} must be a .js file in site/js/ (or shared/<file>.js)")
     scripts = [f"../js/{g}" for g in games] + [f"../js/content-{meta['lesson']}.js"] + [
-        f"../js/engine/{f}.js" for f in ("lesson", "counter", "story", "chat")]
+        f"../js/engine/{f}.js" for f in ("lesson", "counter", "story", "chat")] + ["../js/shared/keep-place.js"]
     values = {**{k: site[k] for k in SITE_KEYS}, **{k: meta[k] for k in PAGE_KEYS}, "count": meta["count"]}
     html = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():

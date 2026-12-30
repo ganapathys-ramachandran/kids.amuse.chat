@@ -220,7 +220,7 @@ class SiteTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/logic.js", "../js/games.js", "../js/content-ai.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js"])
+        self.assertEqual(order, ["../js/logic.js", "../js/games.js", "../js/content-ai.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js", "../js/shared/keep-place.js"])
 
     def test_every_script_file_is_loaded_somewhere(self):
         loaded = set()
@@ -258,7 +258,7 @@ class CodingPageTests(unittest.TestCase):
 
     def test_scripts_load_in_dependency_order(self):
         order = [s.get("src") for s in self.page.scripts]
-        self.assertEqual(order, ["../js/shared/coding-logic.js", "../js/shared/coding-games.js", "../js/content-coding.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js"])
+        self.assertEqual(order, ["../js/shared/coding-logic.js", "../js/shared/coding-games.js", "../js/content-coding.js", "../js/engine/lesson.js", "../js/engine/counter.js", "../js/engine/story.js", "../js/engine/chat.js", "../js/shared/keep-place.js"])
         for s in self.page.scripts:
             self.assertIn("defer", s, s["src"])
             self.assertTrue(local_target(CODING, s["src"]).is_file(), s["src"])
@@ -288,7 +288,7 @@ class QuizLessonPageTests(unittest.TestCase):
             words = data.get(lesson, ["language-letters", "language-words"])
             order = [s.get("src") for s in parse_page(f"{lesson}/index.html").scripts]
             self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
-                             + [f"../js/engine/{e}.js" for e in ("lesson", "counter", "story", "chat")], lesson)
+                             + [f"../js/engine/{e}.js" for e in ("lesson", "counter", "story", "chat")] + ["../js/shared/keep-place.js"], lesson)
 
     def test_lesson_numbers_match_the_lessons_page(self):
         cards = re.findall(r'<span class="lesson-num">(Lesson \d+)</span>(.*?)\n      </li>', read(SITE / "index.html"), re.S)
