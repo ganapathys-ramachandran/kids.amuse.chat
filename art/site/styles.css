@@ -124,7 +124,7 @@ a.corner:hover { border-color: var(--accent); }
 .idea { display: flex; align-items: center; gap: 0.7rem; min-height: 3.2rem; margin: 0.4rem 0; }
 .idea .btn { flex: none; }
 .idea .art-line { text-align: left; margin: 0; line-height: 1.35; }
-.swatches { scroll-margin-top: 4rem; display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin: 0.4rem 0; }
+.swatches { scroll-margin-top: 4.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; justify-content: center; margin: 0.4rem 0; }
 .swatch { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--rule); background: var(--c); cursor: pointer; padding: 0; font-size: 1rem; }
 .swatch { position: relative; }
 .swatch::after { content: ""; position: absolute; inset: -9px -4px; } /* the circle is small on a phone: a tap just above, below or beside it counts, too */
@@ -138,7 +138,7 @@ a.corner:hover { border-color: var(--accent); }
 .stickers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
 .sticker { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }
 .sticker[aria-pressed="true"] { border-color: var(--accent); }
-@media (max-width: 30rem) and (max-height: 40rem) { .art-line + .colour-page { max-width: max(14rem, 100vh - 14.5rem); max-width: max(14rem, 100svh - 14.5rem); } } /* a low screen: the whole picture under its colours */
+@media (max-width: 30rem) and (max-height: 40rem) { .art-line + .colour-page { max-width: max(14rem, 100vh - 15.1rem); max-width: max(14rem, 100svh - 15.1rem); } } /* a low screen: the whole picture under its colours */
 @media (max-width: 30rem) { /* colours, brushes and the paper on one small screen */
   .swatches { flex-wrap: nowrap; gap: 0.25rem; align-items: center; }
   .paints + .art-line { min-height: 2.6em; margin: 0.2rem 0; font-size: 0.95rem; line-height: 1.3; display: grid; place-items: center; } /* two lines, so the picture never jumps */
