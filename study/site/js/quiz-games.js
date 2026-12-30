@@ -67,8 +67,8 @@
     return box;
   }
 
-  function barChart(bars) {
-    const chart = svg("svg", { viewBox: "0 0 300 210", class: "quiz-svg quiz-chart", role: "img", "aria-label": `A bar chart of visits: ${bars.map((b) => `${b.name} ${b.n}`).join(", ")}` });
+  function barChart(bars, of = "visits") {
+    const chart = svg("svg", { viewBox: "0 0 300 210", class: "quiz-svg quiz-chart", role: "img", "aria-label": `A bar chart of ${of}: ${bars.map((b) => `${b.name} ${b.n}`).join(", ")}` });
     const y = (n) => 175 - n * 20;
     for (let n = 0; n <= 8; n++) {
       chart.append(svg("line", { x1: 28, x2: 295, y1: y(n), y2: y(n), class: "chart-line" }), svg("text", { x: 14, y: y(n), class: "chart-num" }, String(n)));
@@ -134,7 +134,7 @@
     if (round.shape) return flatShape(round.shape);
     if (round.floor) return tiledFloor(round.floor);
     if (round.angle) return turnPieces(round.angle);
-    if (round.chart) return barChart(round.chart);
+    if (round.chart) return barChart(round.chart, round.of);
     if (round.big) return el("p", { className: `quiz-big${round.big.small ? " quiz-pile" : ""}`, role: "img", "aria-label": round.big.label, textContent: round.big.text });
     if (round.trail) return el("p", { className: "quiz-big", textContent: `${round.trail.join("  →  ")}  →  ❓` });
     if (round.word) {
@@ -371,6 +371,7 @@
       { first: "Where does it all begin?", early: "Not yet! What does that one need first? 🔍", next: "Yes! ✅ And who comes next?" }),
     bendGame: quiz("Bounce or bend? 💡", "Off something shiny, it bounces. Through something clear, it bends.", things("bend", "what does the light do?"), "Brilliant! 🎉"),
     atomGame: quiz("How many kinds? ⚛️", "One kind of atom is an element.", things("atoms", "how many kinds of atom?"), "Small atoms, big brain! 🎉"),
+    averageGame: quiz("Level the bags 🛍️", "Put them all together, then share them out fairly.", (rand) => Q.averages(rand), "On average, you're brilliant! 🎉"),
     testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),
   };

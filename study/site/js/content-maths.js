@@ -23,7 +23,8 @@
   "tempGame",
   "boxGame",
   "angleGame",
-  "chanceGame"
+  "chanceGame",
+  "averageGame"
  ],
  "characters": {
   "idly": {
@@ -623,6 +624,43 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "The laddu sign",
+   "hub": "maths16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "average",
+    "mean",
+    "share out"
+   ],
+   "scenes": [
+    "maths16",
+    "c16a",
+    "c16aBig",
+    "c16aAll",
+    "c16b",
+    "c16c",
+    "c16home",
+    "c16game",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -653,7 +691,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 15 chapters in all."
+    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -738,7 +776,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: a box called x, a map full of turns, and a jar of luck. 🎁"
+    "🌳 **High**: a box called x, a map full of turns, a jar of luck, and a sign that may be lying. 🎁"
    ],
    "replies": [
     {
@@ -752,6 +790,10 @@
     {
      "label": "Chapter 15 · The lucky jar",
      "to": "maths15"
+    },
+    {
+     "label": "Chapter 16 · The laddu sign",
+     "to": "maths16"
     },
     {
      "label": "🌿 Intermediate",
@@ -921,7 +963,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles and chance.",
+    "Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance and averages.",
     "The numbers change every time. From chapter 10 on, look for 🏠 **Do it together**: something small to try, away from the screen.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
@@ -5335,7 +5377,301 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ The coin doesn't remember.",
-    "🎓 You solved every case in Tiffin Town! *Vadai picked one marble. Red! \"Luck,\" said Vadai, sharing the laddu. \"But I did count first.\"* **The end.** 🎉"
+    "*Vadai picked one marble. Red! \"Luck,\" said Vadai, sharing the laddu. \"But I did count first.\" Dosai wanted more, and ran to the sweet stall. Then came a loud \"Oh, no!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "maths16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! The coin has no memory! It's still half and half.",
+    "*Vadai picked one marble. Red! \"Luck,\" said Vadai, sharing the laddu. \"But I did count first.\" Dosai wanted more, and ran to the sweet stall. Then came a loud \"Oh, no!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "maths16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths16": {
+   "say": [
+    "📖 **Chapter 16: The laddu sign**",
+    "*The sign at the sweet stall said: \"On average, 5 laddus in every bag!\" Dosai looked into the bag. Then under the bag. Then into the bag again.*",
+    {
+     "who": "dosa",
+     "text": "Two! There are only **two**! The sign is lying! 😱"
+    },
+    "A lying sign? That's a case for me. But first, let me see some more bags. 🔍"
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    "Four bags, four numbers: **2**, **6**, **5** and **7**. So bags aren't all the same. What would a detective do with them?"
+   ],
+   "replies": [
+    {
+     "label": "Pick the biggest",
+     "to": "c16aBig"
+    },
+    {
+     "label": "Put them all together",
+     "to": "c16aAll"
+    }
+   ]
+  },
+  "c16aBig": {
+   "say": [
+    "That would make a lovely sign! But it would be about one lucky bag, and no other. A detective looks at all of them together."
+   ],
+   "replies": [
+    {
+     "label": "How? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16aAll": {
+   "say": [
+    "Good thinking! One bag can be lucky or unlucky. All of them together tell you more."
+   ],
+   "replies": [
+    {
+     "label": "How? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    "Tip out all the bags: 2 + 6 + 5 + 7 = **20** laddus. Now **share out** the pile fairly, over the same 4 bags: 20 ÷ 4 = **5** each.",
+    "That fair share is called the **average**. Some people call it the **mean**, but it's not unkind at all.",
+    {
+     "who": "dosa",
+     "text": "So the sign… was telling the truth?"
+    }
+   ],
+   "replies": [
+    {
+     "label": "But Dosai got two! ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    "Yes, but it wasn't telling *all* of it. An average is about all the bags together. It doesn't promise anything about **your** bag.",
+    "So when somebody says \"on average\", a good detective asks: *What's the smallest? What's the biggest?* 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** everybody grabs a handful of crayons or spoons, without counting. Now look around, and guess the average. How many would each of you have after a fair share?",
+    "Then put them all in one pile and share them out, one by one. Did anybody have exactly that many to begin with? (Some left over? Then the average is that number and a bit.) 🖍️"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Each bar is one bag of laddus. Make them all the same! 🛍️",
+    {
+     "widget": "averageGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Three bags: 1, 2 and 6 laddus. What's the average?"
+   ],
+   "replies": [
+    {
+     "label": "6",
+     "to": "c16q1No"
+    },
+    {
+     "label": "3",
+     "to": "c16q1Yes"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 1 + 2 + 6 = 9, and 9 ÷ 3 = 3."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "That's only the biggest bag! Put them all together: 9 laddus. 9 ÷ 3 = 3."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "The average is 5. Does your bag have 5 in it?"
+   ],
+   "replies": [
+    {
+     "label": "Maybe, maybe not",
+     "to": "c16q2Yes"
+    },
+    {
+     "label": "Yes, for certain",
+     "to": "c16q2No"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It's about all the bags together, not about yours."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Ask Dosai! An average is about all the bags together, not about yours."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "maths16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "Four friends eat 3 bananas each. An elephant eats 88. That's 100 bananas for 5 guests: 20 on average. Who ate 20?"
+   ],
+   "replies": [
+    {
+     "label": "Nobody!",
+     "to": "c16q3Yes"
+    },
+    {
+     "label": "Everybody!",
+     "to": "c16q3No"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ One elephant can pull an average a very long way.",
+    "🎓 You solved every case in Tiffin Town: 16 of them! *The next morning there was a new sign: \"5 laddus in every bag. We counted!\" And Dosai got three more.* **The end.** 🎉"
    ],
    "replies": [
     {
@@ -5348,11 +5684,11 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! The coin has no memory! It's still half and half.",
-    "🎓 You solved every case in Tiffin Town! *Vadai picked one marble. Red! \"Luck,\" said Vadai, sharing the laddu. \"But I did count first.\"* **The end.** 🎉"
+    "Imagine the tummy ache! Nobody ate 20. One elephant can pull an average a very long way.",
+    "🎓 You solved every case in Tiffin Town: 16 of them! *The next morning there was a new sign: \"5 laddus in every bag. We counted!\" And Dosai got three more.* **The end.** 🎉"
    ],
    "replies": [
     {

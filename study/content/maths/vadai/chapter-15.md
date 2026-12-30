@@ -112,16 +112,16 @@ Heads three times in a row! What comes next?
 
 Correct! ✅ The coin doesn't remember.
 
-🎓 You solved every case in Tiffin Town! *Vadai picked one marble. Red! "Luck," said Vadai, sharing the laddu. "But I did count first."* **The end.** 🎉
+*Vadai picked one marble. Red! "Luck," said Vadai, sharing the laddu. "But I did count first." Dosai wanted more, and ran to the sweet stall. Then came a loud "Oh, no!" To be continued…*
 
+→ [Chapter 16 ▶](#maths16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
 Not quite! The coin has no memory! It's still half and half.
 
-🎓 You solved every case in Tiffin Town! *Vadai picked one marble. Red! "Luck," said Vadai, sharing the laddu. "But I did count first."* **The end.** 🎉
+*Vadai picked one marble. Red! "Luck," said Vadai, sharing the laddu. "But I did count first." Dosai wanted more, and ran to the sweet stall. Then came a loud "Oh, no!" To be continued…*
 
+→ [Chapter 16 ▶](#maths16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

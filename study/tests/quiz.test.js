@@ -151,6 +151,32 @@ test("maths: the clock says the time in words, and quarter to 1 comes after 12",
   assert.equal(said["9:00"], "It's 9:00, or 9 o'clock.");
 });
 
+test("maths 16: the average is what's left when the bags are levelled, one laddu at a time", () => {
+  const level = (bags) => { // a second way: move one from the fullest to the emptiest until they're all the same
+    const b = bags.slice();
+    while (Math.max(...b) > Math.min(...b)) { b[b.indexOf(Math.max(...b))]--; b[b.indexOf(Math.min(...b))]++; }
+    return b[0];
+  };
+  const turns = new Set();
+  for (let seed = 1; seed <= 200; seed++) {
+    const rounds = Q.averages(seeded(seed));
+    wellFormed(rounds, 4);
+    const bars = (r) => r.chart.map((v) => v.n);
+    for (const r of rounds.slice(0, 3)) {
+      assert.equal(right(r), String(level(bars(r))));
+      assert.equal(new Set(r.options).size, 3);
+      assert.ok(!bars(r).includes(level(bars(r))), "it can't be read off a bar");
+    }
+    const last = rounds[3];
+    const [, mean, more] = last.ask.match(/average is (\d+)\..*with (\d+) in it/).map(Number);
+    assert.equal(mean, level(bars(last)));
+    const after = bars(last).concat(more).reduce((a, b) => a + b) / (bars(last).length + 1);
+    assert.equal(right(last), after > mean ? "It goes up" : "It goes down");
+    turns.add(right(last));
+  }
+  assert.equal(turns.size, 2, "both ways come up");
+});
+
 test("science: every thing has its group; every game has something from each group", () => {
   for (const [set, names] of [["state", ["Solid", "Liquid", "Gas"]], ["sink", ["Sink", "Float"]], ["magnet", ["Sticks", "Doesn't stick"]],
     ["light", ["All of it", "Some of it", "None of it"]], ["sound", ["High", "Low"]], ["body", ["Heart", "Lungs", "Brain", "Bones", "Muscles"]],

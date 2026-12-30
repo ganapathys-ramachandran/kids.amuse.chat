@@ -242,6 +242,34 @@
     });
   }
 
+  /* Maths 16: bags of laddus. Share them out fairly: that's the average, always a whole number here and never
+     one of the bars, so it can't be read off. The last round adds one more bag: which way does the average go? */
+  // The colours are those of the bars (`.chart-bar`).
+  const BAGS = Object.freeze([["🟦", "blue"], ["🟩", "green"], ["🟧", "orange"], ["🟪", "purple"]]);
+  function averages(rand, n = 4) {
+    const draw = (bags) => {
+      for (;;) {
+        const heights = shuffle([1, 2, 3, 4, 5, 6, 7, 8], rand).slice(0, bags);
+        const mean = heights.reduce((a, b) => a + b, 0) / bags;
+        if (Number.isInteger(mean) && !heights.includes(mean)) return heights;
+      }
+    };
+    let i = 0;
+    return different(n, () => draw([2, 3, 4, 3][i++ % 4]), String).map((heights, k) => {
+      const chart = heights.map((h, b) => ({ emoji: BAGS[b][0], name: `${BAGS[b][1]} bag`, n: h }));
+      const sum = heights.reduce((a, b) => a + b, 0);
+      const mean = sum / heights.length;
+      const how = `${heights.join(" + ")} = ${sum}, and ${sum} ÷ ${heights.length} = ${mean}`;
+      if (k < n - 1) {
+        return withOptions({ ask: k ? "What's the average?" : "Share them out fairly. How many in each bag?", chart, of: "laddus in bags", why: how }, String(mean), [Math.max(...heights), Math.min(...heights), mean + 1, mean - 1].map(String), rand);
+      }
+      const up = rand() < 0.5;
+      const more = up ? mean + 3 : mean - 1;
+      return withOptions({ ask: `The average is ${mean}. Here comes one more bag, with ${more} in it. What does the average do?`, chart, of: "laddus in bags", why: `${more} is ${up ? "more" : "less"} than ${mean}, so it pulls the average ${up ? "up" : "down"}.` },
+        up ? "It goes up" : "It goes down", ["It goes up", "It goes down", "It stays the same"], rand);
+    });
+  }
+
   /* Science: which group does each thing belong to? Rows: { set, emoji, name, group, why }. */
   function groups(rows, set, ask, rand, n = 6) {
     const own = rows.filter((r) => r.set === set);
@@ -298,7 +326,7 @@
         r.letter, own.map((o) => o.letter), rand));
   }
 
-  const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, groups, words, letters, joins, FRACTIONS };
+  const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

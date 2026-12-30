@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🛍️ | The laddu sign | maths: can a true sign fool you? | study/maths/ |
 | 2026-12-30 | ⚖️ | The stuck stone | science: how a small push lifts a lot | study/science/ |
 | 2026-12-30 | ☎️ | Family far away | games for a phone call, under “More” | fun/screenoff/ |
 | 2026-12-30 | 🍚 | Rice on the chessboard | a story: one grain, then two, then four | stories/little-gods/rice-on-the-chessboard/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 🥖 | Slippery French | and Japanese: six new tongue twisters | fun/twisters/ |
 | 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |
 | 2026-12-30 | 🍆 | King Brinjal | colour him, moustache and all | art/colour/#brinjalking |
-| 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
