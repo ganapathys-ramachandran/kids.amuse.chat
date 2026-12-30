@@ -174,6 +174,31 @@
     pointer("pointermove", kb(), { x: r.left + 10, y: r.bottom + 40 });
     eq(callsOf("noteOff").length, 1);
     eq(app.held(), 0);
+    pointer("pointerup", kb(), { x: r.left + 10, y: r.bottom + 40 });
+  });
+
+  test("a finger that wanders off the keys and comes back plays on; a lifted one doesn't", () => {
+    fresh();
+    const r = kb().getBoundingClientRect();
+    const below = { x: r.left + 10, y: r.bottom + 40 };
+    pointer("pointerdown", kb(), center(keys()[0]));
+    pointer("pointermove", kb(), below);
+    pointer("pointermove", kb(), below);
+    eq(app.held(), 0);
+    pointer("pointermove", kb(), center(keys()[4]));
+    pointer("pointermove", kb(), center(keys()[5]));
+    eq(callsOf("noteOn").map((c) => c.midi), [60, 64, 65]);
+    pointer("pointermove", kb(), below);
+    pointer("pointerup", kb(), below);
+    pointer("pointermove", kb(), center(keys()[7])); // lifted (or a mouse just passing by)
+    eq(callsOf("noteOn").length, 3);
+    eq(app.held(), 0);
+    pointer("pointerdown", kb(), center(keys()[0]));
+    $("#octave-up").click(); // lets go of everything
+    pointer("pointermove", kb(), center(keys()[2]));
+    eq([callsOf("noteOn").length, app.held()], [4, 0]);
+    pointer("pointerup", kb(), center(keys()[2]));
+    $("#octave-down").click();
   });
 
   test("the keyboard and pads don't scroll or zoom the page while playing", () => {

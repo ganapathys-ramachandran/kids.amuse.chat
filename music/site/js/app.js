@@ -73,6 +73,7 @@
   /* ---------- Playing notes (from any source) ---------- */
 
   const keyEls = [];
+  const fingers = new Set(); // on the piano and not lifted yet, even when one has wandered off the keys
   const held = new Map(); // "p<pointerId>" or "k<code>" -> { index, id, ev, t }
 
   function flash(node, cls, ms) {
@@ -116,6 +117,7 @@
   }
 
   function releaseAll() {
+    fingers.clear();
     for (const source of [...held.keys()]) release(source);
   }
 
@@ -163,20 +165,24 @@
       e.preventDefault();
       const index = keyAt(e.clientX, e.clientY);
       if (index == null) return;
+      fingers.add(e.pointerId);
       if (kb.setPointerCapture) {
         try { kb.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ }
       }
       press("p" + e.pointerId, index);
     });
     kb.addEventListener("pointermove", (e) => {
+      if (!fingers.has(e.pointerId)) return;
       const h = held.get("p" + e.pointerId);
-      if (!h) return;
       const index = keyAt(e.clientX, e.clientY);
       if (index == null) release("p" + e.pointerId); // slid off the keys
-      else if (index !== h.index) press("p" + e.pointerId, index); // slid to a new key
+      else if (!h || index !== h.index) press("p" + e.pointerId, index); // slid to a new key, or back onto the keys
     });
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-      kb.addEventListener(type, (e) => release("p" + e.pointerId));
+      kb.addEventListener(type, (e) => {
+        fingers.delete(e.pointerId);
+        release("p" + e.pointerId);
+      });
     }
     kb.addEventListener("contextmenu", (e) => e.preventDefault()); // long-press on phones
   }
