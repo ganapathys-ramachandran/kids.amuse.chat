@@ -67,3 +67,13 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🎵 Music | Which animal sings long songs under the sea? | The humpback whale | The crab | The seahorse | One song can last more than ten minutes. Then he starts again from the beginning. |
 | 🎵 Music | What does a conductor often wave? | A little stick | A flag | A big spoon | It's called a baton. It's the quietest thing in the orchestra, and everybody follows it. |
 | 🎵 Music | Which one do you play with your bare hands? | The mridangam | The triangle | The xylophone | It's a drum with two ends: one for the high sounds, one for the low ones. |
+| 🎵 Music | How many strings does an ordinary guitar have? | Six | Two | A hundred | Some guitars have twelve. They take twice as long to tune! |
+| 🎵 Music | What does one hand do at the back of a harmonium? | It pumps air | It waves hello | It turns pages | The air rushes past little metal tongues called reeds, and they sing. The other hand plays the tune. |
+| 💡 Inventions | Who invented the ice lolly, by accident? | A boy of 11 | A penguin | A king | In 1905, Frank Epperson left his drink outside on a cold night, with the stirring stick still in it. Good morning, lolly! |
+| 💡 Inventions | What did people rub out pencil with, before rubbers? | Bread | Cheese | Their noses | A soft bit of bread picks up the grey. And if you were hungry, no more rubber! |
+| 💡 Inventions | What was bubble wrap first meant to be? | Wallpaper | A hat | A pillow | Nobody wanted bumpy walls. Imagine the noise when you lean on one: *pop, pop, pop!* |
+| 💡 Inventions | What gave somebody the idea for Velcro? | Prickly seeds on a dog | A sticky toffee | A spider's web | After a walk, George de Mestral looked at the seeds in his dog's fur. They had hundreds of tiny hooks! |
+| 💡 Inventions | What was the first computer mouse made of? | Wood | Glass | Real fur | It was a little wooden box with wheels underneath and one red button. The wire looked like a tail. |
+| 💡 Inventions | Which language gave us the word shampoo? | Hindi | French | Japanese | It comes from *champo*, which means press and rub. A head massage came first, and the soap much later. |
+| 💡 Inventions | Where was paper first made? | China | Canada | Australia | About 2,000 years ago, from things like tree bark, old rags and fishing nets. |
+| 💡 Inventions | Who wrote down the first rules for sums with zero? | Brahmagupta, in India | A robot | Nobody at all | That was in the year 628. Zero may look like nothing, but try writing 100 without it! |

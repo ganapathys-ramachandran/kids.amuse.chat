@@ -466,6 +466,86 @@
   "wrong1": "The triangle",
   "wrong2": "The xylophone",
   "why": "It's a drum with two ends: one for the high sounds, one for the low ones."
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "How many strings does an ordinary guitar have?",
+  "right": "Six",
+  "wrong1": "Two",
+  "wrong2": "A hundred",
+  "why": "Some guitars have twelve. They take twice as long to tune!"
+ },
+ {
+  "topic": "🎵 Music",
+  "question": "What does one hand do at the back of a harmonium?",
+  "right": "It pumps air",
+  "wrong1": "It waves hello",
+  "wrong2": "It turns pages",
+  "why": "The air rushes past little metal tongues called reeds, and they sing. The other hand plays the tune."
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "Who invented the ice lolly, by accident?",
+  "right": "A boy of 11",
+  "wrong1": "A penguin",
+  "wrong2": "A king",
+  "why": "In 1905, Frank Epperson left his drink outside on a cold night, with the stirring stick still in it. Good morning, lolly!"
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "What did people rub out pencil with, before rubbers?",
+  "right": "Bread",
+  "wrong1": "Cheese",
+  "wrong2": "Their noses",
+  "why": "A soft bit of bread picks up the grey. And if you were hungry, no more rubber!"
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "What was bubble wrap first meant to be?",
+  "right": "Wallpaper",
+  "wrong1": "A hat",
+  "wrong2": "A pillow",
+  "why": "Nobody wanted bumpy walls. Imagine the noise when you lean on one: *pop, pop, pop!*"
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "What gave somebody the idea for Velcro?",
+  "right": "Prickly seeds on a dog",
+  "wrong1": "A sticky toffee",
+  "wrong2": "A spider's web",
+  "why": "After a walk, George de Mestral looked at the seeds in his dog's fur. They had hundreds of tiny hooks!"
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "What was the first computer mouse made of?",
+  "right": "Wood",
+  "wrong1": "Glass",
+  "wrong2": "Real fur",
+  "why": "It was a little wooden box with wheels underneath and one red button. The wire looked like a tail."
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "Which language gave us the word shampoo?",
+  "right": "Hindi",
+  "wrong1": "French",
+  "wrong2": "Japanese",
+  "why": "It comes from *champo*, which means press and rub. A head massage came first, and the soap much later."
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "Where was paper first made?",
+  "right": "China",
+  "wrong1": "Canada",
+  "wrong2": "Australia",
+  "why": "About 2,000 years ago, from things like tree bark, old rags and fishing nets."
+ },
+ {
+  "topic": "💡 Inventions",
+  "question": "Who wrote down the first rules for sums with zero?",
+  "right": "Brahmagupta, in India",
+  "wrong1": "A robot",
+  "wrong2": "Nobody at all",
+  "why": "That was in the year 628. Zero may look like nothing, but try writing 100 without it!"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

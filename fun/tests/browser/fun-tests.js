@@ -23,7 +23,7 @@
   }
   async function tap(text) {
     await ready();
-    const b = $$(".reply").find((x) => x.textContent === text || x.textContent.includes(text));
+    const b = $$(".reply").find((x) => x.textContent === text) || $$(".reply").find((x) => x.textContent.includes(text)); // "Six" is not "Sixty"
     assert(b, `no reply "${text}" in ${labels()}`);
     b.click();
     await ready();
