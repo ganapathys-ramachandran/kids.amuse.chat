@@ -1663,6 +1663,67 @@
     });
   }
 
+  /* ---------- Pallanguzhi ---------- */
+
+  if (GAME === "pallanguzhi") {
+    const PG = window.CupsGame;
+    const cup = (i) => $(`.cup[data-i="${i}"]`, stage);
+    const shown = () => $$(".cup", stage).map((c) => [Number(c.dataset.i), Number($("b", c).textContent)]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    test("two rows of cups: yours below, the far row running the other way", async () => {
+      aboveBoard(".cups");
+      eq($$(".cup", stage).map((c) => Number(c.dataset.i)), [9, 8, 7, 6, 5, 0, 1, 2, 3, 4]);
+      eq(cup(0).getAttribute("aria-label"), "Your cup 1: 3");
+      eq(cup(9).getAttribute("aria-label"), "Botty's cup 5: 3");
+      eq($$(".cowries i", cup(0)).length, 3);
+      noNull();
+    });
+    test("Botty's cups are not yours, and a hint glows", async () => {
+      cup(7).click();
+      assert(/Botty's cups/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq(shown(), Array(10).fill(3));
+      button("💡 Hint").click();
+      eq($$(".cup.glow", stage).length, 1);
+    });
+    test("lift a cup: the board shows what the rules say, then Botty plays", async () => {
+      const mine = $(".cup.glow", stage);
+      const want = window.CupsLogic.play(PG.state(), Number(mine.dataset.i)).state;
+      mine.click();
+      await waitFor(() => PG.state().turn === 1, "your turn to end");
+      eq(PG.state().won, want.won);
+      eq(shown(), want.cups);
+      await waitFor(() => !PG.busy() && PG.state().turn === 0, "Botty's turn");
+      eq(shown(), PG.state().cups);
+      assert(/Your turn!$/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq($$(".cup.hand, .cup.gap, .cup.won", stage).length, 0, "nothing stays lit");
+    });
+    test("a new game in the middle of a turn stops it", async () => {
+      $(".cup.can", stage).click();
+      button("🌳 Advanced").click();
+      await new Promise((r) => setTimeout(r, 120));
+      eq(shown(), Array(14).fill(5));
+      eq(PG.busy(), false);
+      eq(PG.state().turn, 0);
+    });
+    test("two people take turns to the end, and the other one starts the next game", async () => {
+      button("🌱 Beginner").click();
+      button("🐘🦚").click();
+      for (let k = 0; k < 200 && !PG.state().over; k++) {
+        const who = PG.state().turn;
+        assert($$(".cup.can", stage).every((c) => c.classList.contains(`side-${who}`)), "only your own cups are lit");
+        $(".cup.can", stage).click();
+        await waitFor(() => !PG.busy(), "a turn");
+        eq(PG.state().turn, 1 - who);
+      }
+      assert(PG.state().over, "it ended");
+      eq(PG.state().won[0] + PG.state().won[1], 30);
+      assert(/wins, |Well shared/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      button("New 🔄").click();
+      eq(PG.state().turn, 1);
+      assert(/🦚 starts!/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      noNull();
+    });
+  }
+
   /* ---------- Chess ---------- */
 
   if (GAME === "chess") {

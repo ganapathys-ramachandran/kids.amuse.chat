@@ -38,6 +38,7 @@ PAGES = {
     "slice/index.html": "/games/slice",
     "ladders/index.html": "/games/ladders",
     "chess/index.html": "/games/chess",
+    "pallanguzhi/index.html": "/games/pallanguzhi",
 }
 ALLOWED_EXTERNAL = {
     "https://www.ganapathy.xyz", "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE", f"{REPO_URL}/blob/main/CONTRIBUTORS.md",

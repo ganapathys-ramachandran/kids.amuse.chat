@@ -453,6 +453,27 @@ a.corner:hover { border-color: var(--accent); }
 @keyframes yum { to { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
 @keyframes yuck { 25% { transform: translate(-60%, -50%); } 50% { transform: translate(-40%, -50%); } to { transform: translate(-50%, -50%); opacity: 0.2; } }
 
+/* Pallanguzhi: a wooden board with two rows of cups. The far row is on top, so the way round is anticlockwise. */
+.cups { display: grid; gap: 0.35rem 0.25rem; width: 100%; max-width: 34rem; margin: 0.2rem auto; padding: 0.5rem 0.4rem; background: #8d5a2b; border: 3px solid #5c3d2e; border-radius: 20px; }
+.cups.wide-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cups.wide-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cup { min-width: 0; min-height: 5.4rem; padding: 0.25rem 0 0.15rem; border: 3px solid transparent; border-radius: 1.2rem; background: #5c3d2e; color: #fff; font: inherit; display: flex; flex-direction: column; justify-content: space-between; align-items: center; cursor: pointer; }
+.cup b { font-size: 1.1rem; line-height: 1.2; }
+.cup.none b { opacity: 0.75; }
+.cup.can { border-color: #ffd43b; }
+.cowries { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; width: min(1.95rem, 100%); }
+.cowries i { width: 0.55rem; height: 0.7rem; border-radius: 50%; background: linear-gradient(90deg, #fff3d6 42%, #a97b4f 42% 58%, #fff3d6 58%); }
+.cup.hand { background: #2b8a3e; }
+.cup.gap { background: #2b2622; border: 3px dashed #fff; }
+.cup.won { background: #ffe066; color: #2b2622; border-color: #2b2622; }
+.cup.glow { background: #ffe066; color: #2b2622; border: 4px solid #2b2622; }
+.cups > .cup:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 6px #1c1917; }
+.cups-pile { width: fit-content; margin: 0.2rem auto; padding: 0.1rem 0.8rem; border: 2px solid transparent; border-radius: 999px; font-weight: 800; }
+.cups-pile.turn { border-color: var(--accent); }
+.how { margin: 1rem 0; }
+.how summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 0.4rem 0; }
+.how li { margin: 0.3rem 0; }
+
 /* Snakes & Ladders */
 .ladders { position: relative; display: grid; width: 100%; max-width: 26rem; margin: 0.5rem auto; border: 3px solid var(--fg); border-radius: 8px; overflow: hidden; }
 .ladders.cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -641,10 +662,10 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game > .trace-page { order: -2; margin-top: 0; } /* the question, the words and the buttons first; what else to write is below them */
   #game > .trace-foot { order: -1; }
   /* Every other game: the board on the left, as tall as the screen; the rest beside it. games-ui.js brings the board into view */
-  #game:has(> :is(.play-box, .chess, .sudoku, .ladders, .memory, .quilt, .trail, .rangoli), > div > .word-grid) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1rem; align-items: start; }
+  #game:has(> :is(.play-box, .chess, .sudoku, .ladders, .cups, .memory, .quilt, .trail, .rangoli), > div > .word-grid) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1rem; align-items: start; }
   #game:has(> div > .word-grid) > div:last-child { display: contents; }
   #game:has(> div > .word-grid) > div > :not(.word-grid) { grid-column: 2; min-width: 0; }
-  #game > :is(.play-box, .chess, .sudoku, .ladders, .memory, .quilt, .trail, .rangoli), #game > div > .word-grid { grid-column: 1; grid-row: 1 / -1; margin: 0 auto; }
+  #game > :is(.play-box, .chess, .sudoku, .ladders, .cups, .memory, .quilt, .trail, .rangoli), #game > div > .word-grid { grid-column: 1; grid-row: 1 / -1; margin: 0 auto; }
   #game > :is(.chess, .sudoku, .ladders, .quilt, .trail, .rangoli), #game > div > .word-grid, .snake-board { width: 100%; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
   .play-box:has(> .snake-board) { width: 100%; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
   #game > .memory { width: 100%; max-width: 75vh; max-width: 75svh; gap: 0.3rem; }
@@ -660,6 +681,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game:not(:has(> .trace-pad)) .btn.small:is(.dpad, .tumble-key) { font-size: 1.3rem; padding: 0 0.6rem; }
   #game:not(:has(> .trace-pad)) .row-buttons { gap: 0.3rem; margin: 0.25rem 0; }
   #game:not(:has(> .trace-pad)) .bot-line { margin: 0.25rem 0; padding: 0.4rem 0.7rem; font-size: 0.95rem; line-height: 1.3; }
+  .cup { min-height: min(9rem, 42vh); }
   #game:has(> .quilt) > .bot-line { font-size: 0.85rem; } /* its how-to is long, and four buttons come after it */
   .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } /* Rhythm copycat: all four drums, and the words */
   .snake-word { white-space: normal; font-size: 1.15rem; letter-spacing: 0.08em; margin-top: 0; }
@@ -687,10 +709,10 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
 a, button, summary { touch-action: manipulation; }
 /* ... and never pick out the words on a button */
 button, summary { -webkit-user-select: none; user-select: none; }
-:is(.play-box, .robot-grid, .snake-board, .tumble, .tumble-next, .memory, .chess, .rangoli, .sudoku, .ladders, .word-grid, .row-buttons, .numpad, .pads, .dpad-grid, .tiles, .train, .abc-picture) { -webkit-user-select: none; user-select: none; } /* nor what is on a board */
+:is(.play-box, .robot-grid, .snake-board, .tumble, .tumble-next, .memory, .chess, .rangoli, .sudoku, .ladders, .cups, .word-grid, .row-buttons, .numpad, .pads, .dpad-grid, .tiles, .train, .abc-picture) { -webkit-user-select: none; user-select: none; } /* nor what is on a board */
 
 /* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
-@media (forced-colors: active) { .face, .swatch, .rangoli, .quilt, .trail, .sudoku, .snake-board, .tumble, .tumble-next, .chess, .ladders, .word-grid, .slice-area { forced-color-adjust: none; } }
+@media (forced-colors: active) { .face, .swatch, .rangoli, .quilt, .trail, .sudoku, .snake-board, .tumble, .tumble-next, .chess, .ladders, .cups, .word-grid, .slice-area { forced-color-adjust: none; } }
 
 /* A browser from before 2023 cannot mix colours: plain ones (tests/test_older_browsers.py) */
 @supports not (color: color-mix(in srgb, red, red)) {
