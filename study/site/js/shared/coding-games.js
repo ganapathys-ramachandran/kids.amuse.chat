@@ -37,6 +37,7 @@
   function recipe(opts) {
     const solved = (opts && opts.solved) || noop;
     let done = 0;
+    let misses = 0; // nobody gets stuck: after two in a row, the right step glows
     const steps = el("ol", { className: "recipe-done", "aria-label": "Your program" });
     const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the first step." });
     const pile = el("div", { className: "row-buttons recipe-pile" });
@@ -44,6 +45,7 @@
 
     function build() {
       done = 0;
+      misses = 0;
       steps.replaceChildren();
       again.hidden = true;
       line.textContent = "Tap the first step.";
@@ -53,10 +55,14 @@
           b.addEventListener("click", () => {
             if (b.disabled) return;
             if (!L.isNextStep(done, i)) {
-              say(line, done === 0 ? "Hmm, not yet! What has to happen first? 🤔" : "Hmm, not yet! What has to happen before that? 🤔");
+              misses++;
+              const right = Array.from(pile.children).find((x) => x.getAttribute("data-step") === String(done));
+              if (misses > 1) right.classList.add("glow");
+              say(line, `Hmm, not yet! What has to happen ${done === 0 ? "first" : "before that"}? 🤔${misses > 1 ? " Psst: one of them is glowing. ✨" : ""}`);
               return;
             }
             done++;
+            misses = 0;
             b.disabled = true;
             b.hidden = true;
             steps.append(el("li", { textContent: L.RECIPE[i] }));
@@ -111,6 +117,8 @@
     };
     let running = false;
     let cells = [];
+    let bumps = 0; // nobody gets stuck: from the second bump on, the start of a good route glows (or the step with the bug)
+    let hint = [];
 
     const board = el("div", { className: "robot-grid", role: "img" });
     const list = el("ol", { className: "robot-program", "aria-label": "Your program" });
@@ -136,6 +144,8 @@
     clearBtn.addEventListener("click", () => change([]));
     newBtn.addEventListener("click", () => {
       if (running) return;
+      bumps = 0;
+      hint = [];
       puzzle = L.makeMaze(mazeKind, rand);
       build();
       change(bugMode ? freshBug() : []);
@@ -172,6 +182,7 @@
         const goal = puzzle.goal[0] === x && puzzle.goal[1] === y;
         cell.classList.toggle("bot", here);
         cell.classList.toggle("goal", goal);
+        cell.classList.toggle("lit", hint.some(([hx, hy]) => hx === x && hy === y) && !here);
         cell.classList.toggle("trail", trail.some(([tx, ty]) => tx === x && ty === y) && !here);
         if (here) cell.textContent = "🤖";
         else if (goal) cell.replaceChildren(el("span", { className: `face face-${look.face}`, "aria-hidden": "true" }, el("span"), el("span")));
@@ -179,10 +190,31 @@
       });
     }
 
+    // The first step that isn't on the right route (which is the one Botty's program was made from).
+    function wrongStep() {
+      const route = L.solve({ ...puzzle, loops: false });
+      return program.findIndex((b, i) => b.dir !== route[i].dir);
+    }
+
+    // What to add to the words once somebody has bumped twice, in words too, for a child who can't see the glow.
+    function help(outcome) {
+      if (outcome === "goal") {
+        bumps = 0;
+        hint = [];
+      } else if (outcome === "wall" || outcome === "edge" || (bugMode && outcome === "short")) bumps++;
+      if (bumps < 2) return "";
+      if (bugMode) return ` Psst: look at step ${wrongStep() + 1}. ✨`;
+      const route = L.solve(puzzle);
+      const path = L.run(puzzle, route).path;
+      hint = path.slice(1, Math.ceil(path.length / 2));
+      return ` Psst: start with ${L.blockLabel(route[0])} and follow the glowing squares. ✨`;
+    }
+
     function sync() {
       list.replaceChildren(...program.map((b, i) => {
         if (!bugMode) return el("li", { textContent: L.blockLabel(b) });
         const turn = el("button", { type: "button", className: "btn ghost small step", textContent: L.blockLabel(b), "aria-label": `Step ${i + 1}: ${b.dir}. Tap to turn it`, disabled: running });
+        turn.classList.toggle("glow", bumps > 1 && i === wrongStep());
         turn.addEventListener("click", () => change(L.turnStep(program, i)));
         return el("li", null, turn);
       }));
@@ -218,8 +250,10 @@
         await sleep(i === 0 ? 120 : 260);
       }
       running = false;
+      const psst = result.outcome === "empty" ? "" : help(result.outcome);
+      draw(result.path[result.path.length - 1], result.path.slice(0, -1)); // again, now with the hint
       sync();
-      say(line, message(result));
+      say(line, message(result) + psst);
       if (result.outcome === "goal") solved({ steps: program.length, best: puzzle.best, moves: L.moveCount(program) });
     }
 

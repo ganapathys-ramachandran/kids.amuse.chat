@@ -125,6 +125,7 @@ a { color: var(--accent); }
 .robot-grid.big { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 19rem; }
 .robot-grid.big .cell { font-size: 1.25rem; }
 .robot-grid .cell.trail { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); border-color: var(--accent); }
+.robot-grid span.cell.lit { background: #ffe066; border-color: #2b2622; box-shadow: inset 0 0 0 1px #2b2622; } /* the start of a good route, after two bumps */
 .robot-grid .cell.bot { border-color: var(--accent); }
 .robot-grid .cell.goal .face { width: min(2.1rem, 100%); height: 1.5rem; }
 .btn.arrow { min-width: 3rem; font-size: 1.15rem; }

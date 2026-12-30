@@ -31,7 +31,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - Same chat engine (`chat.js`, `lesson.js`) with its own files: `coding-logic.js` (pure: recipe order,
   robot grid `run`/`solve`/`makeMaze`, if/else rules `decide`/`checkRule`/`makeDays`), story in
   `content/coding/`, `coding-games.js` (sets `IdlyGames`: `recipe`, `robot`, `robotLoop`,
-  `robotSecret`, `ifElse`, `ifElseIf`). The coding page never loads the AI files.
+  `robotSecret`, `ifElse`, `ifElseIf`). After two misses in a row the next recipe step glows, the start of a good route glows in a maze, and the bug hunt names the step (2026-12-30). The coding page never loads the AI files.
 - Chapters: 1 instructions (silly literal robot, dosa recipe), 2 sequences (Botty's maze, bugs),
   3 loops (×2/×3/×4), 4 if/else (weather rule builder, tested on 4 random days; secret 4 = else-if),
   5 debugging (2026-12-07: the 1947 moth, errors, `bugHunt` widget = robot card in bug mode: `makeBug` gives the

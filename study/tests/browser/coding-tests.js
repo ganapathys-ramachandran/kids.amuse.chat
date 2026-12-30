@@ -176,6 +176,9 @@
     click(w, L.RECIPE[2]);
     assert(/not yet/.test($(".bot-line", w).textContent), "hint after a wrong first tap");
     eq($$(".recipe-done li", w).length, 0, "nothing added");
+    eq($$(".glow", w).length, 0, "one miss: try again");
+    click(w, L.RECIPE[2]);
+    eq($$(".glow", w).map((b) => b.textContent), [L.RECIPE[0]], "two misses: the right one glows");
     assert(button(w, "Make another dosa").hidden, "no 'make another' yet");
     eq(getComputedStyle(button(w, "Make another dosa")).display, "none", "hidden buttons are really not shown");
   });
@@ -272,6 +275,45 @@
     eq(robotAt(w), idx(p, p.goal), "Botty on the goal");
     click(w, "🔀 New bug");
     assert(L.run(w.puzzle, read()).outcome !== "goal", "a new bug to hunt");
+  });
+
+  test("nobody gets stuck: after two bumps the start of a good route glows, and the bug hunt names the step", async () => {
+    await goTo("c2robot");
+    let w = lastWidget();
+    const p = w.puzzle;
+    enter(w, bonkProgram(p));
+    assert(!/Psst/.test(await runAndWait(w)), "one bump: just a bump");
+    eq($$(".cell.lit", w).length, 0);
+    const msg = await runAndWait(w);
+    const best = L.solve(p);
+    assert(msg.includes(`start with ${L.blockLabel(best[0])}`), msg);
+    const lit = $$(".robot-grid .cell", w).flatMap((c, i) => (c.classList.contains("lit") ? [i] : []));
+    const route = L.run(p, best).path.map((at) => idx(p, at));
+    assert(lit.length && lit.every((i) => route.includes(i)) && !lit.includes(idx(p, p.goal)), `on the route, and not all of it: ${lit}`);
+    const tops = $$(".robot-grid .cell", w).filter((_, i) => i % p.size === 0).map((c) => c.getBoundingClientRect().top);
+    const gaps = tops.slice(1).map((y, i) => y - tops[i]);
+    assert(Math.max(...gaps) - Math.min(...gaps) < 1, `glowing squares don't push the rows apart: ${gaps}`);
+    click(w, "Clear");
+    enter(w, best);
+    assert(/Yay/.test(await runAndWait(w)), "home");
+    eq($$(".cell.lit", w).length, 0, "no more glowing");
+
+    await goTo("c5hunt");
+    w = lastWidget();
+    const right = L.solve({ ...w.puzzle, loops: false });
+    const hunt = async () => {
+      click(w, "▶ Run");
+      await waitFor(() => !button(w, "▶ Run").disabled && /Bonk|Whoa|too early/.test($(".bot-line", w).textContent), "the buggy run");
+    };
+    await hunt();
+    eq($$(".step.glow", w).length, 0, "one try: keep hunting");
+    await hunt();
+    const at = $$(".robot-program button", w).findIndex((b) => b.classList.contains("glow"));
+    assert(!$$(".robot-program button", w)[at].textContent.includes(right[at].dir), "the step with the bug glows");
+    assert($(".bot-line", w).textContent.includes(`look at step ${at + 1}.`), $(".bot-line", w).textContent);
+    for (let k = 0; k < 3 && $(".step.glow", w); k++) $(".step.glow", w).click();
+    click(w, "▶ Run");
+    await waitFor(() => /squashed/.test($(".bot-line", w).textContent), "the fixed run");
   });
 
   test("memory box: the program is shown, a wrong guess is explained, a right guess solves it", async () => {
