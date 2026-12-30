@@ -25,6 +25,20 @@
   // A music note that floats up; (x, y) is the middle of its head.
   const note = (t, x, y) => t.move("rise", null, t.path(`M ${x + 7} ${y} L ${x + 7} ${y - 34} Q ${x + 24} ${y - 28} ${x + 22} ${y - 12} Q ${x + 18} ${y - 20} ${x + 12} ${y - 20} L ${x + 12} ${y} Z`), t.ellipse(x, y, 12, 9));
 
+  // A firework at (x, y): n sparks that widen as they fly, long and short in turn, each with a dot flying ahead.
+  // A spark and the one opposite are one shape, so a small child isn't tapping for ever.
+  function firework(t, x, y, r, n) {
+    const spark = (i) => {
+      const a = (i * 2 * Math.PI) / n - Math.PI / 2;
+      const long = (i % (n / 2)) % 2 ? r * 0.6 : r * 0.76;
+      const at = (d, side) => `${(x + d * Math.cos(a) - side * Math.sin(a)).toFixed(1)} ${(y + d * Math.sin(a) + side * Math.cos(a)).toFixed(1)}`;
+      const dot = long + 15;
+      return `M ${at(r * 0.22, 0)} L ${at(long, -6)} A 6 6 0 0 1 ${at(long, 6)} Z M ${at(dot, -5)} A 5 5 0 0 1 ${at(dot, 5)} A 5 5 0 0 1 ${at(dot, -5)} Z`;
+    };
+    const sparks = Array.from({ length: n / 2 }, (_, i) => t.path(`${spark(i)} ${spark(i + n / 2)}`));
+    return t.move("twinkle", [x, y], ...sparks, t.star(x, y, r * 0.24));
+  }
+
   const SCENES = {
     monster: { label: "👾 Silly monster", group: "new", draw: (t, any) => {
       const tall = 60 + any(4) * 10;
@@ -382,6 +396,14 @@
       t.path("M 80 176 Q 150 200 220 176 L 224 188 Q 150 214 76 188 Z"),
       t.star(150, 222, 12), t.circle(116, 216, 6), t.circle(184, 216, 6),
       ...t.move("flicker", [112, 280], t.path("M 112 282 Q 94 266 112 248 Q 130 266 112 282 Z")), ...t.move("flicker", [150, 280], t.path("M 150 284 Q 130 266 150 246 Q 170 266 150 284 Z")), ...t.move("flicker", [188, 280], t.path("M 188 282 Q 170 266 188 248 Q 206 266 188 282 Z")),
+    ] },
+    fireworks: { label: "🎆 Fireworks", group: "festive", draw: (t) => [
+      t.sky(), t.ground(270),
+      ...firework(t, 84, 84, 74, 12), ...firework(t, 228, 70, 60, 10), ...firework(t, 168, 162, 42, 8),
+      ...t.move("launch", null, t.rect(46, 168, 12, 30), t.path("M 43 168 L 52 150 L 61 168 Z"), t.path("M 46 198 L 58 198 L 52 216 Z")), // one more on its way
+      ...[[10, 232, 58, 48], [78, 216, 50, 64], [138, 238, 66, 42], [214, 222, 74, 58]].flatMap(([x, y, w, h]) => // the little town
+        [t.rect(x, y, w, h), t.path(`M ${x - 6} ${y} L ${x + w / 2} ${y - 22} L ${x + w + 6} ${y} Z`)]),
+      t.rect(30, 242, 18, 16), t.rect(94, 226, 18, 16), t.rect(94, 250, 18, 16), t.rect(150, 248, 15, 15), t.rect(177, 248, 15, 15), t.rect(226, 234, 18, 17), t.rect(256, 240, 18, 40), // windows and a door
     ] },
     snowman: { label: "⛄ Snowman", group: "festive", draw: (t) => [
       t.sky(), t.ground(236), ...t.move("rise", null, t.circle(40, 60, 7), t.circle(88, 120, 6), t.circle(250, 80, 7), t.circle(222, 34, 6), t.circle(30, 170, 6)),
