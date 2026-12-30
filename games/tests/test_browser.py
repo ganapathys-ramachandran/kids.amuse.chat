@@ -143,7 +143,7 @@ class BrowserTests(unittest.TestCase):
         self.check("pallanguzhi", 5)
 
     def test_learnchess(self):
-        self.check("learnchess", 7)
+        self.check("learnchess", 8)
 
     def test_chess(self):
         self.check("chess", 8)

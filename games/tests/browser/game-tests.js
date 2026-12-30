@@ -1802,6 +1802,16 @@
       button("Again 🔄").click();
       eq([LC.waiting(), LC.state().board[CL.sqIndex("a1")]], [false, "R"], "a new game stops Botty");
     });
+    test("Botty never warns against its own hint", async () => {
+      const quick = LL.careful;
+      LL.careful = () => "Careful!"; // as if every move were risky
+      button("💡 Hint").click();
+      const to = $(".cb.look", stage);
+      to.click();
+      LL.careful = quick;
+      assert(LC.waiting(), `the move is made at once: ${says()}`);
+      button("Again 🔄").click();
+    });
     test("the hints win the game: a tick, and the way to the next lesson", async () => {
       for (let k = 0; k < 40 && !LC.done(); k++) {
         button("💡 Hint").click();

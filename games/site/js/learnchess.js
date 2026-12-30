@@ -89,6 +89,7 @@
     const m = inGame() ? L.hint(lesson.game.kind, state) : C.legalMoves(state).find((x) => goals().includes(x.to));
     look = m.to;
     selected = m.from;
+    warned = `${m.from}-${m.to}`; // Botty's own idea is not warned against
     say(line, `💡 How about this? Your ${C.NAMES[m.piece.toUpperCase()]} to the glowing square.`);
     draw();
   }
