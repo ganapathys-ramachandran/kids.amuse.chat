@@ -441,7 +441,11 @@
   const TRIES = 2;
 
   /** Does the next key or pad glow? By heart only the first one does, or one missed twice: nobody stays stuck. */
-  const lessonGlows = (lesson) => Boolean(lessonTarget(lesson)) && (!lesson.byHeart || lesson.index === 0 || lesson.tries >= TRIES);
+  const lessonGlows = (lesson) => {
+    if (!lessonTarget(lesson)) return false;
+    if (lesson.kind === "parrot") return !lesson.listening && lesson.tries >= TRIES;
+    return !lesson.byHeart || lesson.index === 0 || lesson.tries >= TRIES;
+  };
 
   function missed(lesson) {
     lesson.mistakes++;
@@ -478,6 +482,49 @@
       t += n.beats * beat;
       return item;
     });
+  }
+
+  /* ---------- Copy the parrot: an ear game ---------- */
+
+  // C D E G A: any order of these five sounds like a tune, and they are all white keys.
+  const PARROT_KEYS = [0, 2, 4, 7, 9];
+  const PARROT = { first: 2, most: 10, bpm: 100 };
+
+  /** The next note is one or two keys away from the last one in PARROT_KEYS, never the same: easy to hear, and easy to see. */
+  function parrotNote(last, rand) {
+    const at = last ? PARROT_KEYS.indexOf(last.midi - BASE_MIDI) : -1;
+    const near = PARROT_KEYS.filter((k, i) => !last || (i !== at && Math.abs(i - at) <= 2));
+    return { midi: BASE_MIDI + near[Math.min(near.length - 1, Math.floor(rand() * near.length))], beats: 1, phrase: 0 };
+  }
+
+  /** The parrot plays a few notes, the child plays them back, and the tune grows by one. `listening`: it's the parrot's turn. */
+  function createParrot(rand) {
+    const notes = [];
+    while (notes.length < PARROT.first) notes.push(parrotNote(notes[notes.length - 1], rand));
+    return { kind: "parrot", piece: { title: "🦜 Copy the parrot" }, song: { bpm: PARROT.bpm }, notes, rand, index: 0, tries: 0, done: false, listening: true };
+  }
+
+  /** A note in any octave counts. A wrong one: hear it again from the start, nothing is lost. After two misses the keys glow. */
+  function parrotPress(lesson, midi) {
+    const target = lessonTarget(lesson);
+    if (!target || lesson.listening) return { waits: true };
+    const off = (((midi - target.midi) % 12) + 12) % 12;
+    if (off) {
+      lesson.tries++;
+      lesson.index = 0;
+      lesson.listening = true;
+      return { ok: false, hint: midi % 12 < target.midi % 12 ? "higher" : "lower" };
+    }
+    lesson.index++;
+    if (lesson.index < lesson.notes.length) return { ok: true };
+    if (lesson.notes.length >= PARROT.most) {
+      lesson.done = true;
+      return { ok: true, done: true };
+    }
+    const learnt = lesson.notes.length;
+    lesson.notes.push(parrotNote(lesson.notes[learnt - 1], lesson.rand));
+    Object.assign(lesson, { index: 0, tries: 0, listening: true });
+    return { ok: true, learnt };
   }
 
   /* ---------- Learn a mridangam rhythm ---------- */
@@ -558,7 +605,7 @@
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
-    rhythmPress, rhythmTimeline,
+    rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AmuseLogic = api;

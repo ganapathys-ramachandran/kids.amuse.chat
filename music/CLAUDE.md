@@ -44,6 +44,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - **🙈 By heart** (2026-12-28): a learnt song ended in one plain sentence. Now a light runs along the keys (`lightWave`, off with reduced motion) and the lesson offers
   the same song by heart: notes are question marks, only the first key glows, and a note missed twice glows (`lessonGlows` in `logic.js`), so nobody is stuck.
   The button takes Listen's place, so the keys don't move. Rhythms too. The end counts the glow's help kindly; nothing is kept.
+- **🦜 Copy the parrot** (2026-12-30: once a child knew the songs there was nothing more to play *with*): an ear game in the lesson box, button under the keys. The parrot plays 2 notes of C D E G A
+  (`createParrot`, `parrotPress` in `logic.js`), the child plays them back, and the tune grows by one, up to 10. Keys pressed in the parrot's turn are only sounds. A slip loses nothing: it plays again, and after
+  two the keys glow. Any octave counts. (Games has the same idea for drums: Rhythm copycat.)
 - **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
   the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
   Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes

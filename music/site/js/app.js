@@ -103,6 +103,7 @@
     showNote(midi);
     if (entry.ev) updateLoopUi();
     if (lesson && lesson.kind === "song") lessonKey(midi);
+    if (lesson && lesson.kind === "parrot") parrotKey(midi);
   }
 
   function release(source) {
@@ -418,9 +419,11 @@
       b.addEventListener("click", () => startRhythm(r.id));
       rhythms.append(b);
     }
-    $("lesson-listen").addEventListener("click", listen);
+    $("parrot").addEventListener("click", startParrot);
+    $("lesson-listen").addEventListener("click", () => (lesson && lesson.kind === "parrot" && !lesson.done ? parrotTurn(0) : listen()));
     $("lesson-restart").addEventListener("click", () => {
-      if (lesson) startAgain(lesson.byHeart);
+      if (lesson && lesson.kind === "parrot") startParrot();
+      else if (lesson) startAgain(lesson.byHeart);
     });
     $("lesson-heart").addEventListener("click", () => {
       if (lesson) startAgain(true);
@@ -429,6 +432,7 @@
   }
 
   function markPicked(id) {
+    $("parrot").setAttribute("aria-pressed", String(id === "parrot"));
     for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String("song-" + s.id === id));
     for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
@@ -463,6 +467,13 @@
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
     $("lesson-from").replaceChildren(...[].concat(from));
+    layStrip();
+    renderLesson();
+    jumpTo($("lesson"));
+  }
+
+  /** One chip for every note of the lesson. */
+  function layStrip() {
     const strip = $("lesson-notes");
     strip.replaceChildren();
     lessonNotes = lesson.notes.map((n, i) => {
@@ -471,8 +482,43 @@
       strip.append(chip);
       return chip;
     });
+  }
+
+  /* Copy the parrot: it plays, you play it back, and the tune gets one note longer. */
+  function startParrot() {
+    stopListening();
+    lesson = L.createParrot(Math.random);
+    markPicked("parrot");
+    setOctave(0);
+    openLesson("The parrot plays a tiny tune. Watch, listen, and play it back.", $("keyboard"));
+    parrotTurn(700);
+  }
+
+  function parrotTurn(wait) {
+    stopListening();
+    Object.assign(lesson, { listening: true, index: 0 });
+    showGuide();
+    listenTimers.push(root.setTimeout(() => {
+      renderLesson();
+      listen(() => {
+        lesson.listening = false;
+        renderLesson();
+      });
+    }, wait));
+  }
+
+  function parrotKey(midi) {
+    const res = L.parrotPress(lesson, midi);
+    if (res.waits) return;
+    if (res.ok && !res.learnt) {
+      renderLesson();
+      if (res.done) lightWave(keyEls);
+      return;
+    }
+    if (res.learnt) layStrip();
     renderLesson();
-    jumpTo($("lesson"));
+    $("lesson-status").textContent = res.learnt ? `👏 You played all ${res.learnt}! Now one more…` : `Nearly! It goes a little ${res.hint}. Listen again…`;
+    parrotTurn(1300);
   }
 
   /** Words about a computer's keys. The stylesheet hides them on a device that has only a touch screen. */
@@ -541,7 +587,8 @@
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
     const target = L.lessonTarget(lesson);
-    if (!target || lesson.kind !== "song" || !L.lessonGlows(lesson)) return null;
+    if (!target || lesson.kind === "rhythm" || !L.lessonGlows(lesson)) return null;
+    if (lesson.kind === "parrot") return target.midi - L.BASE_MIDI; // the same key in every octave
     const index = target.midi - L.BASE_MIDI - 12 * state.octave;
     return index >= 0 && index < keyEls.length ? index : null;
   }
@@ -559,8 +606,9 @@
   function renderLesson() {
     if (!lesson) return;
     if (lesson.kind === "rhythm") renderRhythm();
+    else if (lesson.kind === "parrot") renderParrot();
     else renderSong();
-    const offer = lesson.done && !lesson.byHeart; // takes the place of Listen, so nothing moves
+    const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot"; // takes the place of Listen, so nothing moves
     $("lesson-heart").hidden = !offer;
     $("lesson-listen").hidden = offer;
     followStrip();
@@ -589,6 +637,22 @@
     showGuide();
   }
 
+  /** The notes are question marks until they are played: this is a game for the ear. */
+  function renderParrot() {
+    const { notes, index, done, listening } = lesson;
+    const glows = L.lessonGlows(lesson);
+    notes.forEach((n, i) => {
+      const chip = lessonNotes[i];
+      chip.textContent = done || i < index || (i === index && glows) ? L.nameOf(n.midi, state.naming) : "?";
+      chip.classList.toggle("done", i < index && !done);
+      chip.classList.toggle("now", i === index && !listening);
+    });
+    $("lesson-status").textContent = done ? `🌟 ${notes.length} notes! You've got the ear of a parrot. ↺ for a new tune.`
+      : listening ? "🦜 Shh… listen!"
+      : `Your turn! Note ${index + 1} of ${notes.length}${glows ? ": follow the glow" : ""}.`;
+    showGuide();
+  }
+
   function renderRhythm() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
@@ -609,22 +673,26 @@
   }
 
   /** Play the song or rhythm once so you can hear how it goes; keys or pads light up as it plays. */
-  function listen() {
+  function listen(after) {
     const e = sound();
     if (!e || !lesson) return;
     stopListening();
     const start = e.now() + 0.15;
+    const up = lesson.kind === "parrot" ? 12 * state.octave : 0; // the parrot sings where your keys are
     if (lesson.kind === "rhythm") return listenRhythm(e, start);
     for (const n of L.songTimeline(lesson.notes, lesson.song.bpm)) {
       // Hand each note to the engine just before it's due, so Stop can cancel the rest.
       listenTimers.push(root.setTimeout(() => {
-        e.playNote(n.midi, state.voice, start + n.at, n.dur);
-        light(keyFor(n.midi), "loop-lit", start + n.at - e.now(), n.dur);
+        e.playNote(n.midi + up, state.voice, start + n.at, n.dur);
+        light(keyFor(n.midi + up), "loop-lit", start + n.at - e.now(), n.dur);
       }, Math.max(0, n.at * 1000 - 100)));
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
     const total = L.songTimeline(lesson.notes, lesson.song.bpm).reduce((m, n) => Math.max(m, n.at + n.dur), 0);
-    listenTimers.push(root.setTimeout(stopListening, total * 1000 + 300));
+    listenTimers.push(root.setTimeout(() => {
+      stopListening();
+      if (after) after();
+    }, total * 1000 + 300));
   }
 
   function listenRhythm(e, start) {

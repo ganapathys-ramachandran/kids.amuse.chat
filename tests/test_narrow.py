@@ -337,6 +337,8 @@ f.onload = async () => {
   whole("the piano at first", d.getElementById("keyboard"));
   d.querySelector("#songs button").click(); await rest(300);
   computer("a song"); whole("the song's title", d.getElementById("lesson-title")); whole("the piano", d.getElementById("keyboard"));
+  press("parrot"); await rest(300);
+  computer("the parrot"); whole("the parrot's title", d.getElementById("lesson-title")); whole("the parrot's piano", d.getElementById("keyboard"));
   press("lesson-stop"); if (!seen(d.querySelector(".loop-bar"))) out.push("the recording bar did not come back");
   d.querySelector("#rhythms button").click(); await rest(300);
   computer("a rhythm"); whole("the drum pads", d.querySelector("#drums .drum:not([hidden]) .pad.guide"));

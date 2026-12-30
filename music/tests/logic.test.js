@@ -641,3 +641,50 @@ test("encodeWav writes a standard 16-bit mono PCM header and clamps samples", ()
   assert.equal(v.getUint32(40, true), 16);
   assert.deepEqual([...new Int16Array(w.buffer.slice(44))], [0, 16384, -16384, 32767, -32768, 32767, -32768, 0]);
 });
+
+test("copy the parrot: grows by one white-key neighbour at a time, up to the end", () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    let x = seed * 7919;
+    const rand = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    const g = L.createParrot(rand);
+    let rounds = 0;
+    while (!g.done) {
+      assert.deepEqual(L.parrotPress(g, g.notes[0].midi), { waits: true }, "the parrot plays first");
+      g.listening = false;
+      const size = g.notes.length;
+      const before = g.notes.map((n) => n.midi);
+      let res;
+      for (const midi of before) res = L.parrotPress(g, midi + 12 * (seed % 3) - 12); // any octave will do
+      rounds++;
+      if (g.done) break;
+      assert.equal(res.learnt, size);
+      assert.deepEqual(g.notes.map((n) => n.midi).slice(0, size), before, "the tune so far stays");
+      assert.equal(g.notes.length, size + 1);
+    }
+    assert.equal(rounds, L.PARROT.most - L.PARROT.first + 1);
+    const keys = g.notes.map((n) => n.midi - L.BASE_MIDI);
+    keys.forEach((k, i) => {
+      assert.ok([0, 2, 4, 7, 9].includes(k));
+      if (i) assert.ok(k !== keys[i - 1] && Math.abs(k - keys[i - 1]) <= 5, `${keys}`);
+    });
+  }
+});
+
+test("copy the parrot: a slip loses nothing, and after two the keys glow until the tune is learnt", () => {
+  const g = L.createParrot(() => 0); // C D
+  assert.deepEqual(g.notes.map((n) => n.midi - L.BASE_MIDI), [0, 2]);
+  for (let miss = 1; miss <= 2; miss++) {
+    g.listening = false;
+    assert.deepEqual(L.parrotPress(g, 60), { ok: true });
+    assert.ok(!L.lessonGlows(g), `no glow yet at try ${miss}`);
+    assert.deepEqual(L.parrotPress(g, 64), { ok: false, hint: "lower" });
+    assert.deepEqual([g.index, g.listening, g.notes.length], [0, true, 2]);
+    assert.ok(!L.lessonGlows(g), "no glow while the parrot plays");
+  }
+  g.listening = false;
+  assert.ok(L.lessonGlows(g));
+  L.parrotPress(g, 60);
+  assert.equal(L.parrotPress(g, 62).learnt, 2);
+  g.listening = false;
+  assert.ok(!L.lessonGlows(g), "a longer tune starts without the glow");
+});

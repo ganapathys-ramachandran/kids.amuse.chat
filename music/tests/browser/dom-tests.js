@@ -842,6 +842,44 @@
     eq($$("#lesson-notes .lesson-note").slice(0, 2).map((n) => n.textContent), ["Ga", "?"]);
   });
 
+  test("🦜 Copy the parrot: it plays, you play it back, it grows; a slip is only heard again", async () => {
+    fresh();
+    $("#parrot").click();
+    eq($("#parrot").getAttribute("aria-pressed"), "true");
+    const turn = async () => { for (let i = 0; i < 200 && app.lesson.listening; i++) await sleep(50); };
+    const at = (i) => keys()[app.lesson.notes[i].midi - L.BASE_MIDI];
+    const chips = () => $$("#lesson-notes .lesson-note").map((n) => n.textContent);
+    const sung = () => since().filter((c) => c.fn === "playNote").length;
+    keys()[0].click();
+    eq(app.lesson.index, 0, "a key in the parrot's turn is just a sound");
+    await turn();
+    eq([sung(), chips(), $("#lesson-status").textContent], [2, ["?", "?"], "Your turn! Note 1 of 2."]);
+    at(0).click();
+    eq(chips()[1], "?");
+    at(1).click();
+    eq([$("#lesson-status").textContent, chips()], ["👏 You played all 2! Now one more…", ["?", "?", "?"]]);
+    await turn();
+    eq(sung(), 5);
+    for (let miss = 1; miss <= 2; miss++) {
+      eq($$("#keyboard .key.guide").length, 0);
+      keys()[1].click(); // a black key is never in the tune
+      assert(/^Nearly! It goes a little (higher|lower)\. Listen again/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+      await turn();
+    }
+    eq($("#keyboard .key.guide"), at(0), "after two slips the keys glow");
+    while (!app.lesson.done) {
+      await turn();
+      at(app.lesson.index).click();
+    }
+    assert(/^🌟 10 notes!/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    assert(!shown("#lesson-heart") && chips().every((c) => c !== "?"), "the whole tune is shown");
+    $("#lesson-restart").click();
+    eq([app.lesson.notes.length, app.lesson.listening], [2, true], "a new tune");
+    $("#song-buns").click();
+    await sleep(2500);
+    eq([app.lesson.kind, $("#parrot").getAttribute("aria-pressed")], ["song", "false"], "a song sends the parrot away");
+  });
+
   test("a light runs along the keys at the end of a song, there and back, without a sound", async () => {
     fresh();
     $("#song-buns").click();
