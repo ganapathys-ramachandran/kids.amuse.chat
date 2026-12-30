@@ -30,10 +30,10 @@ const found = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
     if (tall > 667 * (css(head).position === "sticky" ? 0.28 : 0.5)) bad.push(`the header is ${Math.round(tall)} px tall`);
     const over = d.documentElement.scrollWidth - 375;
     if (over > 0) bad.push(`slides sideways by ${over} px`);
-    for (const e of d.querySelectorAll(".reader-bar .btn, .chess-modes .btn, .chess-options .btn, .mode-bar .seg-btn, .sections a")) {
+    for (const e of d.querySelectorAll(".reader-bar .btn, .chess-modes .btn, .chess-options .btn, .seg-btn, .sections a, .pad")) {
       const r = e.getBoundingClientRect(), t = d.createRange(); t.selectNodeContents(e); const q = t.getBoundingClientRect();
       if (r.left < -1 || r.right > 376) bad.push(`${e.textContent.trim()} is off the screen`);
-      if (e.matches(".btn, .seg-btn") && (q.left < r.left - 2 || q.right > r.right + 2)) bad.push(`${e.textContent.trim()} sticks out of its button`);
+      if (e.matches(".btn, .seg-btn, .pad") && (q.left < r.left - 2 || q.right > r.right + 2)) bad.push(`${e.textContent.trim()} sticks out of its button`);
     }
     found.push([page, css(d.documentElement).fontSize, bad]); f.remove();
   }

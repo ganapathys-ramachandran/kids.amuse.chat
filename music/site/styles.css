@@ -399,8 +399,15 @@ a.brand { color: var(--fg); text-decoration: none; }
 
 /* "Lots of energy" on the home page links to the drums: clear of the sticky header */
 #drums-title { scroll-margin-top: 8rem; }
-/* Very large letters: "Advanced" still fits in its switch; at twice the size the loop recorder doesn't sit on half the screen. */
-@media (max-width: 18rem) { .mode-bar .seg-btn { font-size: 0.75rem; padding-inline: 0.6rem; } }
+/* Very large letters: every drum kit can be reached (Mridangam was past the edge), "Advanced" still fits in its switch; at twice the size the loop recorder doesn't sit on half the screen. */
+@media (max-width: 18rem) {
+  .mode-bar .seg-btn { font-size: 0.75rem; padding-inline: 0.6rem; }
+  .seg { flex-wrap: wrap; max-width: 100%; border-radius: 1.2rem; }
+  .seg-btn { flex: 1 0 auto; }
+  .drums { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* or "boom" loses its ends */
+  .pad { aspect-ratio: 1 / 0.6; }
+  .site-footer .kofi { margin-left: 0; font-size: 0.75rem; }
+}
 @media (max-width: 14rem) {
   .loop-bar { position: static; }
 }
