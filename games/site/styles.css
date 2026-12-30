@@ -309,7 +309,8 @@ a.corner:hover { border-color: var(--accent); }
 .sq.sel { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
 .sq.clash { color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, var(--card)); text-decoration: underline wavy 2px; text-underline-offset: 3px; } /* never by colour alone */
 .numpad { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
-.btn.num { min-width: 2.6rem; }
+.btn.num { min-width: 2.6rem; position: relative; }
+.num.all::after { content: "✓"; position: absolute; top: 0; right: 0.3rem; font-size: 0.75rem; }
 
 /* Letter snake */
 .snake-word { white-space: nowrap; font-size: clamp(1.05rem, 5.6vw, 1.5rem); font-weight: 800; letter-spacing: 0.15em; margin: 0.2rem 0 0.4rem; }

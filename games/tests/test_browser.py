@@ -113,7 +113,7 @@ class BrowserTests(unittest.TestCase):
         self.check("words", 5)
 
     def test_sudoku(self):
-        self.check("sudoku", 5)
+        self.check("sudoku", 6)
 
     def test_snake(self):
         self.check("snake", 4)

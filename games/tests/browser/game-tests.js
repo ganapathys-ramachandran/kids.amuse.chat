@@ -897,6 +897,21 @@
       button("💡 Hint").click();
       eq(S.grid()[j], g.solution[j]);
     });
+    test("a number that is all in gets a tick, and loses it when one is taken out; the last square is one square", async () => {
+      button("4×4 · Beginner").click();
+      const g = S.game();
+      const todo = g.puzzle.flatMap((v, i) => (v ? [] : [i]));
+      const ticked = () => $$(".num.all", stage).map((b) => parseInt(b.textContent, 10));
+      todo.slice(0, -1).forEach((i) => put(i, g.solution[i]));
+      const last = g.solution[todo[todo.length - 1]];
+      eq(ticked(), [1, 2, 3, 4].filter((n) => n !== last));
+      eq($(".bot-line").textContent, "1 square to go.");
+      assert(/all of them are in/.test($(".num.all", stage).getAttribute("aria-label")));
+      sq()[todo[0]].click();
+      button("Clear the square").click();
+      assert(!ticked().includes(g.solution[todo[0]]), "taken out again");
+      noNull();
+    });
     test("hints fill a square and cost a star; every size works", async () => {
       button("6×6 · Intermediate").click();
       button("💡 Hint").click();

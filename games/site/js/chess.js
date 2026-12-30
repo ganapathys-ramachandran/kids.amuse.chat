@@ -123,7 +123,7 @@
         root.GamesUI.inSight(actions);
         selected = -1;
       } else say(line, `⭐ Got one! ${stars.length} to go.`);
-    } else line.textContent = `${C.TIPS[m.piece]} ${stars.length} stars to go.`;
+    } else line.textContent = `${C.TIPS[m.piece]} ${stars.length} star${stars.length === 1 ? "" : "s"} to go.`;
     draw();
   }
 

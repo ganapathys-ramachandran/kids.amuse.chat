@@ -70,6 +70,18 @@
       b.classList.toggle("clash", clash.has(i));
       b.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${grid[i] || "empty"}${game.puzzle[i] ? " (given)" : ""}${clash.has(i) ? ", clashes" : ""}`);
     });
+    tick(clash);
+  }
+
+  // A number that is in every row already gets a tick, so nobody has to count the sevens again.
+  function tick(clash) {
+    [...pad.children].slice(0, game.size).forEach((b, k) => {
+      const at = grid.flatMap((v, i) => (v === k + 1 ? [i] : []));
+      const all = at.length === game.size && !at.some((i) => clash.has(i));
+      b.classList.toggle("all", all);
+      b.classList.toggle("ghost", all);
+      b.setAttribute("aria-label", `Put ${k + 1}${all ? " (all of them are in)" : ""}`);
+    });
   }
 
   function select(i) {
@@ -98,7 +110,8 @@
     } else if (S.conflicts(grid, game.size).length) {
       line.textContent = "Some numbers clash (red, with a wavy line). A number can only be once in each row, column and box.";
     } else {
-      line.textContent = `${grid.filter((x) => !x).length} squares to go.`;
+      const left = grid.filter((x) => !x).length;
+      line.textContent = `${left} square${left === 1 ? "" : "s"} to go.`;
     }
   }
 
