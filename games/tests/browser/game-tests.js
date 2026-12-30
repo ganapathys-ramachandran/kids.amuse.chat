@@ -39,6 +39,11 @@
     }
   };
   // A browser that translates the page changes the words on a button, but not what the button does.
+  // One of several fingers touches, slides over or leaves the middle of a square or a snack.
+  const finger = (type, node, pointerId) => {
+    const r = node.getBoundingClientRect();
+    node.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+  };
   const translated = (b) => { b.textContent = "వెళ్దాం"; return b; };
   const untouched = (sel) => assert($$(sel, stage).length && $$(sel, stage).every((e) => e.closest('[translate="no"]')), `${sel}: a translator must leave these letters alone`);
   const button = (text, root = document) => $$("button", root).find((b) => b.textContent === text || b.getAttribute("aria-label") === text);
@@ -986,6 +991,21 @@
       button("↩️ Back").click();
       eq(TG.path(), sol.slice(0, 1));
     });
+    test("two fingers: the newest one draws, and lifting the other does not stop it", async () => {
+      button("🧹 Clear").click();
+      const sol = TG.puzzle().solution;
+      $(".trail", stage).scrollIntoView({ block: "center" });
+      finger("pointerdown", sq()[sol[0]], 1);
+      finger("pointerdown", sq()[sol[1]], 2);
+      finger("pointermove", sq()[sol[2]], 1);
+      eq(TG.path(), sol.slice(0, 2), "a finger left behind draws nothing");
+      finger("pointerup", sq()[sol[0]], 1);
+      finger("pointermove", sq()[sol[2]], 2);
+      eq(TG.path(), sol.slice(0, 3), "the one that draws goes on");
+      finger("pointerup", sq()[sol[2]], 2);
+      finger("pointermove", sq()[sol[3]], 2);
+      eq(TG.path(), sol.slice(0, 3), "lifted: no more");
+    });
     test("drawing the whole answer wins with three stars", async () => {
       button("🧹 Clear").click();
       for (const i of TG.puzzle().solution) sq()[i].click();
@@ -1221,11 +1241,36 @@
       eq(SG.state().hearts, 2);
       assert(/^Yuck! \d+ isn't one of the/.test($(".bot-line").textContent), $(".bot-line").textContent);
     });
+    test("two fingers slice: lifting one does not stop the other", async () => {
+      const area = $(".slice-area", stage);
+      area.scrollIntoView({ block: "center" });
+      area.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 1, clientX: 0, clientY: 0 }));
+      area.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 2, clientX: 0, clientY: 0 }));
+      area.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1, clientX: 0, clientY: 0 }));
+      const inView = (x) => {
+        const n = $(`.snack[data-id="${x.id}"]`, stage);
+        const r = n && n.getBoundingClientRect();
+        return r && n.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)) ? n : null;
+      };
+      let node = null;
+      for (let k = 0; k < 200 && !node; k++) {
+        const good = SG.state().snacks.find((x) => x.good && !x.sliced && inView(x));
+        node = good && inView(good);
+        if (!node) SG.advance(0.1);
+      }
+      assert(node, "a good snack in sight");
+      const before = SG.state().right;
+      finger("pointermove", node, 1);
+      eq(SG.state().right, before, "the lifted finger slices nothing");
+      finger("pointermove", node, 2);
+      eq(SG.state().right, before + 1, "the other one does");
+      finger("pointerup", node, 2);
+    });
     test("a paused round carries on, even when the browser has translated the page", async () => {
       leaveAndReturn();
       assert(!SG.running(), "paused");
       translated(button("▶ Carry on")).click();
-      eq([SG.running(), SG.state().right, SG.state().hearts], [true, 1, 2], "the same round");
+      eq([SG.running(), SG.state().right, SG.state().hearts], [true, 2, 2], "the same round");
     });
     test("another level while paused is a new round, with its rule", async () => {
       leaveAndReturn();
