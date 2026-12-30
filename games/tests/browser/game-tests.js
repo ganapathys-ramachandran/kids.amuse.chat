@@ -752,6 +752,7 @@
       eq($$(".tile", stage).length, t.length + 2, "the word's letters plus 2 extras");
       for (const l of t) tile(l).click();
       assert($(".bot-line").textContent.includes(`You spelled ${t.join("")}!`));
+      assert($$(".tile", stage).filter((b) => !b.hidden).every((b) => b.disabled), "letters left over can't scold after the win");
       button("Next train ▶").click();
       eq(A.placed(), []);
       assert(!shown(button("Next train ▶")));
@@ -1017,6 +1018,44 @@
       finger("pointerup", sq()[sol[2]], 2);
       finger("pointermove", sq()[sol[3]], 2);
       eq(TG.path(), sol.slice(0, 3), "lifted: no more");
+    });
+    test("a finger taps the right squares and is never scolded (its press and its click are one tap)", async () => {
+      button("🧹 Clear").click();
+      const sol = TG.puzzle().solution;
+      for (const i of sol.slice(0, 6)) {
+        finger("pointerdown", sq()[i], 1);
+        finger("pointerup", sq()[i], 1);
+        sq()[i].dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+        assert(/squares to go/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      }
+      eq(TG.path(), sol.slice(0, 6));
+      const before = $(".bot-line").textContent;
+      button("↩️ Back").click();
+      assert($(".bot-line").textContent !== before, "the words follow the snail back");
+    });
+    test("at the last number too early, it says so, and asks for no number that isn't there", async () => {
+      button("4×4 · Beginner").click();
+      const early = (path) => {
+        const p = TG.puzzle();
+        const end = path[path.length - 1];
+        if (p.marks[end] === p.last) return path.length < 16 ? path : null;
+        for (const i of path.length ? [end - 4, end + 4, end - 1, end + 1] : [p.solution[0]]) {
+          const longer = TL.move(p, path, i);
+          const found = longer.length > path.length && early(longer);
+          if (found) return found;
+        }
+        return null;
+      };
+      let path = early([]);
+      for (let k = 0; !path && k < 60; k++) {
+        button("New puzzle 🔄").click();
+        path = early([]);
+      }
+      assert(path, "a puzzle where that can happen");
+      for (const i of path) sq()[i].click();
+      eq(TG.path(), path);
+      assert(/the end, but some squares are still empty/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      button("6×6 · Advanced").click();
     });
     test("drawing the whole answer wins with three stars", async () => {
       button("🧹 Clear").click();

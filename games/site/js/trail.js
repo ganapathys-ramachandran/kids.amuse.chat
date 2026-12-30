@@ -23,6 +23,7 @@
   let path = [];
   let hints = 0;
   let cells = [];
+  let touched = false; // a finger or mouse has already moved the snail; the click that follows is the same tap
   let dragging = null; // the finger that draws the trail: the newest one
 
   function start(size, r = rand) {
@@ -36,7 +37,10 @@
     board.className = `trail size-${size}`;
     cells = Array.from({ length: size * size }, (_, i) => {
       const b = el("button", { type: "button", className: "tc", "data-i": String(i) });
-      b.addEventListener("click", () => tap(i, true));
+      b.addEventListener("click", (e) => {
+        if (!e.detail || !touched) tap(i, true); // a key press, or a screen reader
+        touched = false;
+      });
       return b;
     });
     board.replaceChildren(...cells);
@@ -95,8 +99,10 @@
       draw();
     } else if (path.length === total) {
       line.textContent = `Every square is covered, but the trail must end on ${puzzle.last}. Tap a square to go back.`;
+    } else if (puzzle.marks[path[path.length - 1]] === puzzle.last) {
+      line.textContent = `That's ${puzzle.last}, the end, but some squares are still empty. Tap an earlier square to go back.`;
     } else if (path.length) {
-      line.textContent = `${total - path.length} squares to go. Next number: ${T.reached(puzzle, path) + 1}.`;
+      line.textContent = `${total - path.length} square${total - path.length === 1 ? "" : "s"} to go. Next number: ${T.reached(puzzle, path) + 1}.`;
     }
   }
 
@@ -111,6 +117,7 @@
     if (i < 0) return;
     dragging = e.pointerId;
     e.preventDefault();
+    touched = true;
     tap(i, true);
   });
   board.addEventListener("pointermove", (e) => {
@@ -131,6 +138,8 @@
     if (!puzzle || T.isSolved(puzzle, path) || !path.length) return;
     path = path.slice(0, -1);
     draw();
+    if (path.length) check();
+    else line.textContent = "Begin on 1. 🐌";
   });
   clear.addEventListener("click", () => {
     if (!puzzle || T.isSolved(puzzle, path)) return;

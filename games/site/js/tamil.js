@@ -91,6 +91,7 @@
       root.GamesUI.celebrate();
       say(line, mode === "spell" ? `Choo choo! 🚂💨 You spelled ${word.word} (${word.english})! அருமை!` : "Choo choo! 🚂💨 All in order! அருமை!");
       train.classList.add("leaving");
+      for (const spare of tiles.children) spare.disabled = true; // letters that were never needed: the word is done
       next.hidden = false;
       root.GamesUI.inSight(next);
     } else {

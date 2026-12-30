@@ -226,6 +226,7 @@ a.corner:hover { border-color: var(--accent); }
   min-width: 3rem; min-height: 3rem; border-radius: 12px; border: 2px solid var(--accent); background: var(--card);
   color: var(--accent); font: inherit; font-size: 1.4rem; font-weight: 800; cursor: pointer;
 }
+.tile:disabled { opacity: 0.45; }
 .tile.shake { animation: shake 0.3s; }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
