@@ -146,7 +146,7 @@ class BrowserTests(unittest.TestCase):
         self.check("learnchess", 7)
 
     def test_chess(self):
-        self.check("chess", 7)
+        self.check("chess", 8)
 
 
 if __name__ == "__main__":

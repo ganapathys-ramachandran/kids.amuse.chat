@@ -175,15 +175,7 @@
     return `Careful! My ${C.NAMES[least.piece.toUpperCase()]} could take your ${C.NAMES[mine]} there.`;
   }
 
-  // What to say when a tap does nothing, so that nobody is left wondering. from: the piece that's picked, or -1.
-  function nudge(s, from, to) {
-    const there = s.board[to];
-    if (from >= 0) return `Your ${C.NAMES[s.board[from].toUpperCase()]} can't go there. The squares with a dot or a red edge are open to it.`;
-    if (there) return `That ${C.NAMES[there.toUpperCase()]} is mine! Yours are the white ones. Tap one of those first.`;
-    return "First tap one of your white pieces. Then tap where it should go.";
-  }
-
-  const api = { LESSONS, position, play, outcome, room, reply, hint, careful, nudge };
+  const api = { LESSONS, position, play, outcome, room, reply, hint, careful };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LearnChessLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

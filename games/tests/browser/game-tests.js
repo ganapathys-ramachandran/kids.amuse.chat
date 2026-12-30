@@ -1831,6 +1831,18 @@
     const CL = window.ChessLogic;
     const sq = (i) => $$(".cb", stage)[i];
     test("how to play is above the board", async () => aboveBoard(".chess"));
+    test("a tap that does nothing gets an answer, and the piece stays picked", async () => {
+      button("🤖 Play Botty · Advanced").click();
+      const says = () => $(".bot-line", stage).textContent;
+      sq(36).click();
+      assert(/First tap one of your white/.test(says()), says());
+      sq(8).click();
+      assert(/isn't yours/.test(says()), says());
+      sq(52).click();
+      sq(20).click();
+      assert(/can't go there/.test(says()) && sq(52).classList.contains("sel"), says());
+      button("♞ Meet the pieces · Beginner").click();
+    });
     // Shortest path for a lone piece from `from` to `to` (moves on an empty board).
     function route(kind, from, to) {
       const prev = new Map([[from, -1]]);

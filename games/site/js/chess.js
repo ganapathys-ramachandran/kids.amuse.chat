@@ -239,14 +239,12 @@
         else playMove(m);
         return;
       }
-      const why = mine ? "" : C.whyNot(state, selected, i);
-      if (why) return say(line, why); // the piece stays picked, to try another square
+      if (!mine) return say(line, C.whyNot(state, selected, i) || C.nudge(state, selected, i)); // the piece stays picked, to try another square
     }
-    if (mine) {
-      selected = i;
-      const why = C.whyNot(state, i);
-      if (why) line.textContent = why;
-    } else if (mode !== "meet") selected = -1;
+    if (!mine) return say(line, C.nudge(state, -1, i));
+    selected = i;
+    const why = C.whyNot(state, i);
+    if (why) line.textContent = why;
     draw();
   }
 

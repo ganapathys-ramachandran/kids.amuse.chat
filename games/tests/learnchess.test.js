@@ -71,9 +71,9 @@ test("learn chess: when Botty's pawns are stuck in a hunt, the child moves again
 
 test("learn chess: a tap that does nothing gets an answer", () => {
   const s = L.position(L.LESSONS[0].game.fen);
-  assert.match(L.nudge(s, -1, sq("h5")), /First tap one of your white/);
-  assert.match(L.nudge(s, -1, sq("d7")), /That pawn is mine/);
-  assert.match(L.nudge(s, sq("d2"), sq("h5")), /Your pawn can't go there/);
+  assert.match(C.nudge(s, -1, sq("h5")), /First tap one of your white/);
+  assert.match(C.nudge(s, -1, sq("d7")), /That pawn isn't yours/);
+  assert.match(C.nudge(s, sq("d2"), sq("h5")), /Your pawn can't go there/);
 });
 
 test("learn chess: Botty warns of real danger only", () => {

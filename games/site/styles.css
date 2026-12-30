@@ -518,15 +518,21 @@ a.corner:hover { border-color: var(--accent); }
   .chess-options:has(> :nth-child(6)) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; } /* six pieces in one row */
   .chess-options > :nth-last-child(n + 6), .chess-options > :nth-last-child(n + 6) ~ * { padding: 0.3rem 0; font-size: 0.74rem; line-height: 1.3; border-radius: 12px; word-spacing: 100vw; }
 }
+.first-time { margin: 0.8rem 0 0; }
 .chess-lessons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.25rem; max-width: 34rem; } /* eight lessons, always in one row */
 .chess-lessons .btn { padding: 0.25rem 0; border-radius: 12px; font-size: 1.25rem; line-height: 1.15; }
 .chess-lessons .btn > * { display: block; }
 .chess-lessons small { font-size: 0.72rem; }
 @media (max-width: 34rem) and (max-height: 40rem) { /* a small phone: Botty's words, the board and its buttons together */
-  .game-page:has(.chess-lessons) h1 { font-size: 1.25rem; margin-top: 0; }
+  .game-page:has(.chess) h1 { font-size: 1.25rem; margin-top: 0; }
   #game:has(> .chess-lessons) > .row-buttons { margin-block: 0.3rem; gap: 0.3rem; }
   .chess-lessons ~ .row-buttons .btn { padding-inline: 0.6rem; font-size: 0.82rem; }
   #game:has(> .chess-lessons) > .bot-line { margin: 0.3rem 0; padding: 0.4rem 0.7rem; font-size: 0.95rem; line-height: 1.3; }
+  #game:has(> .chess-modes) > .row-buttons { margin-block: 0.25rem; }
+  .chess-modes .btn { padding: 0.2rem; font-size: 0.72rem; line-height: 1.2; }
+  .chess-options .btn { padding-block: 0.2rem; }
+  #game:has(> .chess-modes) > .bot-line { margin: 0.25rem 0; padding: 0.3rem 0.6rem; min-height: 0; height: 4rem; font-size: 0.88rem; line-height: 1.25; }
+  #game:has(> .chess-modes) > .chess { margin-block: 0.25rem; }
 }
 .chess { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; max-width: 26rem; margin: 0.5rem auto; border: 4px solid #5c3d2e; border-radius: 8px; overflow: hidden; }
 .cb { aspect-ratio: 1; min-width: 0; min-height: 0; /* a big piece never stretches its row */ border: 0; padding: 0; font: inherit; font-size: clamp(1.5rem, 8.5vw, 2.4rem); line-height: 1; cursor: pointer; position: relative; display: grid; place-items: center; }

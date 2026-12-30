@@ -188,6 +188,14 @@
     return `That ${name} is guarding your king! 🛡️ ${to < 0 ? "If it moves" : "If it goes there"}, the king is in danger.`;
   }
 
+  // What to say when a tap does nothing, so that nobody is left wondering. from: the piece that's picked, or -1.
+  function nudge(s, from, to) {
+    const there = s.board[to];
+    if (from >= 0) return `Your ${NAMES[s.board[from].toUpperCase()]} can't go there. The squares with a dot or a red edge are open to it.`;
+    if (there) return `That ${NAMES[there.toUpperCase()]} isn't yours. You play the white ones: tap one of those first.`;
+    return "First tap one of your white pieces. Then tap where it should go.";
+  }
+
   function insufficient(board) {
     const left = board.filter((p) => p && p.toUpperCase() !== "K").map((p) => p.toUpperCase());
     return left.length === 0 || (left.length === 1 && "NB".includes(left[0]));
@@ -336,7 +344,7 @@
 
   const api = {
     START, VALUE, NAMES, TIPS, PUZZLES, BOTTIES, MATE, colourOf, other, sqName, sqIndex, fromFEN, attacked, inCheck,
-    pieceMoves, makeMove, legalMoves, whyNot, status, describe, starHunt, matingMoves, evaluate, search, bottyMove,
+    pieceMoves, makeMove, legalMoves, whyNot, nudge, status, describe, starHunt, matingMoves, evaluate, search, bottyMove,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ChessLogic = api;

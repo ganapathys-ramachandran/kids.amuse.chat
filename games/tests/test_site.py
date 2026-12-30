@@ -125,6 +125,10 @@ class GamesSiteTests(unittest.TestCase):
                 self.assertNotIn(tag, {"input", "textarea", "select", "form", "iframe", "object", "embed", "video", "audio"}, rel)
                 self.assertNotIn("contenteditable", a, rel)
 
+    def test_chess_and_its_lessons_know_each_other(self):
+        self.assertIn('href="../learnchess/"', (SITE / "chess" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="../chess/"', (SITE / "learnchess" / "index.html").read_text(encoding="utf-8"))
+
     def test_one_fixed_counter_pixel_per_page(self):
         for rel, page in self.pages.items():
             remote = [a for a in page.all("img") if a.get("src", "").startswith("http")]

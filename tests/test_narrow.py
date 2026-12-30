@@ -169,6 +169,15 @@ function next() {
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > 554) cuts.push(`${b.textContent}: the board is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (page === "games/chess/index.html") { // your own pieces are the lowest row: all of the board is on a small phone, in every mode
+      f.style.width = "375px"; f.style.height = "553px";
+      const d = f.contentDocument;
+      for (const b of d.querySelectorAll(".chess-modes button")) {
+        b.click();
+        const low = d.querySelector(".chess").getBoundingClientRect().bottom;
+        if (low > 554) cuts.push(`${b.textContent}: the board ends at ${Math.round(low)}`);
+      }
+    }
     if (page === "games/learnchess/index.html") { // Botty's words, all of the board and its buttons, on a small phone, in every lesson
       f.style.width = "375px"; f.style.height = "553px";
       const d = f.contentDocument;

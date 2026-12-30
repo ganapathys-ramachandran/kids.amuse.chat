@@ -183,8 +183,8 @@
     if (selected >= 0) {
       const m = C.legalMoves(state).find((x) => x.from === selected && x.to === i);
       if (m) return inGame() ? move(m) : tryIt(m);
-      if (!yours(i)) return say(line, C.whyNot(state, selected, i) || L.nudge(state, selected, i)); // the piece stays picked, to try another square
-    } else if (!yours(i)) return say(line, L.nudge(state, -1, i));
+      if (!yours(i)) return say(line, C.whyNot(state, selected, i) || C.nudge(state, selected, i)); // the piece stays picked, to try another square
+    } else if (!yours(i)) return say(line, C.nudge(state, -1, i));
     look = -1;
     selected = i;
     const stuck = C.whyNot(state, i);
