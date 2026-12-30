@@ -187,7 +187,7 @@ Not quite! First ask: would it actually **help** people?
 
 ## l12grad @idly
 
-🎓 You finished all **12 levels**! You're now an official **AI Master Chef**! 👩‍🍳
+🎓 You finished all **12 chapters**! You're now an official **AI Master Chef**! 👩‍🍳
 
 @dosa: You can unroll a chatbot token by token! 🥞
 

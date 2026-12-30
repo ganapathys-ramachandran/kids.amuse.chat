@@ -1010,6 +1010,31 @@
       assert(/Try again|Next word/.test(button("▶ Try again") ? "Try again" : button("▶ Next word") ? "Next word" : ""), "restart offered");
       assert(!$(".play-cover", stage).hidden, "on the board again");
     });
+    test("a finger slides over the board to steer; a wobble or a finger next to it does nothing", async () => {
+      G2.stop();
+      ["▶ Start", "▶ Try again", "▶ Next word"].map((t) => button(t)).find(Boolean).click();
+      const board = $(".snake-board", stage);
+      eq(getComputedStyle(board).touchAction, "none", "the page stays where it is");
+      const finger = (type, x, y, on = board) => on.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, clientX: x, clientY: y }));
+      finger("pointerdown", 100, 200, $(".bot-line"));
+      finger("pointermove", 100, 100, $(".bot-line"));
+      finger("pointerup", 100, 100, $(".bot-line"));
+      finger("pointerdown", 100, 200);
+      finger("pointermove", 108, 190);
+      assert(!G2.moving(), "still waiting");
+      finger("pointermove", 104, 160);
+      assert(G2.moving(), "and off it goes");
+      eq(G2.state().dir, "up");
+      G2.tick();
+      finger("pointermove", 60, 158); // round the corner, without letting go
+      G2.tick();
+      eq(G2.state().dir, "left");
+      finger("pointerup", 60, 158);
+      finger("pointermove", 60, 240);
+      G2.tick();
+      eq(G2.state().dir, "left", "the finger has gone");
+      G2.stop();
+    });
   }
 
   /* ---------- Rangoli maker ---------- */

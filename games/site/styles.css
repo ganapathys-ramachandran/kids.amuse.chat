@@ -316,7 +316,7 @@ a.corner:hover { border-color: var(--accent); }
 
 /* Letter snake */
 .snake-word { white-space: nowrap; font-size: clamp(1.05rem, 5.6vw, 1.5rem); font-weight: 800; letter-spacing: 0.15em; margin: 0.2rem 0 0.4rem; }
-.snake-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; max-width: 22rem; background: var(--rule); border: 3px solid var(--idly-edge); border-radius: 10px; padding: 2px; }
+.snake-board { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px; max-width: 22rem; background: var(--rule); border: 3px solid var(--idly-edge); border-radius: 10px; padding: 2px; touch-action: none; /* a finger steers on it */ }
 .sc { aspect-ratio: 1; min-height: 0; overflow: hidden; background: var(--bg); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; }
 .sc.food { background: #fff1b8; color: #2b2622; }
 .sc.snake { background: var(--good); border-radius: 6px; }
