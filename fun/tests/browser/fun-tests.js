@@ -181,6 +181,15 @@
       const last = $$(".bubble").slice(-6).map((b) => b.textContent);
       assert(/^Once there was /.test(last[0]) && /The end\.$/.test(last[5]), last.join("\n"));
       assert(!/[{}]/.test(last.join()) && last[1].includes(picked[0].name) && last[5].toLowerCase().includes(picked[3].name.toLowerCase()), last.join("\n"));
+      await ready();
+      await tap("Make it a book");
+      const how = $$(".bubble").slice(-3).map((b) => b.textContent);
+      assert(how[1].includes(`${picked[0].name} and ${picked[2].name}.`), `its title: ${how[1]}`);
+      assert(how[2].includes(picked[0].name) && how[2].includes(picked[3].name), how[2]);
+      await ready();
+      await tap("What happened next");
+      await ready();
+      assert(/The next morning/.test(lastBubble()) && labels().some((l) => /Make it a book/.test(l)) && labels().some((l) => /A new story/.test(l)), labels().join());
     });
   } else if (TOOL === "fib") {
     test("a true thing is never called a fib, and the fib is caught", async () => {

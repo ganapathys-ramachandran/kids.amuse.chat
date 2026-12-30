@@ -31,12 +31,21 @@
   function done(picks) {
     const all = L.story(picks).map((text) => ["idly", text]);
     say([["idly", tell(picks)], ["pongal", "What a story! And nobody has ever told it exactly like this. Will you read it out loud to somebody?"]], [
-      ["📖 The whole story", () => say(all, [["🙋 What happened next?", next], ["A new story ▶", () => pick({})]])],
-      ["A new story ▶", () => pick({})],
+      ["📖 The whole story", () => say(all, [["📕 Make it a book", () => book(picks)], ["🙋 What happened next?", () => next(picks)], again])],
+      again,
     ]);
   }
-  function next() {
-    say([["pongal", "That part isn't written down. You have to make it up! Take turns: one sentence each. Start with *The next morning…*"]], [["A new story ▶", () => pick({})]]);
+  const again = ["A new story ▶", () => pick({})];
+  // On real paper, so nothing is lost when the page closes. The title comes from the child's own pieces.
+  function book(picks) {
+    const { hero, trouble, helper } = picks;
+    say([["idly", "Get a sheet of paper and fold it in half. That's a book!"],
+      ["idly", `On the front, write the title: **${hero.name} and ${trouble.name}**. And your own name: you're the author!`],
+      ["pongal", `Inside, draw ${hero.name} on one side and ${helper.name} on the other. The back is for the ending. Who gets to read it first?`]],
+    [["🙋 What happened next?", () => next(picks)], again]);
+  }
+  function next(picks) {
+    say([["pongal", "That part isn't written down. You have to make it up! Take turns: one sentence each. Start with *The next morning…*"]], [["📕 Make it a book", () => book(picks)], again]);
   }
 
   say([["idly", "Once upon a time… hmm. I've got the beginning. But I need you for the rest. 📖"]], [["I'll help! ▶", () => pick({})]]);

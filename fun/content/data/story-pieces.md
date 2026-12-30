@@ -7,6 +7,7 @@ name: story-pieces
 The chat at /fun/story/. The child picks one of each `kind`, in this order: hero, place, trouble, helper, then a plan (see `story-plans.md`) and an ending.
 The chat shows six of a kind at a time, so there can be as many as you like.
 `label` is the button (28 letters at most); `text` is that part of the story. `{hero}` and `{helper}` become the `name` of the ones picked, `{place}` the place's.
+A trouble's `name` ends the title of the child's own book: *Kutti and the runaway colours*.
 
 | kind | id | label | name | text |
 |---|---|---|---|---|
