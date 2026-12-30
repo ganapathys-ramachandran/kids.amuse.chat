@@ -2777,6 +2777,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "kuberas-feast",
+  "title": "Kubera's Feast",
+  "picture": "🐘🍚",
+  "riddle": "A whole palace of food could not fill Ganesha. A small bowl of this did. What was it?",
+  "hint": "Little white grains. Idli and dosai are made from it, too.",
+  "answer": "rice"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "kuberas-feast",
+  "title": "குபேரனின் விருந்து",
+  "picture": "🐘🍚",
+  "riddle": "அரண்மனைச் சாப்பாடு முழுவதும் விநாயகரின் பசியை ஆற்றவில்லை. ஒரு சின்னக் கிண்ணத்தில் இருந்த இது ஆற்றியது. என்ன அது?",
+  "hint": "வெள்ளையாக, லேசாக இருக்கும். அரிசியிலிருந்து வரும். மெல்லும்போது மொறு மொறு!",
+  "answer": "பொரி"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
