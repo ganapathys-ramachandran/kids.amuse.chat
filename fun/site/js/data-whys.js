@@ -10,6 +10,30 @@
   "tap": "-"
  },
  {
+  "topic": "🎆 Why a new year?",
+  "who": "poori",
+  "say": "Because we've been all the way round the Sun! The Earth goes round it once, and that takes a year. Then off we go again.",
+  "tap": "Why don't I feel it?"
+ },
+ {
+  "topic": "🎆 Why a new year?",
+  "who": "poori",
+  "say": "Because it's so smooth, and everything comes with us: the air, the sea, your bed. We fly about 30 kilometres every *second*. Hold on to your hat! No, don't. It's coming too.",
+  "tap": "But why on 1 January?"
+ },
+ {
+  "topic": "🎆 Why a new year?",
+  "who": "poori",
+  "say": "The Earth has no starting line. People picked the day! Long ago in Rome, new leaders began their work on 1 January, and the day stuck. Other calendars begin on other days, and that's fine too.",
+  "tap": "Why is it called January?"
+ },
+ {
+  "topic": "🎆 Why a new year?",
+  "who": "poori",
+  "say": "After Janus, the Roman god of doors. He had two faces: one looks back at the old year, and one looks ahead. Now you do it. What was the best bit of the old year? What are you looking forward to?",
+  "tap": "Two faces, one me!"
+ },
+ {
   "topic": "🔵 Why is the sky blue?",
   "who": "poori",
   "say": "Sunlight looks white, but all the colours of the rainbow are hiding in it. On its way down, the light bumps into the air.",
@@ -512,6 +536,30 @@
   "who": "poori",
   "say": "Take an orange and two small toys. Stand them on it, feet towards the middle, one on each side. Now turn the orange. Which one is upside down?",
   "tap": "It depends!"
+ },
+ {
+  "topic": "🐦 Why do birds sing?",
+  "who": "poori",
+  "say": "They're saying things! Often it's *this is my tree*, or *here I am, do you like me?* It's a bit like a doorbell and a love letter in one.",
+  "tap": "Why so early?"
+ },
+ {
+  "topic": "🐦 Why do birds sing?",
+  "who": "poori",
+  "say": "Nobody is quite sure. Maybe it tells the neighbours: *I'm still here, and so is my tree!* People who study birds are still arguing about it. The birds aren't.",
+  "tap": "How do they know the song?"
+ },
+ {
+  "topic": "🐦 Why do birds sing?",
+  "who": "poori",
+  "say": "Many little birds listen to grown-up birds first. Then they practise, and it sounds like mumbling. They try again and again until it's right. Just like you, when you learned to talk.",
+  "tap": "Good birds!"
+ },
+ {
+  "topic": "🐦 Why do birds sing?",
+  "who": "poori",
+  "say": "Early one morning, ask a grown-up to open a window, and close your eyes. How many different birds can you hear? Give each one a name. There's always one who sings the same thing over and over.",
+  "tap": "I know that one!"
  },
  {
   "topic": "bye",

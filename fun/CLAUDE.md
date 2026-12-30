@@ -39,6 +39,7 @@ Served at https://kids.amuse.chat/fun/.
   replies, and runs the tests written for that chat (`browser/fun-tests.js`). `node --test tests/fun.test.js`: the logic, and every part of all 240,000 stories
   (the Story maker shows six of each piece at a time, `hand` in `fun-logic.js`, so its tables can keep growing).
 - Faces in `site/styles.css` are copied from Study; a test keeps them the same. A new friend needs a face there and a name in `fun-chat.js`.
+- **Whys: a new year, birds** (2026-12-30): 1 January and Janus (National Geographic, Encyclopaedia Romana); birdsong (Cornell's Bird Academy, RSPB: why at dawn isn't settled, so the chat says so). The Earth's speed, about 30 km a second, is common knowledge, not looked up.
 - **Trivia: Plants** (2026-12-30, 7 questions): touch-me-not (Science News Explores), Venus flytrap (Science News "counts to five", NOVA), Great Banyan (Botanical Survey of India; sources disagree on the number of roots, so only "thousands"),
   redwood Hyperion (Guinness 116.07 m; closed to visitors, NPR), titan arum (Edinburgh and Harvard gardens), saguaro (US Park Service; the age of its first arm is disputed, so left out). Tree rings are common knowledge, not looked up.
 - **Facts** (2026-12-27): the ones most open to doubt in trivia, fibs and festivals were looked up (NASA, National Geographic, Guinness, Wikipedia) and

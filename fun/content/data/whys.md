@@ -5,11 +5,15 @@ name: whys
 # Why, why, why?
 
 The chat at /fun/why/ (shown by `site/js/guide.js`), for the moment a child asks and the grown-up isn't sure. The reply to every answer is another **why**, and the last
-one is something to look at or try together. Say so when nobody knows. Facts were looked up on 2026-12-28 (see `fun/CLAUDE.md`). A new question needs no code: add its rows.
+one is something to look at or try together. Say so when nobody knows. Facts were looked up on 2026-12-28 and 30 (see `fun/CLAUDE.md`). A new question needs no code: add its rows.
 
 | topic | who | say | tap |
 |---|---|---|---|
 | hello | poori | I've asked *why* all my life. My first word was "why". My second was "but". Pick a question! | - |
+| 🎆 Why a new year? | poori | Because we've been all the way round the Sun! The Earth goes round it once, and that takes a year. Then off we go again. | Why don't I feel it? |
+| 🎆 Why a new year? | poori | Because it's so smooth, and everything comes with us: the air, the sea, your bed. We fly about 30 kilometres every *second*. Hold on to your hat! No, don't. It's coming too. | But why on 1 January? |
+| 🎆 Why a new year? | poori | The Earth has no starting line. People picked the day! Long ago in Rome, new leaders began their work on 1 January, and the day stuck. Other calendars begin on other days, and that's fine too. | Why is it called January? |
+| 🎆 Why a new year? | poori | After Janus, the Roman god of doors. He had two faces: one looks back at the old year, and one looks ahead. Now you do it. What was the best bit of the old year? What are you looking forward to? | Two faces, one me! |
 | 🔵 Why is the sky blue? | poori | Sunlight looks white, but all the colours of the rainbow are hiding in it. On its way down, the light bumps into the air. | But why blue? |
 | 🔵 Why is the sky blue? | poori | Because the air throws blue light about much more than red light. So blue comes at you from *everywhere*, all over the sky. | But why blue light? |
 | 🔵 Why is the sky blue? | poori | Light travels in waves, and blue ones are short and quick. Tiny bits of air bounce the short waves about most easily. | Then why red sunsets? |
@@ -94,4 +98,8 @@ one is something to look at or try together. Say so when nobody knows. Facts wer
 | 🌍 Why don't we fall off? | poori | Nobody! Everybody's feet point to the middle, and everybody's sky is up. People on the other side may be wondering about *you*. | Why does it pull? |
 | 🌍 Why don't we fall off? | poori | Everything pulls on everything, even you, a tiny bit. The bigger the thing, the bigger the pull. *Why* it's like that is one of the biggest questions there is. | I like big questions! |
 | 🌍 Why don't we fall off? | poori | Take an orange and two small toys. Stand them on it, feet towards the middle, one on each side. Now turn the orange. Which one is upside down? | It depends! |
+| 🐦 Why do birds sing? | poori | They're saying things! Often it's *this is my tree*, or *here I am, do you like me?* It's a bit like a doorbell and a love letter in one. | Why so early? |
+| 🐦 Why do birds sing? | poori | Nobody is quite sure. Maybe it tells the neighbours: *I'm still here, and so is my tree!* People who study birds are still arguing about it. The birds aren't. | How do they know the song? |
+| 🐦 Why do birds sing? | poori | Many little birds listen to grown-up birds first. Then they practise, and it sounds like mumbling. They try again and again until it's right. Just like you, when you learned to talk. | Good birds! |
+| 🐦 Why do birds sing? | poori | Early one morning, ask a grown-up to open a window, and close your eyes. How many different birds can you hear? Give each one a name. There's always one who sings the same thing over and over. | I know that one! |
 | bye | poori | And if somebody asks you a *why* you can't answer, say the cleverest words I know: "I don't know. Let's find out!" What else shall we wonder about? | - |
