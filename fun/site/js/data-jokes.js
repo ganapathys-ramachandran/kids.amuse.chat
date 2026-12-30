@@ -375,6 +375,76 @@
   "punch": "She wanted to go to high school."
  },
  {
+  "kind": "☔ Rain and garden",
+  "who": "idly",
+  "ask": "What did one raindrop say to the other?",
+  "reply": "What?",
+  "punch": "Two's company, three's a cloud!"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "vada",
+  "ask": "What does a cloud wear under its raincoat?",
+  "reply": "What?",
+  "punch": "Thunderwear!"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "churro",
+  "ask": "What do you call a snowman in summer?",
+  "reply": "What?",
+  "punch": "A puddle."
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "bao",
+  "ask": "How do snowmen get to work?",
+  "reply": "How?",
+  "punch": "By icicle!"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "dosa",
+  "ask": "Why did the Sun go to school?",
+  "reply": "Why?",
+  "punch": "It wanted to be a little brighter."
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "injera",
+  "ask": "What do you get if you plant a light bulb?",
+  "reply": "What?",
+  "punch": "A power plant!"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "pongal",
+  "ask": "What did the big flower say to the little flower?",
+  "reply": "What?",
+  "punch": "Hi, bud!"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "brezel",
+  "ask": "Which flower grows under your nose?",
+  "reply": "Which?",
+  "punch": "Tulips! *Two lips. Get it?*"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "pizza",
+  "ask": "Why does everybody invite the mushroom to the party?",
+  "reply": "Why?",
+  "punch": "He's such a fun guy!"
+ },
+ {
+  "kind": "☔ Rain and garden",
+  "who": "falafel",
+  "ask": "How do trees use a computer?",
+  "reply": "How?",
+  "punch": "First, they log in."
+ },
+ {
   "kind": "🚪 Knock knock",
   "who": "bao",
   "ask": "Lettuce",

@@ -64,6 +64,16 @@ Kind jokes only: never about a person's looks, country, family or how clever the
 | 🎒 School and space | idly | How do you know when the Moon has had enough supper? | How? | It's full. |
 | 🎒 School and space | pierog | What did the pencil say to the sharpener? | What? | Stop going round in circles and get to the point! |
 | 🎒 School and space | dosa | Why did the girl bring a ladder to class? | Why? | She wanted to go to high school. |
+| ☔ Rain and garden | idly | What did one raindrop say to the other? | What? | Two's company, three's a cloud! |
+| ☔ Rain and garden | vada | What does a cloud wear under its raincoat? | What? | Thunderwear! |
+| ☔ Rain and garden | churro | What do you call a snowman in summer? | What? | A puddle. |
+| ☔ Rain and garden | bao | How do snowmen get to work? | How? | By icicle! |
+| ☔ Rain and garden | dosa | Why did the Sun go to school? | Why? | It wanted to be a little brighter. |
+| ☔ Rain and garden | injera | What do you get if you plant a light bulb? | What? | A power plant! |
+| ☔ Rain and garden | pongal | What did the big flower say to the little flower? | What? | Hi, bud! |
+| ☔ Rain and garden | brezel | Which flower grows under your nose? | Which? | Tulips! *Two lips. Get it?* |
+| ☔ Rain and garden | pizza | Why does everybody invite the mushroom to the party? | Why? | He's such a fun guy! |
+| ☔ Rain and garden | falafel | How do trees use a computer? | How? | First, they log in. |
 | 🚪 Knock knock | bao | Lettuce | Lettuce who? | Lettuce in, it's cold out here! |
 | 🚪 Knock knock | poori | Boo | Boo who? | Don't cry! It's only a joke. |
 | 🚪 Knock knock | idly | Idly | Idly who? | Idly-ke to come in, please! |

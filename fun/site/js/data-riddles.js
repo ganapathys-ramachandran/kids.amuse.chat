@@ -422,6 +422,55 @@
   "hint": "Don't say 26! Count the letters in those two words.",
   "answer": "Eleven!",
   "why": "T, h, e is 3, and *alphabet* is 8."
+ },
+ {
+  "who": "onigiri",
+  "riddle": "Two sisters live next door, with one little hill between them. They never see each other. Who are they?",
+  "hint": "The hill is your nose.",
+  "answer": "Your eyes!",
+  "why": "They blink together, though."
+ },
+ {
+  "who": "bao",
+  "riddle": "The more of it there is, the less you see. What is it?",
+  "hint": "Click! And it's gone.",
+  "answer": "The dark!",
+  "why": "It's the same room, just having a rest."
+ },
+ {
+  "who": "vada",
+  "riddle": "Which coat is always wet when you put it on?",
+  "hint": "You put it on a wall, with a brush.",
+  "answer": "A coat of paint!",
+  "why": "No buttons, no pockets. Useless in the rain."
+ },
+ {
+  "who": "idly",
+  "riddle": "What has thousands of needles, but never sews a thing?",
+  "hint": "It stays green all winter.",
+  "answer": "A pine tree!",
+  "why": "It could have made us all a jumper."
+ },
+ {
+  "who": "pongal",
+  "riddle": "What has thirteen hearts, but isn't alive?",
+  "hint": "You can shuffle it.",
+  "answer": "A pack of cards!",
+  "why": "An octopus has only three."
+ },
+ {
+  "who": "pierog",
+  "riddle": "What is always in front of you, but you can never see it?",
+  "hint": "It hasn't happened yet.",
+  "answer": "The future!",
+  "why": "I hope there's supper in it."
+ },
+ {
+  "who": "dosa",
+  "riddle": "What has a bottom at the top?",
+  "hint": "You're standing on them, or giving them a rest.",
+  "answer": "Your legs!",
+  "why": "Go on, check. We'll wait."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

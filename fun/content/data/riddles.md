@@ -68,3 +68,10 @@ Asked in the chat at /fun/riddles/. The child guesses out loud, so there's nothi
 | injera | Who carries a house everywhere, and never has to pack? | Very, very slow. | A snail! | And it's always home in time for dinner. |
 | falafel | A farmer has 17 sheep. All but 9 run off to play. How many are left? | Listen again: *all but 9*. | Nine! | All but 9 means all of them except 9. |
 | pizza | How many letters are there in *the alphabet*? | Don't say 26! Count the letters in those two words. | Eleven! | T, h, e is 3, and *alphabet* is 8. |
+| onigiri | Two sisters live next door, with one little hill between them. They never see each other. Who are they? | The hill is your nose. | Your eyes! | They blink together, though. |
+| bao | The more of it there is, the less you see. What is it? | Click! And it's gone. | The dark! | It's the same room, just having a rest. |
+| vada | Which coat is always wet when you put it on? | You put it on a wall, with a brush. | A coat of paint! | No buttons, no pockets. Useless in the rain. |
+| idly | What has thousands of needles, but never sews a thing? | It stays green all winter. | A pine tree! | It could have made us all a jumper. |
+| pongal | What has thirteen hearts, but isn't alive? | You can shuffle it. | A pack of cards! | An octopus has only three. |
+| pierog | What is always in front of you, but you can never see it? | It hasn't happened yet. | The future! | I hope there's supper in it. |
+| dosa | What has a bottom at the top? | You're standing on them, or giving them a rest. | Your legs! | Go on, check. We'll wait. |

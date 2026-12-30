@@ -26,7 +26,7 @@ Served at https://kids.amuse.chat/fun/.
   Congress…); Moon, bubbles, ice and sweets are textbook science. Not called "But Why": that's a well-known kids' radio show.
   20 questions since 2026-12-28: rainbows, thunder, hiccups, wrinkly fingers, goosebumps, chillies, burps and toots were looked up (NOAA, Harvard Health,
   NIDDK, Scientific American); falling off the Earth is textbook science. Thunder is counted from inside the house.
-- Jokes: kind, never about looks, countries, families or being clever. 70 jokes and 60 riddles (2026-12-28). No jokes about keeping secrets, and none that
+- Jokes: kind, never about looks, countries, families or being clever. 80 jokes (☔ Rain and garden added 2026-12-30) and 67 riddles. No jokes about keeping secrets, and none that
   need a grown-up's words (Nobel, salad dressing went). Trivia and fibs: easy to check, won't change soon.
 - Kitchen: vegetarian; 🧑‍🍳 marks every hot or sharp step for the grown-up. Nothing small, hard and raw (idli faces use boiled carrot and peas). The first eight recipes need no stove (2026-12-28; "pick 🍋 or anything after it" was a puzzle for a hurried parent); the ones that cook are under 🔽. 🍲 Sweet pongal (2026-12-29): the host had no recipe of its own; amounts from vegrecipesofindia.com and others. No cashews, for the smallest ones. Feelings: every feeling is allowed; its `bye` always says to tell a
   grown-up you trust. 12 feelings (2026-12-30: 😖 I can't do it!, with Dosa's first dosa of the day; a reply never puts words in a child's mouth that may not be true, as Scared's only "It's the dark" did). The rest (2026-12-28): lonely, embarrassed, somebody was mean and missing somebody (away, or died) follow Child Mind Institute,

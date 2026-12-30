@@ -46,7 +46,7 @@
   if (TOOL === "jokes") {
     test("friends say hello, and offer every kind of joke", async () => {
       await ready();
-      assert($$(".bubble").length === 3 && labels().length === 5, String(labels()));
+      assert($$(".bubble").length === 3 && labels().length === 1 + new Set(rows.map((r) => r.kind)).size, String(labels()));
     });
     test("a joke waits for its reply, then the punchline lands", async () => {
       await tap("Food");
