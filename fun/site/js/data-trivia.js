@@ -253,6 +253,38 @@
  },
  {
   "topic": "🌍 The world",
+  "question": "What did the word checkmate mean, long ago in Persia?",
+  "right": "The king is helpless",
+  "wrong1": "Good morning",
+  "wrong2": "My sandal is lost",
+  "why": "Shah mat! Some people say it meant \"the king is dead\". Either way, it was a bad day for the king."
+ },
+ {
+  "topic": "🌍 The world",
+  "question": "Before there was a queen in chess, who stood there?",
+  "right": "The king's adviser",
+  "wrong1": "A cook",
+  "wrong2": "A giraffe",
+  "why": "And could only go one square at a time! Later, in Europe, the piece became a queen, and the strongest of all."
+ },
+ {
+  "topic": "🌍 The world",
+  "question": "What do many people in India call the rook?",
+  "right": "The elephant",
+  "wrong1": "The teapot",
+  "wrong2": "The lamp post",
+  "why": "Yaanai in Tamil, haathi in Hindi. It walks straight ahead, and it's best not to stand in its way."
+ },
+ {
+  "topic": "🌍 The world",
+  "question": "One grain of rice, then 2, 4, 8… How many on the 8th square of a chessboard?",
+  "right": "128",
+  "wrong1": "16",
+  "wrong2": "64",
+  "why": "On the last square it's more than nine million million million! A king in our Stories found that out the hard way."
+ },
+ {
+  "topic": "🌍 The world",
   "question": "Which continent has no countries?",
   "right": "Antarctica",
   "wrong1": "Africa",

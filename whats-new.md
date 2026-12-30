@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🍚 | Rice on the chessboard | a story: one grain, then two, then four | stories/little-gods/rice-on-the-chessboard/ |
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | 🐸 | The Frogs' Song | six white keys, and a lot of hopping | music/ |
 | 2026-12-30 | 🥻 | A big blue samosa | a story: folding Paati's long saree | stories/proverbs/sheet-of-paper/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
 | 2026-12-30 | 🦁 | The home-made lion | a story: clever spells, no plan | stories/panchatantra/friends-who-made-a-lion/ |
 | 2026-12-30 | 🐮 | Pongal cow | colour her horns, flowers and bell | art/colour/#pongalcow |
-| 2026-12-30 | 🔦 | Shadow show | a dog on the wall, made with hands | fun/shadows/ |

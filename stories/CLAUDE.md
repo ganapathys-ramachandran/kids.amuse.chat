@@ -128,6 +128,8 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   Kubera's feast (2026-12-29; Amar Chitra Katha "How Kubera Learnt Humility", Chinmaya Mission, Story Museum. In some tellings Ganesha threatens to eat Kubera: left out. Shiva or Parvati gives the puffed rice: here Parvati),
   Ganesha and the very long story (2026-12-29; Mahabharata 1.1.75-79 in the Bombay edition, a later addition: Vyasa must not pause, Ganesha must understand first. The broken pen and the tusk are from later tellings; it comes off with a click, like the cap of a pen, so nothing hurts),
   Narada and the bowl of oil (2026-12-29; a parable of Sri Ramakrishna: the farmer says the name twice a day, Narada carries a full cup round a city. A hill, the butterfly and the evening at the farm are ours. Vishnu loves the farmer "just as much": nobody is put down).
+  The rice on the chessboard (2026-12-30; the temple legend of Ambalappuzha, Kerala: https://en.wikipedia.org/wiki/Ambalappuzha_Sree_Krishna_Swamy_Temple. The older tale: Ibn Khallikan, 13th century, https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem.
+  Sums at about 0.02 g a grain: row 1 = 255 grains, a spoonful; row 2 = 1.3 kg, a pot; row 3 = 336 kg, a cart; row 4 = 86 tonnes, a granary. The bath, the cat and the crown are ours. The picture shows the king and the sage, not Krishna).
 - 😄 Tenali Raman (`tenali-raman/`, new category `funny`): thieves water the garden, counting crows, pot of wisdom,
   the portrait, the proud scholar (Tilakashta Mahisha Bandhanam). 6 (2026-12-28): the root of the laddu
   (told online as the root of the rasgulla, a sweet far younger than this king; the visitor is a guest, never the joke). 7-8 (2026-12-28):

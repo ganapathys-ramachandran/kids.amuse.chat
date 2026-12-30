@@ -2909,6 +2909,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "rice-on-the-chessboard",
+  "title": "The Rice on the Chessboard",
+  "picture": "♟️🍚",
+  "riddle": "The king owed more rice than there was in the world. What does he pay it back with, a bowl at a time?",
+  "hint": "White, sweet and milky. You eat it with a spoon, and then you look for more.",
+  "answer": "payasam"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "rice-on-the-chessboard",
+  "title": "சதுரங்கப் பலகையில் அரிசி",
+  "picture": "♟️🍚",
+  "riddle": "உலகில் இருப்பதை விட அதிக அரிசி ராஜாவின் கடன்! அதை அவர் கிண்ணம் கிண்ணமாக எதைக் கொடுத்து அடைக்கிறார்?",
+  "hint": "வெள்ளையாக, இனிப்பாக, பாலோடு இருக்கும். சாப்பிட்டதும் இன்னும் கேட்கத் தோன்றும்.",
+  "answer": "பாயசம்"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",

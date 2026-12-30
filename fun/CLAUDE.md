@@ -43,6 +43,8 @@ Served at https://kids.amuse.chat/fun/.
 - **Whys: a new year, birds** (2026-12-30): 1 January and Janus (National Geographic, Encyclopaedia Romana); birdsong (Cornell's Bird Academy, RSPB: why at dawn isn't settled, so the chat says so). The Earth's speed, about 30 km a second, is common knowledge, not looked up.
 - **Trivia: Plants** (2026-12-30, 7 questions): touch-me-not (Science News Explores), Venus flytrap (Science News "counts to five", NOVA), Great Banyan (Botanical Survey of India; sources disagree on the number of roots, so only "thousands"),
   redwood Hyperion (Guinness 116.07 m; closed to visitors, NPR), titan arum (Edinburgh and Harvard gardens), saguaro (US Park Service; the age of its first arm is disputed, so left out). Tree rings are common knowledge, not looked up.
+- **Trivia: chess** (2026-12-30, 4 questions in The world; a tenth topic button would be one too many): checkmate (https://en.wikipedia.org/wiki/Checkmate: "the king is helpless"; others say "is dead", so the chat says both), the adviser who became a queen
+  (https://en.wikipedia.org/wiki/Shatranj). The elephant's names are common knowledge, not looked up.
 - **Facts** (2026-12-27): the ones most open to doubt in trivia, fibs and festivals were looked up (NASA, National Geographic, Guinness, Wikipedia) and
   five lines softened. Avoid facts that expire (Jupiter's storm is shrinking) and absolutes (a few penguins live on the equator). No fluent
   speaker has read the tongue twisters yet; the 2026-12-28 ones (Italian and Polish are new) were looked up, though

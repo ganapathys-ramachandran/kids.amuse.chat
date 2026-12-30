@@ -40,6 +40,10 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 🌍 The world | Do polar bears eat penguins? | No, they never meet | Yes, every day | Only on Sundays | Polar bears live in the far north. Nearly all wild penguins live in the south. |
 | 🌍 The world | Which is the biggest ocean? | The Pacific | The Atlantic | The Indian Ocean | All the land in the world would fit inside it. |
 | 🌍 The world | Where was the oldest cousin of chess played? | India | Brazil | Canada | It was called chaturanga, and it had elephants. |
+| 🌍 The world | What did the word checkmate mean, long ago in Persia? | The king is helpless | Good morning | My sandal is lost | Shah mat! Some people say it meant "the king is dead". Either way, it was a bad day for the king. |
+| 🌍 The world | Before there was a queen in chess, who stood there? | The king's adviser | A cook | A giraffe | And could only go one square at a time! Later, in Europe, the piece became a queen, and the strongest of all. |
+| 🌍 The world | What do many people in India call the rook? | The elephant | The teapot | The lamp post | Yaanai in Tamil, haathi in Hindi. It walks straight ahead, and it's best not to stand in its way. |
+| 🌍 The world | One grain of rice, then 2, 4, 8… How many on the 8th square of a chessboard? | 128 | 16 | 64 | On the last square it's more than nine million million million! A king in our Stories found that out the hard way. |
 | 🌍 The world | Which continent has no countries? | Antarctica | Africa | Europe | Scientists visit. The penguins stay. |
 | 🌍 The world | Which is the highest mountain above the sea? | Mount Everest | Mount Fuji | Kilimanjaro | And it's still growing, by a few millimetres a year. |
 | 🌍 The world | Which is the festival of lights in India? | Diwali | Holi | Onam | Holi is the one with the colours. Dress in old clothes! |
