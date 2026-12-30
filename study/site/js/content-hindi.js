@@ -925,12 +925,12 @@
     "Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!",
     {
      "list": [
-      "**अ** (*a*) · अनानास, pineapple 🍍",
-      "**आ** (*aa*) · आम, mango 🥭",
-      "**इ** (*i*) · इमारत, building 🏢",
-      "**ई** (*ee*) · ईंट, brick 🧱",
-      "**उ** (*u*) · उल्लू, owl 🦉",
-      "**ऊ** (*oo*) · ऊँट, camel 🐫"
+      "**अ** (*a*) · अनानास (*anaanaas*), pineapple 🍍",
+      "**आ** (*aa*) · आम (*aam*), mango 🥭",
+      "**इ** (*i*) · इमारत (*imaarat*), building 🏢",
+      "**ई** (*ee*) · ईंट (*eent*), brick 🧱",
+      "**उ** (*u*) · उल्लू (*ulloo*), owl 🦉",
+      "**ऊ** (*oo*) · ऊँट (*oont*), camel 🐫"
      ]
     }
    ],
@@ -950,11 +950,11 @@
     "Five more. I can do this without puffing. Probably.",
     {
      "list": [
-      "**ऋ** (*ri*) · ऋषि, wise sage 🧘",
-      "**ए** (*e*) · एक, one 1️⃣",
-      "**ऐ** (*ai*) · ऐनक, glasses 👓",
-      "**ओ** (*o*) · ओस, dew 💧",
-      "**औ** (*au*) · औज़ार, tool 🔧"
+      "**ऋ** (*ri*) · ऋषि (*rishi*), wise sage 🧘",
+      "**ए** (*e*) · एक (*ek*), one 1️⃣",
+      "**ऐ** (*ai*) · ऐनक (*ainak*), glasses 👓",
+      "**ओ** (*o*) · ओस (*os*), dew 💧",
+      "**औ** (*au*) · औज़ार (*auzaar*), tool 🔧"
      ]
     }
    ],
@@ -1210,20 +1210,20 @@
     "The first rows. Put your hand in front of your mouth: ख and घ blow a puff of air!",
     {
      "list": [
-      "**क** (*ka*) · कमल, lotus 🌺",
-      "**ख** (*kha*) · खरगोश, rabbit 🐰",
-      "**ग** (*ga*) · गाजर, carrot 🥕",
-      "**घ** (*gha*) · घर, house 🏠",
+      "**क** (*ka*) · कमल (*kamal*), lotus 🌺",
+      "**ख** (*kha*) · खरगोश (*khargosh*), rabbit 🐰",
+      "**ग** (*ga*) · गाजर (*gaajar*), carrot 🥕",
+      "**घ** (*gha*) · घर (*ghar*), house 🏠",
       "**ङ** (*nga*)"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**च** (*cha*) · चम्मच, spoon 🥄",
-      "**छ** (*chha*) · छाता, umbrella ☂️",
-      "**ज** (*ja*) · जूता, shoe 👟",
-      "**झ** (*jha*) · झंडा, flag 🚩",
+      "**च** (*cha*) · चम्मच (*chammach*), spoon 🥄",
+      "**छ** (*chha*) · छाता (*chhaataa*), umbrella ☂️",
+      "**ज** (*ja*) · जूता (*jootaa*), shoe 👟",
+      "**झ** (*jha*) · झंडा (*jhandaa*), flag 🚩",
       "**ञ** (*nya*)"
      ]
     },
@@ -1245,21 +1245,21 @@
     "For ट, curl your tongue back. For त, touch your teeth.",
     {
      "list": [
-      "**ट** (*ta*) · टमाटर, tomato 🍅",
-      "**ठ** (*tha*) · ठेला, cart 🛒",
-      "**ड** (*da*) · डिब्बा, box 📦",
-      "**ढ** (*dha*) · ढोल, drum 🥁",
-      "**ण** (*na*) · बाण, arrow 🏹"
+      "**ट** (*ta*) · टमाटर (*tamaatar*), tomato 🍅",
+      "**ठ** (*tha*) · ठेला (*thelaa*), cart 🛒",
+      "**ड** (*da*) · डिब्बा (*dibbaa*), box 📦",
+      "**ढ** (*dha*) · ढोल (*dhol*), drum 🥁",
+      "**ण** (*na*) · बाण (*baan*), arrow 🏹"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**त** (*ta*) · तितली, butterfly 🦋",
-      "**थ** (*tha*) · थैला, bag 👜",
-      "**द** (*da*) · दरवाज़ा, door 🚪",
-      "**ध** (*dha*) · धागा, thread 🧵",
-      "**न** (*na*) · नाव, boat ⛵"
+      "**त** (*ta*) · तितली (*titlee*), butterfly 🦋",
+      "**थ** (*tha*) · थैला (*thailaa*), bag 👜",
+      "**द** (*da*) · दरवाज़ा (*darvaazaa*), door 🚪",
+      "**ध** (*dha*) · धागा (*dhaagaa*), thread 🧵",
+      "**न** (*na*) · नाव (*naav*), boat ⛵"
      ]
     }
    ],
@@ -1279,29 +1279,29 @@
     "The प row uses your lips. Watch them in a mirror!",
     {
      "list": [
-      "**प** (*pa*) · पतंग, kite 🪁",
-      "**फ** (*pha*) · फूल, flower 🌸",
-      "**ब** (*ba*) · बकरी, goat 🐐",
-      "**भ** (*bha*) · भालू, bear 🐻",
-      "**म** (*ma*) · मछली, fish 🐟"
+      "**प** (*pa*) · पतंग (*patang*), kite 🪁",
+      "**फ** (*pha*) · फूल (*phool*), flower 🌸",
+      "**ब** (*ba*) · बकरी (*bakree*), goat 🐐",
+      "**भ** (*bha*) · भालू (*bhaaloo*), bear 🐻",
+      "**म** (*ma*) · मछली (*machhlee*), fish 🐟"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**य** (*ya*) · गाय, cow 🐄",
-      "**र** (*ra*) · रेल, train 🚂",
-      "**ल** (*la*) · लोमड़ी, fox 🦊",
-      "**व** (*va*) · वन, forest 🌲"
+      "**य** (*ya*) · गाय (*gaay*), cow 🐄",
+      "**र** (*ra*) · रेल (*rel*), train 🚂",
+      "**ल** (*la*) · लोमड़ी (*lomdee*), fox 🦊",
+      "**व** (*va*) · वन (*van*), forest 🌲"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**श** (*sha*) · शेर, lion 🦁",
-      "**ष** (*sha*) · धनुष, bow 🏹",
-      "**स** (*sa*) · सेब, apple 🍎",
-      "**ह** (*ha*) · हाथी, elephant 🐘"
+      "**श** (*sha*) · शेर (*sher*), lion 🦁",
+      "**ष** (*sha*) · धनुष (*dhanush*), bow 🏹",
+      "**स** (*sa*) · सेब (*seb*), apple 🍎",
+      "**ह** (*ha*) · हाथी (*haathee*), elephant 🐘"
      ]
     }
    ],

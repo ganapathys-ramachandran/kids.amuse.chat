@@ -23,12 +23,12 @@ Before we can read it, we need the letters. 📜
 
 Many come in pairs: a short sound, then a long one that lasts two claps. Clap for *a*. Clap clap for *aa*!
 
-- **अ** (*a*) · अश्वः, horse 🐎
-- **आ** (*aa*) · आम्रम्, mango 🥭
-- **इ** (*i*) · इष्टका, brick 🧱
-- **ई** (*ee*) · ईश्वरः, God 🙏
-- **उ** (*u*) · उलूकः, owl 🦉
-- **ऊ** (*oo*) · ऊर्णा, wool 🧶
+- **अ** (*a*) · अश्वः (*ashvah*), horse 🐎
+- **आ** (*aa*) · आम्रम् (*aamram*), mango 🥭
+- **इ** (*i*) · इष्टका (*ishtakaa*), brick 🧱
+- **ई** (*ee*) · ईश्वरः (*eeshvarah*), God 🙏
+- **उ** (*u*) · उलूकः (*ulookah*), owl 🦉
+- **ऊ** (*oo*) · ऊर्णा (*oornaa*), wool 🧶
 
 → [More letters ▶](#c1b)
 → [Chapter 1 start](#sanskrit1)
@@ -37,11 +37,11 @@ Many come in pairs: a short sound, then a long one that lasts two claps. Clap fo
 
 And five more, shining on the back cover:
 
-- **ऋ** (*ri*) · ऋषिः, wise sage 🧘
-- **ए** (*e*) · एकम्, one 1️⃣
-- **ऐ** (*ai*) · ऐरावतः, Indra's elephant 🐘
-- **ओ** (*o*) · ओदनम्, rice 🍚
-- **औ** (*au*) · औषधम्, medicine 💊
+- **ऋ** (*ri*) · ऋषिः (*rishih*), wise sage 🧘
+- **ए** (*e*) · एकम् (*ekam*), one 1️⃣
+- **ऐ** (*ai*) · ऐरावतः (*airaavatah*), Indra's elephant 🐘
+- **ओ** (*o*) · ओदनम् (*odanam*), rice 🍚
+- **औ** (*au*) · औषधम् (*aushadham*), medicine 💊
 
 → [Did you know? ▶](#c1c)
 → [Chapter 1 start](#sanskrit1)

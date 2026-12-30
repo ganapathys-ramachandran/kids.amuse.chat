@@ -23,12 +23,12 @@ Let's call them out, six at a time. 🌳
 
 Come out, first six! Find each letter in its word.
 
-- **க** (*ka*) · கண், eye 👁️
-- **ங** (*nga*) · சங்கு, conch shell 🐚
-- **ச** (*sa*) · சட்டை, shirt 👕
-- **ஞ** (*nya*) · ஞாயிறு, Sunday ☀️
-- **ட** (*ta*) · பட்டம், kite 🪁
-- **ண** (*na*) · வண்டி, cart 🛺
+- **க** (*ka*) · கண் (*kan*), eye 👁️
+- **ங** (*nga*) · சங்கு (*sangu*), conch shell 🐚
+- **ச** (*sa*) · சட்டை (*sattai*), shirt 👕
+- **ஞ** (*nya*) · ஞாயிறு (*nyaayiru*), Sunday ☀️
+- **ட** (*ta*) · பட்டம் (*pattam*), kite 🪁
+- **ண** (*na*) · வண்டி (*vandi*), cart 🛺
 
 → [The next letters ▶](#c2b)
 → [Chapter 2 start](#tamil2)
@@ -37,12 +37,12 @@ Come out, first six! Find each letter in its word.
 
 Next six, please! For த, put your tongue on your teeth.
 
-- **த** (*tha*) · தட்டு, plate 🍽️
-- **ந** (*na*) · நண்டு, crab 🦀
-- **ப** (*pa*) · பந்து, ball ⚽
-- **ம** (*ma*) · மரம், tree 🌳
-- **ய** (*ya*) · யானை, elephant 🐘
-- **ர** (*ra*) · ரயில், train 🚂
+- **த** (*tha*) · தட்டு (*thattu*), plate 🍽️
+- **ந** (*na*) · நண்டு (*nandu*), crab 🦀
+- **ப** (*pa*) · பந்து (*pandhu*), ball ⚽
+- **ம** (*ma*) · மரம் (*maram*), tree 🌳
+- **ய** (*ya*) · யானை (*yaanai*), elephant 🐘
+- **ர** (*ra*) · ரயில் (*rayil*), train 🚂
 
 → [The last letters ▶](#c2c)
 → [Chapter 2 start](#tamil2)
@@ -51,12 +51,12 @@ Next six, please! For த, put your tongue on your teeth.
 
 And the last six.
 
-- **ல** (*la*) · பல், tooth 🦷
-- **வ** (*va*) · வாத்து, duck 🦆
-- **ழ** (*zha*) · மழை, rain 🌧️
-- **ள** (*la*) · பள்ளி, school 🏫
-- **ற** (*ra*) · காற்று, wind 🌬️
-- **ன** (*na*) · மான், deer 🦌
+- **ல** (*la*) · பல் (*pal*), tooth 🦷
+- **வ** (*va*) · வாத்து (*vaaththu*), duck 🦆
+- **ழ** (*zha*) · மழை (*mazhai*), rain 🌧️
+- **ள** (*la*) · பள்ளி (*palli*), school 🏫
+- **ற** (*ra*) · காற்று (*kaatru*), wind 🌬️
+- **ன** (*na*) · மான் (*maan*), deer 🦌
 
 → [Did you know? ▶](#c2d)
 → [Chapter 2 start](#tamil2)

@@ -23,12 +23,12 @@ Help me learn the letters before the train comes! 🚉
 
 Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
 
-- **अ** (*a*) · अनानास, pineapple 🍍
-- **आ** (*aa*) · आम, mango 🥭
-- **इ** (*i*) · इमारत, building 🏢
-- **ई** (*ee*) · ईंट, brick 🧱
-- **उ** (*u*) · उल्लू, owl 🦉
-- **ऊ** (*oo*) · ऊँट, camel 🐫
+- **अ** (*a*) · अनानास (*anaanaas*), pineapple 🍍
+- **आ** (*aa*) · आम (*aam*), mango 🥭
+- **इ** (*i*) · इमारत (*imaarat*), building 🏢
+- **ई** (*ee*) · ईंट (*eent*), brick 🧱
+- **उ** (*u*) · उल्लू (*ulloo*), owl 🦉
+- **ऊ** (*oo*) · ऊँट (*oont*), camel 🐫
 
 → [More letters ▶](#c1b)
 → [Chapter 1 start](#hindi1)
@@ -37,11 +37,11 @@ Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
 
 Five more. I can do this without puffing. Probably.
 
-- **ऋ** (*ri*) · ऋषि, wise sage 🧘
-- **ए** (*e*) · एक, one 1️⃣
-- **ऐ** (*ai*) · ऐनक, glasses 👓
-- **ओ** (*o*) · ओस, dew 💧
-- **औ** (*au*) · औज़ार, tool 🔧
+- **ऋ** (*ri*) · ऋषि (*rishi*), wise sage 🧘
+- **ए** (*e*) · एक (*ek*), one 1️⃣
+- **ऐ** (*ai*) · ऐनक (*ainak*), glasses 👓
+- **ओ** (*o*) · ओस (*os*), dew 💧
+- **औ** (*au*) · औज़ार (*auzaar*), tool 🔧
 
 → [Did you know? ▶](#c1c)
 → [Chapter 1 start](#hindi1)

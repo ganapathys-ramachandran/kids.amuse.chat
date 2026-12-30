@@ -23,12 +23,12 @@ Welcome to class! We begin with the letters. 🥭
 
 These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
 
-- **அ** (*a*) · அம்மா, mother 👩
-- **ஆ** (*aa*) · ஆடு, goat 🐐
-- **இ** (*i*) · இலை, leaf 🍃
-- **ஈ** (*ee*) · ஈ, fly 🪰
-- **உ** (*u*) · உப்பு, salt 🧂
-- **ஊ** (*oo*) · ஊசி, needle 🪡
+- **அ** (*a*) · அம்மா (*ammaa*), mother 👩
+- **ஆ** (*aa*) · ஆடு (*aadu*), goat 🐐
+- **இ** (*i*) · இலை (*ilai*), leaf 🍃
+- **ஈ** (*ee*) · ஈ (*ee*), fly 🪰
+- **உ** (*u*) · உப்பு (*uppu*), salt 🧂
+- **ஊ** (*oo*) · ஊசி (*oosi*), needle 🪡
 
 → [More letters ▶](#c1b)
 → [Chapter 1 start](#tamil1)
@@ -37,12 +37,12 @@ These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa
 
 Six more. Poori, no puffing in class, please.
 
-- **எ** (*e*) · எலி, mouse 🐭
-- **ஏ** (*ae*) · ஏணி, ladder 🪜
-- **ஐ** (*ai*) · ஐந்து, five 5️⃣
-- **ஒ** (*o*) · ஒட்டகம், camel 🐫
-- **ஓ** (*oh*) · ஓடம், boat 🛶
-- **ஔ** (*au*) · ஔவை, Auvai the poet 👵
+- **எ** (*e*) · எலி (*eli*), mouse 🐭
+- **ஏ** (*ae*) · ஏணி (*aeni*), ladder 🪜
+- **ஐ** (*ai*) · ஐந்து (*aindhu*), five 5️⃣
+- **ஒ** (*o*) · ஒட்டகம் (*ottagam*), camel 🐫
+- **ஓ** (*oh*) · ஓடம் (*ohdam*), boat 🛶
+- **ஔ** (*au*) · ஔவை (*auvai*), Auvai the poet 👵
 
 → [Did you know? ▶](#c1c)
 → [Chapter 1 start](#tamil1)

@@ -110,6 +110,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Tamil read** (2026-12-28): மெய் letters wear a dot (க்), and க is already க் + அ, so it's க் plus ஆ that makes கா (the lesson had called க, ங, ச… மெய்).
   நண்பன் is a boy (தோழி a girl), நீ is for friends (நீங்கள் for elders), the kural is spelt out in sounds. A word over 10 letters is drawn smaller
   (`isLong`), or it broke in the middle on a phone.
+- **Say it, too** (2026-12-30): in Tamil, Hindi and Sanskrit chapters 1 and 2 the 114 example words had a meaning but no sound (`अश्वः, horse`), no help to a parent who can't read the script. Now `अश्वः (*ashvah*), horse`; `SoundItOutTests` checks every example word.
 - **Hindi and Sanskrit read** (2026-12-28): यह is *yeh* and वह *voh* (how people say them), कैसे/कैसी for a boy/girl, आप and भवान्/भवती for elders in chapter 9,
   Kabir's couplet spelt out in sounds, and a line of a real verse to count to eight (सर्वे भवन्तु सुखिनः). एषः बिडालः is kept without sandhi (एष), as beginners learn it.
 - **Spanish read** (2026-12-28): sounds an English reader would get wrong are split (*mah yor*, *leh o*, *reh al*), and a stressed last *a* is *ah* (*estahs*). `no para`, not

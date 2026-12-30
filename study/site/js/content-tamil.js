@@ -929,12 +929,12 @@
     "These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!",
     {
      "list": [
-      "**அ** (*a*) · அம்மா, mother 👩",
-      "**ஆ** (*aa*) · ஆடு, goat 🐐",
-      "**இ** (*i*) · இலை, leaf 🍃",
-      "**ஈ** (*ee*) · ஈ, fly 🪰",
-      "**உ** (*u*) · உப்பு, salt 🧂",
-      "**ஊ** (*oo*) · ஊசி, needle 🪡"
+      "**அ** (*a*) · அம்மா (*ammaa*), mother 👩",
+      "**ஆ** (*aa*) · ஆடு (*aadu*), goat 🐐",
+      "**இ** (*i*) · இலை (*ilai*), leaf 🍃",
+      "**ஈ** (*ee*) · ஈ (*ee*), fly 🪰",
+      "**உ** (*u*) · உப்பு (*uppu*), salt 🧂",
+      "**ஊ** (*oo*) · ஊசி (*oosi*), needle 🪡"
      ]
     }
    ],
@@ -954,12 +954,12 @@
     "Six more. Poori, no puffing in class, please.",
     {
      "list": [
-      "**எ** (*e*) · எலி, mouse 🐭",
-      "**ஏ** (*ae*) · ஏணி, ladder 🪜",
-      "**ஐ** (*ai*) · ஐந்து, five 5️⃣",
-      "**ஒ** (*o*) · ஒட்டகம், camel 🐫",
-      "**ஓ** (*oh*) · ஓடம், boat 🛶",
-      "**ஔ** (*au*) · ஔவை, Auvai the poet 👵"
+      "**எ** (*e*) · எலி (*eli*), mouse 🐭",
+      "**ஏ** (*ae*) · ஏணி (*aeni*), ladder 🪜",
+      "**ஐ** (*ai*) · ஐந்து (*aindhu*), five 5️⃣",
+      "**ஒ** (*o*) · ஒட்டகம் (*ottagam*), camel 🐫",
+      "**ஓ** (*oh*) · ஓடம் (*ohdam*), boat 🛶",
+      "**ஔ** (*au*) · ஔவை (*auvai*), Auvai the poet 👵"
      ]
     }
    ],
@@ -1219,12 +1219,12 @@
     "Come out, first six! Find each letter in its word.",
     {
      "list": [
-      "**க** (*ka*) · கண், eye 👁️",
-      "**ங** (*nga*) · சங்கு, conch shell 🐚",
-      "**ச** (*sa*) · சட்டை, shirt 👕",
-      "**ஞ** (*nya*) · ஞாயிறு, Sunday ☀️",
-      "**ட** (*ta*) · பட்டம், kite 🪁",
-      "**ண** (*na*) · வண்டி, cart 🛺"
+      "**க** (*ka*) · கண் (*kan*), eye 👁️",
+      "**ங** (*nga*) · சங்கு (*sangu*), conch shell 🐚",
+      "**ச** (*sa*) · சட்டை (*sattai*), shirt 👕",
+      "**ஞ** (*nya*) · ஞாயிறு (*nyaayiru*), Sunday ☀️",
+      "**ட** (*ta*) · பட்டம் (*pattam*), kite 🪁",
+      "**ண** (*na*) · வண்டி (*vandi*), cart 🛺"
      ]
     }
    ],
@@ -1244,12 +1244,12 @@
     "Next six, please! For த, put your tongue on your teeth.",
     {
      "list": [
-      "**த** (*tha*) · தட்டு, plate 🍽️",
-      "**ந** (*na*) · நண்டு, crab 🦀",
-      "**ப** (*pa*) · பந்து, ball ⚽",
-      "**ம** (*ma*) · மரம், tree 🌳",
-      "**ய** (*ya*) · யானை, elephant 🐘",
-      "**ர** (*ra*) · ரயில், train 🚂"
+      "**த** (*tha*) · தட்டு (*thattu*), plate 🍽️",
+      "**ந** (*na*) · நண்டு (*nandu*), crab 🦀",
+      "**ப** (*pa*) · பந்து (*pandhu*), ball ⚽",
+      "**ம** (*ma*) · மரம் (*maram*), tree 🌳",
+      "**ய** (*ya*) · யானை (*yaanai*), elephant 🐘",
+      "**ர** (*ra*) · ரயில் (*rayil*), train 🚂"
      ]
     }
    ],
@@ -1269,12 +1269,12 @@
     "And the last six.",
     {
      "list": [
-      "**ல** (*la*) · பல், tooth 🦷",
-      "**வ** (*va*) · வாத்து, duck 🦆",
-      "**ழ** (*zha*) · மழை, rain 🌧️",
-      "**ள** (*la*) · பள்ளி, school 🏫",
-      "**ற** (*ra*) · காற்று, wind 🌬️",
-      "**ன** (*na*) · மான், deer 🦌"
+      "**ல** (*la*) · பல் (*pal*), tooth 🦷",
+      "**வ** (*va*) · வாத்து (*vaaththu*), duck 🦆",
+      "**ழ** (*zha*) · மழை (*mazhai*), rain 🌧️",
+      "**ள** (*la*) · பள்ளி (*palli*), school 🏫",
+      "**ற** (*ra*) · காற்று (*kaatru*), wind 🌬️",
+      "**ன** (*na*) · மான் (*maan*), deer 🦌"
      ]
     }
    ],

@@ -222,6 +222,22 @@ class LanguageWordTests(unittest.TestCase):
                     self.assertNotRegex(row[2], r"[A-Za-z]")
 
 
+class SoundItOutTests(unittest.TestCase):
+    """A parent who can't read the script can still say every example word."""
+
+    def test_every_example_word_says_how_it_sounds(self):
+        script = re.compile(r"[\u0900-\u0DFF]")
+        for language in ("tamil", "hindi", "sanskrit"):
+            examples = 0
+            for path in sorted((ROOT / "content/languages" / language).glob("chapter-*.md")):
+                for line in path.read_text(encoding="utf-8").splitlines():
+                    example = line.partition(" · ")[2]
+                    if line.startswith("- ") and script.search(example):
+                        examples += 1
+                        self.assertRegex(example, r"\(\*[a-z]", f"{path}: how do you say it? {line}")
+            self.assertGreater(examples, 35, language)
+
+
 class BuildTests(unittest.TestCase):
     def setUp(self):
         self.demo = DemoLesson()

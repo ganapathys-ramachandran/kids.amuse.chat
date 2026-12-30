@@ -23,18 +23,18 @@ Five to a row. Let's march! 🥁
 
 The first rows. Hold your hand in front of your mouth: ख and घ blow a puff of air!
 
-- **क** (*ka*) · कमलम्, lotus 🌺
-- **ख** (*kha*) · खगः, bird 🐦
-- **ग** (*ga*) · गजः, elephant 🐘
-- **घ** (*gha*) · घटः, pot 🏺
+- **क** (*ka*) · कमलम् (*kamalam*), lotus 🌺
+- **ख** (*kha*) · खगः (*khagah*), bird 🐦
+- **ग** (*ga*) · गजः (*gajah*), elephant 🐘
+- **घ** (*gha*) · घटः (*ghatah*), pot 🏺
 - **ङ** (*nga*)
 
 And the next row:
 
-- **च** (*cha*) · चन्द्रः, moon 🌙
-- **छ** (*chha*) · छत्रम्, umbrella ☂️
-- **ज** (*ja*) · जलम्, water 💧
-- **झ** (*jha*) · झषः, fish 🐟
+- **च** (*cha*) · चन्द्रः (*chandrah*), moon 🌙
+- **छ** (*chha*) · छत्रम् (*chhatram*), umbrella ☂️
+- **ज** (*ja*) · जलम् (*jalam*), water 💧
+- **झ** (*jha*) · झषः (*jhashah*), fish 🐟
 - **ञ** (*nya*)
 
 **ङ** and **ञ** hide in the middle of words: गङ्गा (*gangaa*), the river, and पञ्च (*pancha*), five. Can you spot them?
@@ -46,19 +46,19 @@ And the next row:
 
 For ट, curl your tongue back. For त, touch your teeth.
 
-- **ट** (*ta*) · मुकुटम्, crown 👑
-- **ठ** (*tha*) · पाठशाला, school 🏫
-- **ड** (*da*) · गरुडः, eagle 🦅
-- **ढ** (*dha*) · ढक्का, big drum 🥁
-- **ण** (*na*) · बाणः, arrow 🏹
+- **ट** (*ta*) · मुकुटम् (*mukutam*), crown 👑
+- **ठ** (*tha*) · पाठशाला (*paathashaalaa*), school 🏫
+- **ड** (*da*) · गरुडः (*garudah*), eagle 🦅
+- **ढ** (*dha*) · ढक्का (*dhakkaa*), big drum 🥁
+- **ण** (*na*) · बाणः (*baanah*), arrow 🏹
 
 And the next row:
 
-- **त** (*ta*) · तारा, star ⭐
-- **थ** (*tha*) · रथः, chariot 🏇
-- **द** (*da*) · दीपः, lamp 🪔
-- **ध** (*dha*) · धेनुः, cow 🐄
-- **न** (*na*) · नौका, boat ⛵
+- **त** (*ta*) · तारा (*taaraa*), star ⭐
+- **थ** (*tha*) · रथः (*rathah*), chariot 🏇
+- **द** (*da*) · दीपः (*deepah*), lamp 🪔
+- **ध** (*dha*) · धेनुः (*dhenuh*), cow 🐄
+- **न** (*na*) · नौका (*naukaa*), boat ⛵
 
 → [The last letters ▶](#c2c)
 → [Chapter 2 start](#sanskrit2)
@@ -67,25 +67,25 @@ And the next row:
 
 The प row uses your lips. And then, the last eight.
 
-- **प** (*pa*) · पुस्तकम्, book 📖
-- **फ** (*pha*) · फलम्, fruit 🍎
-- **ब** (*ba*) · बालः, boy 👦
-- **भ** (*bha*) · भल्लूकः, bear 🐻
-- **म** (*ma*) · मयूरः, peacock 🦚
+- **प** (*pa*) · पुस्तकम् (*pustakam*), book 📖
+- **फ** (*pha*) · फलम् (*phalam*), fruit 🍎
+- **ब** (*ba*) · बालः (*baalah*), boy 👦
+- **भ** (*bha*) · भल्लूकः (*bhallookah*), bear 🐻
+- **म** (*ma*) · मयूरः (*mayoorah*), peacock 🦚
 
 And the next row:
 
-- **य** (*ya*) · हृदयम्, heart ❤️
-- **र** (*ra*) · रविः, sun ☀️
-- **ल** (*la*) · लता, creeper plant 🌿
-- **व** (*va*) · वनम्, forest 🌲
+- **य** (*ya*) · हृदयम् (*hridayam*), heart ❤️
+- **र** (*ra*) · रविः (*ravih*), sun ☀️
+- **ल** (*la*) · लता (*lataa*), creeper plant 🌿
+- **व** (*va*) · वनम् (*vanam*), forest 🌲
 
 And the next row:
 
-- **श** (*sha*) · शशकः, rabbit 🐰
-- **ष** (*sha*) · वृषभः, bull 🐂
-- **स** (*sa*) · सिंहः, lion 🦁
-- **ह** (*ha*) · हंसः, swan 🦢
+- **श** (*sha*) · शशकः (*shashakah*), rabbit 🐰
+- **ष** (*sha*) · वृषभः (*vrishabhah*), bull 🐂
+- **स** (*sa*) · सिंहः (*simhah*), lion 🦁
+- **ह** (*ha*) · हंसः (*hamsah*), swan 🦢
 
 → [Did you know? ▶](#c2d)
 → [Chapter 2 start](#sanskrit2)

@@ -925,12 +925,12 @@
     "Many come in pairs: a short sound, then a long one that lasts two claps. Clap for *a*. Clap clap for *aa*!",
     {
      "list": [
-      "**अ** (*a*) · अश्वः, horse 🐎",
-      "**आ** (*aa*) · आम्रम्, mango 🥭",
-      "**इ** (*i*) · इष्टका, brick 🧱",
-      "**ई** (*ee*) · ईश्वरः, God 🙏",
-      "**उ** (*u*) · उलूकः, owl 🦉",
-      "**ऊ** (*oo*) · ऊर्णा, wool 🧶"
+      "**अ** (*a*) · अश्वः (*ashvah*), horse 🐎",
+      "**आ** (*aa*) · आम्रम् (*aamram*), mango 🥭",
+      "**इ** (*i*) · इष्टका (*ishtakaa*), brick 🧱",
+      "**ई** (*ee*) · ईश्वरः (*eeshvarah*), God 🙏",
+      "**उ** (*u*) · उलूकः (*ulookah*), owl 🦉",
+      "**ऊ** (*oo*) · ऊर्णा (*oornaa*), wool 🧶"
      ]
     }
    ],
@@ -950,11 +950,11 @@
     "And five more, shining on the back cover:",
     {
      "list": [
-      "**ऋ** (*ri*) · ऋषिः, wise sage 🧘",
-      "**ए** (*e*) · एकम्, one 1️⃣",
-      "**ऐ** (*ai*) · ऐरावतः, Indra's elephant 🐘",
-      "**ओ** (*o*) · ओदनम्, rice 🍚",
-      "**औ** (*au*) · औषधम्, medicine 💊"
+      "**ऋ** (*ri*) · ऋषिः (*rishih*), wise sage 🧘",
+      "**ए** (*e*) · एकम् (*ekam*), one 1️⃣",
+      "**ऐ** (*ai*) · ऐरावतः (*airaavatah*), Indra's elephant 🐘",
+      "**ओ** (*o*) · ओदनम् (*odanam*), rice 🍚",
+      "**औ** (*au*) · औषधम् (*aushadham*), medicine 💊"
      ]
     }
    ],
@@ -1210,20 +1210,20 @@
     "The first rows. Hold your hand in front of your mouth: ख and घ blow a puff of air!",
     {
      "list": [
-      "**क** (*ka*) · कमलम्, lotus 🌺",
-      "**ख** (*kha*) · खगः, bird 🐦",
-      "**ग** (*ga*) · गजः, elephant 🐘",
-      "**घ** (*gha*) · घटः, pot 🏺",
+      "**क** (*ka*) · कमलम् (*kamalam*), lotus 🌺",
+      "**ख** (*kha*) · खगः (*khagah*), bird 🐦",
+      "**ग** (*ga*) · गजः (*gajah*), elephant 🐘",
+      "**घ** (*gha*) · घटः (*ghatah*), pot 🏺",
       "**ङ** (*nga*)"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**च** (*cha*) · चन्द्रः, moon 🌙",
-      "**छ** (*chha*) · छत्रम्, umbrella ☂️",
-      "**ज** (*ja*) · जलम्, water 💧",
-      "**झ** (*jha*) · झषः, fish 🐟",
+      "**च** (*cha*) · चन्द्रः (*chandrah*), moon 🌙",
+      "**छ** (*chha*) · छत्रम् (*chhatram*), umbrella ☂️",
+      "**ज** (*ja*) · जलम् (*jalam*), water 💧",
+      "**झ** (*jha*) · झषः (*jhashah*), fish 🐟",
       "**ञ** (*nya*)"
      ]
     },
@@ -1245,21 +1245,21 @@
     "For ट, curl your tongue back. For त, touch your teeth.",
     {
      "list": [
-      "**ट** (*ta*) · मुकुटम्, crown 👑",
-      "**ठ** (*tha*) · पाठशाला, school 🏫",
-      "**ड** (*da*) · गरुडः, eagle 🦅",
-      "**ढ** (*dha*) · ढक्का, big drum 🥁",
-      "**ण** (*na*) · बाणः, arrow 🏹"
+      "**ट** (*ta*) · मुकुटम् (*mukutam*), crown 👑",
+      "**ठ** (*tha*) · पाठशाला (*paathashaalaa*), school 🏫",
+      "**ड** (*da*) · गरुडः (*garudah*), eagle 🦅",
+      "**ढ** (*dha*) · ढक्का (*dhakkaa*), big drum 🥁",
+      "**ण** (*na*) · बाणः (*baanah*), arrow 🏹"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**त** (*ta*) · तारा, star ⭐",
-      "**थ** (*tha*) · रथः, chariot 🏇",
-      "**द** (*da*) · दीपः, lamp 🪔",
-      "**ध** (*dha*) · धेनुः, cow 🐄",
-      "**न** (*na*) · नौका, boat ⛵"
+      "**त** (*ta*) · तारा (*taaraa*), star ⭐",
+      "**थ** (*tha*) · रथः (*rathah*), chariot 🏇",
+      "**द** (*da*) · दीपः (*deepah*), lamp 🪔",
+      "**ध** (*dha*) · धेनुः (*dhenuh*), cow 🐄",
+      "**न** (*na*) · नौका (*naukaa*), boat ⛵"
      ]
     }
    ],
@@ -1279,29 +1279,29 @@
     "The प row uses your lips. And then, the last eight.",
     {
      "list": [
-      "**प** (*pa*) · पुस्तकम्, book 📖",
-      "**फ** (*pha*) · फलम्, fruit 🍎",
-      "**ब** (*ba*) · बालः, boy 👦",
-      "**भ** (*bha*) · भल्लूकः, bear 🐻",
-      "**म** (*ma*) · मयूरः, peacock 🦚"
+      "**प** (*pa*) · पुस्तकम् (*pustakam*), book 📖",
+      "**फ** (*pha*) · फलम् (*phalam*), fruit 🍎",
+      "**ब** (*ba*) · बालः (*baalah*), boy 👦",
+      "**भ** (*bha*) · भल्लूकः (*bhallookah*), bear 🐻",
+      "**म** (*ma*) · मयूरः (*mayoorah*), peacock 🦚"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**य** (*ya*) · हृदयम्, heart ❤️",
-      "**र** (*ra*) · रविः, sun ☀️",
-      "**ल** (*la*) · लता, creeper plant 🌿",
-      "**व** (*va*) · वनम्, forest 🌲"
+      "**य** (*ya*) · हृदयम् (*hridayam*), heart ❤️",
+      "**र** (*ra*) · रविः (*ravih*), sun ☀️",
+      "**ल** (*la*) · लता (*lataa*), creeper plant 🌿",
+      "**व** (*va*) · वनम् (*vanam*), forest 🌲"
      ]
     },
     "And the next row:",
     {
      "list": [
-      "**श** (*sha*) · शशकः, rabbit 🐰",
-      "**ष** (*sha*) · वृषभः, bull 🐂",
-      "**स** (*sa*) · सिंहः, lion 🦁",
-      "**ह** (*ha*) · हंसः, swan 🦢"
+      "**श** (*sha*) · शशकः (*shashakah*), rabbit 🐰",
+      "**ष** (*sha*) · वृषभः (*vrishabhah*), bull 🐂",
+      "**स** (*sa*) · सिंहः (*simhah*), lion 🦁",
+      "**ह** (*ha*) · हंसः (*hamsah*), swan 🦢"
      ]
     }
    ],
