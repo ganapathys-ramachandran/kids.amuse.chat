@@ -17,6 +17,7 @@
 
   /* ---------- Word search ---------- */
 
+  let opened = false; // not when the page opens
   function search() {
     const theme = NAMES[themeAt % NAMES.length];
     const { size: SIZE, dirs } = W.LEVELS[level];
@@ -130,6 +131,8 @@
     });
     drawList();
     area.replaceChildren(el("div", { className: "row-buttons levels", role: "group", "aria-label": "Level" }, ...levels), line, list, grid, el("div", { className: "row-buttons" }, hint, next));
+    if (opened) root.GamesUI.inSight(grid); // a finger slides along its words, so it can't scroll there
+    opened = true;
     root.WordsGame = { mode: "search", size: SIZE, placed: ws.placed, found: () => [...found] }; // read-only hook for tests
   }
 

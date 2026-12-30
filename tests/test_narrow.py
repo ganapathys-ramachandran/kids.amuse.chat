@@ -169,6 +169,21 @@ function next() {
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > 554) cuts.push(`${b.textContent}: the board is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (/games.(words|rangoli)/.test(page)) { // all the letters, or all the dots; a bigger grid of letters comes into sight with its list of words
+      const d = f.contentDocument, w = f.contentWindow, scroll = w.Element.prototype.scrollIntoView;
+      w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };
+      f.style.width = "375px"; f.style.height = "553px";
+      const see = (when, ...parts) => { for (const what of parts) {
+        const r = d.querySelector(what).getBoundingClientRect();
+        if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom - 1 || r.bottom > 554) cuts.push(`${when}: ${what} is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
+      } };
+      if (page.includes("rangoli")) { w.scrollTo(0, 0); see("rangoli", ".rangoli"); }
+      else for (let k = 0; k < 3; k++) {
+        w.scrollTo(0, 0);
+        d.querySelectorAll(".levels button")[k].click();
+        see(`level ${k + 1}`, ".word-list", ".word-grid");
+      }
+    }
     if (page === "games/chess/index.html") { // your own pieces are the lowest row: all of the board is on a small phone, in every mode
       f.style.width = "375px"; f.style.height = "553px";
       const d = f.contentDocument;

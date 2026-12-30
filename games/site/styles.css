@@ -518,6 +518,16 @@ a.corner:hover { border-color: var(--accent); }
   .chess-options:has(> :nth-child(6)) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; } /* six pieces in one row */
   .chess-options > :nth-last-child(n + 6), .chess-options > :nth-last-child(n + 6) ~ * { padding: 0.3rem 0; font-size: 0.74rem; line-height: 1.3; border-radius: 12px; word-spacing: 100vw; }
 }
+@media (max-width: 34rem) and (max-height: 40rem) { /* a small phone: all the letters, all the dots */
+  .game-page:has(.word-grid, .rangoli) h1 { font-size: 1.25rem; margin-top: 0; }
+  #game:has(.word-grid) .row-buttons { margin-block: 0.25rem; }
+  #game:has(.word-grid) .bot-line { margin: 0.3rem 0; padding: 0.3rem 0.6rem; min-height: 0; height: 3.9rem; font-size: 0.88rem; line-height: 1.25; }
+  .word-list { margin: 0.25rem 0; gap: 0.1rem 0.7rem; font-size: 0.92rem; }
+  .word-grid { scroll-margin-block: 4rem 0.3rem; }
+  .word-grid.six { max-width: 14.6rem; margin-block: 0.2rem; }
+  #game:has(> .rangoli) > .row-buttons { margin-block: 0.3rem; }
+  #game > .rangoli { box-sizing: border-box; --w: min(100vw - 8px, 100vh - 13.5rem); width: var(--w); margin-block: 0.3rem; margin-inline: calc((100% - var(--w)) / 2); }
+}
 .first-time { margin: 0.8rem 0 0; }
 .chess-lessons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.25rem; max-width: 34rem; } /* eight lessons, always in one row */
 .chess-lessons .btn { padding: 0.25rem 0; border-radius: 12px; font-size: 1.25rem; line-height: 1.15; }
