@@ -106,10 +106,18 @@
 
   const isSolved = (grid, size) => grid.length === size * size && grid.every((n) => n >= 1 && n <= size) && conflicts(grid, size).length === 0;
 
+  // The square a hint fills in: a wrong number that clashes (never the right one it clashes with), else the chosen square, else the first empty one.
+  function hintAt({ puzzle, solution, size }, grid, chosen = -1) {
+    const wrong = (i) => grid[i] !== solution[i];
+    const clash = conflicts(grid, size).find((i) => !puzzle[i] && wrong(i));
+    if (clash !== undefined) return clash;
+    return chosen >= 0 && wrong(chosen) ? chosen : grid.findIndex((n) => !n);
+  }
+
   // Stars: 3 with no hints, 2 with a couple, 1 otherwise.
   const sudokuStars = (hints) => (hints <= 0 ? 3 : hints <= 2 ? 2 : 1);
 
-  const api = { BOX, CLUES, SIZES, peers, canPlace, countSolutions, fullGrid, makePuzzle, conflicts, isSolved, sudokuStars };
+  const api = { BOX, CLUES, SIZES, peers, canPlace, countSolutions, fullGrid, makePuzzle, conflicts, isSolved, hintAt, sudokuStars };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.SudokuLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

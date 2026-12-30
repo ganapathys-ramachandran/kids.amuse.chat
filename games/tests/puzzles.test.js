@@ -106,6 +106,27 @@ test("sudoku: puzzles of every size have exactly one solution, the right number 
   }
 });
 
+test("sudoku: every hint puts one more number right, so hints alone always finish the puzzle", () => {
+  for (let t = 0; t < 60; t++) {
+    const rand = seeded(t + 1);
+    const game = S.makePuzzle([4, 6][t % 2], rand);
+    const grid = game.puzzle.slice();
+    grid.forEach((n, i) => {
+      if (!n && rand() < 0.4) grid[i] = 1 + Math.floor(rand() * game.size); // a child's guess, often wrong
+    });
+    const toFix = grid.filter((n, i) => n !== game.solution[i]).length;
+    for (let k = 0; k < toFix; k++) {
+      const i = S.hintAt(game, grid);
+      assert.notEqual(grid[i], game.solution[i], `puzzle ${t}: a hint on a square that was right`);
+      grid[i] = game.solution[i];
+    }
+    assert.ok(S.isSolved(grid, game.size));
+  }
+  const game = S.makePuzzle(4, seeded(3));
+  const empty = game.puzzle.lastIndexOf(0);
+  assert.equal(S.hintAt(game, game.puzzle, empty), empty, "the chosen square first");
+});
+
 test("sudoku: peers, clashes and stars", () => {
   assert.equal(S.peers(9, 0).length, 20);
   assert.equal(S.peers(6, 0).length, 12);

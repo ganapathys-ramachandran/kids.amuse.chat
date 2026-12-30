@@ -853,6 +853,18 @@
       g.puzzle.forEach((v, i) => { if (!v) put(i, g.solution[i]); });
       assert($(".bot-line").textContent.startsWith("⭐⭐⭐ Solved!"), $(".bot-line").textContent);
     });
+    test("a hint puts the wrong number right, not the right one it clashes with", async () => {
+      button("4×4 · Beginner").click();
+      const g = S.game();
+      const wrong = (i, n) => n !== g.solution[i] && !L.peers(4, i).some((p) => g.puzzle[p] === n);
+      // two empty squares that see each other: the first one right, the later one wrong with the same number
+      const [i, j] = g.puzzle.flatMap((v, a) => (v ? [] : L.peers(4, a).filter((b) => b > a && !g.puzzle[b] && wrong(b, g.solution[a])).map((b) => [a, b])))[0] || [];
+      if (i === undefined) return; // this puzzle has no such pair; the logic test plays sixty
+      put(i, g.solution[i]);
+      put(j, g.solution[i]);
+      button("💡 Hint").click();
+      eq(S.grid()[j], g.solution[j]);
+    });
     test("hints fill a square and cost a star; every size works", async () => {
       button("6×6 · Intermediate").click();
       button("💡 Hint").click();
@@ -1443,6 +1455,8 @@
       sq(m.to).click();
       assert(/Checkmate!/.test($(".bot-line").textContent), $(".bot-line").textContent);
       eq(CG.solved(), 1);
+      button("💡 Hint").click();
+      assert(/solved/.test($(".bot-line").textContent), `a hint after checkmate has an answer, too: ${$(".bot-line").textContent}`);
       button("Next puzzle").click();
       eq(CG.puzzle(), 1);
     });

@@ -136,6 +136,7 @@
     const next = el("button", { type: "button", className: "btn ghost small", textContent: "Puzzle ▶", "aria-label": "Next puzzle" });
     hint.addEventListener("click", () => {
       if (busy) return;
+      if (C.status(state) === "checkmate") return say(line, "You've solved this one! ✅ Tap Puzzle ▶ for the next.");
       hintAt = C.matingMoves(state)[0].from;
       say(line, `💡 ${C.PUZZLES[puzzle].tip} Look at the glowing piece.`);
       draw();

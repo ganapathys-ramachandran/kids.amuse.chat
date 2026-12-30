@@ -104,9 +104,7 @@
 
   hint.addEventListener("click", () => {
     if (!game) return;
-    // Fix a clash first, else fill the selected (or first) empty square.
-    const bad = S.conflicts(grid, game.size).find((i) => !game.puzzle[i]);
-    const i = bad != null ? bad : selected >= 0 && !grid[selected] ? selected : grid.findIndex((x) => !x);
+    const i = S.hintAt(game, grid, selected);
     if (i < 0) return;
     grid[i] = game.solution[i];
     hints += 1;
