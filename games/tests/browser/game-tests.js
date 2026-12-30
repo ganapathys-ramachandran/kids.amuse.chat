@@ -1724,6 +1724,87 @@
     });
   }
 
+  /* ---------- Learn chess ---------- */
+
+  if (GAME === "learnchess") {
+    const LC = window.LearnChess;
+    const CL = window.ChessLogic;
+    const LL = window.LearnChessLogic;
+    const sq = (name) => $$(".cb", stage)[CL.sqIndex(name)];
+    const says = () => $(".bot-line", stage).textContent;
+    test("Botty shows a pawn and a star, above the board", async () => {
+      aboveBoard(".chess");
+      eq($$(".chess-lessons button", stage).length, 8);
+      eq($$(".cb.star", stage).length, 1);
+      assert(/Botty/.test(says()), says());
+      noNull();
+    });
+    test("only the move Botty asks for is made; the next step follows", async () => {
+      sq("e3").click();
+      assert(sq("e4").classList.contains("dot"), "the star's square is open");
+      sq("e4").click();
+      eq([LC.done(), $$("button", stage).some((b) => b.textContent === "Next ▶")], [true, true]);
+      button("Next ▶").click();
+      sq("e2").click();
+      sq("e3").click();
+      assert(/may go there/.test(says()), says());
+      eq(LC.done(), false);
+      button("💡 Show me").click();
+      assert(sq("e4").classList.contains("look"), "it glows");
+      sq("e4").click();
+      button("Next ▶").click();
+      sq("e4").click();
+      sq("d5").click();
+      button("Play Botty ▶").click();
+      assert(/Pawn race/.test(says()), says());
+    });
+    test("Botty is the other player, and a move can be taken back", async () => {
+      sq("d2").click();
+      sq("d4").click();
+      assert(LC.waiting(), "Botty thinks");
+      sq("e2").click();
+      eq($$(".cb.sel", stage).length, 0, "not while Botty thinks");
+      await waitFor(() => !LC.waiting(), "Botty's move");
+      eq(LC.state().turn, "w");
+      assert(/^My pawn .* Your turn!$/.test(says()), says());
+      button("↩️ Take back").click();
+      eq(LC.state().board.join(""), CL.fromFEN(LL.LESSONS[0].game.fen).board.join(""));
+    });
+    test("a piece that walks into danger is warned once", async () => {
+      $$(".chess-lessons button", stage)[1].click();
+      button("To the game ▶").click();
+      sq("a1").click();
+      sq("a6").click();
+      assert(/Careful!/.test(says()), says());
+      eq(LC.state().board[CL.sqIndex("a1")], "R", "still at home");
+      sq("a6").click();
+      eq(LC.state().board[CL.sqIndex("a6")], "R", "the second tap is a yes");
+      button("Again 🔄").click();
+      eq([LC.waiting(), LC.state().board[CL.sqIndex("a1")]], [false, "R"], "a new game stops Botty");
+    });
+    test("the hints win the game: a tick, and the way to the next lesson", async () => {
+      for (let k = 0; k < 40 && !LC.done(); k++) {
+        button("💡 Hint").click();
+        const to = $(".cb.look", stage);
+        to.click();
+        if (/Careful/.test(says())) to.click();
+        await waitFor(() => !LC.waiting(), "Botty's move");
+      }
+      eq(LC.won(), ["rook"]);
+      assert(/✅/.test($$(".chess-lessons button", stage)[1].textContent), "a tick");
+      button("Next: Bishop ▶").click();
+      eq([LC.lesson(), LC.step()], ["bishop", 0]);
+    });
+    test("the last lesson is the whole game, with all the pieces", async () => {
+      $$(".chess-lessons button", stage)[7].click();
+      eq($$(".cb.pw, .cb.pb", stage).length, 32);
+      button("Next ▶").click();
+      sq("e1").click();
+      sq("g1").click();
+      eq(["K", "R"], [LC.state().board[CL.sqIndex("g1")], LC.state().board[CL.sqIndex("f1")]], "castled");
+    });
+  }
+
   /* ---------- Chess ---------- */
 
   if (GAME === "chess") {
@@ -1877,7 +1958,7 @@
 
   /* ---------- A little party on every win (every game) ---------- */
 
-  const WINS_IN_TESTS = { maze: 1, memory: 1, sudoku: 1, trail: 1, quilt: 1, chess: 2 };
+  const WINS_IN_TESTS = { maze: 1, memory: 1, sudoku: 1, trail: 1, quilt: 1, chess: 2, learnchess: 1 };
   test("winning: the games above celebrated each win they reached", async () => {
     const c = window.GamesUI.celebrations();
     assert(c.parties >= (WINS_IN_TESTS[GAME] || 0), `${GAME}: ${c.parties} parties`);
@@ -1902,7 +1983,7 @@
 
   /* ---------- Keyboard (every game) ---------- */
 
-  if (["sudoku", "chess", "words", "trail", "quilt", "memory", "rangoli"].includes(GAME)) {
+  if (["sudoku", "chess", "learnchess", "words", "trail", "quilt", "memory", "rangoli"].includes(GAME)) {
     test("KEYBOARD: the board is one stop for Tab, and the arrow keys reach every square", async () => {
       const search = GAME === "words" && $$("button", stage).find((b) => /Word search/.test(b.textContent));
       if (search) search.click();

@@ -38,6 +38,7 @@ PAGES = {
     "slice/index.html": "/games/slice",
     "ladders/index.html": "/games/ladders",
     "chess/index.html": "/games/chess",
+    "learnchess/index.html": "/games/learnchess",
     "pallanguzhi/index.html": "/games/pallanguzhi",
 }
 ALLOWED_EXTERNAL = {

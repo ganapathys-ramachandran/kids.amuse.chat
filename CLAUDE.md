@@ -15,7 +15,7 @@ together); private, free, no ads.
 | `home/` | `/` | Home page (no JS; the corners, then "What kind of moment is it?" links for parents), `404.html`, `styles.css`, and `CNAME` (the only one: `kids.amuse.chat`) |
 | `study/` | `/study/` | Story lessons; read `study/CLAUDE.md`. Stories are Markdown in `study/content/` |
 | `music/` | `/music/` | The instrument; read `music/CLAUDE.md` |
-| `games/` | `/games/` | 19 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
+| `games/` | `/games/` | 20 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Picture-book stories in English and Tamil (sacred stories, fables, proverbs, Tenali Raman); read `stories/CLAUDE.md` |
 | `fun/` | `/fun/` | 14 small chats: jokes, riddles, trivia, whys, twisters, story maker, kitchen, feelings, festivals, screen-off games, experiments… (user, 2026-12-27); read `fun/CLAUDE.md` |

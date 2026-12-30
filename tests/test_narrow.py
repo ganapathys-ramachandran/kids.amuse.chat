@@ -75,7 +75,7 @@ function next() {
       if (cards.some((c) => c.right > de.clientWidth)) cuts.push(`${book.className}: a card is off the page`);
       book.open = false;
     }
-    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "", "games/trace/index.html": "Skip ▶", "games/sudoku/index.html": "Put 9", "art/draw/index.html": "🧹 Clear", "art/dots/index.html": "🎲 Another one" }[page]; // what a child taps next is on the screen, on a phone and in a car
+    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "", "games/learnchess/index.html": "", "games/trace/index.html": "Skip ▶", "games/sudoku/index.html": "Put 9", "art/draw/index.html": "🧹 Clear", "art/dots/index.html": "🎲 Another one" }[page]; // what a child taps next is on the screen, on a phone and in a car
     if (tap !== undefined) {
       const d = f.contentDocument, press = (label) => [...d.querySelectorAll("main button")].find((b) => b.getAttribute("aria-label") === label || b.textContent === label);
       for (const label of page.includes("maze") ? ["up", "left", "up", "right", "up", "down", "up", "left", "up", "right"] : []) press(`Add step: ${label}`).click(); // a long program
@@ -168,6 +168,19 @@ function next() {
         const r = d.querySelector(".trail:not(.cell), .quilt").getBoundingClientRect();
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > 554) cuts.push(`${b.textContent}: the board is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
+    }
+    if (page === "games/learnchess/index.html") { // Botty's words, all of the board and its buttons, on a small phone, in every lesson
+      f.style.width = "375px"; f.style.height = "553px";
+      const d = f.contentDocument;
+      d.querySelectorAll(".chess-lessons button").forEach((b, n) => {
+        b.click();
+        for (let k = 0; k < 2; k++) {
+          const low = d.querySelector(".chess ~ .row-buttons").getBoundingClientRect().bottom;
+          if (low > 554) cuts.push(`lesson ${n + 1}: the buttons under the board end at ${Math.round(low)}`);
+          const game = [...d.querySelectorAll("#game button")].find((x) => /to the game/.test(x.textContent));
+          if (game) game.click();
+        }
+      });
     }
     if (page === "games/pallanguzhi/index.html") { // whoever plays: both rows of cups and both piles are on a small phone, without scrolling
       const d = f.contentDocument, buttons = [...d.querySelectorAll("#game > .row-buttons:first-child button")];
@@ -272,7 +285,7 @@ class NarrowPhoneTests(unittest.TestCase):
         self.assertEqual([f"{page} by {over} px" for page, _, over, *_ in found if over > 0], [], "pages wider than the phone")
         self.assertEqual({page: cuts for page, *_, cuts in found if cuts}, {}, "something is cut off at the side of a box")
         boards = {page: small for page, *_, small, _ in found if small < 999}
-        self.assertEqual(sorted(boards), [f"games/{g}/index.html" for g in ("chess", "rangoli", "words")])
+        self.assertEqual(sorted(boards), [f"games/{g}/index.html" for g in ("chess", "learnchess", "rangoli", "words")])
         self.assertEqual({p: w for p, w in boards.items() if w < 24}, {}, "squares too small for a finger")
 
     def test_music_on_a_small_phone(self):
@@ -338,6 +351,7 @@ const out = [], pages = {
   "games/slice/index.html": [".play-cover .btn", ".slice-area", ".slice-rule", ".slice-hud", ".bot-line"],
   "games/bike/index.html": [".play-cover .btn", ".bike-road", ".bike-hud", ".bike-controls", ".bot-line"],
   "games/chess/index.html": ["", ".chess", ".chess-options", ".bot-line"],
+  "games/learnchess/index.html": ["", ".chess", ".chess-lessons", ".bot-line", ".chess ~ .row-buttons"],
   "games/sudoku/index.html": ["", ".sudoku", ".numpad", ".bot-line"],
   "games/sudoku/index.html#nine": [".sizes .btn:last-child", ".sudoku", ".numpad", ".bot-line"],
   "games/maze/index.html": ["", ".robot-grid", ".robot .row-buttons", ".robot .bot-line"],
