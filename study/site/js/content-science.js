@@ -5783,7 +5783,7 @@
     },
     {
      "who": "vada",
-     "text": "Anything that makes this deal is a **simple machine**. A ramp is one, too: a longer way up, but an easier one. With wheels, things roll and don't have to scrape along."
+     "text": "A plain thing that makes this deal is called a **simple machine**. A ramp is one, too: a longer way up, but an easier one. With wheels, things roll and don't have to scrape along."
     }
    ],
    "replies": [
@@ -5803,7 +5803,7 @@
   },
   "c16home": {
    "say": [
-    "🏠 **Do it together:** lay a ruler across a pencil, like a see-saw. Put one coin at one end. Now take two more coins of the same kind. Where must they sit, so that one coin can hold up two?",
+    "🏠 **Do it together:** tape a pencil to the table, so it can't roll. Lay a ruler across it, like a see-saw. Put one coin at one end. Now take two more coins of the same kind. Where must they sit, so that one coin can hold up two?",
     "Guess first! Then slide the two coins slowly towards the middle. (About halfway is a good place to look.) No flicking: coins are bad at flying. 🪙"
    ],
    "replies": [

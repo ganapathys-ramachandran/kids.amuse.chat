@@ -61,7 +61,7 @@ Poori hopped onto the far end. And the stone went… *up!* A little.
 
 @vada: You went a long way down, and the stone went only a tiny way up. That's the deal: a **smaller push**, but over a **longer way**.
 
-@vada: Anything that makes this deal is a **simple machine**. A ramp is one, too: a longer way up, but an easier one. With wheels, things roll and don't have to scrape along.
+@vada: A plain thing that makes this deal is called a **simple machine**. A ramp is one, too: a longer way up, but an easier one. With wheels, things roll and don't have to scrape along.
 
 → [Play the game ▶](#c16game)
 → [Try it at home 🏠](#c16home)
@@ -69,7 +69,7 @@ Poori hopped onto the far end. And the stone went… *up!* A little.
 
 ## c16home
 
-🏠 **Do it together:** lay a ruler across a pencil, like a see-saw. Put one coin at one end. Now take two more coins of the same kind. Where must they sit, so that one coin can hold up two?
+🏠 **Do it together:** tape a pencil to the table, so it can't roll. Lay a ruler across it, like a see-saw. Put one coin at one end. Now take two more coins of the same kind. Where must they sit, so that one coin can hold up two?
 
 Guess first! Then slide the two coins slowly towards the middle. (About halfway is a good place to look.) No flicking: coins are bad at flying. 🪙
 
