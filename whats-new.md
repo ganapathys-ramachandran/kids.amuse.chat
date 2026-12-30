@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-29 | 🖋️ | Ganesha's pen | a story: a very, very long one | stories/little-gods/ganesha-writes/ |
 | 2026-12-29 | 🍚 | Kubera's feast | a story: can anyone fill up Ganesha? | stories/little-gods/kuberas-feast/ |
 | 2026-12-29 | ✏️ | Write a paragraph | Magic pencil, in seven languages | games/trace/ |
 | 2026-12-29 | 🦢 | Five Nalas | a story: which one is the real one? | stories/mahabharata/damayanti/ |
@@ -13,4 +14,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-28 | 🔢 | Join the dots | count along: what is hiding? | art/dots/ |
 | 2026-12-28 | 🏆 | Chess puzzles | win in one move, 30 times | games/chess/ |
 | 2026-12-28 | 🎲 | Snakes & Ladders | now for two, three or four | games/ladders/ |
-| 2026-12-28 | 🎹 | Play it by heart | learn a song, then hide the help | music/ |
