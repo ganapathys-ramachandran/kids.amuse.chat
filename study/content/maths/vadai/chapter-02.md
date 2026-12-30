@@ -81,6 +81,14 @@ So the dosa was cut into quarters, all the same size. One for Idly, one for Poor
 Four quarters make one whole dosa again: 4/4 = 1. Nothing got lost!
 
 → [Chapter 2 quiz ▶](#c2q1)
+→ [Try it at home 🏠](#c2home)
+→ [Chapter 2 start](#maths2)
+
+## c2home
+
+🏠 **Do it together:** share one roti, or one biscuit, between two. One person breaks it, and the *other* one picks first. Watch how carefully it gets broken! Can you make quarters, too?
+
+→ [Chapter 2 quiz ▶](#c2q1)
 → [Chapter 2 start](#maths2)
 
 ## c2q1 @pongal

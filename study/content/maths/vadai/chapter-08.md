@@ -85,6 +85,14 @@ Three toes in front, one behind. These aren't shoes. These are **bird feet**! �
 A black feather. Sharp eyes. A love of shiny things. But which bird? We need *proof*.
 
 → [Chapter 8 quiz ▶](#c8q1)
+→ [Try it at home 🏠](#c8home)
+→ [Chapter 8 start](#maths8)
+
+## c8home
+
+🏠 **Do it together:** go on a shape hunt! Find a circle, a square, a rectangle and a triangle without leaving the room. The triangle is the hard one. (Yes, a samosa counts.) 📐
+
+→ [Chapter 8 quiz ▶](#c8q1)
 → [Chapter 8 start](#maths8)
 
 ## c8q1 @pongal

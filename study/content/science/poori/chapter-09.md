@@ -104,6 +104,14 @@ In 2023, India's Chandrayaan-3 landed near the Moon's south pole. It all started
 That's me! And that's *you*. Never stop asking, scientist! 🏅
 
 → [Chapter 9 quiz ▶](#c9q1)
+→ [Try it at home 🏠](#c9home)
+→ [Chapter 9 start](#science9)
+
+## c9home
+
+🏠 **Do it together:** be the Earth! Stand a torch on a shelf in a dark room: that's the Sun. Turn round slowly on the spot. Light on your tummy? It's day. Light on your back? It's night! Just don't look straight into the torch. 🔦
+
+→ [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#science9)
 
 ## c9q1 @pongal

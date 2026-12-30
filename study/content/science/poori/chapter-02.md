@@ -45,7 +45,7 @@ What? The coconut is much heavier than the coin! My prediction was wrong. 😮
 
 The coin is small but packed tight with metal. It's heavy for its size, so it sinks.
 
-A coconut is big, with air and light husk inside. It's light for its size, so it floats. Like me. I'm mostly air!
+A coconut is big, with a light, fluffy husk around it and air in the middle. It's light for its size, so it floats. Like me. I'm mostly air!
 
 → [A question for you ▶](#c2ask)
 → [Chapter 2 start](#science2)

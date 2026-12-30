@@ -100,6 +100,7 @@
     "c1askYes",
     "c1askNo",
     "c1found",
+    "c1home",
     "c1q1",
     "c1q1Yes",
     "c1q1No",
@@ -137,6 +138,7 @@
     "c2askNo",
     "c2game",
     "c2share",
+    "c2home",
     "c2q1",
     "c2q1Yes",
     "c2q1No",
@@ -174,6 +176,7 @@
     "c3askNo",
     "c3game",
     "c3end",
+    "c3home",
     "c3q1",
     "c3q1Yes",
     "c3q1No",
@@ -212,6 +215,7 @@
     "c4askNo",
     "c4game",
     "c4clue",
+    "c4home",
     "c4q1",
     "c4q1Yes",
     "c4q1No",
@@ -250,6 +254,7 @@
     "c5askNo",
     "c5game",
     "c5clue",
+    "c5home",
     "c5q1",
     "c5q1Yes",
     "c5q1No",
@@ -287,6 +292,7 @@
     "c6askNo",
     "c6game",
     "c6clue",
+    "c6home",
     "c6q1",
     "c6q1Yes",
     "c6q1No",
@@ -324,6 +330,7 @@
     "c7askNo",
     "c7game",
     "c7clue",
+    "c7home",
     "c7q1",
     "c7q1Yes",
     "c7q1No",
@@ -362,6 +369,7 @@
     "c8askNo",
     "c8game",
     "c8clue",
+    "c8home",
     "c8q1",
     "c8q1Yes",
     "c8q1No",
@@ -400,6 +408,7 @@
     "c9game",
     "c9end",
     "c9medal",
+    "c9home",
     "c9q1",
     "c9q1Yes",
     "c9q1No",
@@ -1113,6 +1122,25 @@
      "to": "c1q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c1home"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "maths1"
+    }
+   ]
+  },
+  "c1home": {
+   "say": [
+    "🏠 **Do it together:** find something at home that sits in rows: window panes, floor tiles, a baking tray. Say it the short way, like *3 times 4*. Then tilt your heads sideways. Now it's *4 times 3*!"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 quiz ▶",
+     "to": "c1q1"
+    },
+    {
      "label": "Chapter 1 start",
      "to": "maths1"
     }
@@ -1409,6 +1437,25 @@
      "to": "c2q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c2home"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "maths2"
+    }
+   ]
+  },
+  "c2home": {
+   "say": [
+    "🏠 **Do it together:** share one roti, or one biscuit, between two. One person breaks it, and the *other* one picks first. Watch how carefully it gets broken! Can you make quarters, too?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 2 quiz ▶",
+     "to": "c2q1"
+    },
+    {
      "label": "Chapter 2 start",
      "to": "maths2"
     }
@@ -1689,6 +1736,25 @@
      "text": "**Surprise!** 🎉 We made the trail! It's a thank-you party for our detective."
     },
     "30 idlis on 6 plates, one dosa in fair quarters, and lamps in a pattern: red, gold, red, gold. Best case ever."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 3 quiz ▶",
+     "to": "c3q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c3home"
+    },
+    {
+     "label": "Chapter 3 start",
+     "to": "maths3"
+    }
+   ]
+  },
+  "c3home": {
+   "say": [
+    "🏠 **Do it together:** count the shoes by the door. Odd or even? Then lay a trail of spoons and cups: spoon, spoon, cup, spoon, spoon… The other person carries on. Now make a sneakier one!"
    ],
    "replies": [
     {
@@ -2009,6 +2075,25 @@
      "to": "c4q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c4home"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "maths4"
+    }
+   ]
+  },
+  "c4home": {
+   "say": [
+    "🏠 **Do it together:** grab a big handful of dry beans, and everybody guesses how many. Now make little heaps of ten. Count the heaps, then the loose ones. That's your number! Closest guess wins. (Then the beans go back in the jar.)"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz ▶",
+     "to": "c4q1"
+    },
+    {
      "label": "Chapter 4 start",
      "to": "maths4"
     }
@@ -2307,6 +2392,25 @@
     "So the thirteenth laddu was the remainder. Nobody's laddu. It sat on the plate, near the open window.",
     "*Vadai leaned over. There were yellow crumbs on the windowsill. And next to them, one shiny coin.* 🪙",
     "A thief who **pays**? This is getting strange."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz ▶",
+     "to": "c5q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c5home"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "maths5"
+    }
+   ]
+  },
+  "c5home": {
+   "say": [
+    "🏠 **Do it together:** share some grapes or biscuits, one at a time, until it can't go round again. How many each? Is there a remainder? The hard part is deciding who gets it. 🍇"
    ],
    "replies": [
     {
@@ -2622,6 +2726,25 @@
      "to": "c6q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c6home"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "maths6"
+    }
+   ]
+  },
+  "c6home": {
+   "say": [
+    "🏠 **Do it together:** open a shop on the table! Put prices on three things, and pay with real coins or paper ones. The shopkeeper counts up to find the change. Then swap: now the grown-up is the shopkeeper. 🛍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz ▶",
+     "to": "c6q1"
+    },
+    {
      "label": "Chapter 6 start",
      "to": "maths6"
     }
@@ -2919,6 +3042,25 @@
      "to": "c7q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c7home"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "maths7"
+    }
+   ]
+  },
+  "c7home": {
+   "say": [
+    "🏠 **Do it together:** how long is a minute? Everybody shuts their eyes, and one person watches the clock and says *go*. Put your hand up when you think a minute is over. Who was closest?"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz ▶",
+     "to": "c7q1"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "maths7"
     }
@@ -3208,6 +3350,25 @@
     "*Three thin lines at the front, spread out. One line at the back. Again and again, with a little hop between.*",
     "Three toes in front, one behind. These aren't shoes. These are **bird feet**! 🐦",
     "A black feather. Sharp eyes. A love of shiny things. But which bird? We need *proof*."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz ▶",
+     "to": "c8q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c8home"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "maths8"
+    }
+   ]
+  },
+  "c8home": {
+   "say": [
+    "🏠 **Do it together:** go on a shape hunt! Find a circle, a square, a rectangle and a triangle without leaving the room. The triangle is the hard one. (Yes, a samosa counts.) 📐"
    ],
    "replies": [
     {
@@ -3520,6 +3681,25 @@
     },
     "You read big numbers, shared laddus, counted change, read a clock, named shapes and made sense of data.",
     "That isn't just maths. That's **detective work**, and you did it! 🕵️🏅"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c9home"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "maths9"
+    }
+   ]
+  },
+  "c9home": {
+   "say": [
+    "🏠 **Do it together:** ask everybody at home: *dosa or idli?* Make one tally mark for each answer, then draw the two bars. Is it too close to call? Phone somebody for one more vote! ☎️"
    ],
    "replies": [
     {

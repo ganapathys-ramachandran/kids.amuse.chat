@@ -78,6 +78,14 @@ The trail goes on and on. Find each jump! 👣
 30 idlis on 6 plates, one dosa in fair quarters, and lamps in a pattern: red, gold, red, gold. Best case ever.
 
 → [Chapter 3 quiz ▶](#c3q1)
+→ [Try it at home 🏠](#c3home)
+→ [Chapter 3 start](#maths3)
+
+## c3home
+
+🏠 **Do it together:** count the shoes by the door. Odd or even? Then lay a trail of spoons and cups: spoon, spoon, cup, spoon, spoon… The other person carries on. Now make a sneakier one!
+
+→ [Chapter 3 quiz ▶](#c3q1)
 → [Chapter 3 start](#maths3)
 
 ## c3q1 @pongal

@@ -83,6 +83,14 @@ At half past four, something bumped the clock. It must have been in a hurry.
 Nobody could climb that high. Unless… *they didn't climb.*
 
 → [Chapter 7 quiz ▶](#c7q1)
+→ [Try it at home 🏠](#c7home)
+→ [Chapter 7 start](#maths7)
+
+## c7home
+
+🏠 **Do it together:** how long is a minute? Everybody shuts their eyes, and one person watches the clock and says *go*. Put your hand up when you think a minute is over. Who was closest?
+
+→ [Chapter 7 quiz ▶](#c7q1)
 → [Chapter 7 start](#maths7)
 
 ## c7q1 @pongal

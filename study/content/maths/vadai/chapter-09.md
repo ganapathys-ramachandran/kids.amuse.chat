@@ -93,6 +93,14 @@ You read big numbers, shared laddus, counted change, read a clock, named shapes 
 That isn't just maths. That's **detective work**, and you did it! 🕵️🏅
 
 → [Chapter 9 quiz ▶](#c9q1)
+→ [Try it at home 🏠](#c9home)
+→ [Chapter 9 start](#maths9)
+
+## c9home
+
+🏠 **Do it together:** ask everybody at home: *dosa or idli?* Make one tally mark for each answer, then draw the two bars. Is it too close to call? Phone somebody for one more vote! ☎️
+
+→ [Chapter 9 quiz ▶](#c9q1)
 → [Chapter 9 start](#maths9)
 
 ## c9q1 @pongal

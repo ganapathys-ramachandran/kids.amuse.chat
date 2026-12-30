@@ -78,6 +78,7 @@
     "c1askNo",
     "c1puff",
     "c1game",
+    "c1home",
     "c1q1",
     "c1q1Yes",
     "c1q1No",
@@ -383,6 +384,7 @@
     "c9game",
     "c9end",
     "c9medal",
+    "c9home",
     "c9q1",
     "c9q1Yes",
     "c9q1No",
@@ -1074,6 +1076,10 @@
      "to": "c1q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c1home"
+    },
+    {
      "label": "Chapter 1 start",
      "to": "science1"
     }
@@ -1093,6 +1099,21 @@
     },
     {
      "label": "Chapter 1 quiz",
+     "to": "c1q1"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "science1"
+    }
+   ]
+  },
+  "c1home": {
+   "say": [
+    "🏠 **Do it together:** put an ice cube on a plate. Everybody guesses how long until it's all water. Then leave the little puddle in a sunny place and look again tomorrow. Solid, liquid… and where did it go? 🧊"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 quiz ▶",
      "to": "c1q1"
     },
     {
@@ -1312,7 +1333,7 @@
      "text": "Here's the secret. It isn't only how heavy a thing is. It's how heavy it is **for its size**."
     },
     "The coin is small but packed tight with metal. It's heavy for its size, so it sinks.",
-    "A coconut is big, with air and light husk inside. It's light for its size, so it floats. Like me. I'm mostly air!"
+    "A coconut is big, with a light, fluffy husk around it and air in the middle. It's light for its size, so it floats. Like me. I'm mostly air!"
    ],
    "replies": [
     {
@@ -3658,6 +3679,25 @@
     },
     "In 2023, India's Chandrayaan-3 landed near the Moon's south pole. It all started with someone looking up and asking *why?*",
     "That's me! And that's *you*. Never stop asking, scientist! 🏅"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz ▶",
+     "to": "c9q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c9home"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "science9"
+    }
+   ]
+  },
+  "c9home": {
+   "say": [
+    "🏠 **Do it together:** be the Earth! Stand a torch on a shelf in a dark room: that's the Sun. Turn round slowly on the spot. Light on your tummy? It's day. Light on your back? It's night! Just don't look straight into the torch. 🔦"
    ],
    "replies": [
     {

@@ -97,6 +97,14 @@ One murukku is missing too! And what's this, stuck to the packet?
 *It was small, soft and black. A feather.* 🪶
 
 → [Chapter 4 quiz ▶](#c4q1)
+→ [Try it at home 🏠](#c4home)
+→ [Chapter 4 start](#maths4)
+
+## c4home
+
+🏠 **Do it together:** grab a big handful of dry beans, and everybody guesses how many. Now make little heaps of ten. Count the heaps, then the loose ones. That's your number! Closest guess wins. (Then the beans go back in the jar.)
+
+→ [Chapter 4 quiz ▶](#c4q1)
 → [Chapter 4 start](#maths4)
 
 ## c4q1 @pongal

@@ -96,6 +96,7 @@ I'm full of steam. I always knew I was special.
 @pongal: Hot oil and steam can burn you, so frying is a job for grown-ups. Scientists watch from far back. 🧑‍🍳
 
 → [Chapter 1 quiz ▶](#c1q1)
+→ [Try it at home 🏠](#c1home)
 → [Chapter 1 start](#science1)
 
 ## c1game
@@ -106,6 +107,13 @@ Solid, liquid or gas? Help me sort them! 🧊💧🌬️
 
 → [Next clue: water! ▶](#c1water)
 → [Chapter 1 quiz](#c1q1)
+→ [Chapter 1 start](#science1)
+
+## c1home
+
+🏠 **Do it together:** put an ice cube on a plate. Everybody guesses how long until it's all water. Then leave the little puddle in a sunny place and look again tomorrow. Solid, liquid… and where did it go? 🧊
+
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#science1)
 
 ## c1q1 @pongal

@@ -91,6 +91,14 @@ Not quite! 2 + 5 counts trays and idlis together. We want two lots of five: 2 ×
 @idly: We were only going for a walk! 🚶 Sorry, everyone.
 
 → [Chapter 1 quiz ▶](#c1q1)
+→ [Try it at home 🏠](#c1home)
+→ [Chapter 1 start](#maths1)
+
+## c1home
+
+🏠 **Do it together:** find something at home that sits in rows: window panes, floor tiles, a baking tray. Say it the short way, like *3 times 4*. Then tilt your heads sideways. Now it's *4 times 3*!
+
+→ [Chapter 1 quiz ▶](#c1q1)
 → [Chapter 1 start](#maths1)
 
 ## c1q1 @pongal

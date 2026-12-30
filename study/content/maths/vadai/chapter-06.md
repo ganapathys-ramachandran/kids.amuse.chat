@@ -84,6 +84,14 @@ So our thief takes small, round snacks and leaves shiny things. But who finds sh
 When, exactly? A detective needs the **time**!
 
 → [Chapter 6 quiz ▶](#c6q1)
+→ [Try it at home 🏠](#c6home)
+→ [Chapter 6 start](#maths6)
+
+## c6home
+
+🏠 **Do it together:** open a shop on the table! Put prices on three things, and pay with real coins or paper ones. The shopkeeper counts up to find the change. Then swap: now the grown-up is the shopkeeper. 🛍️
+
+→ [Chapter 6 quiz ▶](#c6q1)
 → [Chapter 6 start](#maths6)
 
 ## c6q1 @pongal

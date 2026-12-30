@@ -91,6 +91,14 @@ So the thirteenth laddu was the remainder. Nobody's laddu. It sat on the plate, 
 A thief who **pays**? This is getting strange.
 
 → [Chapter 5 quiz ▶](#c5q1)
+→ [Try it at home 🏠](#c5home)
+→ [Chapter 5 start](#maths5)
+
+## c5home
+
+🏠 **Do it together:** share some grapes or biscuits, one at a time, until it can't go round again. How many each? Is there a remainder? The hard part is deciding who gets it. 🍇
+
+→ [Chapter 5 quiz ▶](#c5q1)
 → [Chapter 5 start](#maths5)
 
 ## c5q1 @pongal

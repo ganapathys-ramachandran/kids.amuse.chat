@@ -73,6 +73,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   - Maths (Vadai): 1 times tables as rows, 2 fractions, 3 patterns/odd/even; then one mystery (Pongal's golden spoon; a crow took it):
     4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart. Those are Beginner; since 2026-12-27
     (user: "beginner intermediate and high") Intermediate = 10 percentages, 11 area/perimeter, 12 below zero; High = 13 x, 14 angles, 15 chance.
+    Since 2026-12-30 chapters 1-9 have one, too, and so do Science 1 and 9 (`TogetherTests`): things every home has, no cooking.
     Chapters 10-15 each have a 🏠 "Do it together" scene (`c<n>home`) for the parent and child, away from the screen.
   - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,
     6 sound, 7 the body, 8 water cycle, 9 space. Home experiments carry a safety line where one is needed.
