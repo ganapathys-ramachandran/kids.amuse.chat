@@ -2799,6 +2799,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "ganesha-writes",
+  "title": "Ganesha and the Very Long Story",
+  "picture": "🐘✍️",
+  "riddle": "Ganesha's pen broke, but he didn't stop. What did he write with after that?",
+  "hint": "An elephant has two of them, long and white. Ganesha has only one whole one.",
+  "answer": "tusk"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "ganesha-writes",
+  "title": "விநாயகரும் மிக நீண்ட கதையும்",
+  "picture": "🐘✍️",
+  "riddle": "விநாயகரின் எழுதுகோல் உடைந்தது. ஆனால் அவர் நிறுத்தவில்லை. பிறகு எதால் எழுதினார்?",
+  "hint": "யானைக்கு இது இரண்டு இருக்கும். நீளமாக, வெள்ளையாக இருக்கும். விநாயகருக்கு முழுதாக இருப்பது ஒன்றுதான்.",
+  "answer": "தந்தம்"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
