@@ -96,7 +96,7 @@
     if (state) state = N.turn(state, d);
     if (!waiting) return;
     waiting = false;
-    line.textContent = `Eat the letters of ${row.picture} in order. First: ${state.word[0]}!`;
+    line.textContent = `Eat the letters of ${row.picture} in order. ${state.got ? "Next" : "First"}: ${state.word[state.got]}!`;
     timer = setInterval(tick, speed);
   }
 
@@ -106,6 +106,14 @@
       e.preventDefault();
       steer(d);
     }
+  });
+  // Somebody went to another app, or the screen went dark: stand still again until the next arrow.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden || !timer) return;
+    clearInterval(timer);
+    timer = 0;
+    waiting = true;
+    line.textContent = "Paused. Tap an arrow, and off we go again!";
   });
   go.addEventListener("click", start);
   newRound(false);

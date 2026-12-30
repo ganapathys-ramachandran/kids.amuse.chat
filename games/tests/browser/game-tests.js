@@ -872,6 +872,18 @@
       button("Turn up").click();
       assert(G2.moving(), "and off it goes");
       eq(G2.state().dir, "up");
+      const away = (hidden) => { // another app, or a locked screen
+        Object.defineProperty(document, "hidden", { value: hidden, configurable: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      };
+      away(true);
+      const left = JSON.stringify(G2.state().body);
+      await sleep(900);
+      away(false);
+      eq([G2.running(), G2.moving(), JSON.stringify(G2.state().body)], [true, false, left], "it waits for whoever went away");
+      assert(/^Paused\. Tap an arrow/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      button("Turn up").click();
+      assert(G2.moving() && $(".bot-line").textContent.includes(G2.state().word[G2.state().got]), "and on it goes, to the letter it needs");
       await waitFor(() => !G2.running(), "the round to end", 60000);
       assert(/Bonk|Ouch|You spelled/.test($(".bot-line").textContent), $(".bot-line").textContent);
       assert(/Try again|Next word/.test(button("▶ Try again") ? "Try again" : button("▶ Next word") ? "Next word" : ""), "restart offered");
