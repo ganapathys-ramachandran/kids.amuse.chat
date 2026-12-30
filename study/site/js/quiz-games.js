@@ -43,7 +43,7 @@
   };
 
   function clockFace([h, m]) {
-    const face = svg("svg", { viewBox: "0 0 200 200", class: "quiz-svg", role: "img", "aria-label": `A clock. The long hand points at ${m / 5 || 12}. The short hand ${m ? `is just after ${h}` : `points at ${h}`}.` });
+    const face = svg("svg", { viewBox: "0 0 200 200", class: "quiz-svg", role: "img", "aria-label": Q.hands([h, m]) });
     face.append(svg("circle", { cx: 100, cy: 100, r: 94, class: "clock-face" }));
     for (let i = 1; i <= 12; i++) {
       const [x, y] = around(100, 100, 76, i * 30);

@@ -113,6 +113,11 @@
   const hour = (h) => ((h + 11) % 12) + 1;
   const digital = (h, m) => `${hour(h)}:${String(m).padStart(2, "0")}`;
   const spoken = (h, m) => ({ 0: `${h} o'clock`, 15: `quarter past ${h}`, 30: `half past ${h}`, 45: `quarter to ${hour(h + 1)}` })[m];
+  // The two hands in words, for a child who can't see the clock. At a quarter to four the short hand is nearly at the 4.
+  function hands([h, m]) {
+    const short = { 0: `points at ${h}`, 15: `is just after ${h}`, 30: `is halfway from ${h} to ${hour(h + 1)}`, 45: `is almost at ${hour(h + 1)}` }[m];
+    return `A clock. The long hand points at ${m / 5 || 12}. The short hand ${short}.`;
+  }
   function clocks(rand, n = 4) {
     return different(n, () => [1 + pick(rand, 12), 15 * pick(rand, 4)], String).map(([h, m]) => {
       const mixed = digital(m / 5 || 12, (h % 12) * 5);
@@ -278,7 +283,8 @@
         return withOptions({ ask: "What does this one mean?", word: { text: r.letter, lang, sound: r.sound }, why: `${r.letter} (${r.sound}) = ${r.meaning}` },
           means(r), own.map(means), rand);
       }
-      const others = own.filter((o) => o.word !== "-" && !o.word.includes(r.letter));
+      const has = (text) => text.toLowerCase().includes(r.letter.toLowerCase()); // Baum has a b, too: German nouns start with a capital
+      const others = own.filter((o) => o.word !== "-" && !has(o.word));
       return withOptions({ ask: "Which word has this letter in it?", word: { text: r.letter, lang, sound: r.sound }, optionLang: lang, why: `${r.word} (${r.wordsound}) = ${r.meaning}` },
         label(r), others.map(label), rand);
     });
@@ -292,7 +298,7 @@
         r.letter, own.map((o) => o.letter), rand));
   }
 
-  const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, shapes, charts, percents, areas, temps, boxes, angles, chances, groups, words, letters, joins, FRACTIONS };
+  const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

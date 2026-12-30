@@ -276,3 +276,22 @@ test("long words are drawn smaller, so none breaks in the middle on a phone", ()
   for (const w of ["விளையாடுகிறேன்", "நாளை விளையாடுவேன்", "क्रीडिष्यामि"]) assert.ok(Q.isLong(w), w);
   for (const w of ["வணக்கம்", "தண்ணீர் மேலே வந்தது", "你好"]) assert.ok(!Q.isLong(w), w);
 });
+
+test("letters: only one of the words has the letter in it, big or small (Baum has a b, too)", () => {
+  for (const [lang, set] of [...new Set(LETTERS.map((r) => `${r.lang} ${r.set}`))].map((k) => k.split(" "))) {
+    for (let seed = 1; seed <= 100; seed++) {
+      for (const round of set === "joins" ? [] : Q.letters(LETTERS, lang, set, seeded(seed))) {
+        if (round.ask !== "Which word has this letter in it?") continue;
+        const having = round.options.filter((o) => o.toLowerCase().includes(round.word.text.toLowerCase()));
+        assert.deepEqual(having, [round.options[round.answer]], `${lang} ${round.word.text}`);
+      }
+    }
+  }
+});
+
+test("clock: the hands in words are where the hands are", () => {
+  assert.match(Q.hands([3, 45]), /long hand points at 9. The short hand is almost at 4/);
+  assert.match(Q.hands([12, 30]), /at 6. .*halfway from 12 to 1/);
+  assert.match(Q.hands([7, 0]), /at 12. .*points at 7/);
+  assert.match(Q.hands([12, 15]), /at 3. .*just after 12/);
+});
