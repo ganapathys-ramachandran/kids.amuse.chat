@@ -73,10 +73,12 @@ together); private, free, no ads.
 - **Big letters** (2026-12-29): a phone whose letters are set to 150% or 200% (many grandparents'). `rem` follows that setting, in media queries too, so `max-width: 18rem`
   and `14rem` rules are only for them, never for an ordinary phone. The header scrolls away from 150% up. `tests/test_big_letters.py` opens ten kinds of page both ways, with letters as wide as GitHub's and some phones' (`WIDE` in `tests/test_narrow.py`; without them it passed on a Mac and stopped the 14:34 ship: any new test that measures a page needs them). Use `min(13rem, 100%)` for a column's smallest width.
 - **Weight** (measured 2026-12-28, compressed): a story page is at most 130 KB, nearly all its picture; Magic pencil 97 KB, a lesson 66 KB, the bookshelf 32 KB
-  (its 175 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
+  (its 177 covers are `loading="lazy"`), everything else under 40 KB. Nothing needed slimming; keep it so.
 - Colours: text needs 4.5 to 1 against its background, in light and dark mode (`tests/test_contrast.py` checks each stylesheet's named colours).
 - **On paper** (2026-12-28): dark colours are `@media screen and (prefers-color-scheme: dark)`, so paper is always black on white (tested). A story prints whole,
   with its picture, the lesson and the question, without buttons or answers (two sheets); a colouring page, Join the dots and a tracing sheet take one sheet each.
+- **Colour blindness** (2026-12-29; about 1 boy in 12): never tell anything by colour alone. All games were looked at as with red-green colour blindness: drums have names, a tapped colour says
+  its name, Magic pencil's green dot has its number, and a clash in Sudoku has a wavy line as well as red (tested).
 - In dark mode a colour that changes must never meet one that doesn't (white words on `--good`, `--fg` on a pale spot): `tests/test_contrast.py` finds them.
 - **Dark emoji in the dark** (2026-12-29): 👣 🐾 🌑 🎶 🐜 and a black cat all but vanished on a dark card. An element that holds only emoji (`.page .art`, `.who`, `.quiz-emoji`, `.abc-picture`,
   the picture beside Magic pencil's words) gets a thin light edge in dark mode (tested). Add a new one to its rule at the end of that part's `styles.css`.

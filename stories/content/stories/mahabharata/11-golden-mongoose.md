@@ -1,5 +1,5 @@
 ---
-title: 10. The Half-Golden Mongoose
+title: 11. The Half-Golden Mongoose
 emoji: ✨🌾
 summary: At King Yudhishthira's grandest feast, a half-golden mongoose walks in. He tells everyone about a much smaller dinner that he can't forget.
 moral: A small gift, given with your whole heart, can be bigger than a grand one.
