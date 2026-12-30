@@ -110,6 +110,10 @@
         const b = (text) => buttons().find((x) => x.textContent === text);
         b(card.steps[2]).click();
         assert(/Not yet/.test(line.textContent), line.textContent);
+        assert(!card.querySelector(".glow"), "one miss: try again");
+        b(card.steps[2]).click();
+        assert(card.querySelectorAll(".glow").length === 1 && b(card.steps[0]).matches(".glow"), "two misses: the right one glows");
+        assert(/glowing/.test(line.textContent), line.textContent);
         for (const s of card.steps) b(s).click();
       } else {
         const total = Number(card.querySelector(".quiz-count").textContent.split(" of ")[1]);

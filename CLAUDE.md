@@ -96,7 +96,7 @@ together); private, free, no ads.
 - In dark mode a colour that changes must never meet one that doesn't (white words on `--good`, `--fg` on a pale spot): `tests/test_contrast.py` finds them.
 - **Dark emoji in the dark** (2026-12-29): 👣 🐾 🌑 🎶 🐜 and a black cat all but vanished on a dark card. An element that holds only emoji (`.page .art`, `.who`, `.quiz-emoji`, `.abc-picture`,
   the picture beside Magic pencil's words) gets a thin light edge in dark mode (tested). Add a new one to its rule at the end of that part's `styles.css`.
-- **Old phones and emoji** (2026-12-29): a phone shows an empty box for emoji newer than itself, so none here came after 2020 (`tests/test_old_phones.py`): 🌸 not the lotus of 2021, 🐴 not the donkey of 2022.
+- **Old phones and emoji** (2026-12-29): a phone shows an empty box for emoji newer than itself, so none here came after 2020 (`tests/test_old_phones.py`): 🌸 not the lotus of 2021, 🐴 not the donkey of 2022, and 🐦 for a crow (the black bird of 2022 falls apart into 🐦 and ⬛).
 - **Old browsers** (2026-12-29): everything works from about the end of 2020 (Chrome 86, Safari 14). `tests/test_older_browsers.py` refuses newer functions (`.at()`, `Object.hasOwn`…), `svh` without a `vh` before it,
   `:has()` in a list with other selectors, and `color-mix()` without a plain colour in the `@supports not` block at the end of the stylesheet.
 - Dark mode: a card with a fixed pale background must also fix its text colour, or use a token (user, 2026-12-14: the stories'

@@ -136,7 +136,7 @@
   }
 
   /* Maths 9: read a bar chart of who came to the window. The bars are all different, so one is tallest. */
-  const VISITORS = Object.freeze([["🐦‍⬛", "crow"], ["🦜", "parrot"], ["🐿️", "squirrel"], ["🕊️", "pigeon"]]);
+  const VISITORS = Object.freeze([["🐦", "crow"], ["🦜", "parrot"], ["🐿️", "squirrel"], ["🕊️", "pigeon"]]);
   function charts(rand) {
     const draw = () => {
       const heights = shuffle([1, 2, 3, 4, 5, 6, 7, 8], rand);

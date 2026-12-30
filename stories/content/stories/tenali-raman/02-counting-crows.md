@@ -1,6 +1,6 @@
 ---
 title: How Many Crows in the City?
-emoji: 🐦‍⬛🔢
+emoji: 🐦🔢
 summary: The king asks a question nobody can answer: how many crows live in Vijayanagara? Raman has an answer, and an answer for every doubt.
 moral: A quick, cheerful mind can solve even silly problems.
 ask: Was Raman's answer true, or only funny? What would you have said to the king?
@@ -20,10 +20,10 @@ The ministers looked at each other. How could anyone count crows? They flew abou
 ## 🙋😄
 Tenali Raman stood up. "Your Majesty, there are exactly ninety thousand, nine hundred and ninety-nine crows in Vijayanagara."
 
-## 🧐🐦‍⬛
+## 🧐🐦
 "Really?" said the king. "And if I count them and find fewer?" "Then some crows have gone to visit their relatives in other towns," said Raman.
 
-## 🐦‍⬛🐦‍⬛
+## 🐦🐦
 "And if I find more?" "Then some crows from other towns have come to visit their relatives here, Your Majesty!"
 
 ## 😂👑

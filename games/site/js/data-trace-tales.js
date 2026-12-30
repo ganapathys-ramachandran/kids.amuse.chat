@@ -317,7 +317,7 @@
   "shelf": "😄 Tenali Raman",
   "story": "counting-crows",
   "title": "How Many Crows in the City?",
-  "picture": "🐦‍⬛🔢",
+  "picture": "🐦🔢",
   "riddle": "The king asked Raman to count something. What was it?",
   "hint": "They are black, and they shout caw, caw!",
   "answer": "crows"
@@ -328,7 +328,7 @@
   "shelf": "😄 தெனாலி ராமன்",
   "story": "counting-crows",
   "title": "நகரத்தில் எத்தனை காகங்கள்?",
-  "picture": "🐦‍⬛🔢",
+  "picture": "🐦🔢",
   "riddle": "அரசர் ராமனை எதை எண்ணச் சொன்னார்?",
   "hint": "கறுப்பாக இருக்கும். கா கா என்று கத்தும்.",
   "answer": "காகம்"

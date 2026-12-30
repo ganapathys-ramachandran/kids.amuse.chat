@@ -220,13 +220,20 @@
 
       function begin() {
         let at = 0;
+        let misses = 0;
         done.replaceChildren();
         again.hidden = true;
         line.textContent = words.first;
         pile.replaceChildren(...Q.shuffle(steps, rand).map((text) => {
           const b = el("button", { type: "button", textContent: text });
           b.addEventListener("click", () => {
-            if (text !== steps[at]) return say(line, words.early);
+            if (text !== steps[at]) {
+              misses++; // nobody gets stuck: after two misses in a row, the right one glows
+              if (misses < 2) return say(line, words.early);
+              [...pile.children].find((x) => x.textContent === steps[at]).classList.add("glow");
+              return say(line, `${words.early} Psst: one of them is glowing. ✨`);
+            }
+            misses = 0;
             at++;
             b.remove();
             done.append(el("li", { textContent: text }));

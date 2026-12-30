@@ -86,7 +86,7 @@
   const BIAS = {
     clues: {
       ginger: "Ginger fur",
-      black: "Black fur",
+      black: "Black all over",
       white: "White fur",
       pointy: "Pointy ears",
       floppy: "Floppy ears",
@@ -97,7 +97,7 @@
       { id: "ginger1", who: "🐈", name: "Ginger cat", isCat: true, clues: ["ginger", "pointy"] },
       { id: "ginger2", who: "🐈", name: "Another ginger cat", isCat: true, clues: ["ginger", "pointy"] },
       { id: "blackdog", who: "🐕", name: "Black dog", isCat: false, clues: ["black", "floppy"] },
-      { id: "crow", who: "🐦‍⬛", name: "Crow", isCat: false, clues: ["black", "beak"] },
+      { id: "crow", who: "🐦", name: "Crow", isCat: false, clues: ["black", "beak"] },
       { id: "blacksheep", who: "🐑", name: "Black sheep", isCat: false, clues: ["black", "floppy"] },
     ],
     // More kinds of cats (and a ginger not-cat) make the examples fair.

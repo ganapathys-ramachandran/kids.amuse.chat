@@ -420,6 +420,7 @@ body { word-spacing: 0.06em; }
 .quiz-blocks .one { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #69db7c; }
 .quiz-choices { margin-bottom: 0.2rem; }
 .quiz-choices button:disabled { opacity: 0.45; cursor: default; }
+.quiz-choices button.glow { background: #ffe066; color: #2b2622; border: 4px solid #2b2622; } /* the step that comes next, after two misses */
 .quiz-choices button.right { opacity: 1; background: var(--good); border-color: var(--good); color: var(--card); font-weight: 700; }
 
 /* Trace the letters (language lessons) */
