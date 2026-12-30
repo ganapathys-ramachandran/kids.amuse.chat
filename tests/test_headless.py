@@ -8,6 +8,7 @@ import unittest
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
@@ -44,6 +45,11 @@ class HeadlessTests(unittest.TestCase):
         result, starts, _ = self.play("subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); time.sleep(60)")
         self.assertEqual((result, len(starts)), (None, 2))
         self.assertLess(time.monotonic() - began, 20)
+
+    def test_a_group_that_cannot_be_stopped_still_gets_its_second_try(self):
+        with mock.patch.object(headless.os, "killpg", side_effect=PermissionError(1, "Operation not permitted")):
+            result, starts, _ = self.play("time.sleep(60)")
+        self.assertEqual((result, len(starts)), (None, 2))
 
     def test_every_part_starts_its_browser_here(self):
         runners = sorted(ROOT.glob("*/tests/test_browser.py")) + [ROOT / "tests/test_narrow.py"]

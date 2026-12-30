@@ -31,7 +31,7 @@ def _once(cmd, limit):
         except BaseException:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+            except (ProcessLookupError, PermissionError):  # a Mac says "not permitted" for a group that is already on its way out
+                proc.kill()  # nothing happens if it has gone; never wait for one that hasn't
             raise
     return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
