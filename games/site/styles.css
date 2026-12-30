@@ -470,6 +470,15 @@ a.corner:hover { border-color: var(--accent); }
 .cups > .cup:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 6px #1c1917; }
 .cups-pile { width: fit-content; margin: 0.2rem auto; padding: 0.1rem 0.8rem; border: 2px solid transparent; border-radius: 999px; font-weight: 800; }
 .cups-pile.turn { border-color: var(--accent); }
+@media (max-width: 34rem) and (max-height: 40rem) { /* a small phone: a child's own cups are the near row, so the whole board is on the screen from the start */
+  .game-page:has(.cups) h1 { font-size: 1.3rem; }
+  .game-page:has(.cups) h1 span { font-size: 1rem; }
+  #game:has(> .cups) { padding: 0.4rem 0.6rem; }
+  #game:has(> .cups) > .row-buttons { margin: 0 0 0.3rem; gap: 0.3rem; }
+  #game:has(> .cups) > .bot-line { margin: 0.3rem 0; padding: 0.35rem 0.6rem; min-height: 0; font-size: 0.9rem; line-height: 1.3; }
+  .cups-pile { margin: 0.1rem auto; padding: 0 0.7rem; font-size: 0.95rem; }
+  .cup { min-height: 4.6rem; }
+}
 .how { margin: 1rem 0; }
 .how summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 0.4rem 0; }
 .how li { margin: 0.3rem 0; }

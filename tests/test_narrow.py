@@ -169,6 +169,15 @@ function next() {
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > 554) cuts.push(`${b.textContent}: the board is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (page === "games/pallanguzhi/index.html") { // whoever plays: both rows of cups and both piles are on a small phone, without scrolling
+      const d = f.contentDocument, buttons = [...d.querySelectorAll("#game > .row-buttons:first-child button")];
+      f.style.width = "375px"; f.style.height = "553px";
+      if (buttons.length < 4) cuts.push("the levels and the teams were not found");
+      for (const b of buttons) {
+        b.click(); f.contentWindow.scrollTo(0, 0);
+        for (const e of d.querySelectorAll(".cups, .cups-pile")) if (e.getBoundingClientRect().bottom > 554) cuts.push(`${b.textContent}: ${e.className} is off the screen (${Math.round(e.getBoundingClientRect().bottom)})`);
+      }
+    }
     if (page === "art/colour/index.html") { // a small phone: colours, words and the whole picture together, while colouring and when it's done
       f.style.width = "375px"; f.style.height = "553px";
       const d = f.contentDocument, w = f.contentWindow, frame = () => new Promise((r) => setTimeout(r, 50));
