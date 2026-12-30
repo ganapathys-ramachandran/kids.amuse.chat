@@ -67,6 +67,11 @@ short enough to remember. The driver plays only with ears and voice. A new topic
 | 👵 With grandparents | pizza | **Swap a song.** They teach you one from long ago. You teach them one from school, with all the moves. | Another one |
 | 👵 With grandparents | pizza | **Teach me!** Everybody shows the others one thing their hands can do: a knot, a whistle, a fold, a silly shadow. Mine is stretching. | Another one |
 | 👵 With grandparents | pizza | **Same time.** *Mango or banana? Beach or hills?* Count to three, and both say your answer together. How often do you match? | One, two, three! |
+| ☎️ Family far away | baguette | Somebody you love lives far away? Ring them up with your grown-up, and put the phone down flat. No picture! These games are for ears. *Allô? Allô?* | It's ringing! |
+| ☎️ Family far away | baguette | **What's that noise?** Make a noise near the phone: a spoon in a cup, a zip, a crunchy biscuit. They guess. Then they make one for you. | Another one |
+| ☎️ Family far away | baguette | **Draw what I say.** They tell you a picture, bit by bit: *a round cat… in a tall hat… on a very small bike.* You draw it. Keep it, and show them when you meet. | Another one |
+| ☎️ Family far away | baguette | **Run and fetch!** One of you says: *something yellow, smaller than a shoe.* You both go and find one. Then tell each other what you've got. *I've got… a lemon!* | Another one |
+| ☎️ Family far away | baguette | **Two windows.** Look out of your window and say three things you see. They look out of theirs. Is it morning there, or night? Is anything the same? *The Moon counts.* | Talk soon! 💛 |
 | 🔦 The power's out | bao | **Cat and mouse.** You need two torches. One spot of light on the ceiling is the mouse, the other is the cat. Catch it! Shine at the ceiling, never in anybody's eyes. | Another one |
 | 🔦 The power's out | bao | **Who said that?** Close your eyes. Somebody says *good evening* in a very silly voice. Who was it? The neighbours may be wondering, too. | Another one |
 | 🔦 The power's out | bao | **Story with noises.** One of you tells a story. The others make the sounds: rain with fingertips, horses with hands on knees, and a door that goes *eeeek*. | Another one |

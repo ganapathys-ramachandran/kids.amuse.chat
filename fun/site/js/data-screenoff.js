@@ -352,6 +352,36 @@
   "tap": "One, two, three!"
  },
  {
+  "topic": "☎️ Family far away",
+  "who": "baguette",
+  "say": "Somebody you love lives far away? Ring them up with your grown-up, and put the phone down flat. No picture! These games are for ears. *Allô? Allô?*",
+  "tap": "It's ringing!"
+ },
+ {
+  "topic": "☎️ Family far away",
+  "who": "baguette",
+  "say": "**What's that noise?** Make a noise near the phone: a spoon in a cup, a zip, a crunchy biscuit. They guess. Then they make one for you.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "☎️ Family far away",
+  "who": "baguette",
+  "say": "**Draw what I say.** They tell you a picture, bit by bit: *a round cat… in a tall hat… on a very small bike.* You draw it. Keep it, and show them when you meet.",
+  "tap": "Another one"
+ },
+ {
+  "topic": "☎️ Family far away",
+  "who": "baguette",
+  "say": "**Run and fetch!** One of you says: *something yellow, smaller than a shoe.* You both go and find one. Then tell each other what you've got. *I've got… a lemon!*",
+  "tap": "Another one"
+ },
+ {
+  "topic": "☎️ Family far away",
+  "who": "baguette",
+  "say": "**Two windows.** Look out of your window and say three things you see. They look out of theirs. Is it morning there, or night? Is anything the same? *The Moon counts.*",
+  "tap": "Talk soon! 💛"
+ },
+ {
   "topic": "🔦 The power's out",
   "who": "bao",
   "say": "**Cat and mouse.** You need two torches. One spot of light on the ceiling is the mouse, the other is the cat. Catch it! Shine at the ceiling, never in anybody's eyes.",
