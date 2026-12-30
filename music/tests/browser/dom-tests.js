@@ -528,7 +528,9 @@
     test(`real engine: the ${d.name.toLowerCase()} makes a short sound`, async () => {
       const r = await render(2, (e) => e.drum(d.id, 0));
       assert(r.finite, "no NaN");
-      assert(r.peak(r.slice(0, 0.3)) > 0.05, "audible");
+      // A slap is mostly random noise, so no two are equally loud. Of 40,000 hits of the softest drum (tha), 20 were under 0.05, the old limit; the lowest was 0.047.
+      const loud = r.peak(r.slice(0, 0.3));
+      assert(loud > 0.03, `audible: ${loud}`);
       assert(r.peak(r.slice(1.3, 2)) < 0.002, "and then quiet");
     });
   }
