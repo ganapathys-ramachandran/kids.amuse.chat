@@ -105,6 +105,26 @@
     return more > 0 ? "w" : more < 0 ? "b" : "tie";
   }
 
+  // The words at the end say what really happened, not only who won.
+  const ENDS = {
+    race: ["Your pawn is across! 🎉 You win! (In the real game, it turns into a queen.)", "My pawn got across. Good game! Take back, or play again?"],
+    hunt: ["You caught every pawn! 🎉 You win!", "This one's mine. So close! Take back, or play again?"],
+    stuck: ["Nobody can move! But you have more pawns left. 🎉 You win!", "Nobody can move, and I have more pawns left. Good game! Take back, or play again?"],
+    mate: ["Checkmate! 🎉 You win!", "Checkmate, this one's mine. Good game! Take back, or play again?"],
+    whole: ["Checkmate! 🎉 You beat me, and you know chess now!", "Checkmate, this one's mine. Good game! Take back, or play again?"],
+  };
+  function ending(kind, s) {
+    const who = outcome(kind, s);
+    const across = s.board.includes("Q") || s.board.includes("q");
+    const kings = s.board.includes("K");
+    if (who === "tie") {
+      if (!kings) return "All the pawns are stuck, and we have the same number. A draw! 🤝 Take back, or play again?";
+      return `${C.status(s) === "stalemate" ? "No move left, and no check: a stalemate" : "Nobody can win this any more"}. A draw! 🤝 Take back, or play again?`;
+    }
+    const how = kind !== "race" ? kind : across ? "race" : kings ? "mate" : "stuck";
+    return ENDS[how][who === "w" ? 0 : 1];
+  }
+
   // How many squares a lone king can still wander to: the smaller, the nearer to checkmate.
   function room(s) {
     const board = s.board.map((p) => (p === "k" ? "" : p));
@@ -175,7 +195,7 @@
     return `Careful! My ${C.NAMES[least.piece.toUpperCase()]} could take your ${C.NAMES[mine]} there.`;
   }
 
-  const api = { LESSONS, position, play, outcome, room, reply, hint, careful };
+  const api = { LESSONS, position, play, outcome, ending, room, reply, hint, careful };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LearnChessLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

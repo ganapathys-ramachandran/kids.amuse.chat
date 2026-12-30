@@ -1784,6 +1784,7 @@
       window.LearnChessLogic.outcome = quick;
       assert(/Good game/.test(says()), says());
       eq(LC.won(), []);
+      assert($$("button", stage).some((b) => b.textContent === "Rook ▶"), "and the way on, too");
       button("↩️ Take back").click();
       eq([LC.done(), LC.state().turn], [false, "w"]);
       sq("d2").click();

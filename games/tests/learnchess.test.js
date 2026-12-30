@@ -59,6 +59,18 @@ test("learn chess: who won", () => {
   assert.equal(who("mate", "k7/8/1Q6/8/8/8/8/6K1 b"), "tie");
 });
 
+test("learn chess: the end says what really happened", () => {
+  const end = (kind, fen) => L.ending(kind, L.position(fen));
+  assert.match(end("race", "Q7/3p4/8/8/8/8/8/8"), /across!.*You win/);
+  assert.match(end("race", "8/8/8/8/8/3P4/8/q7"), /My pawn got across/);
+  assert.match(end("race", "8/8/8/3p4/3P4/3P4/8/8"), /more pawns left.*You win/);
+  assert.match(end("race", "8/8/3p4/3p4/3P4/8/8/8"), /I have more pawns/);
+  assert.match(end("race", "8/8/8/3p4/3P4/8/8/8"), /stuck.*draw/);
+  assert.match(end("mate", "k7/8/1Q6/8/8/8/8/6K1 b"), /stalemate.*draw/);
+  assert.match(end("mate", "k7/8/8/8/8/8/8/6K1 b"), /Nobody can win.*draw/);
+  for (const l of L.LESSONS) assert.ok(L.ending(l.game.kind, L.position("R6k/1R6/8/8/8/8/8/6K1 b")).length <= 100);
+});
+
 test("learn chess: when Botty's pawns are stuck in a hunt, the child moves again", () => {
   const s = L.position("8/8/8/8/8/2p5/8/3R4");
   const after = L.play("hunt", s, go(s, "d1", "c1"));

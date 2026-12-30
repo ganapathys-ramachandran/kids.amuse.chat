@@ -80,12 +80,12 @@
       const on = step + 1 === lesson.talk.length ? "Play Botty ▶" : "Next ▶";
       actions.replaceChildren(...(ready ? [main(on, () => go(step + 1))] : [button("💡 Show me", showMe), button("To the game ▶", () => go(lesson.talk.length))]));
     } else if (done && won.has(lesson.id) && next) actions.replaceChildren(main(`Next: ${next.name} ▶`, () => open(next)), button("Again 🔄", () => go(step)));
+    else if (done) actions.replaceChildren(button("↩️ Take back", takeBack), button("Again 🔄", () => go(step)), ...(next ? [button(`${next.name} ▶`, () => open(next))] : [])); // a draw or a loss is no wall
     else actions.replaceChildren(button("💡 Hint", showMe), button("↩️ Take back", takeBack), button("Again 🔄", () => go(step)));
   }
 
   function showMe() {
     if (waiting) return;
-    if (done) return say(line, "This game is over. Tap Again for a new one, or Take back to try another way.");
     const m = inGame() ? L.hint(lesson.game.kind, state) : C.legalMoves(state).find((x) => goals().includes(x.to));
     look = m.to;
     selected = m.from;
@@ -156,22 +156,19 @@
     }, 600);
   }
 
-  const WON = { race: "Your pawn is across! 🎉 You win! (In the real game, it turns into a queen.)", hunt: "You caught every pawn! 🎉 You win!", mate: "Checkmate! 🎉 You win!", whole: "Checkmate! 🎉 You beat me, and you know chess now!" };
-  const LOST = { race: "My pawn got across. Good game! Take back, or play again?", hunt: "This one's mine. So close! Take back, or play again?", mate: "Oh! That's the end. Shall we try again?", whole: "Checkmate, this one's mine. Good game! Take back, or play again?" };
   function over() {
     const { kind } = lesson.game;
     const who = L.outcome(kind, state);
     if (!who) return false;
     done = true;
-    const mate = kind === "race" && state.board.includes("K") && C.status(state) === "checkmate";
     if (who === "w") {
       won.add(lesson.id);
       const i = L.LESSONS.indexOf(lesson);
       tabs[i].lastChild.textContent = "✅";
       tabs[i].setAttribute("aria-label", `Lesson ${i + 1}: ${lesson.name}, done`);
       root.GamesUI.celebrate();
-      say(line, mate ? WON.mate : WON[kind]);
-    } else say(line, who === "b" ? (mate ? LOST.whole : LOST[kind]) : "A draw: nobody wins, nobody loses. 🤝 Take back, or play again?");
+    }
+    say(line, L.ending(kind, state));
     buttons();
     draw();
     inSight(actions);
