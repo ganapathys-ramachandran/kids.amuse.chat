@@ -19,7 +19,7 @@ One evening, Chitranga the deer did not come. The crow flew high above the fores
 The crow carried the mouse on his back to the deer. "Don't worry," said the mouse, and nibble, nibble, nibble, he chewed through the ropes with his sharp little teeth.
 
 ## 🐢😟
-Just then the slow tortoise arrived, puffing. "I was too worried to stay home," she said. But the hunter was coming back! The deer, the mouse and the crow escaped, but the tortoise was too slow, and the hunter picked her up in his bag.
+Just then the slow tortoise arrived, puffing. "I was too worried to stay home," she said. But the hunter was coming back! The deer, the mouse and the crow escaped, but the tortoise was too slow, and the hunter picked her up and put her in his bag.
 
 ## 💡🦌
 The friends made a quick plan. The deer lay down by the path as if she were very tired, and the crow sat on her back pretending to peck. The hunter dropped his bag and tiptoed towards the deer.

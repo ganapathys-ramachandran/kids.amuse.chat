@@ -22,7 +22,7 @@ When he climbed out and ran back to the forest, he was blue from his nose to his
 ## 👑🦊💙
 The jackal had a sneaky idea. "Yes!" he said in a deep voice. "The gods sent me to be your king. Bring me the best food, and serve me well." The lions, tigers and elephants all bowed low.
 
-## 🦁🐅🐘🍖
+## 🦁🐅🐘🍃
 So the blue jackal lived like a king. The lion and tiger brought him food. The elephant fanned him with leaves. But he sent all the other jackals away, so they would not find out his secret.
 
 ## 🌕🐺🐺

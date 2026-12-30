@@ -10,7 +10,7 @@ answer: wall
 ---
 
 ## 🖼️👑
-A famous painter made pictures of the king's palace walls. Everyone admired them, but Raman said, "He only paints one side of people. Where are their other sides?"
+A famous painter painted pictures on the king's palace walls. Everyone admired them, but Raman said, "He only paints one side of people. Where are their other sides?"
 
 ## 🎨🙋
 "Can you paint better?" asked the king. "Give me one month and a big wall," said Raman. The court whispered. Raman had never painted anything!
