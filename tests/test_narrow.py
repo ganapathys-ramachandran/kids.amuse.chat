@@ -198,15 +198,17 @@ function next() {
         for (const label of way[to]) { (await chips()).find((c) => c.textContent === label).click(); }
         await chips(); await rest(800);
       };
+      const said = () => [...d.querySelectorAll(".msg.wide")].at(-1).querySelector(".bot-line").textContent;
+      const until = async (words) => { for (let k = 0; k < 200 && !words.test(said()); k++) await rest(100); await rest(300); }; // never a fixed time: a busy computer is slow
       const says = (what, words) => {
         const line = [...d.querySelectorAll(".msg.wide")].at(-1).querySelector(".bot-line"), r = line.getBoundingClientRect();
         if (!words.test(line.textContent)) cuts.push(`${what}: it says "${line.textContent}"`);
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > d.querySelector(".more").parentElement.getBoundingClientRect().top) cuts.push(`${what}: its words are off the screen`);
       };
       const press = (words) => [...[...d.querySelectorAll(".msg.wide")].at(-1).querySelectorAll("button")].find((b) => words.test(b.textContent) && !b.disabled).click();
-      await walk(START, "c1recipe"); press(/^Spread it round/); await rest(300); says("the recipe", /Hmm, not yet/);
-      await walk("c1recipe", "c4rule"); press(/rainy|sunny/); await rest(300); says("the rule", /Rule changed/);
-      press(/Test the rule/); await rest(3000); says("the rule tested", /Perfect rule|wrong/);
+      await walk(START, "c1recipe"); press(/^Spread it round/); await until(/Hmm, not yet/); says("the recipe", /Hmm, not yet/);
+      await walk("c1recipe", "c4rule"); press(/rainy|sunny/); await until(/Rule changed/); says("the rule", /Rule changed/);
+      press(/Test the rule/); await until(/Perfect rule|wrong/); says("the rule tested", /Perfect rule|wrong/);
     }
     found.push([...row, [...new Set(cuts)]]);
     f.remove(); open--; next();
