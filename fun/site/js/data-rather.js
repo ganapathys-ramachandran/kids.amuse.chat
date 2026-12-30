@@ -410,6 +410,86 @@
   "ifa": "You'd be a hundred in no time!",
   "ifb": "Poor Tuesday. Now it has to be Monday.",
   "ask": "What would you do on the first one?"
+ },
+ {
+  "who": "poori",
+  "a": "Have a trampoline floor",
+  "b": "Have a ball pit bathtub",
+  "ifa": "Boing to the fridge! Boing to the door!",
+  "ifb": "Now, where did the soap go?",
+  "ask": "Which room would be the best one?"
+ },
+ {
+  "who": "idly",
+  "a": "Swap places with your pet",
+  "b": "Swap places with a bird",
+  "ifa": "Your pet has to brush your teeth, then.",
+  "ifb": "You'd have to sing at five in the morning.",
+  "ask": "What would they do all day in your place?"
+ },
+ {
+  "who": "vada",
+  "a": "Leave dinosaur footprints",
+  "b": "Leave glittery footprints",
+  "ifa": "The neighbours will talk about it for weeks.",
+  "ifb": "You could never sneak into the kitchen again!",
+  "ask": "Where would your footprints go?"
+ },
+ {
+  "who": "dosa",
+  "a": "Stretch your arms a mile",
+  "b": "Stretch your legs a mile",
+  "ifa": "You could hug the whole street.",
+  "ifb": "School is only one step away!",
+  "ask": "What could you reach?"
+ },
+ {
+  "who": "pongal",
+  "a": "Hug a cloud",
+  "b": "Hug a hedgehog",
+  "ifa": "It's a damp hug, but a kind one.",
+  "ifb": "Slowly. Verrry slowly.",
+  "ask": "Who gives the best hugs in your house?"
+ },
+ {
+  "who": "churro",
+  "a": "Speak only in rhymes",
+  "b": "Speak only in questions",
+  "ifa": "Fine! I'll pass the lime!",
+  "ifb": "Are you sure? Is it hard? Shall we start?",
+  "ask": "Can you do it for one minute?"
+ },
+ {
+  "who": "onigiri",
+  "a": "Ride a giant paper plane",
+  "b": "Live in a sandcastle",
+  "ifa": "Please keep your arms inside the paper.",
+  "ifb": "Watch out for the tide. And the crabs.",
+  "ask": "Who would be your first visitor?"
+ },
+ {
+  "who": "bao",
+  "a": "Be a famous baker",
+  "b": "Be a famous explorer",
+  "ifa": "The whole town wakes up to your bread.",
+  "ifb": "There's a mountain with your name on it!",
+  "ask": "What would you be famous for?"
+ },
+ {
+  "who": "falafel",
+  "a": "Have a river of mango juice",
+  "b": "Have a mountain of ice cream",
+  "ifa": "Bring a boat and a very long straw.",
+  "ifb": "Climb fast. It's melting!",
+  "ask": "What would you have in your garden?"
+ },
+ {
+  "who": "pierog",
+  "a": "Have dreams you can film",
+  "b": "Have drawings that move",
+  "ifa": "Popcorn, please! Last night's was about a flying cow.",
+  "ifb": "Quick, draw the dog a ball!",
+  "ask": "What did you dream or draw last?"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

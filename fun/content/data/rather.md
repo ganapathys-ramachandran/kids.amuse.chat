@@ -60,3 +60,13 @@ No answer is wrong, and nothing here is mean, scary or about money.
 | taco | Have rain that tickles | Have wind that whistles | Nobody would want an umbrella! | The trees could dance to it. | Which weather makes you happy? |
 | pongal | Bake a cake as big as a car | Cook soup in a swimming pool | We'll need a very long candle. | Who brought the giant spoon? | Who would you share it with? |
 | dosa | Have a birthday every month | Have a holiday every Monday | You'd be a hundred in no time! | Poor Tuesday. Now it has to be Monday. | What would you do on the first one? |
+| poori | Have a trampoline floor | Have a ball pit bathtub | Boing to the fridge! Boing to the door! | Now, where did the soap go? | Which room would be the best one? |
+| idly | Swap places with your pet | Swap places with a bird | Your pet has to brush your teeth, then. | You'd have to sing at five in the morning. | What would they do all day in your place? |
+| vada | Leave dinosaur footprints | Leave glittery footprints | The neighbours will talk about it for weeks. | You could never sneak into the kitchen again! | Where would your footprints go? |
+| dosa | Stretch your arms a mile | Stretch your legs a mile | You could hug the whole street. | School is only one step away! | What could you reach? |
+| pongal | Hug a cloud | Hug a hedgehog | It's a damp hug, but a kind one. | Slowly. Verrry slowly. | Who gives the best hugs in your house? |
+| churro | Speak only in rhymes | Speak only in questions | Fine! I'll pass the lime! | Are you sure? Is it hard? Shall we start? | Can you do it for one minute? |
+| onigiri | Ride a giant paper plane | Live in a sandcastle | Please keep your arms inside the paper. | Watch out for the tide. And the crabs. | Who would be your first visitor? |
+| bao | Be a famous baker | Be a famous explorer | The whole town wakes up to your bread. | There's a mountain with your name on it! | What would you be famous for? |
+| falafel | Have a river of mango juice | Have a mountain of ice cream | Bring a boat and a very long straw. | Climb fast. It's melting! | What would you have in your garden? |
+| pierog | Have dreams you can film | Have drawings that move | Popcorn, please! Last night's was about a flying cow. | Quick, draw the dog a ball! | What did you dream or draw last? |
