@@ -130,6 +130,10 @@ a.corner:hover { border-color: var(--accent); }
 .swatch::after { content: ""; position: absolute; inset: -9px -4px; } /* the circle is small on a phone: a tap just above, below or beside it counts, too */
 .swatch.eraser, .swatch.white { box-shadow: 0 0 0 2px #adb5bd; }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.1); }
+#art { position: relative; }
+#art > .middle.middle { --dots: rgba(110, 110, 110, 0.55) 0 6px, transparent 6px 13px; position: absolute; grid-area: auto; box-sizing: border-box; pointer-events: none; background: repeating-linear-gradient(var(--dots)) center / 2px 100% no-repeat; }
+#art > .middle.cross { background: repeating-linear-gradient(var(--dots)) center / 2px 100% no-repeat, repeating-linear-gradient(to right, var(--dots)) center / 100% 2px no-repeat; }
+#art > .middle[hidden] { display: none; }
 .pad { display: block; margin: 0.5rem auto; border-radius: 14px; border: 3px solid var(--rule); background: #fff; touch-action: none; cursor: crosshair; max-width: 100%; height: auto; }
 .stickers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
 .sticker { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }

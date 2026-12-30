@@ -22,6 +22,7 @@
   const stage = doc.getElementById("art");
   const canvas = el("canvas", { className: "pad", role: "img", "aria-label": "Your drawing" });
   const ctx = canvas.getContext("2d");
+  const middle = el("div", { className: "middle", hidden: true, "aria-hidden": "true" }); // where the mirror is: lies over the paper, never in the picture
   const line = el("p", { className: "art-line", "aria-live": "polite" });
   let colour = A.COLOURS[5];
   let size = "medium";
@@ -72,7 +73,7 @@
     b.addEventListener("click", () => {
       mode = k;
       sync();
-      line.textContent = k === "mirror" ? "Draw on one side, and look at the other!"
+      line.textContent = k === "mirror" ? "Draw half a butterfly beside the dotted line, and look at the other side!"
         : k === "kaleido" ? "Every line is drawn 8 ways. Try little squiggles!" : "Plain drawing.";
     });
     return [k, b];
@@ -106,10 +107,17 @@
       b.className = "btn small" + (k === mode ? "" : " ghost");
       b.setAttribute("aria-pressed", String(k === mode));
     }
+    middle.hidden = mode === "plain";
+    middle.classList.toggle("cross", mode === "kaleido");
+    lay();
     for (const [s, b] of stickers) b.setAttribute("aria-pressed", String(s === sticker));
     undoBtn.disabled = !undo.length;
     watch.disabled = !steps.length;
     watch.textContent = playing ? "⏹️ Stop" : "🎬 Watch it again";
+  }
+
+  function lay() {
+    for (const [side, to] of [["left", "offsetLeft"], ["top", "offsetTop"], ["width", "offsetWidth"], ["height", "offsetHeight"]]) middle.style[side] = `${canvas[to]}px`;
   }
 
   // Once, at the start. After that the page may only scale the pad (styles.css keeps its shape), so turning a
@@ -307,9 +315,15 @@
     el("div", { className: "idea" }, idea, line), // above the paper, where it is seen
     canvas,
     el("div", { className: "stickers", role: "group", "aria-label": "Stickers" }, ...stickers.map((x) => x[1])),
-    el("div", { className: "row-buttons" }, undoBtn, clear, magic, watch, save)
+    el("div", { className: "row-buttons" }, undoBtn, clear, magic, watch, save),
+    middle
   );
   fit();
+  if (root.ResizeObserver) {
+    const sees = new root.ResizeObserver(lay); // the paper moves when the words above it need another line, or the tablet is turned
+    sees.observe(stage);
+    sees.observe(canvas);
+  }
   if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) canvas.scrollIntoView({ block: "center" }); // a phone turned sideways: all of the paper
   sync();
   line.textContent = "Nothing in your head? Roll the dice for an idea!";

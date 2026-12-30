@@ -111,6 +111,25 @@
       assert(inked(w * 0.25, h * 0.3), "ink on the line");
       assert(!inked(w * 0.75, h * 0.3), "plain: nothing on the other side");
     });
+    test("the mirror has a dotted line down the middle of the paper, and taps go through it", () => {
+      const m = $(".middle");
+      assert(m.hidden || getComputedStyle(m).display === "none" || D.mode() !== "plain", "none on plain paper");
+      const over = () => {
+        const [a, b] = [m.getBoundingClientRect(), D.canvas.getBoundingClientRect()];
+        for (const k of ["left", "top", "width", "height"]) assert(Math.abs(a[k] - b[k]) < 1.5, `${k}: ${a[k]} and ${b[k]}`);
+      };
+      button("🪞 Mirror").click();
+      eq(getComputedStyle(m).display, "block");
+      over();
+      D.canvas.scrollIntoView({ block: "center", behavior: "instant" });
+      const r = D.canvas.getBoundingClientRect();
+      eq(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), D.canvas, "a finger reaches the paper");
+      button("✳️ Kaleidoscope").click();
+      assert(m.classList.contains("cross"));
+      over();
+      button("✏️ Plain").click();
+      eq(getComputedStyle(m).display, "none");
+    });
     test("mirror draws on both sides; kaleidoscope 8 ways", async () => {
       const [w, h] = D.size();
       button("🧹 Clear").click();
