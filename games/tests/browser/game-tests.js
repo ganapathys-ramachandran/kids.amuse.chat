@@ -1740,8 +1740,12 @@
       noNull();
     });
     test("only the move Botty asks for is made; the next step follows", async () => {
+      sq("e4").click();
+      assert(/First tap one of your white/.test(says()), `the star first: ${says()}`);
       sq("e3").click();
       assert(sq("e4").classList.contains("dot"), "the star's square is open");
+      sq("a8").click();
+      assert(/can't go there/.test(says()) && sq("e3").classList.contains("sel"), `a square too far, and the pawn stays picked: ${says()}`);
       sq("e4").click();
       eq([LC.done(), $$("button", stage).some((b) => b.textContent === "Next ▶")], [true, true]);
       button("Next ▶").click();
@@ -1769,6 +1773,21 @@
       assert(/^My pawn .* Your turn!$/.test(says()), says());
       button("↩️ Take back").click();
       eq(LC.state().board.join(""), CL.fromFEN(LL.LESSONS[0].game.fen).board.join(""));
+    });
+    test("losing: friendly words, and a move can still be taken back", async () => {
+      button("Again 🔄").click();
+      const quick = window.LearnChessLogic.outcome;
+      window.LearnChessLogic.outcome = (kind, s) => (s.turn === "w" ? "b" : quick(kind, s)); // Botty wins after its first move
+      sq("d2").click();
+      sq("d3").click();
+      await waitFor(() => LC.done(), "the end");
+      window.LearnChessLogic.outcome = quick;
+      assert(/Good game/.test(says()), says());
+      eq(LC.won(), []);
+      button("↩️ Take back").click();
+      eq([LC.done(), LC.state().turn], [false, "w"]);
+      sq("d2").click();
+      assert(sq("d4").classList.contains("dot"), "the game goes on");
     });
     test("a piece that walks into danger is warned once", async () => {
       $$(".chess-lessons button", stage)[1].click();

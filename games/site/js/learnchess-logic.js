@@ -10,7 +10,7 @@
     {
       id: "pawn", icon: "♟", name: "Pawn",
       talk: [
-        { say: "Hello, I'm Botty! This is a pawn. It walks straight ahead, one square. Walk to the star!", fen: "8/8/8/8/8/4P3/8/8", goal: ["e4"] },
+        { say: "Hello, I'm Botty! A pawn walks straight ahead, one square. Tap the pawn, then the star!", fen: "8/8/8/8/8/4P3/8/8", goal: ["e4"] },
         { say: "On its very first move, a pawn may take two squares at once. Try it!", fen: "8/8/8/8/8/8/4P3/8", goal: ["e4"] },
         { say: "Someone in its way? A pawn stops. It only takes sideways, one square ahead. Take my pawn!", fen: "8/8/8/3pp3/4P3/8/8/8", goal: ["d5"] },
       ],
@@ -175,7 +175,15 @@
     return `Careful! My ${C.NAMES[least.piece.toUpperCase()]} could take your ${C.NAMES[mine]} there.`;
   }
 
-  const api = { LESSONS, position, play, outcome, room, reply, hint, careful };
+  // What to say when a tap does nothing, so that nobody is left wondering. from: the piece that's picked, or -1.
+  function nudge(s, from, to) {
+    const there = s.board[to];
+    if (from >= 0) return `Your ${C.NAMES[s.board[from].toUpperCase()]} can't go there. The squares with a dot or a red edge are open to it.`;
+    if (there) return `That ${C.NAMES[there.toUpperCase()]} is mine! Yours are the white ones. Tap one of those first.`;
+    return "First tap one of your white pieces. Then tap where it should go.";
+  }
+
+  const api = { LESSONS, position, play, outcome, room, reply, hint, careful, nudge };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LearnChessLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

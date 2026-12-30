@@ -69,6 +69,13 @@ test("learn chess: when Botty's pawns are stuck in a hunt, the child moves again
   assert.deepEqual([stuck.turn, stuck.passed], ["w", true]);
 });
 
+test("learn chess: a tap that does nothing gets an answer", () => {
+  const s = L.position(L.LESSONS[0].game.fen);
+  assert.match(L.nudge(s, -1, sq("h5")), /First tap one of your white/);
+  assert.match(L.nudge(s, -1, sq("d7")), /That pawn is mine/);
+  assert.match(L.nudge(s, sq("d2"), sq("h5")), /Your pawn can't go there/);
+});
+
 test("learn chess: Botty warns of real danger only", () => {
   const care = (kind, fen, from, to) => { const s = L.position(fen); return L.careful(kind, s, go(s, from, to)); };
   assert.match(care("hunt", "8/1p6/8/8/8/8/8/R7", "a1", "a6"), /My pawn could take your rook/);

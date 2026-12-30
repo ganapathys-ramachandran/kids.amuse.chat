@@ -156,7 +156,7 @@
     }, 600);
   }
 
-  const WON = { race: "Your pawn is across! 🎉 You win!", hunt: "You caught every pawn! 🎉 You win!", mate: "Checkmate! 🎉 You win!", whole: "Checkmate! 🎉 You beat me, and you know chess now!" };
+  const WON = { race: "Your pawn is across! 🎉 You win! (In the real game, it turns into a queen.)", hunt: "You caught every pawn! 🎉 You win!", mate: "Checkmate! 🎉 You win!", whole: "Checkmate! 🎉 You beat me, and you know chess now!" };
   const LOST = { race: "My pawn got across. Good game! Take back, or play again?", hunt: "This one's mine. So close! Take back, or play again?", mate: "Oh! That's the end. Shall we try again?", whole: "Checkmate, this one's mine. Good game! Take back, or play again?" };
   function over() {
     const { kind } = lesson.game;
@@ -183,12 +183,11 @@
     if (selected >= 0) {
       const m = C.legalMoves(state).find((x) => x.from === selected && x.to === i);
       if (m) return inGame() ? move(m) : tryIt(m);
-      const why = yours(i) ? "" : C.whyNot(state, selected, i);
-      if (why) return say(line, why);
-    }
+      if (!yours(i)) return say(line, C.whyNot(state, selected, i) || L.nudge(state, selected, i)); // the piece stays picked, to try another square
+    } else if (!yours(i)) return say(line, L.nudge(state, -1, i));
     look = -1;
-    selected = yours(i) ? i : -1;
-    const stuck = selected >= 0 && C.whyNot(state, i);
+    selected = i;
+    const stuck = C.whyNot(state, i);
     if (stuck) say(line, stuck);
     draw();
   }
