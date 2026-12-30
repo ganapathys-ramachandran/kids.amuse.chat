@@ -266,10 +266,22 @@ test("rangoli: surprise patterns are symmetric, colourful but not full", () => {
       const g = R.surprise(R.SIZE, mode, seeded(seed));
       assert.ok(R.isSymmetric(g, R.SIZE, mode), mode);
       const n = g.filter(Boolean).length;
-      assert.ok(n >= 5 && n < 121, `${mode}: ${n} dots`);
+      assert.ok(n >= 40 && n < 110, `${mode}: ${n} dots`);
       for (const c of g) assert.ok(c === "" || R.COLOURS.includes(c));
+      assert.equal(new Set(g.filter(Boolean)).size, 3, "three colours, never one");
     }
   }
+  const many = new Set(Array.from({ length: 40 }, (_, k) => R.surprise(R.SIZE, "eight", seeded(k + 1)).map((c) => (c ? 1 : 0)).join("")));
+  assert.ok(many.size >= 8, `${many.size} different shapes in 40`);
+});
+
+test("rangoli: a sliding finger leaves one colour, whatever was there, and never flickers", () => {
+  let g = R.put(R.empty(), R.SIZE, 12, "red", "four");
+  assert.equal(g.filter((c) => c === "red").length, 4);
+  assert.equal(R.put(g, R.SIZE, 12, "red", "four"), g, "the same dot again changes nothing");
+  g = R.put(g, R.SIZE, 12, "blue", "four");
+  assert.equal(g.filter((c) => c === "blue").length, 4);
+  assert.deepEqual(R.put(g, R.SIZE, 12, "", "four"), R.empty());
 });
 
 /* ---------- Snail trail ---------- */

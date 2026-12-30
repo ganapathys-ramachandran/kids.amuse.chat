@@ -331,7 +331,7 @@ a.corner:hover { border-color: var(--accent); }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.08); }
 .rangoli {
   display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; width: 100%; max-width: 24rem; padding: 6px;
-  background: #5c3d2e; border-radius: 14px; margin: 0.4rem 0;
+  background: #5c3d2e; border-radius: 14px; margin: 0.4rem 0; touch-action: none; /* a finger draws on it */
 }
 .dot { aspect-ratio: 1; border: 0; border-radius: 50%; background: radial-gradient(circle, #d9c7b0 0 18%, transparent 20%); cursor: pointer; padding: 0; }
 .dot.on { border-radius: 30%; transform: rotate(45deg) scale(0.82); }

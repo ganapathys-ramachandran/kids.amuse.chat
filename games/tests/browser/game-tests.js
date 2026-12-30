@@ -972,6 +972,41 @@
       eq(lit(), 0);
       noNull();
     });
+    // A finger, as a phone sends it. `click` is what follows a tap, never a slide.
+    const middle = (b) => { const r = b.getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; };
+    const finger = (type, b, pointerId = 1) => b.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId, isPrimary: pointerId === 1, ...middle(b) }));
+    const tapIt = (b) => { finger("pointerdown", b); finger("pointerup", b); b.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 })); };
+    test("a finger slides over the dots, even a quick one; it colours or clears, and a tap counts once", async () => {
+      button("↔️ 2-way").click();
+      button("Red colour").click();
+      eq(getComputedStyle($(".rangoli")).touchAction, "none", "the page stays still under a finger that draws");
+      $(".rangoli").scrollIntoView({ block: "center", behavior: "instant" });
+      const at = (r, c) => dots()[r * 11 + c];
+      finger("pointerdown", at(2, 0));
+      finger("pointermove", at(2, 4)); // one jump over three dots
+      finger("pointermove", at(2, 1)); // and back: nothing flickers
+      finger("pointerup", at(2, 1));
+      eq(lit(), 10, "five dots and their mirrors");
+      finger("pointermove", at(4, 4));
+      eq(lit(), 10, "a finger that has left draws nothing");
+      finger("pointerdown", at(2, 0)); // starts on red with red: it clears
+      finger("pointermove", at(2, 2));
+      finger("pointerup", at(2, 2));
+      eq(lit(), 4);
+      button("🧹 Clear").click();
+      tapIt(at(5, 1));
+      eq(lit(), 2, "press and click are one tap");
+      tapIt(at(5, 1));
+      eq(lit(), 0, "tap again to clear");
+      finger("pointerdown", at(1, 0), 1);
+      finger("pointerdown", at(9, 0), 2);
+      finger("pointermove", at(1, 2), 1);
+      finger("pointermove", at(9, 2), 2);
+      finger("pointerup", at(1, 2), 1);
+      finger("pointerup", at(9, 2), 2);
+      eq(lit(), 12, "two fingers draw two lines");
+      button("🧹 Clear").click();
+    });
   }
 
   /* ---------- Snail trail ---------- */
@@ -1592,7 +1627,7 @@
 
   /* ---------- Keyboard (every game) ---------- */
 
-  if (["sudoku", "chess", "words", "trail", "quilt", "memory"].includes(GAME)) {
+  if (["sudoku", "chess", "words", "trail", "quilt", "memory", "rangoli"].includes(GAME)) {
     test("KEYBOARD: the board is one stop for Tab, and the arrow keys reach every square", async () => {
       const search = GAME === "words" && $$("button", stage).find((b) => /Word search/.test(b.textContent));
       if (search) search.click();

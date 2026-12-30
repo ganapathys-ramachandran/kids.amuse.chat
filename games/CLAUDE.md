@@ -16,7 +16,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 | `site/words/` | Word puzzles (8-10): 8x8 word search by theme + jumbled words, from `content/data/word-lists.md` | `js/words.js`, `js/words-logic.js` |
 | `site/sudoku/` | Sudoku: 4x4 (5-7), 6x6 (8-10), 9x9 (11-13); unique solutions, clashes in red, hints cost stars | `js/sudoku.js`, `js/sudoku-logic.js` |
 | `site/snake/` | Letter snake (8-10): eat a word's letters in order; wrong letters hop away; arrows or d-pad | `js/snake.js`, `js/snake-logic.js` |
-| `site/rangoli/` | Rangoli maker (5-10): 11x11 dots, every tap mirrored 2/4/8 ways, 7 colours, 🎲 Surprise me; nothing saved | `js/rangoli.js`, `js/rangoli-logic.js` |
+| `site/rangoli/` | Rangoli maker (5-10): 11x11 dots, every tap mirrored 2/4/8 ways, 7 colours, 🎲 Surprise me (2026-12-30: rings of three colours; before, a sparse scatter), tap or slide a finger; nothing saved | `js/rangoli.js`, `js/rangoli-logic.js` |
 | `site/trail/` | Snail trail (all ages; 4x4/5x5/6x6): one path through every square, numbers in order, end on the last; drag or tap, tap the trail to rub back | `js/trail.js`, `js/trail-logic.js` |
 | `site/quilt/` | Paati's quilt (all ages; 4x4/5x5/6x6): cut into rectangles, each holds one number = its size; one answer (solver-checked); tap two corners or drag | `js/quilt.js`, `js/quilt-logic.js` |
 | `site/bike/` | Dosai Dash motorbike racer (all ages: Easy/Fast/Turbo): 3 lanes, dodge cars and cones, coins, 3 hearts; ➕ Maths race gates (+ to 10; ± to 20; ×); canvas; best score only while the page is open | `js/bike.js`, `js/bike-logic.js` |
