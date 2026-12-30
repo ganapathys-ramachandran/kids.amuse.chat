@@ -23,4 +23,4 @@ So Arun tried again. He made the tail longer. It spun in circles. He made the st
 On the seventh try, the wind took it. Up it went, over the coconut trees, with its newspaper tail waving at the whole village!
 
 ## 👴📖
-"Muyarchi thiruvinai aakkum," said Thatha. "Valluvar said it long ago: effort brings good fortune. Your first six kites were not mistakes. They were steps."
+"Muyarchi thiruvinai aakkum," said Thatha. "Valluvar said it long ago: effort brings good fortune. Your first six tries were not mistakes. They were steps."
