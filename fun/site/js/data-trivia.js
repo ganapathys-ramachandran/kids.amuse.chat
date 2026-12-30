@@ -546,6 +546,62 @@
   "wrong1": "A robot",
   "wrong2": "Nobody at all",
   "why": "That was in the year 628. Zero may look like nothing, but try writing 100 without it!"
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "What does a touch-me-not do when you tickle it?",
+  "right": "It folds its leaves",
+  "wrong1": "It giggles",
+  "wrong2": "It runs away",
+  "why": "Water rushes out of tiny bumps on its stalks, and the leaves droop. Wait a few minutes, and it opens up again."
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "Which plant counts before it snaps shut?",
+  "right": "The Venus flytrap",
+  "wrong1": "The rose",
+  "wrong2": "The potato",
+  "why": "One touch may be a raindrop, so it waits. Two touches in about 20 seconds? *Snap!* That's probably an insect."
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "In Kolkata there's a \"forest\" that is really…",
+  "right": "One single tree",
+  "wrong1": "A painting",
+  "wrong2": "Lots of umbrellas",
+  "why": "It's a huge old banyan. Its branches send down thousands of roots, and each one looks like another trunk."
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "How tall is the tallest tree we know?",
+  "right": "About 116 metres",
+  "wrong1": "About 10 metres",
+  "wrong2": "About 5,000 metres",
+  "why": "It's a redwood in California, taller than the Statue of Liberty on her stand. Nobody may visit it, so it can grow in peace."
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "What does the giant titan arum flower smell of?",
+  "right": "Something rotten",
+  "wrong1": "Fresh mangoes",
+  "wrong2": "Toothpaste",
+  "why": "Pooh! Flies and beetles love it, and they carry its pollen. It can be taller than any grown-up."
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "How can you find out how old a cut tree was?",
+  "right": "Count the rings inside",
+  "wrong1": "Ask a squirrel",
+  "wrong2": "Look for candles",
+  "why": "Where winters are cold, most trees add one ring of wood a year. A wide ring often means it was a good year."
+ },
+ {
+  "topic": "🌿 Plants",
+  "question": "What does a giant saguaro cactus do after rain?",
+  "right": "It gets fatter",
+  "wrong1": "It turns blue",
+  "wrong2": "It opens an umbrella",
+  "why": "Its sides are folded like an accordion. They open out as it drinks, and close again when it's dry."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
