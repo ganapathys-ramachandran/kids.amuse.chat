@@ -339,3 +339,5 @@ body { word-spacing: 0.06em; }
 
 /* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
 a, button, summary { touch-action: manipulation; }
+/* ... and never pick out the words on a button */
+button, summary { -webkit-user-select: none; user-select: none; }

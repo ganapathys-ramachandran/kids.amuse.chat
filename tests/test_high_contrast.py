@@ -25,6 +25,7 @@ THINGS = [
     ["games/rangoli/index.html", [], [f".swatch:nth-child({n})" for n in range(1, 8)]],
     ["art/draw/index.html", [], [f".swatch:nth-child({n})" for n in range(1, 10)]],
     ["art/colour/index.html#fish", [], [f".swatch:nth-of-type({n})" for n in range(1, 8)]],
+    ["study/index.html", [], [".face-idly", ".face-idly span"]],
     ["music/index.html", [], [".key.white", ".key.black"]],
     ["music/index.html", [], [".logo", ".logo span"]],
 ]

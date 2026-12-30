@@ -857,6 +857,7 @@
       eq($$(".sc.food", stage).length, s.letters.length);
       eq($$(".sc.snake", stage).length, 3);
       const board = $(".snake-board", stage);
+      eq(getComputedStyle(board).userSelect, "none", "quick taps on the board select no words");
       board.style.width = "240px"; // a very narrow phone
       assert(board.scrollWidth <= board.clientWidth && board.scrollHeight <= board.clientHeight, "every square stays inside the frame");
       board.style.width = "";

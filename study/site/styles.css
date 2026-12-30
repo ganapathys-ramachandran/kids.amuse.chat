@@ -484,6 +484,8 @@ body { word-spacing: 0.06em; }
 
 /* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
 a, button, summary { touch-action: manipulation; }
+/* ... and never pick out the words on a button */
+button, summary { -webkit-user-select: none; user-select: none; }
 
 /* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
-@media (forced-colors: active) { .pixels, .meter, .quiz-tray, .quiz-blocks { forced-color-adjust: none; } }
+@media (forced-colors: active) { .face, .pixels, .meter, .quiz-tray, .quiz-blocks { forced-color-adjust: none; } }

@@ -15,6 +15,11 @@ class QuickTapsTest(unittest.TestCase):
             with self.subTest(sheet=str(sheet.relative_to(ROOT))):
                 self.assertRegex(sheet.read_text(encoding="utf-8"), r"(?m)^a, button, summary \{ touch-action: manipulation; \}")
 
+    def test_quick_taps_never_select_the_words_on_a_button(self):
+        for sheet in SHEETS:
+            with self.subTest(sheet=str(sheet.relative_to(ROOT))):
+                self.assertRegex(sheet.read_text(encoding="utf-8"), r"(?m)^button, summary \{ -webkit-user-select: none; user-select: none; \}")
+
     def test_pinching_is_never_switched_off(self):
         for page in [*ROOT.glob("home/**/*.html"), *ROOT.glob("*/site/**/*.html"), *ROOT.glob("engine/templates/*.html")]:
             viewport = re.search(r'<meta name="viewport" content="([^"]*)"', page.read_text(encoding="utf-8"))
