@@ -101,8 +101,18 @@ Poori here! Every game you play is full of variables. 🎮
 
 → [Go to Chapter 7 ▶](#code7)
 → [Chapter 6 quiz](#c6q1)
+→ [Try it at home 🏠](#c6home)
 → [Chapter 6 start](#code6)
 → [Show me the menu](#menu)
+
+## c6home @dosa
+
+🏠 **Do it together:** write *spoons* on a small box and put 3 spoons in it. One person calls *add 2* or *take away 1*, and moves the spoons.
+
+The others don't look: they keep the number in their heads. Open the box. Who has the right value? 🥄
+
+→ [Chapter 6 quiz](#c6q1)
+→ [Chapter 6 start](#code6)
 
 ## c6q1 @pongal
 

@@ -6,7 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
-| 2026-12-30 | 🏠 | Maths off the screen | share a roti, guess a minute | study/maths/ |
+| 2026-12-30 | 🏠 | Away from the screen | be the robot, or guess a minute | study/ |
 | 2026-12-30 | 🥖 | Slippery French | and Japanese: six new tongue twisters | fun/twisters/ |
 | 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |
 | 2026-12-30 | 🍆 | King Brinjal | colour him, moustache and all | art/colour/#brinjalking |

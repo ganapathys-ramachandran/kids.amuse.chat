@@ -90,8 +90,16 @@ Then they spot bugs you missed, and you make it even better. Coding is a team ga
 {friend} hugged Botty. "You're not a silly robot any more." Botty beeped softly: "I HAD A GOOD TEACHER." It meant *you*. 💛 **The end… for now!**
 
 → [Chapter 10 quiz](#c10q1)
+→ [Try it at home 🏠](#c10home)
 → [Chapter 10 start](#code10)
 → [Show me the menu](#menu)
+
+## c10home @dosa
+
+🏠 **Do it together:** plan a treasure hunt! Hide something small, then draw or write the steps to find it. Somebody else runs your program. Did they get stuck? Find the bug, fix it and run it again. 🗺️
+
+→ [Chapter 10 quiz](#c10q1)
+→ [Chapter 10 start](#code10)
 
 ## c10q1 @pongal
 

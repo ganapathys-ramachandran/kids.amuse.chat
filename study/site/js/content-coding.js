@@ -140,6 +140,7 @@
     "c1recipe",
     "c1secret",
     "c1end",
+    "c1home",
     "c1q1",
     "c1q1Yes",
     "c1q1No",
@@ -184,6 +185,7 @@
     "c2bug",
     "c2secret",
     "c2paths",
+    "c2home",
     "c2q1",
     "c2q1Yes",
     "c2q1No",
@@ -226,6 +228,7 @@
     "c3endDance",
     "c3endSong",
     "c3endFire",
+    "c3home",
     "c3q1",
     "c3q1Yes",
     "c3q1No",
@@ -266,6 +269,7 @@
     "c4secret",
     "c4condition",
     "c4picnic",
+    "c4home",
     "c4q1",
     "c4q1Yes",
     "c4q1No",
@@ -308,6 +312,7 @@
     "c5duck",
     "c5testing",
     "c5fixed",
+    "c5home",
     "c5q1",
     "c5q1Yes",
     "c5q1No",
@@ -349,6 +354,7 @@
     "c6secret",
     "c6games",
     "c6end",
+    "c6home",
     "c6q1",
     "c6q1Yes",
     "c6q1No",
@@ -390,6 +396,7 @@
     "c7secret",
     "c7everywhere",
     "c7end",
+    "c7home",
     "c7q1",
     "c7q1Yes",
     "c7q1No",
@@ -431,6 +438,7 @@
     "c8secret",
     "c8games",
     "c8end",
+    "c8home",
     "c8q1",
     "c8q1Yes",
     "c8q1No",
@@ -472,6 +480,7 @@
     "c9secret",
     "c9efficient",
     "c9end",
+    "c9home",
     "c9q1",
     "c9q1Yes",
     "c9q1No",
@@ -512,6 +521,7 @@
     "c10secret",
     "c10share",
     "c10end",
+    "c10home",
     "c10q1",
     "c10q1Yes",
     "c10q1No",
@@ -856,8 +866,29 @@
      "to": "c1q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c1home"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c1home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** one of you is Botty, and the other one explains how to make a jam sandwich. Botty does *exactly* what you say, and nothing more.",
+    "\"Put the jam on the bread\"? There goes the whole jar! Then swap. 🤖"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 1 quiz",
+     "to": "c1q1"
+    },
+    {
+     "label": "Chapter 1 start",
+     "to": "code1"
     }
    ]
   },
@@ -1214,8 +1245,29 @@
      "to": "c2q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c2home"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c2home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** put some cushions on the floor. One of you is Botty and may only do what the other one calls: *forward*, *left*, *right*, *stop*.",
+    "Can you get Botty to the door without a bonk? Count your instructions, and try again with fewer."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 2 quiz",
+     "to": "c2q1"
+    },
+    {
+     "label": "Chapter 2 start",
+     "to": "code2"
     }
    ]
   },
@@ -1524,6 +1576,10 @@
      "to": "c3q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c3home"
+    },
+    {
      "label": "Try another ending",
      "to": "c3party"
     },
@@ -1548,6 +1604,10 @@
     {
      "label": "Chapter 3 quiz",
      "to": "c3q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c3home"
     },
     {
      "label": "Try another ending",
@@ -1576,6 +1636,10 @@
      "to": "c3q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c3home"
+    },
+    {
      "label": "Try another ending",
      "to": "c3party"
     },
@@ -1586,6 +1650,22 @@
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c3home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** dance a loop! Somebody calls *repeat 3 times: clap, stamp*, and everybody does it. Now somebody else makes one up. Watch out for the joker who says *repeat forever*. 💃"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 3 quiz",
+     "to": "c3q1"
+    },
+    {
+     "label": "Chapter 3 start",
+     "to": "code3"
     }
    ]
   },
@@ -1892,12 +1972,32 @@
      "to": "c4q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c4home"
+    },
+    {
      "label": "Chapter 4 start",
      "to": "code4"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c4home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** play the if game. *If I touch my nose, clap. Else, freeze!* Whoever gets it wrong makes the next rule. Grown-ups get it wrong a lot. 👃"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz",
+     "to": "c4q1"
+    },
+    {
+     "label": "Chapter 4 start",
+     "to": "code4"
     }
    ]
   },
@@ -2237,12 +2337,33 @@
      "to": "c5q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c5home"
+    },
+    {
      "label": "Chapter 5 start",
      "to": "code5"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c5home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** tell everybody how you brush your teeth, but hide one bug in it: a step in the wrong place. Who finds it first?",
+    "And next time you're stuck on something, explain it to a toy, out loud. That's your rubber duck. 🦆"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz",
+     "to": "c5q1"
+    },
+    {
+     "label": "Chapter 5 start",
+     "to": "code5"
     }
    ]
   },
@@ -2565,12 +2686,33 @@
      "to": "c6q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c6home"
+    },
+    {
      "label": "Chapter 6 start",
      "to": "code6"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c6home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** write *spoons* on a small box and put 3 spoons in it. One person calls *add 2* or *take away 1*, and moves the spoons.",
+    "The others don't look: they keep the number in their heads. Open the box. Who has the right value? 🥄"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz",
+     "to": "c6q1"
+    },
+    {
+     "label": "Chapter 6 start",
+     "to": "code6"
     }
    ]
   },
@@ -2889,12 +3031,32 @@
      "to": "c7q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c7home"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "code7"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c7home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** make up a magic word for three moves, like *jumbo = stamp, spin, wave*. Say it, and everybody does all three! Now make a second magic word that has *jumbo* inside it. 🐘"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz",
+     "to": "c7q1"
+    },
+    {
+     "label": "Chapter 7 start",
+     "to": "code7"
     }
    ]
   },
@@ -3213,12 +3375,32 @@
      "to": "c8q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c8home"
+    },
+    {
      "label": "Chapter 8 start",
      "to": "code8"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c8home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** make some rules for this evening, like *when somebody says \"please\", touch your ear*. Everybody adds one. Then just carry on, and see who forgets their handler first. 👂"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz",
+     "to": "c8q1"
+    },
+    {
+     "label": "Chapter 8 start",
+     "to": "code8"
     }
    ]
   },
@@ -3537,12 +3719,32 @@
      "to": "c9q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c9home"
+    },
+    {
      "label": "Chapter 9 start",
      "to": "code9"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c9home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** line up some spoons or shoes from shortest to longest. You may only swap two neighbours at a time! Count the swaps. Then mix them up. Can the next person do it in fewer? 👟"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz",
+     "to": "c9q1"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "code9"
     }
    ]
   },
@@ -3841,12 +4043,32 @@
      "to": "c10q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "c10home"
+    },
+    {
      "label": "Chapter 10 start",
      "to": "code10"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "c10home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** plan a treasure hunt! Hide something small, then draw or write the steps to find it. Somebody else runs your program. Did they get stuck? Find the bug, fix it and run it again. 🗺️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz",
+     "to": "c10q1"
+    },
+    {
+     "label": "Chapter 10 start",
+     "to": "code10"
     }
    ]
   },

@@ -85,7 +85,17 @@ But the dosa still has to reach {friend}, all the way across the kitchen… 👀
 
 → [Go to Chapter 2 ▶](#code2)
 → [Chapter 1 quiz](#c1q1)
+→ [Try it at home 🏠](#c1home)
 → [Show me the menu](#menu)
+
+## c1home @dosa
+
+🏠 **Do it together:** one of you is Botty, and the other one explains how to make a jam sandwich. Botty does *exactly* what you say, and nothing more.
+
+"Put the jam on the bread"? There goes the whole jar! Then swap. 🤖
+
+→ [Chapter 1 quiz](#c1q1)
+→ [Chapter 1 start](#code1)
 
 ## c1q1 @pongal
 

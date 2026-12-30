@@ -99,8 +99,16 @@ Then a doorbell rang. Ding dong! 🔔 Botty froze. "WAIT. HOW DO I KNOW WHEN SOM
 
 → [Go to Chapter 8 ▶](#code8)
 → [Chapter 7 quiz](#c7q1)
+→ [Try it at home 🏠](#c7home)
 → [Chapter 7 start](#code7)
 → [Show me the menu](#menu)
+
+## c7home @dosa
+
+🏠 **Do it together:** make up a magic word for three moves, like *jumbo = stamp, spin, wave*. Say it, and everybody does all three! Now make a second magic word that has *jumbo* inside it. 🐘
+
+→ [Chapter 7 quiz](#c7q1)
+→ [Chapter 7 start](#code7)
 
 ## c7q1 @pongal
 

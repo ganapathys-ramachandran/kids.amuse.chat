@@ -81,8 +81,18 @@ Robots are AI with a body. They're great at repeating jobs in factories and ware
 But things you find easy are hard for them. Some robots can fold a T-shirt now, but slowly, and now and then a person has to help. Your hands are amazing. 👐
 
 → [Chapter 9 quiz](#l9q1)
+→ [Try it at home 🏠](#l9home)
 → [Chapter 9 start](#level9)
 → [Show me the menu](#menu)
+
+## l9home @idly
+
+🏠 **Do it together:** one of you is the robot helper, and lays the table. Before every step the robot has to ask, *"May I?"* The human says yes, or stop!
+
+Now try it with a robot that never asks. What goes wrong? 🍽️
+
+→ [Chapter 9 quiz](#l9q1)
+→ [All chapters](#levels)
 
 ## l9q1 @pongal
 

@@ -81,6 +81,7 @@ Makers add **guardrails**: rules that block harmful answers and help it say "I'm
 
 → [Is a chatbot my friend?](#l8friend)
 → [Chapter 8 quiz](#l8q1)
+→ [Try it at home 🏠](#l8home)
 → [Chapter 8 start](#level8)
 → [Show me the menu](#menu)
 
@@ -95,8 +96,18 @@ Worried or sad? Tell a **person** who cares about you. And if a chatbot ever wan
 @dosa: I asked my cousin about this. "You're so right, Dosai!" See? Every single time. 🥞
 
 → [Chapter 8 quiz](#l8q1)
+→ [Try it at home 🏠](#l8home)
 → [Chapter 8 start](#level8)
 → [Show me the menu](#menu)
+
+## l8home @idly
+
+🏠 **Do it together:** tell a story together, one word each. First, everybody picks the most sensible next word.
+
+Then tell it again with the *silliest* word you can think of. You've just turned up the temperature! 🌡️
+
+→ [Chapter 8 quiz](#l8q1)
+→ [All chapters](#levels)
 
 ## l8q1 @pongal
 

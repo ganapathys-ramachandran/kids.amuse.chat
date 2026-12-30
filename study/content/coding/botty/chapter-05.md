@@ -110,8 +110,18 @@ Fixing one bug is great. But how do you know there aren't more? You try your pro
 
 → [Go to Chapter 6 ▶](#code6)
 → [Chapter 5 quiz](#c5q1)
+→ [Try it at home 🏠](#c5home)
 → [Chapter 5 start](#code5)
 → [Show me the menu](#menu)
+
+## c5home @dosa
+
+🏠 **Do it together:** tell everybody how you brush your teeth, but hide one bug in it: a step in the wrong place. Who finds it first?
+
+And next time you're stuck on something, explain it to a toy, out loud. That's your rubber duck. 🦆
+
+→ [Chapter 5 quiz](#c5q1)
+→ [Chapter 5 start](#code5)
 
 ## c5q1 @pongal
 

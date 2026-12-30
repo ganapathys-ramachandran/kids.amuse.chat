@@ -101,6 +101,7 @@ You want to find out kids' favourite food around the world. **Who should you ask
 Correct! ✅ A mix of kids gives a fair answer.
 
 → [Chapter 7 quiz](#l7q1)
+→ [Try it at home 🏠](#l7home)
 → [Chapter 7 start](#level7)
 → [Show me the menu](#menu)
 
@@ -109,8 +110,16 @@ Correct! ✅ A mix of kids gives a fair answer.
 Not quite! Your friends might all love the same snack. Ask kids from lots of places for a fair sample.
 
 → [Chapter 7 quiz](#l7q1)
+→ [Try it at home 🏠](#l7home)
 → [Chapter 7 start](#level7)
 → [Show me the menu](#menu)
+
+## l7home @idly
+
+🏠 **Do it together:** every morning the birds sing, and the alarm clock rings. Does one *cause* the other? Find two more things at home that go together. Then ask why, and be a real data detective. 🐦
+
+→ [Chapter 7 quiz](#l7q1)
+→ [All chapters](#levels)
 
 ## l7q1 @pongal
 

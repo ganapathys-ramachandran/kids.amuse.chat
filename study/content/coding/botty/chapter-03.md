@@ -100,6 +100,7 @@ Botty spun round and round: **repeat 10 times:** spin! 💃 By the end, even the
 *There are 3 endings. Which ones have you found?*
 
 → [Chapter 3 quiz](#c3q1)
+→ [Try it at home 🏠](#c3home)
 → [Try another ending](#c3party)
 → [Go to Chapter 4 ▶](#code4)
 → [Show me the menu](#menu)
@@ -113,6 +114,7 @@ Botty sang the chorus: **repeat 3 times:** "Happy {occasion}!" 🎵 {friend} san
 *There are 3 endings. Which ones have you found?*
 
 → [Chapter 3 quiz](#c3q1)
+→ [Try it at home 🏠](#c3home)
 → [Try another ending](#c3party)
 → [Go to Chapter 4 ▶](#code4)
 → [Show me the menu](#menu)
@@ -126,9 +128,17 @@ Botty launched the fireworks: **repeat 5 times:** whoosh… BANG! 🎆 The whole
 *There are 3 endings. Which ones have you found?*
 
 → [Chapter 3 quiz](#c3q1)
+→ [Try it at home 🏠](#c3home)
 → [Try another ending](#c3party)
 → [Go to Chapter 4 ▶](#code4)
 → [Show me the menu](#menu)
+
+## c3home @dosa
+
+🏠 **Do it together:** dance a loop! Somebody calls *repeat 3 times: clap, stamp*, and everybody does it. Now somebody else makes one up. Watch out for the joker who says *repeat forever*. 💃
+
+→ [Chapter 3 quiz](#c3q1)
+→ [Chapter 3 start](#code3)
 
 ## c3q1 @pongal
 

@@ -136,6 +136,7 @@
     "words",
     "poori",
     "safety",
+    "l1home",
     "quiz1",
     "quiz1Yes",
     "quiz1No",
@@ -192,6 +193,7 @@
     "l2prompt2No",
     "l2promptTips",
     "l2privacy",
+    "l2home",
     "l2quiz1",
     "l2quiz1Yes",
     "l2quiz1No",
@@ -236,6 +238,7 @@
     "l3bubbleQYes",
     "l3bubbleQNo",
     "l3labels",
+    "l3home",
     "l3q1",
     "l3q1Yes",
     "l3q1No",
@@ -276,6 +279,7 @@
     "l4hear",
     "l4wake",
     "l4faces",
+    "l4home",
     "l4q1",
     "l4q1Yes",
     "l4q1No",
@@ -312,6 +316,7 @@
     "l5creditQYes",
     "l5creditQNo",
     "l5deepfake",
+    "l5home",
     "l5q1",
     "l5q1Yes",
     "l5q1No",
@@ -352,6 +357,7 @@
     "l6training",
     "l6brain",
     "l6secret",
+    "l6home",
     "l6q1",
     "l6q1Yes",
     "l6q1No",
@@ -393,6 +399,7 @@
     "l7sampleQ",
     "l7sampleQYes",
     "l7sampleQNo",
+    "l7home",
     "l7q1",
     "l7q1Yes",
     "l7q1No",
@@ -432,6 +439,7 @@
     "l8tempQNo",
     "l8halluc",
     "l8friend",
+    "l8home",
     "l8q1",
     "l8q1Yes",
     "l8q1No",
@@ -469,6 +477,7 @@
     "l9loopQNo",
     "l9cars",
     "l9robots",
+    "l9home",
     "l9q1",
     "l9q1Yes",
     "l9q1No",
@@ -505,6 +514,7 @@
     "l10jobsQYes",
     "l10jobsQNo",
     "l10laws",
+    "l10home",
     "l10q1",
     "l10q1Yes",
     "l10q1No",
@@ -542,6 +552,7 @@
     "l11thinkB",
     "l11thinkEnd",
     "l11fair",
+    "l11home",
     "l11q1",
     "l11q1Yes",
     "l11q1No",
@@ -584,6 +595,7 @@
     "l12project",
     "l12you",
     "l12secret",
+    "l12home",
     "l12q1",
     "l12q1Yes",
     "l12q1No",
@@ -1257,6 +1269,10 @@
      "to": "quiz1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l1home"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
     }
@@ -1353,6 +1369,10 @@
      "to": "quiz1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l1home"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
     }
@@ -1382,6 +1402,27 @@
      "label": "Is a chatbot my friend?",
      "to": "l8friend"
     },
+    {
+     "label": "Quiz me!",
+     "to": "quiz1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "l1home"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "l1home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** think of a secret group, like *round things*, but don't say it.",
+    "Show the others things from the room: \"This one, yes. This one, no.\" How many examples do they need to guess your rule? That's how AI learns, too!"
+   ],
+   "replies": [
     {
      "label": "Quiz me!",
      "to": "quiz1"
@@ -1953,12 +1994,32 @@
      "to": "l2quiz1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l2home"
+    },
+    {
      "label": "Chapter 2 start",
      "to": "level2"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l2home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** hide a spoon and play hot and cold. Far away? Take big steps. Very close? Tiny ones. That's just how AI finds the answer. Then swap, so everybody gets to hide it. 🥄"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 2 quiz",
+     "to": "l2quiz1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -2368,12 +2429,33 @@
      "to": "l3q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l3home"
+    },
+    {
      "label": "Chapter 3 start",
      "to": "level3"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l3home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** be the recommender! Think about what somebody at home likes, and pick a song or a story for them.",
+    "Then pick one that's *completely* different from what they always choose. Which one was the nicer surprise? 🎵"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 3 quiz",
+     "to": "l3q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -2675,12 +2757,33 @@
      "to": "l4q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l4home"
+    },
+    {
      "label": "Chapter 4 start",
      "to": "level4"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l4home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** one of you shuts both eyes. The others make three sounds: a zip, a spoon, a page turning.",
+    "What was it, and which clue told you? Now try it with music on. Noisy rooms are hard for AI, too! 👂"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 4 quiz",
+     "to": "l4q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -2975,12 +3078,33 @@
      "to": "l5q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l5home"
+    },
+    {
      "label": "Chapter 5 start",
      "to": "level5"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l5home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** draw a wild scribble, then hand it over. The other person turns it into something: a cat, a dragon, an idli on a bicycle.",
+    "Picture AI starts from a mess, too. You did it without a single computer! ✍️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 5 quiz",
+     "to": "l5q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -3283,6 +3407,10 @@
      "to": "l6q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l6home"
+    },
+    {
      "label": "Chapter 6 start",
      "to": "level6"
     },
@@ -3312,6 +3440,22 @@
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l6home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** be a neuron! *Shall we go out and play?* Everybody names a clue and gives it points: sunny, plus 2. Hungry, minus 1. Add them all up. More than 0? Shoes on! 👟"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 6 quiz",
+     "to": "l6q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -3659,6 +3803,10 @@
      "to": "l7q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l7home"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "level7"
     },
@@ -3679,12 +3827,32 @@
      "to": "l7q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l7home"
+    },
+    {
      "label": "Chapter 7 start",
      "to": "level7"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l7home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** every morning the birds sing, and the alarm clock rings. Does one *cause* the other? Find two more things at home that go together. Then ask why, and be a real data detective. 🐦"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 7 quiz",
+     "to": "l7q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -3987,6 +4155,10 @@
      "to": "l8q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l8home"
+    },
+    {
      "label": "Chapter 8 start",
      "to": "level8"
     },
@@ -4013,12 +4185,33 @@
      "to": "l8q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l8home"
+    },
+    {
      "label": "Chapter 8 start",
      "to": "level8"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l8home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** tell a story together, one word each. First, everybody picks the most sensible next word.",
+    "Then tell it again with the *silliest* word you can think of. You've just turned up the temperature! 🌡️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 8 quiz",
+     "to": "l8q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -4313,12 +4506,33 @@
      "to": "l9q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l9home"
+    },
+    {
      "label": "Chapter 9 start",
      "to": "level9"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l9home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** one of you is the robot helper, and lays the table. Before every step the robot has to ask, *\"May I?\"* The human says yes, or stop!",
+    "Now try it with a robot that never asks. What goes wrong? 🍽️"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 9 quiz",
+     "to": "l9q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -4620,12 +4834,33 @@
      "to": "l10q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l10home"
+    },
+    {
      "label": "Chapter 10 start",
      "to": "level10"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l10home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** shut your eyes while somebody describes a picture in a book. Then look. Is it what you imagined?",
+    "What did they forget to say? Describing pictures well helps people who can't see them. 📖"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 10 quiz",
+     "to": "l10q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -4918,12 +5153,32 @@
      "to": "l11q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l11home"
+    },
+    {
      "label": "Chapter 11 start",
      "to": "level11"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l11home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** have a debate! *Is breakfast better than dinner?* One of you says yes, the other one says no. After a minute, swap sides. Which side was harder? Did anybody change their mind? 🥣"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz",
+     "to": "l11q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },
@@ -5288,6 +5543,10 @@
      "to": "l12q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l12home"
+    },
+    {
      "label": "Chapter 12 start",
      "to": "level12"
     },
@@ -5315,12 +5574,33 @@
      "to": "l12q1"
     },
     {
+     "label": "Try it at home 🏠",
+     "to": "l12home"
+    },
+    {
      "label": "Chapter 12 start",
      "to": "level12"
     },
     {
      "label": "Show me the menu",
      "to": "menu"
+    }
+   ]
+  },
+  "l12home": {
+   "who": "idly",
+   "say": [
+    "🏠 **Do it together:** what goes wrong again and again at home? Lost socks? Forgotten water bottles? Draw a plan: the problem, the clues you'd collect, and how you'd test it.",
+    "And does it need AI at all, or just a hook by the door? 🧦"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 12 quiz",
+     "to": "l12q1"
+    },
+    {
+     "label": "All chapters",
+     "to": "levels"
     }
    ]
   },

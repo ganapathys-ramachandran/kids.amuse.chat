@@ -121,7 +121,17 @@ Psst: lots of routes reach the same place. Coders often pick the **shortest**, b
 
 → [Go to Chapter 3 ▶](#code3)
 → [Chapter 2 quiz](#c2q1)
+→ [Try it at home 🏠](#c2home)
 → [Show me the menu](#menu)
+
+## c2home @dosa
+
+🏠 **Do it together:** put some cushions on the floor. One of you is Botty and may only do what the other one calls: *forward*, *left*, *right*, *stop*.
+
+Can you get Botty to the door without a bonk? Count your instructions, and try again with fewer.
+
+→ [Chapter 2 quiz](#c2q1)
+→ [Chapter 2 start](#code2)
 
 ## c2q1 @pongal
 

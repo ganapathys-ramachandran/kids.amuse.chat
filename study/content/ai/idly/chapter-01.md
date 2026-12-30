@@ -215,6 +215,7 @@ But newer AI hardly makes these slips. So a picture with **no** mistakes can sti
 With a grown-up, ask three better questions: **Who made it? Where was it first? Who else shows it?** Can't tell? Then don't share it yet. 🕵️
 
 → [Quiz me!](#quiz1)
+→ [Try it at home 🏠](#l1home)
 → [Show me the menu](#menu)
 
 ## teach
@@ -269,6 +270,7 @@ So always double-check what AI says, with a book or a grown-up.
 
 → [How do I stay safe?](#safety)
 → [Quiz me!](#quiz1)
+→ [Try it at home 🏠](#l1home)
 → [Show me the menu](#menu)
 
 ## safety @vada
@@ -286,6 +288,16 @@ So always double-check what AI says, with a book or a grown-up.
 If anything online asks for your secrets, tell a grown-up. Case closed! 🔍
 
 → [Is a chatbot my friend?](#l8friend)
+→ [Quiz me!](#quiz1)
+→ [Try it at home 🏠](#l1home)
+→ [Show me the menu](#menu)
+
+## l1home @idly
+
+🏠 **Do it together:** think of a secret group, like *round things*, but don't say it.
+
+Show the others things from the room: "This one, yes. This one, no." How many examples do they need to guess your rule? That's how AI learns, too!
+
 → [Quiz me!](#quiz1)
 → [Show me the menu](#menu)
 

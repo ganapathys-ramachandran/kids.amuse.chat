@@ -81,8 +81,18 @@ Some are silly, but some trick people or hurt them. My rule: **never** make fake
 Shocking video of someone famous? Ask: who posted it? Do trusted news sites say so too? 🔍
 
 → [Chapter 5 quiz](#l5q1)
+→ [Try it at home 🏠](#l5home)
 → [Chapter 5 start](#level5)
 → [Show me the menu](#menu)
+
+## l5home @idly
+
+🏠 **Do it together:** draw a wild scribble, then hand it over. The other person turns it into something: a cat, a dragon, an idli on a bicycle.
+
+Picture AI starts from a mess, too. You did it without a single computer! ✍️
+
+→ [Chapter 5 quiz](#l5q1)
+→ [All chapters](#levels)
 
 ## l5q1 @pongal
 

@@ -81,8 +81,16 @@ AI is fast and never tired, but it copies patterns from the past, including unfa
 For big decisions about people, most experts say a human should decide. AI can help, but not be the boss. 🕵️
 
 → [Chapter 11 quiz](#l11q1)
+→ [Try it at home 🏠](#l11home)
 → [Chapter 11 start](#level11)
 → [Show me the menu](#menu)
+
+## l11home @idly
+
+🏠 **Do it together:** have a debate! *Is breakfast better than dinner?* One of you says yes, the other one says no. After a minute, swap sides. Which side was harder? Did anybody change their mind? 🥣
+
+→ [Chapter 11 quiz](#l11q1)
+→ [All chapters](#levels)
 
 ## l11q1 @pongal
 

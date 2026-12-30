@@ -239,16 +239,16 @@ class SoundItOutTests(unittest.TestCase):
 
 
 class TogetherTests(unittest.TestCase):
-    """Every Maths, Science and language chapter ends up away from the screen, with something to do together."""
+    """Every chapter ends up away from the screen, with something to do together."""
 
     def test_every_chapter_has_something_to_do_at_home(self):
-        chapters = [p for part in ("maths", "science", "languages") for p in sorted((ROOT / "content" / part).glob("*/chapter-*.md"))]
+        chapters = sorted((ROOT / "content").rglob("chapter-*.md"))
         self.assertGreater(len(chapters), 100)
         for path in chapters:
             n = int(path.stem[-2:])
             text = path.read_text(encoding="utf-8")
-            self.assertRegex(text, rf"(?m)^## c{n}home\b", f"{path}: add a scene for home")
-            self.assertIn(f"](#c{n}home)", text, f"{path}: nobody can get to the scene for home")
+            self.assertRegex(text, rf"(?m)^## [cl]{n}home\b", f"{path}: add a scene for home")
+            self.assertRegex(text, rf"\]\(#[cl]{n}home\)", f"{path}: nobody can get to the scene for home")
 
 
 class BuildTests(unittest.TestCase):

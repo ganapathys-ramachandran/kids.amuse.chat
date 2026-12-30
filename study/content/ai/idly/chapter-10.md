@@ -84,8 +84,18 @@ Many countries are writing **laws** for AI, and some already have them: rules ab
 Companies, scientists and everyday people (yes, kids too!) all get a say in what's fair. 🗳️
 
 → [Chapter 10 quiz](#l10q1)
+→ [Try it at home 🏠](#l10home)
 → [Chapter 10 start](#level10)
 → [Show me the menu](#menu)
+
+## l10home @idly
+
+🏠 **Do it together:** shut your eyes while somebody describes a picture in a book. Then look. Is it what you imagined?
+
+What did they forget to say? Describing pictures well helps people who can't see them. 📖
+
+→ [Chapter 10 quiz](#l10q1)
+→ [All chapters](#levels)
 
 ## l10q1 @pongal
 

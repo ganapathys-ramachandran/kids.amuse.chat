@@ -112,6 +112,7 @@ You don't need to be a grown-up to start building:
 - 💛 Build things that help people, fairly and kindly.
 
 → [Chapter 12 quiz](#l12q1)
+→ [Try it at home 🏠](#l12home)
 → [Chapter 12 start](#level12)
 → [Show me the menu](#menu)
 → [🔑 What's in the old tiffin?](#l12secret) when secret3
@@ -125,8 +126,18 @@ You don't need to be a grown-up to start building:
 🔍 *Secret 3 of 3 found! Found them all? You're a true Tiffin Town explorer.*
 
 → [Chapter 12 quiz](#l12q1)
+→ [Try it at home 🏠](#l12home)
 → [Chapter 12 start](#level12)
 → [Show me the menu](#menu)
+
+## l12home @idly
+
+🏠 **Do it together:** what goes wrong again and again at home? Lost socks? Forgotten water bottles? Draw a plan: the problem, the clues you'd collect, and how you'd test it.
+
+And does it need AI at all, or just a hook by the door? 🧦
+
+→ [Chapter 12 quiz](#l12q1)
+→ [All chapters](#levels)
 
 ## l12q1 @pongal
 

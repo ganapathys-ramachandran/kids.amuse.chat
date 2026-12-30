@@ -109,8 +109,18 @@ When you press "not spam", or pick all the traffic lights in a puzzle, you might
 And if the labels are wrong, the AI learns wrong things.
 
 → [Chapter 3 quiz](#l3q1)
+→ [Try it at home 🏠](#l3home)
 → [Chapter 3 start](#level3)
 → [Show me the menu](#menu)
+
+## l3home @idly
+
+🏠 **Do it together:** be the recommender! Think about what somebody at home likes, and pick a song or a story for them.
+
+Then pick one that's *completely* different from what they always choose. Which one was the nicer surprise? 🎵
+
+→ [Chapter 3 quiz](#l3q1)
+→ [All chapters](#levels)
 
 ## l3q1 @pongal
 

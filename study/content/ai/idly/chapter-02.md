@@ -227,8 +227,16 @@ That's why rule number one is **keep secrets secret**. Use AI apps with a grown-
 Psst… this site isn't a real AI. Your answers here never leave your device. 🔍
 
 → [Chapter 2 quiz](#l2quiz1)
+→ [Try it at home 🏠](#l2home)
 → [Chapter 2 start](#level2)
 → [Show me the menu](#menu)
+
+## l2home @idly
+
+🏠 **Do it together:** hide a spoon and play hot and cold. Far away? Take big steps. Very close? Tiny ones. That's just how AI finds the answer. Then swap, so everybody gets to hide it. 🥄
+
+→ [Chapter 2 quiz](#l2quiz1)
+→ [All chapters](#levels)
 
 ## l2quiz1 @pongal
 

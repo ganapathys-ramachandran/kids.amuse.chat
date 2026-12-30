@@ -84,8 +84,18 @@ Face recognition can unlock phones, but it can also track people. And it has mad
 Big rule: never upload photos of other people without asking them first. That's called **consent**. 💛
 
 → [Chapter 4 quiz](#l4q1)
+→ [Try it at home 🏠](#l4home)
 → [Chapter 4 start](#level4)
 → [Show me the menu](#menu)
+
+## l4home @idly
+
+🏠 **Do it together:** one of you shuts both eyes. The others make three sounds: a zip, a spoon, a page turning.
+
+What was it, and which clue told you? Now try it with music on. Noisy rooms are hard for AI, too! 👂
+
+→ [Chapter 4 quiz](#l4q1)
+→ [All chapters](#levels)
 
 ## l4q1 @pongal
 

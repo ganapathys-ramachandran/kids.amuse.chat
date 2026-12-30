@@ -99,8 +99,16 @@ But then {friend} brought out a giant jumble of tiffin boxes and laughed: "Botty
 
 → [Go to Chapter 9 ▶](#code9)
 → [Chapter 8 quiz](#c8q1)
+→ [Try it at home 🏠](#c8home)
 → [Chapter 8 start](#code8)
 → [Show me the menu](#menu)
+
+## c8home @dosa
+
+🏠 **Do it together:** make some rules for this evening, like *when somebody says "please", touch your ear*. Everybody adds one. Then just carry on, and see who forgets their handler first. 👂
+
+→ [Chapter 8 quiz](#c8q1)
+→ [Chapter 8 start](#code8)
 
 ## c8q1 @pongal
 

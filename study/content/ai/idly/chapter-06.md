@@ -86,6 +86,7 @@ Your brain has about 86 billion real neurons, runs on about as much power as a d
 AI often needs thousands of examples to learn what you learn from one. You're pretty amazing! ✨
 
 → [Chapter 6 quiz](#l6q1)
+→ [Try it at home 🏠](#l6home)
 → [Chapter 6 start](#level6)
 → [Show me the menu](#menu)
 → [✨ Follow the bright light?](#l6secret) when secret2
@@ -100,6 +101,13 @@ It was my very first memory: the day *you* taught me what a cat is. 🐱 That's 
 
 → [Back to the story ▶](#level6)
 → [Show me the menu](#menu)
+
+## l6home @idly
+
+🏠 **Do it together:** be a neuron! *Shall we go out and play?* Everybody names a clue and gives it points: sunny, plus 2. Hungry, minus 1. Add them all up. More than 0? Shoes on! 👟
+
+→ [Chapter 6 quiz](#l6q1)
+→ [All chapters](#levels)
 
 ## l6q1 @pongal
 

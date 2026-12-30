@@ -99,8 +99,16 @@ Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words,
 
 → [Go to Chapter 10 ▶](#code10)
 → [Chapter 9 quiz](#c9q1)
+→ [Try it at home 🏠](#c9home)
 → [Chapter 9 start](#code9)
 → [Show me the menu](#menu)
+
+## c9home @dosa
+
+🏠 **Do it together:** line up some spoons or shoes from shortest to longest. You may only swap two neighbours at a time! Count the swaps. Then mix them up. Can the next person do it in fewer? 👟
+
+→ [Chapter 9 quiz](#c9q1)
+→ [Chapter 9 start](#code9)
 
 ## c9q1 @pongal
 

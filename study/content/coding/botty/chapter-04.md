@@ -96,8 +96,16 @@ The picnic was perfect, and {friend} gave Botty a shiny gold star. ⭐
 
 → [Go to Chapter 5 ▶](#code5)
 → [Chapter 4 quiz](#c4q1)
+→ [Try it at home 🏠](#c4home)
 → [Chapter 4 start](#code4)
 → [Show me the menu](#menu)
+
+## c4home @dosa
+
+🏠 **Do it together:** play the if game. *If I touch my nose, clap. Else, freeze!* Whoever gets it wrong makes the next rule. Grown-ups get it wrong a lot. 👃
+
+→ [Chapter 4 quiz](#c4q1)
+→ [Chapter 4 start](#code4)
 
 ## c4q1 @pongal
 
