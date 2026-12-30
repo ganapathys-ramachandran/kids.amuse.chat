@@ -127,16 +127,16 @@ The evidence says your guess was wrong. Now?
 
 Correct! ✅ That's what real scientists do.
 
-🎓 You did it, scientist: 15 chapters! *Poori went out to the courtyard with a new sheet of paper and a new question. "I wonder," said Poori, and that's how it always starts.* **The end.** 🎉
+*Poori went out to the courtyard with a new sheet of paper, and wrote down a new question. "I wonder," said Poori. That's how it always starts. And then came the wind… To be continued…*
 
+→ [Chapter 16 ▶](#science16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
 Poor plane! A wrong guess is fine. Scientists look at the evidence and change their mind.
 
-🎓 You did it, scientist: 15 chapters! *Poori went out to the courtyard with a new sheet of paper and a new question. "I wonder," said Poori, and that's how it always starts.* **The end.** 🎉
+*Poori went out to the courtyard with a new sheet of paper, and wrote down a new question. "I wonder," said Poori. That's how it always starts. And then came the wind… To be continued…*
 
+→ [Chapter 16 ▶](#science16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

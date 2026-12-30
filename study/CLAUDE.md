@@ -78,7 +78,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,
     6 sound, 7 the body, 8 water cycle, 9 space. Home experiments carry a safety line where one is needed.
   - Science Intermediate (loop round 6, 2026-12-28): 10 reversible/irreversible, 11 circuits (never sockets, wet hands or broken wires), 12 food chains;
-    each with a 🏠 `c<n>home`. High (round 7): 13 reflection/refraction and twinkling, 14 atoms, 15 fair tests.
+    each with a 🏠 `c<n>home`. High (round 7): 13 reflection/refraction and twinkling, 14 atoms, 15 fair tests. 16 levers, ramps and wheels (2026-12-30; Science has one more than Maths; "The end" is in the last chapter only).
     Menu = `menuE` (A/B/C), `menuM`, `menuH`, as in Maths. Lines without `@who` are Poori's, who asks; Vadai explains, so tag every line of his.
   - Game pictures (clock, shapes, bar chart, crates) are drawn in `quiz-games.js` with SVG/CSS. Square and Rectangle are never both buttons.
 - `js/quiz-logic.js` (pure, `tests/quiz.test.js`) makes the rounds; `js/quiz-games.js` shows them (one generic quiz card +

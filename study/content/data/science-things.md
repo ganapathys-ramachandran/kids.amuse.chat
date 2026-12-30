@@ -115,3 +115,16 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | atoms | 🔩 | Rust | More than one | Iron with oxygen and a bit of water. |
 | atoms | 🥈 | Pure silver | One kind | Only silver atoms. It's an element. |
 | atoms | 🌬️ | The air | More than one | Mostly nitrogen and oxygen, all mixed up. |
+| machine | ⚖️ | A see-saw | Lever | A stiff bar that turns on its middle. |
+| machine | ✂️ | Scissors | Lever | Two levers, joined at the pivot. |
+| machine | 🥄 | A spoon that opens a tight tin lid | Lever | You push down, and the lid pops up. |
+| machine | 🥜 | A nutcracker | Lever | Long handles, so a small squeeze cracks a hard nut. |
+| machine | 🔨 | A hammer that pulls out a nail | Lever | The long handle moves far, and the nail comes out slowly. |
+| machine | ♿ | The smooth slope beside the steps | Ramp | A longer way than the steps, but no lifting. |
+| machine | ⛰️ | A road that winds up a mountain | Ramp | It goes round and round, so it's never too steep. |
+| machine | 🔩 | The thread on a screw | Ramp | It's a ramp, wrapped round and round a stick! |
+| machine | 🪓 | The edge of an axe | Ramp | Two little ramps, back to back. They push the wood apart. |
+| machine | 🧳 | A suitcase that rolls | Wheel | It rolls along, so you don't have to drag it. |
+| machine | 🛒 | A shopping trolley | Wheel | Four wheels carry it. One of them always squeaks. |
+| machine | 🛹 | A skateboard | Wheel | One push, and it rolls a long way. |
+| machine | 🚲 | A bicycle | Wheel | Two wheels, and off you go! |

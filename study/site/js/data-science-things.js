@@ -751,6 +751,97 @@
   "name": "The air",
   "group": "More than one",
   "why": "Mostly nitrogen and oxygen, all mixed up."
+ },
+ {
+  "set": "machine",
+  "emoji": "⚖️",
+  "name": "A see-saw",
+  "group": "Lever",
+  "why": "A stiff bar that turns on its middle."
+ },
+ {
+  "set": "machine",
+  "emoji": "✂️",
+  "name": "Scissors",
+  "group": "Lever",
+  "why": "Two levers, joined at the pivot."
+ },
+ {
+  "set": "machine",
+  "emoji": "🥄",
+  "name": "A spoon that opens a tight tin lid",
+  "group": "Lever",
+  "why": "You push down, and the lid pops up."
+ },
+ {
+  "set": "machine",
+  "emoji": "🥜",
+  "name": "A nutcracker",
+  "group": "Lever",
+  "why": "Long handles, so a small squeeze cracks a hard nut."
+ },
+ {
+  "set": "machine",
+  "emoji": "🔨",
+  "name": "A hammer that pulls out a nail",
+  "group": "Lever",
+  "why": "The long handle moves far, and the nail comes out slowly."
+ },
+ {
+  "set": "machine",
+  "emoji": "♿",
+  "name": "The smooth slope beside the steps",
+  "group": "Ramp",
+  "why": "A longer way than the steps, but no lifting."
+ },
+ {
+  "set": "machine",
+  "emoji": "⛰️",
+  "name": "A road that winds up a mountain",
+  "group": "Ramp",
+  "why": "It goes round and round, so it's never too steep."
+ },
+ {
+  "set": "machine",
+  "emoji": "🔩",
+  "name": "The thread on a screw",
+  "group": "Ramp",
+  "why": "It's a ramp, wrapped round and round a stick!"
+ },
+ {
+  "set": "machine",
+  "emoji": "🪓",
+  "name": "The edge of an axe",
+  "group": "Ramp",
+  "why": "Two little ramps, back to back. They push the wood apart."
+ },
+ {
+  "set": "machine",
+  "emoji": "🧳",
+  "name": "A suitcase that rolls",
+  "group": "Wheel",
+  "why": "It rolls along, so you don't have to drag it."
+ },
+ {
+  "set": "machine",
+  "emoji": "🛒",
+  "name": "A shopping trolley",
+  "group": "Wheel",
+  "why": "Four wheels carry it. One of them always squeaks."
+ },
+ {
+  "set": "machine",
+  "emoji": "🛹",
+  "name": "A skateboard",
+  "group": "Wheel",
+  "why": "One push, and it rolls a long way."
+ },
+ {
+  "set": "machine",
+  "emoji": "🚲",
+  "name": "A bicycle",
+  "group": "Wheel",
+  "why": "Two wheels, and off you go!"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

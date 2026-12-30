@@ -3,11 +3,11 @@ lesson: science
 start: start
 narrator: poori
 count: /study/science
-widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame
+widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame | machineGame
 order: 1
 page: science
 pageTitle: Lesson 4: Science
-description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity, food chains, atoms and fair tests with Poori. Tap-only games for curious kids, free, no sign-up.
+description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity, food chains, atoms, fair tests and levers with Poori. Tap-only games for curious kids, free, no sign-up.
 face: poori
 subtitle: Lesson 4 · science with Poori
 subtitleShort: Science
@@ -50,7 +50,7 @@ So let's be scientists, you and me.
 
 ## menu
 
-Pick a level! 🔬 Start at Beginner if you're new here. There are 15 chapters in all.
+Pick a level! 🔬 Start at Beginner if you're new here. There are 16 chapters in all.
 
 → [🌱 Beginner](#menuE)
 → [🌿 Intermediate](#menuM)
@@ -80,11 +80,12 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 15 chapters i
 
 ## menuH
 
-🌳 **High**: winking stars, the smallest crumb in the world, and a great paper race. 🛩️
+🌳 **High**: winking stars, the smallest crumb in the world, a great paper race, and a stone that won't move. 🛩️
 
 → [Chapter 13 · Twinkling stars](#science13)
 → [Chapter 14 · Smallest crumb](#science14)
 → [Chapter 15 · Paper race](#science15)
+→ [Chapter 16 · The stuck stone](#science16)
 → [🌿 Intermediate](#menuM)
 → [All levels](#menu)
 
@@ -135,7 +136,7 @@ Here are my science friends! 🍽️
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms and fair tests.
+Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests and levers.
 
 Most chapters have something to try at home. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.
 

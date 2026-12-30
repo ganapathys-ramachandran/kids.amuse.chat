@@ -23,7 +23,8 @@
   "chainGame",
   "bendGame",
   "atomGame",
-  "testGame"
+  "testGame",
+  "machineGame"
  ],
  "characters": {
   "idly": {
@@ -606,6 +607,43 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "The stuck stone",
+   "hub": "science16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "lever",
+    "pivot",
+    "simple machine"
+   ],
+   "scenes": [
+    "science16",
+    "c16a",
+    "c16aStill",
+    "c16aLift",
+    "c16b",
+    "c16c",
+    "c16home",
+    "c16game",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -636,7 +674,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔬 Start at Beginner if you're new here. There are 15 chapters in all."
+    "Pick a level! 🔬 Start at Beginner if you're new here. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -717,7 +755,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: winking stars, the smallest crumb in the world, and a great paper race. 🛩️"
+    "🌳 **High**: winking stars, the smallest crumb in the world, a great paper race, and a stone that won't move. 🛩️"
    ],
    "replies": [
     {
@@ -731,6 +769,10 @@
     {
      "label": "Chapter 15 · Paper race",
      "to": "science15"
+    },
+    {
+     "label": "Chapter 16 · The stuck stone",
+     "to": "science16"
     },
     {
      "label": "🌿 Intermediate",
@@ -857,7 +899,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms and fair tests.",
+    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests and levers.",
     "Most chapters have something to try at home. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
@@ -5599,7 +5641,321 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ That's what real scientists do.",
-    "🎓 You did it, scientist: 15 chapters! *Poori went out to the courtyard with a new sheet of paper and a new question. \"I wonder,\" said Poori, and that's how it always starts.* **The end.** 🎉"
+    "*Poori went out to the courtyard with a new sheet of paper, and wrote down a new question. \"I wonder,\" said Poori. That's how it always starts. And then came the wind… To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "science16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Poor plane! A wrong guess is fine. Scientists look at the evidence and change their mind.",
+    "*Poori went out to the courtyard with a new sheet of paper, and wrote down a new question. \"I wonder,\" said Poori. That's how it always starts. And then came the wind… To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "science16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science16": {
+   "say": [
+    "📖 **Chapter 16: The stuck stone**",
+    "*Whoosh! The wind took Poori's list of new questions, and pushed it right under Paati's grinding stone. That stone is older than Paati, and heavier than everybody.*",
+    "My questions! Pull, Dosai! Pull! 😤",
+    {
+     "who": "dosa",
+     "text": "I *am* pulling. I'm a pancake!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Is there another way? ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Have you ever been on a see-saw with somebody heavier than you?"
+    },
+    "Yes! With a grown-up. I sat up in the air the whole time.",
+    {
+     "who": "vada",
+     "text": "And if they'd moved closer to the middle?"
+    }
+   ],
+   "replies": [
+    {
+     "label": "I'd still be up in the air",
+     "to": "c16aStill"
+    },
+    {
+     "label": "I could lift them!",
+     "to": "c16aLift"
+    }
+   ]
+  },
+  "c16aStill": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Lots of people think so. But close to the middle, they press down with less turning power. You, far out at the end, have more. Down you go, and up they go!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "So size isn't everything? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16aLift": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Yes! Close to the middle, they press down with less turning power. You, far out at the end, have more. Down you go, and up they go!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "So size isn't everything? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "A see-saw is a **lever**: a stiff bar that turns on one point. That point is the **pivot**."
+    },
+    "*Vadai's plan: a long plank, with one end under the stone and a brick under the plank, close to the stone. A grown-up checked it, and all the fingers stayed away.*",
+    "Poori hopped onto the far end. And the stone went… *up!* A little."
+   ],
+   "replies": [
+    {
+     "label": "I'm so strong! ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "You went a long way down, and the stone went only a tiny way up. That's the deal: a **smaller push**, but over a **longer way**."
+    },
+    {
+     "who": "vada",
+     "text": "Anything that makes this deal is a **simple machine**. A ramp is one, too: a longer way up, but an easier one. With wheels, things roll and don't have to scrape along."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** lay a ruler across a pencil, like a see-saw. Put one coin at one end. Now take two more coins of the same kind. Where must they sit, so that one coin can hold up two?",
+    "Guess first! Then slide the two coins slowly towards the middle. (About halfway is a good place to look.) No flicking: coins are bad at flying. 🪙"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Simple machines are hiding everywhere! Which one is it? ⚙️",
+    {
+     "widget": "machineGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 On a see-saw, where should the heavier friend sit?"
+   ],
+   "replies": [
+    {
+     "label": "Closer to the middle",
+     "to": "c16q1Yes"
+    },
+    {
+     "label": "Right at the end",
+     "to": "c16q1No"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Then you two can balance."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "Then you'd stay up in the air! Closer to the middle, and you two can balance."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "What do we call the point a lever turns on?"
+   ],
+   "replies": [
+    {
+     "label": "The pivot",
+     "to": "c16q2Yes"
+    },
+    {
+     "label": "The pickle",
+     "to": "c16q2No"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ On a see-saw, it's in the middle."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Now I'm hungry! It's the pivot. On a see-saw, it's in the middle."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "science16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "A ramp makes it easier to bring a heavy box up. What do you pay for that?"
+   ],
+   "replies": [
+    {
+     "label": "Three rupees",
+     "to": "c16q3No"
+    },
+    {
+     "label": "A longer way",
+     "to": "c16q3Yes"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A smaller push, over a longer way.",
+    "🎓 You did it, scientist: 16 chapters! *Poori pulled out the list. There was only one line on it: \"How do you lift a very heavy stone?\" Poori ticked it off, and turned the paper over. There was plenty of room for more.* **The end.** 🎉"
    ],
    "replies": [
     {
@@ -5612,11 +5968,11 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Poor plane! A wrong guess is fine. Scientists look at the evidence and change their mind.",
-    "🎓 You did it, scientist: 15 chapters! *Poori went out to the courtyard with a new sheet of paper and a new question. \"I wonder,\" said Poori, and that's how it always starts.* **The end.** 🎉"
+    "What a cheap ramp! No, you pay with a longer way. The push gets smaller.",
+    "🎓 You did it, scientist: 16 chapters! *Poori pulled out the list. There was only one line on it: \"How do you lift a very heavy stone?\" Poori ticked it off, and turned the paper over. There was plenty of room for more.* **The end.** 🎉"
    ],
    "replies": [
     {

@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | ⚖️ | The stuck stone | science: how a small push lifts a lot | study/science/ |
 | 2026-12-30 | ☎️ | Family far away | games for a phone call, under “More” | fun/screenoff/ |
 | 2026-12-30 | 🍚 | Rice on the chessboard | a story: one grain, then two, then four | stories/little-gods/rice-on-the-chessboard/ |
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |
 | 2026-12-30 | 🍆 | King Brinjal | colour him, moustache and all | art/colour/#brinjalking |
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
-| 2026-12-30 | 🦁 | The home-made lion | a story: clever spells, no plan | stories/panchatantra/friends-who-made-a-lion/ |
