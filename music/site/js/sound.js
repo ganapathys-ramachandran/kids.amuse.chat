@@ -372,7 +372,8 @@
     return {
       now, noteOn, noteOff, playNote, allOff, drum, click, setKnob, setDrumVolume, setTempo,
       liveCount: () => live.size,
-      resume: () => (ctx.state === "suspended" && ctx.resume ? ctx.resume().catch(() => {}) : Promise.resolve()),
+      // "suspended", or "interrupted": what an iPhone says after a locked screen or another app
+      resume: () => (!["running", "closed"].includes(ctx.state) && ctx.resume ? ctx.resume().catch(() => {}) : Promise.resolve()),
     };
   }
 

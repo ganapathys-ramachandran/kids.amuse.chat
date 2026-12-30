@@ -57,7 +57,7 @@
   // Play one drum now. Quietly does nothing if sound isn't available.
   function hit(pad) {
     if (!start() || !SOUNDS[pad]) return;
-    if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+    if (!["running", "closed"].includes(ctx.state) && ctx.resume) ctx.resume().catch(() => {}); // "suspended", or an iPhone's "interrupted" after a lock
     SOUNDS[pad](ctx.currentTime + 0.01);
   }
 
