@@ -247,6 +247,27 @@
   "true2": "Fog is a cloud that touches the ground.",
   "fib": "Thunder starts a few seconds after the lightning.",
   "why": "They happen together! Light is much faster than sound, so you see it first. If you can hear thunder, go indoors."
+ },
+ {
+  "topic": "space",
+  "true1": "Neptune needs about 165 of our years to go round the Sun once.",
+  "true2": "There are high mountains on the Moon.",
+  "fib": "The Moon only comes out at night.",
+  "why": "It's up in the daytime almost as much! It's just pale and shy next to all that blue. Look for it on the way to school."
+ },
+ {
+  "topic": "nature",
+  "true1": "The lovely smell after rain has its own name: petrichor.",
+  "true2": "There's a plant that folds up its leaves when you touch it.",
+  "fib": "Raindrops are shaped like tears.",
+  "why": "Small ones are round like marbles. Big ones are flat at the bottom, like a burger bun! Only drawings have the pointy kind."
+ },
+ {
+  "topic": "body",
+  "true1": "The smallest bone in your body is inside your ear.",
+  "true2": "Your skin is your biggest organ.",
+  "fib": "If you cross your eyes for too long, they stay like that.",
+  "why": "They can't get stuck. They only get tired, so give them a rest. (Grandmas all over the world have been saying it anyway.)"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
