@@ -23,7 +23,7 @@
     const ws = W.makeWordSearch(W.wordsFor(THEMES[theme].map((w) => w.word), W.LEVELS[level], rand), SIZE, rand, dirs);
     const found = new Set();
     let first = null;
-    const list = el("ul", { className: "word-list", "aria-label": "Words to find" });
+    const list = el("ul", { className: "word-list", translate: false, "aria-label": "Words to find" });
     const line = el("p", { className: "bot-line above", "aria-live": "polite", textContent: `Theme: ${theme}. Find a word from the list. Tap its first letter, then its last letter.` });
     const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
     const levels = Object.entries(W.LEVELS).map(([id, l]) => {
@@ -35,7 +35,7 @@
       return b;
     });
     const next = el("button", { type: "button", className: "btn", textContent: "New grid 🔄" });
-    const grid = root.GamesUI.boardKeys(el("div", { className: "word-grid" + (SIZE === 6 ? " six" : ""), role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` }));
+    const grid = root.GamesUI.boardKeys(el("div", { className: "word-grid" + (SIZE === 6 ? " six" : ""), translate: false, role: "group", "aria-label": `${SIZE} by ${SIZE} letter grid` }));
     const cells = [];
     for (let y = 0; y < SIZE; y++) {
       for (let x = 0; x < SIZE; x++) {
@@ -98,8 +98,8 @@
     const row = all[Math.floor(rand() * all.length)];
     const letters = W.jumble(row.word, rand);
     let typed = [];
-    const slots = el("div", { className: "slots", "aria-live": "polite" });
-    const tiles = el("div", { className: "tiles", role: "group", "aria-label": "Letters" });
+    const slots = el("div", { className: "slots", translate: false, "aria-live": "polite" });
+    const tiles = el("div", { className: "tiles", translate: false, role: "group", "aria-label": "Letters" });
     const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the letters to unscramble the word." });
     const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
     const next = el("button", { type: "button", className: "btn", textContent: "Next word ▶", hidden: true });

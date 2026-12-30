@@ -40,12 +40,18 @@
   let level = "easy";
   let state = T.newGame(level, rand);
   let timer = 0;
+  let paused = false;
   let best = 0;
 
   function pickLevel(k) {
     if (timer) return;
     level = k;
     state = T.newGame(level, rand);
+    if (paused) { // another level is a new game, not the one that was waiting
+      paused = false;
+      go.textContent = "▶ Start";
+      line.textContent = "A new game. Ready?";
+    }
     sync();
     draw();
   }
@@ -135,12 +141,15 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && timer) {
       stop();
+      paused = true; // never read this from the button: a browser may have translated its words
       go.textContent = "▶ Carry on";
       line.textContent = "Paused.";
     }
   });
   go.addEventListener("click", () => {
-    if (go.textContent === "▶ Carry on" && !state.over) {
+    const carryOn = paused && !state.over;
+    paused = false;
+    if (carryOn) {
       go.disabled = true;
       board.hide();
       line.textContent = "Off we go again! 🍱";

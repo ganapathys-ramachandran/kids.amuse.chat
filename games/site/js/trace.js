@@ -25,7 +25,7 @@
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const shelf = el("div", { className: "trace-shelf", role: "group", "aria-label": "Pick a letter" });
   const button = (text, go, className) => {
-    const b = el("button", { type: "button", className: className || "btn ghost small", textContent: text });
+    const b = el("button", { type: "button", className: className || "btn ghost small", textContent: text, "data-name": text });
     b.addEventListener("click", go);
     return b;
   };
@@ -296,7 +296,7 @@
       // A paragraph shows the sentence you're writing, so the paper stays on the screen, and all of it at the end.
       const part = now.parts && !done ? homes[bit] : -1;
       if (part >= 0) parts.push(el("p", { className: "page-number", textContent: `Sentence ${part + 1} of ${now.parts.length}` }));
-      const words = el("p", { className: `page-words${now.parts && done ? " whole" : ""}`, lang: set.lang }, el("span", { "aria-hidden": "true", textContent: `${now.picture} ` }));
+      const words = el("p", { className: `page-words${now.parts && done ? " whole" : ""}`, lang: set.lang, translate: false }, el("span", { "aria-hidden": "true", textContent: `${now.picture} ` }));
       let rest = part >= 0 ? now.parts[part].text : now.letter;
       bits.forEach((b, i) => {
         if (part >= 0 && homes[i] !== part) return;
@@ -469,7 +469,7 @@
 
   function mark(buttons, chosen) {
     for (const b of buttons) {
-      const on = b.textContent === chosen;
+      const on = b.dataset.name === chosen; // not its words: a browser may have translated them
       b.className = `btn small${on ? "" : " ghost"}`;
       b.setAttribute("aria-pressed", String(on));
     }

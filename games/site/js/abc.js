@@ -11,8 +11,8 @@
   const orderBtn = el("button", { type: "button", className: "btn small", textContent: "🔤 Letter order" });
   const spellBtn = el("button", { type: "button", className: "btn ghost small", textContent: "🖼️ Spell a word" });
   const picture = el("p", { className: "abc-picture", "aria-live": "polite" });
-  const train = el("div", { className: "train", role: "img" });
-  const tiles = el("div", { className: "tiles", role: "group", "aria-label": "Letters" });
+  const train = el("div", { className: "train", translate: false, role: "img" });
+  const tiles = el("div", { className: "tiles", translate: false, role: "group", "aria-label": "Letters" });
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const next = el("button", { type: "button", className: "btn", textContent: "Next train ▶", hidden: true });
   let mode = "order";

@@ -25,8 +25,8 @@
     return [key, b];
   }));
   const picture = el("p", { className: "abc-picture", "aria-live": "polite" });
-  const train = el("div", { className: "train", role: "img", lang: "ta" });
-  const tiles = el("div", { className: "tiles", role: "group", "aria-label": "Letters", lang: "ta" });
+  const train = el("div", { className: "train", translate: false, role: "img", lang: "ta" });
+  const tiles = el("div", { className: "tiles", translate: false, role: "group", "aria-label": "Letters", lang: "ta" });
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const next = el("button", { type: "button", className: "btn", textContent: "Next train ▶", hidden: true });
   let mode = "uyir";

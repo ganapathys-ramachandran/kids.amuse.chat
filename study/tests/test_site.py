@@ -496,5 +496,13 @@ class LicenseTests(unittest.TestCase):
         self.assertIn("[CONTRIBUTING.md](CONTRIBUTING.md)", read(REPO / "README.md"))
 
 
+class TranslatorTest(unittest.TestCase):
+    def test_a_translator_leaves_the_words_to_learn_alone(self):
+        """Otherwise "What does hola mean?" would become "What does hello mean?"."""
+        js = (Path(__file__).resolve().parent.parent / "site" / "js" / "quiz-games.js").read_text(encoding="utf-8")
+        self.assertIn('el("span", { textContent: round.word.text, lang: round.word.lang, translate: false })', js)
+        self.assertRegex(js, r"if \(round\.optionLang\) \{\s+b\.lang = round\.optionLang;\s+b\.translate = false;")
+
+
 if __name__ == "__main__":
     unittest.main()

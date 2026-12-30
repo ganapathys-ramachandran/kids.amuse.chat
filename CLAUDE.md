@@ -83,6 +83,8 @@ together); private, free, no ads.
 - **A page left open overnight** (2026-12-29): whatever goes by the date (proverb of the day, tonight's story, Today's fun) looks at it again on `visibilitychange`; the Puzzle of the day looks when it is tapped.
 - **Quick taps** (2026-12-29): an iPhone takes two quick taps as "zoom in", so every part's links and buttons are `touch-action: manipulation` (`tests/test_quick_taps.py`). Pinching to zoom is never switched off, on a story page either (`pan-y pinch-zoom`; zoomed in, a swipe slides instead of turning the page). Only what is drawn on or dragged is `none`.
   Nor do quick taps or a long press pick out the words on a button or a game's board (`user-select: none`; a new board joins the list at the end of `games/site/styles.css`). Stories, chats and rules can still be selected, to copy or look up.
+- **A translated page** (2026-12-29): a family may let the browser translate a page. Code never reads a button's words to decide what it does (keep a variable or `data-name`), and letters to
+  spell or a word of the language being learnt are `translate: false` (tested in the games' browser tests and `study/tests/test_site.py`). Everything else may be translated.
 - **Patchy connection** (2026-12-29): a story needs no script. A game, chat, lesson or art page whose script never arrives stays an empty box; after six seconds its stylesheet
   says so and suggests loading the page again (`tests/test_patient.py`). A new empty box needs the same rule.
 - **Colour blindness** (2026-12-29; about 1 boy in 12): never tell anything by colour alone. All games were looked at as with red-green colour blindness: drums have names, a tapped colour says

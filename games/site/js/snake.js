@@ -8,8 +8,8 @@
   const ARROWS = { up: "⬆️", left: "⬅️", right: "➡️", down: "⬇️" };
 
   const stage = document.getElementById("game");
-  const target = el("p", { className: "snake-word", "aria-live": "polite" });
-  const board = el("div", { className: "snake-board", role: "img" });
+  const target = el("p", { className: "snake-word", translate: false, "aria-live": "polite" });
+  const board = el("div", { className: "snake-board", translate: false, role: "img" });
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   const go = el("button", { type: "button", className: "btn", textContent: "▶ Start" });
   const pads = Object.keys(ARROWS).map((d) => {

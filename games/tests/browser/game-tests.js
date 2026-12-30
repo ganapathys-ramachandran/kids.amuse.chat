@@ -31,6 +31,16 @@
     throw new Error("timed out waiting for " + what);
   }
   const shown = (el) => !!el && getComputedStyle(el).display !== "none";
+  // Somebody goes to another app and comes back.
+  const leaveAndReturn = () => {
+    for (const hidden of [true, false]) {
+      Object.defineProperty(document, "hidden", { value: hidden, configurable: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }
+  };
+  // A browser that translates the page changes the words on a button, but not what the button does.
+  const translated = (b) => { b.textContent = "వెళ్దాం"; return b; };
+  const untouched = (sel) => assert($$(sel, stage).length && $$(sel, stage).every((e) => e.closest('[translate="no"]')), `${sel}: a translator must leave these letters alone`);
   const button = (text, root = document) => $$("button", root).find((b) => b.textContent === text || b.getAttribute("aria-label") === text);
   // Puzzles: the words are above the board, and the board stays put when they change (three lines always fit).
   function aboveBoard(board) {
@@ -654,6 +664,8 @@
     const tile = (l) => $$(".tile", stage).find((b) => b.textContent === l && !b.hidden);
     test("vowels: a wrong letter gets a hint, the right ones fill the train and send it off", async () => {
       eq(G.mode(), "uyir");
+      untouched(".tile");
+      untouched(".train");
       const t = G.target();
       assert(t.length >= 4 && t.every((l) => window.TamilLogic.UYIR.includes(l)), t.join(" "));
       $$(".tile", stage).find((b) => b.textContent !== t[0]).click();
@@ -712,6 +724,8 @@
     const tile = (l) => $$(".tile", stage).find((b) => b.textContent === l && !b.hidden);
     test("letter order: a wrong letter gets a hint, the right ones fill the train and send it off", async () => {
       eq(A.mode(), "order");
+      untouched(".tile");
+      untouched(".train");
       const t = A.target();
       const wrong = $$(".tile", stage).find((b) => b.textContent !== t[0]);
       wrong.click();
@@ -746,6 +760,8 @@
     test("word search: tapping first and last letters finds words; a miss says so", async () => {
       const g = window.WordsGame;
       eq(g.mode, "search");
+      untouched(".letter");
+      untouched(".word-list li");
       eq([$$(".letter", stage).length, g.placed.length, button("🌱 Beginner").getAttribute("aria-pressed")], [36, 4, "true"], "a small first grid");
       aboveBoard(".word-grid");
       const p0 = g.placed[0];
@@ -856,6 +872,8 @@
       assert($(".snake-word").textContent.includes(s.word), $(".snake-word").textContent);
       eq($$(".sc.food", stage).length, s.letters.length);
       eq($$(".sc.snake", stage).length, 3);
+      untouched(".snake-word");
+      untouched(".sc.food");
       const board = $(".snake-board", stage);
       eq(getComputedStyle(board).userSelect, "none", "quick taps on the board select no words");
       board.style.width = "240px"; // a very narrow phone
@@ -1148,6 +1166,14 @@
       button("Drop").click();
       eq(TG.state().board.filter(Boolean).length, squares, "landed");
     });
+    test("a paused game carries on, even when the browser has translated the page", async () => {
+      const before = JSON.stringify(TG.state().board);
+      leaveAndReturn();
+      assert(!TG.running(), "paused");
+      translated(button("▶ Carry on")).click();
+      assert(TG.running(), "and on it goes");
+      eq(JSON.stringify(TG.state().board), before, "with the same blocks");
+    });
     test("filling the box ends the game and offers another", async () => {
       for (let k = 0; k < 200 && TG.running(); k++) button("Drop").click();
       assert(!TG.running() && TG.state().over, "game over");
@@ -1194,6 +1220,19 @@
       $(`.snack[data-id="${bad.id}"]`, stage).click();
       eq(SG.state().hearts, 2);
       assert(/^Yuck! \d+ isn't one of the/.test($(".bot-line").textContent), $(".bot-line").textContent);
+    });
+    test("a paused round carries on, even when the browser has translated the page", async () => {
+      leaveAndReturn();
+      assert(!SG.running(), "paused");
+      translated(button("▶ Carry on")).click();
+      eq([SG.running(), SG.state().right, SG.state().hearts], [true, 1, 2], "the same round");
+    });
+    test("another level while paused is a new round, with its rule", async () => {
+      leaveAndReturn();
+      button("🥭 Intermediate").click();
+      button("▶ Start").click();
+      eq([SG.running(), SG.state().right, SG.state().hearts], [true, 0, 3], "from the start");
+      assert(/^Slice the /.test($(".bot-line").textContent), $(".bot-line").textContent);
     });
     test("the round ends when time runs out, with a summary", async () => {
       SG.advance(60);

@@ -23,6 +23,7 @@
   let state = S.newRound(level, rand);
   let running = false;
   let lastTime = 0;
+  let paused = false;
   let frame = 0;
   const swiping = new Set(); // the fingers that are down
   const nodes = new Map();
@@ -31,6 +32,11 @@
     if (running) return;
     level = k;
     state = S.newRound(level, rand);
+    if (paused) { // another level is a new game, not the one that was waiting
+      paused = false;
+      go.textContent = "▶ Start";
+      line.textContent = "A new game. Ready?";
+    }
     sync();
     draw();
   }
@@ -150,15 +156,20 @@
       running = false;
       root.cancelAnimationFrame(frame);
       go.disabled = false;
+      for (const b of Object.values(levels)) b.disabled = false;
+      paused = true; // never read this from the button: a browser may have translated its words
       go.textContent = "▶ Carry on";
       line.textContent = "Paused.";
       board.show();
     }
   });
   go.addEventListener("click", () => {
-    if (go.textContent === "▶ Carry on" && !state.over) {
+    const carryOn = paused && !state.over;
+    paused = false;
+    if (carryOn) {
       running = true;
       go.disabled = true;
+      for (const b of Object.values(levels)) b.disabled = true;
       board.hide();
       lastTime = root.performance.now();
       frame = root.requestAnimationFrame(loop);
