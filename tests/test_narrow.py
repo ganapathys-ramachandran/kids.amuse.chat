@@ -288,6 +288,7 @@ f.onload = async () => {
   };
   computer("at first");
   if (!seen(d.querySelector(".loop-bar"))) out.push("no recording bar at first");
+  whole("the piano at first", d.getElementById("keyboard"));
   d.querySelector("#songs button").click(); await rest(300);
   computer("a song"); whole("the song's title", d.getElementById("lesson-title")); whole("the piano", d.getElementById("keyboard"));
   press("lesson-stop"); if (!seen(d.querySelector(".loop-bar"))) out.push("the recording bar did not come back");

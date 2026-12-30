@@ -1,5 +1,5 @@
 ---
-groups: Laugh | Think | Together
+groups: 😂 Laugh | 💡 Think | 🏡 Together
 ---
 
 # The Fun chats

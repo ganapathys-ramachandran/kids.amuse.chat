@@ -581,7 +581,8 @@ def chats_for(part: Path) -> dict[Path, str]:
     if not md.exists():
         return {}
     meta, body = front_matter(md.read_text(encoding="utf-8"), rel(md))
-    groups, rows, js = as_list(meta.get("groups", "")), table(body, rel(md)), part / "site" / "js"
+    icons = dict(g.split(" ", 1)[::-1] for g in as_list(meta.get("groups", "")) if " " in g)  # "😂 Laugh" -> Laugh: 😂
+    groups, rows, js = list(icons), table(body, rel(md)), part / "site" / "js"
     template, out, seen = FUN_TEMPLATE.read_text(encoding="utf-8"), {}, set()
     for r in rows:
         where = f"{rel(md)}: chat {r.get('id')!r}"
@@ -608,13 +609,15 @@ def chats_for(part: Path) -> dict[Path, str]:
     if text.count(CHATS_START) != 1 or text.count(CHATS_END) != 1:
         fail(rel(index), "needs the chats markers once")
     cards = "".join(
-        f'    <h2 class="fun-group">{esc(g)}</h2>\n    <ul class="corners">\n' + "".join(
+        f'    <h2 class="fun-group" id="{g.lower()}"><span aria-hidden="true">{icons[g]}</span> {esc(g)}</h2>\n    <ul class="corners">\n' + "".join(
             f'      <li>\n        <a class="corner" href="{r["id"]}/">\n          <span class="corner-icon" aria-hidden="true">{r["icon"]}</span>\n'
             f'          <span class="corner-name">{esc(r["name"])}</span>\n          <span class="corner-desc">{esc(r["card"])}</span>\n'
             f'          <span class="corner-go">{esc(r["go"]).replace(" →", "&nbsp;→")}</span>\n        </a>\n      </li>\n' for r in rows if r["group"] == g)
         + "    </ul>\n" for g in groups)
+    jump = '    <nav class="jump" aria-label="Kinds of chat">\n' + "".join(
+        f'      <a href="#{g.lower()}"><span aria-hidden="true">{icons[g]}</span> {esc(g)}</a>\n' for g in groups) + "    </nav>\n"
     head, rest = text.split(CHATS_START)
-    out[index] = f"{head}{CHATS_START}\n{cards}    {CHATS_END}{rest.split(CHATS_END)[1]}"
+    out[index] = f"{head}{CHATS_START}\n{jump}{cards}    {CHATS_END}{rest.split(CHATS_END)[1]}"
     return out
 
 

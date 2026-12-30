@@ -73,6 +73,13 @@ class FunSiteTests(unittest.TestCase):
         for rel in set(PAGES) - {"index.html"}:
             self.assertIn("../", [a.get("href") for a in self.pages[rel].all("a")], f"{rel} links back")
 
+    def test_buttons_at_the_top_lead_to_every_group(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        nav = re.search(r'<nav class="jump" aria-label="[^"]+">.*?</nav>', html, re.S).group(0)
+        groups = re.findall(r'<h2 class="fun-group" id="([a-z]+)">(.+?)</h2>', html)
+        self.assertEqual({c["group"].lower() for c in CHATS}, {g for g, _ in groups})
+        self.assertEqual(re.findall(r'<a href="#([a-z]+)">(.+?)</a>', nav), groups)
+
     def test_strict_csp_and_no_inline_code(self):
         for rel, page in self.pages.items():
             d = csp(page)

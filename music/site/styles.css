@@ -340,6 +340,13 @@ button { font: inherit; color: inherit; }
 /* A small phone: slightly shorter keys during a lesson, so its words and whole keys fit on one screen */
 @media (max-width: 34rem) and (max-height: 46rem) { .lesson:not([hidden]) + .keyboard { height: 11.5rem; } }
 
+/* Before anything is recorded, a small phone shows the whole piano: slightly shorter keys, and the bar without its beats (Safari leaves an iPhone SE 553 pixels) */
+@media (max-width: 34rem) and (max-height: 40rem) {
+  .keyboard { height: 11.5rem; }
+  #layout-note { display: none; }
+  body:not(:has(#loop-play:enabled, #loop-stop:enabled)) .loop-top { display: none; }
+}
+
 /* …and the recording bar steps aside while a lesson is open, unless something is recorded or playing (it took a quarter of the screen) */
 @media (max-width: 34rem) and (max-height: 46rem), (min-width: 35rem) and (max-height: 28rem) {
   body:has(.lesson:not([hidden])):not(:has(#loop-play:enabled, #loop-stop:enabled)) .loop-bar { display: none; }

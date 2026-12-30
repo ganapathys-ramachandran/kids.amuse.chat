@@ -178,7 +178,10 @@ a.corner:hover { border-color: var(--accent); }
 }
 
 /* The Fun page: small cards, two in a row on a phone */
-.fun-group { margin: 1.3rem 0 0.6rem; font-size: 1.2rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.3rem; } /* down to each group, as in Games */
+.jump a { padding: 0.5rem 0.8rem; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 700; font-size: 0.95rem; text-decoration: none; }
+.jump a:hover { background: var(--accent); color: var(--bg); }
+.fun-group { margin: 1.3rem 0 0.6rem; font-size: 1.2rem; scroll-margin-top: 8rem; }
 .fun-group + .corners .corner { padding: 0.8rem 0.9rem; }
 .fun-group + .corners .corner-icon { font-size: 1.7rem; }
 .fun-group + .corners .corner-name { font-size: 1.12rem; line-height: 1.2; }

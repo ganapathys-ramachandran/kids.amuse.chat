@@ -168,5 +168,6 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   or (if Playwright is busy) Chrome's DevTools protocol with `Emulation.setDeviceMetricsOverride`
   from a small Node script (Node's built-in WebSocket; no installs).
 - **On a phone** (2026-12-28): words about a computer's keys go in `onComputer(...)` (class `on-computer`), which the stylesheet hides, with the letters on the keys, on touch-only devices.
+  On a small phone the empty recording bar has no beats and the keys are a little shorter, so the whole piano shows at once (2026-12-30).
   On a small phone the recording bar steps aside while a song or rhythm is open and nothing is recorded or playing, so the whole piano shows. `tests/test_narrow.py` checks both in a Chrome that pretends to be a phone.
 - **A phone turned sideways** (2026-12-28, 667x375): the header scrolls away, the recording bar steps aside during a lesson, and the lesson's words fit above the whole piano or the pads. `tests/test_narrow.py` checks.
