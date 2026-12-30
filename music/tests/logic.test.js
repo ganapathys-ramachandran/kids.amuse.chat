@@ -499,6 +499,16 @@ test("Au clair de la lune: the same line three times, another one third, and it 
   assert.equal(n[0].split(":")[0], n[43].split(":")[0]);
 });
 
+test("The Frogs' Song: four lines of the same length (it is a round), and the last one hops twice on every key", () => {
+  const n = L.parseSong(L.songById("frogs").notes);
+  const lines = [0, 1, 2, 3].map((p) => n.filter((x) => x.phrase === p));
+  for (const line of lines) assert.equal(line.reduce((t, x) => t + x.beats, 0), 16);
+  assert.deepEqual(lines[1].map((x) => x.beats), lines[0].map((x) => x.beats), "the second line is the first, two keys higher");
+  assert.equal(new Set(lines[2].map((x) => x.midi)).size, 1, "croak, croak, croak, croak");
+  const hops = lines[3].slice(0, 8);
+  for (let i = 0; i < 8; i += 2) assert.equal(hops[i].midi, hops[i + 1].midi);
+});
+
 test("a lesson waits for the right note, counts tries, and finishes", () => {
   const lesson = L.createLesson({ id: "t", title: "T", from: "a test", bpm: 90, notes: "C E G" });
   assert.equal(L.lessonTarget(lesson).midi, 60);

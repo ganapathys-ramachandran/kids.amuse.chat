@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🐸 | The Frogs' Song | six white keys, and a lot of hopping | music/ |
 | 2026-12-30 | 🥻 | A big blue samosa | a story: folding Paati's long saree | stories/proverbs/sheet-of-paper/ |
 | 2026-12-30 | 🔢 | Three new dot pictures | count, and see who was hiding | art/dots/ |
 | 2026-12-30 | 🏠 | Away from the screen | be the robot, or guess a minute | study/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 🐮 | Pongal cow | colour her horns, flowers and bell | art/colour/#pongalcow |
 | 2026-12-30 | 🔦 | Shadow show | a dog on the wall, made with hands | fun/shadows/ |
 | 2026-12-30 | 🔔 | New Year's Day | grapes, bells and a big jump | fun/festivals/ |
-| 2026-12-30 | 🤔 | Make a riddle | your own, from a thing in the room | fun/riddles/ |

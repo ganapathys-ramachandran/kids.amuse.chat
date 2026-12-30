@@ -377,6 +377,9 @@
       notes: "G E E- F D D- | C D E F G G G- | G E E- F D D- | C E G G C--- | D D D D D E F- | E E E E E F G- | G E E- F D D- | C E G G C---" },
     { id: "clair", group: "start", title: "Au clair de la lune", from: "an old French folk song", bpm: 120,
       notes: "F F F G A- G- | F A G G F--- | F F F G A- G- | F A G G F--- | G G G G D- D- | G F E D C--- | F F F G A- G- | F A G G F---" },
+    // Two beats here are one in the score, so that the frogs can hop in half beats.
+    { id: "frogs", group: "start", title: "The Frogs' Song", from: "an old German round that children in Japan sing too", bpm: 160,
+      notes: "C- D- E- F- E- D- C--- | E- F- G- A- G- F- E--- | C--- C--- C--- C--- | C C D D E E F F E- D- C---" },
     { id: "london", group: "start", title: "London Bridge", from: "an old English singing game", bpm: 120,
       notes: "G A G F E F G- | D E F- E F G- | G A G F E F G- | D- G- E C--" },
     { id: "ode", group: "start", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 100,
