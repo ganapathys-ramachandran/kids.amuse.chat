@@ -6,6 +6,7 @@ Keep at most twelve: take the oldest off at the bottom.
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🔢 | Three new dot pictures | count, and see who was hiding | art/dots/ |
 | 2026-12-30 | 🏠 | Away from the screen | be the robot, or guess a minute | study/ |
 | 2026-12-30 | 🥖 | Slippery French | and Japanese: six new tongue twisters | fun/twisters/ |
 | 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |
@@ -17,4 +18,3 @@ Keep at most twelve: take the oldest off at the bottom.
 | 2026-12-30 | 🔔 | New Year's Day | grapes, bells and a big jump | fun/festivals/ |
 | 2026-12-30 | 🤔 | Make a riddle | your own, from a thing in the room | fun/riddles/ |
 | 2026-12-30 | 📕 | Make it a book | a story you choose, then fold a book | fun/story/ |
-| 2026-12-30 | 😴 | The sleeping giant | a story: even drums can't wake him | stories/ramayana/sleeping-giant/ |

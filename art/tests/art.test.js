@@ -174,6 +174,7 @@ test("join the dots: the right number of dots, far enough apart for a finger, wi
         assert.ok(gap(a, b) >= 32, `${p.id}: dots ${i + 1} and ${i + k + 2} are too close`);
         assert.ok(gap(labels[i], labels[i + k + 1]) >= 22, `${p.id}: the numbers ${i + 1} and ${i + k + 2} touch`);
       });
+      assert.ok(gap(labels[i], a) >= 15, `${p.id}: the number ${i + 1} lies on its own dot (too near the edge)`);
       p.dots.forEach((b, k) => assert.ok(k === i || gap(labels[i], b) >= 15, `${p.id}: the number ${i + 1} lies on dot ${k + 1}`));
       assert.equal(Dots.dotNear(p.dots, a[0] + 3, a[1] - 3, 30), i);
     });
