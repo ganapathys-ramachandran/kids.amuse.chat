@@ -56,11 +56,24 @@
     // A swipe works on the words and on the picture, which is most of a phone's screen on page 1.
     const cover = main.querySelector(".cover");
     if (cover) cover.draggable = false; // or a mouse would carry the picture away
+    // Two fingers are a pinch, and somebody who has zoomed in slides over the words: neither turns the page.
+    const view = doc.defaultView && doc.defaultView.visualViewport;
+    const zoomed = () => Boolean(view) && view.scale > 1.05;
+    if (view) view.addEventListener("resize", () => main.classList.toggle("zoomed", zoomed()));
+    const down = new Set();
     let x0 = null;
     for (const part of [book, cover].filter(Boolean)) {
-      part.addEventListener("pointerdown", (e) => (x0 = e.clientX));
-      part.addEventListener("pointercancel", () => (x0 = null)); // it was scrolling
+      part.addEventListener("pointerdown", (e) => {
+        if (e.isPrimary) down.clear(); // the first touch of all
+        down.add(e.pointerId);
+        x0 = down.size === 1 && !zoomed() ? e.clientX : null;
+      });
+      part.addEventListener("pointercancel", (e) => { // it was scrolling, or a pinch
+        down.delete(e.pointerId);
+        x0 = null;
+      });
       part.addEventListener("pointerup", (e) => {
+        down.delete(e.pointerId);
         if (x0 === null) return;
         const dx = e.clientX - x0;
         x0 = null;

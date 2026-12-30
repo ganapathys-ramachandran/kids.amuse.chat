@@ -56,6 +56,32 @@
     eq(getComputedStyle($(".reader-bar")).position, "sticky", "the buttons stay in reach");
   });
 
+  test("two fingers zoom the page and never turn it; zoomed in, a finger slides over the words", async () => {
+    R.show(0);
+    const book = $(".book");
+    const allowed = () => getComputedStyle(book).touchAction;
+    assert(/pinch-zoom/.test(allowed()), `pinching is allowed: ${allowed()}`);
+    const touch = (type, pointerId, clientX) => book.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId, clientX }));
+    touch("pointerdown", 1, 100);
+    touch("pointerdown", 2, 300);
+    touch("pointerup", 1, 90);
+    touch("pointerup", 2, 310);
+    eq(R.page(), 0, "a pinch turns no page");
+    const zoom = (scale) => {
+      Object.defineProperty(window.visualViewport, "scale", { value: scale, configurable: true });
+      window.visualViewport.dispatchEvent(new Event("resize"));
+    };
+    zoom(2);
+    eq(allowed(), "auto", "free to slide any way");
+    touch("pointerdown", 1, 300);
+    touch("pointerup", 1, 100);
+    eq(R.page(), 0, "sliding while zoomed in turns no page");
+    zoom(1);
+    touch("pointerdown", 1, 300);
+    touch("pointerup", 1, 100);
+    eq(R.page(), 1, "back to normal, a swipe turns the page again");
+    R.show(0);
+  });
   test("a sideways swipe turns the page, on the words and on the picture", async () => {
     const swipe = (node, from, to, end = "pointerup") => {
       node.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: from }));
@@ -72,7 +98,7 @@
       swipe($(what), 300, 100, "pointercancel");
       $(what).dispatchEvent(new PointerEvent("pointerup", { bubbles: true, clientX: 100 }));
       eq(R.page(), 0, `${what}: scrolling is not a swipe`);
-      eq(getComputedStyle($(what)).touchAction, "pan-y", `${what}: the browser leaves sideways to us`);
+      eq(getComputedStyle($(what)).touchAction, "pan-y pinch-zoom", `${what}: the browser leaves sideways to us`);
     }
     if ($(".cover").tagName === "IMG") eq($(".cover").draggable, false, "a mouse doesn't carry the picture away");
   });

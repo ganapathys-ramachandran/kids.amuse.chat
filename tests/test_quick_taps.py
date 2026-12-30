@@ -21,6 +21,11 @@ class QuickTapsTest(unittest.TestCase):
             if viewport:
                 self.assertNotRegex(viewport[1], r"user-scalable|maximum-scale", str(page.relative_to(ROOT)))
 
+    def test_a_touch_rule_never_forgets_pinching(self):
+        for sheet in SHEETS:
+            for rule in re.findall(r"touch-action: ([^;}]+)", sheet.read_text(encoding="utf-8")):
+                self.assertTrue(rule in ("none", "auto", "manipulation") or "pinch-zoom" in rule, f"{sheet.relative_to(ROOT)}: {rule}")
+
 
 if __name__ == "__main__":
     unittest.main()
