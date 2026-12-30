@@ -4028,6 +4028,28 @@
   "riddle": "தென்னை மரங்களுக்கு மேலே ஒளிர்ந்த கோள் எது?",
   "hint": "வாரத்தின் ஒரு நாளுக்கும் அதே பெயர்.",
   "answer": "வெள்ளி"
+ },
+ {
+  "lang": "en",
+  "book": "proverbs",
+  "shelf": "💬 Proverb of the day",
+  "story": "sheet-of-paper",
+  "title": "Even a Sheet of Paper Is Lighter with Two",
+  "picture": "📄🤝",
+  "riddle": "The wind wrapped Meena up in the saree. What did she look like?",
+  "hint": "It has three corners, and potatoes inside.",
+  "answer": "samosa"
+ },
+ {
+  "lang": "ta",
+  "book": "proverbs",
+  "shelf": "💬 இன்று ஒரு பழமொழி",
+  "story": "sheet-of-paper",
+  "title": "ஒரு தாளைக்கூட இருவர் தூக்கினால் எளிது",
+  "picture": "📄🤝",
+  "riddle": "காற்று மீனாவைப் புடவையில் சுற்றியது. அவள் எதைப் போல இருந்தாள்?",
+  "hint": "மூன்று மூலைகள் உண்டு, உள்ளே உருளைக்கிழங்கு.",
+  "answer": "சமோசா"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
