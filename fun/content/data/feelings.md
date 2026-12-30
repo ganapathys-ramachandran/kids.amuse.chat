@@ -40,6 +40,11 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 😣 It's not fair! | vada | Let me investigate. 🔍 Is it that you want what they've got? Or that you'd like somebody to notice *you*? | Hmm… |
 | 😣 It's not fair! | vada | Both are all right. If it's a turn, ask: *Can I have a go next?* If it's the other one, tell somebody: *Look what I did!* | I'll say it |
 | 😣 It's not fair! | vada | And here's a secret. You can be a bit jealous *and* be happy for a friend. There's room for both. I should know: I've got a hole. | Ha! |
+| 😖 I can't do it! | dosa | Do you know what happens to the first dosa of the day? It sticks. It tears. It looks like a map of nowhere. Every single morning! | Really? |
+| 😖 I can't do it! | dosa | Really. And nobody throws away the pan. The second one is better, and the fifth one is round. You can't do it *yet*. That's a small word, but it changes everything. | Not yet… |
+| 😖 I can't do it! | dosa | First, put it down for a moment. Shake your hands, drink some water, look out of the window. A hot head can't think, and a pan that's too hot burns the dosa. | Shake, shake |
+| 😖 I can't do it! | dosa | Now make it smaller. Only the first bit: one line, one word, one button. Which bit can you do already? | The first bit |
+| 😖 I can't do it! | dosa | That counts! For the next bit, you can ask: *Can you show me, and then I'll try?* Asking isn't cheating. Somebody showed me, too. | I'll try again |
 | 💔 Somebody was mean | pongal | I'm sorry. That shouldn't have happened. It hurts, and it's not your fault. | It does hurt |
 | 💔 Somebody was mean | pongal | If you feel safe, you can say *Stop. I don't like that.* in a calm, strong voice. Or say nothing, and walk away to a friend or a grown-up. Both are brave. | What if they do it again? |
 | 💔 Somebody was mean | pongal | Then you need a grown-up on your side, and even once is enough to tell. Telling isn't being a tell-tale. It's asking for help, and that's your right. | What do I say? |
@@ -50,7 +55,7 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | 💭 Missing somebody | pongal | Make a box for them: a photo, a drawing, a shell, a ticket. Or draw what you'd like to tell them. | I'd like that |
 | 💭 Missing somebody | pongal | And ask somebody who misses them, too: *Tell me a story about them.* Grown-ups may cry a little. That's all right. You can sit there together. | I'll ask |
 | 😨 Scared | idly | Brr. Everybody gets scared: kids, grown-ups, even big dogs in a thunderstorm. It's your body looking after you. | Even dogs? |
-| 😨 Scared | idly | Even dogs. If it's something *really* dangerous, or a person is scaring you, go to a grown-up you trust straight away. If it's the dark, or a dream, let's look at it together. | It's the dark |
+| 😨 Scared | idly | Even dogs. If it's something *really* dangerous, or a person is scaring you, go to a grown-up you trust straight away. If it's the dark, a dream or a strange noise, let's look at it together. | Let's look |
 | 😨 Scared | idly | Hold somebody's hand, or a teddy's paw. Look round slowly and give things their names: chair, coat, curtain. | It's only my coat |
 | 😨 Scared | idly | It nearly always is. Being brave isn't *not scared*. It's scared, and one small step anyway. | One small step |
 | 😄 Happy | poori | Oh, lovely! I'm so happy that I'm puffing up! What was it? Tell somebody, out loud. It gets bigger when you share it. | I told them! |

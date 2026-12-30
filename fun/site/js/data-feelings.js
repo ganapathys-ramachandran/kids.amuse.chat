@@ -184,6 +184,36 @@
   "tap": "Ha!"
  },
  {
+  "topic": "😖 I can't do it!",
+  "who": "dosa",
+  "say": "Do you know what happens to the first dosa of the day? It sticks. It tears. It looks like a map of nowhere. Every single morning!",
+  "tap": "Really?"
+ },
+ {
+  "topic": "😖 I can't do it!",
+  "who": "dosa",
+  "say": "Really. And nobody throws away the pan. The second one is better, and the fifth one is round. You can't do it *yet*. That's a small word, but it changes everything.",
+  "tap": "Not yet…"
+ },
+ {
+  "topic": "😖 I can't do it!",
+  "who": "dosa",
+  "say": "First, put it down for a moment. Shake your hands, drink some water, look out of the window. A hot head can't think, and a pan that's too hot burns the dosa.",
+  "tap": "Shake, shake"
+ },
+ {
+  "topic": "😖 I can't do it!",
+  "who": "dosa",
+  "say": "Now make it smaller. Only the first bit: one line, one word, one button. Which bit can you do already?",
+  "tap": "The first bit"
+ },
+ {
+  "topic": "😖 I can't do it!",
+  "who": "dosa",
+  "say": "That counts! For the next bit, you can ask: *Can you show me, and then I'll try?* Asking isn't cheating. Somebody showed me, too.",
+  "tap": "I'll try again"
+ },
+ {
   "topic": "💔 Somebody was mean",
   "who": "pongal",
   "say": "I'm sorry. That shouldn't have happened. It hurts, and it's not your fault.",
@@ -246,8 +276,8 @@
  {
   "topic": "😨 Scared",
   "who": "idly",
-  "say": "Even dogs. If it's something *really* dangerous, or a person is scaring you, go to a grown-up you trust straight away. If it's the dark, or a dream, let's look at it together.",
-  "tap": "It's the dark"
+  "say": "Even dogs. If it's something *really* dangerous, or a person is scaring you, go to a grown-up you trust straight away. If it's the dark, a dream or a strange noise, let's look at it together.",
+  "tap": "Let's look"
  },
  {
   "topic": "😨 Scared",
