@@ -2,6 +2,7 @@
 // both sides at once; ✳️ Kaleidoscope draws 8 ways around the middle. ✨ Magic pattern makes one for you.
 // 🎲 Idea says what you could draw (js/ideas.js). 🎬 Watch it again draws the whole picture once more, from the first line.
 // ✏️ Draw with me shows a drawing one simple shape at a time (js/draw-steps.js), as faint lines over the paper to draw on.
+// 🎨 Fill pours a colour into the shape you tap.
 // ↩️ Undo, 🧹 Clear, 💾 Save picture (a PNG, saved on this device). Nothing else is kept.
 (function (root) {
   "use strict";
@@ -29,6 +30,7 @@
   let size = "medium";
   let mode = "plain";
   let sticker = "";
+  let filling = false;
   let undo = [];
   let strokes = 0;
   let W = 0;
@@ -50,7 +52,7 @@
       colour = c;
       sticker = "";
       sync();
-      line.textContent = k === A.COLOURS.length - 1 ? "Eraser: draw over a line to rub it out." : `${NAMES[k]}! Draw away.`;
+      line.textContent = k === A.COLOURS.length - 1 ? "Eraser: draw over a line to rub it out." : `${NAMES[k]}! ${filling ? "Tap a shape to fill it." : "Draw away."}`;
     });
     return b;
   });
@@ -62,12 +64,21 @@
     line.textContent = "🌈 Rainbow! The colour changes as you draw.";
   });
   const sizes = Object.keys(A.SIZES).map((k) => {
-    const b = el("button", { type: "button", className: "btn ghost small", textContent: SIZE_LABELS[k] });
+    const b = el("button", { type: "button", className: "btn ghost small", "aria-label": SIZE_LABELS[k].slice(2) }, SIZE_LABELS[k].slice(0, 2), el("span", { className: "word", textContent: SIZE_LABELS[k].slice(2) }));
     b.addEventListener("click", () => {
       size = k;
+      filling = false;
+      sticker = "";
       sync();
     });
     return [k, b];
+  });
+  const fill = el("button", { type: "button", className: "btn ghost small", textContent: "🎨 Fill" });
+  fill.addEventListener("click", () => {
+    filling = !filling;
+    sticker = "";
+    sync();
+    line.textContent = filling ? "🎨 Tap inside a shape to fill it with your colour." : "Back to drawing.";
   });
   const modes = Object.keys(A.MODES).map((k) => {
     const b = el("button", { type: "button", className: "btn ghost small", textContent: MODE_LABELS[k] });
@@ -83,6 +94,7 @@
     const b = el("button", { type: "button", className: "sticker", textContent: s, "aria-label": `Sticker ${s}` });
     b.addEventListener("click", () => {
       sticker = sticker === s ? "" : s;
+      filling = false;
       sync();
       line.textContent = sticker ? `Tap the picture to stick a ${s}.` : "Back to drawing.";
     });
@@ -113,6 +125,7 @@
     lesson = { drawing, step: -1 };
     mode = "plain";
     sticker = "";
+    filling = false;
     if (colour === "#ffffff") colour = A.COLOURS[5];
     nextStep();
     const calm = root.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -146,9 +159,11 @@
     swatches.forEach((b, k) => b.setAttribute("aria-pressed", String(!sticker && A.COLOURS[k] === colour)));
     rainbow.setAttribute("aria-pressed", String(!sticker && colour === RAINBOW));
     for (const [k, b] of sizes) {
-      b.className = "btn small" + (k === size ? "" : " ghost");
-      b.setAttribute("aria-pressed", String(k === size));
+      b.className = "btn small" + (k === size && !filling ? "" : " ghost");
+      b.setAttribute("aria-pressed", String(k === size && !filling));
     }
+    fill.className = "btn small" + (filling ? "" : " ghost");
+    fill.setAttribute("aria-pressed", String(filling));
     for (const [k, b] of modes) {
       b.className = "btn small" + (k === mode ? "" : " ghost");
       b.setAttribute("aria-pressed", String(k === mode));
@@ -212,7 +227,34 @@
     draw(step);
   }
 
-  const draw = (step) => (step.to ? drawLine(step) : drawSticker(step));
+  const draw = (step) => (step.to ? drawLine(step) : step.fill ? drawFill(step) : drawSticker(step));
+
+  /** Pours `fill` in at every copy of the tap, so 🪞 and ✳️ fill their twins too. */
+  function drawFill({ fill: [r, g, b], at: [x, y], mode }) {
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const all = A.mirrorPoints(x, y, W, H, mode).map(([px, py]) => A.floodFill(img.data, img.width, img.height, (px / W) * img.width, (py / H) * img.height, [r, g, b]));
+    ctx.putImageData(img, 0, 0);
+    return all.reduce((sum, f) => ({ painted: sum.painted + f.painted, sides: Math.max(sum.sides, f.sides) }), { painted: 0, sides: 0 });
+  }
+
+  const rgbOf = (css) => { // "#1c7ed6" or "hsl(…)" as three numbers: the browser knows how
+    const one = el("canvas", { width: 1, height: 1 }).getContext("2d");
+    one.fillStyle = css;
+    one.fillRect(0, 0, 1, 1);
+    return [...one.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+  };
+
+  function pour(at) {
+    if (colour === RAINBOW) far += 90; // another colour every time
+    const step = { fill: rgbOf(colour === RAINBOW ? A.rainbowAt(far) : colour), at, mode };
+    steps.push(step);
+    const { painted, sides } = drawFill(step);
+    if (!painted) {
+      steps.pop();
+      undo.pop();
+      line.textContent = "That has this colour already. Pick another one!";
+    } else line.textContent = sides > 2 ? "All the background! Is there a gap? ↩️ Undo, and close it." : "🎨 Filled! Tap another shape.";
+  }
 
   function drawSticker({ sticker, at: [x, y], size, mode }) {
     ctx.font = `${A.SIZES[size] * 3 + 18}px system-ui, sans-serif`;
@@ -246,6 +288,11 @@
     remember();
     strokes += 1;
     const p = point(e);
+    if (filling) {
+      pour(p);
+      sync();
+      return;
+    }
     if (sticker) {
       mark({ sticker, at: p, size, mode });
       sync();
@@ -369,7 +416,7 @@
   const top = el("div", { className: "idea" }, idea, line); // above the paper, where it is seen
   stage.replaceChildren(
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches.slice(0, -1), rainbow, swatches[swatches.length - 1]),
-    el("div", { className: "row-buttons brushes" }, ...sizes.map((x) => x[1])),
+    el("div", { className: "row-buttons brushes" }, ...sizes.map((x) => x[1]), fill),
     el("div", { className: "row-buttons brushes" }, ...modes.map((x) => x[1])),
     top,
     canvas,

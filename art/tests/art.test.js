@@ -247,3 +247,18 @@ test("🎬 Flip book: the example stays on the paper, every page differs, and th
   assert.equal(new Set(F.IDEAS).size, F.IDEAS.length);
   for (const i of F.IDEAS) assert.ok(i.length <= 46 && /[.!]$/.test(i), i);
 });
+
+test("fill: stops at a line, paints its soft rim, says when it reached the sides, and leaves its own colour alone", () => {
+  const w = 9, h = 7;
+  const data = new Uint8ClampedArray(w * h * 4).fill(255);
+  const set = (x, y, v) => data.set([v, v, v, 255], (y * w + x) * 4);
+  const at = (x, y) => [...data.slice((y * w + x) * 4, (y * w + x) * 4 + 3)];
+  for (let y = 0; y < h; y++) {
+    set(4, y, 0); // a line down the middle
+    set(3, y, 160); // and its soft edge
+  }
+  assert.deepEqual(A.floodFill(data, w, h, 1.7, 2.2, [200, 10, 10]), { painted: 21, sides: 3 });
+  assert.deepEqual([at(0, 0), at(3, 6), at(4, 3), at(5, 3)], [[200, 10, 10], [200, 10, 10], [0, 0, 0], [255, 255, 255]]);
+  assert.equal(A.floodFill(data, w, h, 0, 0, [200, 10, 10]).painted, 0);
+  assert.equal(A.floodFill(data, w, h, -1, 99, [1, 2, 3]).painted, 0, "outside the paper");
+});

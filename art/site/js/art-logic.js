@@ -28,6 +28,38 @@
 
   // 🎬 Watch it again. `steps` are the drawing's steps, oldest first: a bit of line ({ from, to }) or a sticker.
   // Long lines and stickers take longer. Short drawings are slow enough to see, and long ones last 9 seconds at most.
+  /* 🎨 Fill: the patch of one colour around (x, y) turns into `rgb`. `data` is RGBA, w × h. Soft pixels at the edge of a line count as
+     the line, but the first of them is painted too, so no white rim is left. Says how much it painted and how many sides of the paper it reached. */
+  function floodFill(data, w, h, x, y, rgb, near = 48) {
+    x = Math.floor(x);
+    y = Math.floor(y);
+    if (x < 0 || y < 0 || x >= w || y >= h) return { painted: 0, sides: 0 };
+    const first = (y * w + x) * 4;
+    const was = [data[first], data[first + 1], data[first + 2]];
+    if (was.every((v, k) => Math.abs(v - rgb[k]) < 4)) return { painted: 0, sides: 0 }; // it has that colour already
+    const seen = new Uint8Array(w * h); // 1: in the patch, 2: its rim
+    const todo = [y * w + x];
+    seen[todo[0]] = 1;
+    const sides = [false, false, false, false];
+    let painted = 0;
+    while (todo.length) {
+      const p = todo.pop();
+      const px = p % w;
+      painted += 1;
+      for (const [k, there, q] of [[0, px > 0, p - 1], [1, px < w - 1, p + 1], [2, p >= w, p - w], [3, p < w * (h - 1), p + w]]) {
+        if (!there) sides[k] = true;
+        else if (seen[q] !== 1) {
+          const i = q * 4;
+          const same = Math.max(Math.abs(data[i] - was[0]), Math.abs(data[i + 1] - was[1]), Math.abs(data[i + 2] - was[2])) <= near;
+          seen[q] = same ? 1 : 2;
+          if (same) todo.push(q);
+        }
+      }
+    }
+    for (let p = 0; p < seen.length; p++) if (seen[p]) data.set([rgb[0], rgb[1], rgb[2], 255], p * 4);
+    return { painted, sides: sides.filter(Boolean).length };
+  }
+
   function replayPlan(steps) {
     let sum = 0;
     const ends = steps.map((s) => (sum += s.to ? 1 + Math.hypot(s.to[0] - s.from[0], s.to[1] - s.from[1]) / 8 : 25));
@@ -143,7 +175,7 @@
     return best;
   }
 
-  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, rainbowAt, replayPlan, mandala, page, tinyNear };
+  const api = { COLOURS, RAINBOW, PATTERNS, MOVES, SIZES, STICKERS, MODES, PAGES, PAGE_LIST, GROUPS, mirrorPoints, rainbowAt, floodFill, replayPlan, mandala, page, tinyNear };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ArtLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

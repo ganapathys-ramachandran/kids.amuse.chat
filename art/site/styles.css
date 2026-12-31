@@ -340,3 +340,5 @@ button, summary { -webkit-user-select: none; user-select: none; }
 
 /* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
 @media (forced-colors: active) { .swatch { forced-color-adjust: none; } }
+/* The narrowest phones: the brushes are only their dots, so 🎨 Fill has room beside them and ↩️ Undo stays on the screen */
+@media (max-width: 21rem) { .brushes .word { display: none; } }
