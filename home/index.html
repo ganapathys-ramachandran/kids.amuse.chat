@@ -15,6 +15,7 @@
   <script src="js/visits.js" defer></script>
   <script src="js/updated.js" defer></script>
   <script src="js/newyear.js" defer></script>
+  <script src="js/quickgame.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -46,6 +47,13 @@
       <p class="ball-news" role="status"></p>
       <p class="ball-next"></p>
       <button class="ball-now" type="button"><span aria-hidden="true">🎉</span> I can't wait! Drop it now</button>
+    </section>
+    <!-- A quick game, one of five by chance (js/quickgame.js). It waits while the ball drop shows. -->
+    <section class="quick" aria-labelledby="quick" hidden>
+      <h2 id="quick"><span aria-hidden="true">🎲</span> <span class="quick-title">A quick game</span></h2>
+      <div class="quick-board"></div>
+      <p class="quick-news" role="status"></p>
+      <p class="quick-more"><button class="quick-next" type="button"><span aria-hidden="true">🎲</span> Another game</button> <a href="games/">All the games&nbsp;→</a></p>
     </section>
     <p class="today-card"><a href="stories/#potd"><span aria-hidden="true">📅</span> <strong>Proverb of the day</strong> <span>A wise saying with a little story, new every&nbsp;day&nbsp;→</span></a></p>
     <p class="today-card"><a href="fun/today/"><span aria-hidden="true">😂</span> <strong>Today's fun</strong> <span>A joke, a riddle and a question, new every&nbsp;day&nbsp;→</span></a></p>

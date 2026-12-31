@@ -33,7 +33,9 @@ together); private, free, no ads.
   (`<part>/content/rules.json`) or a test; every part needs tests, notes, CI, SECTIONS and docs. `tests/test_check_project.py` breaks each on purpose.
 - **🎆 New Year ball drop** (user, 2026-12-31: "happy new years with ball drop every hour"): `home/js/newyear.js`, a card on the home page that shows itself from an hour before
   Kiritimati's midnight to an hour after American Samoa's, every year, and is hidden the rest of the time. One place an hour, and Chennai on the half hour. Tests: `tests/newyear.test.js`.
-- Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has three scripts (`js/newyear.js`, above; `js/visits.js`, the
+- **🎲 Quick game** (user, 2026-12-31): `home/js/quickgame.js`, one of five tiny games by chance on the home page, in the ball drop's place whenever that is hidden. No clock,
+  no losing, nothing stored. The same file is in the amuse.chat repo: change both. Tests: `tests/quickgame.test.js`.
+- Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has four scripts (`js/newyear.js` and `js/quickgame.js`, above; `js/visits.js`, the
   visit total, and `js/updated.js`: "Last updated" under What's new, stamped by `tools/assemble_site.py` at publishing, 2026-12-30) and one counter pixel (`p=/`). Every page except the two chat pages shows "👀 N visits and counting"
   from `shared/js/visits.js` (identical copies in home, study, music and games; tests check). GoatCounter site `amusechat`; paths `/`, `/study...`, `/music` unchanged.
 

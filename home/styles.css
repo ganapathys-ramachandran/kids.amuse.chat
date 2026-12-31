@@ -106,6 +106,18 @@ a.corner:hover { border-color: var(--accent); }
 @keyframes ball-bit { to { transform: translateY(190px); } }
 @media (prefers-reduced-motion: reduce) { .ball-ball { transition: none; } .bit { animation: none; transform: translateY(60px); } .bit-2 { transform: translateY(30px); } .bit-3 { transform: translateY(95px); } }
 
+/* The quick game, where the ball drop was (js/quickgame.js) */
+.quick { margin: 0 0 1rem; padding: 0.85rem 1.1rem 1rem; border-radius: 16px; border: 2px solid var(--edge); background: var(--card); text-align: center; }
+.home .quick h2 { margin: 0 0 0.6rem; font-size: 1.25rem; }
+.quick-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; max-width: 20rem; margin: 0 auto; }
+.quick-board button { height: 3.2rem; padding: 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg); color: var(--fg); font: inherit; font-size: 1.5rem; font-weight: 700; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.quick-board .is-off { opacity: 0.4; cursor: default; }
+.is-won .quick-board button { cursor: default; }
+.quick-news { min-height: 1.5em; margin: 0.6rem 0 0.4rem; font-weight: 700; color: var(--accent); }
+.quick-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem; margin: 0; }
+.quick-more a { padding: 0.5rem 0; font-weight: 700; }
+.quick-next { min-height: 2.75rem; padding: 0.5em 1.1em; border: 0; border-radius: 999px; background: #c2410c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
 .site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
 .copyright { font-size: 0.8rem; }
 

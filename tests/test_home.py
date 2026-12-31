@@ -140,7 +140,7 @@ class HomeTests(unittest.TestCase):
         tags = {t for t, _ in self.page.tags}
         for banned in ("input", "textarea", "select", "form", "iframe", "object", "embed"):
             self.assertNotIn(banned, tags)
-        self.assertEqual([a for t, a in self.page.tags if t == "script"], [{"src": "js/visits.js", "defer": None}, {"src": "js/updated.js", "defer": None}, {"src": "js/newyear.js", "defer": None}])
+        self.assertEqual([a for t, a in self.page.tags if t == "script"], [{"src": "js/visits.js", "defer": None}, {"src": "js/updated.js", "defer": None}, {"src": "js/newyear.js", "defer": None}, {"src": "js/quickgame.js", "defer": None}])
         d = csp(self.page)
         self.assertEqual(d["default-src"], ["'none'"])
         self.assertEqual(d["script-src"], ["'self'"])
@@ -151,7 +151,8 @@ class HomeTests(unittest.TestCase):
 
     def test_the_new_year_card_is_hidden_until_its_day_and_keeps_nothing(self):
         self.assertRegex((HOME / "index.html").read_text(encoding="utf-8"), r'<section class="ball-drop"[^>]* hidden>')
-        self.assertNotRegex((HOME / "js" / "newyear.js").read_text(encoding="utf-8"), r"localStorage|sessionStorage|cookie|fetch\(|XMLHttpRequest|geolocation|innerHTML")
+        for script in ("newyear.js", "quickgame.js"):
+            self.assertNotRegex((HOME / "js" / script).read_text(encoding="utf-8"), r"localStorage|sessionStorage|cookie|fetch\(|XMLHttpRequest|geolocation|innerHTML")
 
     def test_every_visits_js_is_the_shared_one(self):
         shared = (ROOT / "shared" / "js" / "visits.js").read_text(encoding="utf-8")
