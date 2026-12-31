@@ -481,6 +481,7 @@ const out = [], pages = {
   "games/rhythm/index.html#two": [".teams .btn:last-child", ".pads", ".listen", ".players", ".bot-line"],
   "games/tamil/index.html": ["", ".tiles", ".train", ".bot-line"],
   "games/abc/index.html": ["", ".tiles", ".train", ".bot-line"],
+  "games/abc/index.html#mine": [".row-buttons .btn:last-child", ".tiles", ".train", ".bot-line"],
   "games/maze/index.html#solved": ["", ".result", ".result + .row-buttons .btn"],
   "music/index.html": ["#songs button", ".keyboard", ".lesson-notes", ".lesson-status"],
   "music/index.html#rhythm": ["#rhythms button", ".pad.guide", ".lesson-notes", ".lesson-status"],

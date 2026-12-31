@@ -872,6 +872,30 @@
       eq(A.placed(), []);
       assert(!shown(button("Next train ▶")));
     });
+    test("my own word: any letters, one can come off, and the train goes when the child says so", async () => {
+      const cars = () => $$(".car.full", stage).map((c) => c.textContent).join("");
+      button("🙋 My own word").click();
+      eq([A.mode(), $$(".tile", stage).length, button("🚂 Send it off").disabled], ["mine", 26, true]);
+      for (const l of "MEENAA") tile(l).click();
+      eq([cars(), $$(".car", stage).length], ["MEENAA", 7], "the same letter twice, and one empty carriage waiting");
+      button("↩️ One off").click();
+      eq(cars(), "MEENA");
+      const before = A.sent();
+      button("🚂 Send it off").click();
+      eq([A.sent(), !button("🚂 Send it off").closest(".row-buttons").hidden, document.activeElement === button("Next train ▶")], [before + 1, false, true]);
+      assert($(".bot-line").textContent.includes("here comes MEENA again!"), $(".bot-line").textContent);
+      assert($$(".tile", stage).every((b) => b.disabled) && $(".train").classList.contains("leaving"), "the word is done, and off it goes");
+      await new Promise((r) => setTimeout(r, 1700));
+      eq([$(".train").className, cars(), $$(".car", stage).length], ["train", "MEENA", 5], "and it comes round again, to be shown to somebody");
+      button("Next train ▶").click();
+      eq([cars(), !button("🚂 Send it off").closest(".row-buttons").hidden, button("↩️ One off").disabled], ["", true, true], "nothing is kept");
+      for (let k = 0; k < 14; k++) tile("Z").click();
+      eq([cars(), $$(".car", stage).length], ["Z".repeat(10), 10], "a long train, but not an endless one");
+      for (let k = 0; k < 10; k++) button("↩️ One off").click();
+      eq(cars(), "");
+      button("🖼️ Spell a word").click();
+      assert(button("↩️ One off").closest(".row-buttons").hidden && $$(".tile", stage).length < 10, "back to spelling");
+    });
     test("nobody gets stuck: two misses, and the right letter glows; the next word is another one", () => {
       let last = null;
       for (let k = 0; k < 12; k++) {
