@@ -389,6 +389,36 @@
     }
     assert(/^1 of 5/.test($(".quiz-ask", w).textContent), "and again");
   });
+  test("secret letters: read two with their keys, then turn the wheel for the lost one", async () => {
+    await goTo("c12letters");
+    const w = lastWidget();
+    assert(w.classList.contains("letter-card"), "the letter card");
+    const line = () => $(".bot-line", w).textContent, picks = () => $$(".code-pick", w);
+    const read = () => $$(".code-tile strong", w).map((s) => s.textContent).join("");
+    for (let k = 0; k < 2; k++) {
+      const { word, code, key } = w.round;
+      eq(read(), "?".repeat(word.length));
+      picks().find((b) => b.textContent === code[0]).click();
+      assert(line().includes(`Go ${key} back from it`), line());
+      for (const c of word) picks().find((b) => b.textContent === c).click();
+      assert(read() === word && line().includes(word) && picks().every((b) => b.disabled), line());
+      $(".btn", w).click();
+    }
+    const { word, key } = w.round;
+    w.style.width = "255px"; // the smallest phone
+    assert(picks().every((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().right <= w.getBoundingClientRect().right), "the buttons fit");
+    w.style.width = "";
+    picks()[2].click();
+    assert(/Nobody in town knows that word/.test(line()), line());
+    for (let i = 0; i < key + 1; i++) picks()[1].click();
+    assert(read() !== word, "one too far");
+    picks()[0].click();
+    eq(read(), word);
+    picks()[2].click();
+    assert(line().includes(`The key was ${key}! It says ${word}`), line());
+    $(".btn", w).click();
+    assert(/^1 of 3/.test($(".quiz-ask", w).textContent), "and again");
+  });
   test("tiffin sort: swapping wrong-way neighbours sorts the boxes in the fewest swaps", async () => {
     await goTo("c9sort");
     const w = lastWidget();

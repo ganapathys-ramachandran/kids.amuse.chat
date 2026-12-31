@@ -576,6 +576,24 @@ test("tiffin sort: jumbles need at least 3 swaps, and swapping wrong-way neighbo
   assert.equal(L.moveLabel("nope"), "");
 });
 
+test("secret letters: a word comes back with its key, the answer is among the letters, and one key only gives the word", () => {
+  assert.equal(L.moveLetters("CAT", 1), "DBU");
+  assert.equal(L.moveLetters("XYZ", 3), "ABC");
+  assert.equal(L.moveLetters("PARTY", 1), "QBSUZ"); // in the story
+  assert.equal(L.moveLetters("HP", -1), "GO"); // in the quiz
+  assert.deepEqual([L.letterWindow("A").join(""), L.letterWindow("M").join(""), L.letterWindow("Z").join("")], ["ABCDE", "KLMNO", "VWXYZ"]);
+  const words = new Set();
+  for (let seed = 1; seed <= 300; seed++) {
+    const rounds = L.letterRounds(L.seeded(seed));
+    assert.deepEqual(rounds.map((r) => Boolean(r.lost)), [false, false, true]);
+    for (const { word, key, code, lost } of rounds) {
+      words.add(word);
+      assert.equal(L.moveLetters(code, -key), word);
+      if (!lost) [...code].forEach((c, i) => assert.ok(L.letterWindow(c).includes(word[i]), `${word} ${code}`));
+    }
+  }
+  assert.equal(words.size, 15);
+});
 test("lamps: every number has its own switches, and every round can be done", () => {
   for (let n = 0; n <= 15; n++) {
     assert.equal(L.lampBits(n), n.toString(2).padStart(4, "0"));

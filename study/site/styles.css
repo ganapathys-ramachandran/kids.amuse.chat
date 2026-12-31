@@ -387,6 +387,16 @@ a.lesson:hover { border-color: var(--accent); }
 .lamp.on { border-color: #e8590c; background: #ffe066; color: #2b2622; }
 .lamp.on .lamp-light { filter: none; }
 .lamp:disabled { cursor: default; opacity: 1; }
+/* Coding 12: a secret word on tiles, with the letters to choose from under it */
+.code-tiles { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 3.4rem)); gap: 0.4rem; justify-content: center; margin: 0.6rem 0; }
+.code-tile { display: grid; justify-items: center; padding: 0.3rem 0; border: 2px solid var(--rule); border-radius: 0.7rem; line-height: 1.2; }
+.code-tile small { font-size: 1rem; color: var(--muted); font-weight: 700; }
+.code-tile strong { font-size: 1.6rem; }
+.code-tile.now { border-color: var(--accent); }
+.code-picks { display: flex; justify-content: center; align-items: center; gap: 0.35rem; margin: 0.6rem 0; }
+.code-pick { flex: none; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; border: 2px solid var(--accent); border-radius: 0.8rem; background: none; color: var(--accent); font: inherit; font-size: 1.15rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.code-pick:disabled { opacity: 0.45; cursor: default; }
+.code-key { min-width: 3.2rem; text-align: center; font-weight: 800; }
 .sort-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; row-gap: 0.5rem; max-width: 24rem; margin: 0.6rem auto; }
 .sort-item { grid-row: 1; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
 .sort-item small { color: var(--muted); font-weight: 700; margin-top: 0.2rem; }

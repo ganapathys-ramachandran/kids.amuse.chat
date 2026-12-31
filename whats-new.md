@@ -9,6 +9,7 @@ On the same day, whole new games, stories and chapters come before small additio
 |---|---|---|---|---|
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
+| 2026-12-30 | 🔑 | The secret letter | coding: can you read QBSUZ? | study/coding/ |
 | 2026-12-30 | 🕊️ | The net that flew | caught! So they fly off, net and all | stories/panchatantra/net-that-flew/ |
 | 2026-12-30 | 🔢 | Hide a picture | make one, and hide it behind numbers | art/number/ |
 | 2026-12-30 | 🔐 | The locked lunch box | maths: how many ways to open it? | study/maths/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🪶 | A story and a feather | Tenali Raman tickles a toe | stories/tenali-raman/man-of-many-languages/ |
 | 2026-12-30 | 👯 | Spot the difference | two pictures: what has changed? | games/twins/ |
 | 2026-12-30 | 🎩 | Magic tricks | ten to learn, with their secrets | fun/magic/ |
-| 2026-12-30 | 🦁 | Six more to draw | a lion, an owl, a snail, step by step | art/draw/ |

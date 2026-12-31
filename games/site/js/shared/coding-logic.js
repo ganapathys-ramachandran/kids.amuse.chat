@@ -452,6 +452,24 @@
   // The next option after `value` (wrapping round): how tapping a part of the rule changes it.
   const cycle = (list, value) => list[(list.indexOf(value) + 1) % list.length];
 
+  /* ---------- Chapter 12: moved letters (a Caesar cipher) ---------- */
+
+  const moveLetters = (word, by) => [...word].map((c) => String.fromCharCode(65 + ((((c.charCodeAt(0) - 65 + by) % 26) + 26) % 26))).join("");
+  // Five letters of the alphabet around a letter, never falling off its ends.
+  const letterWindow = (letter) => {
+    const from = Math.min(21, Math.max(0, letter.charCodeAt(0) - 65 - 2));
+    return [...moveLetters("ABCDE", from)];
+  };
+  // A key of 1, then a key of 2 (letter by letter), then a lost key: turn the wheel until a word comes out.
+  function letterRounds(rand) {
+    const one = (list) => list[Math.floor(rand() * list.length)];
+    return [
+      { word: one(["TEA", "PIE", "HAT", "SUN", "BUS"]), key: 1 },
+      { word: one(["CAKE", "KITE", "DRUM", "MOON", "FROG"]), key: 2 },
+      { word: one(["PARTY", "MANGO", "LEMON", "MUSIC", "DANCE"]), key: 4 + Math.floor(rand() * 5), lost: true },
+    ].map((r) => ({ ...r, code: moveLetters(r.word, r.key) }));
+  }
+
   /* ---------- Chapter 11: numbers and letters with lamps (binary) ---------- */
 
   const LAMPS = Object.freeze([8, 4, 2, 1]);
@@ -474,7 +492,7 @@
     MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
     EVENTS, ACTIONS, makeEventPuzzle, fireEvents, eventOrder,
     makeSortPuzzle, inversions, swapNeighbours, isSorted,
-    LAMPS, lampSum, lampBits, lampRounds,
+    LAMPS, lampSum, lampBits, lampRounds, moveLetters, letterWindow, letterRounds,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

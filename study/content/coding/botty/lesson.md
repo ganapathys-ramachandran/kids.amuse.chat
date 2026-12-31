@@ -3,7 +3,7 @@ lesson: coding
 start: start
 narrator: dosa
 count: /study/coding
-widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf | bugHunt | memoryBox | magicWords | eventGame | sortGame | finale | lampGame
+widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf | bugHunt | memoryBox | magicWords | eventGame | sortGame | finale | lampGame | letterGame
 order: 1
 page: coding
 pageTitle: Lesson 2: Coding
@@ -79,6 +79,7 @@ Each secret's hidden reply shows in this share of plays (0.5 = about half).
 | secret9 | 0.5 |
 | secret10 | 0.5 |
 | secret11 | 0.5 |
+| secret12 | 0.5 |
 
 # Scenes
 
@@ -99,11 +100,11 @@ It's about a tiny robot called **Botty**, a big day for {friend}, and *you*: the
 
 ## menu
 
-Pick a chapter! 📚 Each one is a little trickier than the last. There are 11 in all.
+Pick a chapter! 📚 Each one is a little trickier than the last. There are 12 in all.
 
 → [Chapters 1 to 4](#menuA)
 → [Chapters 5 to 8](#menuB)
-→ [Chapters 9 to 11](#menuC)
+→ [Chapters 9 to 12](#menuC)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
@@ -126,15 +127,16 @@ Chapters 5 to 8: Botty gets clever. 🧠
 → [Chapter 7 · Magic words](#code7)
 → [Chapter 8 · Busy house](#code8)
 → [Chapters 1 to 4](#menuA)
-→ [Chapters 9 to 11](#menuC)
+→ [Chapters 9 to 12](#menuC)
 
 ## menuC
 
-Chapters 9 to 11: big plans, and small lamps. 💡
+Chapters 9 to 12: big plans, small lamps, and a secret. 🤫
 
 → [Chapter 9 · Tiffin sort](#code9)
 → [Chapter 10 · Grand finale](#code10)
 → [Chapter 11 · The lamps](#code11)
+→ [Chapter 12 · Secret letter](#code12)
 → [Chapters 5 to 8](#menuB)
 
 ## friends
@@ -154,7 +156,7 @@ Here's my tiffin gang! 🍽️ We all live in a busy kitchen called **Tiffin Tow
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 This is **Coding**: instructions, loops and bugs first, then variables, functions, algorithms and 1s and 0s, all as a story with puzzles.
+Hello, grown-up! 👋 This is **Coding**: instructions, loops and bugs first, then variables, functions, algorithms, 1s and 0s and secret codes, all as a story with puzzles.
 
 It changes a little each play. Stuck on a puzzle? Pretend to be the robot, and do *exactly* what your child says.
 

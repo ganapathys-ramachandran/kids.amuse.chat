@@ -599,6 +599,100 @@
     return card;
   }
 
+  /* ---------- Chapter 12: moved letters (a Caesar cipher) ---------- */
+
+  function letterGame(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let rounds = [];
+    let at = 0;
+    let found = 0; // letters read so far
+    let wheel = 0; // the key a child tries when the real one is lost
+    const goal = el("p", { className: "quiz-ask" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const tiles = el("div", { className: "code-tiles" });
+    const picks = el("div", { className: "code-picks", role: "group", "aria-label": "Letters" });
+    const next = el("button", { type: "button", className: "btn small", hidden: true });
+    const card = el("div", { className: "widget var-card letter-card" }, el("h3", { textContent: "Secret letters 🔑" }), goal, tiles, picks, line, next);
+    const button = (text, label, press) => {
+      const b = el("button", { type: "button", className: "code-pick", textContent: text, "aria-label": label });
+      b.addEventListener("click", press);
+      return b;
+    };
+
+    function drawTiles() {
+      const { word, code, lost } = rounds[at];
+      const plain = lost ? L.moveLetters(code, -wheel) : word;
+      tiles.style.setProperty("--n", code.length);
+      tiles.replaceChildren(...[...code].map((c, i) => el("span", { className: `code-tile${!lost && i === found ? " now" : ""}` }, el("small", { textContent: c }), el("strong", { textContent: lost || i < found ? plain[i] : "?" }))));
+      return plain;
+    }
+    function draw() {
+      const { code, key, lost, word } = rounds[at];
+      const plain = drawTiles();
+      if (lost) {
+        const turn = (by) => () => {
+          wheel = (wheel + by + 26) % 26;
+          draw();
+          picks.children[by < 0 ? 0 : 2].focus({ preventScroll: true });
+          line.textContent = `Key ${wheel}: ${L.moveLetters(code, -wheel)}. Is that a word?`;
+        };
+        picks.replaceChildren(button("◀", "One key less", turn(-1)), el("span", { className: "code-key", textContent: `🔑 ${wheel}` }), button("▶", "One key more", turn(1)), button("📬 Read", "Read it out", () => {
+          if (plain !== word) return say(line, `“${plain}”? Nobody in town knows that word. Try another key!`);
+          finish(`The key was ${key}! It says ${word}. 🎉`);
+        }));
+        return;
+      }
+      picks.replaceChildren(...L.letterWindow(code[found]).map((c) => button(c, c, () => tap(c))));
+    }
+    function tap(c) {
+      const { word, code, key } = rounds[at];
+      const from = code[found];
+      const back = `${key} step${key > 1 ? "s" : ""} back from ${from}`;
+      if (c !== word[found]) return say(line, c === from ? `${from} is the secret letter. Go ${key} back from it!` : `Not ${c}. Count ${back}.`);
+      found++;
+      if (found === word.length) {
+        drawTiles();
+        return finish(`Yes! It says ${word}. 🎉`);
+      }
+      draw();
+      picks.children[0].focus({ preventScroll: true });
+      line.textContent = `Yes, ${from} was ${c}! ✅ Now ${code[found]}.`;
+    }
+    function finish(words) {
+      for (const b of picks.querySelectorAll("button")) b.disabled = true;
+      say(line, words);
+      const last = at === rounds.length - 1;
+      next.textContent = last ? "🔀 Play again" : "Next one ▶";
+      next.hidden = false;
+      reveal(next);
+      if (last) solved();
+    }
+    function show() {
+      const { code, key, lost } = rounds[at];
+      card.round = rounds[at]; // read-only hook for the browser tests
+      found = 0;
+      wheel = 0;
+      goal.textContent = `${at + 1} of ${rounds.length} · ${lost ? "Oh no, the key is lost! Turn it until you see a word." : `The key is ${key}: every letter moved ${key} forward. Go ${key} back!`}`;
+      line.textContent = lost ? "Tap ▶ to try key 1." : `Start with ${code[0]}. Which letter comes ${key === 1 ? "just" : `${key} places`} before it?`;
+      next.hidden = true;
+      draw();
+    }
+    function begin() {
+      rounds = L.letterRounds(rand);
+      at = 0;
+      show();
+    }
+    next.addEventListener("click", () => {
+      at++;
+      if (at < rounds.length) show();
+      else begin();
+      reveal(goal);
+    });
+    begin();
+    return card;
+  }
+
   /* ---------- Chapter 11: Botty's lamps (binary) ---------- */
 
   function lampGame(opts) {
@@ -758,5 +852,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, lampGame, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, lampGame, letterGame, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

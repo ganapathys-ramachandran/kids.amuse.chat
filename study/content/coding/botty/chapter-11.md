@@ -64,7 +64,7 @@ You're at the lamps now! 💡 First three numbers, then a secret word for the wh
 
 Eight switches together are called a **byte**. One byte can be any number from 0 to 255. And one photo on a phone? That takes *millions* of bytes. 🤯
 
-🔍 *Secret 11 of 11 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 11 of 12 found! One more is waiting…*
 
 → [What happens next? ▶](#c11end)
 → [Chapter 11 start](#code11)
@@ -73,8 +73,9 @@ Eight switches together are called a **byte**. One byte can be any number from 0
 
 *Down in Tiffin Town, one window blinked back. Then another. Soon the whole town was blinking at Botty.* 🏘️✨
 
-In the morning, {friend} mended the loudspeaker. "THANK YOU," said Botty. Then it blinked at you, just like last night: on, off, off, off. On, off, off, on. Now you can read it! 💛 **The end… for now!**
+In the morning, {friend} mended the loudspeaker. "THANK YOU," said Botty. Then it blinked at you, just like last night: on, off, off, off. On, off, off, on. Now you can read it! 💛 But so could everybody else. *To be continued…*
 
+→ [Go to Chapter 12 ▶](#code12)
 → [Chapter 11 quiz](#c11q1)
 → [Try it at home 🏠](#c11home)
 → [Chapter 11 start](#code11)
@@ -138,16 +139,16 @@ All four lamps are on: 8, 4, 2 and 1. What's that?
 
 Correct! ✅ 8 + 4 + 2 + 1 = 15. That's as far as four lamps can go.
 
-You finished **Chapter 11**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
+You finished **Chapter 11**! 🏆 But if everybody can read the lamps, how do you keep a secret?
 
-→ [Chapter 11 start](#code11)
+→ [Go to Chapter 12 ▶](#code12)
 → [Show me the menu](#menu)
 
 ## c11q3No @pongal
 
 There are four lamps, yes! But add up what they're worth: 8 + 4 + 2 + 1 = 15.
 
-You finished **Chapter 11**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
+You finished **Chapter 11**! 🏆 But if everybody can read the lamps, how do you keep a secret?
 
-→ [Chapter 11 start](#code11)
+→ [Go to Chapter 12 ▶](#code12)
 → [Show me the menu](#menu)
