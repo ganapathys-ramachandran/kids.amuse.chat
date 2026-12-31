@@ -268,6 +268,48 @@
   "true2": "Your skin is your biggest organ.",
   "fib": "If you cross your eyes for too long, they stay like that.",
   "why": "They can't get stuck. They only get tired, so give them a rest. (Grandmas all over the world have been saying it anyway.)"
+ },
+ {
+  "topic": "animals",
+  "true1": "A snail can sleep for months when the weather is too dry.",
+  "true2": "A woodpecker's tongue is so long that it curls round its skull.",
+  "fib": "If you touch a baby bird, its parents won't want it any more.",
+  "why": "Birds don't smell our hands, and they love their babies. Still, leave it in peace: Mum or Dad is usually close by."
+ },
+ {
+  "topic": "animals",
+  "true1": "Elephants walk away when they hear bees.",
+  "true2": "Cats can't taste sweet things.",
+  "fib": "Elephants are scared of mice.",
+  "why": "People have been saying so for 2,000 years, but nobody has found any sign of it. Bees, though? Off they go!"
+ },
+ {
+  "topic": "food",
+  "true1": "Broccoli is a big bunch of flower buds.",
+  "true2": "Cinnamon is the bark of a tree.",
+  "fib": "Sugar makes children run about like mad.",
+  "why": "Scientists tested it many times, and couldn't see a difference. It's probably the party! (It's still not good for your teeth.)"
+ },
+ {
+  "topic": "space",
+  "true1": "On Venus, one day is longer than a whole year.",
+  "true2": "Mars is red because it's rusty.",
+  "fib": "The North Star is the brightest star in the night sky.",
+  "why": "That's Sirius. Nearly 50 stars are brighter than the North Star! It's famous because it hardly moves, so it shows the way."
+ },
+ {
+  "topic": "body",
+  "true1": "Goosebumps come from tiny muscles that pull your hairs up.",
+  "true2": "Your thumb has two bones, and your other fingers have three.",
+  "fib": "Your tongue is the strongest muscle in your body.",
+  "why": "It isn't even *one* muscle. It's eight of them, working as a team. They just never get tired of talking."
+ },
+ {
+  "topic": "world",
+  "true1": "Japan has more than 10,000 islands.",
+  "true2": "The Dead Sea is so salty that you float without trying.",
+  "fib": "In Australia, bathwater always swirls away the other way round.",
+  "why": "It can go either way, in any country. It depends on the bath, and how you pull the plug. Only big storms really turn the other way there!"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;
