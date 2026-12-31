@@ -8,6 +8,7 @@ riddle: Which wet bird showed Hanuman that there was water in the cave?
 hint: It is white, with a long, long neck.
 answer: swan
 credit: From Valmiki's Ramayana, Kishkindha Kanda, chapters 50 to 52. The wet birds, the friends going in hand in hand, the golden trees, fish and bees, and the closed eyes are in the old story. The line of tails, the counting and the peeking are ours. (Real caves are only for visiting with a grown-up who knows the way.)
+colour: goldengarden
 ---
 
 ## 🐒☀️

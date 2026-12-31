@@ -840,6 +840,28 @@
         foot(74, 272, -1), foot(150, 272, 1), foot(226, 272, -1), // one, two, three
       ];
     } },
+    goldengarden: { label: "✨ Golden garden", group: "stories", story: "ramayana/golden-garden", draw: (t) => {
+      const fish = (x, y) => t.move("bob", null, t.path(`M ${x + 14} ${y} Q ${x} ${y - 13} ${x - 14} ${y} Q ${x} ${y + 13} ${x + 14} ${y} Z M ${x - 13} ${y} L ${x - 24} ${y - 9} L ${x - 24} ${y + 9} Z`));
+      const lotus = (x, y) => [ // two petals behind, one in front
+        t.path(`M ${x} ${y} Q ${x - 26} ${y - 2} ${x - 24} ${y - 18} Q ${x - 8} ${y - 16} ${x} ${y} Z`), t.path(`M ${x} ${y} Q ${x + 26} ${y - 2} ${x + 24} ${y - 18} Q ${x + 8} ${y - 16} ${x} ${y} Z`),
+        t.path(`M ${x} ${y} Q ${x - 15} ${y - 14} ${x} ${y - 28} Q ${x + 15} ${y - 14} ${x} ${y} Z`)];
+      return [
+        t.sky(), // the cave's wall
+        t.path("M 0 0 L 300 0 L 300 150 Q 286 60 232 34 Q 150 8 68 34 Q 14 60 0 150 Z"), // its dark mouth, round the light
+        t.ground(168),
+        t.path("M 62 206 Q 76 160 70 112 L 96 112 Q 92 160 110 206 Q 86 196 62 206 Z"), // the tree
+        ...t.move("sway", [84, 130],
+          t.path("M 84 122 Q 40 134 34 104 Q 8 88 30 66 Q 34 38 66 44 Q 84 26 104 44 Q 138 40 138 68 Q 158 90 134 106 Q 124 134 84 122 Z"),
+          ...[[56, 68], [88, 62], [118, 76], [58, 100], [96, 100]].map(([x, y]) => t.circle(x, y, 11))),
+        ...t.move("twinkle", null, ...[[178, 60], [214, 78], [180, 106]].map(([x, y]) => t.star(x, y, 13))),
+        t.path("M 20 252 Q 26 214 120 210 Q 220 202 282 224 Q 306 250 276 278 Q 160 300 50 284 Q 18 274 20 252 Z"), // the lake
+        ...t.move("bob", null,
+          t.path("M 166 206 Q 180 190 212 196 Q 218 176 212 160 Q 208 142 222 136 Q 238 134 238 148 Q 230 150 226 156 Q 238 186 230 206 Q 224 230 190 230 Q 158 232 146 196 Q 154 204 166 206 Z"),
+          t.path("M 238 142 L 254 148 L 237 152 Z"), t.path("M 170 210 Q 190 196 210 208 Q 200 224 178 220 Z")),
+        ...fish(114, 238), ...fish(150, 264),
+        ...lotus(52, 262), ...lotus(238, 270),
+      ];
+    } },
     moonlake: { label: "🐇 The moon lake", group: "stories", story: "panchatantra/moon-lake", draw: (t) => {
       const piece = (y, w) => t.path(`M ${108 - w} ${y} Q 108 ${y - 22} ${108 + w} ${y} Q 108 ${y + 22} ${108 - w} ${y} Z`); // of the moon, in the water
       return [
