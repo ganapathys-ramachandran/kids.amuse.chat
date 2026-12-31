@@ -52,6 +52,12 @@
   "langs": "ta hi sa es de zh"
  },
  {
+  "kind": "words",
+  "set": "body",
+  "name": "👃 Head to toe",
+  "langs": "ta"
+ },
+ {
   "kind": "lines",
   "set": "talk",
   "name": "💬 Talk time",

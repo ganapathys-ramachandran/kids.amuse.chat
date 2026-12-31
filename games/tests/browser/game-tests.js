@@ -652,7 +652,7 @@
       button("தமிழ்").click();
       const onShelf = () => $$(".trace-tile", stage).filter((tile) => !tile.hidden);
       const shelves = () => $$('[aria-label="Pick a shelf"] button', stage);
-      eq([shelves().length, onShelf().length], [9, 12], "easy ones first");
+      eq([shelves().length, onShelf().length], [10, 12], "easy ones first");
       shelves().find((b) => /Numbers/.test(b.textContent)).click();
       eq([onShelf().length, onShelf()[0].textContent], [10, "1️⃣ ஒன்று"]);
       await writeAll();

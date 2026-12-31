@@ -124,14 +124,14 @@ What does the poem say to do after you learn?
 
 ## c15q3Yes @pongal
 
-Correct! ✅ Learn it, then do it. 🎓 You finished Pongal's whole school! *The crow said "kaa", which means well done.* Read one Tamil sign or book cover today.
+Correct! ✅ Learn it, then do it. 🎓 That's the old book done! *The crow said "kaa", which means well done. Then somebody shouted: one more game! To be continued…*
 
+→ [Chapter 16 ▶](#tamil16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
-Not quite! Not after all this work! It says: live by it. 🎓 You finished Pongal's whole school! *The crow said "kaa", which means well done.* Read one Tamil sign or book cover today.
+Not quite! Not after all this work! It says: live by it. 🎓 That's the old book done! *The crow said "kaa", which means well done. Then somebody shouted: one more game! To be continued…*
 
+→ [Chapter 16 ▶](#tamil16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

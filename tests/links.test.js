@@ -15,6 +15,7 @@ test("each Study word game links to the Magic pencil shelf that holds exactly it
   const linked = [];
   for (const lang of ["ta", "hi", "sa", "es", "de", "zh"]) {
     for (const [set, to] of Object.entries(WRITE)) {
+      if (!words.some((r) => r.lang === lang && r.set === set)) continue; // body words: only Tamil teaches them so far
       const key = lang + to;
       const home = sets.find((s) => s.letters.some((r) => r.key === key));
       assert.ok(home, `nothing at games/trace/#${key}`);

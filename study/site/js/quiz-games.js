@@ -338,7 +338,7 @@
   const PENCIL = { ta: "../../games/trace/#ta", hi: "../../games/trace/#hi", sa: "../../games/trace/#sa", es: "../../games/trace/#es", de: "../../games/trace/#de", zh: "../../games/trace/#zh" };
   const pencilLink = (lang) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang], textContent: "✨ Magic pencil: follow the arrows" }));
   // It also has a shelf with each word chapter's own words (games/content/data/trace-sets.md; tests/links.test.js checks both agree).
-  const WRITE = { hello: "-words/hello", numbers: "-words/numbers", animals: "-words/animals", family: "-words/family", colours: "-words/colours", questions: "-words/questions", joining: "-words/joining", talk: "-lines/talk", actions: "-lines/actions", time: "-lines/time", story: "-lines/story", poem: "-words/poem" };
+  const WRITE = { hello: "-words/hello", numbers: "-words/numbers", animals: "-words/animals", family: "-words/family", colours: "-words/colours", questions: "-words/questions", joining: "-words/joining", talk: "-lines/talk", actions: "-lines/actions", time: "-lines/time", story: "-lines/story", poem: "-words/poem", body: "-words/body" };
   const writeLink = (lang, set) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang] + WRITE[set], textContent: `✍️ Now write ${set === "numbers" ? "the numbers" : set === "story" ? "the whole story" : WRITE[set].startsWith("-lines") ? "these sentences" : "these words"}` }));
   const pencilCard = (lang) => () => el("div", { className: "widget quiz" }, el("h3", { textContent: "Magic pencil ✍️" }),
     el("p", { className: "hint", textContent: "Every letter lights up when you write it. Wobbly is fine!" }), pencilLink(lang));
@@ -434,5 +434,6 @@
     games[`${lang}Story`] = wordGame(lang, "story", "What happened? 📖");
     games[`${lang}Poem`] = wordGame(lang, "poem", "Words from the poem 📜");
   }
+  games.taBody = wordGame("ta", "body", "Head to toe 👃"); // Tamil first; a language joins when its own chapter 16 is there
   root.IdlyGames = games;
 })(typeof window !== "undefined" ? window : undefined);

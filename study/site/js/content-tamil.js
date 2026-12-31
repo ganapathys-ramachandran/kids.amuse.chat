@@ -27,6 +27,7 @@
   "taJoining",
   "taStory",
   "taPoem",
+  "taBody",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -582,6 +583,43 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "Pongal says!",
+   "hub": "tamil16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "கண்",
+    "மூக்கு",
+    "கை"
+   ],
+   "scenes": [
+    "tamil16",
+    "c16a",
+    "c16b",
+    "c16c",
+    "c16d",
+    "c16e",
+    "c16game",
+    "c16home",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -616,7 +654,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -709,7 +747,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: join ideas, read a story, and meet a very old poem."
+    "🌳 **High**: join ideas, read a story, meet a very old poem, and then get up and play!"
    ],
    "replies": [
     {
@@ -723,6 +761,10 @@
     {
      "label": "Chapter 15 · Thirukkural",
      "to": "tamil15"
+    },
+    {
+     "label": "Chapter 16 · Pongal says!",
+     "to": "tamil16"
     },
     {
      "label": "🎲 Mixed bag",
@@ -4978,7 +5020,316 @@
   "c15q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Learn it, then do it. 🎓 You finished Pongal's whole school! *The crow said \"kaa\", which means well done.* Read one Tamil sign or book cover today."
+    "Correct! ✅ Learn it, then do it. 🎓 That's the old book done! *The crow said \"kaa\", which means well done. Then somebody shouted: one more game! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "tamil16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Not after all this work! It says: live by it. 🎓 That's the old book done! *The crow said \"kaa\", which means well done. Then somebody shouted: one more game! To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "tamil16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "tamil16": {
+   "say": [
+    "📖 **Chapter 16: Pongal says!**",
+    "*School was over, and nobody wanted to go home. \"One game!\" begged Poori. \"Just one!\"*",
+    "Then get up, please! 🧍 This game needs all of you, from your nose to your toes."
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    "First, your face. Say each word, and touch it!",
+    {
+     "list": [
+      "**கண்** (*kan*) · eye 👁️",
+      "**காது** (*kaadhu*) · ear 👂",
+      "**மூக்கு** (*mookku*) · nose 👃"
+     ]
+    },
+    {
+     "who": "poori",
+     "text": "My **மூக்கு** is very small. It's more of a crumb. 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    "Three more, and then we can play.",
+    {
+     "list": [
+      "**வாய்** (*vaai*) · mouth 👄",
+      "**கை** (*kai*) · hand ✋",
+      "**கால்** (*kaal*) · leg 🦵"
+     ]
+    },
+    "People often say **கால்** for the foot, too. One word, all the way down!"
+   ],
+   "replies": [
+    {
+     "label": "Now the magic word ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    "**தொடு!** (*thodu*) means **touch!** Watch what happens to the nose:",
+    "**மூக்கு** 👃 → **மூக்கைத் தொடு!** (*mookkaith thodu*) · Touch your nose!",
+    "That little **-ஐ** (*-ai*) at the end says: *this* is the one to touch."
+   ],
+   "replies": [
+    {
+     "label": "Try some more ▶",
+     "to": "c16d"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16d": {
+   "say": [
+    {
+     "list": [
+      "**காதைத் தொடு!** (*kaadhaith thodu*) · Touch your ear! 👂",
+      "**கையைத் தூக்கு!** (*kaiyaith thookku*) · Put your hand up! ✋",
+      "**கண்ணை மூடு!** (*kannai moodu*) · Close your eyes! 😌"
+     ]
+    },
+    {
+     "who": "vada",
+     "text": "Now I can't see the next clue. Very clever. 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c16e"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16e": {
+   "say": [
+    "Here's a funny one. **காலைத் தொடு!** (*kaalaith thodu*) means *touch your leg!*",
+    "But **காலை** (*kaalai*) is also the word for **morning**, and **காலை வணக்கம்** is *good morning*. 🌅 Nobody is saying hello to your leg!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Point to it on yourself first. Then tap! 👃",
+    {
+     "widget": "taBody"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** One of you is Pongal. *Pongal says:* **மூக்கைத் தொடு!** Everybody touches their nose. But without *Pongal says*, nobody moves! Then swap. Slowly first, then faster and faster."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which one do you smell dosai with?"
+   ],
+   "replies": [
+    {
+     "label": "மூக்கு (mookku)",
+     "to": "c16q1Yes"
+    },
+    {
+     "label": "காது (kaadhu)",
+     "to": "c16q1No"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Your மூக்கு finds the kitchen all by itself. 👃"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! A காது listens to the dosai going *tsss*. The nose is மூக்கு (mookku)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "What does கண்ணை மூடு! (kannai moodu) tell you to do?"
+   ],
+   "replies": [
+    {
+     "label": "Touch your ear",
+     "to": "c16q2No"
+    },
+    {
+     "label": "Close your eyes",
+     "to": "c16q2Yes"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And no peeping! 😌"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! There's a கண் hiding in it, and that's an eye. It means: close your eyes!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "tamil16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "Pongal says: touch your nose! How do you say *touch your nose*?"
+   ],
+   "replies": [
+    {
+     "label": "மூக்கைத் தொடு!",
+     "to": "c16q3Yes"
+    },
+    {
+     "label": "கையைத் தூக்கு!",
+     "to": "c16q3No"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 🎓 And you've finished Pongal's whole school! *They played until the moon came up, and nobody was quite sure who had won.* Play it with somebody at home today."
    ],
    "replies": [
     {
@@ -4991,10 +5342,10 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Not after all this work! It says: live by it. 🎓 You finished Pongal's whole school! *The crow said \"kaa\", which means well done.* Read one Tamil sign or book cover today."
+    "Not quite! That puts your hand up. The nose one is மூக்கைத் தொடு! 🎓 You've finished Pongal's whole school! *They played until the moon came up, and nobody was quite sure who had won.* Play it with somebody at home today."
    ],
    "replies": [
     {

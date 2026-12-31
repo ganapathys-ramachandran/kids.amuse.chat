@@ -3,7 +3,7 @@ lesson: tamil
 start: start
 narrator: pongal
 count: /study/tamil
-widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taPoem | mixEasy | mixMiddle | mixHigh
+widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taPoem | taBody | mixEasy | mixMiddle | mixHigh
 order: 1
 page: tamil
 pageTitle: Lesson 5: Tamil
@@ -51,7 +51,7 @@ Say each word out loud. Loudly is fine. The neighbours will learn it too.
 
 ## menu
 
-Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all.
 
 → [🌱 Elementary](#menuE)
 → [🌿 Middle](#menuM)
@@ -84,11 +84,12 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 
 ## menuH
 
-🌳 **High**: join ideas, read a story, and meet a very old poem.
+🌳 **High**: join ideas, read a story, meet a very old poem, and then get up and play!
 
 → [Chapter 13 · Joining ideas](#tamil13)
 → [Chapter 14 · Read a story](#tamil14)
 → [Chapter 15 · Thirukkural](#tamil15)
+→ [Chapter 16 · Pongal says!](#tamil16)
 → [🎲 Mixed bag](#mixH)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)

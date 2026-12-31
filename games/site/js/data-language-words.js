@@ -612,6 +612,54 @@
   "meaning": "world"
  },
  {
+  "lang": "ta",
+  "set": "body",
+  "word": "கண்",
+  "sound": "kan",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "ta",
+  "set": "body",
+  "word": "காது",
+  "sound": "kaadhu",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "ta",
+  "set": "body",
+  "word": "மூக்கு",
+  "sound": "mookku",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "ta",
+  "set": "body",
+  "word": "வாய்",
+  "sound": "vaai",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "ta",
+  "set": "body",
+  "word": "கை",
+  "sound": "kai",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "ta",
+  "set": "body",
+  "word": "கால்",
+  "sound": "kaal",
+  "emoji": "🦵",
+  "meaning": "leg"
+ },
+ {
   "lang": "hi",
   "set": "hello",
   "word": "नमस्ते",

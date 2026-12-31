@@ -19,6 +19,7 @@ Its address is `games/trace/#ta-words/numbers`: that is what the chapter's game 
 | words | questions | ❓ Questions | ta hi sa es de zh |
 | words | joining | 🧩 Glue words | ta hi sa es de zh |
 | words | poem | 📜 Poem words | ta hi sa es de zh |
+| words | body | 👃 Head to toe | ta |
 | lines | talk | 💬 Talk time | ta hi sa es de zh |
 | lines | actions | 🏃 Action time | ta hi sa es de zh |
 | lines | time | ⏰ Time travel | ta hi sa es de zh |

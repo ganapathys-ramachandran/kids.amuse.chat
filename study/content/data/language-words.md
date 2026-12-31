@@ -85,6 +85,12 @@ English readers. A fluent reader is welcome to check and add more.
 | ta | poem | அன்பு | anbu | ❤️ | love |
 | ta | poem | நட்பு | natpu | 🤝 | friendship |
 | ta | poem | உலகு | ulagu | 🌍 | world |
+| ta | body | கண் | kan | 👁️ | eye |
+| ta | body | காது | kaadhu | 👂 | ear |
+| ta | body | மூக்கு | mookku | 👃 | nose |
+| ta | body | வாய் | vaai | 👄 | mouth |
+| ta | body | கை | kai | ✋ | hand |
+| ta | body | கால் | kaal | 🦵 | leg |
 | hi | hello | नमस्ते | namaste | 🙏 | hello |
 | hi | hello | धन्यवाद | dhanyavaad | 💛 | thank you |
 | hi | hello | हाँ | haan | 👍 | yes |
