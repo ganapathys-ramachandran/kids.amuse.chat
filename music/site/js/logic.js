@@ -621,22 +621,30 @@
     return mood === lesson.mood;
   }
 
-  /* ---------- Learn a mridangam rhythm ---------- */
+  /* ---------- Learn a rhythm, on the drums or the mridangam ---------- */
 
-  // Rhythms are mridangam strokes (thom, tha, dhi, nam), one per step, with one "-" per extra step and
+  // Rhythms are the drums of one kit (kick, snare, hat, clap, or thom, tha, dhi, nam), one per step, with one "-" per extra step and
   // "|" between phrases. `perBeat` is how many strokes fit in one beat: Carnatic students play the same
   // pattern in first speed (1 per beat), then second speed (2 per beat), and so on.
   const RHYTHMS = [
-    { id: "thomnam", title: "Thom and Nam", from: "a warm-up: the big bass head, then the ringing one", bpm: 76, perBeat: 1,
+    { id: "stomp", emoji: "👣", title: "Stomp, stomp, clap", from: "two stomps and a clap: people do it with their feet, too", bpm: 84, perBeat: 2,
+      strokes: "kick kick clap- | kick kick clap- | kick kick clap- | kick kick clap-" },
+    { id: "pop", emoji: "🎸", title: "Good old pop song", from: "you can hear this one in a thousand songs", bpm: 92, perBeat: 2,
+      strokes: "kick hat snare hat | kick hat snare hat | kick hat snare hat | kick hat snare hat" },
+    { id: "train", emoji: "🚂", title: "Choo-choo train", from: "long, short-short, like wheels on the rails", bpm: 96, perBeat: 2,
+      strokes: "kick- snare snare kick- snare snare | kick- snare snare kick- snare snare" },
+    { id: "elephant", emoji: "🐘", title: "Elephant and mouse", from: "big slow steps, then tiny quick ones", bpm: 88, perBeat: 2,
+      strokes: "kick- kick- hat hat hat- | kick- kick- hat hat hat- | kick- hat hat kick- hat hat | kick hat kick hat clap---" },
+    { id: "thomnam", emoji: "🥁", title: "Thom and Nam", from: "a warm-up: the big bass head, then the ringing one", bpm: 76, perBeat: 1,
       strokes: "thom- nam- | thom- nam- | thom nam thom nam | thom nam nam-" },
-    { id: "tdtn1", title: "Tha Dhi Thom Nam", from: "one of the first mridangam exercises, in first speed", bpm: 72, perBeat: 1,
+    { id: "tdtn1", emoji: "🐢", title: "Tha Dhi Thom Nam", from: "one of the first mridangam exercises, in first speed", bpm: 72, perBeat: 1,
       strokes: "tha dhi thom nam | tha dhi thom nam | tha dhi thom nam | tha dhi thom nam" },
-    { id: "tdtn2", title: "Tha Dhi Thom Nam, faster", from: "the same exercise in second speed: two strokes in every beat", bpm: 66, perBeat: 2,
+    { id: "tdtn2", emoji: "🐇", title: "Tha Dhi Thom Nam, faster", from: "the same exercise in second speed: two strokes in every beat", bpm: 66, perBeat: 2,
       strokes: "tha dhi thom nam tha dhi thom nam | tha dhi thom nam tha dhi thom nam" },
-    { id: "adi", title: "An 8-beat groove", from: "a little pattern that fills Adi talam, the 8-beat cycle", bpm: 80, perBeat: 1,
+    { id: "adi", emoji: "💃", title: "An 8-beat groove", from: "a little pattern that fills Adi talam, the 8-beat cycle", bpm: 80, perBeat: 1,
       strokes: "thom- tha dhi nam- dhi nam | thom tha thom tha dhi- nam-" },
   ];
-  const STROKES = ["thom", "tha", "dhi", "nam"];
+  const kitOf = (rhythm) => drumById(parseRhythm(rhythm.strokes)[0].drum).kit;
 
   /** "thom- tha | nam" -> [{ drum, steps, phrase }]. Throws on anything it doesn't understand. */
   function parseRhythm(text) {
@@ -648,7 +656,7 @@
         continue;
       }
       const m = /^([a-z]+)(-*)$/.exec(tok);
-      if (!m || !STROKES.includes(m[1])) throw new Error("bad stroke " + tok);
+      if (!m || !drumById(m[1])) throw new Error("bad stroke " + tok);
       out.push({ drum: m[1], steps: 1 + m[2].length, phrase });
     }
     return out;
@@ -740,7 +748,7 @@
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
-    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
+    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };

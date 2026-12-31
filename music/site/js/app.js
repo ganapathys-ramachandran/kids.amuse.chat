@@ -20,6 +20,12 @@
     if (id) b.id = id;
     return b;
   }
+  /** The picture on a song's or a rhythm's button, for a child who can't read yet. */
+  function pictureOf(piece) {
+    const pic = el("span", "", piece.emoji + " ");
+    pic.setAttribute("aria-hidden", "true");
+    return pic;
+  }
 
   const state = {
     layout: "standard",
@@ -410,17 +416,20 @@
         box.append(name);
       }
       const b = button("chip", song.title, "song-" + song.id);
-      const pic = document.createElement("span"); // for a child who can't read yet
-      pic.setAttribute("aria-hidden", "true");
-      pic.textContent = song.emoji + " ";
-      b.prepend(pic);
+      b.prepend(pictureOf(song));
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => startLesson(song.id));
       box.append(b);
     }
     const rhythms = $("rhythms");
+    let kit = "";
     for (const r of L.RHYTHMS) {
+      if (L.kitOf(r) !== kit) {
+        kit = L.kitOf(r);
+        rhythms.append(el("span", "chips-group", L.KITS.find((k) => k.id === kit).name));
+      }
       const b = button("chip chip-rhythm", r.title, "rhythm-" + r.id);
+      b.prepend(pictureOf(r));
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => startRhythm(r.id));
       rhythms.append(b);
@@ -490,7 +499,10 @@
     }
   }
 
-  /** A mridangam rhythm: same lesson box, but the pads glow instead of the keys. */
+  /** What a stroke is called: the ordinary drums by their sound, the mridangam's by their own names. */
+  const strokeName = (d) => (d.kit === "drums" ? d.says : d.name);
+
+  /** A rhythm: same lesson box, but the pads glow instead of the keys. */
   function startRhythm(id, byHeart = false) {
     const rhythm = L.rhythmById(id);
     if (!rhythm) return;
@@ -498,7 +510,7 @@
     lesson = L.createRhythmLesson(rhythm, byHeart);
     markPicked("rhythm-" + id);
     openLesson(byHeart ? ASLEEP : [`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad`, onComputer(" (or keys 1 to 4)"), "; it waits for you. Listen first to hear the beat."], $("drums"));
-    setKit("mridangam"); // after the strip exists: switching kits redraws the lesson
+    setKit(L.kitOf(rhythm)); // after the strip exists: switching kits redraws the lesson
   }
 
   /** The lesson sits right above what it is played on, so a child sees the words and the glow together. */
@@ -735,12 +747,12 @@
     const res = L.rhythmPress(lesson, drum);
     if (!res.ok && !res.done) {
       const want = L.drumById(L.lessonTarget(lesson).drum);
-      $("lesson-status").textContent = `Almost! That was ${L.drumById(res.played).name}` + (L.lessonGlows(lesson) ? `; the glowing pad is ${want.name}. Try again.` : ". Try another one.");
+      $("lesson-status").textContent = `Almost! That was ${strokeName(L.drumById(res.played))}` + (L.lessonGlows(lesson) ? `; the glowing pad is ${strokeName(want)}. Try again.` : ". Try another one.");
       showGuide();
       return;
     }
     renderLesson();
-    if (res.ok && res.done) lightWave(L.STROKES.map((id) => $("pad-" + id)));
+    if (res.ok && res.done) lightWave(L.drumsOf(L.kitOf(lesson.rhythm)).map((d) => $("pad-" + d.id)));
   }
 
   /** The bow at the end of a piece: a light runs along the keys or pads, there and back. */
@@ -852,7 +864,7 @@
   function renderRhythm() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
-      chip.textContent = (lessonHides(i) ? "?" : L.drumById(n.drum).name) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
+      chip.textContent = (lessonHides(i) ? "?" : strokeName(L.drumById(n.drum))) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
       chip.classList.toggle("done", i < lesson.index);
       chip.classList.toggle("now", i === lesson.index && !lesson.done);
     });
@@ -861,8 +873,8 @@
       $("lesson-status").textContent = applause("strokes");
     } else {
       const d = L.drumById(target.drum);
-      const away = state.kit === d.kit ? "" : " Switch the drums to Mridangam to play along.";
-      const what = lessonHides(lesson.index) ? ["what comes next?"] : [`${d.name} (${d.hint}`, onComputer(`, computer key ${L.codeLabel(d.code)}`), ")."];
+      const away = state.kit === d.kit ? "" : ` Switch the drums to ${L.KITS.find((k) => k.id === d.kit).name} to play along.`;
+      const what = lessonHides(lesson.index) ? ["what comes next?"] : [`${strokeName(d)} (${d.hint || d.name}`, onComputer(`, computer key ${L.codeLabel(d.code)}`), ")."];
       $("lesson-status").replaceChildren(`Stroke ${lesson.index + 1} of ${lesson.notes.length}: `, ...what, away);
     }
     showGuide();

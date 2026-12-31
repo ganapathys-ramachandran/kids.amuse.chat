@@ -60,6 +60,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   five notes, the same up and down, checked against a source. `playNote` takes a `level`, so the tambura stays behind the keys.
 - **😀 Happy or sad?** (2026-12-30: everything else is one note at a time): button under the keys, lesson box of kind `mood` (`createMood`, `moodStep`, `moodPress`, `moodGuess` in `logic.js`). The child plays C E G, then
   C E♭ G, the same from F (keys in any order; then all three sound together), then says of four hidden chords which mood it hears. "Many people say": how a chord feels isn't a fact. No score is kept; a wrong ear hears it again with its keys lit.
+- **Rhythms on the ordinary drums** (2026-12-30: only the mridangam had lessons, and a child hits boom, tak, tss first): Stomp, stomp, clap; Good old pop song; Choo-choo train; Elephant and mouse. One stroke at a time, so one finger can do it.
+  Same lesson as below; the kit comes from the strokes (`kitOf`), and the strokes are called by their sound ("boom"). Every rhythm has its own emoji.
 - **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
   the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
   Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes

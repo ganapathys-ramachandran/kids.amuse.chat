@@ -253,10 +253,10 @@ button { font: inherit; color: inherit; }
 .phrase-break { flex: none; width: 0.6rem; }
 .chips-group { flex-basis: 100%; font-size: 0.8rem; color: var(--muted); } /* easy ones, more, Carnatic practice */
 .chips-label { margin: 0.7rem 0 0.35rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
-@media (max-width: 40rem) { /* a phone: two columns of songs, so a picture on each doesn't make the list longer */
-  #songs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
-  #songs .chips-group { grid-column: 1 / -1; }
-  #songs .chip { margin: 0; padding-inline: 0.55rem 0.3rem; font-size: 0.85rem; line-height: 1.2; text-align: left; }
+@media (max-width: 40rem) { /* a phone: two columns of songs and rhythms, so a picture on each doesn't make the list longer */
+  :is(#songs, #rhythms) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  :is(#songs, #rhythms) .chips-group { grid-column: 1 / -1; }
+  :is(#songs, #rhythms) .chip { margin: 0; padding-inline: 0.55rem 0.3rem; font-size: 0.85rem; line-height: 1.2; text-align: left; }
 }
 .lesson-note.stroke { border-left-width: 5px; }
 .stroke-thom { border-left-color: #7a4a2a; }

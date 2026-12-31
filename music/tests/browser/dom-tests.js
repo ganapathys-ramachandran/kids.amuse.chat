@@ -1141,7 +1141,8 @@
 
   test("choosing a rhythm switches to the mridangam and makes the first pad glow", () => {
     fresh();
-    eq($$("#rhythms .chip").map((b) => b.textContent), L.RHYTHMS.map((r) => r.title));
+    eq($$("#rhythms .chip").map((b) => b.textContent), L.RHYTHMS.map((r) => `${r.emoji} ${r.title}`));
+    eq($$("#rhythms .chips-group").map((g) => g.textContent), ["Drums", "Mridangam"]);
     eq($$("#songs .chip").map((b) => b.textContent), L.SONGS.map((x) => `${x.emoji} ${x.title}`));
     $("#rhythm-tdtn1").click();
     eq(app.state.kit, "mridangam");
@@ -1154,6 +1155,24 @@
     eq($("#lesson-status").textContent, "Stroke 1 of 16: Tha (slap, computer key 2).");
     eq($("#rhythm-tdtn1").getAttribute("aria-pressed"), "true");
     eq($$("#songs [aria-pressed=true]").length, 0);
+  });
+
+  test("a rhythm on the ordinary drums: its own kit, and the strokes are called by their sound", () => {
+    fresh();
+    app.setKit && app.setKit("mridangam");
+    $("#rhythm-stomp").click();
+    eq(app.state.kit, "drums");
+    eq($$("#lesson-notes .lesson-note").slice(0, 3).map((n) => n.textContent), ["boom", "boom", "clap –"]);
+    eq($("#lesson-status").textContent, "Stroke 1 of 12: boom (Kick, computer key 1).");
+    key("keydown", "Digit2");
+    key("keyup", "Digit2");
+    eq($("#lesson-status").textContent, "Almost! That was tak; the glowing pad is boom. Try again.");
+    for (let i = 0; i < 12; i++) {
+      const c = "Digit" + (glowingPads()[0] === "pad-kick" ? 1 : 4);
+      key("keydown", c);
+      key("keyup", c);
+    }
+    assert(/You played all 12 strokes/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
   });
 
   test("a wrong pad says which stroke it was; the right one moves the glow on", () => {

@@ -578,15 +578,15 @@ test("song timeline: notes back to back, long notes last longer, a small gap bet
 /* ---------- v3: mridangam rhythms ---------- */
 
 test("every rhythm parses, uses only mridangam strokes, and fills whole bars of 4 beats", () => {
-  const mridangam = L.drumsOf("mridangam").map((d) => d.id);
-  assert.deepEqual([...L.STROKES].sort(), [...mridangam].sort());
+  assert.deepEqual([...new Set(L.RHYTHMS.map(L.kitOf))], ["drums", "mridangam"]); // each kit in one piece
+  assert.equal(new Set(L.RHYTHMS.map((r) => r.emoji)).size, L.RHYTHMS.length);
   const ids = new Set();
   for (const r of L.RHYTHMS) {
     assert.ok(!ids.has(r.id), "unique id " + r.id);
     ids.add(r.id);
     const strokes = L.parseRhythm(r.strokes);
     assert.ok(strokes.length >= 8, r.id);
-    for (const s of strokes) assert.ok(mridangam.includes(s.drum), s.drum);
+    for (const s of strokes) assert.equal(L.drumById(s.drum).kit, L.kitOf(r), `${r.id}: ${s.drum}`);
     const beats = strokes.reduce((n, s) => n + s.steps, 0) / r.perBeat;
     assert.equal(beats % 4, 0, `${r.id} lasts ${beats} beats`);
     assert.ok(r.bpm >= L.TEMPO_MIN && r.bpm <= L.TEMPO_MAX && [1, 2].includes(r.perBeat));
@@ -598,7 +598,7 @@ test("parseRhythm reads holds and phrases, and refuses strokes it doesn't know",
   assert.deepEqual(L.parseRhythm("thom-- tha | nam"), [
     { drum: "thom", steps: 3, phrase: 0 }, { drum: "tha", steps: 1, phrase: 0 }, { drum: "nam", steps: 1, phrase: 1 },
   ]);
-  for (const bad of ["kick", "Thom", "thum", "tha+", "dhi -"]) assert.throws(() => L.parseRhythm(bad), bad);
+  for (const bad of ["kik", "Thom", "thum", "tha+", "dhi -"]) assert.throws(() => L.parseRhythm(bad), bad);
 });
 
 test("a rhythm lesson waits for the right stroke and counts tries, never a score", () => {
