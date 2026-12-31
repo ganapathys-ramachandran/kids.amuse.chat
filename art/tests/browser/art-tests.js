@@ -197,11 +197,17 @@
       assert(/gap/.test(says()), says());
       button("↩️ Undo").click();
       eq(pixel(0.8, 0.8), [255, 255, 255]);
+      button("Eraser").click();
+      assert(/empty it/.test(says()), says());
+      line([[0.35, 0.35]]);
+      eq(pixel(0.35, 0.35), [255, 255, 255], "emptied");
+      button("↩️ Undo").click();
       button("🎬 Watch it again").click();
       await sleep(10000);
       eq(pixel(0.35, 0.35), [224, 49, 49], "it is in the film, too");
       button("● Medium").click();
       eq(button("🎨 Fill").getAttribute("aria-pressed"), "false", "a brush puts the bucket away");
+      button("Black").click();
       button("🧹 Clear").click();
     });
     test("mirror draws on both sides; kaleidoscope 8 ways", async () => {

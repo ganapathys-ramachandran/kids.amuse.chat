@@ -52,7 +52,7 @@
       colour = c;
       sticker = "";
       sync();
-      line.textContent = k === A.COLOURS.length - 1 ? "Eraser: draw over a line to rub it out." : `${NAMES[k]}! ${filling ? "Tap a shape to fill it." : "Draw away."}`;
+      line.textContent = k === A.COLOURS.length - 1 ? (filling ? "White! Tap a shape to empty it." : "Eraser: draw over a line to rub it out.") : `${NAMES[k]}! ${filling ? "Tap a shape to fill it." : "Draw away."}`;
     });
     return b;
   });
@@ -61,7 +61,7 @@
     colour = RAINBOW;
     sticker = "";
     sync();
-    line.textContent = "🌈 Rainbow! The colour changes as you draw.";
+    line.textContent = filling ? "🌈 Rainbow! Every shape gets another colour." : "🌈 Rainbow! The colour changes as you draw.";
   });
   const sizes = Object.keys(A.SIZES).map((k) => {
     const b = el("button", { type: "button", className: "btn ghost small", "aria-label": SIZE_LABELS[k].slice(2) }, SIZE_LABELS[k].slice(0, 2), el("span", { className: "word", textContent: SIZE_LABELS[k].slice(2) }));
