@@ -73,4 +73,6 @@ Served at https://kids.amuse.chat/fun/.
 - **New Year countdown** (2026-12-30): first in Festivals and in What's new until about 2 January, then below New Year's Day. The child and Taco count down in turns by tapping, at any hour, because midnight is late. Greetings: Omniglot, Duolingo.
 - **Treasure hunt** (2026-12-30: everything here was played on one spot; a hunt takes the whole home and needed a printer elsewhere): `js/hunt.js`, places in `data/hunt-clues.md`. The hider hears a place first, and `forget()` in `fun-chat.js`
   takes that bubble away before the others come back (tested). "We haven't got one" gives another clue. Only places a small child can reach and touch safely, and never a hurry: silly walks, no running.
+- **Act it out** (2026-12-31: Laugh had only things to say): charades, `js/act.js`, secrets in `data/acts.md`, each with an emoji pair for a child who can't read yet and a tip for the actor. `forget()` takes the secret away before the
+  others look (tested). No points and no clock; animals, things and moments, never a kind of person.
 - **Wiggle time** (2026-12-30: nothing on the site got a child out of the chair): eleven moving games in `data/wiggle.md`, each easy to do sitting down or on wheels; nothing about anybody's size or strength.

@@ -239,6 +239,34 @@
       await ready();
       assert(/The next morning/.test(lastBubble()) && labels().some((l) => /Make it a book/.test(l)) && labels().some((l) => /A new story/.test(l)), labels().join());
     });
+  } else if (TOOL === "act") {
+    const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
+    const secret = () => rows.find((r) => all().includes(`You are ${r.act}.`));
+    test("only the actor sees the secret, can look again, and it's told at the end", async () => {
+      await tap("I'm the actor");
+      const first = secret();
+      assert(first && all().includes(first.how) && all().includes(first.emoji), all());
+      await tap("Another one");
+      const a = secret();
+      assert(a && a !== first && !all().includes(first.act), "one at a time");
+      await tap("Wipe it away");
+      assert(!all().includes(a.act) && !all().includes(a.how) && !all().includes(a.emoji), "wiped away: " + all());
+      await tap("I forgot");
+      assert(!all().includes(a.act), "first the others look away");
+      await tap("looking away");
+      assert(secret() === a, "the same one again");
+      await tap("Wipe it away");
+      await tap("They got it");
+      assert(all().includes(`It was ${a.act}!`), all());
+      await tap("Who's next");
+      await tap("I'm the actor");
+      assert(secret() && secret() !== a && !all().includes(a.act), "a new one, on a clean page");
+      await tap("Wipe it away");
+      await tap("We give up");
+      await tap("Bye for now");
+      await tap("Just one more");
+      assert(labels().length === 1 && /actor/.test(labels()[0]), labels().join());
+    });
   } else if (TOOL === "hunt") {
     const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
     const place = () => rows.find((r) => all().includes(plain(r.clue)) && $$(".bubble").slice(-3).some((b) => b.textContent.endsWith(r.clue)));
