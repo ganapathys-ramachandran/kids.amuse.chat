@@ -1197,6 +1197,27 @@
       eq(lit(), 0);
       noNull();
     });
+    test("↩ Undo: a tap, a surprise and Clear, one step at a time", async () => {
+      while (!button("↩ Undo").disabled) button("↩ Undo").click();
+      eq(lit(), 0, "all the way back to the empty floor");
+      button("🧹 Clear").click();
+      assert(button("↩ Undo").disabled, "clearing an empty floor is no step");
+      button("✚ 4-way").click();
+      dots()[12].click();
+      const mine = RG.grid();
+      button("🎲 Surprise me").click();
+      const surprise = RG.grid();
+      button("🧹 Clear").click();
+      button("🧹 Clear").click();
+      eq(lit(), 0);
+      button("↩ Undo").click();
+      eq(RG.grid(), surprise);
+      button("↩ Undo").click();
+      eq(RG.grid(), mine, "a surprise doesn't take a child's own pattern away");
+      eq(lit(), 4, "and it is drawn");
+      button("↩ Undo").click();
+      eq([lit(), button("↩ Undo").disabled], [0, true]);
+    });
     // A finger, as a phone sends it. `click` is what follows a tap, never a slide.
     const middle = (b) => { const r = b.getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; };
     const finger = (type, b, pointerId = 1) => b.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId, isPrimary: pointerId === 1, ...middle(b) }));
@@ -1218,6 +1239,8 @@
       finger("pointermove", at(2, 2));
       finger("pointerup", at(2, 2));
       eq(lit(), 4);
+      button("↩ Undo").click();
+      eq(lit(), 10, "a whole slide is one step back");
       button("🧹 Clear").click();
       tapIt(at(5, 1));
       eq(lit(), 2, "press and click are one tap");

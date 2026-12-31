@@ -11,6 +11,8 @@
   const board = root.GamesUI.boardKeys(el("div", { className: "rangoli", role: "group", "aria-label": `${R.SIZE} by ${R.SIZE} rangoli grid` }));
   const line = el("p", { className: "bot-line", "aria-live": "polite" });
   let grid = R.empty();
+  const before = []; // the pattern before each tap, slide, 🎲 or 🧹, for ↩ Undo
+  const STEPS = 200;
   let colour = "red";
   let mode = "four";
   let touched = false; // a finger or mouse has already coloured the dot; the click that follows is the same tap
@@ -19,8 +21,7 @@
     const b = el("button", { type: "button", className: "dot" });
     b.addEventListener("click", (e) => {
       if (!e.detail || !touched) { // a key press, or a screen reader
-        grid = R.paint(grid, R.SIZE, i, colour, mode);
-        draw();
+        change(R.paint(grid, R.SIZE, i, colour, mode));
       }
       touched = false;
     });
@@ -37,22 +38,21 @@
     if (i < 0 || e.button > 0) return;
     touched = true;
     fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, value: grid[i] === colour ? "" : colour });
-    grid = R.paint(grid, R.SIZE, i, colour, mode);
-    draw();
+    change(R.paint(grid, R.SIZE, i, colour, mode)); // the rest of a slide belongs to this step
   });
   board.addEventListener("pointermove", (e) => {
     const f = fingers.get(e.pointerId);
     if (!f) return;
     // A quick finger jumps over dots: look at the places in between, too.
     const steps = Math.ceil(Math.hypot(e.clientX - f.x, e.clientY - f.y) / 8);
-    const before = grid;
+    const was = grid;
     for (let k = 1; k <= steps; k++) {
       const i = dotAt(f.x + ((e.clientX - f.x) * k) / steps, f.y + ((e.clientY - f.y) * k) / steps);
       if (i >= 0) grid = R.put(grid, R.SIZE, i, f.value, mode);
     }
     f.x = e.clientX;
     f.y = e.clientY;
-    if (grid !== before) draw();
+    if (grid !== was) draw();
   });
   for (const ev of ["pointerup", "pointercancel", "pointerleave"]) board.addEventListener(ev, (e) => fingers.delete(e.pointerId));
 
@@ -75,15 +75,19 @@
     return { m, b };
   });
   const surprise = el("button", { type: "button", className: "btn small", textContent: "🎲 Surprise me" });
+  const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩ Undo" });
   const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
   surprise.addEventListener("click", () => {
-    grid = R.surprise(R.SIZE, mode, rand);
-    draw();
+    change(R.surprise(R.SIZE, mode, rand));
     say(line, "Ta-da! ✨ Change it however you like.");
   });
-  clear.addEventListener("click", () => {
-    grid = R.empty();
+  undo.addEventListener("click", () => {
+    grid = before.pop();
     draw();
+    say(line, "One step back. ↩");
+  });
+  clear.addEventListener("click", () => {
+    if (grid.some(Boolean)) change(R.empty()); // a second tap has nothing to clear, and is no step
     line.textContent = "A fresh floor. Start in the middle and work outwards!";
   });
 
@@ -95,7 +99,15 @@
     }
   }
 
+  function change(next) {
+    before.push(grid);
+    if (before.length > STEPS) before.shift();
+    grid = next;
+    draw();
+  }
+
   function draw() {
+    undo.disabled = !before.length;
     cells.forEach((b, i) => {
       const c = grid[i];
       b.className = "dot" + (c ? ` on c-${c}` : "");
@@ -107,7 +119,7 @@
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches),
     el("div", { className: "row-buttons" }, ...modes.map((x) => x.b)),
     board,
-    el("div", { className: "row-buttons" }, surprise, clear),
+    el("div", { className: "row-buttons" }, surprise, undo, clear),
     line,
     el("p", { className: "hint", textContent: "Like your rangoli? Ask a grown-up to take a screenshot. Nothing is saved here." })
   );
