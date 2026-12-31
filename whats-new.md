@@ -8,6 +8,7 @@ On the same day, whole new games, stories and chapters come before small additio
 | date | emoji | title | words | link |
 |---|---|---|---|---|
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
+| 2026-12-30 | 🐟 | Three Fish and a Net | a plan, a quick idea, and “we’ll see” | stories/panchatantra/three-fish/ |
 | 2026-12-30 | 🧩 | Mixed-up picture | swap the pieces, and mend it | games/jigsaw/ |
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | ⭕ | Three in a row | mangoes against coconuts | games/three/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 📅 | The wrong Friday | why does your birthday move? | study/maths/ |
 | 2026-12-30 | 🐾 | Find an animal | tap 🐘 and see all its stories | stories/#animals |
 | 2026-12-30 | 🥞 | Dosai tower | never a big one on a small one! | games/tower/ |
-| 2026-12-30 | 🐓 | Animal talk | who says “wan wan” in Japan? | fun/trivia/ |
