@@ -38,7 +38,7 @@ Served at https://kids.amuse.chat/fun/.
 ## Tests
 - `python3 -m unittest discover tests`: privacy and links for every row of `chats.md`; `test_browser.py` opens every chat in Chrome, taps 250 random
   replies, and runs the tests written for that chat (`browser/fun-tests.js`). `node --test tests/fun.test.js`: the logic, and every part of all 240,000 stories
-  (the Story maker shows six of each piece at a time, `hand` in `fun-logic.js`, so its tables can keep growing).
+  (the Story maker shows six of each piece at a time, `hand` in `fun-logic.js`, so its tables can keep growing). "🔀 Change it" (2026-12-31) swaps one piece of a finished story and tells it again; new trouble asks for a new plan.
 - Faces in `site/styles.css` are copied from Study; a test keeps them the same. A new friend needs a face there and a name in `fun-chat.js`.
 - **Fibs** (2026-12-30, three more): the daytime Moon (NASA), raindrops (US Geological Survey), petrichor (Met Office), crossed eyes (American Academy of Ophthalmology). Neptune's year and the Moon's mountains are common knowledge. Dogs seeing only black and white was left out: no good source found that day.
 - **Whys: a new year, birds** (2026-12-30): 1 January and Janus (National Geographic, Encyclopaedia Romana); birdsong (Cornell's Bird Academy, RSPB: why at dawn isn't settled, so the chat says so). The Earth's speed, about 30 km a second, is common knowledge, not looked up.

@@ -29,11 +29,28 @@
     return L.fill(row.text, Object.fromEntries(Object.entries(picks).map(([k, p]) => [k, p.name])));
   }
   function done(picks) {
-    const all = L.story(picks).map((text) => ["idly", text]);
     say([["idly", tell(picks)], ["pongal", "What a story! And nobody has ever told it exactly like this. Will you read it out loud to somebody?"]], [
-      ["📖 The whole story", () => say(all, [["📕 Make it a book", () => book(picks)], ["🙋 What happened next?", () => next(picks)], again])],
+      ["📖 The whole story", () => whole(picks)],
+      ["🔀 Change it", () => change(picks)],
       again,
     ]);
+  }
+  function whole(picks) {
+    say(L.story(picks).map((text) => ["idly", text]), [["📕 Make it a book", () => book(picks)], ["🙋 What happened next?", () => next(picks)], ["🔀 Change it", () => change(picks)], again]);
+  }
+  // One piece of a told story becomes another one ("what if it was a tiger?"), and the story is told again. New trouble needs a new plan, too.
+  const PARTS = { hero: "⭐ Who it's about", place: "🗺️ Where it happens", trouble: "🙈 What goes wrong", helper: "🤝 Who helps", plan: "💡 What they do", ending: "🌟 How it ends" };
+  function change(picks) {
+    say([["pongal", "One small change, and it's another story! Which bit?"]], ORDER.map((k) => [PARTS[k], () => swap(picks, k)]));
+  }
+  function swap(picks, kind) {
+    const all = kind === "plan" ? PLANS.filter((p) => p.trouble === picks.trouble.id) : hands[kind]();
+    const rows = all.filter((r) => r !== picks[kind]);
+    const choose = (row) => {
+      const now = { ...picks, [kind]: row }; // the pieces keep their order
+      return kind === "trouble" ? swap(now, "plan") : whole(now);
+    };
+    say([["pongal", ASK[kind]]], [...rows.map((r) => [r.label, () => choose(r)]), ["🎲 You choose", () => choose(L.any(rows, rand))]]);
   }
   const again = ["A new story ▶", () => pick({})];
   // On real paper, so nothing is lost when the page closes. The title comes from the child's own pieces.

@@ -239,6 +239,46 @@
       await ready();
       assert(/The next morning/.test(lastBubble()) && labels().some((l) => /Make it a book/.test(l)) && labels().some((l) => /A new story/.test(l)), labels().join());
     });
+    test("🔀 Change it: one piece becomes another, and the rest of the story stays", async () => {
+      const D = window.AmuseData;
+      const told = () => $$(".bubble").slice(-6).map((b) => b.textContent);
+      const change = async (part) => {
+        await ready();
+        await tap("Change it");
+        await ready();
+        assert(labels().length === 6, labels().join());
+        await tap(part);
+        await ready();
+      };
+      await tap("A new story");
+      for (let k = 0; k < 6; k++) await ready(), await tap("You choose");
+      await ready();
+      assert(labels().some((l) => /whole story/.test(l)) && labels().some((l) => /Change it/.test(l)), labels().join());
+      await tap("whole story");
+      const before = told();
+      await change("Where it happens");
+      const places = labels().slice(0, -1);
+      assert(places.length >= 5 && places.every((l) => D["story-pieces"].some((p) => p.kind === "place" && p.label === l)), places.join());
+      await tap(places[0]);
+      await ready();
+      let now = told();
+      assert(now[1] !== before[1] && [0, 2, 3, 4, 5].every((i) => now[i] === before[i]), now.join("\n"));
+      await change("Who it's about");
+      const hero = D["story-pieces"].find((p) => p.kind === "hero" && p.label === labels()[0]);
+      await tap(hero.label);
+      await ready();
+      now = told();
+      assert(now[1].includes(hero.name) && now[3].replace(/[{}]/g, "?") === now[3], "the new name is everywhere: " + now.join("\n"));
+      await change("What goes wrong");
+      const trouble = D["story-pieces"].find((p) => p.kind === "trouble" && p.label === labels()[0]);
+      await tap(trouble.label);
+      await ready();
+      const plans = D["story-plans"].filter((p) => p.trouble === trouble.id).map((p) => p.label);
+      assert(labels().slice(0, -1).every((l) => plans.includes(l)), "new trouble, new plan: " + labels().join());
+      await tap(labels()[0]);
+      await ready();
+      assert(told().length === 6 && /^Once there was /.test(told()[0]) && !/[{}]|undefined/.test(told().join()), told().join("\n"));
+    });
   } else if (TOOL === "act") {
     const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
     const secret = () => rows.find((r) => all().includes(`You are ${r.act}.`));
