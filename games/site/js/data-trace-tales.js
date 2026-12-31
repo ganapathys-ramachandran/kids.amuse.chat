@@ -643,6 +643,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "pots-that-had-babies",
+  "title": "The Pots That Had Babies",
+  "picture": "🍲🍼",
+  "riddle": "It has a round belly and sits on the fire, but it never gets a tummy ache. What is it?",
+  "hint": "Raman borrowed three of them.",
+  "answer": "pot"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "pots-that-had-babies",
+  "title": "குட்டி போட்ட பாத்திரங்கள்",
+  "picture": "🍲🍼",
+  "riddle": "உருண்டை வயிறு. அடுப்பின் மேல் உட்காரும். ஆனால் வயிறு வலிக்காது. அது என்ன?",
+  "hint": "ராமன் அதில் மூன்றை வாடகைக்கு வாங்கினார்.",
+  "answer": "பாத்திரம்"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
