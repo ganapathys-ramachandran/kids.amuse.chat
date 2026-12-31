@@ -7,6 +7,10 @@
   const oval = (x, y, rx, ry) => `M${n(x - rx)} ${y}A${rx} ${ry} 0 1 0 ${n(x + rx)} ${y}A${rx} ${ry} 0 1 0 ${n(x - rx)} ${y}Z`;
   const ring = (x, y, r) => oval(x, y, r, r);
   const petals = [0, 1, 2, 3, 4].map((k) => (k * 72 - 90) * (Math.PI / 180)).map((a) => ring(n(50 + 15 * Math.cos(a)), n(27 + 15 * Math.sin(a)), 8)).join("");
+  const mane = Array.from({ length: 12 }, (_, k) => {
+    const at = (turn, r) => `${n(50 + r * Math.cos(turn * Math.PI / 6))} ${n(40 + r * Math.sin(turn * Math.PI / 6))}`;
+    return `M${at(k, 21)}A7 7 0 1 1 ${at(k + 1, 21)}`;
+  }).join("");
 
   const DRAWINGS = [
     { id: "cat", emoji: "🐱", name: "a cat", steps: [
@@ -64,6 +68,49 @@
       { say: "Two smaller wings below.", d: "M46 45Q16 46 22 63Q32 78 48 57M54 45Q84 46 78 63Q68 78 52 57" },
       { say: "Two feelers, with a curl.", d: "M49 24Q47 12 38 10Q34 11 37 14M51 24Q53 12 62 10Q66 11 63 14" },
       { say: "Spots! The same on both sides.", d: ring(25, 26, 5) + ring(75, 26, 5) + ring(33, 58, 3.5) + ring(67, 58, 3.5) },
+    ] },
+    { id: "caterpillar", emoji: "🐛", name: "a caterpillar", steps: [
+      { say: "A round face, near the edge.", d: ring(20, 42, 13) },
+      { say: "Four round bumps, up and down.", d: ring(39, 50, 9) + ring(55, 44, 9) + ring(71, 50, 9) + ring(86, 44, 8) },
+      { say: "Two eyes, and a hungry smile.", d: ring(16, 39, 1.8) + ring(24, 39, 1.8) + "M14 46Q20 52 26 46" },
+      { say: "Two feelers, with a ball on top.", d: "M15 30L11 19M25 30L29 19" + ring(10.5, 16.5, 2.5) + ring(29.5, 16.5, 2.5) },
+      { say: "Little feet, all the way along.", d: "M36 58.5V65M42 58.5V65M52 52.5V65M58 52.5V65M68 58.5V65M74 58.5V65M83 51.5V65M89 51.5V65" },
+    ] },
+    { id: "snail", emoji: "🐌", name: "a snail", steps: [
+      { say: "A big round shell.", d: ring(56, 40, 23) },
+      { say: "A curl inside, round and round.", d: "M56 40Q60 34 64 40Q66 50 56 51Q43 50 44 38Q47 25 60 26Q74 29 73 44" },
+      { say: "A long body, flat on the ground.", d: "M34 47Q30 36 23 34Q11 34 12 45Q14 58 22 67H88Q82 59 72 56.5" },
+      { say: "Two eyes, up on stalks.", d: "M17 35L13 21M25 34.5L28 21" + ring(12.5, 18, 3) + ring(28.5, 18, 3) },
+      { say: "A smile. Snails have time.", d: "M15 48Q20 53 25 47" },
+    ] },
+    { id: "owl", emoji: "🦉", name: "an owl", steps: [
+      { say: "A body like an egg, standing up.", d: oval(50, 42, 23, 30) },
+      { say: "Two huge round eyes.", d: ring(41, 32, 9) + ring(59, 32, 9) + ring(42, 32, 3) + ring(58, 32, 3) },
+      { say: "A little beak, pointing down.", d: "M47 40H53L50 47Z" },
+      { say: "Two tufts on top, like ears.", d: "M33 21L30 6L43 13.5M67 21L70 6L57 13.5" },
+      { say: "Two wings, folded at the sides.", d: "M28 37Q14 52 31 67M72 37Q86 52 69 67" },
+      { say: "Feathers, and two feet.", d: "M41 53Q44 58 47 53M53 53Q56 58 59 53M47 61Q50 66 53 61M41 70V76M45 71.5V76M55 71.5V76M59 70V76" },
+    ] },
+    { id: "lion", emoji: "🦁", name: "a lion", steps: [
+      { say: "A round face.", d: ring(50, 40, 19) },
+      { say: "Two eyes, and a nose.", d: ring(43, 36, 2) + ring(57, 36, 2) + "M46 42H54L50 47Z" },
+      { say: "A smile under the nose.", d: "M50 47Q49 53 42 52M50 47Q51 53 58 52" },
+      { say: "A mane: fluffy loops, all the way round.", d: mane },
+      { say: "Whiskers. Now roar!", d: "M41 45L34 43M41 48L34 49M59 45L66 43M59 48L66 49" },
+    ] },
+    { id: "boat", emoji: "⛵", name: "a boat", steps: [
+      { say: "A boat like a bowl.", d: "M18 52H82Q77 68 66 68H34Q23 68 18 52Z" },
+      { say: "A tall mast.", d: "M50 52V8" },
+      { say: "A big sail, and a small one.", d: "M53 12Q74 28 78 47H53ZM47 18Q32 32 27 47H47Z" },
+      { say: "A flag on top.", d: "M50 8L38 11.5L50 15" },
+      { say: "Waves, all along.", d: "M4 70Q11 63 18 70Q25 77 32 70Q39 63 46 70Q53 77 60 70Q67 63 74 70Q81 77 88 70Q92 66 96 68" },
+    ] },
+    { id: "rickshaw", emoji: "🛺", name: "a rickshaw", steps: [
+      { say: "A low box, with a gap to climb in.", d: "M18 60V38H45V55H59L63 39Q82 42 84 60Z" },
+      { say: "A roof, held up at both ends.", d: "M18 38L20 16Q21 11 27 11H52Q58 11 59 17L63 39M45 38V11" },
+      { say: "Three wheels! You can see two.", d: ring(31, 63, 8) + ring(74, 63, 8) + ring(31, 63, 2.5) + ring(74, 63, 2.5) },
+      { say: "A lamp, and a line along the side.", d: ring(81, 46, 3) + "M18 48H45" },
+      { say: "Someone inside, on the way home.", d: ring(32, 27, 7) + ring(29.5, 26, 0.9) + ring(34.5, 26, 0.9) + "M29 29.5Q32 32.5 35 29.5" },
     ] },
   ];
 
