@@ -406,6 +406,7 @@
     dayGame: quiz("Which day is it? 📅", "Take out the whole weeks, then walk on.", (rand) => Q.days(rand), "You could run a calendar! 🎉"),
     testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),
+    tinyGame: quiz("Helpers or trouble? 🔍", "They're all too small to see. What do they do?", things("tiny", "helpers or trouble?"), "Now go and wash those clever hands! 🎉"),
     lifeGame: inOrder("Munch grows up 🦋", "Tap the steps in order, from the egg on.", "life", "Up, up and away! 🎉",
       { first: "How does it all begin?", early: "Not yet! Something else happens before that. 🔍", next: "Yes! ✅ And then?" }),
   };

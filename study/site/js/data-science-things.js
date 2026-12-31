@@ -842,6 +842,90 @@
   "name": "A bicycle",
   "group": "Wheel",
   "why": "Two wheels, and off you go!"
+ },
+ {
+  "set": "tiny",
+  "emoji": "🥛",
+  "name": "The ones that turn milk into curd",
+  "group": "Helpers",
+  "why": "They make it thick and a little sour. Yum!"
+ },
+ {
+  "set": "tiny",
+  "emoji": "🍞",
+  "name": "Yeast in bread dough",
+  "group": "Helpers",
+  "why": "Yeast lets out gas, and the dough rises."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🧀",
+  "name": "The ones that make cheese",
+  "group": "Helpers",
+  "why": "Without them, cheese would just be milk."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🍂",
+  "name": "The ones that eat old leaves",
+  "group": "Helpers",
+  "why": "They turn dead leaves into good soil."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🍽️",
+  "name": "The ones in your tummy",
+  "group": "Helpers",
+  "why": "They help you with your food, all day long."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🥣",
+  "name": "The ones in idli batter",
+  "group": "Helpers",
+  "why": "They make the bubbles. Thank you, says Idly!"
+ },
+ {
+  "set": "tiny",
+  "emoji": "🤧",
+  "name": "Germs in a big sneeze",
+  "group": "Trouble",
+  "why": "Sneeze into your elbow, so they stay with you."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🟢",
+  "name": "Green mould on bread",
+  "group": "Trouble",
+  "why": "Into the bin with it, and no sniffing!"
+ },
+ {
+  "set": "tiny",
+  "emoji": "🦷",
+  "name": "The ones that eat the sugar on your teeth",
+  "group": "Trouble",
+  "why": "They make acid, and that makes holes. So we brush!"
+ },
+ {
+  "set": "tiny",
+  "emoji": "🩹",
+  "name": "Germs in the dirt on a scraped knee",
+  "group": "Trouble",
+  "why": "Clean water washes them out."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🚽",
+  "name": "Germs on hands after the toilet",
+  "group": "Trouble",
+  "why": "Soap, twenty seconds, rinse and dry."
+ },
+ {
+  "set": "tiny",
+  "emoji": "🍱",
+  "name": "Germs in lunch left in the hot sun",
+  "group": "Trouble",
+  "why": "They love the warm, and there are soon a lot of them. Keep lunch cool."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

@@ -71,7 +71,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
-- Maths and Science have 17 chapters, each language 15. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
+- Maths has 17 chapters, Science 18, each language 15. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
   - Maths (Vadai): 1 times tables as rows, 2 fractions, 3 patterns/odd/even; then one mystery (Pongal's golden spoon; a crow took it):
     4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart. Those are Beginner; since 2026-12-27
     (user: "beginner intermediate and high") Intermediate = 10 percentages, 11 area/perimeter, 12 below zero; High = 13 x, 14 angles, 15 chance, 17 the calendar (2026-12-30: remainders, why a birthday moves on by a day, 29 February), 16 averages (2026-12-30: a true sign that doesn't tell all; whole-number averages that are never one of the bars).
@@ -80,7 +80,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,
     6 sound, 7 the body, 8 water cycle, 9 space. Home experiments carry a safety line where one is needed.
   - Science Intermediate (loop round 6, 2026-12-28): 10 reversible/irreversible, 11 circuits (never sockets, wet hands or broken wires), 12 food chains;
-    each with a 🏠 `c<n>home`. High (round 7): 13 reflection/refraction and twinkling, 14 atoms, 15 fair tests. 16 levers, ramps and wheels, 17 a caterpillar's metamorphosis (both 2026-12-30; 17: National Geographic, monarchwatch.org; the moths that remembered a smell: Blackiston 2008, PLoS ONE; "never all soup" on purpose; "The end" is in the last chapter only).
+    each with a 🏠 `c<n>home`. High (round 7): 13 reflection/refraction and twinkling, 14 atoms, 15 fair tests. 16 levers, ramps and wheels, 17 a caterpillar's metamorphosis (both 2026-12-30; 17: National Geographic, monarchwatch.org; the moths that remembered a smell: Blackiston 2008, PLoS ONE; "never all soup" on purpose; "The end" is in the last chapter only). 18 microbes: mould, helpers, germs and soap (2026-12-30; cdc.gov/clean-hands for soap and 20 seconds, PubMed 14325884 for what makes idli batter rise); High has a second menu, `menuI`, for 16 to 18.
     Menu = `menuE` (A/B/C), `menuM`, `menuH`, as in Maths. Lines without `@who` are Poori's, who asks; Vadai explains, so tag every line of his.
   - Game pictures (clock, shapes, bar chart, crates) are drawn in `quiz-games.js` with SVG/CSS. Square and Rectangle are never both buttons.
 - `js/quiz-logic.js` (pure, `tests/quiz.test.js`) makes the rounds; `js/quiz-games.js` shows them (one generic quiz card +

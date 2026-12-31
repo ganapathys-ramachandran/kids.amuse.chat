@@ -128,3 +128,15 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | machine | 🛒 | A shopping trolley | Wheel | Four wheels carry it. One of them always squeaks. |
 | machine | 🛹 | A skateboard | Wheel | One push, and it rolls a long way. |
 | machine | 🚲 | A bicycle | Wheel | Two wheels, and off you go! |
+| tiny | 🥛 | The ones that turn milk into curd | Helpers | They make it thick and a little sour. Yum! |
+| tiny | 🍞 | Yeast in bread dough | Helpers | Yeast lets out gas, and the dough rises. |
+| tiny | 🧀 | The ones that make cheese | Helpers | Without them, cheese would just be milk. |
+| tiny | 🍂 | The ones that eat old leaves | Helpers | They turn dead leaves into good soil. |
+| tiny | 🍽️ | The ones in your tummy | Helpers | They help you with your food, all day long. |
+| tiny | 🥣 | The ones in idli batter | Helpers | They make the bubbles. Thank you, says Idly! |
+| tiny | 🤧 | Germs in a big sneeze | Trouble | Sneeze into your elbow, so they stay with you. |
+| tiny | 🟢 | Green mould on bread | Trouble | Into the bin with it, and no sniffing! |
+| tiny | 🦷 | The ones that eat the sugar on your teeth | Trouble | They make acid, and that makes holes. So we brush! |
+| tiny | 🩹 | Germs in the dirt on a scraped knee | Trouble | Clean water washes them out. |
+| tiny | 🚽 | Germs on hands after the toilet | Trouble | Soap, twenty seconds, rinse and dry. |
+| tiny | 🍱 | Germs in lunch left in the hot sun | Trouble | They love the warm, and there are soon a lot of them. Keep lunch cool. |

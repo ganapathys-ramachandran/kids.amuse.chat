@@ -136,16 +136,16 @@ Moths kept away from a smell that they had learned about as caterpillars. What d
 
 Correct! ✅ Not everything is made new. Something from the old days stays.
 
-🎓 You did it, scientist: 17 chapters! *The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* **The end.** Or the beginning? 🥚
+*The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* 🥚 *Then somebody shrieked in the kitchen…*
 
+→ [Chapter 18 ▶](#science18)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c17q3No @pongal
 
 They smell very well, with their feelers! It tells us that something was remembered.
 
-🎓 You did it, scientist: 17 chapters! *The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* **The end.** Or the beginning? 🥚
+*The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* 🥚 *Then somebody shrieked in the kitchen…*
 
+→ [Chapter 18 ▶](#science18)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

@@ -26,6 +26,7 @@
   "testGame",
   "machineGame",
   "lifeGame",
+  "tinyGame",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -684,6 +685,44 @@
     "c17q3Yes",
     "c17q3No"
    ]
+  },
+  {
+   "n": 18,
+   "title": "The bread with a beard",
+   "hub": "science18",
+   "ends": [
+    "c18q3Yes",
+    "c18q3No"
+   ],
+   "solved": [
+    "c18game"
+   ],
+   "secrets": [],
+   "words": [
+    "mould",
+    "microbe",
+    "ferments"
+   ],
+   "scenes": [
+    "science18",
+    "c18a",
+    "c18b",
+    "c18c",
+    "c18d",
+    "c18e",
+    "c18f",
+    "c18home",
+    "c18game",
+    "c18q1",
+    "c18q1Yes",
+    "c18q1No",
+    "c18q2",
+    "c18q2Yes",
+    "c18q2No",
+    "c18q3",
+    "c18q3Yes",
+    "c18q3No"
+   ]
   }
  ],
  "scenes": {
@@ -714,7 +753,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔬 Start at Beginner if you're new here. There are 17 chapters in all."
+    "Pick a level! 🔬 Start at Beginner if you're new here. There are 18 chapters in all."
    ],
    "replies": [
     {
@@ -803,7 +842,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: winking stars, the smallest crumb in the world, a great paper race, a stone that won't move, and a missing caterpillar. 🛩️"
+    "🌳 **High**: winking stars, the smallest crumb in the world, and a great paper race. 🛩️ Then come a stone that won't move, a missing caterpillar and a bread with a beard."
    ],
    "replies": [
     {
@@ -819,6 +858,25 @@
      "to": "science15"
     },
     {
+     "label": "Chapters 16 to 18",
+     "to": "menuI"
+    },
+    {
+     "label": "🎲 Mixed bag",
+     "to": "mixH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuI": {
+   "say": [
+    "🌳 **High**, the newest chapters: heavy things, hungry things, and very, very small things. 🔍"
+   ],
+   "replies": [
+    {
      "label": "Chapter 16 · The stuck stone",
      "to": "science16"
     },
@@ -827,8 +885,12 @@
      "to": "science17"
     },
     {
-     "label": "🎲 Mixed bag",
-     "to": "mixH"
+     "label": "Chapter 18 · Bearded bread",
+     "to": "science18"
+    },
+    {
+     "label": "Chapters 13 to 15",
+     "to": "menuH"
     },
     {
      "label": "All levels",
@@ -1017,7 +1079,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests, levers and how a caterpillar changes.",
+    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests, levers, how a caterpillar changes, and microbes.",
     "Most chapters have something to try at home. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
@@ -6380,7 +6442,359 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ Not everything is made new. Something from the old days stays.",
-    "🎓 You did it, scientist: 17 chapters! *The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* **The end.** Or the beginning? 🥚"
+    "*The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* 🥚 *Then somebody shrieked in the kitchen…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 18 ▶",
+     "to": "science18"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c17q3No": {
+   "who": "pongal",
+   "say": [
+    "They smell very well, with their feelers! It tells us that something was remembered.",
+    "*The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* 🥚 *Then somebody shrieked in the kitchen…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 18 ▶",
+     "to": "science18"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science18": {
+   "say": [
+    "📖 **Chapter 18: The bread with a beard**",
+    "*Everybody runs to the kitchen. Dosai is pointing at the bread box with a spoon.*",
+    {
+     "who": "dosa",
+     "text": "There's a slice in there with a *beard*. A green one! 😱"
+    },
+    "It was white on Monday! Who put a beard on it?"
+   ],
+   "replies": [
+    {
+     "label": "Look, but don't touch ▶",
+     "to": "c18a"
+    },
+    {
+     "label": "Chapter 18 quiz",
+     "to": "c18q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c18a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Nobody put it there. It *grew*. That's **mould**, and it's alive! It eats the bread, and it has threads much thinner than a hair."
+    },
+    "So we cut off the green bit and have toast?",
+    {
+     "who": "vada",
+     "text": "No! The threads go deeper than you can see. Mouldy bread goes in the bin. And don't sniff it!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Where did it come from? ▶",
+     "to": "c18b"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "From the air! Bits of mould float about, too small to see. A living thing that small is called a **microbe**. (Say *my-crobe*.)"
+    },
+    "Are there more?",
+    {
+     "who": "vada",
+     "text": "On the table, in the garden, on your nose. There are more microbes on and in *one* person than there are people in the whole world!"
+    }
+   ],
+   "replies": [
+    {
+     "label": "On my nose?! ▶",
+     "to": "c18c"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Don't worry. Most of them do no harm, and many help. The ones in your tummy help you with your food. Some turn milk into curd. And ask Idly about the batter!"
+    },
+    {
+     "who": "idly",
+     "text": "The batter sits in a warm pot all night, and in the morning it's twice as big. I thought that was *me*. 😳"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Who did it, then? ▶",
+     "to": "c18d"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18d": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Microbes! They eat a little of the batter and let out gas. That makes your bubbles, Idly, and a slightly sour taste. When food does that, we say it **ferments**."
+    },
+    {
+     "who": "idly",
+     "text": "Somebody *lived* in me?"
+    },
+    {
+     "who": "vada",
+     "text": "Millions. Then came the hot steam, and you were ready to eat."
+    }
+   ],
+   "replies": [
+    {
+     "label": "And the bad ones? ▶",
+     "to": "c18e"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18e": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "A few make us ill. We call those *germs*. They travel on hands, and then hands touch mouths."
+    },
+    {
+     "who": "vada",
+     "text": "Germs hold on to the thin oil on your skin, and water just slides past. But soap grabs oil *and* water. Rub, rinse, and off they go together! 🧼"
+    }
+   ],
+   "replies": [
+    {
+     "label": "How long must I rub? ▶",
+     "to": "c18f"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18f": {
+   "say": [
+    {
+     "who": "pongal",
+     "text": "Twenty seconds. That's *Happy Birthday*, twice. Do the backs, between the fingers, and under the nails. Then rinse, and dry."
+    },
+    "Whose birthday is it?",
+    {
+     "who": "pongal",
+     "text": "Nobody's. Your hands don't mind."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c18game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c18home"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18home": {
+   "say": [
+    "🏠 **Do it together:** two slices of bread, two clear bags. Rub one slice with *unwashed* hands. Now wash, and touch the other one. Close both bags well, and write on them which is which.",
+    "Guess first! Then look every day for a week. **Never open the bags.** A grown-up puts them in the bin."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c18game"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18game": {
+   "say": [
+    "Microbes are everywhere. Which ones help us, and which ones make trouble? 🔍",
+    {
+     "widget": "tinyGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 18 quiz ▶",
+     "to": "c18q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c18home"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 There's one small green spot on the bread. What do we do?"
+   ],
+   "replies": [
+    {
+     "label": "Bin the slice",
+     "to": "c18q1Yes"
+    },
+    {
+     "label": "Cut the spot off and eat it",
+     "to": "c18q1No"
+    }
+   ]
+  },
+  "c18q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The green is only the part we can see. The threads go deeper."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q2"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18q1No": {
+   "who": "pongal",
+   "say": [
+    "It looks fine without it, but it isn't! Thin threads go deep into the bread. Into the bin with it."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q2"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18q2": {
+   "who": "pongal",
+   "say": [
+    "What makes the bubbles in idli batter?"
+   ],
+   "replies": [
+    {
+     "label": "Somebody stirs all night",
+     "to": "c18q2No"
+    },
+    {
+     "label": "Microbes let out gas",
+     "to": "c18q2Yes"
+    }
+   ]
+  },
+  "c18q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ They eat a little batter, and the gas they let out makes it rise."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q3"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18q2No": {
+   "who": "pongal",
+   "say": [
+    "Everybody's asleep! It's the microbes. They eat a little batter and let out gas."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q3"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "science18"
+    }
+   ]
+  },
+  "c18q3": {
+   "who": "pongal",
+   "say": [
+    "Why does soap wash off more germs than water alone?"
+   ],
+   "replies": [
+    {
+     "label": "It smells of roses",
+     "to": "c18q3No"
+    },
+    {
+     "label": "It grabs oil and water",
+     "to": "c18q3Yes"
+    }
+   ]
+  },
+  "c18q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ The germs sit in the oil on your skin. Soap takes hold of it, and the water carries it all away.",
+    "🎓 You did it, scientist: 18 chapters! *Poori washed both hands and sang Happy Birthday, twice. From the other room came a cheer, and somebody brought a cake.* **The end.** 🎂"
    ],
    "replies": [
     {
@@ -6393,11 +6807,11 @@
     }
    ]
   },
-  "c17q3No": {
+  "c18q3No": {
    "who": "pongal",
    "say": [
-    "They smell very well, with their feelers! It tells us that something was remembered.",
-    "🎓 You did it, scientist: 17 chapters! *The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* **The end.** Or the beginning? 🥚"
+    "Lovely, but germs don't mind roses! Soap grabs the oil they sit in, and the water carries it all away.",
+    "🎓 You did it, scientist: 18 chapters! *Poori washed both hands and sang Happy Birthday, twice. From the other room came a cheer, and somebody brought a cake.* **The end.** 🎂"
    ],
    "replies": [
     {

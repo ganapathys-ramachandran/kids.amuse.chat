@@ -244,7 +244,7 @@ test("science: every thing has its group; every game has something from each gro
   for (const [set, names] of [["state", ["Solid", "Liquid", "Gas"]], ["sink", ["Sink", "Float"]], ["magnet", ["Sticks", "Doesn't stick"]],
     ["light", ["All of it", "Some of it", "None of it"]], ["sound", ["High", "Low"]], ["body", ["Heart", "Lungs", "Brain", "Bones", "Muscles"]],
     ["change", ["Can go back", "Can't go back"]], ["wire", ["Lights up", "Stays dark"]],
-    ["bend", ["Bounces off", "Bends"]], ["atoms", ["One kind", "More than one"]], ["machine", ["Lever", "Ramp", "Wheel"]]]) {
+    ["bend", ["Bounces off", "Bends"]], ["atoms", ["One kind", "More than one"]], ["machine", ["Lever", "Ramp", "Wheel"]], ["tiny", ["Helpers", "Trouble"]]]) {
     for (let seed = 1; seed < 60; seed++) {
       const rounds = Q.groups(THINGS, set, "?", seeded(seed));
       wellFormed(rounds, 6, names.length);

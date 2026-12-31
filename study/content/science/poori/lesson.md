@@ -3,11 +3,11 @@ lesson: science
 start: start
 narrator: poori
 count: /study/science
-widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame | machineGame | lifeGame | mixEasy | mixMiddle | mixHigh
+widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame | machineGame | lifeGame | tinyGame | mixEasy | mixMiddle | mixHigh
 order: 1
 page: science
 pageTitle: Lesson 4: Science
-description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity, food chains, atoms, fair tests, levers and butterflies with Poori. Tap-only games for curious kids, free, no sign-up.
+description: Science stories on Amuse: steam, floating, seeds, magnets, shadows, sound, your body, rain, space, electricity, food chains, atoms, fair tests, levers, butterflies and microbes with Poori. Tap-only games for curious kids, free, no sign-up.
 face: poori
 subtitle: Lesson 4 · science with Poori
 subtitleShort: Science
@@ -50,7 +50,7 @@ So let's be scientists, you and me.
 
 ## menu
 
-Pick a level! 🔬 Start at Beginner if you're new here. There are 17 chapters in all.
+Pick a level! 🔬 Start at Beginner if you're new here. There are 18 chapters in all.
 
 → [🌱 Beginner](#menuE)
 → [🌿 Intermediate](#menuM)
@@ -82,14 +82,23 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 17 chapters i
 
 ## menuH
 
-🌳 **High**: winking stars, the smallest crumb in the world, a great paper race, a stone that won't move, and a missing caterpillar. 🛩️
+🌳 **High**: winking stars, the smallest crumb in the world, and a great paper race. 🛩️ Then come a stone that won't move, a missing caterpillar and a bread with a beard.
 
 → [Chapter 13 · Twinkling stars](#science13)
 → [Chapter 14 · Smallest crumb](#science14)
 → [Chapter 15 · Paper race](#science15)
+→ [Chapters 16 to 18](#menuI)
+→ [🎲 Mixed bag](#mixH)
+→ [All levels](#menu)
+
+## menuI
+
+🌳 **High**, the newest chapters: heavy things, hungry things, and very, very small things. 🔍
+
 → [Chapter 16 · The stuck stone](#science16)
 → [Chapter 17 · Who took Munch?](#science17)
-→ [🎲 Mixed bag](#mixH)
+→ [Chapter 18 · Bearded bread](#science18)
+→ [Chapters 13 to 15](#menuH)
 → [All levels](#menu)
 
 ## mixE
@@ -169,7 +178,7 @@ Here are my science friends! 🍽️
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests, levers and how a caterpillar changes.
+Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests, levers, how a caterpillar changes, and microbes.
 
 Most chapters have something to try at home. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.
 
