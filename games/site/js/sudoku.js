@@ -23,7 +23,10 @@
   let hints = 0;
   let cells = [];
 
+  let todays = false;
+
   function start(size, r = rand) {
+    todays = r !== rand;
     game = S.makePuzzle(size, r);
     grid = game.puzzle.slice();
     selected = -1;
@@ -55,7 +58,8 @@
       b.addEventListener("click", () => put(0));
       return b;
     })());
-    line.textContent = `Fill every row, column and box with 1 to ${size}, once each. Tap a square, then a number.`;
+    const rule = `Fill every row, column and box with 1 to ${size}, once each. Tap a square, then a number.`;
+    line.textContent = todays ? root.GamesUI.DAILY + rule : rule;
     hint.disabled = false;
     draw();
   }
@@ -102,7 +106,7 @@
   function check() {
     if (S.isSolved(grid, game.size)) {
       root.GamesUI.celebrate();
-      say(line, `${starsText(S.sudokuStars(hints))} Solved! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      say(line, `${starsText(S.sudokuStars(hints))} Solved! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉${todays ? root.GamesUI.DAILY_DONE : ""}`);
       root.GamesUI.inSight(fresh);
       hint.disabled = true;
       selected = -1;
@@ -129,7 +133,7 @@
   daily.addEventListener("click", () => {
     const size = game ? game.size : 4;
     start(size, root.GamesUI.dailyRand("sudoku", size));
-    say(line, root.GamesUI.DAILY_NOTE);
+    say(line, line.textContent);
   });
   fresh.addEventListener("click", () => start(game ? game.size : 4));
   stage.replaceChildren(el("div", { className: "row-buttons levels sizes" }, ...S.SIZES.map((n) => sizes[n])), line, board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily));

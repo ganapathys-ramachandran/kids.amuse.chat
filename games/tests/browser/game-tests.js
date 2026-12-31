@@ -2383,7 +2383,17 @@
     test("📅 Today's puzzle is the same every time today, and not just another random one", async () => {
       button("📅 Today's puzzle").click();
       const first = key();
-      assert(/Today's puzzle/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      const said = $(".bot-line").textContent;
+      const rule = { sudoku: /Tap a square, then a number/, trail: /Slide from 1 through every square/, quilt: /Tap two corners/ }[GAME];
+      assert(said.startsWith(window.GamesUI.DAILY) && rule.test(said) && said.length <= 110, "says that it's today's, and still how to play: " + said);
+      const solve = () => {
+        for (let i = 0; i < 81 && !button("💡 Hint").disabled; i++) button("💡 Hint").click();
+        return $(".bot-line").textContent;
+      };
+      assert(solve().endsWith(window.GamesUI.DAILY_DONE), $(".bot-line").textContent);
+      button("New puzzle 🔄").click();
+      assert(rule.test($(".bot-line").textContent) && !/📅/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(!/📅/.test(solve()) && /⭐/.test($(".bot-line").textContent), "any other puzzle says nothing about today");
       button("New puzzle 🔄").click();
       assert(key() !== first, "a normal new puzzle is different");
       button("📅 Today's puzzle").click();

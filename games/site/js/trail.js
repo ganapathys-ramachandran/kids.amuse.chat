@@ -27,7 +27,10 @@
   let dragging = null; // the finger that draws the trail: the newest one
   let last = null; // where that finger was last
 
+  let todays = false;
+
   function start(size, r = rand) {
+    todays = r !== rand;
     puzzle = T.makePuzzle(size, r);
     path = [];
     hints = 0;
@@ -46,7 +49,8 @@
     });
     board.replaceChildren(...cells);
     hint.disabled = false;
-    line.textContent = `Start on 1 and drag through every square. Pass the numbers in order and finish on ${puzzle.last}. 🐌`;
+    const rule = `Slide from 1 through every square. Numbers in order, and finish on ${puzzle.last}. 🐌`;
+    line.textContent = todays ? root.GamesUI.DAILY + rule : rule;
     draw();
     root.GamesUI.inSight(board); // a finger draws on it, so it can't scroll there
   }
@@ -94,7 +98,7 @@
     const total = puzzle.size * puzzle.size;
     if (T.isSolved(puzzle, path)) {
       root.GamesUI.celebrate();
-      say(line, `${starsText(T.stars(hints))} The snail visited every square! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      say(line, `${starsText(T.stars(hints))} The snail visited every square! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉${todays ? root.GamesUI.DAILY_DONE : ""}`);
       root.GamesUI.inSight(fresh);
       hint.disabled = true;
       draw();
@@ -161,7 +165,7 @@
   daily.addEventListener("click", () => {
     const size = puzzle ? puzzle.size : 4;
     start(size, root.GamesUI.dailyRand("trail", size));
-    say(line, root.GamesUI.DAILY_NOTE);
+    say(line, line.textContent);
   });
   fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 4));
   stage.replaceChildren(

@@ -29,7 +29,10 @@
   let finger = null; // the one that is dragging: the newest one
   let preview = null;
 
+  let todays = false;
+
   function start(size, r = rand) {
+    todays = r !== rand;
     puzzle = Q.makePuzzle(size, r);
     patches = [];
     hints = 0;
@@ -48,7 +51,8 @@
     });
     board.replaceChildren(...cells);
     hint.disabled = false;
-    line.textContent = "Tap two corners to make a patch (or drag). Each patch holds one number: that's how many squares it covers.";
+    const rule = "Tap two corners to make a patch. The number in it says how many squares it covers.";
+    line.textContent = todays ? root.GamesUI.DAILY + rule : rule;
     draw();
     root.GamesUI.inSight(board); // a finger draws on it, so it can't scroll there
   }
@@ -112,7 +116,7 @@
   function check() {
     if (Q.isSolved(puzzle, patches)) {
       root.GamesUI.celebrate();
-      say(line, `${starsText(Q.stars(hints))} Paati's quilt is finished! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉`);
+      say(line, `${starsText(Q.stars(hints))} Paati's quilt is finished! ${hints ? `(${hints} hint${hints === 1 ? "" : "s"})` : "No hints at all!"} 🎉${todays ? root.GamesUI.DAILY_DONE : ""}`);
       root.GamesUI.inSight(fresh);
       hint.disabled = true;
       anchor = -1;
@@ -188,7 +192,7 @@
   daily.addEventListener("click", () => {
     const size = puzzle ? puzzle.size : 4;
     start(size, root.GamesUI.dailyRand("quilt", size));
-    say(line, root.GamesUI.DAILY_NOTE);
+    say(line, line.textContent);
   });
   fresh.addEventListener("click", () => start(puzzle ? puzzle.size : 4));
   stage.replaceChildren(

@@ -162,7 +162,9 @@
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   };
   const dailyRand = (game, size) => root.GamesLogic.seeded(today() * 97 + [...String(game)].reduce((n, ch) => n * 31 + ch.charCodeAt(0), size) % 1000003);
-  const DAILY_NOTE = "📅 Today's puzzle! Everyone gets this same one, so compare with friends. A new one comes tomorrow.";
+  // Before it: only a word in front of the rule (a long note used to take the rule's place). After it: what makes today's special.
+  const DAILY = "📅 Today's puzzle! ";
+  const DAILY_DONE = " 📅 Everybody has this one today!";
 
   // Nobody gets stuck on a letter train: after two misses in a row, the letter that is wanted glows.
   function helper(tiles) {
@@ -189,5 +191,5 @@
     return from[Math.floor(rand() * from.length)];
   }
 
-  root.GamesUI = { helper, another, el, rand, sleep, starsText, say, celebrate, celebrations, inSight, playBox, boardKeys, today, dailyRand, DAILY_NOTE };
+  root.GamesUI = { helper, another, el, rand, sleep, starsText, say, celebrate, celebrations, inSight, playBox, boardKeys, today, dailyRand, DAILY, DAILY_DONE };
 })(typeof window !== "undefined" ? window : undefined);
