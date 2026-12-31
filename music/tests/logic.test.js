@@ -751,6 +751,32 @@ test("a round: every line is as long as the first, and the lines sound good toge
   }
 });
 
+test("happy or sad: real major and minor chords on the phone keyboard, two of each to guess, never the same place twice", () => {
+  for (let seed = 1; seed < 60; seed++) {
+    let s = seed * 7919;
+    const g = L.createMood(() => (s = (s * 16807) % 2147483647) / 2147483647);
+    const ears = g.plan.filter((p) => p.ear);
+    assert.deepEqual(ears.map((p) => p.mood).sort(), ["happy", "happy", "sad", "sad"]);
+    ears.forEach((p, i) => i && assert.notEqual(p.root, ears[i - 1].root));
+    while (!g.done) {
+      const [a, b, c] = g.notes.map((n) => n.midi - L.BASE_MIDI);
+      assert.deepEqual([b - a, c - b], g.mood === "happy" ? [4, 3] : [3, 4]);
+      assert.ok(a >= 0 && c <= 12, "on the phone keyboard");
+      if (g.ear) {
+        assert.deepEqual(L.moodPress(g, g.notes[0].midi), { waits: true });
+        assert.equal(L.moodGuess(g, "happy"), g.mood === "happy");
+        assert.equal(L.moodGuess(g, g.mood), null, "one answer each");
+      } else {
+        assert.equal(L.moodGuess(g, g.mood), null);
+        assert.equal(L.moodPress(g, L.BASE_MIDI + b + 1).ok, false);
+        assert.deepEqual([c, a, a, b + 12].map((k) => Boolean(L.moodPress(g, L.BASE_MIDI + k).whole)), [false, false, false, true], "any order, any octave, each once");
+      }
+      L.moodStep(g);
+    }
+    assert.equal(g.right, 2);
+  }
+});
+
 test("a round: the parrot sings the whole song, in order, one line behind, whatever the lengths", () => {
   for (const song of L.SONGS.filter((s) => s.round)) {
     const notes = L.parseSong(song.notes);

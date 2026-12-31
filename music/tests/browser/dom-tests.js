@@ -935,6 +935,44 @@
     eq([plucked().length, dots()], [before, []], "a song sends the tambura away");
   });
 
+  test("😀 Happy or sad: three keys make a chord, the middle one changes it, then your ear says which", async () => {
+    fresh();
+    $("#mood").click();
+    eq($("#mood").getAttribute("aria-pressed"), "true");
+    const glowing = () => $$("#keyboard .key.guide").map((k) => keys().indexOf(k));
+    const chords = () => since().filter((c) => c.fn === "playNote").length / 3;
+    const wait = async (at) => { for (let i = 0; i < 100 && app.lesson.at !== at; i++) await sleep(50); };
+    eq(glowing(), [0, 4, 7]);
+    keys()[2].click();
+    keys()[4].click();
+    eq([glowing(), chords()], [[0, 7], 0], "any order; other keys are only sounds");
+    keys()[0].click();
+    keys()[7].click();
+    assert(/happy/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    await wait(1);
+    eq([glowing(), chords()], [[0, 3, 7], 1], "all three sounded together, and now only the middle one has moved");
+    for (let at = 1; at < 4; at++) {
+      for (const k of glowing()) keys()[k].click();
+      await wait(at + 1);
+    }
+    const says = (mood) => $$("#lesson-from button").find((b) => b.textContent.toLowerCase().includes(mood));
+    const chips = () => $$("#lesson-notes .lesson-note").map((n) => n.textContent);
+    for (let at = 4; at < 8; at++) {
+      eq([glowing(), chips(), chords()], [[], ["?", "?", "?"], at + (at - 4) + 1], "a chord for the ear, and no peeping");
+      const mood = app.lesson.mood, answer = at === 4 ? { happy: "sad", sad: "happy" }[mood] : mood;
+      says(answer).click();
+      says(mood).click(); // too late, or twice: counts once
+      assert($("#lesson-status").textContent.startsWith(at === 4 ? `Listen again: this is the ${mood} one` : "Yes!"), $("#lesson-status").textContent);
+      assert(!chips().includes("?"), "now the keys are shown");
+      await wait(at + 1);
+    }
+    assert(/^🌟 You heard 3 of 4/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    $("#lesson-restart").click();
+    eq([app.lesson.at, glowing()], [0, [0, 4, 7]]);
+    $("#lesson-stop").click();
+    eq(glowing(), []);
+  });
+
   test("🦜 a round: the parrot comes in one line after you, softly, in another voice, and Done sends it away", async () => {
     fresh();
     $("#song-buns").click();

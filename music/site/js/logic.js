@@ -568,6 +568,53 @@
     return { ok: true, learnt };
   }
 
+  /* ---------- Happy or sad? Three keys together: a chord ---------- */
+
+  // The middle key makes the difference: 4 keys above the lowest is a major chord, 3 a minor one. All fit the phone keyboard.
+  const MOODS = { happy: [0, 4, 7], sad: [0, 3, 7] };
+  const MOOD = { shown: [0, 5], roots: [0, 1, 2, 3, 4, 5], guesses: 4, ring: 1.6 };
+
+  const chord = (root, mood) => MOODS[mood].map((k) => ({ midi: BASE_MIDI + root + k, beats: 1, phrase: 0 }));
+
+  /** First the child plays happy and sad chords (`shown`: from C, then from F), then says which one it hears. */
+  function createMood(rand) {
+    const plan = MOOD.shown.flatMap((r) => ["happy", "sad"].map((mood) => ({ root: r, mood })));
+    let last = null;
+    const moods = ["happy", "sad", "happy", "sad"];
+    for (let i = 0; i < MOOD.guesses; i++) {
+      const mood = moods.splice(Math.min(moods.length - 1, Math.floor(rand() * moods.length)), 1)[0];
+      const near = MOOD.roots.filter((r) => r !== last);
+      last = near[Math.min(near.length - 1, Math.floor(rand() * near.length))];
+      plan.push({ root: last, mood, ear: true });
+    }
+    return moodStep({ kind: "mood", piece: { title: "😀 Happy or sad?" }, plan, at: -1, right: 0, done: false });
+  }
+
+  /** On to the next chord, or the end. `waits`: a chord is sounding, and keys are only sounds. */
+  function moodStep(lesson) {
+    lesson.at++;
+    if (lesson.at >= lesson.plan.length) return Object.assign(lesson, { done: true, waits: true });
+    const { root, mood, ear } = lesson.plan[lesson.at];
+    return Object.assign(lesson, { notes: chord(root, mood), mood, ear: Boolean(ear), pressed: [], index: 0, waits: false });
+  }
+
+  /** A key of the chord counts once, in any order and any octave; others are only sounds. */
+  function moodPress(lesson, midi) {
+    if (lesson.waits || lesson.ear || lesson.done) return { waits: true };
+    const i = lesson.notes.findIndex((n) => (n.midi - midi) % 12 === 0);
+    if (i < 0 || lesson.pressed.includes(i)) return { ok: false };
+    lesson.pressed.push(i);
+    lesson.waits = lesson.pressed.length === lesson.notes.length;
+    return { ok: true, whole: lesson.waits };
+  }
+
+  function moodGuess(lesson, mood) {
+    if (!lesson.ear || lesson.waits || lesson.done) return null;
+    lesson.waits = true;
+    if (mood === lesson.mood) lesson.right++;
+    return mood === lesson.mood;
+  }
+
   /* ---------- Learn a mridangam rhythm ---------- */
 
   // Rhythms are mridangam strokes (thom, tha, dhi, nam), one per step, with one "-" per extra step and
@@ -685,7 +732,7 @@
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
-    rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress,
+    rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

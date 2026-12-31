@@ -56,6 +56,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   (they still sound, and never count as a mistake), and a soft tambura plays underneath (`TAMBURA`, `strings`: low Pa Sa Sa, low Sa; Ma instead of Pa in Hindolam, which has no Pa). It falls asleep after a few
   plucks with nobody playing, and stops on Done, another lesson or a hidden page. **Listen** plays the tune back (the last 32 notes, long waits shortened). No score, nothing kept. A new raga is one row in `RAGAS`:
   five notes, the same up and down, checked against a source. `playNote` takes a `level`, so the tambura stays behind the keys.
+- **😀 Happy or sad?** (2026-12-30: everything else is one note at a time): button under the keys, lesson box of kind `mood` (`createMood`, `moodStep`, `moodPress`, `moodGuess` in `logic.js`). The child plays C E G, then
+  C E♭ G, the same from F (keys in any order; then all three sound together), then says of four hidden chords which mood it hears. "Many people say": how a chord feels isn't a fact. No score is kept; a wrong ear hears it again with its keys lit.
 - **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
   the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
   Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes
