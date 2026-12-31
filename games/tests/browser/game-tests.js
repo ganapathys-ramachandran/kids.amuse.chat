@@ -2027,8 +2027,20 @@
   if (GAME === "tower") {
     const TW = window.TowerGame, plate = (i) => $$(".tower-plate", stage)[i], words = () => $(".bot-line").textContent;
     const go = (...list) => { for (const [a, b] of list) { plate(a).click(); plate(b).click(); } };
-    test("three dosais in the pan, and the words above them", async () => {
+    test("two dosais to begin with: three moves, then one more is offered", async () => {
       aboveBoard(".tower");
+      eq([plate(0).querySelectorAll(".dosai").length, button("🌰 2").getAttribute("aria-pressed")], [2, "true"]);
+      go([0, 2]);
+      assert(/Where could the small one wait/.test(words()), words());
+      button("Start again 🔄").click();
+      go([0, 1]);
+      assert(/big one can go to Paati/.test(words()), words());
+      go([0, 2], [1, 2]);
+      assert(/⭐⭐⭐/.test(words()) && TW.moves() === 3, words());
+      button("One more dosai ▶").click();
+      eq(button("🌱 3").getAttribute("aria-pressed"), "true");
+    });
+    test("three dosais in the pan", async () => {
       eq(plate(0).querySelectorAll(".dosai").length, 3);
       eq(plate(1).getAttribute("aria-label"), "Spare plate: empty");
       noNull();

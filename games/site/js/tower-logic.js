@@ -5,7 +5,7 @@
   else root.TowerLogic = api;
 })(typeof window !== "undefined" ? window : this, function () {
   "use strict";
-  const LEVELS = { easy: { label: "🌱 3", many: 3 }, mid: { label: "🌿 4", many: 4 }, full: { label: "🌳 5", many: 5 } };
+  const LEVELS = { tiny: { label: "🌰 2", many: 2 }, easy: { label: "🌱 3", many: 3 }, mid: { label: "🌿 4", many: 4 }, full: { label: "🌳 5", many: 5 } };
   const GOAL = 2;
 
   const newGame = (many) => [Array.from({ length: many }, (_, i) => many - i), [], []];

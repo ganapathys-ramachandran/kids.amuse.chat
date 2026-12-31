@@ -149,7 +149,7 @@ class BrowserTests(unittest.TestCase):
         self.check("twins", 5)
 
     def test_tower(self):
-        self.check("tower", 5)
+        self.check("tower", 6)
 
     def test_three(self):
         self.check("three", 5)

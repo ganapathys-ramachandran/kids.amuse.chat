@@ -45,3 +45,9 @@ test("the hint is the shortest way from every single position", () => {
 test("three stars for the fewest moves, and always at least one", () => {
   assert.deepEqual([7, 8, 11, 12, 99].map((m) => T.stars(m, 3)), [3, 2, 2, 1, 1]);
 });
+
+test("it begins with two dosais, and each level has one more", () => {
+  assert.deepEqual(Object.values(T.LEVELS).map((l) => l.many), [2, 3, 4, 5]);
+  // On the smallest tower the page says after the first move "Now the big one can go to Paati": true if the small one went to the spare plate.
+  assert.ok(T.can(T.move(T.newGame(2), 0, 1), 0, T.GOAL));
+});

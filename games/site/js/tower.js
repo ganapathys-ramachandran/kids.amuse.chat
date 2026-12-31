@@ -4,8 +4,10 @@
   const T = root.TowerLogic;
   const { el, say, starsText } = root.GamesUI;
   const PLATES = [["🍳", "Pan"], ["🍽️", "Spare plate"], ["👵", "Paati's plate"]];
+  // The very first move with two dosais, by the plate the small one went to.
+  const FIRST = { 1: "Good! The small one waits there. Now the big one can go to Paati.", [T.GOAL]: "Hmm! The big one has to lie under it. Where could the small one wait?" };
   const stage = document.getElementById("game");
-  let level = "easy";
+  let level = "tiny";
   let state = null;
   let held = null; // the plate its top dosai is lifted from
   let moves = 0;
@@ -24,6 +26,8 @@
   const hint = small("💡 Hint");
   const again = small("Start again 🔄");
   const more = el("button", { type: "button", className: "btn small", textContent: "One more dosai ▶", hidden: true });
+
+  const after = (k) => Object.keys(T.LEVELS)[Object.keys(T.LEVELS).indexOf(k) + 1]; // one dosai more, or undefined
 
   function draw(glow) {
     plates.forEach((b, i) => {
@@ -71,10 +75,10 @@
     state = T.move(state, from, i);
     moves += 1;
     draw();
-    if (!T.done(state)) return say(line, "Good! Which dosai next?");
+    if (!T.done(state)) return say(line, level === "tiny" && moves === 1 ? FIRST[i] : "Good! Which dosai next?");
     const { many } = T.LEVELS[level];
     const stars = T.stars(moves, many);
-    more.hidden = level === "full";
+    more.hidden = !after(level);
     say(line, stars === 3 ? `${starsText(3)} The whole stack in ${moves}! Nobody can do it in fewer.` : `${starsText(stars)} Paati has all her dosais! It took ${moves} moves. Can you do it in ${T.fewest(many)}?`);
     root.GamesUI.celebrate();
   }
@@ -88,7 +92,7 @@
     root.GamesUI.inSight(line);
   });
   again.addEventListener("click", () => fresh(level));
-  more.addEventListener("click", () => fresh(level === "easy" ? "mid" : "full"));
+  more.addEventListener("click", () => fresh(after(level)));
 
   board.replaceChildren(...plates);
   stage.replaceChildren(
@@ -96,7 +100,7 @@
     line, board, tally,
     el("div", { className: "row-buttons" }, hint, again, more)
   );
-  fresh("easy");
+  fresh("tiny");
   root.GamesUI.boardKeys(board);
   root.TowerGame = { state: () => state, moves: () => moves }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);
