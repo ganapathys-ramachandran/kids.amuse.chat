@@ -154,7 +154,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 Elephants 8. The Daydreamer and the Pot of Flour 9. The Donkey Who Wanted to Sing 10. The Jackal and the Drum
 11. The Brahmin and the Three Tricksters 12. The Mouse Maiden 13. The Monkey and the Wedge
 14. The Mice That Ate Iron (2026-12-28; in the old tale the boy is shut in a cave: here he goes to his own grandmother's). 15. The Cave That Talked (2026-12-28;
-book 3; Dadhipuchcha means curd-tail. The Moon Lake was left out: it opens like number 7). 16. The Little Birds and the Sea (2026-12-29;
+book 3; Dadhipuchcha means curd-tail. the Moon Lake opens like number 7, so it waited until number 21). 16. The Little Birds and the Sea (2026-12-29;
 book 1, the tittibha birds. In the old tale Garuda or Vishnu threatens the sea; here Vishnu asks, and the sea is sorry. The chicks at the end are ours). 17. The Bird with Two Heads (2026-12-29; book 2, the Bharunda birds. In the old
 tale the second head takes poison and the bird dies: here it is bitter berries Mother had warned about, a tummy ache, and two sorries. The tortoise and the second fruit are ours). 18. The Friends Who Made a Lion (2026-12-30; book 5, the lion-makers, read in retellings, not in Ryder's own text. In the old
 tale the lion kills the three scholars: here Subuddhi pulls them up into the tree and the lion eats the lunch. The credit says so; the lunch, the pickle and the rabbit are ours). 19. Three Fish and a Net (2026-12-30; book 1, Ryder's Forethought, Readywit and Fatalist, told from memory of the well-known tale. In the old
@@ -169,3 +169,4 @@ Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 3
   Chrome (page turning, no reading aloud, privacy spy).
 - `node --test tests/reader.test.js`: no story, no reader; no speech code.
 - **The Net That Flew** (2026-12-30, Panchatantra 20): checked against two old texts, Edwin Arnold's *Book of Good Counsels* (Gutenberg 13268) and *Folk-lore of the Telugus* (Wikisource): the king warns, isn't cross with the one who wanted the rice, all fly up at once, and he asks the mouse to free the others first.
+- **The Rabbit and the Moon Lake** (2026-12-31, Panchatantra 21; Ryder's translation on Wikisource, book 3): it begins with the thirsty elephants, not with the trampling, so it isn't number 7 again. In the old tale rabbits die and the elephants never return: here doors and soup are flattened, and the elephants drink on the far side. The credit says so.

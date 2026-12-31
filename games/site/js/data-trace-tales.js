@@ -1105,6 +1105,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "moon-lake",
+  "title": "The Rabbit and the Moon Lake",
+  "picture": "🐇🌕",
+  "riddle": "Who was shining in the lake when the elephant king bowed down?",
+  "hint": "Round and bright, high up at night. In the water it shivers when you touch it.",
+  "answer": "moon"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "moon-lake",
+  "title": "முயலும் நிலா ஏரியும்",
+  "picture": "🐇🌕",
+  "riddle": "யானை அரசன் குனிந்து வணங்கியபோது ஏரிக்குள் மின்னியது யார்?",
+  "hint": "வட்டமாக, வெள்ளையாக இரவில் வானத்தில் இருக்கும். தண்ணீரைத் தொட்டால் நடுங்கும்.",
+  "answer": "நிலா"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",

@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 🐇 | The moon in the lake | a tiny rabbit and a king with a trunk. | stories/panchatantra/moon-lake/ |
 | 2026-12-31 | 🦚 | Draw a peacock | or a lamp, one easy step at a time. | art/draw/ |
 | 2026-12-31 | 😴 | An army, or a friend? | Shh! Krishna is having a nap. | stories/mahabharata/friend-or-army/ |
 | 2026-12-31 | 💬 | Games in 6 languages | 91 of them! Tamil, Hindi, Mandarin… | study/ |
@@ -16,6 +17,5 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-31 | 🤖 | Botty's 12 games | one menu for them all. Beep! | study/coding/ |
 | 2026-12-31 | 🐄 | The prince's big words | he'll beat an army. Then he sees it! | stories/mahabharata/big-words/ |
 | 2026-12-31 | 🎭 | Act it out | a frog waiting for a fly. No talking! | fun/act/ |
-| 2026-12-31 | 🦶 | Angada's foot | ropes, red ears, and it won't budge | stories/ramayana/angadas-foot/ |
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
