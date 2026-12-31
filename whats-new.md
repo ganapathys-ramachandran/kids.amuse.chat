@@ -7,6 +7,8 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 🦶 | Angada's foot | ropes, red ears, and it won't budge | stories/ramayana/angadas-foot/ |
+| 2026-12-31 | 🤖 | May I? | the robot asks. Go ahead, or wait? | study/ai/ |
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
 | 2026-12-30 | 🗺️ | Treasure hunt | five clues, all round your home | fun/hunt/ |
@@ -17,5 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 👸 | Savitri's clever wish | she walks behind Yama, and talks | stories/mahabharata/savitri/ |
 | 2026-12-30 | 🕊️ | The net that flew | caught! So they fly off, net and all | stories/panchatantra/net-that-flew/ |
 | 2026-12-30 | 🔢 | Hide a picture | make one, and hide it behind numbers | art/number/ |
-| 2026-12-30 | 🔐 | The locked lunch box | maths: how many ways to open it? | study/maths/ |
-| 2026-12-30 | 🟦 | Dots and boxes | close a box, and go again! | games/boxes/ |

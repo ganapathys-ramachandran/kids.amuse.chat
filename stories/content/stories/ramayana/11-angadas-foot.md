@@ -35,7 +35,7 @@ Angada climbed down. He put one foot on the shiny floor. Dum! "Then this will be
 A big warrior came first. He pulled. Nothing. He pulled with both hands, and his ears went red. Nothing! Another one pulled at him, and a third one pulled at the second. The foot stayed where it was.
 
 ## ⚡🤯
-Then came Indrajit, Ravana's own son, who had won against the king of the gods. He pulled until his helmet fell off. After that they all pulled together, and they all fell down together, in one big heap. The foot hadn't moved by one sesame seed.
+Then came Indrajit, Ravana's own son, who had won against the king of the gods. He pulled until his helmet fell off. After that they tied ropes to Angada's belt, and pulled from the left and from the right. He folded his arms and waited. They all fell down in one big heap. The foot hadn't moved by one sesame seed.
 
 ## 👑🦶
 Now it was very quiet. Ravana himself stood up. He came down the steps, and he bent to take hold of the foot. But Angada stepped back, softly. "Not my feet, great king," he said. "Bow to Rama. He'll forgive you."
