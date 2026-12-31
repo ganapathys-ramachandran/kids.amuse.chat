@@ -252,14 +252,27 @@ body { word-spacing: 0.06em; }
 
 /* Colouring and drawing on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
 @media screen and (min-width: 56rem), screen and (min-width: 35rem) and (max-height: 28rem) { /* …and on a phone turned sideways */
-  body:has(#art > .colour-page, #art > .pad, #art > .number-pad) { --max: 62rem; }
-  #art:has(> .colour-page, > .pad, > .number-pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.2rem; align-items: start; }
-  #art > :not(.colour-page, .pad, .number-pad) { grid-column: 2; min-width: 0; }
+  body:has(#art > .colour-page, #art > .pad, #art > .number-pad, > .mix-bowl) { --max: 62rem; }
+  #art:has(> .colour-page, > .pad, > .number-pad, > .mix-bowl) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.2rem; align-items: start; }
+  #art > :not(.colour-page, .pad, .number-pad, .mix-bowl) { grid-column: 2; min-width: 0; }
   #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
   #art > .pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 125vh - 14rem); margin-top: 0; }
+  #art > .mix-bowl { grid-column: 1; grid-row: 1 / -1; width: min(100%, 24rem); height: 17rem; }
   #art > .number-pad { grid-column: 1; grid-row: 1 / -1; margin-top: 0; }
   #art.choosing:has(> .colour-page) { display: block; }
 }
+
+/* Mix the paints: the colours to find, the bowl, and the pots under it */
+.mix-finds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem; width: 100%; max-width: 24rem; margin: 0.2rem auto; }
+.mix-find { height: 2.5rem; padding: 0; border: 2px solid var(--rule); border-radius: 0.7rem; background: var(--c); color: #fff; font: inherit; font-weight: 800; text-shadow: 0 0 3px #000, 0 0 3px #000; cursor: pointer; }
+.mix-line { display: grid; place-items: center; min-height: 2.9rem; margin: 0.2rem 0; line-height: 1.3; text-align: center; }
+.mix-bowl { display: flex; align-items: flex-end; justify-content: center; width: min(100%, 15rem); height: 7.2rem; margin: 0.3rem auto; padding-bottom: 0.7rem; box-sizing: border-box; border: 5px solid #adb5bd; border-top-width: 2px; border-radius: 0.8rem 0.8rem 7rem 7rem; background: linear-gradient(var(--c), var(--c)) bottom / 100% 82% no-repeat, var(--card); }
+.mix-drops { display: flex; gap: 3px; }
+.mix-drops span { width: 0.8rem; height: 0.8rem; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #495057; }
+.mix-pots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; width: 100%; max-width: 26rem; margin: 0.5rem auto; }
+.mix-pot { min-width: 0; height: 3.6rem; padding: 0; border: 3px solid var(--rule); border-radius: 0.5rem 0.5rem 1.1rem 1.1rem; background: var(--c); color: #fff; font: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+.mix-pot.light { color: #212529; }
+.mix-pot:active { transform: translateY(3px); }
 
 /* Colour by number: a square of a hundred squares. The brush's own squares are tinted, so a child sees where to go */
 .number-pad { width: 100%; max-width: min(100%, max(14rem, 100vh - 17.2rem), 34rem); max-width: min(100%, max(14rem, 100svh - 17.2rem), 34rem); aspect-ratio: 1; margin: 0.3rem auto; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: 1fr; background: #ced4da; border: 2px solid #868e96; border-radius: 8px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }

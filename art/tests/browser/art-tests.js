@@ -488,6 +488,47 @@
     });
   }
 
+  if (TOOL === "mix") {
+    const X = window.MixPaints, M = window.MixLogic;
+    const said = () => $(".mix-line").textContent;
+    const wash = () => { if (!button("💦 Wash the bowl").disabled) button("💦 Wash the bowl").click(); };
+    const pour = (names) => { for (const n of names.split(" ")) button(n).click(); };
+    test("an empty bowl, twelve colours to find, and no names given away", async () => {
+      eq([$$(".mix-find").length, $$(".mix-pot").length, $(".mix-bowl").getAttribute("aria-label")], [12, 5, "The bowl is empty"]);
+      assert(!$$(".mix-find").some((b) => M.FINDS.some((f) => b.getAttribute("aria-label").includes(f.name))), "a surprise");
+      noNull();
+    });
+    test("yellow and blue make green, and the bowl shows it", async () => {
+      pour("Yellow");
+      assert(/Just yellow/.test(said()), said());
+      pour("Blue");
+      assert(/Green! That's yellow and blue. 1 of 12/.test(said()), said());
+      eq($(".mix-bowl").style.getPropertyValue("--c"), getComputedStyle($$(".mix-find")[1]).backgroundColor, "just like the one at the top");
+      eq([$$(".mix-find")[1].textContent, $$(".mix-drops span").length], ["✓", 2]);
+      pour("Yellow Blue");
+      assert(/^🎨 Green!/.test(said()), "the same shares, twice as much: still green, but not a new find");
+    });
+    test("a tap on a colour gives a hint, or its recipe once it's found; a full bowl says so", async () => {
+      $$(".mix-find")[3].click();
+      assert(/lighter/.test(said()), said());
+      $$(".mix-find")[1].click();
+      eq(said(), "Green: yellow and blue.");
+      pour("Red Red Red Red Red");
+      assert(/full/.test(said()), said());
+      eq(M.total(X.drops()), 8);
+      wash();
+      eq([M.total(X.drops()), button("💦 Wash the bowl").disabled], [0, true]);
+    });
+    test("every colour can be found", async () => {
+      for (const f of M.FINDS) {
+        wash();
+        for (const [k, name] of M.PAINTS) for (let n = 0; n < (f.drops[k] || 0); n++) button(name).click();
+        assert(said().includes(f.name), said());
+      }
+      eq(X.found().length, 12);
+    });
+  }
+
   if (TOOL === "number") {
     const P = window.NumberPaint, N = window.NumberPictures;
     const said = () => $(".number-line").textContent;

@@ -273,3 +273,25 @@ test("colour by number: ten by ten, known colours, few enough paints, and no pic
     assert.ok(letters.length >= 3 && letters.length <= 7, `${name}: ${letters.length} colours`);
   }
 });
+
+test("mixing paints: the twelve colours are easy to tell apart, and behave like paint", () => {
+  const M = require("../site/js/mix-logic.js");
+  const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  const colours = M.FINDS.map((f) => M.colourOf(f.drops));
+  M.FINDS.forEach((f, i) => {
+    assert.equal(M.found(f.drops), i, f.name);
+    const twice = Object.fromEntries(Object.entries(f.drops).map(([k, n]) => [k, 2 * n]));
+    assert.ok(M.total(twice) <= M.MOST);
+    assert.equal(M.found(twice), i, `${f.name}, twice as much`);
+    assert.deepEqual(M.colourOf(twice), colours[i]);
+    for (let j = 0; j < i; j++) assert.ok(far(colours[i], colours[j]) > 40, `${f.name} looks like ${M.FINDS[j].name}`);
+  });
+  for (const [k, , c] of M.PAINTS) assert.equal("#" + M.colourOf({ [k]: 3 }).map((v) => v.toString(16).padStart(2, "0")).join(""), c, "a paint alone stays itself");
+  const [r, g, b] = M.colourOf({ y: 1, b: 1 });
+  assert.ok(g > r && g > b, "yellow and blue make green, not grey");
+  const sum = (d) => M.colourOf(d).reduce((a, v) => a + v, 0);
+  assert.ok(sum({ r: 1, w: 1 }) > sum({ r: 1 }) && sum({ r: 1, k: 1 }) < sum({ r: 1 }), "white lightens, black darkens");
+  assert.equal(M.colourOf({}), null);
+  assert.equal(M.recipe({ r: 1, y: 2 }), "1 red and 2 yellow");
+  assert.equal(M.recipe({ r: 1, y: 1, b: 1 }), "red, yellow and blue");
+});
