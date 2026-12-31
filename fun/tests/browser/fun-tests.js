@@ -448,6 +448,28 @@
       for (const step of ["I know it", "Show me", "I was wrong"]) await tap(step);
       assert(labels().some((l) => /Make my own/.test(l)), "also after an answer");
     });
+    test("clue by clue: four clues, one after the other, and the fewer you need the better", async () => {
+      const clues = TABLES[1];
+      const bubbles = (n) => $$(".bubble").slice(-n).map((b) => b.textContent);
+      const secret = () => clues.find((c) => lastBubble() === `Clue 1: ${plain(c.one)}`);
+      await tap("Clue by clue");
+      await tap("First clue");
+      const first = secret();
+      assert(first && labels().join() === "🙋 Got it!,🔎 Next clue", lastBubble());
+      for (const [i, c] of [first.two, first.three, first.four].entries()) {
+        await tap("Next clue");
+        assert(lastBubble() === `Clue ${i + 2}: ${plain(c)}`, lastBubble());
+      }
+      await tap("Tell us");
+      assert(bubbles(2)[0].startsWith(first.answer) && !/right/.test(lastBubble()), bubbles(2).join());
+      await tap("Another one");
+      const second = secret();
+      assert(second && second !== first, "a new secret");
+      await tap("Got it");
+      assert(bubbles(2)[0].startsWith(second.answer) && /one clue/.test(lastBubble()), bubbles(2).join());
+      await tap("Riddles");
+      assert(rows.some((r) => plain(r.riddle) === lastBubble()), "and back to the riddles");
+    });
   } else if (TOOL === "fib") {
     test("a true thing is never called a fib, and the fib is caught", async () => {
       await tap("ready");

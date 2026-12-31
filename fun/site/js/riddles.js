@@ -1,8 +1,10 @@
 // The Riddles chat (content/data/riddles.md). The child guesses out loud, so there's nothing to type.
 (function (root) {
   "use strict";
-  const { tables: [RIDDLES], rand, any, say, rests } = root.FunChat.start();
+  const { tables: [RIDDLES, CLUES], rand, any, say, rests } = root.FunChat.start();
   const deal = root.FunLogic.dealer(RIDDLES, "who", rand);
+  const secrets = root.FunLogic.dealer(CLUES, "who", rand);
+  const GAME = ["🔎 Clue by clue", () => explain()];
   const MAKE = ["✏️ Make my own", () => make()];
   const READY = ["Say your answer out loud first! Ready?", "Out loud, please. The spoons are listening. Ready?", "Whisper it to somebody. Ready?"];
 
@@ -24,7 +26,26 @@
       : [["Another riddle ▶", () => rest.next(riddle)]]);
   }
   function well(text) {
-    say([["pongal", text]], [["Another riddle ▶", () => rest.next(riddle)], MAKE]);
+    say([["pongal", text]], [["Another riddle ▶", () => rest.next(riddle)], GAME, MAKE]);
+  }
+  // A game for the whole room: one secret thing, four clues from hard to easy. The fewer you need, the better.
+  function explain() {
+    say([["pongal", "One secret thing, four clues! The first is hard, and the last is easy."], ["pongal", "Everybody may shout. How few do you need?"]], [["First clue ▶", secret]]);
+  }
+  function secret() {
+    rest.did();
+    const s = secrets();
+    const clues = [s.one, s.two, s.three, s.four];
+    const clue = (n) => say([[s.who, `**Clue ${n + 1}:** ${clues[n]}`]], [
+      ["🙋 Got it!", () => show(s, n + 1)],
+      n < 3 ? ["🔎 Next clue", () => clue(n + 1)] : ["Tell us!", () => show(s, 0)],
+    ]);
+    clue(0);
+  }
+  const PRAISE = ["", "With *one* clue? Are you a detective? 🕵️", "Two clues! That's quick. 🚀", "Three clues! Well thought out. 👏", "Just in time! 🎉"];
+  function show(s, used) {
+    say([[s.who, `**${s.answer}** ${s.why}`], ["pongal", used ? `Were you right? ${PRAISE[used]}` : "That was a hard one. Now you can try it on somebody else!"]],
+      [["Another one ▶", () => rest.next(secret)], ["🤔 Riddles", () => rest.next(riddle)]]);
   }
   // The child's own riddle, made out loud from something in the room, for somebody in the room.
   function make() {
@@ -44,5 +65,5 @@
     say([["pongal", text]], [["✏️ Make another one", make], ["Riddle me! ▶", () => rest.next(riddle)]]);
   }
 
-  say([["pongal", "Riddles! 🤔 My grandmother knew a hundred of them, and she only told the answers after dinner."], ["pongal", "I'm nicer. You can have a hint."]], [["Riddle me! ▶", riddle], MAKE]);
+  say([["pongal", "Riddles! 🤔 My grandmother knew a hundred of them, and she only told the answers after dinner."], ["pongal", "I'm nicer. You can have a hint."]], [["Riddle me! ▶", riddle], GAME, MAKE]);
 })(window);
