@@ -1,5 +1,5 @@
 // Game cards for Maths, Science and the language lessons: a few rounds of "look, then tap the answer",
-// one "tap the steps in order", and a card for tracing letters with a finger. A wrong tap just says so and lets you try again. The words and things
+// one "tap the steps in order", and a card for tracing letters with a finger. A wrong tap says what that answer would be right for, or how to begin, and lets you try again. The words and things
 // come from content/data/ (root.AmuseData). Builds the DOM with createElement/textContent only.
 (function (root) {
   "use strict";
@@ -176,7 +176,7 @@
           b.addEventListener("click", () => {
             if (i !== round.answer) {
               b.disabled = true;
-              say(line, "Not quite. Have another look! 🔍");
+              say(line, `Not quite. ${round.tips[i]} 🔍`);
               return;
             }
             for (const other of choices.children) other.disabled = true;

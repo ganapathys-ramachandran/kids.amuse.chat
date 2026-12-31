@@ -3,7 +3,8 @@
 // [rows, columns], `pie` [coloured, slices], `trail` [numbers], `blocks` [hundreds, tens, ones], `big`
 // { text, label }, `clock` [hour, minute], `shape` { sides, turn }, `chart` [{ emoji, name, n }],
 // `word` { text, lang, sound } or `emoji`.
-// `optionLang` is the language of the buttons when it isn't English.
+// `optionLang` is the language of the buttons when it isn't English. `tips` has a kind word for each wrong button: what
+// that answer would be right for, or how to begin. Never the answer itself.
 (function (root) {
   "use strict";
 
@@ -18,10 +19,12 @@
   }
 
   // Three buttons in a random order: the right answer and two different wrong ones.
-  function withOptions(round, right, wrongs, rand) {
+  // `help` says how to begin; `slips` are the answers we know the reason for: { "7": "That's 3 + 4…" }, or a function of the answer.
+  function withOptions(round, right, wrongs, rand, help, slips = {}) {
     const others = [...new Set(wrongs)].filter((w) => w !== right);
     const options = shuffle([right, ...shuffle(others, rand).slice(0, 2)], rand);
-    return { ...round, options, answer: options.indexOf(right) };
+    const why = typeof slips === "function" ? slips : (w) => slips[w];
+    return { ...round, options, answer: options.indexOf(right), tips: options.map((o) => (o === right ? "" : why(o) || help)) };
   }
 
   // n different things from make(), compared by key().
@@ -39,7 +42,9 @@
     return different(n, () => [2 + pick(rand, 4), 2 + pick(rand, 4)], String).map(([r, c]) => {
       const total = r * c;
       return withOptions({ ask: `${r} rows of ${c}. How many idlis?`, tray: [r, c], why: `${r} × ${c} = ${total}` },
-        String(total), [r + c, total + c, total - 1, total + 1].map(String), rand);
+        String(total), [r + c, total + c, total - 1, total + 1].map(String), rand,
+        `Count one row: ${c}. Then add ${c} more for each row.`,
+        { [r + c]: `That's ${r} + ${c}. But there are ${r} rows, and every row has ${c}.` });
     });
   }
 
@@ -49,7 +54,7 @@
     const name = ([k, m]) => `${k}/${m}`;
     return shuffle(FRACTIONS, rand).slice(0, n).map((f) =>
       withOptions({ ask: "How much of the dosa has chutney on it?", pie: f, why: `${f[0]} out of ${f[1]} equal slices = ${name(f)}` },
-        name(f), FRACTIONS.map(name), rand));
+        name(f), FRACTIONS.map(name), rand, "Count all the slices: that's the bottom number. The green ones go on top."));
   }
 
   /* Maths 3: what comes next on the number trail? */
@@ -58,7 +63,8 @@
       const trail = [0, 1, 2, 3].map((i) => start + i * step);
       const next = start + 4 * step;
       return withOptions({ ask: "What number comes next?", trail, why: `Add ${step} each time: ${trail[3]} + ${step} = ${next}` },
-        String(next), [next + 1, next - 1, next + step].map(String), rand);
+        String(next), [next + 1, next - 1, next + step].map(String), rand,
+        `How big is the jump from ${trail[0]} to ${trail[1]}? Jump that far from ${trail[3]}.`, { [next + step]: "That's one jump too far!" });
     });
   }
 
@@ -74,7 +80,9 @@
     return different(n, draw, String).map((b) => {
       const [h, t, o] = b;
       return withOptions({ ask: "How many murukkus are there?", blocks: b, why: `${h * 100} + ${t * 10} + ${o} = ${value(b)}` },
-        String(value(b)), [value([h, o, t]), h + t + o, value([h + 1, t, o])].map(String), rand);
+        String(value(b)), [value([h, o, t]), h + t + o, value([h + 1, t, o])].map(String), rand,
+        `Start with the big crates: ${h * 100}. Then count on: 10 for a long packet, 1 for a small one.`,
+        { [value([h, o, t])]: "The long packets and the small ones got swapped. Long is 10, small is 1.", [h + t + o]: "That's how many things there are. But a big crate holds 100, and a long packet 10!" });
     });
   }
 
@@ -88,10 +96,13 @@
       const big = { text: emoji.repeat(total), label: `${total} ${name}`, small: true };
       if (i % 2) {
         return withOptions({ ask: `${total} ${name}, ${friends} friends, fair shares. How many are left over?`, big, why: `${friends} × ${each} = ${friends * each}, and ${total} − ${friends * each} = ${left}` },
-          String(left), [left + 1, left + 2, left ? left - 1 : 3].map(String), rand);
+          String(left), [left + 1, left + 2, left ? left - 1 : 3].map(String), rand,
+          `Everybody can have ${each}. How many is that for ${friends} friends? What's still there?`);
       }
       return withOptions({ ask: `${total} ${name}, ${friends} friends, fair shares. How many each?`, big, why: `${total} ÷ ${friends} = ${each}` },
-        String(each), [each + 1, each - 1, total - friends].map(String), rand);
+        String(each), [each + 1, each - 1, total - friends].map(String), rand,
+        "Give each friend one. Then one more, and one more, until they're all gone.",
+        { [total - friends]: `That's ${total} − ${friends}: only one each, and lots still there. Keep sharing!` });
     });
   }
 
@@ -104,8 +115,10 @@
     }, String).map(([note, price]) => {
       const [emoji, name] = GOODS[pick(rand, GOODS.length)];
       const back = note - price;
+      const ten = 10 * Math.ceil(price / 10); // the next round number on the way up
       return withOptions({ ask: `${name} costs ₹${price}. You get a ₹${note} note. How much change do you give?`, big: { text: `${emoji} ₹${price}   💵 ₹${note}`, label: `Price ₹${price}, paid ₹${note}` }, why: `₹${note} − ₹${price} = ₹${back}` },
-        `₹${back}`, [back + 5, back > 5 ? back - 5 : back + 15, back + 10].map((x) => `₹${x}`), rand);
+        `₹${back}`, [back + 5, back > 5 ? back - 5 : back + 15, back + 10].map((x) => `₹${x}`), rand,
+        ten > price && ten < note ? `Count up: first from ₹${price} to ₹${ten}. Then from ₹${ten} to ₹${note}.` : `Count up from ₹${price} until you get to ₹${note}.`);
     });
   }
 
@@ -122,7 +135,9 @@
     return different(n, () => [1 + pick(rand, 12), 15 * pick(rand, 4)], String).map(([h, m]) => {
       const mixed = digital(m / 5 || 12, (h % 12) * 5);
       return withOptions({ ask: "What time is it?", clock: [h, m], why: `It's ${digital(h, m)}, or ${spoken(h, m)}.` },
-        digital(h, m), [mixed, digital(h + 1, m), digital(h, (m + 30) % 60)], rand);
+        digital(h, m), [mixed, digital(h + 1, m), digital(h, (m + 30) % 60)], rand,
+        "Look at the short hand first. Which number did it reach last?",
+        { [digital(h, (m + 30) % 60)]: `The hour is right! Now the long hand: it points at ${m / 5 || 12}.`, [mixed]: "The two hands got swapped. The short one is for the hour." });
     });
   }
 
@@ -132,7 +147,8 @@
     const four = ["Square", "Rectangle"][pick(rand, 2)];
     return shuffle(SHAPES, rand).slice(0, n).map(([name, sides]) =>
       withOptions({ ask: "Which shape is this?", shape: { name, sides, turn: pick(rand, 24) * 15 }, why: sides ? `It has ${sides} sides and ${sides} corners.` : "No corners and no straight sides at all." },
-        name, SHAPES.filter((s) => s[1] !== sides && (s[1] !== 4 || s[0] === four)).map((s) => s[0]), rand));
+        name, SHAPES.filter((s) => s[1] !== sides && (s[1] !== 4 || s[0] === four)).map((s) => s[0]), rand, "",
+        (w) => (w === "Circle" ? "A circle is round all the way. Can you find a corner here?" : `A ${w.toLowerCase()} has ${SHAPES.find((s) => s[0] === w)[1]} corners. Count the ones here with a finger.`)));
   }
 
   /* Maths 9: read a bar chart of who came to the window. The bars are all different, so one is tallest. */
@@ -153,10 +169,10 @@
     const all = draw();
     const sum = all.reduce((s, v) => s + v.n, 0);
     return [
-      withOptions({ ask: "Who came most often?", chart: most, why: `The ${top.name}'s bar is the tallest: ${top.n} visits.` }, label(top), most.map(label), rand),
-      withOptions({ ask: `How many times did the ${who.name} come?`, chart: one, why: `The ${who.name}'s bar goes up to ${who.n}.` }, String(who.n), near(who.n), rand),
-      withOptions({ ask: `How many more times did the ${more.name} come than the ${less.name}?`, chart: two, why: `${more.n} − ${less.n} = ${more.n - less.n}` }, String(more.n - less.n), near(more.n - less.n), rand),
-      withOptions({ ask: "How many visits is that all together?", chart: all, why: `${all.map((v) => v.n).join(" + ")} = ${sum}` }, String(sum), near(sum), rand),
+      withOptions({ ask: "Who came most often?", chart: most, why: `The ${top.name}'s bar is the tallest: ${top.n} visits.` }, label(top), most.map(label), rand, "Which bar goes up the highest? Look at the little picture under it."),
+      withOptions({ ask: `How many times did the ${who.name} come?`, chart: one, why: `The ${who.name}'s bar goes up to ${who.n}.` }, String(who.n), near(who.n), rand, `Find ${who.emoji} at the bottom. Go up to the top of its bar, then across to the number.`),
+      withOptions({ ask: `How many more times did the ${more.name} come than the ${less.name}?`, chart: two, why: `${more.n} − ${less.n} = ${more.n - less.n}` }, String(more.n - less.n), near(more.n - less.n), rand, `Find the top of ${less.emoji}. Count the lines from there up to the top of ${more.emoji}.`),
+      withOptions({ ask: "How many visits is that all together?", chart: all, why: `${all.map((v) => v.n).join(" + ")} = ${sum}` }, String(sum), near(sum), rand, `Nearly! Read each bar again, and add them one at a time: ${all[0].n} + ${all[1].n} first.`),
     ];
   }
 
@@ -167,7 +183,9 @@
       const save = (price * off) / 100;
       const how = { 10: `${price} ÷ 10`, 25: `half of ${price} is ${price / 2}, and half again`, 50: `half of ${price}` }[off];
       return withOptions({ ask: `${name} costs ₹${price}. It's ${off}% off! How much do you save?`, big: { text: `${emoji} ₹${price}   🏷️ −${off}%`, label: `Price ₹${price}, ${off} percent off` }, why: `${how} = ₹${save}` },
-        `₹${save}`, [save * 2, price - save, save + 5].map((x) => `₹${x}`), rand);
+        `₹${save}`, [save * 2, price - save, save + 5].map((x) => `₹${x}`), rand,
+        { 10: `10% is one part out of ten. Share ${price} into ten parts.`, 25: `Halve ${price}. Then halve it once more.`, 50: `50% is half. What's half of ${price}?` }[off],
+        { [`₹${save * 2}`]: { 10: "That's 20%, two parts out of ten. You save only one.", 25: "That's half, so 50%. Halve it once more!", 50: "That's the whole price!" }[off], [`₹${price - save}`]: "That's what you still pay. How much do you save?" });
     });
   }
 
@@ -182,8 +200,10 @@
     return different(n, draw, String).map(([w, h], i) => {
       const [area, edge] = [w * h, 2 * (w + h)];
       return i % 2
-        ? withOptions({ ask: "How many steps is it around the edge?", floor: [w, h], why: `${w} + ${h} + ${w} + ${h} = ${edge}` }, String(edge), [area, w + h, edge + 1].map(String), rand)
-        : withOptions({ ask: "How many tiles cover the whole floor?", floor: [w, h], why: `${w} × ${h} = ${area}` }, String(area), [edge, area + w, w + h].map(String), rand);
+        ? withOptions({ ask: "How many steps is it around the edge?", floor: [w, h], why: `${w} + ${h} + ${w} + ${h} = ${edge}` }, String(edge), [area, w + h, edge + 1].map(String), rand,
+            `Walk along all four sides: ${w}, then ${h}, then ${w} and ${h} again.`, { [w + h]: "That's only two of the sides. Walk all the way round!", [area]: "That's the tiles inside. This time, walk round the edge." })
+        : withOptions({ ask: "How many tiles cover the whole floor?", floor: [w, h], why: `${w} × ${h} = ${area}` }, String(area), [edge, area + w, w + h].map(String), rand,
+            `Count one row: ${w} tiles. How many rows are there?`, { [w + h]: `That's ${w} + ${h}. But every one of the ${h} rows has ${w} tiles.`, [edge]: "That's the way round the edge. This time, count the tiles inside." });
     });
   }
 
@@ -194,23 +214,26 @@
       const [from, to] = i % 2 ? [-a, b] : [a, -b];
       const by = a + b;
       return withOptions({ ask: `It's ${degrees(from)}. It gets ${by}° ${i % 2 ? "warmer" : "colder"}. What is it now?`, big: { text: `🌡️ ${degrees(from)}   ${i % 2 ? "🔺" : "🔻"} ${by}`, label: `${degrees(from)}, ${by} degrees ${i % 2 ? "up" : "down"}` }, why: `${a} ${a === 1 ? "step" : "steps"} to zero, then ${b} more: ${degrees(to)}` },
-        degrees(to), [degrees(-to), degrees(i % 2 ? from - by : from + by), degrees(to + (to > 0 ? 1 : -1))], rand);
+        degrees(to), [degrees(-to), degrees(i % 2 ? from - by : from + by), degrees(to + (to > 0 ? 1 : -1))], rand,
+        `Go to zero first: that takes ${a}. How many of the ${by} are left?`,
+        { [degrees(i % 2 ? from - by : from + by)]: `That way it gets ${i % 2 ? "colder" : "warmer"}! Take the lift ${i % 2 ? "up" : "down"}.`, [degrees(-to)]: `The number is right! But is it ${i % 2 ? "above" : "below"} zero, or ${i % 2 ? "below" : "above"}?` });
     });
   }
 
   /* Maths 13: what's in the box? x + a = b, x − a = b, a × x = b and a × x + 1 = b, one of each. */
   function boxes(rand) {
     const make = [
-      (x, a) => ({ says: `x + ${a} = ${x + a}`, why: `Take ${a} off both sides: x = ${x + a} − ${a} = ${x}`, trap: x + a + a }),
-      (x, a) => ({ says: `x − ${a} = ${x}`, x: x + a, why: `Add ${a} to both sides: x = ${x} + ${a} = ${x + a}`, trap: Math.abs(x - a) }),
-      (x, a) => ({ says: `${a} × x = ${a * x}`, why: `Share both sides by ${a}: x = ${a * x} ÷ ${a} = ${x}`, trap: a * x - a }),
-      (x, a) => ({ says: `${a} × x + 1 = ${a * x + 1}`, why: `Take off 1, then share by ${a}: x = ${a * x} ÷ ${a} = ${x}`, trap: x + 1 }),
+      (x, a) => ({ says: `x + ${a} = ${x + a}`, put: (v) => [`${v} + ${a} = ${v + a}`, x + a], why: `Take ${a} off both sides: x = ${x + a} − ${a} = ${x}`, trap: x + a + a }),
+      (x, a) => ({ says: `x − ${a} = ${x}`, put: (v) => [v < a ? `${a} is more than ${v}` : `${v} − ${a} = ${v - a}`, x], x: x + a, why: `Add ${a} to both sides: x = ${x} + ${a} = ${x + a}`, trap: Math.abs(x - a) }),
+      (x, a) => ({ says: `${a} × x = ${a * x}`, put: (v) => [`${a} × ${v} = ${a * v}`, a * x], why: `Share both sides by ${a}: x = ${a * x} ÷ ${a} = ${x}`, trap: a * x - a }),
+      (x, a) => ({ says: `${a} × x + 1 = ${a * x + 1}`, put: (v) => [`${a} × ${v} + 1 = ${a * v + 1}`, a * x + 1], why: `Take off 1, then share by ${a}: x = ${a * x} ÷ ${a} = ${x}`, trap: x + 1 }),
     ];
     return make.map((f) => {
       const x = 3 + pick(rand, 7);
       const r = f(x, 2 + pick(rand, 4));
       const box = r.x || x;
-      return withOptions({ ask: "How many are in the box called x?", big: { text: `🎁  ${r.says}`, label: r.says }, why: r.why }, String(box), [r.trap, box + 1, box - 1, box + 2].map(String), rand);
+      return withOptions({ ask: "How many are in the box called x?", big: { text: `🎁  ${r.says}`, label: r.says }, why: r.why }, String(box), [r.trap, box + 1, box - 1, box + 2].map(String), rand, "",
+        (w) => `Put ${w} in the box and see: ${r.put(Number(w))[0]}. We want ${r.put(Number(w))[1]}.`);
     });
   }
 
@@ -220,7 +243,8 @@
       const known = 10 * (2 + i + pick(rand, all / 10 - 7));
       const rest = all - known;
       const wrongs = [rest + 10, rest > 10 ? rest - 10 : rest + 20, all === 180 ? 360 - known : Math.abs(180 - known)].filter((w) => w > 0);
-      return withOptions({ ask: `The two pieces make a ${name}. How big is the other piece?`, angle: [known, all], why: `${all} − ${known} = ${rest}` }, `${rest}°`, wrongs.map((w) => `${w}°`), rand);
+      return withOptions({ ask: `The two pieces make a ${name}. How big is the other piece?`, angle: [known, all], why: `${all} − ${known} = ${rest}` }, `${rest}°`, wrongs.map((w) => `${w}°`), rand, "",
+        (w) => `${known}° + ${w} = ${known + parseInt(w, 10)}°. But a ${name} is ${all}°.`);
     });
   }
 
@@ -234,11 +258,12 @@
       if (i === 0) {
         const most = counts.indexOf(Math.max(...counts));
         const label = ([emoji, name]) => `${emoji} ${name}`;
-        return withOptions({ ask: "Close your eyes and pick one. Which colour is most likely?", big, why: `There are more ${MARBLES[most][1]} ones than any other: ${counts[most]} of ${all}.` }, label(MARBLES[most]), MARBLES.map(label), rand);
+        return withOptions({ ask: "Close your eyes and pick one. Which colour is most likely?", big, why: `There are more ${MARBLES[most][1]} ones than any other: ${counts[most]} of ${all}.` }, label(MARBLES[most]), MARBLES.map(label), rand, "Count each colour. Which one has the most?");
       }
       const k = pick(rand, 3);
       return withOptions({ ask: `Pick one without looking. What's the chance it's ${MARBLES[k][1]}?`, big, why: `${counts[k]} ${MARBLES[k][1]}, out of ${all} marbles: ${counts[k]}/${all}` },
-        `${counts[k]}/${all}`, counts.map((c) => `${c}/${all}`), rand);
+        `${counts[k]}/${all}`, counts.map((c) => `${c}/${all}`), rand, "",
+        (w) => `That's the chance of ${MARBLES[counts.indexOf(parseInt(w, 10))][1]}. Now count the ${MARBLES[k][1]} ones.`);
     });
   }
 
@@ -261,12 +286,14 @@
       const mean = sum / heights.length;
       const how = `${heights.join(" + ")} = ${sum}, and ${sum} ÷ ${heights.length} = ${mean}`;
       if (k < n - 1) {
-        return withOptions({ ask: k ? "What's the average?" : "Share them out fairly. How many in each bag?", chart, of: "laddus in bags", why: how }, String(mean), [Math.max(...heights), Math.min(...heights), mean + 1, mean - 1].map(String), rand);
+        return withOptions({ ask: k ? "What's the average?" : "Share them out fairly. How many in each bag?", chart, of: "laddus in bags", why: how }, String(mean), [Math.max(...heights), Math.min(...heights), mean + 1, mean - 1].map(String), rand,
+          `Put them all together: ${sum}. Then share them into ${heights.length} bags.`,
+          { [Math.max(...heights)]: "That's the fullest bag. Take some out for the others, until all are the same.", [Math.min(...heights)]: "That's the emptiest bag. It gets some from the others, until all are the same." });
       }
       const up = rand() < 0.5;
       const more = up ? mean + 3 : mean - 1;
       return withOptions({ ask: `The average is ${mean}. Here comes one more bag, with ${more} in it. What does the average do?`, chart, of: "laddus in bags", why: `${more} is ${up ? "more" : "less"} than ${mean}, so it pulls the average ${up ? "up" : "down"}.` },
-        up ? "It goes up" : "It goes down", ["It goes up", "It goes down", "It stays the same"], rand);
+        up ? "It goes up" : "It goes down", ["It goes up", "It goes down", "It stays the same"], rand, `Is ${more} more than ${mean}, or less? The new bag pulls the average its way.`);
     });
   }
 
@@ -277,8 +304,14 @@
     // At least one from every group, then fill up with any others.
     const first = options.map((g) => shuffle(own.filter((r) => r.group === g), rand)[0]);
     const rest = shuffle(own.filter((r) => !first.includes(r)), rand);
-    return shuffle(first.concat(rest).slice(0, n), rand).map((r) => ({
-      ask: `${r.name}: ${ask}`, emoji: r.emoji, options, answer: options.indexOf(r.group), why: r.why,
+    // A wrong group shows something that does belong there, to compare.
+    const like = (g, at) => {
+      const there = own.filter((r) => r.group === g);
+      const one = there[at % there.length];
+      return `Here's one for “${g}”: ${one.emoji} ${one.name}. ${one.why}`;
+    };
+    return shuffle(first.concat(rest).slice(0, n), rand).map((r, at) => ({
+      ask: `${r.name}: ${ask}`, emoji: r.emoji, options, answer: options.indexOf(r.group), why: r.why, tips: options.map((g) => (g === r.group ? "" : like(g, at))),
     }));
   }
 
@@ -292,7 +325,10 @@
     const label = (r) => `${r.emoji} ${r.meaning}`;
     return shuffle(own, rand).slice(0, n).map((r) =>
       withOptions({ ask: `What does this ${SENTENCES.includes(set) ? "sentence" : "word"} mean?`, word: { text: r.word, lang: r.lang, sound: r.sound }, why: `${r.word} (${r.sound}) = ${r.meaning}` },
-        label(r), own.map(label), rand));
+        label(r), own.map(label), rand, "", (w) => {
+          const other = own.find((o) => label(o) === w);
+          return `${w} = ${other.word} (${other.sound})`;
+        }));
   }
 
   /* Letters. Rows: { lang, set, letter, sound, word, wordsound, emoji, meaning }; word "-" means none. Two kinds
@@ -304,17 +340,17 @@
     return shuffle(own, rand).slice(0, n).map((r, i) => {
       if (r.word === "-" || (i % 2 === 0 && r.sound !== r.letter)) {
         return withOptions({ ask: r.word === r.letter ? "How do you say this one?" : "What sound does this letter make?", word: { text: r.letter, lang }, why: `${r.letter} = ${r.sound}` },
-          r.sound, own.map((o) => o.sound), rand);
+          r.sound, own.map((o) => o.sound), rand, "", (w) => `“${w}” is ${own.find((o) => o.sound === w).letter}.`);
       }
       if (r.word === r.letter) {
         const means = (o) => `${o.emoji} ${o.meaning}`;
         return withOptions({ ask: "What does this one mean?", word: { text: r.letter, lang, sound: r.sound }, why: `${r.letter} (${r.sound}) = ${r.meaning}` },
-          means(r), own.map(means), rand);
+          means(r), own.map(means), rand, "", (w) => `${w} = ${own.find((o) => means(o) === w).letter}`);
       }
       const has = (text) => text.toLowerCase().includes(r.letter.toLowerCase()); // Baum has a b, too: German nouns start with a capital
       const others = own.filter((o) => o.word !== "-" && !has(o.word));
       return withOptions({ ask: "Which word has this letter in it?", word: { text: r.letter, lang, sound: r.sound }, optionLang: lang, why: `${r.word} (${r.wordsound}) = ${r.meaning}` },
-        label(r), others.map(label), rand);
+        label(r), others.map(label), rand, "", (w) => `There is no ${r.letter} in ${others.find((o) => label(o) === w).word}.`);
     });
   }
 
@@ -323,7 +359,7 @@
     const own = rows.filter((r) => r.lang === lang && r.set === "joins");
     return shuffle(own, rand).slice(0, n).map((r) =>
       withOptions({ ask: "Which one makes this sound?", word: { text: r.sound, lang: "en" }, optionLang: lang, why: `${r.letter} = ${r.sound}` },
-        r.letter, own.map((o) => o.letter), rand));
+        r.letter, own.map((o) => o.letter), rand, "", (w) => `${w} says “${own.find((o) => o.letter === w).sound}”.`));
   }
 
   const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };

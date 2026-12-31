@@ -142,6 +142,49 @@ test("maths 10-15: the marked answer is right, and the only right one, in hundre
   }
 });
 
+// Every game there is, as [name, rounds].
+function everyGame(seed) {
+  const rand = seeded(seed);
+  const out = ["trays", "slices", "trails", "places", "shares", "changes", "clocks", "shapes", "charts", "percents", "areas", "temps", "boxes", "angles", "chances", "averages"].map((g) => [g, Q[g](rand)]);
+  for (const set of new Set(THINGS.map((r) => r.set))) out.push([set, Q.groups(THINGS, set, "which?", rand)]);
+  for (const [, l] of LESSONS) {
+    for (const set of new Set(WORDS.filter((r) => r.lang === l).map((r) => r.set))) out.push([`${l} ${set}`, Q.words(WORDS, l, set, rand)]);
+    for (const set of ["vowels", "consonants"]) if (LETTERS.some((r) => r.lang === l && r.set === set)) out.push([`${l} ${set}`, Q.letters(LETTERS, l, set, rand)]);
+    out.push([`${l} joins`, Q.joins(LETTERS, l, rand)]);
+  }
+  return out;
+}
+
+test("a wrong answer always gets help of its own, short, and never the answer itself", () => {
+  for (let seed = 1; seed < 150; seed++) {
+    for (const [game, rounds] of everyGame(seed)) for (const r of rounds) r.options.forEach((o, i) => {
+      const tip = r.tips[i], where = `${game}: ${r.ask} [${o}] ${tip}`;
+      if (i === r.answer) return assert.equal(tip, "", where);
+      assert.ok(tip.length > 5 && tip.length <= 135, `${tip.length} letters. ${where}`);
+      assert.doesNotMatch(tip, /undefined|NaN|null|\.\.$/, where);
+      if (game !== "boxes") assert.ok(!tip.includes(`= ${right(r)}.`), `gives it away. ${where}`);
+      if (/hello|animals|numbers/.test(game)) assert.ok(!tip.includes(right(r)), `gives it away. ${where}`);
+    });
+  }
+});
+
+test("the help knows the usual slips, and its own sums are right", () => {
+  const seen = new Set();
+  for (let seed = 1; seed < 400; seed++) {
+    for (const [, rounds] of everyGame(seed).slice(0, 16)) for (const r of rounds) r.tips.forEach((tip, i) => {
+      for (const [, a, op, b, c] of tip.matchAll(/(?<![×+−] |\d)(\d+)°? ([+−×]) (\d+)°? = (\d+)/g)) {
+        assert.equal({ "+": +a + +b, "−": a - b, "×": a * b }[op], Number(c), tip);
+        seen.add(op);
+      }
+      if (/^That's (\d+) \+ (\d+)/.test(tip)) assert.equal(String(+RegExp.$1 + +RegExp.$2), r.options[i], tip);
+      if (/hands got swapped/.test(tip)) seen.add("clock");
+      if (/tiles inside\. This/.test(tip)) assert.equal(Number(r.options[i]), r.floor[0] * r.floor[1], seen.add("area") && tip);
+      if (/still pay/.test(tip)) seen.add("pay");
+    });
+  }
+  assert.deepEqual([...seen].sort(), ["+", "area", "clock", "pay", "×", "−"].sort());
+});
+
 test("maths: the clock says the time in words, and quarter to 1 comes after 12", () => {
   const said = {};
   for (let seed = 1; seed < 400; seed++) for (const r of Q.clocks(seeded(seed))) said[right(r)] = r.why;

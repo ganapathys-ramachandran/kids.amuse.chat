@@ -120,7 +120,7 @@
         for (let i = 0; i < total; i++) {
           const wrong = (card.round.answer + 1) % card.round.options.length;
           buttons()[wrong].click();
-          assert(/Not quite/.test(line.textContent) && buttons()[wrong].disabled, line.textContent);
+          assert(line.textContent.includes(`Not quite. ${card.round.tips[wrong]}`) && card.round.tips[wrong] && buttons()[wrong].disabled, line.textContent);
           assert(card.querySelector(".btn.small").hidden, "no Next until it's right");
           const { scrollIntoView } = Element.prototype; // smooth scrolling never moves under the fast-forwarded clock
           Element.prototype.scrollIntoView = function (o) { scrollIntoView.call(this, { ...o, behavior: "instant" }); };
