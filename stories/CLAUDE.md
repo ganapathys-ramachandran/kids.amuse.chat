@@ -154,7 +154,8 @@ Elephants 8. The Daydreamer and the Pot of Flour 9. The Donkey Who Wanted to Sin
 book 3; Dadhipuchcha means curd-tail. The Moon Lake was left out: it opens like number 7). 16. The Little Birds and the Sea (2026-12-29;
 book 1, the tittibha birds. In the old tale Garuda or Vishnu threatens the sea; here Vishnu asks, and the sea is sorry. The chicks at the end are ours). 17. The Bird with Two Heads (2026-12-29; book 2, the Bharunda birds. In the old
 tale the second head takes poison and the bird dies: here it is bitter berries Mother had warned about, a tummy ache, and two sorries. The tortoise and the second fruit are ours). 18. The Friends Who Made a Lion (2026-12-30; book 5, the lion-makers, read in retellings, not in Ryder's own text. In the old
-tale the lion kills the three scholars: here Subuddhi pulls them up into the tree and the lion eats the lunch. The credit says so; the lunch, the pickle and the rabbit are ours). (The Lion and the Mouse is
+tale the lion kills the three scholars: here Subuddhi pulls them up into the tree and the lion eats the lunch. The credit says so; the lunch, the pickle and the rabbit are ours). 19. Three Fish and a Net (2026-12-30; book 1, Ryder's Forethought, Readywit and Fatalist, told from memory of the well-known tale. In the old
+tale the third fish is caught for good: here both lie still, and doing nothing is what he does best. The credit says so; the snacks, the fly and the clouds are ours). (The Lion and the Mouse is
 Aesop, not Panchatantra; The Brahmin and the Mongoose is too sad.) Ideas next: Hindu mythology for kids (Ganesha and the race around the world, Krishna and the butter, Prahlada), Akbar–Birbal,
 Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 30 words; < 700 words a story).
 

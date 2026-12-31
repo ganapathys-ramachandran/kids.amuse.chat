@@ -951,6 +951,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "three-fish",
+  "title": "Three Fish and a Net",
+  "picture": "🐟🐟",
+  "riddle": "Plan heard that a net was coming. Where did she swim that night?",
+  "hint": "It's long, it's wet, and it never stands still.",
+  "answer": "river"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "three-fish",
+  "title": "மூன்று மீன்களும் ஒரு வலையும்",
+  "picture": "🐟🐟",
+  "riddle": "வலை வரப்போகிறது என்று திட்டம் கேட்டது. அன்று இரவு அது எங்கே நீந்திப் போனது?",
+  "hint": "நீளமாக இருக்கும். ஓடிக்கொண்டே இருக்கும். ஆனால் அதற்குக் கால்கள் இல்லை!",
+  "answer": "ஆறு"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
