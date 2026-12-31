@@ -50,6 +50,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - **🙈 By heart** (2026-12-28): a learnt song ended in one plain sentence. Now a light runs along the keys (`lightWave`, off with reduced motion) and the lesson offers
   the same song by heart: notes are question marks, only the first key glows, and a note missed twice glows (`lessonGlows` in `logic.js`), so nobody is stuck.
   The button takes Listen's place, so the keys don't move. Rhythms too. The end counts the glow's help kindly; nothing is kept.
+- **Now with 🎋 Flute** (2026-12-31: nobody thought of playing a learnt song on another instrument): at the end of a song, where the words about it were, a button starts it again
+  on the next instrument in `INSTRUMENTS` (`nextInstrument` in `logic.js`), all the way round. By heart stays by heart, a round keeps its parrot. Not for rhythms.
 - **🦜 Copy the parrot** (2026-12-30: once a child knew the songs there was nothing more to play *with*): an ear game in the lesson box, button under the keys. The parrot plays 2 notes of C D E G A
   (`createParrot`, `parrotPress` in `logic.js`), the child plays them back, and the tune grows by one, up to 10. Keys pressed in the parrot's turn are only sounds. A slip loses nothing: it plays again, and after
   two the keys glow. Any octave counts. (Games has the same idea for drums: Rhythm copycat.)

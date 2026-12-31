@@ -256,7 +256,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 40rem) { /* a phone: two columns of songs and rhythms, so a picture on each doesn't make the list longer */
   :is(#songs, #rhythms) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
   :is(#songs, #rhythms) .chips-group { grid-column: 1 / -1; }
-  :is(#songs, #rhythms) .chip { margin: 0; padding-inline: 0.55rem 0.3rem; font-size: 0.85rem; line-height: 1.2; text-align: left; }
+  :is(#songs, #rhythms) .chip { display: flex; align-items: center; gap: 0.35rem; overflow-wrap: anywhere; margin: 0; padding-inline: 0.55rem 0.3rem; font-size: 0.85rem; line-height: 1.2; text-align: left; }
 }
 .lesson-note.stroke { border-left-width: 5px; }
 .stroke-thom { border-left-color: #7a4a2a; }

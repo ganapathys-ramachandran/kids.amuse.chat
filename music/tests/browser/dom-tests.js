@@ -876,6 +876,33 @@
     assert(!app.lesson.byHeart, "picking the song brings the glow back");
   });
 
+  test("a learnt song on another instrument: offered at the end, all the way round the orchestra", () => {
+    fresh();
+    $("#song-buns").click();
+    assert(!$("#lesson-voice"), "not before the song is learnt");
+    playGlow("song");
+    eq($("#lesson-voice").textContent, "Now with 🎋 Flute");
+    const top = keys()[0].getBoundingClientRect().top - $("#lesson").getBoundingClientRect().top;
+    $("#lesson-voice").click();
+    eq([app.state.voice, app.lesson.piece.id, app.lesson.index, app.lesson.byHeart], ["flute", "buns", 0, false]);
+    eq($("#voice-flute").getAttribute("aria-pressed"), "true", "the instrument's own button knows");
+    assert(!$("#lesson-voice") && /^From /.test($("#lesson-from").textContent), "the words about the song are back");
+    assert(Math.abs(keys()[0].getBoundingClientRect().top - $("#lesson").getBoundingClientRect().top - top) < 30, "the keys stay about where they were");
+    const heard = ["flute"];
+    while (heard.length < L.INSTRUMENTS.length) {
+      playGlow("song");
+      $("#lesson-voice").click();
+      heard.push(app.state.voice);
+    }
+    eq([...heard].sort(), L.INSTRUMENTS.map((i) => i.id).sort(), "every instrument has a turn");
+    $("#song-boat").click();
+    playGlow("song");
+    eq($$("#lesson-from button").length, 2, "a round keeps its parrot");
+    $("#rhythm-" + L.RHYTHMS[0].id).click();
+    playGlow("rhythm");
+    assert(!$("#lesson-voice"), "drums have no other instrument here");
+  });
+
   test("🙈 By heart works for a rhythm, too, and switching the note names tells nothing", () => {
     fresh();
     $("#rhythm-tdtn1").click();

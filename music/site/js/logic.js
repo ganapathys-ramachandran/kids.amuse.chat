@@ -81,6 +81,8 @@
   const INSTRUMENTS = REG.INSTRUMENTS;
   const FAMILIES = REG.FAMILIES;
   const VOICES = INSTRUMENTS.map((i) => i.id);
+  /** The instrument after this one, round and round the whole orchestra. */
+  const nextInstrument = (id) => INSTRUMENTS[(VOICES.indexOf(id) + 1) % INSTRUMENTS.length];
 
   /** Any value to a whole number 0..100; junk (NaN, undefined, text) becomes `fallback`. */
   function pct(v, fallback = 0) {
@@ -793,7 +795,7 @@
   const api = {
     NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
     codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
-    KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, pct, knobParams, faderGain, knobWord,
+    KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, nextInstrument, pct, knobParams, faderGain, knobWord,
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,

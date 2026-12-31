@@ -509,6 +509,19 @@
     return b;
   }
 
+  /* A song you know is a new song on another instrument. Offered at the end, where the words about the song were. */
+  function otherVoiceButton() {
+    const inst = L.nextInstrument(state.voice);
+    const b = button("raga", `Now with ${inst.emoji} ${inst.name}`);
+    b.id = "lesson-voice";
+    b.addEventListener("click", () => {
+      setVoice(inst.id);
+      startAgain(lesson.byHeart);
+      $("lesson-listen").focus({ preventScroll: true }); // this button is gone now
+    });
+    return b;
+  }
+
   const parrotVoice = () => (state.voice === "flute" ? "piano" : "flute"); // never yours, so you can tell the two apart
 
   function parrotSings(e, n, when) {
@@ -887,6 +900,7 @@
     const target = L.lessonTarget(lesson);
     if (lesson.done) {
       $("lesson-status").textContent = applause("notes");
+      $("lesson-from").replaceChildren(otherVoiceButton(), ...(lesson.piece.round ? [roundButton()] : []));
     } else if (lessonHides(lesson.index)) {
       $("lesson-status").textContent = `Note ${lesson.index + 1} of ${lesson.notes.length}: what comes next?`;
     } else {
