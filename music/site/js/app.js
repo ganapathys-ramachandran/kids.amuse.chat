@@ -1015,6 +1015,7 @@
         $("tempo-value").textContent = String(v);
         for (const node of doc.querySelectorAll(".bpm-now")) node.textContent = String(v);
         if (engine) engine.setTempo(v);
+        if (wiped) updateLoopUi(); // the old loop doesn't fit the new speed
       },
     });
     tempo.id = "tempo";
@@ -1204,11 +1205,27 @@
     updateLoopUi();
   }
 
+  // Clear sits between Stop and Save, and one wrong tap took a whole recording: so it turns into Undo until something new
+  // is played (or the loop's length or speed changes). Only in memory, like the loop itself.
+  let wiped = null;
+  const canUndo = () => Boolean(wiped) && !loop.events.length && !L.isRunning(loop) && wiped.len === loop.len;
+
   function clear() {
     stopTransport();
+    wiped = loop.events.length ? { events: loop.events.slice(), len: loop.len } : null;
     loop.events.length = 0;
     renderGrid();
     updateLoopUi();
+  }
+
+  function clearOrUndo(e) {
+    if (e.detail > 1) return; // the second half of a double tap isn't an Undo
+    if (!canUndo()) return clear();
+    loop.events.push(...wiped.events);
+    wiped = null;
+    renderGrid();
+    updateLoopUi();
+    setStatus(`It's back! ${loop.events.length === 1 ? "1 sound" : `${loop.events.length} sounds`} ready to play.`);
   }
 
   function updateLoopUi() {
@@ -1218,7 +1235,11 @@
     $("loop-record").classList.toggle("live", state.recording);
     $("loop-play").disabled = running || n === 0;
     $("loop-stop").disabled = !running;
-    $("loop-clear").disabled = n === 0 && !running;
+    if (n) wiped = null;
+    const undo = canUndo();
+    $("loop-clear").disabled = n === 0 && !running && !undo;
+    $("loop-clear").replaceChildren(el("span", "", undo ? "↶" : "✕"), undo ? " Undo" : " Clear");
+    $("loop-clear").firstChild.setAttribute("aria-hidden", "true");
     $("loop-save").disabled = n === 0 || saving;
     $("loop-tidy").setAttribute("aria-pressed", String(state.tidy));
     const sounds = n === 1 ? "1 sound" : `${n} sounds`;
@@ -1226,7 +1247,7 @@
     else if (state.recording) setStatus(n ? `Recording… ${sounds} so far. Tap Record again to stop.` : "Recording! Play along with the clicks.");
     else if (running) setStatus(`Looping ${sounds}. Jam along, or tap Record to add more.`);
     else if (n) setStatus(`Stopped. ${sounds} ready to play.`);
-    else setStatus("Empty loop. Tap Record, then play something!");
+    else setStatus(undo ? "All gone! Was that a mistake? Tap Undo." : "Empty loop. Tap Record, then play something!");
   }
 
   /* ---------- Save my song ---------- */
@@ -1264,7 +1285,7 @@
     $("loop-record").addEventListener("click", toggleRecord);
     $("loop-play").addEventListener("click", play);
     $("loop-stop").addEventListener("click", stop);
-    $("loop-clear").addEventListener("click", clear);
+    $("loop-clear").addEventListener("click", clearOrUndo);
     $("loop-save").addEventListener("click", saveSong);
     $("loop-tidy").addEventListener("click", () => {
       state.tidy = !state.tidy;
@@ -1339,6 +1360,8 @@
     held: () => held.size,
     reset() {
       clear();
+      wiped = null;
+      updateLoopUi();
       releaseAll();
       hushHello();
       stopLesson();

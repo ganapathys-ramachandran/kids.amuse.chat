@@ -80,7 +80,7 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   plays, with a note why), metronome, and a 16-step grid per drum of the current kit. Grid hits are
   loop events with `grid: true` and play in every bar; 🎲 **Give me a beat** (2026-12-30; `BEATS` in `logic.js`) fills and plays a ready-made one to change; the playhead lights the current column.
 - **Loop**: Record (overdubs, clicks while recording or with the metronome on), Play, Stop, Clear
-  (also clears the grid), "Tidy timing". In memory only; gone on reload.
+  (also clears the grid; it turns into Undo until something new is played or the speed or length changes, 2026-12-31), "Tidy timing". In memory only; gone on reload.
 - **Save my song** (v4, 2026-12-06, user asked for a way to download what they played): `#loop-save`
   in the loop bar. `logic.js` `exportPlan` (the loop twice round plus a 2 s tail for echoes, fewer
   passes if it would pass 60 s), `AmuseSound.renderLoop` (OfflineAudioContext with the live knobs,

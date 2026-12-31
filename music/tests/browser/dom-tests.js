@@ -458,7 +458,33 @@
     $("#loop-clear").click();
     eq(app.loop.events.length, 0);
     eq(app.loop.startedAt, null);
-    assert($("#loop-play").disabled && $("#loop-clear").disabled);
+    assert($("#loop-play").disabled);
+  });
+
+  test("a wrong tap on Clear can be undone, until something new is played", async () => {
+    fresh();
+    const press = (detail = 1) => $("#loop-clear").dispatchEvent(new MouseEvent("click", { bubbles: true, detail }));
+    const says = () => $("#loop-clear").textContent;
+    app.loop.events.push({ type: "drum", drum: "kick", at: 0.5 }, { type: "note", midi: 60, voice: "piano", at: 1, dur: 0.2 });
+    $("#loop-play").disabled = false;
+    $("#loop-play").click();
+    eq(says(), "✕ Clear");
+    press();
+    eq(app.loop.events.length, 0);
+    eq(says(), "↶ Undo");
+    assert(!$("#loop-clear").disabled && /Undo/.test($("#loop-status").textContent), $("#loop-status").textContent);
+    press(2);
+    eq(app.loop.events.length, 0, "the second half of a double tap does nothing");
+    press();
+    eq(app.loop.events.map((e) => e.at).join(), "0.5,1", "all of it is back");
+    eq($("#loop-status").textContent, "It's back! 2 sounds ready to play.");
+    assert(!$("#loop-play").disabled && says() === "✕ Clear" && app.loop.startedAt === null);
+    press();
+    const slow = $("#tempo").getAttribute("aria-valuenow");
+    $("#tempo").setValue(Number(slow) + 10);
+    assert($("#loop-clear").disabled && says() === "✕ Clear", "a loop of another speed doesn't come back");
+    fresh();
+    assert($("#loop-clear").disabled && says() === "✕ Clear", "nothing to undo on an empty loop");
   });
 
   test("the metronome clicks on every beat while recording, louder on beat 1 of each bar", async () => {
