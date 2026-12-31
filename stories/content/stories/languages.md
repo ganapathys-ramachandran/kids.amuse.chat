@@ -39,3 +39,6 @@ for it is added here, its pages use the English words. {n} is a number.
 | tonightHeading | 🌙 A story for tonight | 🌙 இன்றிரவுக்கு ஒரு கதை |
 | tonightGo | Read it together | சேர்ந்து படிக்கலாம் |
 | tonightMore | 🔀 Another one | 🔀 வேறொரு கதை |
+| animalsHeading | 🐾 Find an animal | 🐾 ஒரு விலங்கைத் தேடுங்கள் |
+| animalsHow | Tap one, and see its stories. | ஒன்றைத் தொடுங்கள். அதன் கதைகள் வரும். |
+| animals | 🐘 Elephants · 🐒 Monkeys · 🦁 Lions · 🐭 Mice · 🐦🐣🕊️ Birds · 🦊🐺 Jackals · 🐎🐴 Horses · 🐄🐮🐂🐃 Cows and bulls · 🦚 Peacocks · 🦅 Eagles · 🦌 Deer · 🐢 Tortoises · 🐟🐠🦈 Fish · 🐍 Snakes · 🐕 Dogs · 🐗 Pigs · 🦢 Swans · 🦜 Parrots | 🐘 யானை · 🐒 குரங்கு · 🦁 சிங்கம் · 🐭 எலி · 🐦🐣🕊️ பறவை · 🦊🐺 நரி · 🐎🐴 குதிரை · 🐄🐮🐂🐃 மாடு · 🦚 மயில் · 🦅 கழுகு · 🦌 மான் · 🐢 ஆமை · 🐟🐠🦈 மீன் · 🐍 பாம்பு · 🐕 நாய் · 🐗 பன்றி · 🦢 அன்னம் · 🦜 கிளி |

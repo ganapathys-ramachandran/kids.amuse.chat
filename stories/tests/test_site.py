@@ -140,6 +140,27 @@ class StoriesSiteTests(unittest.TestCase):
             night = re.search(r'<nav[^>]+>\s*<a class="night" href="#tonight"><span aria-hidden="true">🌙</span> ([^<]+)</a>', nav.group(0))
             self.assertIn(f'<h2 id="tonight-h">🌙 {night.group(1)}</h2>', html, rel)
 
+    def test_find_an_animal(self):
+        # For a child who can't read yet: tap 🐘, and the stories with an elephant in them open below. Only links and :target, no JavaScript.
+        for rel, code in SHELVES.items():
+            html = self.pages[rel].html
+            section = re.search(r'<section class="animals" id="animals".*?</section>', html, re.S).group(0)
+            self.assertIn('class="find" href="#animals"', html, rel)
+            taps = re.findall(r'<a href="#(animal-[a-z-]+)" aria-label="([^"]+)">([^<]+)</a>', section)
+            self.assertGreaterEqual(len(taps), 18, rel)
+            self.assertEqual([(i, n, f) for i, f, n in re.findall(r'id="(animal-[a-z-]+)">\s*<h3><span aria-hidden="true">([^<]+)</span> ([^<]+) <small>', section)], taps, rel)
+            for ident, name, face in taps:
+                block = re.search(rf'id="{ident}">.*?</ul>', section, re.S).group(0)
+                links = re.findall(r'<li><a href="([^"]+)">', block)
+                self.assertGreaterEqual(len(links), 2, f"{rel}: {name}: one story is not a choice")
+                self.assertEqual(len(links), len(set(links)), f"{rel}: {name}")
+                for href in links:
+                    page = (SITE / rel).parent / href / "index.html"
+                    self.assertTrue(page.is_file(), f"{rel}: {href}")
+            self.assertIn("panchatantra/clever-rabbit/", re.search(r'id="animal-lions">.*?</ul>', section, re.S).group(0), rel)
+        en, ta = (re.findall(r'#(animal-[a-z-]+)"', self.pages[r].html) for r in SHELVES)
+        self.assertEqual(en, ta, "the same animals in both languages")
+
     def test_proverb_of_the_day_lists_every_proverb_with_one_showing(self):
         # User, 2026-12-07: "proverb of the day through Thenkachi Ko. Swaminathan stories" (our own stories in
         # his spirit, credited). Every proverb is in the card list; the first shows without JavaScript.

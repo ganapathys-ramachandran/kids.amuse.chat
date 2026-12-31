@@ -45,6 +45,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   Ramayana's battle, the toothache, the hunters' trap, the shouting man, the pen that breaks. **🔀 Another one** (2026-12-30) above the card is for "we know that one":
   the next gentle story, never today's proverb. Nothing is remembered; putting the phone down for a moment keeps the card, a new day starts afresh.
 
+- **🐾 Find an animal** (loop, 2026-12-30): under tonight's story, for a child who can't read yet: tap 🐘 and its stories open below (links and `:target`, no JavaScript). An animal's stories are
+  those with its emoji on the cover or a page heading; the animals and their names are the row `animals` in `languages.md` (first emoji = the button, the others count too; the same order in every column).
+
 ## No reading aloud (user, 2026-12-07: "Voice is not right. Remove voice option for stories")
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the
   speech engine and show no listen buttons. If narration comes back, it should be recorded human audio.

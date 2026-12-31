@@ -181,6 +181,20 @@ a.corner:hover { border-color: var(--accent); }
 .potd h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
 .potd-more { margin: 0 0 0.6rem; }
 .potd-more[hidden] { display: none; }
+/* 🐾 Find an animal: tap one (a link), and its stories open under the animals. The animals stay in sight, for the next tap. */
+.animals { --chip: 3rem; margin: 1rem 0 1.4rem; scroll-margin-top: 7rem; }
+.animals h2 { font-size: 1.3rem; margin: 0 0 0.2rem; }
+.animals-how { margin: 0 0 0.5rem; color: var(--muted); }
+.animal-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--chip), 1fr)); gap: 0.35rem; }
+.animal-row a { display: grid; place-items: center; height: var(--chip); border: 2px solid var(--rule); border-radius: 0.8rem; background: var(--card); font-size: 1.7rem; line-height: 1; text-decoration: none; }
+.animal-row a:hover, .animal-row a:focus-visible { border-color: var(--accent); }
+.animal { display: none; scroll-margin-top: 17.8rem; } /* the header and three rows of animals */
+.animal:target { display: block; }
+.animal h3 { font-size: 1.1rem; margin: 0.7rem 0 0.3rem; }
+.animal h3 small { color: var(--muted); font-weight: 400; }
+.animal ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.35rem 0.8rem; }
+.animal li a { display: block; padding: 0.55rem 0.7rem; border: 2px solid var(--rule); border-radius: 0.8rem; background: var(--card); color: var(--fg); font-weight: 700; text-decoration: none; }
+.animal li a:hover { border-color: var(--accent); }
 .potd-list { list-style: none; margin: 0; padding: 0; }
 .potd-list > li { display: none; }
 .potd-list > li.today { display: block; }

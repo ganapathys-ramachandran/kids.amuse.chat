@@ -45,7 +45,7 @@ STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
 UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "retell", "retellHow", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
-           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "tonightMore", "bookshelf")
+           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "tonightMore", "animalsHeading", "animalsHow", "animals", "bookshelf")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
 SHELF_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor")
@@ -902,7 +902,8 @@ def stories_for(part: Path) -> dict[Path, str]:
         # Buttons to the bookshelf: the two daily cards fill a phone's first screen, and the books are below them.
         icon, _, name = word("tonightHeading", code).partition(" ")  # first: at bedtime nobody wants to choose a shelf
         jump = "\n".join([f'    <nav class="jump" aria-label="{esc(word("bookshelf", code))}">']
-                         + [f'      <a class="night" href="#tonight"><span aria-hidden="true">{esc(icon)}</span> {esc(name)}</a>']
+                         + [f'      <a class="night" href="#tonight"><span aria-hidden="true">{esc(icon)}</span> {esc(name)}</a>',
+                            '      <a class="find" href="#animals"><span aria-hidden="true">{}</span> {}</a>'.format(*map(esc, word("animalsHeading", code).split(" ", 1)))]
                          + [f'      <a href="#cat-{key}"><span aria-hidden="true">{esc(row["emoji"])}</span> {esc(row.get(code) or row["en"])}</a>'
                             for key, row in categories.items() if key in shown and row["under"] == "-"] + ["    </nav>"])
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))
@@ -927,12 +928,34 @@ def stories_for(part: Path) -> dict[Path, str]:
                     f'      <h2 id="{ident}-h">{esc(word(ident + "Heading", code))}</h2>\n{more}      <ul class="potd-list">\n'
                     + "\n".join(items) + "\n      </ul>\n    </section>") if items else ""
 
+        # 🐾 Find an animal: for a child who can't read yet. An animal's stories are those with its little picture on the cover or on a page.
+        # The links and :target (styles.css) do it all without JavaScript.
+        def animals_html(told: list) -> str:
+            buttons, lists = [], []
+            for english, here in zip(word("animals", "en").split(" · "), word("animals", code).split(" · ")):
+                faces, _, name = here.partition(" ")
+                ident = "animal-" + english.partition(" ")[2].lower().replace(" ", "-")
+                kinds = set(faces) - {"\ufe0f"}
+                rows = []
+                for book, story in told:
+                    v = story["versions"][code]
+                    if kinds & set(v["meta"]["emoji"] + "".join(p["art"] for p in v["pages"])):
+                        href = f'{book["id"]}/{story["id"]}/' if en else f'../{book["id"]}/{story["id"]}/{code}/'
+                        rows.append(f'          <li><a href="{href}"><span aria-hidden="true">{esc(v["meta"]["emoji"])}</span> {esc(v["meta"]["title"])}</a></li>')
+                if rows:
+                    buttons.append(f'        <a href="#{ident}" aria-label="{esc(name)}">{esc(faces[0])}</a>')
+                    lists.append(f'      <div class="animal" id="{ident}">\n        <h3><span aria-hidden="true">{esc(faces[0])}</span> {esc(name)} '
+                                 f'<small>{esc(word("stories", code).replace("{n}", str(len(rows))))}</small></h3>\n        <ul>\n' + "\n".join(rows) + "\n        </ul>\n      </div>")
+            return (f'    <section class="animals" id="animals" aria-labelledby="animals-h">\n      <h2 id="animals-h">{esc(word("animalsHeading", code))}</h2>\n'
+                    f'      <p class="animals-how">{esc(word("animalsHow", code))}</p>\n      <div class="animal-row">\n'
+                    + "\n".join(buttons) + "\n      </div>\n" + "\n".join(lists) + "\n    </section>") if buttons else ""
+
         told = [(b, s) for b in books for s in b["stories"] if code in s["versions"]]
         proverbs = [(b["id"], s) for b, s in told if b["daily"]]
         potd = day_card("potd", spread(proverbs, lambda x: x[1]["versions"][code]["meta"].get("by")))
         gentle = [(b, s) for b, s in told if any(v["meta"].get("bedtime") for v in s["versions"].values())]
         tonight = day_card("tonight", [(b["id"], s) for b, s in spread(gentle, lambda x: not x[0]["daily"])])
-        values = {**site, "potd": potd, "tonight": tonight, "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
+        values = {**site, "potd": potd, "tonight": tonight, "animals": animals_html(told), "lang": code, "root": root, "count": f"/{site['part']}" + ("" if en else f"/{code}"),
                   "pageTitle": esc(word("shelfTitle", code)), "description": esc(word("shelfDescription", code)),
                   "heading": esc(word("heading", code)), "lead": esc(word("lead", code)), "langs": lang_menu, "jump": jump,
                   "shelves": "\n".join(shelves), "backHome": esc(word("backHome", code))}
