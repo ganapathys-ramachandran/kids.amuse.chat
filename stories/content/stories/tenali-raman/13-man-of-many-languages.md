@@ -7,7 +7,7 @@ ask: What do you say when you're half asleep, or when you stub your toe?
 riddle: It's light as air, it once could fly, and it can make a sleeping man giggle. What did Raman bring?
 hint: A peacock has many beautiful ones.
 answer: feather
-credit: A well-known Tenali Raman tale; some people tell it of other clever men, too. In the old story Raman stamps on the visitor's foot. The feather and the five more minutes are ours.
+credit: A well-known Tenali Raman tale; some people tell it of other clever men, too. In the old story Raman stamps on the visitor's foot. The feather, the five more minutes and the Tamil are our idea.
 ---
 
 ## 👑🚪
