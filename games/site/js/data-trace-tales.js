@@ -227,6 +227,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "golden-garden",
+  "title": "The Golden Garden in the Cave",
+  "picture": "🐒✨",
+  "riddle": "Which wet bird showed Hanuman that there was water in the cave?",
+  "hint": "It is white, with a long, long neck.",
+  "answer": "swan"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "golden-garden",
+  "title": "குகைக்குள் ஒரு தங்கத் தோட்டம்",
+  "picture": "🐒✨",
+  "riddle": "குகைக்குள் தண்ணீர் இருப்பதை அனுமனுக்குக் காட்டிய நனைந்த பறவை எது?",
+  "hint": "அது வெள்ளையாக இருக்கும். அதன் கழுத்து மிகவும் நீளம்.",
+  "answer": "அன்னம்"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "sampati",
   "title": "The Old Eagle by the Sea",
   "picture": "🦅🌅",
