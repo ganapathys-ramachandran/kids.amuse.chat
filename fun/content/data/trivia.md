@@ -81,6 +81,15 @@ and won't change soon. Wrong answers can be silly, but must be clearly wrong.
 | 💡 Inventions | Which language gave us the word shampoo? | Hindi | French | Japanese | It comes from *champo*, which means press and rub. A head massage came first, and the soap much later. |
 | 💡 Inventions | Where was paper first made? | China | Canada | Australia | About 2,000 years ago, from things like tree bark, old rags and fishing nets. |
 | 💡 Inventions | Who wrote down the first rules for sums with zero? | Brahmagupta, in India | A robot | Nobody at all | That was in the year 628. Zero may look like nothing, but try writing 100 without it! |
+| 🐓 Animal talk | In Japan, who says “wan wan”? | A dog | A duck | A train | Dogs bark the same everywhere. It's people who write it down differently! Can you bark in Japanese? |
+| 🐓 Animal talk | In France, who says “cocorico”? | A rooster | A cat | A chocolate cake | Say it: koh-koh-ree-KOH! It's the French cock-a-doodle-doo. |
+| 🐓 Animal talk | In France, who says “coin coin”? | A duck | A piggy bank | A mouse | It sounds a bit like kwan kwan. That's how a French duck quacks! |
+| 🐓 Animal talk | In Germany, who says “summ, summ”? | A bee | A cow | A sleepy bear | The S sounds like a Z, so it really buzzes: zoomm, zoomm! |
+| 🐓 Animal talk | In Korea, who says “ya-ong”? | A cat | A dog | A frog | Say it slowly: yaaa-ong. Now it sounds just like a cat who wants dinner! |
+| 🐓 Animal talk | What does a rooster say in Tamil? | Kokkarakko! | Vanakkam! | Two idlis, please! | And in Hindi it's kukdoo-koo! Which one is best for waking somebody up? |
+| 🐓 Animal talk | In Japan, who says “buu buu”? | A pig | A ghost | A sheep | It's how a Japanese pig oinks. Not scary at all! |
+| 🐓 Animal talk | In Turkey, who says “hav hav”? | A dog | A hen | A goat | Say it: huv huv! Many languages have their own word for a bark: French dogs say ouaf (waff). |
+| 🐓 Animal talk | In Korea, who says “wing wing”? | A bee | An aeroplane | A penguin | It's the Korean buzz buzz. And it has wings, too! |
 | 🌿 Plants | What does a touch-me-not do when you tickle it? | It folds its leaves | It giggles | It runs away | Water rushes out of tiny bumps on its stalks, and the leaves droop. Wait a few minutes, and it opens up again. |
 | 🌿 Plants | Which plant counts before it snaps shut? | The Venus flytrap | The rose | The potato | One touch may be a raindrop, so it waits. Two touches in about 20 seconds? *Snap!* That's probably an insect. |
 | 🌿 Plants | In Kolkata there's a "forest" that is really… | One single tree | A painting | Lots of umbrellas | It's a huge old banyan. Its branches send down thousands of roots, and each one looks like another trunk. |

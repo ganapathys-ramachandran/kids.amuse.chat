@@ -580,6 +580,78 @@
   "why": "That was in the year 628. Zero may look like nothing, but try writing 100 without it!"
  },
  {
+  "topic": "🐓 Animal talk",
+  "question": "In Japan, who says “wan wan”?",
+  "right": "A dog",
+  "wrong1": "A duck",
+  "wrong2": "A train",
+  "why": "Dogs bark the same everywhere. It's people who write it down differently! Can you bark in Japanese?"
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In France, who says “cocorico”?",
+  "right": "A rooster",
+  "wrong1": "A cat",
+  "wrong2": "A chocolate cake",
+  "why": "Say it: koh-koh-ree-KOH! It's the French cock-a-doodle-doo."
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In France, who says “coin coin”?",
+  "right": "A duck",
+  "wrong1": "A piggy bank",
+  "wrong2": "A mouse",
+  "why": "It sounds a bit like kwan kwan. That's how a French duck quacks!"
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In Germany, who says “summ, summ”?",
+  "right": "A bee",
+  "wrong1": "A cow",
+  "wrong2": "A sleepy bear",
+  "why": "The S sounds like a Z, so it really buzzes: zoomm, zoomm!"
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In Korea, who says “ya-ong”?",
+  "right": "A cat",
+  "wrong1": "A dog",
+  "wrong2": "A frog",
+  "why": "Say it slowly: yaaa-ong. Now it sounds just like a cat who wants dinner!"
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "What does a rooster say in Tamil?",
+  "right": "Kokkarakko!",
+  "wrong1": "Vanakkam!",
+  "wrong2": "Two idlis, please!",
+  "why": "And in Hindi it's kukdoo-koo! Which one is best for waking somebody up?"
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In Japan, who says “buu buu”?",
+  "right": "A pig",
+  "wrong1": "A ghost",
+  "wrong2": "A sheep",
+  "why": "It's how a Japanese pig oinks. Not scary at all!"
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In Turkey, who says “hav hav”?",
+  "right": "A dog",
+  "wrong1": "A hen",
+  "wrong2": "A goat",
+  "why": "Say it: huv huv! Many languages have their own word for a bark: French dogs say ouaf (waff)."
+ },
+ {
+  "topic": "🐓 Animal talk",
+  "question": "In Korea, who says “wing wing”?",
+  "right": "A bee",
+  "wrong1": "An aeroplane",
+  "wrong2": "A penguin",
+  "why": "It's the Korean buzz buzz. And it has wings, too!"
+ },
+ {
   "topic": "🌿 Plants",
   "question": "What does a touch-me-not do when you tickle it?",
   "right": "It folds its leaves",

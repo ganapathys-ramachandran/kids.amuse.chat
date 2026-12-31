@@ -19,7 +19,7 @@ test("groups are the buttons: they come from the table, in order, and fit on one
   assert.deepEqual(L.groups([{ k: "b" }, { k: "a" }, { k: "b" }], "k"), ["b", "a"]);
   for (const [rows, key] of [[JOKES, "kind"], [TRIVIA, "topic"]]) {
     const g = L.groups(rows, key);
-    assert.ok(g.length >= 4 && g.length <= 9, String(g));
+    assert.ok(g.length >= 4 && g.length <= 10, String(g)); // ten just fit a 375x553 phone: look at one before adding more
   }
 });
 
