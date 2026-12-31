@@ -39,6 +39,21 @@
   "clue": "Long ears, loves carrots 🐰"
  },
  {
+  "theme": "Animals",
+  "word": "PARROT",
+  "clue": "It may say your own words back to you 🦜"
+ },
+ {
+  "theme": "Animals",
+  "word": "TURTLE",
+  "clue": "Carries its house on its back 🐢"
+ },
+ {
+  "theme": "Animals",
+  "word": "PEACOCK",
+  "clue": "Opens a fan with a hundred eyes 🦚"
+ },
+ {
   "theme": "Food",
   "word": "IDLY",
   "clue": "A soft, round rice cake 🍚"
@@ -72,6 +87,16 @@
   "theme": "Food",
   "word": "BANANA",
   "clue": "A yellow fruit in a bunch 🍌"
+ },
+ {
+  "theme": "Food",
+  "word": "LEMON",
+  "clue": "So sour that your face folds up 🍋"
+ },
+ {
+  "theme": "Food",
+  "word": "NOODLES",
+  "clue": "Long, slippery, and fun to slurp 🍜"
  },
  {
   "theme": "Space",
@@ -109,6 +134,21 @@
   "clue": "Our nearest star ☀️"
  },
  {
+  "theme": "Space",
+  "word": "EARTH",
+  "clue": "You're standing on it 🌍"
+ },
+ {
+  "theme": "Space",
+  "word": "SATURN",
+  "clue": "The planet with the famous rings 🪐"
+ },
+ {
+  "theme": "Space",
+  "word": "GALAXY",
+  "clue": "A giant family of stars. Ours is the Milky Way 🌌"
+ },
+ {
   "theme": "Coding",
   "word": "LOOP",
   "clue": "Do it again and again 🔁"
@@ -137,6 +177,31 @@
   "theme": "Coding",
   "word": "DATA",
   "clue": "Examples AI learns from 📊"
+ },
+ {
+  "theme": "Coding",
+  "word": "MOUSE",
+  "clue": "It clicks, but it doesn't eat cheese 🖱️"
+ },
+ {
+  "theme": "Coding",
+  "word": "SCREEN",
+  "clue": "You're looking at one 📱"
+ },
+ {
+  "theme": "Coding",
+  "word": "BUTTON",
+  "clue": "Press me! 🔘"
+ },
+ {
+  "theme": "Coding",
+  "word": "LAPTOP",
+  "clue": "A computer that folds up like a book 💻"
+ },
+ {
+  "theme": "Coding",
+  "word": "INPUT",
+  "clue": "What you tell the computer ⌨️"
  },
  {
   "theme": "Music",
@@ -174,6 +239,21 @@
   "clue": "A tune with words in it 🎤"
  },
  {
+  "theme": "Music",
+  "word": "TRUMPET",
+  "clue": "Shiny and loud, and you blow it 🎺"
+ },
+ {
+  "theme": "Music",
+  "word": "BELL",
+  "clue": "Ding-dong! 🔔"
+ },
+ {
+  "theme": "Music",
+  "word": "SITAR",
+  "clue": "It has a very long neck, and it's from India 🎶"
+ },
+ {
   "theme": "Kitchen",
   "word": "SPOON",
   "clue": "Best friend of soup and ice cream 🥄"
@@ -207,6 +287,21 @@
   "theme": "Kitchen",
   "word": "FRIDGE",
   "clue": "The coldest cupboard in the house 🧊"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "FORK",
+  "clue": "It has teeth, but it can't chew 🍴"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "SINK",
+  "clue": "Where the dirty plates wait for you 🚰"
+ },
+ {
+  "theme": "Kitchen",
+  "word": "JUG",
+  "clue": "Full of water, with a handle and a lip 🥛"
  },
  {
   "theme": "Garden",
@@ -244,6 +339,26 @@
   "clue": "Red and juicy, and really a fruit 🍅"
  },
  {
+  "theme": "Garden",
+  "word": "ROSE",
+  "clue": "Smells lovely, but mind the thorns 🌹"
+ },
+ {
+  "theme": "Garden",
+  "word": "BEE",
+  "clue": "It dances to tell its friends where the flowers are 🐝"
+ },
+ {
+  "theme": "Garden",
+  "word": "LADYBIRD",
+  "clue": "A red beetle with a dotted coat 🐞"
+ },
+ {
+  "theme": "Garden",
+  "word": "GRASS",
+  "clue": "Green, and it tickles your bare feet 🌿"
+ },
+ {
   "theme": "Weather",
   "word": "RAIN",
   "clue": "Time for boots and puddles 🌧️"
@@ -274,6 +389,26 @@
   "clue": "Sun and showers make seven colours 🌈"
  },
  {
+  "theme": "Weather",
+  "word": "ICICLE",
+  "clue": "Water that froze while it was dripping 🧊"
+ },
+ {
+  "theme": "Weather",
+  "word": "SUNNY",
+  "clue": "Hat on, please! ☀️"
+ },
+ {
+  "theme": "Weather",
+  "word": "FROST",
+  "clue": "It draws ferns on a cold window ❄️"
+ },
+ {
+  "theme": "Weather",
+  "word": "THUNDER",
+  "clue": "Boom! The sky's own drum ⚡"
+ },
+ {
   "theme": "Sea",
   "word": "WHALE",
   "clue": "The biggest one is as heavy as many elephants 🐋"
@@ -302,6 +437,26 @@
   "theme": "Sea",
   "word": "OCTOPUS",
   "clue": "Eight arms and three hearts 🐙"
+ },
+ {
+  "theme": "Sea",
+  "word": "SHRIMP",
+  "clue": "Tiny, with a lot of legs 🦐"
+ },
+ {
+  "theme": "Sea",
+  "word": "ISLAND",
+  "clue": "Land with water all round it 🏝️"
+ },
+ {
+  "theme": "Sea",
+  "word": "DOLPHIN",
+  "clue": "It jumps, clicks and whistles 🐬"
+ },
+ {
+  "theme": "Sea",
+  "word": "ANCHOR",
+  "clue": "It keeps a ship from wandering off ⚓"
  },
  {
   "theme": "Body",
@@ -337,6 +492,101 @@
   "theme": "Body",
   "word": "HEART",
   "clue": "It goes thump, thump, all day long ❤️"
+ },
+ {
+  "theme": "Body",
+  "word": "TONGUE",
+  "clue": "It tastes, and it trips over twisters 👅"
+ },
+ {
+  "theme": "Body",
+  "word": "ANKLE",
+  "clue": "It joins your foot to your leg 🦶"
+ },
+ {
+  "theme": "Body",
+  "word": "SHOULDER",
+  "clue": "A good place for a parrot, or a friend's head 🦜"
+ },
+ {
+  "theme": "On the road",
+  "word": "TRAIN",
+  "clue": "Choo-choo, on two long rails 🚂"
+ },
+ {
+  "theme": "On the road",
+  "word": "BUS",
+  "clue": "Room for the whole class 🚌"
+ },
+ {
+  "theme": "On the road",
+  "word": "BIKE",
+  "clue": "Two wheels, and your own legs 🚲"
+ },
+ {
+  "theme": "On the road",
+  "word": "TRUCK",
+  "clue": "Big and strong, and carries heavy things 🚚"
+ },
+ {
+  "theme": "On the road",
+  "word": "BRIDGE",
+  "clue": "A road that walks over water 🌉"
+ },
+ {
+  "theme": "On the road",
+  "word": "WHEEL",
+  "clue": "Round, and it goes round 🚗"
+ },
+ {
+  "theme": "On the road",
+  "word": "TICKET",
+  "clue": "Show it before you ride 🎫"
+ },
+ {
+  "theme": "On the road",
+  "word": "SCOOTER",
+  "clue": "One foot on, one foot pushes 🛴"
+ },
+ {
+  "theme": "Festivals",
+  "word": "LAMP",
+  "clue": "A little flame that lights up Deepavali 🪔"
+ },
+ {
+  "theme": "Festivals",
+  "word": "KITE",
+  "clue": "It dances in the wind on a string 🪁"
+ },
+ {
+  "theme": "Festivals",
+  "word": "GIFT",
+  "clue": "A surprise in pretty paper 🎁"
+ },
+ {
+  "theme": "Festivals",
+  "word": "SWEETS",
+  "clue": "Laddus, jalebis, and sticky fingers 🍬"
+ },
+ {
+  "theme": "Festivals",
+  "word": "CANDLE",
+  "clue": "Blow it out, and make a wish 🕯️"
+ },
+ {
+  "theme": "Festivals",
+  "word": "LANTERN",
+  "clue": "Paper outside, light inside 🏮"
+ },
+ {
+  "theme": "Festivals",
+  "word": "RANGOLI",
+  "clue": "A pattern of colours at the front door 🎨"
+ },
+ {
+  "theme": "Festivals",
+  "word": "PONGAL",
+  "clue": "The pot boils over, and everybody cheers! 🍲"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

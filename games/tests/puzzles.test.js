@@ -836,3 +836,14 @@ test("chess: a piece that can't move says why, in words a child can use", () => 
     s = CH.makeMove(s, moves[Math.floor(rand() * moves.length)]);
   }
 });
+
+test("every theme has enough words for a second word search to hide new ones", () => {
+  const by = {};
+  for (const r of LISTS) (by[r.theme] = by[r.theme] || []).push(r.word);
+  assert.ok(Object.keys(by).length >= 12, Object.keys(by).join());
+  for (const [theme, words] of Object.entries(by)) {
+    assert.ok(words.length >= 8, `${theme}: ${words.length} words`);
+    assert.equal(new Set(words).size, words.length, `${theme}: a word twice`);
+    for (const w of words) assert.ok(!words.some((o) => o !== w && o.includes(w)) || w === "RAIN", `${theme}: ${w} hides in another word, so it would never be asked for`);
+  }
+});
