@@ -1,5 +1,5 @@
 ---
-title: 11. The Prince with the Big Words
+title: 12. The Prince with the Big Words
 emoji: 🗣️🐄
 summary: Prince Uttara says he can beat a whole army alone. Then he sees the army. Luckily, his driver isn't who he thinks.
 moral: Everybody is scared sometimes. Brave is what you do next, and honest is what you say afterwards.

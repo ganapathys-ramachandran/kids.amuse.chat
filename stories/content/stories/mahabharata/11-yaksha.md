@@ -1,5 +1,5 @@
 ---
-title: 10. The Questions at the Lake
+title: 11. The Questions at the Lake
 emoji: ❓🌊
 summary: The thirsty brothers find a lake guarded by a mysterious voice. Only Yudhishthira stops to answer its questions.
 moral: Listen carefully and think before you act; wisdom and fairness matter most.

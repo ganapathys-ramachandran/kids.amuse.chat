@@ -1,5 +1,5 @@
 ---
-title: 9. Savitri's Clever Wish
+title: 10. Savitri's Clever Wish
 emoji: 👸👣
 summary: Yama has come for Prince Satyavan. Savitri walks behind him, one step after another, and she talks. And Yama likes the way she talks!
 moral: Be brave, be kind with your words, and think well before you wish.

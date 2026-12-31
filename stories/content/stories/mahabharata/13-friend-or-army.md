@@ -1,5 +1,5 @@
 ---
-title: 12. An Army, or a Friend?
+title: 13. An Army, or a Friend?
 emoji: 😴🛏️
 summary: Arjuna and his cousin both race to Krishna for help. But Krishna is having a nap, and he has only two things to give.
 moral: When things get hard, a good friend beside you is worth more than a whole army.

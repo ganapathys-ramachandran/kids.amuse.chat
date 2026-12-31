@@ -1,5 +1,5 @@
 ---
-title: 8. Damayanti and the Five Nalas
+title: 9. Damayanti and the Five Nalas
 emoji: 🦢👑
 summary: A golden swan carries messages between Nala and Damayanti. But on the big day there are five Nalas in the hall, all exactly the same!
 moral: Look carefully and gently. The real thing shows in the small things.
