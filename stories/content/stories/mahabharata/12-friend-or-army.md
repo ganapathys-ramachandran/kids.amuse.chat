@@ -26,7 +26,7 @@ Duryodhana got there first. Right behind Krishna's head stood a grand golden sea
 Then Arjuna came in. He didn't look for a seat at all. He stood at the foot of the bed, put his hands together, and waited. Nobody said a word. It was a very long nap.
 
 ## 👀😊
-At last Krishna opened his eyes. And who do you see first when you wake up? Whoever is standing at your feet! "Arjuna!" he said, and smiled. "Ahem," said a voice behind his pillow. "I was here first."
+At last Krishna opened his eyes. And who do you see first when you wake up? Whoever is standing at your feet! "Arjuna!" he said, and smiled. "Ahem," said a voice behind his pillow. Duryodhana had jumped up from his golden seat, with his arms still folded. "I was here first."
 
 ## ⚖️🎁
 "You came first, and I saw Arjuna first," said Krishna. "So I'll help you both. One of you can have my army. It's huge, and very strong. The other can have me, just me. I won't fight, and I won't carry a bow. The younger one chooses first."

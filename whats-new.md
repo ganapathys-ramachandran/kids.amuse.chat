@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 😴 | An army, or a friend? | Shh! Krishna is having a nap. | stories/mahabharata/friend-or-army/ |
 | 2026-12-31 | 💬 | Games in 6 languages | 91 of them! Tamil, Hindi, Mandarin… | study/ |
 | 2026-12-31 | 🍲 | The pots with babies | three big pots, and a baby in each! | stories/tenali-raman/pots-that-had-babies/ |
 | 2026-12-31 | 🎲 | Mix two up | have a tail, or hug a cloud? Both! | fun/rather/ |
@@ -16,6 +17,5 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-31 | 🎭 | Act it out | a frog waiting for a fly. No talking! | fun/act/ |
 | 2026-12-31 | 🦶 | Angada's foot | ropes, red ears, and it won't budge | stories/ramayana/angadas-foot/ |
 | 2026-12-31 | 🚦 | May I? | the robot asks. Go ahead, or wait? | study/ai/ |
-| 2026-12-31 | 🐒 | The tail chair | colour Angada on his very own seat | art/colour/#tailchair |
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
