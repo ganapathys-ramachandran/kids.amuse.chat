@@ -72,7 +72,7 @@
     }
     function offer(buttons) {
       replies.replaceChildren(...buttons.map(([label, go]) => {
-        const b = el("button", "reply", label);
+        const b = el("button", /[a-z0-9]/i.test(label) ? "reply" : "reply picture", label);
         b.type = "button";
         b.addEventListener("click", (e) => {
           if (b.disabled) return;

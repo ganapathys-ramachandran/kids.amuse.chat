@@ -93,7 +93,7 @@
     const row = () => { const p = $$(".bubble.pictures").pop(); return rows.find((r) => r.pictures === p.textContent); };
     test("every kind and a mix, and the puzzle is big", async () => {
       await ready();
-      assert(labels().join() === ["🎲 Mix them up", ...new Set(rows.map((r) => r.kind))].join(), String(labels()));
+      assert(labels().join() === ["🎲 Mix them up", ...new Set(rows.map((r) => r.kind)), "🙈 My own"].join(), String(labels()));
       await tap("Word sums");
       assert(row().kind === "🧩 Word sums" && lastBubble() === row().pictures, lastBubble());
       assert(parseFloat(getComputedStyle($$(".bubble").pop()).fontSize) > 30, "big pictures");
@@ -150,6 +150,42 @@
       }
       assert(new Set(asked).size === kinds.length && asked.every((q) => /\?$/.test(q) && !/undefined/.test(q)), asked.join(" / "));
       assert(rows.filter((r) => /our story shelf/.test(r.kind)).length >= 8, "our own stories");
+    });
+    test("🙈 My own: a puzzle written with taps, that somebody else guesses", async () => {
+      await tap("Other puzzles");
+      await tap("My own");
+      const names = labels().slice(0, -1);
+      assert(names.length === 7 && !labels().some((l) => /That's it/.test(l)), String(labels()));
+      const idea = await tap("Help me think") || lastBubble();
+      await tap("Another idea");
+      assert(lastBubble() !== idea, "a new one");
+      const all = [];
+      for (const name of names) { // every shelf has its own twelve
+        await tap(name);
+        assert(labels().length === 13, `${name}: ${labels()}`);
+        assert($$(".reply").slice(0, 12).every((b) => b.offsetWidth >= 44 && b.offsetHeight >= 40 && parseFloat(getComputedStyle(b).fontSize) > 25), "big enough for a finger");
+        all.push(...labels().slice(0, 12));
+        await tap("Shelves");
+      }
+      assert(new Set(all).size === 84 && all.every((p) => !/[a-z0-9]/i.test(p)), "no picture twice");
+      await tap("Outside");
+      await tap("🌧️");
+      assert(lastBubble() === "🌧️" && !labels().some((l) => /That's it/.test(l)), "one picture is no puzzle yet");
+      await tap("Things");
+      await tap("👟");
+      await tap("Take one back");
+      assert(lastBubble() === "🌧️", lastBubble());
+      await tap("Things");
+      await tap("🧥");
+      assert(lastBubble() === "🌧️ 🧥" && $$(".bubble").pop().classList.contains("pictures"), lastBubble());
+      await tap("That's it");
+      assert(lastBubble() === "🌧️ 🧥" && $$(".bubble").length === 2, "the making is gone");
+      await tap("A hint");
+      assert(/Writer, your turn/.test($$(".bubble").slice(-2)[0].textContent) && labels().join() === "🎉 Got it!,🙊 Tell us!", String(labels()));
+      await tap("Got it");
+      await tap("My turn to write");
+      for (let i = 0; i < 6; i++) { await tap("Animals"); await tap("🐘"); }
+      assert(lastBubble().split(" ").length === 6 && labels().join() === "✅ That's it!,↩️ Take one back", String(labels()));
     });
   } else if (TOOL === "trivia") {
     const row = () => rows.find((r) => $$(".bubble").some((b) => b === $$(".bubble").pop() && b.textContent === r.question));
@@ -732,7 +768,7 @@
       assert(all.length >= 1 && all.length <= (all.join("").length <= 160 ? 14 : 10), `${all.length} replies: ${all}`);
       assert(new Set(all).size === all.length, "two replies are the same: " + all);
       const most = TOOL === "show" && all.length <= 4 ? 60 : 28; // in the show a reply is a whole joke or riddle to choose, never more than three and "others"
-      for (const l of all) assert(l.length >= 2 && l.length <= most, `"${l}" is ${l.length} letters`);
+      for (const l of all) assert((l.length >= 2 || /[^\x00-\x7f]/.test(l)) && l.length <= most, `"${l}" is ${l.length} letters`);
       assert(lastBubble().trim() && lastBubble().length <= 330, lastBubble());
       assert(!/[*{}]|\bnull\b|\bundefined\b/.test($$(".bubble").map((b) => b.textContent).join(" ")), "stray signs: " + lastBubble());
       await tap(all[Math.floor(rand() * all.length)]);

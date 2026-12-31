@@ -207,6 +207,7 @@ a.corner:hover { border-color: var(--accent); }
 }
 .replies:has(> :nth-child(6)) { gap: 0.35rem; } /* many choices: a little smaller, so they fit a phone */
 .replies:has(> :nth-child(6)) .reply { padding: 0.45em 0.8em; font-size: 0.95rem; }
+.reply.picture.picture.picture { padding: 0.15rem 0.45rem; font-size: 1.7rem; line-height: 1.3; } /* a picture to choose: big, even among many */
 .reply:hover { background: var(--accent); color: var(--accent-ink); }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .bubble, .msg-me { animation: none; } }
