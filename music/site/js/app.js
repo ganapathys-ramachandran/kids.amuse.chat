@@ -459,6 +459,13 @@
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => startRhythm(r.id));
       rhythms.append(b);
+      if (r.id === "fruit") { // the one made of words, and right after it: make your own
+        const mix = button("chip chip-rhythm", "My own words", "rhythm-mix");
+        mix.prepend(pictureOf({ emoji: "🧺" }));
+        mix.setAttribute("aria-pressed", "false");
+        mix.addEventListener("click", startMix);
+        rhythms.append(mix);
+      }
     }
     $("parrot").addEventListener("click", startParrot);
     $("tune").addEventListener("click", () => startTune());
@@ -469,6 +476,7 @@
       if (lesson && lesson.kind === "parrot") startParrot();
       else if (lesson && lesson.kind === "tune") startTune(lesson.raga.id);
       else if (lesson && lesson.kind === "name") startName();
+      else if (lesson && lesson.kind === "mix") startMix();
       else if (lesson && EARS[lesson.kind]) startEar(lesson.kind);
       else if (lesson) startAgain(lesson.byHeart);
     });
@@ -482,10 +490,10 @@
     $("parrot").setAttribute("aria-pressed", String(id === "parrot"));
     for (const k of ["tune", "name", ...Object.keys(EARS)]) $(k).setAttribute("aria-pressed", String(id === k));
     for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String("song-" + s.id === id));
-    for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
+    for (const r of [...L.RHYTHMS, { id: "mix" }]) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
 
-  const startAgain = (byHeart) => (lesson.kind === "song" ? startSong(lesson.piece, byHeart, lesson.round) : startRhythm(lesson.piece.id, byHeart));
+  const startAgain = (byHeart) => (lesson.kind === "song" ? startSong(lesson.piece, byHeart, lesson.round) : startRhythm(lesson.piece, byHeart));
   const ASLEEP = "The glow is asleep 🙈. Play what you remember. If you're stuck, it wakes up.";
 
   function startLesson(id, byHeart = false, round = false) {
@@ -547,12 +555,62 @@
   const strokeName = (d) => (d.kit === "drums" ? d.says : d.name);
 
   /** A rhythm: same lesson box, but the pads glow instead of the keys. */
-  function startRhythm(id, byHeart = false) {
-    const rhythm = L.rhythmById(id);
+  /** A rhythm out of words you pick: every word is four small steps (L.LARDER). Tap, listen, then play it. Nothing is kept. */
+  function startMix() {
+    stopListening();
+    lesson = L.createMix();
+    markPicked("rhythm-mix");
+    const larder = el("span", "larder");
+    larder.append(...L.LARDER.map((word) => {
+      const b = button("raga", word.name);
+      b.prepend(pictureOf(word));
+      b.addEventListener("click", () => {
+        if (lesson.picked.length < L.MIX.most) setMix([...lesson.picked, word], true);
+      });
+      return b;
+    }));
+    const play = button("raga", "🥁 Now I play it");
+    play.id = "mix-play";
+    play.addEventListener("click", () => {
+      startRhythm(L.mixRhythm(lesson.picked));
+      $("lesson-listen").focus({ preventScroll: true });
+    });
+    const off = button("raga", "↩️ One off");
+    off.id = "mix-off";
+    off.addEventListener("click", () => {
+      setMix(lesson.picked.slice(0, -1));
+      if (off.disabled) larder.firstChild.focus({ preventScroll: true });
+    });
+    openLesson([larder, play, off], $("drums"));
+    setKit(L.drumById("kick").kit);
+  }
+
+  function setMix(picked, heard) {
+    stopListening();
+    lesson = L.createMix(picked);
+    layStrip();
+    renderLesson();
+    const e = heard && sound();
+    if (e) listenRhythm(e, e.now() + 0.02, lesson.notes.filter((n) => n.phrase === picked.length - 1));
+  }
+
+  function renderMix() {
+    const { picked, notes } = lesson;
+    notes.forEach((n, i) => (lessonNotes[i].textContent = strokeText(n, i)));
+    $("lesson-status").textContent = !picked.length ? "Every word is a beat. Tap a few and say them out loud!"
+      : picked.length < L.MIX.most ? `Say it: ${picked[picked.length - 1].words.replace(/ /g, "-")}! One more?` : "Your basket is full! ♪ Listen plays it.";
+    $("mix-play").disabled = picked.length < 2;
+    $("mix-off").disabled = !picked.length;
+    showGuide();
+  }
+
+  /** One of the rhythms by its id, or a rhythm somebody just made. */
+  function startRhythm(which, byHeart = false) {
+    const rhythm = typeof which === "string" ? L.rhythmById(which) : which;
     if (!rhythm) return;
     stopListening();
     lesson = L.createRhythmLesson(rhythm, byHeart);
-    markPicked("rhythm-" + id);
+    markPicked("rhythm-" + rhythm.id);
     openLesson(byHeart ? ASLEEP : [`${rhythm.from[0].toUpperCase() + rhythm.from.slice(1)}. Hit the glowing pad`, onComputer(" (or keys 1 to 4)"), "; it waits for you. Listen first to hear the beat."], $("drums"));
     setKit(L.kitOf(rhythm)); // after the strip exists: switching kits redraws the lesson
   }
@@ -565,7 +623,7 @@
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
     $("keyboard").classList.toggle("longer", lesson.kind === "song" && L.isLong(lesson.notes));
-    $("lesson-restart").lastChild.textContent = ["tune", "name", "parrot"].includes(lesson.kind) ? " New tune" : EARS[lesson.kind] ? " New game" : " From the top"; // there it wipes the tune: say so
+    $("lesson-restart").lastChild.textContent = ["tune", "name", "parrot"].includes(lesson.kind) ? " New tune" : lesson.kind === "mix" ? " New beat" : EARS[lesson.kind] ? " New game" : " From the top"; // there it wipes the tune: say so
     $("lesson-from").replaceChildren(...[].concat(from));
     layStrip();
     renderLesson();
@@ -910,9 +968,10 @@
     node.scrollIntoView({ behavior: root.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 
-  /** The strip is one line to swipe; it keeps the note to play in the middle. */
+  /** The strip is one line to swipe; it keeps the note to play in the middle, or the newest one while a name or words are being picked. */
   function followStrip() {
-    const now = lessonNotes[Math.min(lesson.index, lessonNotes.length - 1)];
+    const picking = lesson.kind === "name" || lesson.kind === "mix";
+    const now = lessonNotes[picking ? lessonNotes.length - 1 : Math.min(lesson.index, lessonNotes.length - 1)];
     if (!now) return; // a tune nobody has begun yet
     const strip = $("lesson-notes");
     strip.scrollLeft = now.offsetLeft - strip.offsetLeft - (strip.clientWidth - now.offsetWidth) / 2;
@@ -973,7 +1032,7 @@
 
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
-    if (lesson && (lesson.kind === "tune" || lesson.kind === "name" || EARS[lesson.kind])) return null;
+    if (lesson && (lesson.kind === "tune" || lesson.kind === "name" || lesson.kind === "mix" || EARS[lesson.kind])) return null;
     const target = L.lessonTarget(lesson);
     if (!target || lesson.kind === "rhythm" || !L.lessonGlows(lesson)) return null;
     if (lesson.kind === "parrot") return target.midi - L.BASE_MIDI; // the same key in every octave
@@ -1004,6 +1063,7 @@
     else if (lesson.kind === "parrot") renderParrot();
     else if (lesson.kind === "tune") renderTune();
     else if (lesson.kind === "name") renderName();
+    else if (lesson.kind === "mix") renderMix();
     else if (lesson.kind === "mood") renderMood();
     else if (lesson.kind === "climb") renderClimb();
     else if (lesson.kind === "guess") renderGuess();
@@ -1066,10 +1126,11 @@
     showGuide();
   }
 
+  const strokeText = (n, i) => (lessonHides(i) ? "?" : n.word || strokeName(L.drumById(n.drum))) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
   function renderRhythm() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
-      chip.textContent = (lessonHides(i) ? "?" : n.word || strokeName(L.drumById(n.drum))) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
+      chip.textContent = strokeText(n, i);
       chip.classList.toggle("done", i < lesson.index);
       chip.classList.toggle("now", i === lesson.index && !lesson.done);
     });
@@ -1092,7 +1153,11 @@
     stopListening();
     const start = e.now() + 0.15;
     const up = lesson.kind === "parrot" ? 12 * state.octave : 0; // the parrot sings where your keys are
-    if (lesson.kind === "rhythm") return listenRhythm(e, start);
+    if (lesson.kind === "mix" && !lesson.notes.length) {
+      $("lesson-status").textContent = "Tap a few words first. Then I'll play them!";
+      return;
+    }
+    if (lesson.kind === "rhythm" || lesson.kind === "mix") return listenRhythm(e, start);
     if (EARS[lesson.kind]) return lesson.waits && !lesson.done ? undefined : playEar();
     if (lesson.kind === "name" && !lesson.notes.length) {
       $("lesson-status").textContent = "Tap a few letters first. Then I'll play them!";
@@ -1119,8 +1184,8 @@
     }, total * 1000 + 300));
   }
 
-  function listenRhythm(e, start) {
-    const timeline = L.rhythmTimeline(lesson.notes, lesson.rhythm.bpm, lesson.rhythm.perBeat);
+  function listenRhythm(e, start, notes = lesson.notes) {
+    const timeline = L.rhythmTimeline(notes, lesson.rhythm.bpm, lesson.rhythm.perBeat);
     for (const n of timeline) {
       listenTimers.push(root.setTimeout(() => {
         e.drum(n.drum, start + n.at);

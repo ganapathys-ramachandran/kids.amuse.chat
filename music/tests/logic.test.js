@@ -968,3 +968,16 @@ test("every song has a picture of its own, so a child who can't read yet can pic
   for (const song of L.SONGS) assert.match(song.emoji || "", /^\p{Extended_Pictographic}\uFE0F?$/u, song.id);
   assert.equal(new Set(L.SONGS.map((s) => s.emoji)).size, L.SONGS.length);
 });
+
+test("my own words: every word fills one bar, so any mix keeps the beat and fits its strokes", () => {
+  for (const w of L.LARDER) {
+    const { notes, rhythm } = L.createMix([w]);
+    assert.equal(notes.reduce((n, s) => n + s.steps, 0), 4, w.id);
+    assert.equal(w.words.replace(/ /g, ""), w.name, "the syllables are the word");
+    assert.equal(L.kitOf(rhythm), L.drumById("kick").kit);
+  }
+  assert.equal(new Set(L.LARDER.map((w) => w.strokes)).size, L.LARDER.length, "every word sounds different");
+  const mix = L.createMix(L.LARDER.slice(0, L.MIX.most));
+  assert.deepEqual([mix.notes.at(-1).phrase, L.createMix().notes.length], [L.MIX.most - 1, 0]);
+  assert.equal(L.createRhythmLesson(mix.rhythm).notes.length, mix.notes.length, "and it can be learned like any other");
+});

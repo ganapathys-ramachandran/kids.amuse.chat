@@ -160,6 +160,8 @@ button { font: inherit; color: inherit; }
 .raga { min-height: 40px; margin: 0 0.3rem 0.2rem 0; padding: 0.2rem 0.7rem; font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; }
 .raga:disabled { opacity: 0.45; cursor: default; }
 .name-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; max-width: 26rem; margin: 0.3rem 0 0.5rem; }
+.larder { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr)); gap: 0.3rem; max-width: 40rem; margin: 0.3rem 0 0.5rem; }
+.larder .raga { margin: 0; padding-left: 0.3em; padding-right: 0.3em; }
 .name-keys .raga { margin: 0; padding: 0; }
 @media (min-width: 700px), (orientation: landscape) and (max-height: 480px) { .name-keys { grid-template-columns: repeat(13, minmax(0, 1fr)); max-width: 40rem; } }
 .raga[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }

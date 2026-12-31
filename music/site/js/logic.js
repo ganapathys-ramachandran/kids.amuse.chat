@@ -820,6 +820,30 @@
     return { kind: "rhythm", rhythm, piece: rhythm, notes: withWords(parseRhythm(rhythm.strokes), rhythm.words), ...fresh(byHeart) };
   }
 
+  // Words to make your own rhythm from. Each fills four small steps, so any words in any order keep the beat;
+  // the dashes sit where the word is slow when you say it: ba-NA-na, straw-ber-ryyy.
+  const LARDER = [
+    { id: "melon", emoji: "🍉", name: "watermelon", words: "wa ter me lon", strokes: "kick hat snare hat" },
+    { id: "mango", emoji: "🥭", name: "mango", words: "man go", strokes: "kick- snare-" },
+    { id: "banana", emoji: "🍌", name: "banana", words: "ba na na", strokes: "kick snare- hat" },
+    { id: "berry", emoji: "🍓", name: "strawberry", words: "straw ber ry", strokes: "kick hat snare-" },
+    { id: "pine", emoji: "🍍", name: "pineapple", words: "pine ap ple", strokes: "kick- snare hat" },
+    { id: "peach", emoji: "🍑", name: "peach", words: "peach", strokes: "clap---" },
+    { id: "broccoli", emoji: "🥦", name: "broccoli", words: "broc co li", strokes: "kick hat hat-" },
+    { id: "corn", emoji: "🌽", name: "corn", words: "corn", strokes: "kick---" },
+  ];
+  const MIX = { most: 6, bpm: 84, perBeat: 2 };
+  /** The picked words as a rhythm to listen to and learn. */
+  function mixRhythm(picked) {
+    const join = (key) => picked.map((p) => p[key]).join(" | ");
+    return { id: "mix", title: `🧺 ${picked.map((p) => p.emoji).join("")}`, from: "your own words! Say them out loud while you play", bpm: MIX.bpm, perBeat: MIX.perBeat, strokes: join("strokes"), words: join("words") };
+  }
+  /** The lesson box while the words are being picked. */
+  function createMix(picked = []) {
+    const rhythm = mixRhythm(picked);
+    return { kind: "mix", piece: { title: "🧺 My own words" }, picked, rhythm, notes: picked.length ? withWords(parseRhythm(rhythm.strokes), rhythm.words) : [], index: 0, done: false };
+  }
+
   /** Hitting a pad during a rhythm lesson: the right stroke moves on; a wrong one says which it was. */
   function rhythmPress(lesson, drum) {
     const target = lessonTarget(lesson);
@@ -899,7 +923,7 @@
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, lastPlayed, takeBack, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, NAME, letterNote, nameSong, createName, createLesson, lessonTarget, lessonGlows,
-    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
+    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, LARDER, MIX, mixRhythm, createMix, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     CLIMB, createClimb, climbStep, climbPress, climbGuess,
     GUESS, createGuess, guessStep, guessPress, guessGuess, guessOffers,

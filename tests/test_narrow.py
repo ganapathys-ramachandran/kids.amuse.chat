@@ -490,6 +490,7 @@ const out = [], pages = {
   "games/maze/index.html#solved": ["", ".result", ".result + .row-buttons .btn"],
   "music/index.html": ["#songs button", ".keyboard", ".lesson-notes", ".lesson-status"],
   "music/index.html#name": ["#name", ".name-keys", ".lesson-notes", ".lesson-status"],
+  "music/index.html#mix": ["#rhythm-mix", ".larder", ".lesson-notes", ".lesson-status"],
   "music/index.html#rhythm": ["#rhythms button", ".pad.guide", ".lesson-notes", ".lesson-status"],
   "games/trace/index.html#ta-tales/blue-jackal": ["", ".trace-pad", ".page-ask, .trace-page", ".bot-line", ".trace-buttons"],
 };

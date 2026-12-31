@@ -1337,6 +1337,34 @@
     $("#lesson-stop").click();
   });
 
+  test("🧺 My own words: pick fruit, take one off, then play the beat on the glowing pads", () => {
+    const word = (w) => $$(".larder button").find((b) => b.textContent.includes(w));
+    const chips = () => $$("#lesson-notes .lesson-note").map((c) => c.textContent);
+    $("#rhythm-mix").click();
+    eq([$("#rhythm-mix").getAttribute("aria-pressed"), $("#mix-play").disabled, $("#mix-off").disabled], ["true", true, true]);
+    $("#lesson-listen").click();
+    assert(/words first/.test($("#lesson-status").textContent), "nothing to play yet");
+    for (const w of ["mango", "banana", "corn"]) word(w).click();
+    assert(/Say it: corn!/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    $("#mix-off").click();
+    eq([chips(), $("#mix-play").disabled, $$("#drums .pad.guide").length], [["man –", "go –", "ba", "na –", "na"], false, 0]);
+    $("#mix-play").click();
+    eq([app.lesson.kind, $("#lesson-title").textContent, $("#rhythm-mix").getAttribute("aria-pressed")], ["rhythm", "🧺 🥭🍌", "true"]);
+    assert(/^Say “man”! Stroke 1 of 5: /.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    while (!app.lesson.done) $("#drums .pad.guide").click();
+    $("#lesson-heart").click();
+    eq([app.lesson.byHeart, $("#lesson-title").textContent], [true, "🧺 🥭🍌"], "by heart, too");
+    $("#rhythm-mix").click();
+    eq(app.lesson.picked.length, 0, "nothing is kept");
+    for (let k = 0; k < 9; k++) word("watermelon").click();
+    eq(chips().length, 24, "a full basket");
+    const strip = $("#lesson-notes"), last = $$("#lesson-notes .lesson-note").pop();
+    assert(last.getBoundingClientRect().right <= strip.getBoundingClientRect().right + 1, "the newest word is in sight");
+    $("#lesson-restart").click();
+    eq(chips().length, 0, "New beat");
+    $("#lesson-stop").click();
+  });
+
   test("🍉 a rhythm made of words: a syllable on every stroke, and the word to say with the next one", () => {
     $("#rhythm-fruit").click();
     const chips = () => $$("#lesson-notes .lesson-note").map((c) => c.textContent);
@@ -1401,7 +1429,7 @@
 
   test("choosing a rhythm switches to the mridangam and makes the first pad glow", () => {
     fresh();
-    eq($$("#rhythms .chip").map((b) => b.textContent), L.RHYTHMS.map((r) => `${r.emoji} ${r.title}`));
+    eq($$("#rhythms .chip").map((b) => b.textContent), L.RHYTHMS.flatMap((r) => [`${r.emoji} ${r.title}`, ...(r.id === "fruit" ? ["🧺 My own words"] : [])]));
     eq($$("#rhythms .chips-group").map((g) => g.textContent), ["Drums", "Mridangam"]);
     eq($$("#songs .chip").map((b) => b.textContent), L.SONGS.map((x) => `${x.emoji} ${x.title}`));
     $("#rhythm-tdtn1").click();
