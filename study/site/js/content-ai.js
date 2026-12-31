@@ -1034,6 +1034,10 @@
     {
      "label": "More games",
      "to": "moregames"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
     }
    ]
   },
@@ -1086,6 +1090,10 @@
      "to": "pixels"
     },
     {
+     "label": "More games 🎮",
+     "to": "games"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
     }
@@ -1128,6 +1136,10 @@
     {
      "label": "Fair or unfair?",
      "to": "bias"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "moregames"
     },
     {
      "label": "Show me the menu",
@@ -1311,6 +1323,10 @@
      "to": "l1home"
     },
     {
+     "label": "More games 🎮",
+     "to": "moregames"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
     }
@@ -1332,6 +1348,10 @@
     {
      "label": "How do chatbots talk?",
      "to": "words"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games"
     },
     {
      "label": "Show me the menu",
@@ -1382,6 +1402,10 @@
     {
      "label": "How do I stay safe?",
      "to": "safety"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games"
     },
     {
      "label": "Show me the menu",
@@ -1593,6 +1617,10 @@
      "to": "level2"
     },
     {
+     "label": "More games 🎮",
+     "to": "moregames"
+    },
+    {
      "label": "Show me the menu",
      "to": "menu"
     }
@@ -1613,6 +1641,10 @@
     {
      "label": "Go to Chapter 2 ▶",
      "to": "level2"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "moregames"
     },
     {
      "label": "Show me the menu",
@@ -3040,8 +3072,8 @@
      "to": "l5music"
     },
     {
-     "label": "Show me the menu",
-     "to": "menu"
+     "label": "More games 🎮",
+     "to": "games"
     }
    ]
   },
@@ -3475,8 +3507,8 @@
      "to": "l6brain"
     },
     {
-     "label": "Show me the menu",
-     "to": "menu"
+     "label": "More games 🎮",
+     "to": "games"
     }
    ]
   },
@@ -4587,6 +4619,10 @@
     {
      "label": "Chapter 9 start",
      "to": "level9"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "moregames"
     }
    ]
   },

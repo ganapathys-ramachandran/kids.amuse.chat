@@ -89,6 +89,7 @@ Yay, games! 🎮 Pick one.
 → [Train a brain cell](#l6train)
 → [Out of the noise](#l5clean)
 → [More games](#moregames)
+→ [Show me the menu](#menu)
 
 ## moregames
 
@@ -111,6 +112,7 @@ Here's a secret: I've only ever seen **ginger** cats. And every black animal I m
 
 → [Why did that happen?](#biasExplain)
 → [How do you see pictures?](#pixels)
+→ [More games 🎮](#games)
 → [Show me the menu](#menu)
 
 ## biasExplain
@@ -135,6 +137,7 @@ To me, a picture is just a **grid of numbers**. 1 means coloured in, 0 means emp
 
 → [How do real photos work?](#pixelsExplain)
 → [Fair or unfair?](#bias)
+→ [More games 🎮](#moregames)
 → [Show me the menu](#menu)
 
 ## pixelsExplain
@@ -227,6 +230,7 @@ With a grown-up, ask three better questions: **Who made it? Where was it first? 
 
 → [Quiz me!](#quiz1)
 → [Try it at home 🏠](#l1home)
+→ [More games 🎮](#moregames)
 → [Show me the menu](#menu)
 
 ## teach
@@ -239,6 +243,7 @@ Tell me which animals are cats. Then test me on animals I've never seen!
 
 → [How did you learn?](#teachExplain)
 → [How do chatbots talk?](#words)
+→ [More games 🎮](#games)
 → [Show me the menu](#menu)
 
 ## teachExplain
@@ -267,6 +272,7 @@ My little cousin bot has only read one tiny storybook. Build a sentence with him
 
 → [So chatbots just guess?](#poori)
 → [How do I stay safe?](#safety)
+→ [More games 🎮](#games)
 → [Show me the menu](#menu)
 
 ## poori @poori
@@ -374,6 +380,7 @@ You're officially **AI-smart**! 🏅
 *But that night, Idly made a mistake… then another… then a really big one.* 🙈 To be continued…
 
 → [Go to Chapter 2 ▶](#level2)
+→ [More games 🎮](#moregames)
 → [Show me the menu](#menu)
 
 ## quiz3No @pongal
@@ -387,4 +394,5 @@ Still, great job finishing the quiz! 🏅
 *But that night, Idly made a mistake… then another… then a really big one.* 🙈 To be continued…
 
 → [Go to Chapter 2 ▶](#level2)
+→ [More games 🎮](#moregames)
 → [Show me the menu](#menu)

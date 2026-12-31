@@ -75,6 +75,7 @@ Looking and counting? Easy to try again. But if it **can't be undone**, costs mo
 
 → [Self-driving cars](#l9cars)
 → [Chapter 9 start](#level9)
+→ [More games 🎮](#moregames)
 
 ## l9cars @dosa
 

@@ -168,3 +168,17 @@ for (const L of lessons.filter((x) => PLAY[x.LESSON])) {
     for (const [id, m] of listed) assert.ok(F[id].replies.some((r) => r.to === m), `${id} leads back to ${m}`);
   });
 }
+
+// The AI lesson's menus are older and hold a quiz and a detective game too, so their ends lead back as well.
+test("[ai] every game is in the games menus, and leads back to them", () => {
+  const F = lessons.find((x) => x.FLOW.l6train).FLOW;
+  const menus = ["games", "moregames"];
+  const leads = (id, m) => F[id].replies.some((r) => r.to === m);
+  assert.ok(leads("start", "games") && leads("games", "moregames") && leads("moregames", "games"));
+  for (const id of Object.keys(F).filter((k) => F[k].say.some((x) => x && x.widget))) {
+    const m = menus.find((x) => leads(x, id));
+    assert.ok(m, `${id} is in a games menu`);
+    assert.ok(leads(id, m), `${id} leads back to ${m}`);
+  }
+  for (const id of ["fakeClues", "quiz3Yes", "quiz3No"]) assert.ok(leads(id, "moregames"), id);
+});

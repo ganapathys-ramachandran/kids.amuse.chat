@@ -87,7 +87,7 @@ Here's one of my brain cells. 🧠 I add up the clues, and say Yes if the total 
 Guess, check, nudge. Real training is just this, with billions of weights, and a computer doing the nudging. 🤯
 
 → [Is it like my brain?](#l6brain)
-→ [Show me the menu](#menu)
+→ [More games 🎮](#games)
 
 ## l6brain @poori
 

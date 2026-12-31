@@ -342,7 +342,7 @@ test("every level hub offers its lessons and quiz, and the main menu is one tap 
 });
 
 test("each level stays inside itself, except menus and the next level", () => {
-  const allowed = new Set(["menu", ...PICKERS]);
+  const allowed = new Set(["menu", "games", "moregames", ...PICKERS]);
   for (let n = 2; n <= LAST; n++) {
     const own = new Set(levelIds(n));
     for (const id of own) {

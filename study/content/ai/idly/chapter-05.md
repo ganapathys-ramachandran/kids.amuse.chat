@@ -43,7 +43,7 @@ Here's a square full of speckles. 📺 Nobody can tell what it will be… not ev
 I don't *find* a picture hiding in the speckles. I clean them toward the words I was given. New words, new picture! 🎨
 
 → [AI music and stories](#l5music)
-→ [Show me the menu](#menu)
+→ [More games 🎮](#games)
 
 ## l5music @dosa
 
