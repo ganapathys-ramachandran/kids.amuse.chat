@@ -105,6 +105,34 @@
       assert(inked(w * 0.42, h * 0.9) && D.strokes() === strokes, "the drawing is still there");
       button("↩️ Undo").click();
     });
+    test("✏️ Draw with me: one step at a time, on a fresh page, and the faint lines are never in the picture", async () => {
+      const [w, h] = D.size();
+      const line = $(".art-line");
+      const drawings = window.ArtSteps.DRAWINGS;
+      const lines = () => $$(".with-me path").length;
+      stroke([[w * 0.4, h * 0.9], [w * 0.45, h * 0.9]]);
+      const kept = D.undo();
+      const cat = $(`[aria-label="Draw ${drawings[0].name}"]`);
+      cat.click();
+      eq([D.lesson(), lines(), line.textContent], [["cat", 0], 1, "1 of 5: A big round face."]);
+      assert(!inked(w * 0.42, h * 0.9) && D.undo() === kept + 1, "a fresh page, and ↩️ can bring the old one back");
+      const over = $(".with-me").getBoundingClientRect(), paper = c.getBoundingClientRect();
+      assert(Math.abs(over.left - paper.left) < 1.5 && Math.abs(over.top - paper.top) < 1.5 && Math.abs(over.width - paper.width) < 1.5, "the lines lie on the paper");
+      eq(document.elementFromPoint(paper.left + paper.width / 2, paper.top + 20), c, "and a finger goes through them");
+      stroke([[w * 0.5, h * 0.4], [w * 0.55, h * 0.4]]);
+      for (let k = 2; k <= 5; k++) button("Next ▶").click();
+      eq([D.lesson(), lines()], [["cat", 4], 5]);
+      const empty = c.getContext("2d").getImageData(0, 0, c.width, Math.round(c.height * 0.3)).data;
+      assert(empty.every((v) => v === 255), "the ears' faint lines are not in the picture");
+      assert(inked(w * 0.52, h * 0.4), "what the child drew is");
+      button("Next ▶").click();
+      eq([D.lesson(), lines(), line.textContent], [null, 0, "🎉 You drew a cat! Now colour it in, your way."]);
+      assert(button("🎲 Idea") && inked(w * 0.52, h * 0.4), "the dice are back, the drawing stays");
+      cat.click();
+      cat.click();
+      eq([D.lesson(), lines()], [null, 0], "a second tap takes the lines away");
+      for (let i = 0; i < 3; i++) button("↩️ Undo").click();
+    });
     test("drawing puts ink where the finger goes", async () => {
       const [w, h] = D.size();
       stroke([[w * 0.2, h * 0.3], [w * 0.25, h * 0.3], [w * 0.3, h * 0.3]]);

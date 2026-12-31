@@ -193,3 +193,28 @@ test("the pages say how many colouring pictures there really are", () => {
     assert.ok(readFile(file).includes(words), `${file} should say "${words}"`);
   }
 });
+
+test("✏️ Draw with me: every drawing has a few short steps, and stays on the paper", () => {
+  const { DRAWINGS } = require("../site/js/draw-steps.js");
+  assert.ok(DRAWINGS.length >= 8);
+  assert.equal(new Set(DRAWINGS.map((d) => d.id)).size, DRAWINGS.length);
+  assert.equal(new Set(DRAWINGS.map((d) => d.emoji)).size, DRAWINGS.length);
+  for (const { id, name, steps } of DRAWINGS) {
+    assert.match(name, /^an? [a-z]+$/, id);
+    assert.ok(steps.length >= 4 && steps.length <= 6, id);
+    for (const { say, d } of steps) {
+      assert.ok(say.length <= 44 && /[.!?]$/.test(say), `${id}: ${say}`);
+      // Walk along the path: every point it goes through is on the paper.
+      let at = [0, 0];
+      for (const [, c, rest] of d.matchAll(/([A-Z])([^A-Z]*)/g)) {
+        const v = (rest.match(/-?[\d.]+/g) || []).map(Number);
+        const ends = { M: 2, L: 2, Q: 4, A: 7, H: 1, V: 1, Z: 0 }[c];
+        assert.ok(ends !== undefined && v.length === ends, `${id}: ${c}${rest}`);
+        if (c === "H") at = [v[0], at[1]];
+        else if (c === "V") at = [at[0], v[0]];
+        else if (ends) at = v.slice(-2);
+        assert.ok(at[0] >= 2 && at[0] <= 98 && at[1] >= 2 && at[1] <= 78, `${id}: ${say} goes to ${at}`);
+      }
+    }
+  }
+});

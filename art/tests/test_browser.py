@@ -89,7 +89,7 @@ class BrowserTests(unittest.TestCase):
         self.assertGreaterEqual(len(results), minimum)
 
     def test_draw(self):
-        self.check("draw", 7)
+        self.check("draw", 8)
 
     def test_colour(self):
         self.check("colour", 7)

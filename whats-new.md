@@ -9,6 +9,7 @@ On the same day, whole new games, stories and chapters come before small additio
 |---|---|---|---|---|
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | 🦜 | Copy the parrot | hear a tiny tune, and play it back | music/#parrot |
+| 2026-12-30 | ✏️ | Draw with me | a cat, a rocket: one shape at a time | art/draw/ |
 | 2026-12-30 | 🍚 | Rice on the chessboard | a story: one grain, then two, then four | stories/little-gods/rice-on-the-chessboard/ |
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
 | 2026-12-30 | 🛍️ | The laddu sign | maths: can a true sign fool you? | study/maths/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🥻 | A big blue samosa | a story: folding Paati's long saree | stories/proverbs/sheet-of-paper/ |
 | 2026-12-30 | 🔢 | Three new dot pictures | count, and see who was hiding | art/dots/ |
 | 2026-12-30 | 🏠 | Away from the screen | be the robot, or guess a minute | study/ |
-| 2026-12-30 | 🌧️ | Rain on one roof | a story: who took three brinjals? | stories/tenali-raman/night-it-rained/ |

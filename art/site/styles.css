@@ -134,10 +134,16 @@ a.corner:hover { border-color: var(--accent); }
 #art > .middle.middle { --dots: rgba(110, 110, 110, 0.55) 0 6px, transparent 6px 13px; position: absolute; grid-area: auto; box-sizing: border-box; pointer-events: none; background: repeating-linear-gradient(var(--dots)) center / 2px 100% no-repeat; }
 #art > .middle.cross { background: repeating-linear-gradient(var(--dots)) center / 2px 100% no-repeat, repeating-linear-gradient(to right, var(--dots)) center / 100% 2px no-repeat; }
 #art > .middle[hidden] { display: none; }
+/* ✏️ Draw with me: faint lines over the paper, green and dashed for the step to draw now */
+#art > .with-me.with-me { position: absolute; grid-area: auto; box-sizing: border-box; padding: 3px; pointer-events: none; }
+.with-me path { fill: none; stroke: #c9c4bc; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.with-me .now { stroke: #2f9e44; stroke-width: 1.3; stroke-dasharray: 2.6 2.4; }
+.with-me-title { margin: 0.6rem 0 0.1rem; text-align: center; font-weight: 700; }
+.idea { scroll-margin-top: 7rem; }
 .pad { display: block; margin: 0.5rem auto; border-radius: 14px; border: 3px solid var(--rule); background: #fff; touch-action: none; cursor: crosshair; max-width: 100%; height: auto; }
 .stickers { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
-.sticker { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }
-.sticker[aria-pressed="true"] { border-color: var(--accent); }
+.sticker, .sketch { font-size: 1.5rem; border: 2px solid transparent; border-radius: 10px; background: var(--card); padding: 0.1rem 0.25rem; cursor: pointer; }
+.sticker[aria-pressed="true"], .sketch[aria-pressed="true"] { border-color: var(--accent); }
 @media (max-width: 30rem) and (max-height: 40rem) { .art-line + .colour-page { max-width: max(14rem, 100vh - 15.1rem); max-width: max(14rem, 100svh - 15.1rem); } } /* a low screen: the whole picture under its colours */
 @media (max-width: 30rem) { /* colours, brushes and the paper on one small screen */
   .swatches { flex-wrap: nowrap; gap: 0.25rem; align-items: center; }
@@ -247,7 +253,7 @@ body { word-spacing: 0.06em; }
 /* Colouring and drawing on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
 @media screen and (min-width: 56rem), screen and (min-width: 35rem) and (max-height: 28rem) { /* …and on a phone turned sideways */
   body:has(#art > .colour-page, #art > .pad) { --max: 62rem; }
-  #art:has(> .colour-page, > .pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1.2rem; align-items: start; }
+  #art:has(> .colour-page, > .pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.2rem; align-items: start; }
   #art > :not(.colour-page, .pad) { grid-column: 2; min-width: 0; }
   #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
   #art > .pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 125vh - 14rem); margin-top: 0; }

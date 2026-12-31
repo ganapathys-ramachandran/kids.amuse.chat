@@ -369,6 +369,7 @@ f.src = "music/index.html"; document.body.append(f);
         script = """
 const out = [], pages = {
   "art/draw/index.html": ["", ".pad", ".swatches", ".brushes"],
+  "art/draw/index.html#lesson": [".sketch", ".pad", ".idea"],
   "art/colour/index.html": [".thumb:nth-child(2)", ".colour-svg", ".swatches", ".paints", ".art-line"],
   "art/dots/index.html": ["", ".dots-pad", ".dots-line"],
   "games/trace/index.html": ["", ".trace-pad", ".bot-line", ".trace-buttons"],
@@ -426,6 +427,10 @@ for (const [page, [tap, ...parts]] of Object.entries(pages)) {
         const r = d.querySelector(what).getBoundingClientRect(), y = `${Math.round(r.top)} to ${Math.round(r.bottom)}`;
         if (r.top < -1 || r.bottom > 376 || r.right > 668) out.push(`${page}: ${what} is off the screen (${y})`);
         if (what === parts[0] && !/^music|rhythm|tamil|abc|#solved/.test(page) && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
+      }
+      if (page.endsWith("#lesson")) { // ✏️ Draw with me: the faint lines lie on the paper, not on the buttons beside it
+        const [g, p] = [".with-me", ".pad"].map((q) => d.querySelector(q).getBoundingClientRect());
+        if (Math.abs(g.left - p.left) > 1.5 || Math.abs(g.top - p.top) > 1.5 || Math.abs(g.width - p.width) > 1.5) out.push(`the faint lines are at ${Math.round(g.left)}, ${Math.round(g.top)}, the paper at ${Math.round(p.left)}, ${Math.round(p.top)}`);
       }
       if (d.documentElement.scrollWidth > 667) out.push(`${page} slides sideways`);
       if (--open === 0) { const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify(out); document.body.append(o); }

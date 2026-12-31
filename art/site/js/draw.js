@@ -1,6 +1,7 @@
 // Draw pad: draw with a finger or mouse. Pick a colour and a brush, or stamp stickers. 🪞 Mirror draws on
 // both sides at once; ✳️ Kaleidoscope draws 8 ways around the middle. ✨ Magic pattern makes one for you.
 // 🎲 Idea says what you could draw (js/ideas.js). 🎬 Watch it again draws the whole picture once more, from the first line.
+// ✏️ Draw with me shows a drawing one simple shape at a time (js/draw-steps.js), as faint lines over the paper to draw on.
 // ↩️ Undo, 🧹 Clear, 💾 Save picture (a PNG, saved on this device). Nothing else is kept.
 (function (root) {
   "use strict";
@@ -89,7 +90,52 @@
   });
   const nextIdea = root.ArtIdeas.dealer(root.ArtIdeas.IDEAS, Math.random);
   const idea = el("button", { type: "button", className: "btn small", textContent: "🎲 Idea" });
-  idea.addEventListener("click", () => (line.textContent = nextIdea()));
+  idea.addEventListener("click", () => (lesson ? nextStep() : (line.textContent = nextIdea())));
+
+  // ✏️ Draw with me. The faint lines lie over the paper, like `middle`: never in the picture, never in the way of a finger.
+  const SVG = "http://www.w3.org/2000/svg";
+  const svg = (tag, attrs) => {
+    const n = doc.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+  const guide = svg("svg", { class: "with-me", viewBox: "0 0 100 80", "aria-hidden": "true" });
+  let lesson = null; // { drawing, step }
+  const lessons = root.ArtSteps.DRAWINGS.map((d) => {
+    const b = el("button", { type: "button", className: "sketch", textContent: d.emoji, "aria-label": `Draw ${d.name}` });
+    b.addEventListener("click", () => (lesson && lesson.drawing === d ? endLesson("Lines away! Carry on by yourself.") : startLesson(d)));
+    return [d, b];
+  });
+
+  function startLesson(drawing) {
+    if (strokes && steps.length) freshPage(); // ↩️ brings the old picture back
+    else finish();
+    lesson = { drawing, step: -1 };
+    mode = "plain";
+    sticker = "";
+    if (colour === "#ffffff") colour = A.COLOURS[5];
+    nextStep();
+    const calm = root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const beside = canvas.offsetTop < top.offsetTop; // a wide screen: the paper stands beside its buttons
+    (beside ? canvas : top).scrollIntoView({ block: beside ? "center" : "start", behavior: calm ? "auto" : "smooth" });
+  }
+
+  function nextStep() {
+    const { drawing } = lesson;
+    lesson.step += 1;
+    const now = drawing.steps[lesson.step];
+    if (!now) return endLesson(`🎉 You drew ${drawing.name}! Now colour it in, your way.`);
+    guide.replaceChildren(...drawing.steps.slice(0, lesson.step + 1).map((s, k) => svg("path", { d: s.d, class: k === lesson.step ? "now" : "" })));
+    sync();
+    line.textContent = `${lesson.step + 1} of ${drawing.steps.length}: ${now.say}`;
+  }
+
+  function endLesson(words) {
+    lesson = null;
+    guide.replaceChildren();
+    sync();
+    line.textContent = words;
+  }
   const magic = el("button", { type: "button", className: "btn small", textContent: "✨ Magic pattern" });
   const undoBtn = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
   const clear = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Clear" });
@@ -107,6 +153,8 @@
       b.className = "btn small" + (k === mode ? "" : " ghost");
       b.setAttribute("aria-pressed", String(k === mode));
     }
+    for (const [d, b] of lessons) b.setAttribute("aria-pressed", String(Boolean(lesson) && lesson.drawing === d));
+    idea.textContent = lesson ? "Next ▶" : "🎲 Idea";
     middle.hidden = mode === "plain";
     middle.classList.toggle("cross", mode === "kaleido");
     lay();
@@ -117,7 +165,7 @@
   }
 
   function lay() {
-    for (const [side, to] of [["left", "offsetLeft"], ["top", "offsetTop"], ["width", "offsetWidth"], ["height", "offsetHeight"]]) middle.style[side] = `${canvas[to]}px`;
+    for (const [side, to] of [["left", "offsetLeft"], ["top", "offsetTop"], ["width", "offsetWidth"], ["height", "offsetHeight"]]) middle.style[side] = guide.style[side] = `${canvas[to]}px`;
   }
 
   // Once, at the start. After that the page may only scale the pad (styles.css keeps its shape), so turning a
@@ -300,12 +348,15 @@
     }
     sync();
   });
-  clear.addEventListener("click", () => {
+  function freshPage() {
     remember();
     blank();
     base = null;
     steps = [];
     sync();
+  }
+  clear.addEventListener("click", () => {
+    freshPage();
     line.textContent = "A fresh page. 🖍️";
   });
   save.addEventListener("click", () => {
@@ -315,15 +366,19 @@
     });
   });
 
+  const top = el("div", { className: "idea" }, idea, line); // above the paper, where it is seen
   stage.replaceChildren(
     el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches.slice(0, -1), rainbow, swatches[swatches.length - 1]),
     el("div", { className: "row-buttons brushes" }, ...sizes.map((x) => x[1])),
     el("div", { className: "row-buttons brushes" }, ...modes.map((x) => x[1])),
-    el("div", { className: "idea" }, idea, line), // above the paper, where it is seen
+    top,
     canvas,
     el("div", { className: "stickers", role: "group", "aria-label": "Stickers" }, ...stickers.map((x) => x[1])),
     el("div", { className: "row-buttons" }, undoBtn, clear, magic, watch, save),
-    middle
+    el("p", { className: "with-me-title", id: "with-me" }, "✏️ Draw with me, step by step:"),
+    el("div", { className: "stickers", role: "group", "aria-labelledby": "with-me" }, ...lessons.map((x) => x[1])),
+    middle,
+    guide
   );
   fit();
   if (root.ResizeObserver) {
@@ -333,6 +388,6 @@
   }
   if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) canvas.scrollIntoView({ block: "center" }); // a phone turned sideways: all of the paper
   sync();
-  line.textContent = "Nothing in your head? Roll the dice for an idea!";
-  root.DrawPad = { canvas, mode: () => mode, colour: () => colour, strokes: () => strokes, undo: () => undo.length, steps: () => steps.length, playing: () => Boolean(playing), size: () => [W, H] }; // hooks for tests
+  line.textContent = "Roll the dice for an idea, or ✏️ Draw with me, below!";
+  root.DrawPad = { canvas, mode: () => mode, colour: () => colour, strokes: () => strokes, undo: () => undo.length, steps: () => steps.length, playing: () => Boolean(playing), lesson: () => lesson && [lesson.drawing.id, lesson.step], size: () => [W, H] }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);
