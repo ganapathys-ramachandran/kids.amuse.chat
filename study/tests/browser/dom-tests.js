@@ -450,6 +450,38 @@
     assert(w.steps !== first && line() === `May I ${w.steps[0].step}?`, "a new round");
   });
 
+  /* ---------- The apple checker ---------- */
+
+  test("apple checker: a line for each job, every mistake shown, and new apples after", async () => {
+    await goTo("l12sorter");
+    const L = window.IdlyLogic;
+    const w = $$("#log .checker").pop();
+    const line = () => $(".bot-line", w).textContent;
+    const tap = (n) => $$(".choices button", w)[n - 1].click();
+    const best = () => L.LINES.find((n) => L.judgeLine(w.crate.apples, n, w.job) === "best");
+    const next = $(".row-buttons button", w);
+    const first = w.crate;
+    assert(/^Job 1/.test(line()) && next.hidden && !$(".mark", w).textContent, line());
+    tap(6);
+    assert(/Be stricter/.test(line()) && $$(".apples .wrong", w).length === 4, line());
+    assert(/8 of 12 right · 🐛 kept: 4 · 😢 lost: 0/.test($(".tally", w).textContent), $(".tally", w).textContent);
+    tap(1);
+    assert(/save more good ones/.test(line()) && next.hidden, line());
+    tap(best());
+    assert(/best line for lunch boxes/.test(line()) && next.textContent === "Job 2 ▶", line());
+    next.click();
+    assert(/^Job 2/.test(line()) && $$(".apples .out", w).length === 0 && next.hidden, line());
+    eq(document.activeElement, $$(".choices button", w)[0], "a keyboard can carry on");
+    tap(1);
+    assert(/Be gentler/.test(line()), line());
+    tap(6);
+    assert(/catch more rotten ones/.test(line()), line());
+    tap(best());
+    assert(/other job, other line/.test(line()) && next.textContent === "🔀 New apples", line());
+    next.click();
+    assert(w.crate !== first && /^Job 1/.test(line()), "other apples");
+  });
+
   /* ---------- Out of the noise ---------- */
 
   test("noise: cleaning helps, a wrong guess is gentle, and the same speckles make another picture", async () => {

@@ -577,5 +577,81 @@
     return card;
   }
 
-  root.IdlyGames = { teach, words, bias, pixels, neuron, noise, mayI, el };
+  /* ---------- The apple checker ---------- */
+
+  function apples(opts) {
+    const { LINES, JOBS, makeCrate, sortApples, judgeLine } = root.IdlyLogic;
+    const solved = (opts && opts.solved) || (() => {});
+    const rand = (opts && opts.rand) || Math.random;
+    const NEVER = LINES[LINES.length - 1];
+    const ASK = ["Job 1: lunch boxes! 🥪 No rotten apple may slip in. Throw it away from how many spots?", "Job 2: a cook looks at every apple we keep. 👩‍🍳 So don't throw a good one away!"];
+    const SAY = {
+      lunch: { worst: "Oh no, a rotten one in a lunch box! Be stricter.", better: "Nothing rotten got in! Can you save more good ones?", best: "That's the best line for lunch boxes! 🎉" },
+      helper: { worst: "A good apple in the bin! Be gentler.", better: "No good apple is lost. Can you catch more rotten ones?", best: "That's the best line here! 🎉 Same apples, other job, other line." },
+    };
+    let crate = null;
+    let job = 0;
+
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
+    const board = el("ul", { className: "apples" });
+    const tally = el("p", { className: "hint tally" });
+    const buttons = LINES.map((n) => {
+      const b = el("button", { type: "button", textContent: n === NEVER ? "never" : String(n), "aria-label": n === NEVER ? "Never throw one away" : `Throw away from ${n} spot${n === 1 ? "" : "s"}` });
+      b.addEventListener("click", () => draw(n));
+      return b;
+    });
+    const next = el("button", { type: "button", className: "btn small" });
+    const card = el("div", { className: "widget checker" }, el("h3", { textContent: "The apple checker 🍎" }), line, board, tally, el("div", { className: "choices" }, ...buttons), el("div", { className: "row-buttons" }, next));
+
+    function show(from) {
+      board.replaceChildren(...crate.apples.map((a) => {
+        const out = from && a.spots >= from;
+        const wrong = from && Boolean(out) !== a.rotten;
+        const mark = !from ? "" : a.rotten ? "🐛" : out ? "😢" : "";
+        const words = `${a.spots} spot${a.spots === 1 ? "" : "s"}${from ? `, ${a.rotten ? "rotten" : "good"}, ${out ? "thrown away" : "kept"}` : ""}`;
+        const li = el("li", { className: `${out ? "out" : ""}${wrong ? " wrong" : ""}`.trim() }, el("span", { className: "apple", textContent: "🍎", "aria-hidden": "true" }),
+          el("span", { className: "spots", textContent: "●".repeat(a.spots) || "–", "aria-hidden": "true" }), el("span", { className: "mark", textContent: mark, "aria-hidden": "true" }), el("span", { className: "visually-hidden", textContent: words }));
+        return li;
+      }));
+      buttons.forEach((b, i) => pressed(b, LINES[i] === from));
+    }
+    function draw(from) {
+      const r = sortApples(crate.apples, from);
+      const how = judgeLine(crate.apples, from, JOBS[job]);
+      show(from);
+      tally.textContent = `${r.right} of 12 right · 🐛 kept: ${r.missed} · 😢 lost: ${r.wasted}`;
+      line.textContent = SAY[JOBS[job].id][how];
+      if (how !== "best") return;
+      next.hidden = false;
+      next.textContent = job ? "🔀 New apples" : "Job 2 ▶";
+      reveal(next); // on a small phone it would be under the replies
+      if (job) solved();
+    }
+    function ask() {
+      show(0);
+      line.textContent = ASK[job];
+      tally.textContent = "A good apple can have spots, too.";
+      next.hidden = true;
+      card.job = JOBS[job];
+    }
+    function begin() {
+      crate = makeCrate(rand, crate && crate.crate);
+      card.crate = crate; // read-only hook for the browser tests
+      job = 0;
+      ask();
+    }
+    next.addEventListener("click", () => {
+      if (job) begin();
+      else {
+        job = 1;
+        ask();
+      }
+      buttons[0].focus({ preventScroll: true });
+      reveal(line);
+    });
+    begin();
+    return card;
+  }
+
+  root.IdlyGames = { teach, words, bias, pixels, neuron, noise, mayI, apples, el };
 })(this);

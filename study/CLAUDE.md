@@ -122,6 +122,8 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   there (tested). Not counted. The hint, the clues and all five rows fit a small phone at once (`tests/test_narrow.py`): that's why it has only two replies.
 - **🤖 May I?** (2026-12-31: chapters 7 to 12 had no game at all): `mayI` widget in `l9try`. The robot helper asks before each of six steps, the child says 👍 or ✋. Steps are `ERRANDS` in `logic.js`; one with `ask` needs a person
   (money, private, can't be undone). Stopping a harmless step is never called wrong. Also in `moregames`.
+- **🍎 The apple checker** (2026-12-31: the finale only told about the "99% right" apples): `apples` widget in `l12sorter`. The child draws the line (throw away from how many spots) for two jobs: no rotten one may slip in, then no good one
+  may be lost. No line gets all twelve right (`CRATES`, tested), and the best line differs by job. No chapter 13: the story ends with 12.
 - **📺 Out of the noise** (loop, 2026-12-30: chapter 5 only told how picture AI starts from speckles): `noise` widget in `l5clean`. Clean step by step, guess early, then tap another wish and watch
   the *same* speckles become something else: that's what a prompt does. At 0 cleans the wish changes nothing, so nobody can guess (tested). Pictures are 12x12 rows in `WISHES` (`logic.js`); any two
   must differ in at least 30 squares. The games list is now two scenes (`games`, `moregames`), because a scene holds seven replies.
@@ -237,7 +239,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   next word). Exported for Node.
 - Copy lives in `content/` (see above). Reply labels <= 28 chars, messages <= 240 chars (in every
   story combination), balanced `**bold**`, no raw HTML, never ask a child for personal info.
-- `site/js/games.js`: the seven game widgets (teach, words, bias, pixels, neuron, noise, mayI). `engine/js/chat.js` (copied to `site/js/engine/`): renders the chat; exposes
+- `site/js/games.js`: the eight game widgets (teach, words, bias, pixels, neuron, noise, mayI, apples). `engine/js/chat.js` (copied to `site/js/engine/`): renders the chat; exposes
   `window.IdlyChat` (`rich`, `startOver`) for the browser tests only.
 - DOM is built with `textContent`/`createElement` only, never HTML strings.
 

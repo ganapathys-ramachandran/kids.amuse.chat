@@ -629,6 +629,31 @@ test("may I: half the steps need a person, every step says what happens, and all
   }
 });
 
+/* ---------- The apple checker ---------- */
+
+test("the apple checker: no line is perfect, the two jobs want different ones, and each best line is the only one", () => {
+  for (const crate of L.CRATES) {
+    assert.deepEqual([crate.good.length, crate.rotten.length], [8, 4]);
+    const { apples } = L.makeCrate(() => 0.5, null);
+    assert.equal(apples.length, 12);
+    const all = [...crate.good.map((spots) => ({ spots, rotten: false })), ...crate.rotten.map((spots) => ({ spots, rotten: true }))];
+    for (const line of L.LINES) assert.ok(L.sortApples(all, line).right < 12, "some mistake every time");
+    assert.deepEqual(L.sortApples(all, 6), { missed: 4, wasted: 0, right: 8 }, "never: the apples that always say fresh");
+    const best = L.JOBS.map((job) => L.LINES.filter((line) => L.judgeLine(all, line, job) === "best"));
+    assert.deepEqual(best.map((b) => b.length), [1, 1], JSON.stringify(crate));
+    assert.ok(best[0][0] < best[1][0], "stricter for the lunch boxes");
+  }
+  const seen = new Set();
+  let before = null;
+  for (let i = 0; i < 60; i++) {
+    const c = L.makeCrate(Math.random, before);
+    assert.notEqual(c.crate, before, "other apples each time");
+    before = c.crate;
+    seen.add(L.CRATES.indexOf(c.crate));
+  }
+  assert.equal(seen.size, L.CRATES.length);
+});
+
 /* ---------- Out of the noise ---------- */
 
 test("noise: every picture is its own, starts as speckles that tell nothing, and ends as the picture", () => {

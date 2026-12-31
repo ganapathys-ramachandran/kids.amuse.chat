@@ -4,7 +4,7 @@ title: The grand finale
 hub: level12
 ends: l12q3Yes | l12q3No
 secrets: l12secret
-words: Pick a problem | Test | accuracy | AI Master Chef
+words: Pick a problem | Test | accuracy | threshold | AI Master Chef
 ---
 
 ## level12 @idly
@@ -78,6 +78,7 @@ So is the "always fresh" AI any good?
 
 Correct! ✅ It misses every rotten apple. Builders check *which* mistakes an AI makes, not just how many.
 
+→ [Set up the checker 🍎](#l12sorter)
 → [Let's design one!](#l12project)
 → [Chapter 12 start](#level12)
 
@@ -85,7 +86,20 @@ Correct! ✅ It misses every rotten apple. Builders check *which* mistakes an AI
 
 Not quite! It misses **every** rotten apple. Builders check *which* mistakes an AI makes, not just how many.
 
+→ [Set up the checker 🍎](#l12sorter)
 → [Let's design one!](#l12project)
+→ [Chapter 12 start](#level12)
+
+## l12sorter @pongal
+
+This checker counts the spots on an apple, and *you* say how many are too many. Builders call that line the **threshold**.
+
+Wherever you draw it, it makes some mistakes. Which ones are worse?
+
+{{widget apples}}
+
+→ [Let's design one!](#l12project)
+→ [More games](#moregames)
 → [Chapter 12 start](#level12)
 
 ## l12project @dosa

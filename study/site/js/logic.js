@@ -387,7 +387,42 @@
     return mixed([...mixed(ERRANDS.filter((e) => e.ask)).slice(0, 3), ...mixed(ERRANDS.filter((e) => !e.ask)).slice(0, 3)]);
   }
 
+  /* ---------- The apple checker (Chapter 12): where to draw the line, and which mistake is worse ---------- */
+
+  // Spots on eight good apples and on four rotten ones. They overlap, so no line gets all twelve right: that is the point (tested).
+  const CRATES = [
+    { good: [0, 0, 0, 1, 1, 1, 2, 3], rotten: [2, 3, 4, 5] },
+    { good: [0, 0, 1, 1, 1, 2, 2, 4], rotten: [3, 3, 5, 5] },
+    { good: [0, 0, 0, 1, 1, 2, 3, 3], rotten: [2, 4, 4, 5] },
+    { good: [0, 0, 1, 1, 2, 2, 3, 4], rotten: [3, 4, 5, 5] },
+  ];
+  const LINES = [1, 2, 3, 4, 5, 6]; // throw away from this many spots; 6 = never
+  // Two jobs for the same checker. `worst` is the mistake that must not happen, `other` the one to keep small after that.
+  const JOBS = [{ id: "lunch", worst: "missed", other: "wasted" }, { id: "helper", worst: "wasted", other: "missed" }];
+
+  /** Twelve apples in a mixed order; never the crate that was there before. */
+  function makeCrate(rand, before) {
+    const left = CRATES.filter((c) => c !== before);
+    const crate = left[Math.min(left.length - 1, Math.floor(rand() * left.length))];
+    const all = [...crate.good.map((spots) => ({ spots, rotten: false })), ...crate.rotten.map((spots) => ({ spots, rotten: true }))];
+    return { crate, apples: all.map((x) => [rand(), x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]) };
+  }
+  /** What one line does: rotten apples it misses, good ones it wastes, and how many of all it gets right. */
+  function sortApples(apples, line) {
+    const missed = apples.filter((a) => a.rotten && a.spots < line).length;
+    const wasted = apples.filter((a) => !a.rotten && a.spots >= line).length;
+    return { missed, wasted, right: apples.length - missed - wasted };
+  }
+  /** "worst": the mistake that mustn't happen did; "better": another line is as safe with fewer of the others; "best". */
+  function judgeLine(apples, line, job) {
+    const now = sortApples(apples, line);
+    if (now[job.worst]) return "worst";
+    const least = Math.min(...LINES.map((l) => sortApples(apples, l)).filter((r) => !r[job.worst]).map((r) => r[job.other]));
+    return now[job.other] > least ? "better" : "best";
+  }
+
   const api = {
+    CRATES, LINES, JOBS, makeCrate, sortApples, judgeLine,
     ERRANDS, dealErrands,
     SIDE, CLEANS, WISHES, makeNoise, cleaned,
     DECISIONS, MOST, total, wrongOnes, makeDecision,

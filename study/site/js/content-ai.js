@@ -15,7 +15,8 @@
   "pixels",
   "neuron",
   "noise",
-  "mayI"
+  "mayI",
+  "apples"
  ],
  "characters": {
   "idly": {
@@ -587,6 +588,7 @@
     "Pick a problem",
     "Test",
     "accuracy",
+    "threshold",
     "AI Master Chef"
    ],
    "scenes": [
@@ -599,6 +601,7 @@
     "l12appleQ",
     "l12appleQYes",
     "l12appleQNo",
+    "l12sorter",
     "l12project",
     "l12you",
     "l12secret",
@@ -1053,6 +1056,10 @@
     {
      "label": "The robot asks: May I?",
      "to": "l9try"
+    },
+    {
+     "label": "The apple checker",
+     "to": "l12sorter"
     },
     {
      "label": "Spot the fake!",
@@ -5624,6 +5631,10 @@
    ],
    "replies": [
     {
+     "label": "Set up the checker 🍎",
+     "to": "l12sorter"
+    },
+    {
      "label": "Let's design one!",
      "to": "l12project"
     },
@@ -5640,8 +5651,36 @@
    ],
    "replies": [
     {
+     "label": "Set up the checker 🍎",
+     "to": "l12sorter"
+    },
+    {
      "label": "Let's design one!",
      "to": "l12project"
+    },
+    {
+     "label": "Chapter 12 start",
+     "to": "level12"
+    }
+   ]
+  },
+  "l12sorter": {
+   "who": "pongal",
+   "say": [
+    "This checker counts the spots on an apple, and *you* say how many are too many. Builders call that line the **threshold**.",
+    "Wherever you draw it, it makes some mistakes. Which ones are worse?",
+    {
+     "widget": "apples"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Let's design one!",
+     "to": "l12project"
+    },
+    {
+     "label": "More games",
+     "to": "moregames"
     },
     {
      "label": "Chapter 12 start",

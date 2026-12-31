@@ -248,6 +248,22 @@ a { color: var(--accent); }
 .stars { font-size: 0.75rem; margin-left: 0.3rem; }
 .book { font-style: italic; color: var(--muted); margin: 0.5rem 0 0; }
 
+/* The apple checker (AI, chapter 12): two rows of six, the line's buttons right below */
+.checker h3 { margin: 0 0 0.2rem; }
+.checker .bot-line { min-height: 4.4em; }
+.apples { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; }
+.apples li { position: relative; padding: 0.15rem 0; text-align: center; border: 2px solid var(--rule); border-radius: 10px; line-height: 1.2; }
+.apples .apple { display: block; font-size: 1.5rem; }
+.apples .spots { display: block; font-size: 0.5rem; line-height: 1.5; letter-spacing: -0.04em; white-space: nowrap; color: #8a5a2b; }
+.apples .mark { position: absolute; top: -0.25rem; right: -0.05rem; font-size: 1rem; }
+.apples .out { border-style: dashed; }
+.apples .out .apple { opacity: 0.35; }
+.apples .wrong { border-color: var(--bad); }
+.checker .tally { margin: 0.2rem 0 0.4rem; }
+.checker .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto; gap: 0.25rem; margin-bottom: 0.4rem; max-width: 24rem; }
+.checker .choices button { min-width: 0; min-height: 40px; padding: 0.2em 0.45em; }
+.checker .choices button[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+
 /* Out of the noise (AI, chapter 5): the speckles beside the four wishes, so a phone shows both */
 .noise h3 { margin: 0 0 0.2rem; }
 .noise .bot-line.above { min-height: 3.3rem; margin: 0.2rem 0 0.4rem; line-height: 1.35; }
