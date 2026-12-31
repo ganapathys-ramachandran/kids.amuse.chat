@@ -406,6 +406,9 @@
     // Half beats. In F; the last line's low C and the third line's high D are 14 keys apart: see isLong.
     { id: "jacques", group: "more", round: true, emoji: "😴", title: "Frère Jacques", from: "an old French round", bpm: 200,
       notes: "F- G- A- F- F- G- A- F- | A- A#- C'--- A- A#- C'--- | C' D' C' A# A- F- C' D' C' A# A- F- | F- C- F--- F- C- F---" },
+    // Half beats. The first half of it: the second goes below the lowest key. Five notes only, and one octave, so a phone has them all.
+    { id: "jasmine", group: "more", emoji: "🌼", title: "Jasmine Flower", from: "China, where it's called Mo Li Hua. More than 200 years old", bpm: 190,
+      notes: "E- E G A C' C' A G- G A G--- | E- E G A C' C' A G- G A G--- | G- G- G- E G A- A- G--- | E- D E G- E D C- C D C---" },
     { id: "macdonald", group: "more", emoji: "🐮", title: "Old MacDonald", from: "a traditional farm song", bpm: 110,
       notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
     { id: "oldman", group: "more", emoji: "👴", title: "This Old Man", from: "an old English counting song", bpm: 160,

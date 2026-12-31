@@ -508,6 +508,17 @@ test("Sarali varisai 1 goes up raga Mayamalavagowla and back down, and every Car
   for (const s of L.SONGS.filter((x) => x.group === "carnatic")) assert.deepEqual([...new Set(names(s.id))].sort(), raga.slice().sort(), s.id);
 });
 
+test("Jasmine Flower: five notes only, a phone's one octave, lines of the same length, home at the end", () => {
+  const song = L.songById("jasmine");
+  const notes = L.parseSong(song.notes);
+  assert.ok(notes.every((n) => [0, 2, 4, 7, 9].includes(n.midi % 12) && n.midi >= 60 && n.midi <= 72), "Do Re Mi So La");
+  assert.equal(L.isLong(notes), false);
+  const beats = {};
+  for (const n of notes) beats[n.phrase] = (beats[n.phrase] || 0) + n.beats;
+  assert.deepEqual(Object.values(beats), [16, 16, 16, 16]);
+  assert.equal(notes[notes.length - 1].midi, 60);
+});
+
 test("the first gitam keeps to raga Malahari: no Ni, and no Ga on the way up", () => {
   const { notes } = L.songById("gananatha");
   const midi = L.parseSong(notes).map((n) => n.midi);
