@@ -8,6 +8,7 @@ riddle: It's white, and it comes from a cow. Drink it fast, and you grow a white
 hint: Raman's cat doesn't want any.
 answer: milk
 credit: A well-known Tenali Raman tale, told in many ways. In the old story, the cat burns its tongue on hot milk. In ours, the steam only tickles its nose. The curd rice, and the milk for the children, are ours, too.
+colour: proudcat
 ---
 
 ## 🐀🌾

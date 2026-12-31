@@ -760,6 +760,23 @@
         t.path("M 134 172 L 134 142 Q 136 124 150 116 Q 164 124 166 142 L 166 172 Z"), t.path("M 108 150 L 108 132 Q 117 118 126 132 L 126 150 Z"), t.path("M 174 150 L 174 132 Q 183 118 192 132 L 192 150 Z"),
         t.path("M 62 206 Q 34 206 36 184 Q 40 164 64 168 Q 74 150 98 160 Q 118 146 140 160 Q 162 146 184 160 Q 210 148 226 166 Q 254 162 258 184 Q 258 206 232 206 Z")),
     ] },
+    proudcat: { label: "🥛 No milk, thanks!", group: "stories", story: "tenali-raman/cat-and-the-milk", draw: (t) => [
+      t.sky(), t.ground(206),
+      t.path("M 134 104 L 134 58 Q 160 18 186 58 L 186 104 Z"), t.rect(126, 104, 68, 10), t.circle(160, 66, 13), // a palace window, and the sun
+      t.rect(8, 40, 30, 166), t.rect(2, 26, 42, 16), t.rect(262, 40, 30, 166), t.rect(256, 26, 42, 16), // pillars
+      ...t.move("bob", null, t.path("M 180 156 Q 222 130 208 58 Q 206 42 218 42 Q 232 42 232 62 Q 238 146 192 180 Z"), // tail, straight up
+        t.path("M 209 76 L 232 70 L 233 86 L 211 91 Z"), t.path("M 211 106 L 233 102 L 230 118 L 209 121 Z")),
+      t.rect(94, 176, 20, 78), t.rect(158, 176, 20, 78), t.rect(70, 176, 21, 84), t.rect(181, 170, 21, 90), // legs
+      t.path("M 66 150 Q 66 126 96 128 L 170 134 Q 202 138 202 168 Q 206 206 180 206 L 92 206 Q 66 202 66 150 Z"), // body
+      t.ellipse(101, 254, 14, 7), t.ellipse(165, 254, 14, 7), t.ellipse(77, 261, 17, 9), t.ellipse(188, 261, 17, 9), // paws
+      ...[116, 140, 164].map((x) => t.path(`M ${x} 132 L ${x + 13} 133 L ${x + 8} 172 Z`)), // stripes
+      ...t.move("bob", null, t.path("M 40 84 L 42 40 L 74 66 Z"), t.path("M 84 64 L 114 42 L 112 86 Z"), t.circle(76, 100, 42), // head and ears
+        t.path("M 68 59 L 74 80 L 80 59 Z"), t.path("M 88 60 L 88 78 L 100 66 Z"), t.path("M 62 62 L 60 78 L 51 66 Z"),
+        t.path("M 44 94 Q 54 106 66 94 Q 54 98 44 94 Z"), t.path("M 80 94 Q 92 106 104 94 Q 92 98 80 94 Z"), // eyes shut, very proud
+        t.ellipse(64, 121, 12, 9), t.ellipse(82, 121, 12, 9), t.path("M 65 105 L 81 105 L 73 115 Z")),
+      ...t.move("twinkle", null, t.path("M 232 196 Q 220 182 232 170 Q 242 158 234 146 Q 254 160 244 176 Q 236 186 244 196 Z"), t.path("M 258 196 Q 246 182 258 170 Q 268 158 260 146 Q 280 160 270 176 Q 262 186 270 196 Z")), // steam
+      t.path("M 210 214 Q 212 266 250 266 Q 288 266 290 214 Z"), t.rect(232, 264, 36, 12), t.ellipse(250, 214, 42, 13), t.ellipse(250, 214, 32, 8), // the king's bowl of milk
+    ] },
     potbabies: { label: "🍼 Pots with babies", group: "stories", story: "tenali-raman/pots-that-had-babies", draw: (t) => {
       // One big pot with a tiny one peeping out: (x, y) is the middle of its rim, k its size.
       const family = (x, y, k) => {
