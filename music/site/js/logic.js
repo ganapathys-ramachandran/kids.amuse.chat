@@ -745,6 +745,10 @@
       strokes: "kick kick clap- | kick kick clap- | kick kick clap- | kick kick clap-" },
     { id: "pop", emoji: "🎸", title: "Good old pop song", from: "you can hear this one in a thousand songs", bpm: 92, perBeat: 2,
       strokes: "kick hat snare hat | kick hat snare hat | kick hat snare hat | kick hat snare hat" },
+    // `words`: a syllable for every stroke, to say while playing. A word you know keeps the beat for you.
+    { id: "fruit", emoji: "🍉", title: "Fruit salad", from: "a rhythm made of words! Say every fruit out loud while you play it", bpm: 84, perBeat: 2,
+      strokes: "kick hat snare hat | kick- snare- | kick hat snare hat | kick- snare- | kick snare- hat | kick snare- hat | kick hat snare hat | clap---",
+      words: "wa ter me lon | man go | wa ter me lon | man go | ba na na | ba na na | wa ter me lon | plum!" },
     { id: "train", emoji: "🚂", title: "Choo-choo train", from: "long, short-short, like wheels on the rails", bpm: 96, perBeat: 2,
       strokes: "kick- snare snare kick- snare snare | kick- snare snare kick- snare snare" },
     { id: "elephant", emoji: "🐘", title: "Elephant and mouse", from: "big slow steps, then tiny quick ones", bpm: 88, perBeat: 2,
@@ -755,6 +759,9 @@
       strokes: "kick hat snare hat hat | kick hat snare hat hat | kick hat snare hat hat | kick hat clap--" },
     { id: "thomnam", emoji: "🥁", title: "Thom and Nam", from: "a warm-up: the big bass head, then the ringing one", bpm: 76, perBeat: 1,
       strokes: "thom- nam- | thom- nam- | thom nam thom nam | thom nam nam-" },
+    { id: "tiffin", emoji: "🍛", title: "Idli, vadai, sambar", from: "a rhythm made of words! Say your breakfast out loud while you play it", bpm: 80, perBeat: 2,
+      strokes: "thom- nam- | thom- nam- | thom nam thom nam | tha- dhi- | tha- dhi- | tha dhi tha dhi | thom nam thom nam | thom---",
+      words: "id li | va dai | id li va dai | sam bar | sam bar | chut ney chut ney | id li va dai | yum!" },
     { id: "tdtn1", emoji: "🐢", title: "Tha Dhi Thom Nam", from: "one of the first mridangam exercises, in first speed", bpm: 72, perBeat: 1,
       strokes: "tha dhi thom nam | tha dhi thom nam | tha dhi thom nam | tha dhi thom nam" },
     { id: "tdtn2", emoji: "🐇", title: "Tha Dhi Thom Nam, faster", from: "the same exercise in second speed: two strokes in every beat", bpm: 66, perBeat: 2,
@@ -783,8 +790,15 @@
   const rhythmById = (id) => RHYTHMS.find((r) => r.id === id) || null;
 
   /** Same idea as a song lesson: it waits for the right pad, with no timer and no score. */
+  /** Gives every stroke its syllable; the words must be cut into the same phrases as the strokes. */
+  function withWords(notes, words) {
+    if (!words) return notes;
+    const said = words.split("|").flatMap((part, phrase) => part.trim().split(/\s+/).map((word) => ({ word, phrase })));
+    if (said.length !== notes.length || said.some((s, i) => s.phrase !== notes[i].phrase)) throw new Error("the words don't fit the strokes");
+    return notes.map((n, i) => ({ ...n, word: said[i].word }));
+  }
   function createRhythmLesson(rhythm, byHeart = false) {
-    return { kind: "rhythm", rhythm, piece: rhythm, notes: parseRhythm(rhythm.strokes), ...fresh(byHeart) };
+    return { kind: "rhythm", rhythm, piece: rhythm, notes: withWords(parseRhythm(rhythm.strokes), rhythm.words), ...fresh(byHeart) };
   }
 
   /** Hitting a pad during a rhythm lesson: the right stroke moves on; a wrong one says which it was. */

@@ -73,6 +73,19 @@ test("every playable note is in a comfy hearing range", () => {
   }
 });
 
+test("rhythms made of words have a syllable for every stroke, and an even beat", () => {
+  const spoken = L.RHYTHMS.filter((r) => r.words);
+  assert.deepEqual(spoken.map((r) => r.id), ["fruit", "tiffin"]);
+  for (const r of spoken) {
+    const notes = L.createRhythmLesson(r).notes;
+    assert.ok(notes.every((n) => n.word), r.id);
+    const phrases = notes.reduce((all, n) => ((all[n.phrase] = (all[n.phrase] || 0) + n.steps), all), []);
+    assert.deepEqual([...new Set(phrases)], [4], `${r.id}: every phrase is two beats`);
+  }
+  assert.throws(() => L.createRhythmLesson({ strokes: "kick kick", words: "one" }), /don't fit/);
+  assert.throws(() => L.createRhythmLesson({ strokes: "kick | kick", words: "one two" }), /don't fit/);
+});
+
 test("a name becomes a tune: the alphabet in rows of seven under A to G", () => {
   assert.equal([..."AHOVBGNUZT"].map(L.letterNote).join(""), "AAAABGGGEF");
   const song = L.nameSong([..."MEENA"]);

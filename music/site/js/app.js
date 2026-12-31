@@ -565,7 +565,7 @@
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
     $("keyboard").classList.toggle("longer", lesson.kind === "song" && L.isLong(lesson.notes));
-    $("lesson-restart").lastChild.textContent = ["tune", "name", "parrot"].includes(lesson.kind) ? " New tune" : " From the top"; // there it wipes the tune: say so
+    $("lesson-restart").lastChild.textContent = ["tune", "name", "parrot"].includes(lesson.kind) ? " New tune" : EARS[lesson.kind] ? " New game" : " From the top"; // there it wipes the tune: say so
     $("lesson-from").replaceChildren(...[].concat(from));
     layStrip();
     renderLesson();
@@ -1046,7 +1046,7 @@
   function renderRhythm() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
-      chip.textContent = (lessonHides(i) ? "?" : strokeName(L.drumById(n.drum))) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
+      chip.textContent = (lessonHides(i) ? "?" : n.word || strokeName(L.drumById(n.drum))) + (n.steps > 1 ? " " + "–".repeat(n.steps - 1) : "");
       chip.classList.toggle("done", i < lesson.index);
       chip.classList.toggle("now", i === lesson.index && !lesson.done);
     });
@@ -1057,7 +1057,7 @@
       const d = L.drumById(target.drum);
       const away = state.kit === d.kit ? "" : ` Switch the drums to ${L.KITS.find((k) => k.id === d.kit).name} to play along.`;
       const what = lessonHides(lesson.index) ? ["what comes next?"] : [`${strokeName(d)} (${d.hint || d.name}`, onComputer(`, computer key ${L.codeLabel(d.code)}`), ")."];
-      $("lesson-status").replaceChildren(`Stroke ${lesson.index + 1} of ${lesson.notes.length}: `, ...what, away);
+      $("lesson-status").replaceChildren(target.word && !lessonHides(lesson.index) ? `Say “${target.word}”! ` : "", `Stroke ${lesson.index + 1} of ${lesson.notes.length}: `, ...what, away);
     }
     showGuide();
   }

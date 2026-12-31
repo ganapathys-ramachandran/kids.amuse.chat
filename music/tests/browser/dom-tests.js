@@ -1312,6 +1312,23 @@
     $("#lesson-stop").click();
   });
 
+  test("🍉 a rhythm made of words: a syllable on every stroke, and the word to say with the next one", () => {
+    $("#rhythm-fruit").click();
+    const chips = () => $$("#lesson-notes .lesson-note").map((c) => c.textContent);
+    eq(chips().slice(0, 6), ["wa", "ter", "me", "lon", "man –", "go –"]);
+    assert(/^Say “wa”! Stroke 1 of 23: /.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    $("#drums .pad.guide").click();
+    assert(/^Say “ter”!/.test($("#lesson-status").textContent), "and on to the next");
+    while (!app.lesson.done) $("#drums .pad.guide").click();
+    $("#lesson-heart").click();
+    assert(chips().slice(1).every((c) => c.startsWith("?")) && !/Say “ter”/.test($("#lesson-status").textContent), "by heart, the words are hidden, too");
+    $("#rhythm-stomp").click();
+    assert(/^Stroke 1 of/.test($("#lesson-status").textContent), "the others are as they were");
+    $("#climb").click();
+    assert(/New game$/.test($("#lesson-restart").textContent), "an ear game starts a new game");
+    $("#lesson-stop").click();
+  });
+
   test("From the top restarts the lesson", () => {
     fresh();
     $("#song-ode").click();
