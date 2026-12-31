@@ -183,6 +183,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "giant-mouth",
+  "title": "Hanuman and the Giant Mouth",
+  "picture": "😮🐒",
+  "riddle": "It opens when you're sleepy, though you never asked it to. Your friend sees it, and theirs opens, too! What is it?",
+  "hint": "Surasa could do the widest one in the whole world.",
+  "answer": "yawn"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "giant-mouth",
+  "title": "அனுமனும் மிகப் பெரிய வாயும்",
+  "picture": "😮🐒",
+  "riddle": "தூக்கம் வந்தால் கேட்காமலே வாய் திறக்கும். அதைப் பார்த்த நண்பனுக்கும் வந்துவிடும்! அது என்ன?",
+  "hint": "உலகத்திலேயே பெரியதாக அதைச் செய்யக்கூடியவர் சுரசை!",
+  "answer": "கொட்டாவி"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "sampati",
   "title": "The Old Eagle by the Sea",
   "picture": "🦅🌅",
