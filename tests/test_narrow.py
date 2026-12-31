@@ -68,6 +68,8 @@ function next() {
     const cuts = cut(f.contentDocument);
     for (const b of f.contentDocument.querySelectorAll("main button")) if (/Advanced/.test(b.textContent) && !b.disabled) { b.click(); break; }
     cuts.push(...cut(f.contentDocument));
+    const art = [...f.contentDocument.querySelectorAll(".art-index .corner")].map((c) => c.getBoundingClientRect());
+    if (art.length && (art[0].top !== art[1].top || art[2].top > 700 - 130)) cuts.push(`the Art studio's third card starts at ${Math.round(art[2].top)} px, or one card in a row: too few in sight`); // 305x700 here
     for (const book of f.contentDocument.querySelectorAll(".shelf")) { // an open book: small covers, two in a row, or sixty stories never end
       book.open = true;
       const cards = [...book.querySelectorAll(".corner")].map((c) => c.getBoundingClientRect());

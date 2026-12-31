@@ -17,6 +17,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - `js/scenes.js` (user, 2026-12-27: "add more options for art as it is same fish rocket elephant kite peacock"): every picture, one entry each
   (`label`, `group`, `draw(t, any)`), the only file to touch to add one. The `new` group (monster, robot, butterfly) differs every time;
   the others never change (tested). Only the colour page loads it. After changing a drawing, look at it.
+- **Front page** (2026-12-30): small cards, two in a row on a phone, as in Games and Fun (tested in `tests/test_narrow.py`); a small phone showed one of the six. Keep each description to about 70 letters.
 - **Gallery first** (2026-12-28): `site/colour/` opens on small copies of all the pictures (made from the same shapes), so a child who can't read can choose;
   one tap colours that very one. "🖼️ All pictures" goes back without losing anything. Before, five rows of word buttons pushed the picture off a small phone.
 - **📖 From the stories, 🎵 Music** (2026-12-28): twenty-one pictures tied to our stories and the Music page (monkey's ride, clever crow, flying tortoise, bridge squirrel, puzzled mice,
