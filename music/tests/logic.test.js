@@ -463,7 +463,7 @@ test("every song parses, fits on the keys at its octave, and has a credit", () =
       const index = n.midi - L.BASE_MIDI - 12 * o;
       assert.ok(index >= 0 && index <= (L.isLong(notes) ? 14 : 12), `${song.id}: ${n.midi} is on the phone-sized keyboard`);
     }
-    assert.equal(L.isLong(notes), ["auld", "jacques"].includes(song.id), `${song.id}: a phone shows two more keys only where they are needed`);
+    assert.equal(L.isLong(notes), ["auld", "gananatha", "jacques"].includes(song.id), `${song.id}: a phone shows two more keys only where they are needed`);
   }
 });
 
@@ -495,7 +495,7 @@ test("songs come in groups, the easy ones first, and an easy one is short on not
 
 test("the newer tunes fill whole bars, so Listen keeps time", () => {
   // [beats in a bar, beats before the first full bar when the last bar is a full one]
-  for (const [id, bar, before] of [["haenschen", 8, 0], ["clair", 16, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["auld", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0]]) {
+  for (const [id, bar, before] of [["haenschen", 8, 0], ["clair", 16, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["auld", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0], ["gananatha", 12, 0]]) {
     const beats = L.parseSong(L.songById(id).notes).reduce((n, x) => n + x.beats, 0);
     assert.equal(beats % bar, before, `${id}: ${beats} beats`);
   }
@@ -506,6 +506,14 @@ test("Sarali varisai 1 goes up raga Mayamalavagowla and back down, and every Car
   const raga = ["Sa", "Ri₁", "Ga", "Ma", "Pa", "Da₁", "Ni"];
   assert.deepEqual(names("sarali1"), [...raga, "Sa", "Sa", ...raga.slice().reverse()]);
   for (const s of L.SONGS.filter((x) => x.group === "carnatic")) assert.deepEqual([...new Set(names(s.id))].sort(), raga.slice().sort(), s.id);
+});
+
+test("the first gitam keeps to raga Malahari: no Ni, and no Ga on the way up", () => {
+  const { notes } = L.songById("gananatha");
+  const midi = L.parseSong(notes).map((n) => n.midi);
+  assert.deepEqual([...new Set(midi.map(L.sargamName))].sort(), ["Da₁", "Ga", "Ma", "Pa", "Ri₁", "Sa"]);
+  midi.forEach((m, i) => { if (L.sargamName(m) === "Ga" && i + 1 < midi.length) assert.ok(midi[i + 1] < m, `Ga goes down at note ${i + 1}`); });
+  for (const line of notes.split(" | ")) assert.equal(L.parseSong(line).reduce((n, x) => n + x.beats, 0), 12, line);
 });
 
 test("Au clair de la lune: the same line three times, another one third, and it ends where it began", () => {

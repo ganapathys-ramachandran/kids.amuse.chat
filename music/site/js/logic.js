@@ -379,7 +379,7 @@
   // up, "," for one down, and one "-" per extra beat. "|" separates phrases. Only traditional and
   // public-domain tunes.
   // The Carnatic exercises are taught in raga Mayamalavagowla: the lower Ri and Da, two black keys (C# and G#).
-  const SONG_GROUPS = { start: "Good to start with", more: "More tunes", carnatic: "Carnatic practice, in raga Mayamalavagowla" };
+  const SONG_GROUPS = { start: "Good to start with", more: "More tunes", carnatic: "Carnatic practice, in raga Mayamalavagowla", gitam: "And a first Carnatic song, in raga Malahari" };
   const SONGS = [
     { id: "buns", group: "start", emoji: "🥯", title: "Hot Cross Buns", from: "an old English street cry", bpm: 90,
       notes: "E D C- | E D C- | C C C C D D D D | E D C-" },
@@ -428,6 +428,9 @@
       notes: "C C# E C C# E C C# | C C# E F G G# B C' | C' B G# C' B G# C' B | C' B G# G F E C# C" },
     { id: "janta1", group: "carnatic", emoji: "👯", title: "Janta varisai 1", from: "the first Carnatic double-note exercise", bpm: 90,
       notes: "C C C# C# E E F F | G G G# G# B B C' C' | C' C' B B G# G# G G | F F E E C# C# C C" },
+    // The tune only. A line here is two rounds of rupaka tala, six beats each; it climbs to a high Ri, one key past a phone's last one: see isLong.
+    { id: "gananatha", group: "gitam", emoji: "🪔", title: "Sri Gananatha", from: "Purandara Dasa, about 500 years ago", bpm: 90,
+      notes: "F G G# C' C' C#' C#' C' G# G F G | C# F G G# F G G# G F E C# C | C- C# F E C# C C# E C# C- | C# F G G# F G G# G F E C# C | C- C# F E C# C C# E C# C- | F G G# C' C' C#' C#' C' G# G F G | C# F G G# F G G# G F E C# C" },
   ];
 
   const LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

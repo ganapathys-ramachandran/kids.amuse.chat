@@ -35,7 +35,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   traditional or public domain: Sarali varisai 1 to 3, Janta varisai 1, Hot Cross Buns, Twinkle, Ode to Joy,
   Mary Had a Little Lamb, Jingle Bells chorus, Row Your Boat, Old MacDonald, Happy Birthday (2026-12-07); Hänschen klein,
   London Bridge, When the Saints, This Old Man, Brahms' Lullaby (2026-12-28: notes checked against Wikipedia's scores, a harmonica tab and
-  karnatik.com's lesson book; how long to hold each note in Saints and This Old Man is from memory). Buttons are in `SONG_GROUPS`, easy first. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
+  karnatik.com's lesson book; how long to hold each note in Saints and This Old Man is from memory);
+  Sri Gananatha, the tune only (2026-12-31: swaras from dhanyasy.org's copy of Ganamrutha Bodhini, Geetham 1; raga and tala from Artium Academy; needs a Carnatic ear). Buttons are in `SONG_GROUPS`, easy first. Format in `logic.js` `SONGS` (`C D E`, `#`, `'` up, `,` down, `-` per extra beat,
   `|` phrase); tests check every song fits the phone keyboard.
   Jingle Bells (2026-12-30): one E was missing in line 3; mended by counting the bars and with noobnotes.net (in G there). In half beats now, as are Ode to Joy and Happy Birthday, whose lines were a beat too long or uneven (a test adds up the lines).
   Not sure without a score: how long the notes of When the Saints and This Old Man are.
