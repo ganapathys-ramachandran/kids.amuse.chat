@@ -10,6 +10,7 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | 🐾 | Guess my animal | think of one, and Vadai works it out | fun/guess/ |
 | 2026-12-30 | 🦜 | Copy the parrot | hear a tiny tune, and play it back | music/#parrot |
+| 2026-12-30 | 🎶 | Make up a tune | five keys, and any order sounds good | music/#tune |
 | 2026-12-30 | ✏️ | Draw with me | a cat, a rocket: one shape at a time | art/draw/ |
 | 2026-12-30 | 🍚 | Rice on the chessboard | a story: one grain, then two, then four | stories/little-gods/rice-on-the-chessboard/ |
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🧠 | Two new AI games | train a brain cell, clean up some noise | study/ai/ |
 | 2026-12-30 | 🎲 | Mixed bag | a bit of every chapter, shaken up | study/ |
 | 2026-12-30 | 🃏 | Memory with 16 friends | 20 cards, and each pair says hello | games/memory/ |
-| 2026-12-30 | 🎬 | Now you tell it! | pictures at the end of every story | stories/ |

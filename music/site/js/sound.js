@@ -113,7 +113,7 @@
      * One note of any instrument. The instrument's recipe (instruments.js) describes the sound with
      * the toolkit `v`; this turns it into Web Audio nodes. Unknown instruments play as piano.
      */
-    function startVoice(midi, kind, when) {
+    function startVoice(midi, kind, when, level = 1) {
       const inst = I.instrument(kind) || I.instrument("piano");
       const out = ctx.createGain();
       const g = out.gain;
@@ -209,13 +209,17 @@
       if (!oscs.length) v.tone("sine", v.f); // a recipe that forgot to make a sound still makes one
       if (!shaped) v.envelope({});
 
-      out.connect(keysBus);
+      const soft = ctx.createGain(); // quieter than the keys, for a drone behind them
+      soft.gain.value = Math.min(1, Math.max(0, num(level, 1)));
+      out.connect(soft);
+      soft.connect(keysBus);
       const voice = { out, oscs, extras, ended: false };
       oscs[0].onended = () => {
         for (const o of oscs) {
           try { lfoDepth.disconnect(o.detune); } catch (e) { /* already disconnected */ }
         }
         out.disconnect();
+        soft.disconnect();
         voice.ended = true;
       };
       return voice;
@@ -245,9 +249,9 @@
     }
 
     /** A note with a known start and length, for loop playback. */
-    function playNote(midi, kind, when, dur) {
+    function playNote(midi, kind, when, dur, level) {
       const t = Math.max(when, now());
-      stopVoice(startVoice(midi, kind, t), t + dur);
+      stopVoice(startVoice(midi, kind, t, level), t + dur);
     }
 
     function allOff() {

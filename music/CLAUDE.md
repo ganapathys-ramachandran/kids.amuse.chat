@@ -47,6 +47,10 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - **🦜 Copy the parrot** (2026-12-30: once a child knew the songs there was nothing more to play *with*): an ear game in the lesson box, button under the keys. The parrot plays 2 notes of C D E G A
   (`createParrot`, `parrotPress` in `logic.js`), the child plays them back, and the tune grows by one, up to 10. Keys pressed in the parrot's turn are only sounds. A slip loses nothing: it plays again, and after
   two the keys glow. Any octave counts. (Games has the same idea for drums: Rhythm copycat.)
+- **🎶 Make up a tune** (2026-12-30: everything else has a next note to find; this has none): button under the keys, lesson box of kind `tune`. Pick a raga; its five keys wear a dot, the others turn grey
+  (they still sound, and never count as a mistake), and a soft tambura plays underneath (`TAMBURA`, `strings`: low Pa Sa Sa, low Sa; Ma instead of Pa in Hindolam, which has no Pa). It falls asleep after a few
+  plucks with nobody playing, and stops on Done, another lesson or a hidden page. **Listen** plays the tune back (the last 32 notes, long waits shortened). No score, nothing kept. A new raga is one row in `RAGAS`:
+  five notes, the same up and down, checked against a source. `playNote` takes a `level`, so the tambura stays behind the keys.
 - **Learn a mridangam rhythm** (v3, 2026-12-06, user asked): chips under the songs. Picking one switches
   the kit to Mridangam and the next pad glows (`.pad.guide`); a wrong pad says which stroke it was;
   Listen plays it on the mridangam with the pads lighting. Rhythms in `logic.js` `RHYTHMS` (strokes

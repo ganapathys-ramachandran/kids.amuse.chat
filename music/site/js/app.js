@@ -104,6 +104,7 @@
     if (entry.ev) updateLoopUi();
     if (lesson && lesson.kind === "song") lessonKey(midi);
     if (lesson && lesson.kind === "parrot") parrotKey(midi);
+    if (lesson && lesson.kind === "tune") tuneKey(midi, t);
   }
 
   function release(source) {
@@ -420,9 +421,11 @@
       rhythms.append(b);
     }
     $("parrot").addEventListener("click", startParrot);
+    $("tune").addEventListener("click", () => startTune());
     $("lesson-listen").addEventListener("click", () => (lesson && lesson.kind === "parrot" && !lesson.done ? parrotTurn(0) : listen()));
     $("lesson-restart").addEventListener("click", () => {
       if (lesson && lesson.kind === "parrot") startParrot();
+      else if (lesson && lesson.kind === "tune") startTune(lesson.raga.id);
       else if (lesson) startAgain(lesson.byHeart);
     });
     $("lesson-heart").addEventListener("click", () => {
@@ -433,6 +436,7 @@
 
   function markPicked(id) {
     $("parrot").setAttribute("aria-pressed", String(id === "parrot"));
+    $("tune").setAttribute("aria-pressed", String(id === "tune"));
     for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String("song-" + s.id === id));
     for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
@@ -463,6 +467,7 @@
 
   /** The lesson sits right above what it is played on, so a child sees the words and the glow together. */
   function openLesson(from, instrument) {
+    if (lesson.kind !== "tune") hushTambura();
     if (instrument.previousElementSibling !== $("lesson")) instrument.before($("lesson"));
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
@@ -521,6 +526,55 @@
     parrotTurn(1300);
   }
 
+  /* Make up a tune: the five keys of a raga wear a dot, a soft tambura hums, and there is no wrong answer. */
+  function startTune(id) {
+    stopListening();
+    hushTambura();
+    lesson = L.createTune(id);
+    markPicked("tune");
+    setOctave(0);
+    const chips = L.RAGAS.map((r) => {
+      const b = button("raga", r.name);
+      b.setAttribute("aria-pressed", String(r === lesson.raga));
+      b.addEventListener("click", () => {
+        startTune(r.id);
+        $("lesson-from").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      });
+      return b;
+    });
+    openLesson(chips, $("keyboard"));
+    pluck(0);
+  }
+
+  function tuneKey(midi, at) {
+    const fits = L.tunePress(lesson, midi, at);
+    if (!tambura) pluck(0);
+    plucks = 0;
+    if (!fits) {
+      $("lesson-status").textContent = `That key is resting in ${lesson.raga.name}. The keys with a dot fit.`;
+      return;
+    }
+    stopListening();
+    layStrip();
+    renderLesson();
+  }
+
+  /** One string of the tambura after another. With nobody playing, it falls asleep; the next key wakes it. */
+  let tambura = null;
+  let plucks = 0;
+  function pluck(string) {
+    const e = sound();
+    if (!e || !lesson || lesson.kind !== "tune") return;
+    if (string === 0 && !tambura) plucks = 0;
+    e.playNote(lesson.strings[string], "veena", e.now() + 0.02, L.TAMBURA.ring, L.TAMBURA.level);
+    plucks++;
+    tambura = plucks < L.TAMBURA.wakes ? root.setTimeout(() => pluck((string + 1) % 4), L.TAMBURA.every * 1000) : null;
+  }
+  function hushTambura() {
+    root.clearTimeout(tambura);
+    tambura = null;
+  }
+
   /** Words about a computer's keys. The stylesheet hides them on a device that has only a touch screen. */
   const onComputer = (text) => el("span", "on-computer", text);
 
@@ -531,12 +585,14 @@
   /** The strip is one line to swipe; it keeps the note to play in the middle. */
   function followStrip() {
     const now = lessonNotes[Math.min(lesson.index, lessonNotes.length - 1)];
+    if (!now) return; // a tune nobody has begun yet
     const strip = $("lesson-notes");
     strip.scrollLeft = now.offsetLeft - strip.offsetLeft - (strip.clientWidth - now.offsetWidth) / 2;
   }
 
   function stopLesson() {
     stopListening();
+    hushTambura();
     lesson = null;
     lessonNotes = [];
     $("lesson-notes").replaceChildren();
@@ -586,6 +642,7 @@
 
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
+    if (lesson && lesson.kind === "tune") return null;
     const target = L.lessonTarget(lesson);
     if (!target || lesson.kind === "rhythm" || !L.lessonGlows(lesson)) return null;
     if (lesson.kind === "parrot") return target.midi - L.BASE_MIDI; // the same key in every octave
@@ -596,6 +653,11 @@
   function showGuide() {
     const g = guideIndex();
     keyEls.forEach((k, i) => k.classList.toggle("guide", i === g));
+    const raga = lesson && lesson.kind === "tune" ? lesson.raga : null;
+    keyEls.forEach((k, i) => {
+      k.classList.toggle("fits", Boolean(raga) && L.inRaga(raga, L.BASE_MIDI + i));
+      k.classList.toggle("rests", Boolean(raga) && !L.inRaga(raga, L.BASE_MIDI + i));
+    });
     const t = lesson && lesson.kind === "rhythm" && L.lessonGlows(lesson) ? L.lessonTarget(lesson) : null;
     for (const d of L.DRUMS) {
       const p = $("pad-" + d.id);
@@ -607,6 +669,7 @@
     if (!lesson) return;
     if (lesson.kind === "rhythm") renderRhythm();
     else if (lesson.kind === "parrot") renderParrot();
+    else if (lesson.kind === "tune") renderTune();
     else renderSong();
     const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot"; // takes the place of Listen, so nothing moves
     $("lesson-heart").hidden = !offer;
@@ -653,6 +716,17 @@
     showGuide();
   }
 
+  function renderTune() {
+    const { notes, raga } = lesson;
+    notes.forEach((n, i) => (lessonNotes[i].textContent = L.nameOf(n.midi, state.naming)));
+    const n = notes.length;
+    $("lesson-status").textContent = !n ? `${raga.name}: ${raga.about}. Play the keys with a dot, in any order!`
+      : n < 4 ? "Lovely! Keep going, there's no wrong order."
+      : n < L.TUNE.most ? `Your tune has ${n} notes. ♪ Listen plays it back.`
+      : `A long one! I keep your last ${n} notes. ♪ Listen plays them.`;
+    showGuide();
+  }
+
   function renderRhythm() {
     lesson.notes.forEach((n, i) => {
       const chip = lessonNotes[i];
@@ -680,7 +754,12 @@
     const start = e.now() + 0.15;
     const up = lesson.kind === "parrot" ? 12 * state.octave : 0; // the parrot sings where your keys are
     if (lesson.kind === "rhythm") return listenRhythm(e, start);
-    for (const n of L.songTimeline(lesson.notes, lesson.song.bpm)) {
+    if (lesson.kind === "tune" && !lesson.notes.length) {
+      $("lesson-status").textContent = "Play a few keys with a dot first. Then I'll play them back!";
+      return;
+    }
+    const timeline = lesson.kind === "tune" ? L.tuneTimeline(lesson.notes) : L.songTimeline(lesson.notes, lesson.song.bpm);
+    for (const n of timeline) {
       // Hand each note to the engine just before it's due, so Stop can cancel the rest.
       listenTimers.push(root.setTimeout(() => {
         e.playNote(n.midi + up, state.voice, start + n.at, n.dur);
@@ -688,7 +767,7 @@
       }, Math.max(0, n.at * 1000 - 100)));
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
-    const total = L.songTimeline(lesson.notes, lesson.song.bpm).reduce((m, n) => Math.max(m, n.at + n.dur), 0);
+    const total = timeline.reduce((m, n) => Math.max(m, n.at + n.dur), 0);
     listenTimers.push(root.setTimeout(() => {
       stopListening();
       if (after) after();
@@ -1041,7 +1120,9 @@
     doc.addEventListener("keyup", onKeyUp);
     root.addEventListener("blur", releaseAll);
     doc.addEventListener("visibilitychange", () => {
-      if (doc.hidden) releaseAll();
+      if (!doc.hidden) return;
+      releaseAll();
+      hushTambura();
     });
     doc.body.classList.add("ready");
   }

@@ -880,6 +880,58 @@
     eq([app.lesson.kind, $("#parrot").getAttribute("aria-pressed")], ["song", "false"], "a song sends the parrot away");
   });
 
+  test("🎶 Make up a tune: five keys wear a dot, a tambura hums and falls asleep, Listen plays the tune back", async () => {
+    fresh();
+    $("#tune").click();
+    eq([$("#tune").getAttribute("aria-pressed"), app.lesson.kind], ["true", "tune"]);
+    const dots = () => keys().map((k, i) => (k.classList.contains("fits") ? i : -1)).filter((i) => i >= 0 && i < 12);
+    const status = () => $("#lesson-status").textContent;
+    const plucked = () => since().filter((c) => c.fn === "playNote" && c.level < 1);
+    const tune = () => since().filter((c) => c.fn === "playNote" && !(c.level < 1));
+    eq(dots(), [0, 2, 4, 7, 9]);
+    assert(keys()[1].classList.contains("rests") && /^Mohanam/.test(status()), status());
+    $("#lesson-listen").click();
+    assert(/first/.test(status()) && tune().length === 0, status());
+    await sleep(5000);
+    eq(plucked().slice(0, 4).map((c) => [c.midi, c.voice]), [[55, "veena"], [60, "veena"], [60, "veena"], [48, "veena"]], "low Pa, Sa, Sa, low Sa");
+    keys()[1].click();
+    assert(/resting/.test(status()) && app.lesson.notes.length === 0, status());
+    for (const i of [0, 4, 7, 9]) {
+      keys()[i].click();
+      await sleep(300);
+    }
+    eq($$("#lesson-notes .lesson-note").map((n) => n.textContent), ["C", "E", "G", "A"]);
+    assert(/has 4 notes/.test(status()), status());
+    $("#lesson-listen").click();
+    await sleep(3000);
+    eq(tune().map((c) => c.midi), [60, 64, 67, 69], "the tune comes back");
+    await sleep(15000);
+    const asleep = plucked().length;
+    await sleep(5000);
+    eq(plucked().length, asleep, "nobody plays: the tambura falls asleep");
+    keys()[0].click();
+    await sleep(3000);
+    assert(plucked().length > asleep, "a key wakes it");
+    $$("#lesson-from .raga")[2].click();
+    eq([dots(), app.lesson.notes.length, document.activeElement.textContent], [[0, 3, 5, 8, 10], 0, "Hindolam"]);
+    $("#lesson-stop").click();
+    const quiet = plucked().length;
+    await sleep(4000);
+    eq([plucked().length, $$("#keyboard .fits, #keyboard .rests").length], [quiet, 0], "Done stops it all");
+    $("#tune").click();
+    $("#song-buns").click();
+    const before = plucked().length;
+    await sleep(4000);
+    eq([plucked().length, dots()], [before, []], "a song sends the tambura away");
+  });
+
+  test("a quieter note really is quieter", async () => {
+    const loud = await render(1, (e) => e.playNote(60, "veena", 0, 0.8));
+    const soft = await render(1, (e) => e.playNote(60, "veena", 0, 0.8, 0.3));
+    const peak = (r) => (r.getChannelData ? r.getChannelData(0) : r.data || r).reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+    assert(peak(soft) > 0.005 && peak(soft) < peak(loud) * 0.6, `${peak(soft)} of ${peak(loud)}`);
+  });
+
   test("a light runs along the keys at the end of a song, there and back, without a sound", async () => {
     fresh();
     $("#song-buns").click();

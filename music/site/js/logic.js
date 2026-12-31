@@ -596,6 +596,45 @@
     return clampOctave(Math.floor((lo - BASE_MIDI) / 12));
   }
 
+  /* ---------- Make up a tune: five keys that always fit, over a soft tambura ---------- */
+
+  // Ragas with the same five notes going up and coming down. `keys` counts from Sa (C); `drone` is the note the tambura
+  // plucks besides Sa: Pa, or Ma in a raga that has no Pa.
+  const RAGAS = [
+    { id: "mohanam", name: "Mohanam", keys: [0, 2, 4, 7, 9], drone: 7, about: "bright and friendly" },
+    { id: "hamsadhwani", name: "Hamsadhwani", keys: [0, 2, 4, 7, 11], drone: 7, about: "sparkly, good for a beginning" },
+    { id: "hindolam", name: "Hindolam", keys: [0, 3, 5, 8, 10], drone: 5, about: "soft, like an evening" },
+  ];
+  const ragaById = (id) => RAGAS.find((r) => r.id === id) || null;
+  const TUNE = { most: 32, longestGap: 1.5, ring: 0.7 }; // notes kept, and seconds
+  const TAMBURA = { every: 1.1, ring: 2.4, level: 0.3, wakes: 9 }; // seconds; after `wakes` plucks without a key it falls asleep
+
+  function createTune(id) {
+    const raga = ragaById(id) || RAGAS[0];
+    // Low Pa (or Ma), Sa, Sa, low Sa: the four strings of a tambura.
+    const strings = [raga.drone - 12, 0, 0, -12].map((k) => BASE_MIDI + k);
+    return { kind: "tune", piece: { title: "🎶 Make up a tune" }, raga, strings, notes: [], index: 0, done: false };
+  }
+  const inRaga = (raga, midi) => raga.keys.includes((((midi - BASE_MIDI) % 12) + 12) % 12);
+  /** A key of the raga joins the tune (the last TUNE.most are kept); any other key is only a sound. */
+  function tunePress(lesson, midi, at) {
+    if (!inRaga(lesson.raga, midi)) return false;
+    lesson.notes.push({ midi, at });
+    if (lesson.notes.length > TUNE.most) lesson.notes.shift();
+    lesson.index = lesson.notes.length;
+    return true;
+  }
+  /** The tune as it was played, long waits made shorter: [{ midi, at, dur }]. */
+  function tuneTimeline(notes) {
+    let at = 0;
+    return notes.map((n, i) => {
+      const gap = i + 1 < notes.length ? Math.min(TUNE.longestGap, Math.max(0, notes[i + 1].at - n.at)) : TUNE.ring;
+      const out = { midi: n.midi, at, dur: Math.max(0.12, Math.min(TUNE.ring, gap)) };
+      at += gap;
+      return out;
+    });
+  }
+
   const api = {
     NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
     codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
@@ -606,6 +645,7 @@
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress,
+    RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AmuseLogic = api;

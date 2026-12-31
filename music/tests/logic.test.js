@@ -688,3 +688,25 @@ test("copy the parrot: a slip loses nothing, and after two the keys glow until t
   g.listening = false;
   assert.ok(!L.lessonGlows(g), "a longer tune starts without the glow");
 });
+
+test("make up a tune: every raga has five keys with Sa, on the phone's keys, and a drone that is in it", () => {
+  assert.ok(L.RAGAS.length >= 3);
+  for (const r of L.RAGAS) {
+    assert.equal(new Set(r.keys).size, 5, r.name);
+    assert.ok(r.keys[0] === 0 && r.keys.every((k) => k >= 0 && k < 12) && r.keys.includes(r.drone), r.name);
+    const t = L.createTune(r.id);
+    assert.ok(t.strings.every((m) => L.inRaga(r, m)), `${r.name}: the tambura is in the raga`);
+  }
+  assert.equal(L.createTune("kazoo").raga, L.RAGAS[0]);
+});
+
+test("make up a tune: keys of the raga join in any octave, the last ones are kept, long waits get shorter", () => {
+  const t = L.createTune("mohanam");
+  assert.equal(L.tunePress(t, 61, 0), false);
+  assert.ok(L.tunePress(t, 48, 1) && L.tunePress(t, 76, 1.4) && L.tunePress(t, 67, 30));
+  assert.deepEqual(L.tuneTimeline(t.notes).map((n) => [n.midi, Math.round(n.at * 10) / 10]), [[48, 0], [76, 0.4], [67, 0.4 + L.TUNE.longestGap]]);
+  assert.ok(L.tuneTimeline(t.notes).every((n) => n.dur > 0 && n.dur <= L.TUNE.ring));
+  for (let i = 0; i < 100; i++) L.tunePress(t, 60 + 2 * (i % 2), 31 + i);
+  assert.equal(t.notes.length, L.TUNE.most);
+  assert.deepEqual(L.tuneTimeline([]), []);
+});

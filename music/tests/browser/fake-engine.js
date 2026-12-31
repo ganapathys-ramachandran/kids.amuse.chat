@@ -18,7 +18,7 @@
       calls.push({ fn: "noteOff", id });
       live--;
     },
-    playNote(midi, voice, when, dur) { calls.push({ fn: "playNote", midi, voice, when, dur }); },
+    playNote(midi, voice, when, dur, level) { calls.push({ fn: "playNote", midi, voice, when, dur, level }); },
     drum(id, when) { calls.push({ fn: "drum", id, when }); },
     click(accent, when) { calls.push({ fn: "click", accent, when }); },
     setKnob(id, value) { calls.push({ fn: "setKnob", id, value }); },
