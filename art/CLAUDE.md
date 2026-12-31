@@ -37,6 +37,8 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - **🔢 Join the dots** (2026-12-28; chosen over a greeting card, which needs a printer, and count-and-find, which Maths has): the next dot is always green, a wrong one
   is only named, and the picture's name comes at the end. A new picture is one entry in `dots-pictures.js`: dots at least 32 apart, numbers that don't touch
   (tested); look at it finished and unjoined. A tap on the finished picture changes its colour.
+  **✏️ My own** (2026-12-31: Colour by number had this, the dots did not): a child puts down 5 to 25 dots (`OWN`, `addDot`), a blue line closes by itself, 🙈 hides it and somebody else joins them. ✏️ Change it brings the drawing back;
+  only in memory. Its numbers look for a free place (`labelsFor`), since dots can lie anywhere.
   Linked from the home page ("Learning to count") and from Maths chapters 1 and 9 (`withDots` in Study's `quiz-games.js`).
 - **🎬 Flip book** (2026-12-30: a coloured picture comes alive, but a child could never make their own drawing move): a page is a list of marks (`flip-logic.js`), so undo, clear and copy are all "take the last mark off".
   Page canvases are see-through and the eraser takes ink away, or the page before could not show under this one. Empty pages are skipped. **Never play faster than `SPEEDS.fast`** (5 pages a second): quicker flashing can make

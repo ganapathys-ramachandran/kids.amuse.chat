@@ -828,6 +828,41 @@
       }
       noNull();
     });
+    test("✏️ My own: put down dots, hide the lines, somebody joins them, and the drawing is still there", async () => {
+      const shape = [[60, 60], [200, 40], [340, 60], [330, 300], [200, 350], [70, 300]];
+      const line = () => $(".dots-path").getAttribute("d");
+      button("✏️ My own").click();
+      eq([button("🙈 Hide it").disabled, button("↩️ Undo").disabled, $$(".dots-dot").length], [true, true, 0]);
+      shape.slice(0, 4).forEach(tap);
+      assert(/^4! 1 more/.test(said()) && button("🙈 Hide it").disabled, said());
+      tap([65, 65]);
+      assert(/joins the first one all by itself/.test(said()) && J.own().length === 4, said());
+      tap([335, 75]);
+      assert(/very close to 3/.test(said()), said());
+      shape.slice(4).forEach(tap);
+      eq(J.own(), shape);
+      button("🧹 Clear").click();
+      eq([J.own().length, line()], [0, ""]);
+      button("↩️ Undo").click();
+      eq(J.own(), shape, "Undo brings it all back");
+      button("↩️ Undo").click();
+      eq(J.own().length, 5);
+      tap(shape[5]);
+      button("Count in tens").click();
+      eq([$$(".dots-dot text").at(-1).textContent, J.own().length], ["60", 6], "still being made");
+      button("Count in ones").click();
+      button("🙈 Hide it").click();
+      eq([line(), $$(".dots-dot.next").length, J.joined()], ["", 1, 0], "no peeping");
+      shape.forEach(tap);
+      assert(board.classList.contains("done") && /There it is!/.test(said()), said());
+      button("🔄 Again").click();
+      eq(J.joined(), 0);
+      button("✏️ Change it").click();
+      eq([J.own(), $$(".dots-dot.next").length], [shape, 0]);
+      button("🌱 10").click();
+      assert(J.picture() !== "own" && button("🎲 Another one"), "back to ours");
+      noNull();
+    });
   }
 
   if (TOOL === "flip") {

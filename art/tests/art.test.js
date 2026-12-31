@@ -159,6 +159,30 @@ test("🎲 ideas are short, all different, and dealt once each before any comes 
   }
 });
 
+test("your own dots: never too close, never over the edge, 25 at most, and numbers that find a free place", () => {
+  const own = [];
+  assert.equal(Dots.addDot(own, -50, 900), null);
+  assert.deepEqual(own, [[20, 380]], "kept on the paper");
+  assert.equal(Dots.addDot(own, 40, 370), 0, "too close to the first");
+  assert.equal(own.length, 1);
+  assert.equal(Dots.labelsFor(own).flat().every(Number.isFinite), true, "one dot alone has a number, too");
+  for (let seed = 1; seed < 60; seed++) {
+    let s = seed * 104729;
+    const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const dots = [];
+    for (let i = 0; i < 400; i++) Dots.addDot(dots, rand() * 400, rand() * 400);
+    assert.equal(dots.length, Dots.OWN.most, "room for all of them");
+    assert.equal(Dots.addDot(dots, 200, 200), "full");
+    const labels = Dots.labelsFor(dots);
+    const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    labels.forEach((l, i) => {
+      assert.ok(l.every((v) => v >= 14 && v <= 386), "on the paper");
+      dots.forEach((d, k) => assert.ok(k === i || gap(l, d) >= 15, `seed ${seed}: number ${i + 1} lies on dot ${k + 1}`));
+      labels.slice(i + 1).forEach((m) => assert.ok(gap(l, m) >= 15, `seed ${seed}: two numbers on top of each other`));
+    });
+  }
+});
+
 test("join the dots: the right number of dots, far enough apart for a finger, with numbers that can be read", () => {
   const most = { small: 10, middle: 20, big: 25 };
   const gap = ([a, b], [c, d]) => Math.hypot(a - c, b - d);

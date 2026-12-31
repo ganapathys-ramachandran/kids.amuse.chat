@@ -1,6 +1,7 @@
 // Join the dots: tap (or slide a finger over) the numbers in order, and the hidden picture appears in colour.
 // The green dot is always the next one, so nobody has to know the numbers yet, and a wrong dot is never a mistake: its number is said, and the
-// green one waves. Count in ones, twos, fives or tens. Tap the finished picture for another colour. Nothing is stored or sent.
+// green one waves. Count in ones, twos, fives or tens. Tap the finished picture for another colour.
+// ✏️ My own: tap to put down dots, hide the lines, and somebody else joins them. Nothing is stored or sent.
 (function (root) {
   "use strict";
   const D = root.DotsPictures;
@@ -35,6 +36,9 @@
   let joined = 0; // how many dots are joined
   const sliding = new Map(); // the fingers that are down, and where each one was last
   let colour = 0;
+  let making = false; // a picture of your own, before its lines are hidden
+  let own = []; // its dots; only in memory
+  let wiped = null; // what 🧹 Clear took away, for ↩️ Undo
   let nodes = [];
   let path = null;
   const seen = {}; // the last picture of each level, so the next one is another
@@ -47,17 +51,35 @@
     b.addEventListener("click", act);
     return b;
   };
-  const levels = D.LEVELS.map(([id, label]) => [id, small(label, () => { level = id; another(); })]);
-  const steps = D.STEPS.map((s) => [s, small(`${s} ${s * 2} ${s * 3}`, () => { step = s; start(picture); })]);
+  const levels = [...D.LEVELS, ["own", "✏️ My own"]].map(([id, label]) => [id, small(label, () => { level = id; another(); })]);
+  for (const [id, b] of levels) if (id !== "own") b.setAttribute("aria-label", `Up to ${b.textContent.replace(/\D/g, "")} dots`);
+  const steps = D.STEPS.map((s) => [s, small(`${s} ${s * 2} ${s * 3}`, () => { step = s; if (making) draft(); else start(picture); })]);
   for (const [s, b] of steps) b.setAttribute("aria-label", `Count in ${{ 1: "ones", 2: "twos", 5: "fives", 10: "tens" }[s]}`);
   const next = el("button", { type: "button", className: "btn" });
   next.addEventListener("click", (e) => {
     another();
-    if (!e.detail) nodes[0].focus({ preventScroll: true }); // by key: straight to the first dot
+    if (!e.detail && !making) nodes[0].focus({ preventScroll: true }); // by key: straight to the first dot
   });
   const again = small("🔄 Again", () => start(picture));
   const print = small("🖨️ Print", () => root.print());
   print.hidden = typeof root.print !== "function";
+
+  const hide = el("button", { type: "button", className: "btn small", textContent: "🙈 Hide it" });
+  hide.addEventListener("click", (e) => {
+    start({ id: "own", dots: own.map((p) => p.slice()), labels: D.labelsFor(own), fill: COLOURS[0], more: [], say: "🎉 There it is! What do you think it is?" });
+    line.textContent = `Now somebody else can join them! Find ${number(0)}. 🟢`;
+    if (!e.detail) nodes[0].focus({ preventScroll: true });
+  });
+  const undo = small("↩️ Undo", () => {
+    if (own.length) own.pop();
+    else if (wiped) [own, wiped] = [wiped, null];
+    draft();
+  });
+  const clear = small("🧹 Clear", () => {
+    [wiped, own] = [own, []];
+    draft();
+    undo.focus({ preventScroll: true });
+  });
 
   function mark(list, chosen) {
     for (const [id, b] of list) {
@@ -68,6 +90,7 @@
 
   // Every picture of a level comes once before any comes again.
   function another() {
+    if (level === "own") return make();
     const all = D.PICTURES.filter((p) => p.level === level);
     let left = all.filter((p) => !(seen[level] || []).includes(p.id));
     if (!left.length) {
@@ -79,13 +102,48 @@
     start(p);
   }
 
+  function make() {
+    making = true;
+    picture = null;
+    joined = 0;
+    sliding.clear();
+    draft();
+  }
+
+  /** Your own picture so far: its dots, their numbers and the line, which closes by itself. */
+  function draft(words) {
+    const n = own.length;
+    const labels = D.labelsFor(own);
+    path = svg("path", { class: "dots-path dots-draft", d: n ? `M ${own.map((p) => p.join(" ")).join(" L ")}${n > 2 ? " Z" : ""}` : "", fill: "none" });
+    nodes = own.map(([x, y], i) => {
+      const text = svg("text", { x: labels[i][0], y: labels[i][1], class: number(i) > 99 ? "long" : "" });
+      text.textContent = String(number(i));
+      return svg("g", { class: "dots-dot" }, svg("circle", { cx: x, cy: y, r: 7 }), text);
+    });
+    board.replaceChildren(path, ...nodes);
+    board.classList.remove("done");
+    const left = D.OWN.least - n;
+    line.textContent = words || (!n ? "Think of a shape. Tap the paper to put dots all around it." : left > 0 ? `${n}! ${left} more at least.` : n === D.OWN.most ? "That's all the dots there are. Hide the lines!" : `${n} dots! Go on, or hide the lines.`);
+    sync();
+  }
+
+  function addOwn(x, y) {
+    const no = D.addDot(own, x, y);
+    if (no === null) {
+      wiped = null;
+      return draft();
+    }
+    draft(no === "full" ? "" : no === 0 && own.length > 2 ? "The last dot joins the first one all by itself!" : `That's very close to ${number(no)}. A little further away?`);
+  }
+
   function start(p) {
+    making = false;
     picture = p;
     joined = 0;
     sliding.clear();
     path = svg("path", { class: "dots-path", d: "", fill: "none" });
     nodes = p.dots.map(([x, y], i) => {
-      const [tx, ty] = D.labelAt(p.dots, i);
+      const [tx, ty] = p.labels ? p.labels[i] : D.labelAt(p.dots, i);
       const text = svg("text", { x: tx, y: ty, class: number(i) > 99 ? "long" : "" });
       text.textContent = String(number(i));
       const g = svg("g", { class: "dots-dot" }, svg("circle", { cx: x, cy: y, r: 7 }), text);
@@ -107,7 +165,16 @@
   function sync() {
     mark(levels, level);
     mark(steps, step);
-    next.textContent = finished() ? "Next one ▶" : "🎲 Another one";
+    for (const b of [hide, undo, clear]) b.hidden = !making;
+    for (const b of [next, again, print]) b.hidden = making;
+    if (making) {
+      hide.disabled = own.length < D.OWN.least;
+      undo.disabled = !own.length && !wiped;
+      clear.disabled = !own.length;
+      return;
+    }
+    print.hidden = typeof root.print !== "function";
+    next.textContent = level === "own" ? "✏️ Change it" : finished() ? "Next one ▶" : "🎲 Another one";
     next.className = finished() ? "btn small" : "btn ghost small";
     again.hidden = !joined;
     nodes.forEach((g, i) => {
@@ -150,6 +217,7 @@
   };
   const nearNext = (x, y, reach) => D.dotNear([picture.dots[joined]], x, y, reach) === 0;
   board.addEventListener("pointerdown", (e) => {
+    if (making) return addOwn(...place(e));
     if (finished()) { // a finished picture: another colour with every tap
       path.setAttribute("fill", COLOURS[colour++ % COLOURS.length]);
       return;
@@ -168,7 +236,7 @@
   });
   board.addEventListener("pointermove", (e) => {
     const from = sliding.get(e.pointerId);
-    if (!from || finished()) return;
+    if (!from || making || finished()) return;
     const to = place(e);
     sliding.set(e.pointerId, to);
     // A quick finger jumps right over a dot: look at the places in between, too.
@@ -184,10 +252,10 @@
     el("div", { className: "row-buttons brushes", role: "group", "aria-label": "How to count" }, ...steps.map((x) => x[1])),
     line,
     board,
-    el("div", { className: "row-buttons dots-buttons" }, next, again, print),
+    el("div", { className: "row-buttons dots-buttons" }, next, again, print, hide, undo, clear),
     caption
   );
   another();
   if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) board.scrollIntoView({ block: "center" }); // a phone turned sideways: all of the paper
-  root.JoinDots = { picture: () => picture.id, dots: () => picture.dots.map((p) => p.slice()), joined: () => joined, step: () => step, start: (id) => start(D.PICTURES.find((p) => p.id === id)) }; // hooks for tests
+  root.JoinDots = { picture: () => (picture ? picture.id : null), own: () => own.map((p) => p.slice()), dots: () => picture.dots.map((p) => p.slice()), joined: () => joined, step: () => step, start: (id) => start(D.PICTURES.find((p) => p.id === id)) }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

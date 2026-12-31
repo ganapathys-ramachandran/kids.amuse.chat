@@ -306,6 +306,7 @@ body { word-spacing: 0.06em; }
 @media (max-width: 34rem) { .dots-line { display: grid; place-items: center; min-height: 2.9rem; margin: 0; line-height: 1.3; } } /* room for two lines, so the paper never moves */
 .dots-buttons { justify-content: center; margin: 0.4rem 0; }
 .dots-path { stroke: #2b2622; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.dots-path.dots-draft { stroke: #74c0fc; }
 .dots-dot circle { fill: #2b2622; }
 .dots-dot text { font-size: 22px; font-weight: 800; fill: #5c3d2e; text-anchor: middle; dominant-baseline: central; }
 .dots-dot text.long { font-size: 17px; }

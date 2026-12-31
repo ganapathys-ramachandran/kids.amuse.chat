@@ -83,7 +83,7 @@
       more: [...["M 140 98 L 161 93 L 166 114 L 144 119 Z", "M 147 132 L 174 126 L 182 150 L 156 160 Z", "M 162 176 L 190 166 L 212 192 L 176 206 Z", "M 180 224 L 220 208 L 232 244 L 190 262 Z", "M 242 208 H 282 L 278 238 L 246 242 Z", "M 296 210 L 328 226 L 332 256 L 298 250 Z", "M 250 252 L 286 250 L 284 278 L 244 278 Z", "M 304 266 L 334 272 L 335 304 L 310 298 Z", "M 192 288 L 216 284 L 214 314 L 194 312 Z"].map((d) => shape(d, "#b5651d")),
         shape("M 185 356 H 226 L 225 374 H 185 Z M 305 356 H 345 V 374 H 305 Z", "#5c3d2e"), dot(132, 38, 9, "#5c3d2e"), shape("M 158 70 Q 188 50 202 68 Q 186 88 162 84 Z", "#f0a860"), dot(106, 86, 8), dot(64, 94, 4), line("M 60 113 Q 78 116 92 108", "#5c3d2e", 5), line("M 337 228 Q 366 250 364 290", "#b5651d", 7), dot(364, 298, 10, "#5c3d2e")] },
   ];
-  const LEVELS = [["small", "🌱 Up to 10"], ["middle", "🌿 Up to 20"], ["big", "🌳 Up to 25"]];
+  const LEVELS = [["small", "🌱 10"], ["middle", "🌿 20"], ["big", "🌳 25"]];
   const STEPS = [1, 2, 5, 10];
 
   // Where the number sits: beside its dot, on the outside of the picture, so the lines don't cross it.
@@ -108,6 +108,30 @@
     });
     return yes;
   }
+  // A child's own dots can lie anywhere, so each number looks for a free place: the usual one first, then all around its dot.
+  function labelsFor(dots) {
+    const placed = [];
+    dots.forEach(([x, y], i) => {
+      const around = Array.from({ length: 8 }, (_, k) => at(x, y, 21, -90 + k * 45)).filter(([a, b]) => a >= 14 && a <= 386 && b >= 14 && b <= 386);
+      const places = dots.length > 2 ? [labelAt(dots, i), ...around] : around;
+      const room = ([a, b]) => Math.min(...dots.map(([c, d], k) => (k === i ? Infinity : Math.hypot(a - c, b - d) - OWN.offDot)), ...placed.map(([c, d]) => Math.hypot(a - c, b - d) - OWN.offNumber));
+      placed.push(places.find((p) => room(p) >= 0) || places.reduce((best, p) => (room(p) > room(best) ? p : best)));
+    });
+    return placed;
+  }
+
+  // Your own picture: dots at least `apart`, so a finger can tell them from each other.
+  const OWN = { least: 5, most: 25, apart: 40, edge: 20, offDot: 19, offNumber: 24 };
+  /** Adds a dot in place. Says why not: "full", or the index of the dot it would be too close to; null when it went in. */
+  function addDot(dots, x, y) {
+    if (dots.length >= OWN.most) return "full";
+    const [a, b] = [x, y].map((v) => Math.round(Math.min(400 - OWN.edge, Math.max(OWN.edge, v))));
+    const near = dotNear(dots, a, b, OWN.apart - 0.01);
+    if (near >= 0) return near;
+    dots.push([a, b]);
+    return null;
+  }
+
   // The nearest dot a finger could mean, or -1.
   function dotNear(dots, x, y, reach) {
     let best = -1;
@@ -116,7 +140,7 @@
     return best;
   }
 
-  const api = { PICTURES, LEVELS, STEPS, labelAt, dotNear };
+  const api = { PICTURES, LEVELS, STEPS, OWN, labelAt, labelsFor, addDot, dotNear };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DotsPictures = api;
 })(typeof window !== "undefined" ? window : undefined);

@@ -454,6 +454,7 @@ const out = [], pages = {
   "art/number/index.html": ["", ".number-pad", ".number-keys", ".number-line", ".number-buttons"],
   "art/number/index.html#make": [".number-buttons .btn:nth-child(2)", ".number-pad", ".number-keys", ".number-line", ".row-buttons"],
   "art/dots/index.html": ["", ".dots-pad", ".dots-line"],
+  "art/dots/index.html#own": [".brushes .btn:nth-child(4)", ".dots-pad", ".dots-line", ".dots-buttons"],
   "games/trace/index.html": ["", ".trace-pad", ".bot-line", ".trace-buttons"],
   "games/snake/index.html": [".play-cover .btn", ".snake-board", ".snake-word", ".dpad-grid", ".bot-line"],
   "games/tumble/index.html": [".play-cover .btn", ".tumble", ".tumble-hud", ".tumble-pad", ".bot-line"],
