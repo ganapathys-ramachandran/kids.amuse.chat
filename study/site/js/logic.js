@@ -362,7 +362,33 @@
     return out;
   }
 
+  /* ---------- May I? (Chapter 9): the robot helper asks before each step, and the child is the human in the loop ---------- */
+
+  // `ask` is why a person should check first; a step without it only looks, counts or suggests, so it's easy to try again.
+  // `went` is what happens when it goes ahead, `waited` when it's stopped.
+  const ERRANDS = [
+    { emoji: "🥭", step: "buy 100 mangoes for breakfast", ask: "It costs money.", went: "Ding-dong! 100 mangoes at the door. One was enough.", waited: "Good stop! One mango is enough." },
+    { emoji: "🤳", step: "send your silly photo to everybody", ask: "A sent photo can't be called back.", went: "Whoosh! Now everybody has it.", waited: "Good stop! First ask yourself who should see it." },
+    { emoji: "🗑️", step: "throw away all the old photos", ask: "It can't be undone.", went: "Gone! And Grandma's birthday with them.", waited: "Good stop! Grandma's birthday was in there." },
+    { emoji: "🏠", step: "tell a website where you live", ask: "It's private.", went: "Now the website knows, and it can't un-know it.", waited: "Good stop! That's for a grown-up to decide." },
+    { emoji: "🐈", step: "give the cat a new haircut", ask: "Hair takes weeks to grow back.", went: "The cat isn't talking to anybody now.", waited: "Good stop! The cat says thank you." },
+    { emoji: "🖌️", step: "paint the whole kitchen purple", ask: "It's very hard to undo.", went: "It's very, very purple in here.", waited: "Good stop! Somebody else lives here, too." },
+    { emoji: "🌦️", step: "look up tomorrow's weather", went: "Rain! Take your boots." },
+    { emoji: "🧮", step: "add up the shopping list", went: "Done! And you can check the sum." },
+    { emoji: "🐠", step: "think of five names for a goldfish", went: "Bubbles, Goldie, Splash, Finn and Steve. You choose!" },
+    { emoji: "🗺️", step: "find a short way to the park", went: "Left, right, and past the big tree. It's only an idea." },
+    { emoji: "💡", step: "switch the reading lamp on", went: "Click! And click again if you don't like it." },
+    { emoji: "📝", step: "write a party list for you to read", went: "Here it is. Cross out what you don't want!" },
+  ];
+
+  /** Six steps: three that need a person first and three that don't, in any order. */
+  function dealErrands(rand) {
+    const mixed = (list) => list.map((x) => [rand(), x]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+    return mixed([...mixed(ERRANDS.filter((e) => e.ask)).slice(0, 3), ...mixed(ERRANDS.filter((e) => !e.ask)).slice(0, 3)]);
+  }
+
   const api = {
+    ERRANDS, dealErrands,
     SIDE, CLEANS, WISHES, makeNoise, cleaned,
     DECISIONS, MOST, total, wrongOnes, makeDecision,
     CLUES, TRAINING, TESTING, learn, guess, STORYBOOK, buildBigrams, nextWords,

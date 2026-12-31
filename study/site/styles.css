@@ -240,6 +240,9 @@ a { color: var(--accent); }
 
 .sentence { font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 800; margin: 0 0 0.4rem; min-height: 1.5em; }
 .sentence .new { color: var(--accent); }
+.may-i .errand { margin: 0; font-size: 3rem; line-height: 1.2; text-align: center; }
+.may-i .bot-line { min-height: 5.2em; } /* the longest answer: the buttons stay where they are */
+.may-i .choices { justify-content: center; }
 .choices { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
 .choices button { font-size: 1.05rem; }
 .stars { font-size: 0.75rem; margin-left: 0.3rem; }

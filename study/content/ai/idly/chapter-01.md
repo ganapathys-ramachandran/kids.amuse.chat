@@ -95,6 +95,7 @@ Yay, games! 🎮 Pick one.
 More games, coming up! 🎲
 
 → [Draw for Idly](#pixels)
+→ [The robot asks: May I?](#l9try)
 → [Spot the fake!](#fake1)
 → [Pongal's quiz](#quiz1)
 → [The first games](#games)

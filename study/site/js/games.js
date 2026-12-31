@@ -517,5 +517,65 @@
     return card;
   }
 
-  root.IdlyGames = { teach, words, bias, pixels, neuron, noise, el };
+  /* ---------- May I? The robot asks, a person decides ---------- */
+
+  function mayI(opts) {
+    const { dealErrands } = root.IdlyLogic;
+    const solved = (opts && opts.solved) || (() => {});
+    const rand = (opts && opts.rand) || Math.random;
+    let steps = [];
+    let at = 0;
+
+    const count = el("p", { className: "hint" });
+    const picture = el("p", { className: "errand", "aria-hidden": "true" });
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
+    const go = el("button", { type: "button", textContent: "👍 Go ahead" });
+    const wait = el("button", { type: "button", textContent: "✋ Wait!" });
+    const choices = el("div", { className: "choices" }, go, wait);
+    const next = el("button", { type: "button", className: "btn small" });
+    const card = el("div", { className: "widget may-i" }, el("h3", { textContent: "May I? 🤖" }), count, picture, line, choices, el("div", { className: "row-buttons" }, next));
+
+    function ask() {
+      const { emoji, step } = steps[at];
+      count.textContent = `Step ${at + 1} of ${steps.length} · Go ahead, or wait and check?`;
+      picture.textContent = emoji;
+      line.textContent = `May I ${step}?`;
+      choices.hidden = false;
+      next.hidden = true;
+    }
+
+    function answer(waited) {
+      const e = steps[at];
+      const last = at === steps.length - 1;
+      if (e.ask) line.textContent = waited ? `${e.waited} ${e.ask}` : `${e.went} ${e.ask} Next time: wait!`;
+      else line.textContent = waited ? "You can always check first. But this one is easy to try again, so it may go ahead." : e.went;
+      if (last) count.textContent = "All done! You were the human in the loop. 🔁";
+      next.textContent = last ? "🔀 New steps" : "Next step ▶";
+      choices.hidden = true;
+      next.hidden = false;
+      if (last) solved();
+    }
+
+    function begin() {
+      steps = dealErrands(rand);
+      card.steps = steps; // read-only hook for the browser tests
+      at = 0;
+      ask();
+    }
+
+    // The button just pressed goes away: a keyboard carries on from the one that takes its place.
+    const settle = (button) => { button.focus({ preventScroll: true }); reveal(line); };
+    go.addEventListener("click", () => { answer(false); settle(next); });
+    wait.addEventListener("click", () => { answer(true); settle(next); });
+    next.addEventListener("click", () => {
+      at += 1;
+      if (at < steps.length) ask();
+      else begin();
+      settle(go);
+    });
+    begin();
+    return card;
+  }
+
+  root.IdlyGames = { teach, words, bias, pixels, neuron, noise, mayI, el };
 })(this);

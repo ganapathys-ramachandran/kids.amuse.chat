@@ -53,12 +53,25 @@ An AI agent wants to send a message to your whole class. **What should happen fi
 
 Correct! ✅ A human in the loop catches mistakes before they go out.
 
+→ [Now I'm the human ▶](#l9try)
 → [Self-driving cars](#l9cars)
 → [Chapter 9 start](#level9)
 
 ## l9loopQNo @vada
 
 Not quite! Messages can't be unsent. A grown-up should check first: a **human in the loop**.
+
+→ [Now I'm the human ▶](#l9try)
+→ [Self-driving cars](#l9cars)
+→ [Chapter 9 start](#level9)
+
+## l9try @vada
+
+After the mango mix-up, the robot promised to ask **you** before every step. You're the human in the loop! 🕵️
+
+{{widget mayI}}
+
+Looking and counting? Easy to try again. But if it **can't be undone**, costs money or is private, a person checks first.
 
 → [Self-driving cars](#l9cars)
 → [Chapter 9 start](#level9)

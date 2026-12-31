@@ -428,6 +428,28 @@
     }
   });
 
+  /* ---------- May I? ---------- */
+
+  test("may I: the robot asks six times, a person decides, nobody is scolded, and there are new steps after", async () => {
+    await goTo("l9try");
+    const w = $$("#log .may-i").pop();
+    const line = () => $(".bot-line", w).textContent;
+    const shown = () => [...w.querySelectorAll("button")].filter((b) => b.offsetParent).map((b) => b.textContent);
+    const first = w.steps;
+    for (const [i, e] of first.entries()) {
+      eq(line(), `May I ${e.step}?`);
+      eq(shown().join(), "👍 Go ahead,✋ Wait!");
+      const waits = i % 2 === 0;
+      btn(w, waits ? /Wait/ : /Go ahead/).click();
+      assert(e.ask ? line().startsWith(waits ? e.waited : e.went) && line().includes(e.ask) : waits ? /always check/.test(line()) : line() === e.went, line());
+      eq(shown().join(), i < 5 ? "Next step ▶" : "🔀 New steps");
+      eq(document.activeElement.textContent, shown()[0], "a keyboard can carry on");
+      if (i === 5) assert(/human in the loop/.test($(".hint", w).textContent), "a proper ending");
+      btn(w, /Next step|New steps/).click();
+    }
+    assert(w.steps !== first && line() === `May I ${w.steps[0].step}?`, "a new round");
+  });
+
   /* ---------- Out of the noise ---------- */
 
   test("noise: cleaning helps, a wrong guess is gentle, and the same speckles make another picture", async () => {

@@ -613,6 +613,22 @@ test("brain cell: every question can be done, isn't done at once, and just follo
   assert.equal(asked.size, L.DECISIONS.length);
 });
 
+/* ---------- May I? ---------- */
+
+test("may I: half the steps need a person, every step says what happens, and all of them turn up", () => {
+  const seen = new Set();
+  for (let k = 0; k < 300; k++) {
+    const six = L.dealErrands(Math.random);
+    assert.deepEqual([six.length, new Set(six).size, six.filter((e) => e.ask).length], [6, 6, 3]);
+    six.forEach((e) => seen.add(e));
+  }
+  assert.equal(seen.size, L.ERRANDS.length);
+  for (const e of L.ERRANDS) {
+    assert.ok(e.emoji && e.step && e.went && !!e.ask === !!e.waited, e.step);
+    assert.ok(`${e.went} ${e.ask || ""} Next time: wait!`.length <= 105, `${e.step}: too long for the space kept free`);
+  }
+});
+
 /* ---------- Out of the noise ---------- */
 
 test("noise: every picture is its own, starts as speckles that tell nothing, and ends as the picture", () => {

@@ -14,7 +14,8 @@
   "bias",
   "pixels",
   "neuron",
-  "noise"
+  "noise",
+  "mayI"
  ],
  "characters": {
   "idly": {
@@ -480,6 +481,7 @@
     "l9loopQ",
     "l9loopQYes",
     "l9loopQNo",
+    "l9try",
     "l9cars",
     "l9robots",
     "l9home",
@@ -1043,6 +1045,10 @@
     {
      "label": "Draw for Idly",
      "to": "pixels"
+    },
+    {
+     "label": "The robot asks: May I?",
+     "to": "l9try"
     },
     {
      "label": "Spot the fake!",
@@ -4531,6 +4537,10 @@
    ],
    "replies": [
     {
+     "label": "Now I'm the human ▶",
+     "to": "l9try"
+    },
+    {
      "label": "Self-driving cars",
      "to": "l9cars"
     },
@@ -4544,6 +4554,30 @@
    "who": "vada",
    "say": [
     "Not quite! Messages can't be unsent. A grown-up should check first: a **human in the loop**."
+   ],
+   "replies": [
+    {
+     "label": "Now I'm the human ▶",
+     "to": "l9try"
+    },
+    {
+     "label": "Self-driving cars",
+     "to": "l9cars"
+    },
+    {
+     "label": "Chapter 9 start",
+     "to": "level9"
+    }
+   ]
+  },
+  "l9try": {
+   "who": "vada",
+   "say": [
+    "After the mango mix-up, the robot promised to ask **you** before every step. You're the human in the loop! 🕵️",
+    {
+     "widget": "mayI"
+    },
+    "Looking and counting? Easy to try again. But if it **can't be undone**, costs money or is private, a person checks first."
    ],
    "replies": [
     {
