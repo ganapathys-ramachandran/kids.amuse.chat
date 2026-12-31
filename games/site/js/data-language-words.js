@@ -1924,6 +1924,54 @@
   "meaning": "family"
  },
  {
+  "lang": "sa",
+  "set": "body",
+  "word": "नेत्रम्",
+  "sound": "netram",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "sa",
+  "set": "body",
+  "word": "कर्णः",
+  "sound": "karnah",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "sa",
+  "set": "body",
+  "word": "नासिका",
+  "sound": "naasikaa",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "sa",
+  "set": "body",
+  "word": "मुखम्",
+  "sound": "mukham",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "sa",
+  "set": "body",
+  "word": "हस्तः",
+  "sound": "hastah",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "sa",
+  "set": "body",
+  "word": "पादः",
+  "sound": "paadah",
+  "emoji": "🦵",
+  "meaning": "leg"
+ },
+ {
   "lang": "es",
   "set": "hello",
   "word": "hola",

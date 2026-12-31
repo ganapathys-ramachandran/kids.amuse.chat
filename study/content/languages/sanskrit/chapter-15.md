@@ -11,7 +11,7 @@ words: सत्यमेव जयते | वसुधैव कुटुम�
 
 📖 **Chapter 15: Wise old lines**
 
-*The final page was painted in gold. Even Poori was quiet.*
+*This page was painted in gold. Even Poori was quiet.*
 
 It held a few lines that people have remembered for hundreds and hundreds of years. ✨
 
@@ -64,7 +64,7 @@ Read the big word. What does it mean? ✨
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it together 🏠](#c15home)
 → [Chapter 15 start](#sanskrit15)
-→ [More games 🎮](#games3)
+→ [More games 🎮](#games4)
 
 ## c15home
 
@@ -124,14 +124,14 @@ How many parts does a श्लोकः have?
 
 ## c15q3Yes @pongal
 
-Correct! ✅ Four parts, eight sounds in each. 🎓 You finished Idly's whole school! *The gold page shone, and the book closed by itself.* Tell somebody your favourite line today.
+Correct! ✅ Four parts, eight sounds in each. 🎓 *The gold page shone. But behind it, one more page was moving… To be continued…*
 
+→ [Chapter 16 ▶](#sanskrit16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
-Not quite! Not so long! Four parts, eight sounds in each. 🎓 You finished Idly's whole school! *The gold page shone, and the book closed by itself.* Tell somebody your favourite line today.
+Not quite! Not so long! Four parts, eight sounds in each. 🎓 *The gold page shone. But behind it, one more page was moving… To be continued…*
 
+→ [Chapter 16 ▶](#sanskrit16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

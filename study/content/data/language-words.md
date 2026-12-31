@@ -249,6 +249,12 @@ English readers. A fluent reader is welcome to check and add more.
 | sa | poem | मैत्री | maitree | 🤝 | friendship |
 | sa | poem | वसुधा | vasudhaa | 🌍 | the Earth |
 | sa | poem | कुटुम्बकम् | kutumbakam | 👨‍👩‍👧 | family |
+| sa | body | नेत्रम् | netram | 👁️ | eye |
+| sa | body | कर्णः | karnah | 👂 | ear |
+| sa | body | नासिका | naasikaa | 👃 | nose |
+| sa | body | मुखम् | mukham | 👄 | mouth |
+| sa | body | हस्तः | hastah | ✋ | hand |
+| sa | body | पादः | paadah | 🦵 | leg |
 | es | hello | hola | ola | 👋 | hello |
 | es | hello | gracias | grasyas | 💛 | thank you |
 | es | hello | sí | see | 👍 | yes |

@@ -27,6 +27,7 @@
   "saJoining",
   "saStory",
   "saPoem",
+  "saBody",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -582,6 +583,42 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "Grandpa says!",
+   "hub": "sanskrit16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "नेत्रम्",
+    "कर्णः",
+    "नासिका"
+   ],
+   "scenes": [
+    "sanskrit16",
+    "c16a",
+    "c16b",
+    "c16c",
+    "c16d",
+    "c16game",
+    "c16home",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -620,7 +657,7 @@
   },
   "games1": {
    "say": [
-    "Games first? My favourite way to learn! 🎮 These five are the easiest."
+    "Games first? My favourite way to learn! 🎮 These four are the easiest."
    ],
    "replies": [
     {
@@ -640,10 +677,6 @@
      "to": "c4game"
     },
     {
-     "label": "🔢 One to ten",
-     "to": "c5game"
-    },
-    {
      "label": "More games ▶",
      "to": "games2"
     },
@@ -659,6 +692,10 @@
    ],
    "replies": [
     {
+     "label": "🔢 One to ten",
+     "to": "c5game"
+    },
+    {
      "label": "🐾 Animal friends",
      "to": "c6game"
     },
@@ -669,14 +706,6 @@
     {
      "label": "🌈 Colours",
      "to": "c8game"
-    },
-    {
-     "label": "💬 Little sentences",
-     "to": "c9game"
-    },
-    {
-     "label": "🏃 Who's doing what?",
-     "to": "c10game"
     },
     {
      "label": "More games ▶",
@@ -690,9 +719,17 @@
   },
   "games3": {
    "say": [
-    "The trickiest ones! 🎮 Take your time. Nobody is counting."
+    "Whole sentences now! 🎮 Take your time. Nobody is counting."
    ],
    "replies": [
+    {
+     "label": "💬 Little sentences",
+     "to": "c9game"
+    },
+    {
+     "label": "🏃 Who's doing what?",
+     "to": "c10game"
+    },
     {
      "label": "🔎 Question words",
      "to": "c11game"
@@ -701,6 +738,21 @@
      "label": "⏳ Past, now or later?",
      "to": "c12game"
     },
+    {
+     "label": "More games ▶",
+     "to": "games4"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
+    }
+   ]
+  },
+  "games4": {
+   "say": [
+    "The trickiest ones! 🎮 And one where you have to touch your nose."
+   ],
+   "replies": [
     {
      "label": "🧩 Join two ideas",
      "to": "c13game"
@@ -714,6 +766,10 @@
      "to": "c15game"
     },
     {
+     "label": "👃 Grandpa says!",
+     "to": "c16game"
+    },
+    {
      "label": "The first games",
      "to": "games1"
     },
@@ -725,7 +781,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -818,7 +874,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: join ideas, read a story, and meet some wise old lines."
+    "🌳 **High**: join ideas, read a story, meet some wise old lines, and then get up and play!"
    ],
    "replies": [
     {
@@ -832,6 +888,10 @@
     {
      "label": "Chapter 15 · Wise old lines",
      "to": "sanskrit15"
+    },
+    {
+     "label": "Chapter 16 · Grandpa says!",
+     "to": "sanskrit16"
     },
     {
      "label": "🎲 Mixed bag",
@@ -2375,7 +2435,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games1"
+     "to": "games2"
     }
    ]
   },
@@ -3433,7 +3493,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -3699,7 +3759,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -4503,7 +4563,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -4769,7 +4829,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -4935,7 +4995,7 @@
   "sanskrit15": {
    "say": [
     "📖 **Chapter 15: Wise old lines**",
-    "*The final page was painted in gold. Even Poori was quiet.*",
+    "*This page was painted in gold. Even Poori was quiet.*",
     "It held a few lines that people have remembered for hundreds and hundreds of years. ✨"
    ],
    "replies": [
@@ -5042,7 +5102,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5176,7 +5236,306 @@
   "c15q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Four parts, eight sounds in each. 🎓 You finished Idly's whole school! *The gold page shone, and the book closed by itself.* Tell somebody your favourite line today."
+    "Correct! ✅ Four parts, eight sounds in each. 🎓 *The gold page shone. But behind it, one more page was moving… To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "sanskrit16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Not so long! Four parts, eight sounds in each. 🎓 *The gold page shone. But behind it, one more page was moving… To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "sanskrit16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "sanskrit16": {
+   "say": [
+    "📖 **Chapter 16: Grandpa says!**",
+    "*Something was stuck to the very last page. It wasn't a line to remember. It was a game!*",
+    "Get up, please! 🧍 For this one you need all of you, from your nose to your toes."
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    "Say each word, and touch it!",
+    {
+     "list": [
+      "**नेत्रम्** (*netram*) · eye 👁️",
+      "**कर्णः** (*karnah*) · ear 👂",
+      "**नासिका** (*naasikaa*) · nose 👃",
+      "**मुखम्** (*mukham*) · mouth, and the whole face, too 👄"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "And the rest of me? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    {
+     "list": [
+      "**हस्तः** (*hastah*) · hand ✋",
+      "**पादः** (*paadah*) · foot, and leg, too 🦵"
+     ]
+    },
+    "Now say *naasikaa* and *nose*. Do you hear it? They are very old cousins! And *paadah* is a cousin of *foot*, and of the *pedal* on your bike. 🚲"
+   ],
+   "replies": [
+    {
+     "label": "What about two hands? ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    "Many languages count like this: one, or lots. Sanskrit has something in between: exactly **two**! ✌️",
+    {
+     "list": [
+      "one hand: **हस्तः** (*hastah*)",
+      "two hands: **हस्तौ** (*hastau*)",
+      "two eyes: **नेत्रे** (*netre*)"
+     ]
+    },
+    {
+     "who": "vada",
+     "text": "Very handy for hands. 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Now the magic words ▶",
+     "to": "c16d"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16d": {
+   "say": [
+    "What does Grandpa say when we play?",
+    {
+     "list": [
+      "**नासिकां स्पृश!** (*naasikaam sprisha*) · Touch your nose! 👃",
+      "**हस्तौ उपरि कुरु!** (*hastau upari kuru*) · Both hands up! 🙌",
+      "**नेत्रे निमीलय!** (*netre nimeelaya*) · Close both eyes! 😌"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Point to it on yourself first. Then tap! 👃",
+    {
+     "widget": "saBody"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games4"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** One of you is Grandpa. **पितामहः वदति** (*pitaamahah vadati*) means *Grandpa says*. *पितामहः वदति:* **नासिकां स्पृश!** Everybody touches their nose. But without *पितामहः वदति*, nobody moves! Then swap, and go faster."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which one is a very old cousin of the word *nose*?"
+   ],
+   "replies": [
+    {
+     "label": "कर्णः (karnah)",
+     "to": "c16q1No"
+    },
+    {
+     "label": "नासिका (naasikaa)",
+     "to": "c16q1Yes"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Naasikaa, nose. You can hear the family! 👃"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's your ear. The cousin of *nose* is नासिका (naasikaa)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "Look: हस्तौ. How many hands is that?"
+   ],
+   "replies": [
+    {
+     "label": "Two",
+     "to": "c16q2Yes"
+    },
+    {
+     "label": "A hundred",
+     "to": "c16q2No"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Exactly two. Clap them! 👏"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That would be a very big hug! हस्तौ (hastau) is exactly two hands."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "sanskrit16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "Grandpa says: नेत्रे निमीलय! What do you do?"
+   ],
+   "replies": [
+    {
+     "label": "Touch my nose",
+     "to": "c16q3No"
+    },
+    {
+     "label": "Close both my eyes",
+     "to": "c16q3Yes"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ But open them again, please, or you can't read this. 😌",
+    "🎓 And you finished Idly's whole school! *Grandpa closed the trunk with both hands, हस्तौ, and winked with one eye.* Play it with somebody at home today. **नमस्ते!** 👋"
    ],
    "replies": [
     {
@@ -5189,10 +5548,11 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Not so long! Four parts, eight sounds in each. 🎓 You finished Idly's whole school! *The gold page shone, and the book closed by itself.* Tell somebody your favourite line today."
+    "Not quite! For your nose he says नासिकां स्पृश! This one closes both your eyes.",
+    "🎓 And you finished Idly's whole school! *Grandpa closed the trunk with both hands, हस्तौ, and winked with one eye.* Play it with somebody at home today. **नमस्ते!** 👋"
    ],
    "replies": [
     {
