@@ -89,6 +89,7 @@ Tap the arrows to plan Botty's route, then press **Run**. Every maze is differen
 → [What happens next? ▶](#c2paths)
 → [🚪 Is that a tiny door?](#c2secret) when secret2
 → [Chapter 2 start](#code2)
+→ [More games 🎮](#games1)
 
 ## c2bug @poori
 

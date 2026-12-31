@@ -59,6 +59,7 @@ Your turn! Tap the parts of Botty's rule to change them. Then press **Test** to 
 → [What happens next? ▶](#c4condition)
 → [🌬️ What's that whoosh?](#c4secret) when secret4
 → [Chapter 4 start](#code4)
+→ [More games 🎮](#games1)
 
 ## c4secret @vada
 

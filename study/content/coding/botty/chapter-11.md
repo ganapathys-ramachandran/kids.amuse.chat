@@ -57,6 +57,7 @@ You're at the lamps now! 💡 First three numbers, then a secret word for the wh
 → [What happens next? ▶](#c11end)
 → [🔦 More lamps?](#c11secret) when secret11
 → [Chapter 11 start](#code11)
+→ [More games 🎮](#games3)
 
 ## c11secret @vada
 

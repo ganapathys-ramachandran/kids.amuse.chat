@@ -68,6 +68,7 @@ Here's one of Botty's dances. 🪄 The dashed box is the magic word; the list is
 → [What happens next? ▶](#c7everywhere)
 → [🧑‍🍳 Paati's recipe card?](#c7secret) when secret7
 → [Chapter 7 start](#code7)
+→ [More games 🎮](#games2)
 
 ## c7secret @vada
 

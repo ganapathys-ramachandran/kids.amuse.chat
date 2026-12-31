@@ -65,6 +65,7 @@ Tap them in the right order to write Botty's very first **program**.
 → [What happens next? ▶](#c1end)
 → [✨ What's that sparkle?](#c1secret) when secret1
 → [Chapter 1 start](#code1)
+→ [More games 🎮](#games1)
 
 ## c1secret @vada
 

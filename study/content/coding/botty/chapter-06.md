@@ -68,6 +68,7 @@ Botty's turn to count! Read the little program from top to bottom. Each line cha
 → [What happens next? ▶](#c6games)
 → [📦 A box full of words?](#c6secret) when secret6
 → [Chapter 6 start](#code6)
+→ [More games 🎮](#games2)
 
 ## c6secret @vada
 

@@ -632,12 +632,109 @@
      "to": "menu"
     },
     {
+     "label": "Let's play a game!",
+     "to": "games1"
+    },
+    {
      "label": "Meet the gang",
      "to": "friends"
     },
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "games1": {
+   "say": [
+    "Games first? Botty beeps for joy! 🎮 These four are the easiest."
+   ],
+   "replies": [
+    {
+     "label": "🥞 Mixed-up recipe",
+     "to": "c1recipe"
+    },
+    {
+     "label": "🤖 Around the maze",
+     "to": "c2robot"
+    },
+    {
+     "label": "🔁 Again and again",
+     "to": "c3robot"
+    },
+    {
+     "label": "🌦️ If it rains…",
+     "to": "c4rule"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games2"
+    },
+    {
+     "label": "Pick a chapter",
+     "to": "menu"
+    }
+   ]
+  },
+  "games2": {
+   "say": [
+    "A bit trickier! 🎮 Bumped into something? Good. Every coder does that all day."
+   ],
+   "replies": [
+    {
+     "label": "🐛 Find the bug",
+     "to": "c5hunt"
+    },
+    {
+     "label": "📦 What's in the box?",
+     "to": "c6memory"
+    },
+    {
+     "label": "🪄 The magic word dance",
+     "to": "c7magic"
+    },
+    {
+     "label": "🔔 Who does what?",
+     "to": "c8house"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games3"
+    },
+    {
+     "label": "Pick a chapter",
+     "to": "menu"
+    }
+   ]
+  },
+  "games3": {
+   "say": [
+    "The trickiest four! 🎮 And two more games are hiding in the story… 🔍"
+   ],
+   "replies": [
+    {
+     "label": "🍱 Sort the tiffins",
+     "to": "c9sort"
+    },
+    {
+     "label": "🗼 The big tower maze",
+     "to": "c10build"
+    },
+    {
+     "label": "💡 Lamps in the night",
+     "to": "c11lamps"
+    },
+    {
+     "label": "💌 Secret letters",
+     "to": "c12letters"
+    },
+    {
+     "label": "The first games",
+     "to": "games1"
+    },
+    {
+     "label": "Pick a chapter",
+     "to": "menu"
     }
    ]
   },
@@ -937,6 +1034,10 @@
     {
      "label": "Chapter 1 start",
      "to": "code1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1294,6 +1395,10 @@
     {
      "label": "Chapter 2 start",
      "to": "code2"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1618,6 +1723,10 @@
     {
      "label": "Chapter 3 start",
      "to": "code3"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2015,6 +2124,10 @@
     {
      "label": "Chapter 4 start",
      "to": "code4"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2364,6 +2477,10 @@
     {
      "label": "Chapter 5 start",
      "to": "code5"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -2730,6 +2847,10 @@
     {
      "label": "Chapter 6 start",
      "to": "code6"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3079,6 +3200,10 @@
     {
      "label": "Chapter 7 start",
      "to": "code7"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3423,6 +3548,10 @@
     {
      "label": "Chapter 8 start",
      "to": "code8"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3773,6 +3902,10 @@
     {
      "label": "Chapter 9 start",
      "to": "code9"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4101,6 +4234,10 @@
     {
      "label": "Chapter 10 start",
      "to": "code10"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4412,6 +4549,10 @@
     {
      "label": "Chapter 11 start",
      "to": "code11"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4690,6 +4831,10 @@
     {
      "label": "Chapter 12 start",
      "to": "code12"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },

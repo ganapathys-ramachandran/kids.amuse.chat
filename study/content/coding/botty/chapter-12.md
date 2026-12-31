@@ -48,6 +48,7 @@ Three secret letters from Botty! 💌 The first two come with a key. The third o
 → [What happens next? ▶](#c12end)
 → [🗝️ An old secret?](#c12secret) when secret12
 → [Chapter 12 start](#code12)
+→ [More games 🎮](#games3)
 
 ## c12secret @vada
 

@@ -95,8 +95,42 @@ It's about a tiny robot called **Botty**, a big day for {friend}, and *you*: the
 
 → [Start the story ▶](#code1)
 → [Pick a chapter](#menu)
+→ [Let's play a game!](#games1)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## games1
+
+Games first? Botty beeps for joy! 🎮 These four are the easiest.
+
+→ [🥞 Mixed-up recipe](#c1recipe)
+→ [🤖 Around the maze](#c2robot)
+→ [🔁 Again and again](#c3robot)
+→ [🌦️ If it rains…](#c4rule)
+→ [More games ▶](#games2)
+→ [Pick a chapter](#menu)
+
+## games2
+
+A bit trickier! 🎮 Bumped into something? Good. Every coder does that all day.
+
+→ [🐛 Find the bug](#c5hunt)
+→ [📦 What's in the box?](#c6memory)
+→ [🪄 The magic word dance](#c7magic)
+→ [🔔 Who does what?](#c8house)
+→ [More games ▶](#games3)
+→ [Pick a chapter](#menu)
+
+## games3
+
+The trickiest four! 🎮 And two more games are hiding in the story… 🔍
+
+→ [🍱 Sort the tiffins](#c9sort)
+→ [🗼 The big tower maze](#c10build)
+→ [💡 Lamps in the night](#c11lamps)
+→ [💌 Secret letters](#c12letters)
+→ [The first games](#games1)
+→ [Pick a chapter](#menu)
 
 ## menu
 

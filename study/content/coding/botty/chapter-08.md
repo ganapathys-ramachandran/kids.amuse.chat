@@ -68,6 +68,7 @@ Uh-oh. Someone mixed up Botty's handlers! 🙃 Tap each one to change it, then p
 → [What happens next? ▶](#c8games)
 → [🎹 What's that tune?](#c8secret) when secret8
 → [Chapter 8 start](#code8)
+→ [More games 🎮](#games2)
 
 ## c8secret @vada
 

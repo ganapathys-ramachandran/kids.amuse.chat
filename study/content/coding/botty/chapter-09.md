@@ -70,6 +70,7 @@ Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to bi
 → [What happens next? ▶](#c9efficient)
 → [📚 The librarian's trick?](#c9secret) when secret9
 → [Chapter 9 start](#code9)
+→ [More games 🎮](#games3)
 
 ## c9secret @vada
 

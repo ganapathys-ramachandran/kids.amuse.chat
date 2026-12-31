@@ -68,6 +68,7 @@ Botty wrote a program to bring {friend} a snack, but one step points the wrong w
 → [What happens next? ▶](#c5duck)
 → [🐞 What's on the screen?](#c5secret) when secret5
 → [Chapter 5 start](#code5)
+→ [More games 🎮](#games2)
 
 ## c5secret @vada
 

@@ -62,6 +62,7 @@ The big tower maze! 🗼 It's 6 squares wide and twisty. Plan a route, use **loo
 → [What happens next? ▶](#c10share)
 → [🎁 A present for you?](#c10secret) when secret10
 → [Chapter 10 start](#code10)
+→ [More games 🎮](#games3)
 
 ## c10secret @vada
 

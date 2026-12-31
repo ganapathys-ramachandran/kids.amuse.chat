@@ -61,6 +61,7 @@ Tap an arrow, then a **×** button to repeat it. Can you get Botty there in the 
 → [What happens next? ▶](#c3party)
 → [🕳️ Dig at the X?](#c3secret) when secret3
 → [Chapter 3 start](#code3)
+→ [More games 🎮](#games1)
 
 ## c3secret @dosa
 
