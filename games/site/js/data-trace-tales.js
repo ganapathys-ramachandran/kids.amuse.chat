@@ -555,6 +555,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "man-of-many-languages",
+  "title": "The Man of Many Languages",
+  "picture": "🗣️🪶",
+  "riddle": "It's light as air, it once could fly, and it can make a sleeping man giggle. What did Raman bring?",
+  "hint": "A peacock has many beautiful ones.",
+  "answer": "feather"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "man-of-many-languages",
+  "title": "பல மொழிகள் பேசிய மனிதர்",
+  "picture": "🗣️🪶",
+  "riddle": "காற்றைப் போல லேசாக இருக்கும். தூங்குகிறவரையும் சிரிக்க வைக்கும். ராமன் எதை எடுத்து வந்தான்?",
+  "hint": "தோகை விரித்து ஆடும் பறவையிடம் நிறைய இருக்கும்!",
+  "answer": "மயிலிறகு"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",

@@ -144,6 +144,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   Raman's shoulders (both widely told: MomJunction, Katha Kids; the strong man keeps his prize and laughs first). 9 (2026-12-28): the king's face on the coins (Katha Kids "Face-saving formula", MomJunction; the running general and the stuck cook are ours). 10 (2026-12-28): the red peacocks (HinduTone, Kids Ultimate Zone; in the tale Raman brings more painted birds and the painter; the rain that washes them clean, and the puddles, are ours. The colour is flower juice). 11 (2026-12-29): the goddess with a thousand noses, how he got his wit (Amar Chitra Katha, Gokulam, MomJunction; often she is angry first, and in some tellings "vikatakavi" is a curse: here she laughs. The picture shows Raman, not her). Skipped cruel ones (golden mangoes, hot milk cat).
   12. The Night It Rained on One Roof (2026-12-30; the brinjal curry, read in retellings: MomJunction, DT Next, Vedantu). In many versions Raman gets away with it; here he owns up, because his son told the truth and
   nobody believed him. The garden to water, the seeds and the boy at the shawl are ours.
+  13 (2026-12-30): the man of many languages. In the old tale Raman stamps on his foot; here it is a feather, and his mother tongue is Tamil ("five more minutes, Amma!").
 
 ## Stories so far (Panchatantra, retold in our own words)
 1. The Monkey and the Crocodile 2. The Clever Rabbit and the Lion 3. The Talkative Tortoise
