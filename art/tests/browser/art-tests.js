@@ -674,6 +674,30 @@
       button("Next ▶").click();
       eq([P.state().at, count()], [0, 0]);
     });
+    test("Again and Next take nothing away for good: one tap brings the squares back, until a new one is coloured", async () => {
+      P.show(1);
+      for (const c of $$(".number-cell.mine")) c.click(); // number 1 done, so 2 is on the brush
+      $$(".number-cell.mine")[0].click();
+      const before = P.state();
+      const colours = () => cells().map((c) => (c.classList.contains("full") ? c.style.getPropertyValue("--c") : c.textContent));
+      const looked = colours();
+      button("🧹 Again").click();
+      eq([P.state().at, count()], [1, 0]);
+      button("↩ Undo").dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 2 }));
+      eq(count(), 0, "a double tap is one tap");
+      button("↩ Undo").click();
+      eq([P.state(), colours()], [before, looked]);
+      assert(/^Here it is again! 2 is /.test(said()), said());
+      button("Next ▶").click();
+      button("Next ▶").click();
+      eq([P.state().at, count()], [3, 0]);
+      button("↩ Undo").click();
+      eq(P.state(), before, "from two pictures further, too");
+      button("Next ▶").click();
+      $$(".number-cell.mine")[0].click();
+      assert(button("🧹 Again") && !button("↩ Undo"), "a new picture has begun");
+      P.show(0);
+    });
     test("a picture of your own: paint, undo, the mirror, an idea", async () => {
       button("✏️ Make one").click();
       $(".number-pad").scrollIntoView({ block: "center" });

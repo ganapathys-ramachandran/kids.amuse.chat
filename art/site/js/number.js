@@ -29,6 +29,7 @@
   let keys = [];
   let done = [];
   let paint = 0; // which number is on the brush
+  let lost = null; // the coloured squares that 🧹 Again or Next ▶ just took away: one tap brings them back, until a new square is coloured
 
   const ink = (k) => N.INKS[letters[k]];
   const numberOf = (i) => letters.indexOf(picture.rows[Math.floor(i / SIDE)][i % SIDE]);
@@ -48,11 +49,18 @@
       c.setAttribute("aria-label", `Row ${Math.floor(i / SIDE) + 1}, square ${(i % SIDE) + 1}: ${done[i] ? ink(numberOf(i))[0] : numberOf(i) + 1}`);
     });
     board.classList.toggle("done", finished());
+    fresh.textContent = lost ? "↩ Undo" : "🧹 Again";
   }
   function pick(k) {
     paint = k;
     line.textContent = left(k) ? `${k + 1} is ${ink(k)[0].toLowerCase()}. Tap or slide over the ${k + 1}s!` : `All the ${k + 1}s are done. Pick another number!`;
     sync();
+  }
+  function fill(i) {
+    done[i] = true;
+    cells[i].textContent = "";
+    cells[i].style.setProperty("--c", ink(numberOf(i))[1]);
+    cells[i].classList.add("full");
   }
   function colour(i) {
     if (done[i]) return;
@@ -61,10 +69,8 @@
       line.textContent = `That one is a ${k + 1}. You have number ${paint + 1} on your brush.`;
       return;
     }
-    done[i] = true;
-    cells[i].textContent = "";
-    cells[i].style.setProperty("--c", ink(k)[1]);
-    cells[i].classList.add("full");
+    fill(i);
+    lost = null;
     if (finished()) {
       const { name, emoji } = picture;
       line.textContent = at < 0 ? "🎉 You found the hidden picture! Now you make one, and hide it." : `${emoji} It's ${name}! You found it.`;
@@ -98,8 +104,28 @@
     pick(0);
   }
 
-  next.addEventListener("click", () => show((at + 1) % N.PICTURES.length));
-  fresh.addEventListener("click", () => show(at, at < 0 ? picture.rows : undefined));
+  const rowsNow = () => (at < 0 ? picture.rows : undefined);
+  const keep = () => {
+    if (done.some(Boolean)) lost = { at, rows: rowsNow(), done, paint };
+  };
+  function bringBack() {
+    const was = lost;
+    lost = null;
+    show(was.at, was.rows);
+    was.done.forEach((yes, i) => yes && fill(i));
+    pick(was.paint);
+    line.textContent = `Here it is again! ${finished() ? "All done. ✓" : `${paint + 1} is ${ink(paint)[0].toLowerCase()}: ${left(paint)} to go.`}`;
+  }
+  next.addEventListener("click", () => {
+    keep();
+    show((at + 1) % N.PICTURES.length);
+  });
+  fresh.addEventListener("click", (e) => {
+    if (e.detail > 1) return; // the second half of a double tap would take back the first
+    if (lost) return bringBack();
+    keep();
+    show(at, rowsNow());
+  });
 
   const puzzle = [palette, line, board, el("div", { className: "row-buttons number-buttons" }, next, own, fresh)];
   const sideways = root.matchMedia("(min-width: 35rem) and (max-height: 28rem)");
@@ -111,6 +137,7 @@
   }
   const maker = root.NumberMake((rows) => {
     swap(puzzle);
+    lost = null;
     show(-1, rows);
     line.textContent = `Hidden! Now pass it on. 🤫 1 is ${ink(0)[0].toLowerCase()}: tap or slide over the 1s.`;
   }, () => swap(puzzle));
