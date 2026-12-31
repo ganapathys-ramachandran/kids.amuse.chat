@@ -507,6 +507,31 @@
     });
   }
 
+  if (TOOL === "rather") test("🎲 Mix two up: one choice from each of two questions, each with its own answer, and both at once", async () => {
+    const rows = window.AmuseData.rather;
+    const answer = {};
+    rows.forEach((r) => { answer[r.a] = [r, r.ifa]; answer[r.b] = [r, r.ifb]; });
+    await ready();
+    await tap("Let's go");
+    assert(labels().length === 2, "a written question has two answers");
+    await tap(labels()[0]);
+    await tap("We agree");
+    await tap("Mix two up");
+    for (let i = 0; i < 12; i++) {
+      if (labels().includes(BYE)) await tap("More");
+      const [a, b, both] = labels();
+      assert(answer[a] && answer[b] && answer[a][0] !== answer[b][0] && both === "🌀 Both at once!", labels().join(" / "));
+      assert(!/^It /.test(a + b), "no weather in a mix");
+      const picks = [a, b, both][i % 3];
+      await tap(picks);
+      const said = $$(".bubble").map((n) => n.textContent);
+      for (const x of picks === both ? [a, b] : [picks]) assert(said.slice(-3).includes(plain(answer[x][1])), `${x}: ${said.slice(-3).join(" / ")}`);
+      if (picks === both) assert(said.slice(-4)[0].toLowerCase() === `${a}, and ${b}!`.toLowerCase(), "the pair is said, for its buttons are gone: " + said.slice(-4)[0]);
+      await tap(picks === both ? "Mix again" : i % 2 ? "Mix again" : "We don't");
+      if (labels().includes("🎲 Mix again")) await tap("Mix again");
+    }
+  });
+
   const RESTS = { jokes: [6, "Another"], riddles: [5, "Another riddle"], rather: [5, "Next one"], fib: [5, "Another one"], twisters: [4, "Another one"] };
   if (RESTS[TOOL]) test("after a few there's a good place to stop, with the right count, and a goodbye that lets you back in", async () => {
     const [every, next] = RESTS[TOOL];

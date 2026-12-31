@@ -16,6 +16,8 @@ Served at https://kids.amuse.chat/fun/.
 - `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit, shadows, magic, wiggle): `hello` rows, topics, `bye`. New ones need no code.
 - Links to other corners go under a chat: the `more` column in `chats.md` (plain links written by the builder, so the scripts still never set an address).
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
+- **🎲 Mix two up** (2026-12-31) in Would you rather: a child only ever answered what we wrote. One choice each from two rows, shaken together, with "🌀 Both at once!" to act out.
+  So every `a`/`b` starts with what you'd do ("Have…", "Live…"), and `ifa`/`ifb` make sense alone; a row that starts with "It" is left out of the mix.
 - **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every
   4 to 6, Pongal counts them, suggests something to do with somebody near, and offers more or "👋 Bye for now" (`rests` in `fun-chat.js`; Trivia has its round of five). "Just one more!" after the goodbye is one, then the goodbye comes back.
 - **🎲 Surprise me** (2026-12-31: 21 cards on five phone screens, and nothing for a child who can't decide or can't read yet): `shared/js/surprise.js` (Games has it too, tested in the root `tests/test_surprise.py`) adds a button before Laugh, Think and Together and taps a card for the child. Never Feelings, never the same one twice running.
