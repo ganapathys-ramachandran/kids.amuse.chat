@@ -3217,6 +3217,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "three-small-steps",
+  "title": "Three Small Steps",
+  "picture": "☂️👣",
+  "riddle": "The little boy came in under it, so everybody saw it before they saw him. What is it?",
+  "hint": "You open it when it rains.",
+  "answer": "umbrella"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "three-small-steps",
+  "title": "மூன்று சின்ன அடிகள்",
+  "picture": "☂️👣",
+  "riddle": "குட்டிப் பையன் அதன் கீழே வந்தான். அதனால் எல்லோரும் அவனுக்கு முன் அதைத்தான் பார்த்தார்கள். அது என்ன?",
+  "hint": "மழை பெய்தால் அதை விரிப்போம்.",
+  "answer": "குடை"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",

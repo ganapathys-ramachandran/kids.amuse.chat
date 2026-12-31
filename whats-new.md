@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | ☂️ | Three small steps | a very small boy, and a very big king | stories/little-gods/three-small-steps/ |
 | 2026-12-31 | 🚂 | Your name on a train | or your cat's. Choo choo! | games/abc/ |
 | 2026-12-31 | 🐍 | Dance on the snake | one small boy, a hundred and one heads! | stories/little-gods/dance-on-the-snake/ |
 | 2026-12-31 | 👡 | Sandals on the throne | who is king of Ayodhya? A pair of shoes! | stories/ramayana/sandals/ |
@@ -16,6 +17,5 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-31 | 💬 | Games in 6 languages | 94 of them! Tamil, Hindi, Mandarin… | study/ |
 | 2026-12-31 | 🍲 | The pots with babies | three big pots, and a baby in each! | stories/tenali-raman/pots-that-had-babies/ |
 | 2026-12-31 | 🎲 | Mix two up | have a tail, or hug a cloud? Both! | fun/rather/ |
-| 2026-12-31 | 😮 | The giant mouth | Hanuman flies right in. And out again! | stories/ramayana/giant-mouth/ |
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
