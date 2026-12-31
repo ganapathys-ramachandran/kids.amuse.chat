@@ -779,6 +779,32 @@ test("a round: every line is as long as the first, and the lines sound good toge
   }
 });
 
+test("guess the song: five different songs, three pictures each, and no two that begin alike", () => {
+  const begins = L.GUESS.songs.map((id) => L.parseSong(L.songById(id).notes).filter((n) => n.phrase < L.GUESS.lines));
+  for (const notes of begins) {
+    assert.ok(notes.length >= 6 && notes.every((n) => n.midi >= L.BASE_MIDI && n.midi <= L.BASE_MIDI + 12), "enough to know it, on a phone's keys");
+  }
+  assert.equal(new Set(begins.map((notes) => notes.slice(0, 6).map((n) => `${n.midi}:${n.beats}`).join())).size, begins.length);
+  const places = new Set(), asked = new Set();
+  for (let seed = 1; seed < 200; seed++) {
+    let s = seed * 104729;
+    const g = L.createGuess(() => (s = (s * 16807) % 2147483647) / 2147483647);
+    assert.equal(new Set(g.plan.map((p) => p.id)).size, L.GUESS.guesses);
+    while (!g.done) {
+      assert.equal(new Set(g.choices).size, L.GUESS.choices);
+      assert.ok(g.choices.includes(g.id));
+      places.add(g.choices.indexOf(g.id));
+      asked.add(g.id);
+      const said = g.choices[0];
+      assert.equal(L.guessGuess(g, said), said === g.id);
+      assert.equal(L.guessGuess(g, g.id), null, "one answer each");
+      L.guessStep(g);
+    }
+    assert.ok(g.right <= L.GUESS.guesses);
+  }
+  assert.deepEqual([places.size, asked.size], [L.GUESS.choices, L.GUESS.songs.length], "every place and every song has its turn");
+});
+
 test("up or down: two of each to guess, on white keys, wide leaps first, and never a half step", () => {
   const starts = new Set();
   for (let seed = 1; seed < 200; seed++) {

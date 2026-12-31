@@ -406,6 +406,8 @@ f.onload = async () => {
   press("mood"); await rest(300);
   if (whites().length !== 8) out.push(`after it: ${whites().length} white keys`);
   computer("the chords"); whole("the chords' title", d.getElementById("lesson-title")); whole("the chords' piano", d.getElementById("keyboard"));
+  press("guess"); await rest(300);
+  computer("guess the song"); whole("guess the song: its title", d.getElementById("lesson-title")); whole("guess the song: the piano", d.getElementById("keyboard"));
   press("climb"); await rest(300);
   computer("up or down"); whole("up or down: its title", d.getElementById("lesson-title")); whole("up or down: the piano", d.getElementById("keyboard"));
   press("tune"); await rest(300);

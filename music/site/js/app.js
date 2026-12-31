@@ -571,7 +571,8 @@
   function layStrip() {
     const strip = $("lesson-notes");
     strip.replaceChildren();
-    lessonNotes = lesson.notes.map((n, i) => {
+    const shown = lesson.kind === "guess" ? [] : lesson.notes; // sixteen question marks would push the keys off a phone
+    lessonNotes = shown.map((n, i) => {
       if (i > 0 && n.phrase !== lesson.notes[i - 1].phrase) strip.append(el("span", "phrase-break"));
       const chip = el("span", n.drum ? "lesson-note stroke stroke-" + n.drum : "lesson-note");
       strip.append(chip);
@@ -618,7 +619,8 @@
 
   /* The ear games: first to play with glowing keys, then to hear with none.
      Happy or sad? Three keys make a chord, and the middle one changes its mood.
-     Up or down? Two keys, one after the other: did it go up like a bird, down like a fish, or stay like a turtle? */
+     Up or down? Two keys, one after the other: did it go up like a bird, down like a fish, or stay like a turtle?
+     Guess the song: the first two lines of a tune, only to hear, and three pictures to choose from. */
   const EARS = {
     mood: {
       create: L.createMood, step: L.moodStep, press: L.moodPress, guess: L.moodGuess, sound: L.MOOD,
@@ -634,6 +636,13 @@
       played: { up: "🐦 It went up, like a bird!", down: "🐟 It went down, like a diving fish!", same: "🐢 It stayed, like a sleepy turtle!" },
       truth: (l) => l.way, was: (way) => ({ up: "it goes up.", down: "it goes down.", same: "it stays the same." })[way],
     },
+    guess: {
+      create: L.createGuess, step: L.guessStep, press: L.guessPress, guess: L.guessGuess,
+      hello: "Which song is it?",
+      faces: Object.fromEntries(L.GUESS.songs.map((id) => [id, L.songById(id).emoji])),
+      asks: (l) => l.choices.map((id) => [id, L.songById(id).title]),
+      truth: (l) => l.id, was: (id) => `it's ${L.songById(id).title}.`,
+    },
   };
 
   function startEar(kind) {
@@ -642,6 +651,7 @@
     markPicked(kind);
     setOctave(0);
     openLesson(EARS[kind].hello, $("keyboard"));
+    if (lesson.ear) askEar();
   }
 
   function earKey(midi) {
@@ -655,22 +665,31 @@
   }
 
   function earOn() {
-    const { step, faces } = EARS[lesson.kind];
-    step(lesson);
+    EARS[lesson.kind].step(lesson);
     if (lesson.done) {
       renderLesson();
       return lightWave(keyEls);
     }
     layStrip();
-    if (lesson.ear && !$("lesson-from").querySelector("button")) {
-      $("lesson-from").replaceChildren(...Object.keys(faces).map((name) => {
-        const b = button("raga", `${faces[name]} ${name[0].toUpperCase()}${name.slice(1)}`);
+    renderLesson();
+    if (lesson.ear) askEar();
+  }
+
+  /** The answers to choose from (new ones each time in Guess the song), and the question itself. */
+  function askEar() {
+    const { faces, asks } = EARS[lesson.kind];
+    const box = $("lesson-from");
+    if (asks || !box.querySelector("button")) {
+      const focused = box.contains(document.activeElement);
+      const names = asks ? asks(lesson) : Object.keys(faces).map((name) => [name, name[0].toUpperCase() + name.slice(1)]);
+      box.replaceChildren(...names.map(([name, label]) => {
+        const b = button("raga", `${faces[name]} ${label}`);
         b.addEventListener("click", () => earSaid(name));
         return b;
       }));
+      if (focused) box.firstChild.focus({ preventScroll: true });
     }
-    renderLesson();
-    if (lesson.ear) playEar();
+    playEar();
   }
 
   function earSaid(name) {
@@ -689,17 +708,20 @@
     if (!e || !lesson) return;
     stopListening();
     const start = e.now() + 0.05;
-    const { ring, gap } = EARS[lesson.kind].sound;
+    const { sound: pace } = EARS[lesson.kind];
+    const times = pace ? lesson.notes.map((_, i) => ({ at: i * pace.gap, dur: pace.ring })) : L.songTimeline(lesson.notes, lesson.tune.bpm);
+    const last = times[times.length - 1];
     for (const [i, n] of lesson.notes.entries()) {
+      const { at, dur } = times[i];
       const midi = n.midi + 12 * state.octave;
-      e.playNote(midi, state.voice, start + i * gap, ring, 0.7);
-      if (!lesson.ear || lesson.waits) light(keyFor(midi), "loop-lit", 0.05 + i * gap, ring); // no peeping
+      e.playNote(midi, state.voice, start + at, dur, 0.7);
+      if (!lesson.ear || lesson.waits) light(keyFor(midi), "loop-lit", 0.05 + at, dur); // no peeping
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
     listenTimers.push(root.setTimeout(() => {
       stopListening();
       if (after) after();
-    }, (ring + gap * (lesson.notes.length - 1)) * 1000 + 400));
+    }, (last.at + last.dur) * 1000 + 400));
   }
 
   function renderMood() {
@@ -726,6 +748,13 @@
     $("lesson-status").textContent = done ? `🌟 You heard ${right} of ${L.CLIMB.guesses} straight away! Low sounds live on the left, high ones on the right.`
       : ear ? "👂 Two sounds. Do they go up, go down, or stay the same?"
       : ["Play the glowing key, then the next one.", "Now the other way round!", "And now the same key, two times."][at];
+    showGuide();
+  }
+
+  function renderGuess() {
+    const { done, right } = lesson;
+    $("lesson-status").textContent = done ? `🌟 You knew ${right} of ${L.GUESS.guesses} straight away! You can learn to play them all: look under "Learn a song".`
+      : "👂 Which song begins like this? Tap its picture.";
     showGuide();
   }
 
@@ -880,6 +909,7 @@
     else if (lesson.kind === "tune") renderTune();
     else if (lesson.kind === "mood") renderMood();
     else if (lesson.kind === "climb") renderClimb();
+    else if (lesson.kind === "guess") renderGuess();
     else renderSong();
     const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot" && !EARS[lesson.kind]; // takes the place of Listen, so nothing moves
     $("lesson-heart").hidden = !offer;

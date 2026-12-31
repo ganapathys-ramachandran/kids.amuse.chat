@@ -1048,6 +1048,33 @@
     eq([plucked().length, dots()], [before, []], "a song sends the tambura away");
   });
 
+  test("🎧 Guess the song: a tune with no peeping, three pictures, and then the keys show it", async () => {
+    fresh();
+    $("#guess").click();
+    const line = () => $("#lesson-status").textContent;
+    const lit = async () => { for (let i = 0; i < 10; i++) { await sleep(40); if ($("#keyboard .loop-lit")) return true; } return false; };
+    const choices = () => $$("#lesson-from button");
+    const wait = async (at) => { for (let i = 0; i < 260 && app.lesson.at !== at; i++) await sleep(50); };
+    eq([$("#guess").getAttribute("aria-pressed"), app.lesson.kind, choices().length], ["true", "guess", 3]);
+    const { notes, id, choices: ids } = app.lesson;
+    eq(since().filter((c) => c.fn === "playNote").map((c) => c.midi), notes.map((n) => n.midi), "it plays by itself");
+    eq([await lit(), /^👂/.test(line())], [false, true], "no peeping");
+    eq($$("#keyboard .key.guide").length, 0);
+    choices()[ids.findIndex((x) => x !== id)].click();
+    choices()[ids.indexOf(id)].click(); // too late: counts once
+    assert(/^Listen again: it's /.test(line()), line());
+    assert(await lit(), "now the keys show it");
+    choices()[0].focus();
+    await wait(1);
+    eq([app.lesson.at, choices().length, document.activeElement === choices()[0]], [1, 3, true], "the next one, and the keyboard hasn't lost its place");
+    choices()[app.lesson.choices.indexOf(app.lesson.id)].click();
+    assert(/^Yes!/.test(line()), line());
+    eq(app.lesson.right, 1);
+    $("#lesson-restart").click();
+    eq([app.lesson.kind, app.lesson.at], ["guess", 0]);
+    $("#lesson-stop").click();
+  });
+
   test("🐦 Up or down: play it up, down and the same, then your ear says which, even an octave higher", async () => {
     fresh();
     $("#climb").click();

@@ -689,6 +689,34 @@
 
   const climbGuess = (lesson, way) => earGuess(lesson, lesson.way, way);
 
+  /* ---------- Guess the song: the first two lines of one, and three pictures ---------- */
+
+  // Tunes that many families know; all of them fit on a phone's keys.
+  const GUESS = { songs: ["mary", "twinkle", "boat", "jingle", "birthday", "london", "macdonald", "jacques", "buns", "ode"], lines: 2, choices: 3, guesses: 5 };
+
+  function createGuess(rand) {
+    const deal = (list, n) => {
+      const rest = list.slice();
+      return Array.from({ length: n }, () => rest.splice(Math.min(rest.length - 1, Math.floor(rand() * rest.length)), 1)[0]);
+    };
+    const plan = deal(GUESS.songs, GUESS.guesses).map((id) => {
+      const others = deal(GUESS.songs.filter((s) => s !== id), GUESS.choices - 1);
+      return { id, choices: deal([id, ...others], GUESS.choices) };
+    });
+    return guessStep({ kind: "guess", piece: { title: "🎧 Guess the song" }, plan, at: -1, right: 0, done: false });
+  }
+
+  function guessStep(lesson) {
+    lesson.at++;
+    if (lesson.at >= lesson.plan.length) return Object.assign(lesson, { done: true, waits: true });
+    const { id, choices } = lesson.plan[lesson.at];
+    const tune = songById(id);
+    return Object.assign(lesson, { id, tune, choices, notes: parseSong(tune.notes).filter((n) => n.phrase < GUESS.lines), ear: true, waits: false });
+  }
+
+  const guessPress = () => ({ waits: true }); // the keys are only sounds here
+  const guessGuess = (lesson, id) => earGuess(lesson, lesson.id, id);
+
   /* ---------- Learn a rhythm, on the drums or the mridangam ---------- */
 
   // Rhythms are the drums of one kit (kick, snare, hat, clap, or thom, tha, dhi, nam), one per step, with one "-" per extra step and
@@ -823,6 +851,7 @@
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     CLIMB, createClimb, climbStep, climbPress, climbGuess,
+    GUESS, createGuess, guessStep, guessPress, guessGuess,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
