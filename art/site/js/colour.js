@@ -32,7 +32,7 @@
   let colour = A.COLOURS[1];
   let paint = "plain";
   let rainbowAt = 0;
-  let undo = []; // [shape id, the fill it had before], newest last
+  let undo = []; // [shape id, the fill it had before], newest last; first, perhaps, a whole coloured picture { name, page, fills, undo }
   let name = null;
   let page = null; // nothing until a picture is chosen
   let fills = [];
@@ -149,15 +149,23 @@
     const tile = A.PATTERNS[paint];
     if (!tile || c === WHITE) return c;
     const id = `${paint}-${c.slice(1)}`;
-    const defs = picture.querySelector("defs");
-    if (!defs.querySelector(`[id="${id}"]`)) {
-      const p = svg("pattern", { id, width: tile.size, height: tile.size, patternUnits: "userSpaceOnUse", patternTransform: `rotate(${tile.turn})` });
-      p.append(svg("rect", { width: tile.size, height: tile.size, fill: c }));
-      for (const m of tile.marks) p.append(shapeNode(m, { fill: WHITE, "fill-opacity": 0.8 }));
-      defs.append(p);
-    }
+    addPattern(id);
     return `url(#${id})`;
   }
+
+  // "dots-1c7ed6": the pattern goes into this picture, unless it's there already.
+  function addPattern(id) {
+    const defs = picture.querySelector("defs");
+    if (defs.querySelector(`[id="${id}"]`)) return;
+    const [kind, c] = id.split("-");
+    const tile = A.PATTERNS[kind];
+    const p = svg("pattern", { id, width: tile.size, height: tile.size, patternUnits: "userSpaceOnUse", patternTransform: `rotate(${tile.turn})` });
+    p.append(svg("rect", { width: tile.size, height: tile.size, fill: `#${c}` }));
+    for (const m of tile.marks) p.append(shapeNode(m, { fill: WHITE, "fill-opacity": 0.8 }));
+    defs.append(p);
+  }
+
+  const patternsIn = (steps) => [...fills, ...steps.map((u) => u[1])].map((f) => /^url\(#(.+)\)$/.exec(f)).filter(Boolean).map((m) => m[1]);
 
   function setFill(id, fill) {
     fills[id] = fill;
@@ -200,6 +208,7 @@
     const [w, h] = page.viewBox;
     picture = svg("svg", { viewBox: `0 0 ${w} ${h}`, class: "colour-svg", role: "group", "aria-label": `${page.name} colouring page` });
     picture.append(svg("defs", {}));
+    patternsIn(undo).forEach(addPattern); // a picture that came back
     for (const s of page.shapes) {
       const n = shapeNode(s, { fill: fills[s.id], stroke: "#343a40", "stroke-width": 2, "stroke-linejoin": "round" });
       if (s.move) n.setAttribute("class", `mv mv-${s.move}${s.at ? " mv-at" : ""}`);
@@ -220,33 +229,47 @@
     holder.replaceChildren(picture);
   }
 
+  // Another picture, or this one white again: a picture with some colour in it waits behind ↩️ Undo, so a wrong tap loses nothing.
+  const kept = () => (page && fills.some((f) => f !== WHITE) ? [{ name, page, fills, undo }] : undo.filter((u) => u.page));
+
   function showPage(p, ready) {
+    const before = kept();
+    turnTo(p, ready || A.page(p, Math.random), null, before);
+    line.textContent = (isNew(p) ? `${page.name}: a brand-new one, just for you!` : "Tap the shapes to colour them!") + (before.length ? ` ↩️ brings your ${before[0].page.name.toLowerCase()} back.` : "");
+  }
+
+  function turnTo(p, ready, coloured, steps) {
     name = p;
-    page = ready || A.page(p, Math.random);
+    page = ready;
     caption.textContent = `${page.name}, coloured by: ______________________`;
-    clear();
+    paper(coloured, steps);
     const { story } = A.PAGE_LIST.find((x) => x.id === p);
     storyLine.hidden = !story;
     if (story) storyLink.setAttribute("href", `../../stories/${story}/${lang ? "ta/" : ""}`);
     choose(false);
-    line.textContent = isNew(p) ? `${page.name}: a brand-new one, just for you!` : "Tap the shapes to colour them!";
   }
 
-  // The same picture, all white again (a monster stays the same monster).
-  function clear() {
-    fills = page.shapes.map(() => WHITE);
-    undo = [];
+  function paper(coloured, steps) {
+    fills = coloured || page.shapes.map(() => WHITE);
+    undo = steps;
     sync();
     draw();
   }
 
+  // The same picture, all white again (a monster stays the same monster).
   fresh.addEventListener("click", () => {
-    clear();
-    line.textContent = "All clean! The same picture, ready for new colours.";
+    paper(null, kept());
+    line.textContent = "All clean! The same picture, ready for new colours." + (undo.length ? " A mistake? Tap ↩️ Undo." : "");
   });
   undoBtn.addEventListener("click", () => {
     const step = undo.pop();
     if (!step) return;
+    if (step.page) {
+      if (step.page === page) paper(step.fills, step.undo);
+      else turnTo(step.name, step.page, step.fills, step.undo);
+      line.textContent = "↩️ Your colours are back!";
+      return;
+    }
     setFill(...step);
     if (!finished()) picture.classList.remove("alive");
     sync();

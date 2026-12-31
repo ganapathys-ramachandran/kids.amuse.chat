@@ -341,7 +341,6 @@
       assert(shapes.length >= 8, `${shapes.length} shapes`);
       assert(shapes.every((s) => s.getAttribute("fill") === "#ffffff"), "all white to start");
       eq($$(".swatch").length, 11);
-      assert(button("↩️ Undo").disabled, "nothing to undo yet");
       noNull();
     });
     test("tapping a shape fills it; Enter works too", async () => {
@@ -362,7 +361,7 @@
       eq($$(".colour-svg [data-id]")[3].getAttribute("fill"), "#ffffff");
       eq(P.fills()[2], "#1c7ed6", "the earlier tap stays");
       button("↩️ Undo").click();
-      assert(P.fills().every((f) => f === "#ffffff") && button("↩️ Undo").disabled, "back to the start");
+      assert(P.fills().every((f) => f === "#ffffff") && !button("↩️ Undo").disabled, "back to the start, and the monster of before still waits");
     });
     test("rainbow changes on every tap; patterns paint over a colour; white still rubs out", async () => {
       const tap = (i) => $$(".colour-svg [data-id]")[i].dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -438,13 +437,45 @@
       $$(".colour-svg [data-id]")[4].dispatchEvent(new MouseEvent("click", { bubbles: true }));
       button("🧹 Start again").click();
       eq(look(), mine, "the same monster");
-      assert(P.fills().every((f) => f === "#ffffff") && button("↩️ Undo").disabled, "all white, nothing to undo");
+      assert(P.fills().every((f) => f === "#ffffff"), "all white");
       const seen = new Set();
       for (let k = 0; k < 12; k++) {
         button("✨ Another one").click();
         seen.add(look());
       }
       assert(seen.size > 3, `${seen.size} different monsters in 12 taps`);
+    });
+    test("a coloured picture comes back with ↩️ Undo, after 🧹 Start again and after another picture", async () => {
+      const tap = (k) => $$(".colour-svg [data-id]")[k].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      const undo = button("↩️ Undo");
+      const says = () => $(".art-line").textContent;
+      for (let k = 0; k < 5000 && !undo.disabled; k++) undo.click(); // all the pictures that earlier tests coloured
+      P.showPage("rocket");
+      assert(undo.disabled, `nothing coloured, nothing to bring back: ${says()} ${P.fills().filter((f) => f !== "#ffffff")}`);
+      button("🧹 Start again").click();
+      assert(undo.disabled && !/Undo/.test(says()), says());
+      $$(".swatch")[1].click();
+      button("⚪ Dots").click();
+      [0, 1, 2].forEach(tap);
+      const mine = P.fills().join();
+      button("🧹 Start again").click();
+      assert(P.fills().every((f) => f === "#ffffff") && /Undo/.test(says()), says());
+      undo.click();
+      eq(P.fills().join(), mine, "back after Start again");
+      eq($$(".colour-svg [data-id]").map((n) => n.getAttribute("fill")).join(), mine, "and on the screen");
+      assert(/^url\(#dots-/.test(P.fills()[0]) && $$(".colour-svg pattern").length === 1, "with its dots");
+      const rocket = P.page();
+      P.showPage("turtle");
+      assert(/brings your rocket back/.test(says()), says());
+      P.showPage("fish"); // an empty turtle in between isn't kept; the rocket still is
+      tap(0);
+      undo.click();
+      assert(P.page() !== rocket && P.fills().every((f) => f === "#ffffff"), "first the fish's own colour");
+      undo.click();
+      assert(P.page() === rocket, "then the rocket");
+      eq(P.fills().join(), mine);
+      for (let k = 0; k < 3; k++) undo.click();
+      assert(P.fills().every((f) => f === "#ffffff") && undo.disabled, "and its own steps after that");
     });
     test("other pages, and colouring everything", async () => {
       button("🚀 Rocket").click();

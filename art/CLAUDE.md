@@ -19,6 +19,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
   the others never change (tested). Only the colour page loads it. After changing a drawing, look at it.
 - **Front page** (2026-12-30): small cards, two in a row on a phone, as in Games and Fun (tested in `tests/test_narrow.py`); a small phone showed one of the six. Keep each description to about 70 letters.
 - **🔀 New every time** (2026-12-31): the group was called "✨ New", so a returning child looked there for new pictures and found the old mandala. It holds the four that are drawn afresh each time; new pictures go to their own group.
+- **Colouring: ↩️ Undo brings a whole picture back** (2026-12-31: 🧹 Start again, 🎲 Surprise or another picture threw the colours away): an undo step is a shape's old fill or a whole picture (`kept()`); its patterns are drawn again. Only in memory.
 - **Gallery first** (2026-12-28): `site/colour/` opens on small copies of all the pictures (made from the same shapes), so a child who can't read can choose;
   one tap colours that very one. "🖼️ All pictures" goes back without losing anything. Before, five rows of word buttons pushed the picture off a small phone.
 - **📖 From the stories, 🎵 Music** (2026-12-28): twenty-four pictures tied to our stories and the Music page (monkey's ride, clever crow, flying tortoise, bridge squirrel, puzzled mice,
