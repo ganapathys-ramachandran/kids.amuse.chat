@@ -408,6 +408,8 @@ f.onload = async () => {
   computer("the chords"); whole("the chords' title", d.getElementById("lesson-title")); whole("the chords' piano", d.getElementById("keyboard"));
   press("guess"); await rest(300);
   computer("guess the song"); whole("guess the song: its title", d.getElementById("lesson-title")); whole("guess the song: the piano", d.getElementById("keyboard"));
+  press("who"); await rest(300);
+  computer("who is playing"); whole("who is playing: its title", d.getElementById("lesson-title")); whole("who is playing: the piano", d.getElementById("keyboard"));
   press("climb"); await rest(300);
   computer("up or down"); whole("up or down: its title", d.getElementById("lesson-title")); whole("up or down: the piano", d.getElementById("keyboard"));
   press("tune"); await rest(300);

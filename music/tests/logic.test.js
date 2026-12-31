@@ -830,6 +830,28 @@ test("guess the song: five different songs, three pictures each, and no two that
   assert.deepEqual([places.size, asked.size], [L.GUESS.choices, L.GUESS.songs.length], "every place and every song has its turn");
 });
 
+test("who's playing: six different instruments, two and then three to choose from, always the same tune", () => {
+  const asked = new Set(), places = new Set();
+  for (let seed = 1; seed < 200; seed++) {
+    let s = seed * 104729;
+    const g = L.createWho(() => (s = (s * 16807) % 2147483647) / 2147483647);
+    assert.equal(new Set(g.plan.map((p) => p.id)).size, 6);
+    assert.deepEqual(g.plan.map((p) => p.choices.length), L.WHO.choices);
+    while (!g.done) {
+      assert.ok(g.choices.includes(g.id) && new Set(g.choices).size === g.choices.length && g.voice === g.id);
+      assert.deepEqual(g.notes.map((n) => n.midi - L.BASE_MIDI), L.WHO.steps);
+      asked.add(g.id);
+      places.add(g.choices.indexOf(g.id));
+      const said = g.choices[0];
+      assert.equal(L.guessGuess(g, said), said === g.id);
+      L.whoStep(g);
+    }
+    assert.equal(g.plan.filter((p) => p.missed).length, 6 - g.right);
+    assert.equal(L.guessOffers(g).length, 3);
+  }
+  assert.deepEqual([asked.size, places.size], [L.INSTRUMENTS.length, 3]);
+});
+
 test("up or down: two of each to guess, on white keys, wide leaps first, and never a half step", () => {
   const starts = new Set();
   for (let seed = 1; seed < 200; seed++) {

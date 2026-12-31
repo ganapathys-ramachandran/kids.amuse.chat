@@ -1085,6 +1085,31 @@
     $("#lesson-stop").click();
   });
 
+  test("👂 Who's playing: another instrument plays, yours stays yours, and at the end you can take one", async () => {
+    fresh();
+    const mine = $('#instruments [aria-pressed="true"]').id;
+    $("#who").click();
+    const line = () => $("#lesson-status").textContent, choices = () => $$("#lesson-from button");
+    const wait = async (at) => { for (let i = 0; i < 120 && app.lesson.at !== at; i++) await sleep(50); };
+    eq([$("#who").getAttribute("aria-pressed"), app.lesson.kind, choices().length], ["true", "who", 2]);
+    const { id, notes } = app.lesson, played = since().filter((c) => c.fn === "playNote");
+    eq([played.map((c) => c.midi), played.every((c) => c.voice === id)], [notes.map((n) => n.midi), true], "that instrument plays");
+    await sleep(120);
+    eq($$("#keyboard .loop-lit").length, 0, "no peeping");
+    choices()[app.lesson.choices.findIndex((x) => x !== id)].click();
+    assert(/^Listen again: this is /.test(line()), line());
+    await wait(1);
+    choices()[app.lesson.choices.indexOf(app.lesson.id)].click();
+    assert(/^Yes!/.test(line()) && app.lesson.right === 1, line());
+    app.lesson.at = 5; // as if this had been the last one
+    await wait(6);
+    eq([app.lesson.done, choices().length, $("#" + mine).getAttribute("aria-pressed")], [true, 3, "true"]);
+    assert(/^🌟 You knew 1 of 6/.test(line()), line());
+    choices()[0].click();
+    eq([app.lesson, $("#voice-" + id).getAttribute("aria-pressed")], [null, "true"], "the hard one, ready to play");
+    $("#" + mine).click();
+  });
+
   test("🐦 Up or down: play it up, down and the same, then your ear says which, even an octave higher", async () => {
     fresh();
     $("#climb").click();

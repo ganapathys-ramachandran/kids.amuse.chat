@@ -576,7 +576,7 @@
   function layStrip() {
     const strip = $("lesson-notes");
     strip.replaceChildren();
-    const shown = lesson.kind === "guess" ? [] : lesson.notes; // sixteen question marks would push the keys off a phone
+    const shown = ["guess", "who"].includes(lesson.kind) ? [] : lesson.notes; // sixteen question marks would push the keys off a phone
     lessonNotes = shown.map((n, i) => {
       if (i > 0 && n.phrase !== lesson.notes[i - 1].phrase) strip.append(el("span", "phrase-break"));
       const chip = el("span", n.drum ? "lesson-note stroke stroke-" + n.drum : "lesson-note");
@@ -626,6 +626,7 @@
      Happy or sad? Three keys make a chord, and the middle one changes its mood.
      Up or down? Two keys, one after the other: did it go up like a bird, down like a fish, or stay like a turtle?
      Guess the song: the first two lines of a tune, only to hear, and three pictures to choose from. */
+  const instrumentName = (id) => L.INSTRUMENTS.find((i) => i.id === id).name;
   const EARS = {
     mood: {
       create: L.createMood, step: L.moodStep, press: L.moodPress, guess: L.moodGuess, sound: L.MOOD,
@@ -647,6 +648,13 @@
       faces: Object.fromEntries(L.GUESS.songs.map((id) => [id, L.songById(id).emoji])),
       asks: (l) => l.choices.map((id) => [id, L.songById(id).title]),
       truth: (l) => l.id, was: (id) => `it's ${L.songById(id).title}.`,
+    },
+    who: {
+      create: L.createWho, step: L.whoStep, press: L.guessPress, guess: L.guessGuess, sound: L.WHO,
+      hello: "Always the same tune. But who plays it?",
+      faces: Object.fromEntries(L.INSTRUMENTS.map((i) => [i.id, i.emoji])),
+      asks: (l) => l.choices.map((id) => [id, instrumentName(id)]),
+      truth: (l) => l.id, was: (id) => `this is ${instrumentName(id)}.`,
     },
   };
 
@@ -673,6 +681,7 @@
     EARS[lesson.kind].step(lesson);
     if (lesson.done) {
       if (lesson.kind === "guess") offerSongs();
+      if (lesson.kind === "who") offerPlayers();
       renderLesson();
       return lightWave(keyEls);
     }
@@ -720,7 +729,7 @@
     for (const [i, n] of lesson.notes.entries()) {
       const { at, dur } = times[i];
       const midi = n.midi + 12 * state.octave;
-      e.playNote(midi, state.voice, start + at, dur, 0.7);
+      e.playNote(midi, lesson.voice || state.voice, start + at, dur, 0.7);
       if (!lesson.ear || lesson.waits) light(keyFor(midi), "loop-lit", 0.05 + at, dur); // no peeping
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
@@ -757,20 +766,33 @@
     showGuide();
   }
 
-  /** After Guess the song: three of its songs, each a tap away from being learnt. */
-  function offerSongs() {
+  /** After a guessing game: three of the things it asked about, the hard ones first, each a tap away. */
+  function offer(label, go) {
     const box = $("lesson-from");
     const focused = box.contains(document.activeElement);
     box.replaceChildren(...L.guessOffers(lesson).map((id) => {
-      const { emoji, title } = L.songById(id);
-      const b = button("raga", `${emoji} ${title}`);
-      b.addEventListener("click", () => {
-        startLesson(id);
-        $("lesson-listen").focus({ preventScroll: true });
-      });
+      const b = button("raga", label(id));
+      b.addEventListener("click", () => go(id));
       return b;
     }));
     if (focused) box.firstChild.focus({ preventScroll: true });
+  }
+  const offerSongs = () => offer((id) => `${L.songById(id).emoji} ${L.songById(id).title}`, (id) => {
+    startLesson(id);
+    $("lesson-listen").focus({ preventScroll: true });
+  });
+  const offerPlayers = () => offer((id) => `${EARS.who.faces[id]} ${instrumentName(id)}`, (id) => {
+    stopLesson();
+    setVoice(id);
+    sayHello();
+    keyEls[0].focus({ preventScroll: true });
+  });
+
+  function renderWho() {
+    const { done, right } = lesson;
+    $("lesson-status").textContent = done ? `🌟 You knew ${right} of ${L.WHO.choices.length} straight away! Which one do you want to play now?`
+      : "👂 Who plays like this? Tap the picture.";
+    showGuide();
   }
 
   function renderGuess() {
@@ -985,6 +1007,7 @@
     else if (lesson.kind === "mood") renderMood();
     else if (lesson.kind === "climb") renderClimb();
     else if (lesson.kind === "guess") renderGuess();
+    else if (lesson.kind === "who") renderWho();
     else renderSong();
     const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot" && !EARS[lesson.kind]; // takes the place of Listen, so nothing moves
     $("lesson-heart").hidden = !offer;

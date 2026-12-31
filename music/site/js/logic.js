@@ -706,11 +706,13 @@
   // Tunes that many families know; all of them fit on a phone's keys.
   const GUESS = { songs: ["mary", "twinkle", "boat", "jingle", "birthday", "london", "macdonald", "jacques", "buns", "ode"], lines: 2, choices: 3, guesses: 5 };
 
+  const dealer = (rand) => (list, n) => {
+    const rest = list.slice();
+    return Array.from({ length: n }, () => rest.splice(Math.min(rest.length - 1, Math.floor(rand() * rest.length)), 1)[0]);
+  };
+
   function createGuess(rand) {
-    const deal = (list, n) => {
-      const rest = list.slice();
-      return Array.from({ length: n }, () => rest.splice(Math.min(rest.length - 1, Math.floor(rand() * rest.length)), 1)[0]);
-    };
+    const deal = dealer(rand);
     const plan = deal(GUESS.songs, GUESS.guesses).map((id) => {
       const others = deal(GUESS.songs.filter((s) => s !== id), GUESS.choices - 1);
       return { id, choices: deal([id, ...others], GUESS.choices) };
@@ -734,6 +736,23 @@
   }
   /** Three songs of this game to learn next: the ones that were hard to guess come first. */
   const guessOffers = (lesson) => [...lesson.plan.filter((p) => p.missed), ...lesson.plan.filter((p) => !p.missed)].slice(0, GUESS.choices).map((p) => p.id);
+
+  /* ---------- Who's playing? The same little tune, and two or three instruments to choose from ---------- */
+
+  const WHO = { steps: [0, 4, 7, 12, 7, 4, 0], choices: [2, 2, 3, 3, 3, 3], gap: 0.3, ring: 0.45 };
+
+  function createWho(rand) {
+    const deal = dealer(rand), all = INSTRUMENTS.map((i) => i.id);
+    const plan = deal(all, WHO.choices.length).map((id, i) => ({ id, choices: deal([id, ...deal(all.filter((o) => o !== id), WHO.choices[i] - 1)], WHO.choices[i]) }));
+    return whoStep({ kind: "who", piece: { title: "👂 Who's playing?" }, plan, at: -1, right: 0, done: false });
+  }
+
+  function whoStep(lesson) {
+    lesson.at++;
+    if (lesson.at >= lesson.plan.length) return Object.assign(lesson, { done: true, waits: true });
+    const { id, choices } = lesson.plan[lesson.at];
+    return Object.assign(lesson, { id, voice: id, choices, notes: WHO.steps.map((k) => ({ midi: BASE_MIDI + k, beats: 1, phrase: 0 })), ear: true, waits: false });
+  }
 
   /* ---------- Learn a rhythm, on the drums or the mridangam ---------- */
 
@@ -884,6 +903,7 @@
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     CLIMB, createClimb, climbStep, climbPress, climbGuess,
     GUESS, createGuess, guessStep, guessPress, guessGuess, guessOffers,
+    WHO, createWho, whoStep,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
