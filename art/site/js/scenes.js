@@ -779,6 +779,26 @@
         ...family(54, 134, 0.8), ...family(246, 134, 0.8), ...family(150, 162, 0.98),
       ];
     } },
+    sandals: { label: "👡 Rama's sandals", group: "stories", story: "ramayana/sandals", draw: (t) => {
+      const sandal = (m) => [ // m: 1 for the left one, -1 for the right one; the little knob goes between the toes
+        t.path(`M ${130 - 26 * m} 204 Q ${130 - 32 * m} 186 ${130 - 24 * m} 172 Q ${130 - 12 * m} 160 ${130 - 5 * m} 174 Q ${130 - 3 * m} 190 ${130 - 8 * m} 204 Q ${130 - 17 * m} 214 ${130 - 26 * m} 204 Z`),
+        t.circle(130 - 14 * m, 178, 5)];
+      return [
+        t.sky(), t.ground(216), ...t.move("twinkle", null, t.circle(262, 42, 22)),
+        t.rect(222, 160, 72, 72), t.rect(246, 188, 24, 44), t.path("M 206 166 Q 236 122 258 108 Q 284 124 300 152 L 300 166 Z"), // his little hut
+        ...t.move("sway", [130, 92], t.rect(125, 50, 10, 46), // the royal umbrella
+          t.path("M 44 62 Q 58 16 130 12 Q 96 26 92 62 Q 80 52 68 62 Q 56 52 44 62 Z"), t.path("M 216 62 Q 202 16 130 12 Q 164 26 168 62 Q 180 52 192 62 Q 204 52 216 62 Z"),
+          t.path("M 92 62 Q 96 26 130 12 Q 164 26 168 62 Q 155 52 142 62 Q 130 52 118 62 Q 105 52 92 62 Z"), t.circle(130, 10, 7)),
+        t.rect(30, 252, 200, 28), // the stone step
+        t.path("M 80 220 L 80 122 Q 82 94 130 90 Q 178 94 180 122 L 180 220 Z"), t.path("M 94 176 L 94 128 Q 96 108 130 106 Q 164 108 166 128 L 166 176 Z"),
+        t.circle(80, 114, 10), t.circle(180, 114, 10), t.circle(130, 90, 10),
+        t.path("M 92 158 L 168 158 L 188 216 L 72 216 Z"), // the cushion, from above
+        ...sandal(1), ...sandal(-1),
+        t.rect(70, 216, 120, 36), t.circle(130, 234, 11), t.circle(98, 234, 9), t.circle(162, 234, 9),
+        t.rect(56, 180, 18, 72), t.rect(186, 180, 18, 72), t.circle(65, 176, 13), t.circle(195, 176, 13),
+        ...t.move("bob", null, t.path("M 244 262 L 222 250 L 226 266 Z"), t.ellipse(256, 262, 20, 14), t.path("M 282 246 L 296 250 L 282 256 Z"), t.circle(274, 250, 11), t.circle(277, 248, 3)), // a bird that heard the news
+      ];
+    } },
     moonlake: { label: "🐇 The moon lake", group: "stories", story: "panchatantra/moon-lake", draw: (t) => {
       const piece = (y, w) => t.path(`M ${108 - w} ${y} Q 108 ${y - 22} ${108 + w} ${y} Q 108 ${y + 22} ${108 - w} ${y} Z`); // of the moon, in the water
       return [

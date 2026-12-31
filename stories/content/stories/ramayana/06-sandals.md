@@ -7,6 +7,7 @@ ask: Did you ever think somebody was cross with you, and they weren't?
 riddle: Who sat on the throne of Ayodhya for fourteen years?
 hint: There were two of them, a left one and a right one.
 answer: sandals
+colour: sandals
 credit: In Valmiki's Ramayana, Guha is worried, Lakshmana climbs a tall sal tree to look, and Bharata looks after the kingdom from Nandigrama, a village outside the city.
 ---
 
