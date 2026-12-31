@@ -382,8 +382,8 @@
       notes: "C- D- E- F- E- D- C--- | E- F- G- A- G- F- E--- | C--- C--- C--- C--- | C C D D E E F F E- D- C---" },
     { id: "london", group: "start", title: "London Bridge", from: "an old English singing game", bpm: 120,
       notes: "G A G F E F G- | D E F- E F G- | G A G F E F G- | D- G- E C--" },
-    { id: "ode", group: "start", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 100,
-      notes: "E E F G G F E D | C C D E E- D D- | E E F G G F E D | C C D E D- C C-" },
+    { id: "ode", group: "start", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 200, // half beats, for the long-short step at the end of a line
+      notes: "E- E- F- G- G- F- E- D- | C- C- D- E- E-- D D--- | E- E- F- G- G- F- E- D- | C- C- D- E- D-- C C---" },
     { id: "twinkle", group: "start", title: "Twinkle, Twinkle", from: "an old French tune", bpm: 96,
       notes: "C C G G A A G- | F F E E D D C- | G G F F E E D- | G G F F E E D- | C C G G A A G- | F F E E D D C-" },
     { id: "saints", group: "start", title: "When the Saints", from: "an African American spiritual", bpm: 130,
@@ -395,10 +395,11 @@
       notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
     { id: "oldman", group: "more", title: "This Old Man", from: "an old English counting song", bpm: 160,
       notes: "G- E- G--- G- E- G--- | A- G- F- E- D- E- F- | E F G- C- C C C- | C D E F G--- | G- D- D- F- E- D- C---" },
-    { id: "jingle", group: "more", title: "Jingle Bells", from: "James Lord Pierpont, 1857", bpm: 110,
-      notes: "E E E- E E E- | E G C D E--- | F F F F F E E E | E D D E D- G-" },
-    { id: "birthday", group: "more", title: "Happy Birthday", from: "the Hill sisters' tune, 1893 (free to use)", bpm: 90,
-      notes: "C C D- C F E-- | C C D- C G F-- | C C C' A F E D-- | A# A# A F G F--" },
+    // Two beats here are one in the score: there are quick notes in the middle of it. Every line is 16 long.
+    { id: "jingle", group: "more", title: "Jingle Bells", from: "James Lord Pierpont, 1857", bpm: 200,
+      notes: "E- E- E--- E- E- E--- | E- G- C-- D E------- | F- F- F-- F F- E- E- E E | E- D- D- E- D--- G---" },
+    { id: "birthday", group: "more", title: "Happy Birthday", from: "the Hill sisters' tune, 1893 (free to use)", bpm: 200, // half beats: the first two notes of a line are quick
+      notes: "C C D- C- F- E--- | C C D- C- G- F--- | C C C'- A- F- E- D- | A# A# A- F- G- F---" },
     { id: "lullaby", group: "more", title: "Brahms' Lullaby", from: "Johannes Brahms, 1868", bpm: 140,
       notes: "E E G-- E E- G--- | E G C'- B-- A A- G- | D E F- D- D E F--- | D F B A G- B- C'--- | C C C'--- A F G--- | E C F- G- A- G--- | C C C'--- A F G--- | E C F- E- D- C---" },
     { id: "sarali1", group: "carnatic", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,

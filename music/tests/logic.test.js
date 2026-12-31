@@ -466,6 +466,22 @@ test("every song parses, fits on the keys at its octave, and has a credit", () =
   }
 });
 
+test("the lines of a song are equally long, so its beat never stumbles", () => {
+  // Not here: songs that start with an upbeat, whose lines share a bar.
+  const even = { mary: 8, haenschen: 8, clair: 8, frogs: 16, london: 8, ode: 16, twinkle: 8, boat: 12, jingle: 16, birthday: 12, lullaby: 12 };
+  for (const [id, long] of Object.entries(even)) {
+    const lines = [];
+    for (const n of L.parseSong(L.songById(id).notes)) lines[n.phrase] = (lines[n.phrase] || 0) + n.beats;
+    assert.deepEqual(lines, lines.map(() => long), id);
+  }
+});
+
+test("Jingle Bells: five E's follow the five F's", () => {
+  // Until 2026-12-30 one E was missing, so nobody could sing along to the end.
+  const notes = L.parseSong(L.songById("jingle").notes);
+  assert.match(notes.map((n) => L.noteName(n.midi)).join(""), /EGCDEF{5}E{5}DDEDG$/);
+});
+
 test("songs come in groups, the easy ones first, and an easy one is short on notes and leaps", () => {
   const groups = L.SONGS.map((s) => s.group);
   assert.deepEqual([...new Set(groups)], Object.keys(L.SONG_GROUPS));
