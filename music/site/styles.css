@@ -158,6 +158,10 @@ button { font: inherit; color: inherit; }
 .key.parrot-on::after { content: "🦜"; position: absolute; top: 0.3rem; left: 0; right: 0; font-size: 1.3rem; text-align: center; pointer-events: none; }
 .lesson-from > .raga:only-of-type { margin: 0.35rem 0 0.1rem 0.2rem; } /* its ring stays off the words above */
 .raga { min-height: 40px; margin: 0 0.3rem 0.2rem 0; padding: 0.2rem 0.7rem; font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; }
+.raga:disabled { opacity: 0.45; cursor: default; }
+.name-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; max-width: 26rem; margin: 0.3rem 0 0.5rem; }
+.name-keys .raga { margin: 0; padding: 0; }
+@media (min-width: 700px), (orientation: landscape) and (max-height: 480px) { .name-keys { grid-template-columns: repeat(13, minmax(0, 1fr)); max-width: 40rem; } }
 .raga[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 @keyframes glow { 50% { box-shadow: inset 0 0 0 4px var(--lit), 0 0 2px var(--lit); } }
 .now-playing { margin: 0.5rem 0 0; min-height: 1.5em; color: var(--muted); font-size: 0.9rem; text-align: center; }

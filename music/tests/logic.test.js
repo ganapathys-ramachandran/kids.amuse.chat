@@ -73,6 +73,15 @@ test("every playable note is in a comfy hearing range", () => {
   }
 });
 
+test("a name becomes a tune: the alphabet in rows of seven under A to G", () => {
+  assert.equal([..."AHOVBGNUZT"].map(L.letterNote).join(""), "AAAABGGGEF");
+  const song = L.nameSong([..."MEENA"]);
+  assert.deepEqual([song.title, song.notes], ["🙋 MEENA", "F E E G A-"]);
+  const all = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].flatMap((l) => L.createName([l]).notes.map((n) => n.midi - L.BASE_MIDI));
+  assert.deepEqual([...new Set(all)].sort((a, b) => a - b), [0, 2, 4, 5, 7, 9, 11], "white keys of the first octave, on the smallest phone too");
+  assert.deepEqual([L.createName().notes, L.createLesson(song).notes.length], [[], 5]);
+});
+
 test("note names wrap for any MIDI number, even negative", () => {
   assert.equal(L.noteName(72), "C");
   assert.equal(L.noteName(-1), "B");

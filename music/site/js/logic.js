@@ -457,6 +457,18 @@
 
   const songById = (id) => SONGS.find((s) => s.id === id) || null;
 
+  // A name as a tune, the way French composers did it a hundred years ago: write the alphabet in rows of seven under the
+  // notes A to G, so A, H, O and V are all A. Here on the white keys of one octave.
+  const NAME = { most: 10, bpm: 110 };
+  const letterNote = (letter) => "ABCDEFG"[(letter.charCodeAt(0) - 65) % 7];
+  /** The letters as a song to listen to and learn; its last note is long. */
+  function nameSong(letters) {
+    const notes = letters.map((l, i) => letterNote(l) + (i === letters.length - 1 ? "-" : "")).join(" ");
+    return { id: "name", title: `🙋 ${letters.join("")}`, from: "your own letters", bpm: NAME.bpm, notes };
+  }
+  /** The lesson box while the letters are being picked. */
+  const createName = (letters = []) => ({ kind: "name", piece: { title: "🙋 My name's tune" }, letters, song: nameSong(letters), notes: letters.length ? parseSong(nameSong(letters).notes) : [], index: 0, done: false });
+
   /** A lesson waits for the right key each time: no timer, no score to lose, only progress. */
   function createLesson(song, byHeart = false, round = false) {
     return { kind: "song", song, piece: song, notes: parseSong(song.notes), round: Boolean(round && song.round), ...fresh(byHeart) };
@@ -853,7 +865,7 @@
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, lastPlayed, takeBack, gridSteps, stepIsOn, toggleStep, stepAt,
-    SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
+    SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, NAME, letterNote, nameSong, createName, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     CLIMB, createClimb, climbStep, climbPress, climbGuess,

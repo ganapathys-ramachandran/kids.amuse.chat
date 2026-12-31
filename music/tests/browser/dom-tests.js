@@ -1282,6 +1282,36 @@
     eq($("#lesson-listen").getAttribute("aria-pressed"), "false");
   });
 
+  test("🙋 My name's tune: tap the letters, take one off, then play it on the glowing keys", () => {
+    const tile = (l) => $$(".name-keys button").find((b) => b.textContent === l);
+    const letters = () => $$("#lesson-notes .lesson-note").map((c) => c.textContent).join("");
+    $("#name").click();
+    eq([$("#name").getAttribute("aria-pressed"), $$(".name-keys button").length, $("#name-play").disabled, $("#name-off").disabled], ["true", 26, true, true]);
+    $("#lesson-listen").click();
+    assert(/letters first/.test($("#lesson-status").textContent), "nothing to play yet");
+    for (const l of "DIYAA") tile(l).click();
+    $("#name-off").click();
+    eq([letters(), $("#name-play").disabled, $$("#keyboard .key.guide").length], ["DIYA", false, 0]);
+    $("#name-play").click();
+    eq([app.lesson.kind, $("#lesson-title").textContent, $("#name").getAttribute("aria-pressed")], ["song", "🙋 DIYA", "true"]);
+    for (let k = 0; k < 4; k++) {
+      eq($$("#keyboard .key.guide").length, 1, "the next key glows");
+      $("#keyboard .key.guide").click();
+    }
+    assert(app.lesson.done, "played to the end");
+    $("#lesson-heart").click();
+    eq([app.lesson.byHeart, app.lesson.piece.title], [true, "🙋 DIYA"], "by heart, too");
+    $("#lesson-restart").click();
+    eq([app.lesson.piece.title, app.lesson.index], ["🙋 DIYA", 0]);
+    $("#name").click();
+    eq([letters(), app.lesson.letters.length], ["", 0], "nothing is kept");
+    for (let k = 0; k < 14; k++) tile("Z").click();
+    eq(letters(), "Z".repeat(10));
+    $("#lesson-restart").click();
+    eq(letters(), "", "New tune");
+    $("#lesson-stop").click();
+  });
+
   test("From the top restarts the lesson", () => {
     fresh();
     $("#song-ode").click();

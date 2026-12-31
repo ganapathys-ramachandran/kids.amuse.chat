@@ -462,11 +462,13 @@
     }
     $("parrot").addEventListener("click", startParrot);
     $("tune").addEventListener("click", () => startTune());
+    $("name").addEventListener("click", startName);
     for (const kind of Object.keys(EARS)) $(kind).addEventListener("click", () => startEar(kind));
     $("lesson-listen").addEventListener("click", () => (lesson && lesson.kind === "parrot" && !lesson.done ? parrotTurn(0) : listen()));
     $("lesson-restart").addEventListener("click", () => {
       if (lesson && lesson.kind === "parrot") startParrot();
       else if (lesson && lesson.kind === "tune") startTune(lesson.raga.id);
+      else if (lesson && lesson.kind === "name") startName();
       else if (lesson && EARS[lesson.kind]) startEar(lesson.kind);
       else if (lesson) startAgain(lesson.byHeart);
     });
@@ -478,20 +480,23 @@
 
   function markPicked(id) {
     $("parrot").setAttribute("aria-pressed", String(id === "parrot"));
-    for (const k of ["tune", ...Object.keys(EARS)]) $(k).setAttribute("aria-pressed", String(id === k));
+    for (const k of ["tune", "name", ...Object.keys(EARS)]) $(k).setAttribute("aria-pressed", String(id === k));
     for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String("song-" + s.id === id));
     for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
 
-  const startAgain = (byHeart) => (lesson.kind === "song" ? startLesson : startRhythm)(lesson.piece.id, byHeart, lesson.round);
+  const startAgain = (byHeart) => (lesson.kind === "song" ? startSong(lesson.piece, byHeart, lesson.round) : startRhythm(lesson.piece.id, byHeart));
   const ASLEEP = "The glow is asleep 🙈. Play what you remember. If you're stuck, it wakes up.";
 
   function startLesson(id, byHeart = false, round = false) {
     const song = L.songById(id);
-    if (!song) return;
+    if (song) startSong(song, byHeart, round);
+  }
+
+  function startSong(song, byHeart, round) {
     stopListening();
     lesson = L.createLesson(song, byHeart, round);
-    markPicked("song-" + id);
+    markPicked(song.id === "name" ? "name" : "song-" + song.id);
     setOctave(L.octaveForSong(lesson.notes));
     const about = byHeart ? ASLEEP : lesson.round ? "The parrot starts one line after you, at your speed."
       : `From ${song.from}. Play the glowing key${song.round ? "." : "; take your time, it waits for you."}`;
@@ -560,7 +565,7 @@
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
     $("keyboard").classList.toggle("longer", lesson.kind === "song" && L.isLong(lesson.notes));
-    $("lesson-restart").lastChild.textContent = lesson.kind === "tune" || lesson.kind === "parrot" ? " New tune" : " From the top"; // there it wipes the tune: say so
+    $("lesson-restart").lastChild.textContent = ["tune", "name", "parrot"].includes(lesson.kind) ? " New tune" : " From the top"; // there it wipes the tune: say so
     $("lesson-from").replaceChildren(...[].concat(from));
     layStrip();
     renderLesson();
@@ -776,6 +781,58 @@
   }
 
   /* Make up a tune: the five keys of a raga wear a dot, a soft tambura hums, and there is no wrong answer. */
+  /** Your name as a tune: every letter is a white key (L.letterNote). Tap the letters, listen, then play it. Nothing is kept. */
+  function startName() {
+    stopListening();
+    lesson = L.createName();
+    markPicked("name");
+    setOctave(0);
+    const letters = el("span", "name-keys");
+    letters.append(...[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letter) => {
+      const b = button("raga", letter);
+      b.setAttribute("aria-label", "Letter " + letter);
+      b.addEventListener("click", () => {
+        if (lesson.letters.length < L.NAME.most) setLetters([...lesson.letters, letter], true);
+      });
+      return b;
+    }));
+    const play = button("raga", "🎹 Now I play it");
+    play.id = "name-play";
+    play.addEventListener("click", () => {
+      startSong(L.nameSong(lesson.letters));
+      $("lesson-listen").focus({ preventScroll: true });
+    });
+    const off = button("raga", "↩️ One off");
+    off.id = "name-off";
+    off.addEventListener("click", () => {
+      setLetters(lesson.letters.slice(0, -1));
+      if (off.disabled) letters.firstChild.focus({ preventScroll: true });
+    });
+    openLesson([letters, play, off], $("keyboard"));
+  }
+
+  function setLetters(letters, heard) {
+    stopListening();
+    lesson = L.createName(letters);
+    layStrip();
+    renderLesson();
+    const e = heard && sound();
+    if (!e) return;
+    const { midi } = lesson.notes[letters.length - 1];
+    e.playNote(midi, state.voice, e.now() + 0.02, 0.5, 0.7);
+    light(keyFor(midi), "loop-lit", 0.02, 0.4);
+  }
+
+  function renderName() {
+    const { letters } = lesson;
+    letters.forEach((l, i) => (lessonNotes[i].textContent = l));
+    $("lesson-status").textContent = !letters.length ? "Every letter is a key. Tap your name! What does it sound like?"
+      : letters.length < L.NAME.most ? "♪ Listen plays it. Then it's your turn!" : "What a long name! ♪ Listen plays it.";
+    $("name-play").disabled = letters.length < 2;
+    $("name-off").disabled = !letters.length;
+    showGuide();
+  }
+
   function startTune(id) {
     stopListening();
     hushTambura();
@@ -894,7 +951,7 @@
 
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
-    if (lesson && (lesson.kind === "tune" || EARS[lesson.kind])) return null;
+    if (lesson && (lesson.kind === "tune" || lesson.kind === "name" || EARS[lesson.kind])) return null;
     const target = L.lessonTarget(lesson);
     if (!target || lesson.kind === "rhythm" || !L.lessonGlows(lesson)) return null;
     if (lesson.kind === "parrot") return target.midi - L.BASE_MIDI; // the same key in every octave
@@ -924,6 +981,7 @@
     if (lesson.kind === "rhythm") renderRhythm();
     else if (lesson.kind === "parrot") renderParrot();
     else if (lesson.kind === "tune") renderTune();
+    else if (lesson.kind === "name") renderName();
     else if (lesson.kind === "mood") renderMood();
     else if (lesson.kind === "climb") renderClimb();
     else if (lesson.kind === "guess") renderGuess();
@@ -1013,6 +1071,10 @@
     const up = lesson.kind === "parrot" ? 12 * state.octave : 0; // the parrot sings where your keys are
     if (lesson.kind === "rhythm") return listenRhythm(e, start);
     if (EARS[lesson.kind]) return lesson.waits && !lesson.done ? undefined : playEar();
+    if (lesson.kind === "name" && !lesson.notes.length) {
+      $("lesson-status").textContent = "Tap a few letters first. Then I'll play them!";
+      return;
+    }
     if (lesson.kind === "tune" && !lesson.notes.length) {
       $("lesson-status").textContent = "Play a few keys with a dot first. Then I'll play them back!";
       return;
