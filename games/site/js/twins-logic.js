@@ -26,6 +26,18 @@
 
   const cellOf = ([, x, y, size]) => 3 * Math.min(2, Math.floor((y - size / 2) / 40)) + Math.floor(x / 40);
 
+  const lay = (things) => things.map((t) => ({ cell: cellOf(t), what: t[0], x: t[1], y: t[2], size: t[3], turned: false })).sort((a, b) => a.cell - b.cell);
+
+  /** Changes one thing and says what happened to it. */
+  function change(thing, kind, side) {
+    const was = thing.what;
+    if (kind === "gone") thing.what = null;
+    else if (kind === "other") thing.what = OTHER[was];
+    else if (kind === "small") thing.size = Math.round(thing.size * 0.6);
+    else thing.turned = true;
+    return { cell: thing.cell, kind, side, was, now: thing.what };
+  }
+
   /**
    * Two pictures: sides[0] and sides[1] are lists of { cell, what, x, y, size, turned }, one for each ninth of the picture (`what` is null where nothing is).
    * `changes` tells what is not the same: { cell, kind, side, was, now }, where `side` is the picture that was changed.
@@ -33,9 +45,8 @@
   function make(things, level, rand) {
     const { count, kinds } = LEVELS[level];
     const pick = (list) => list[Math.floor(rand() * list.length)];
-    const plain = things.map((t) => ({ cell: cellOf(t), what: t[0], x: t[1], y: t[2], size: t[3], turned: false })).sort((a, b) => a.cell - b.cell);
-    const sides = [plain.map((t) => ({ ...t })), plain.map((t) => ({ ...t }))];
-    const cells = plain.map((t) => t.cell);
+    const sides = [lay(things), lay(things)];
+    const cells = sides[0].map((t) => t.cell);
     for (let i = cells.length - 1; i > 0; i--) {
       const j = Math.floor(rand() * (i + 1));
       [cells[i], cells[j]] = [cells[j], cells[i]];
@@ -45,13 +56,21 @@
       const thing = sides[side][cell];
       const can = kinds.filter((k) => k !== "turned" || FACES.includes(thing.what));
       const kind = i === 0 && can.includes("turned") ? "turned" : pick(can);
-      if (kind === "gone") thing.what = null;
-      else if (kind === "other") thing.what = OTHER[thing.what];
-      else if (kind === "small") thing.size = Math.round(thing.size * 0.6);
-      else thing.turned = true;
-      return { cell, kind, side, was: plain[cell].what, now: thing.what };
+      return change(thing, kind, side);
     });
     return { sides, changes };
+  }
+
+  /** A child's own puzzle: `kinds` says what was done to which ninth of the right picture, like { 4: "gone" }. */
+  function own(things, kinds) {
+    const sides = [lay(things), lay(things)];
+    return { sides, changes: sides[1].filter((t) => kinds[t.cell]).map((t) => change(t, kinds[t.cell], 1)) };
+  }
+
+  /** What one more tap does to a thing: another thing, gone, small, turned round (if that shows), and then as it was (null). */
+  function nextKind(what, kind) {
+    const kinds = ["other", "gone", "small", ...(FACES.includes(what) ? ["turned"] : [])];
+    return kinds[kinds.indexOf(kind) + 1] || null;
   }
 
   /** Which change a tap at x, y (0 to 120) finds, or null. A big thing may stick out of its ninth, so its whole box counts. */
@@ -68,7 +87,7 @@
     return `One ${was} has turned round!`;
   }
 
-  const api = { LEVELS, OTHER, FACES, cellOf, make, changeAt, tell };
+  const api = { LEVELS, OTHER, FACES, cellOf, make, own, nextKind, changeAt, tell };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TwinsLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

@@ -1873,13 +1873,42 @@
       const was = TG.picture();
       button("🌳 5").click();
       eq([TG.picture(), TG.puzzle().changes.length, TG.found().length], [was, 5, 0]);
-      button("Next picture ▶").click();
+      button("Next ▶").click();
       assert(TG.picture() !== was && TG.puzzle().changes.length === 5);
       noNull();
     });
     test("each place says what is in it, for somebody who cannot see it", async () => {
       const said = [0, 1].map((side) => [...cells(side)].map((b) => b.getAttribute("aria-label").replace(/^(Left|Right) picture, /, "")));
       eq(said[0].filter((x, i) => x !== said[1][i]).length, 5);
+    });
+    test("🙈 a child changes things, five at most, and somebody else finds them", async () => {
+      const kinds = () => TG.puzzle().changes.map((c) => c.kind);
+      const said = (cell) => cells(1)[cell].getAttribute("aria-label");
+      button("🙈 My own").click();
+      eq([kinds(), button("💡 Hint").hidden, $$('[aria-pressed="true"]', stage).length], [[], true, 0]);
+      button("🙋 Find them!").click();
+      assert(/still the same/.test(words()), words());
+      const plain = said(4);
+      cells(1)[4].click();
+      assert(kinds()[0] === "other" && said(4) !== plain && /1 change so far/.test(words()), words());
+      cells(0)[4].click();
+      eq([kinds(), /nothing/.test(said(4))], [["gone"], true]);
+      for (let k = 0; k < 4 && kinds().length; k++) cells(1)[4].click();
+      eq([kinds(), said(4)], [[], plain]);
+      for (const c of [0, 1, 2, 3, 5, 6]) cells(1)[c].click();
+      assert(kinds().length === 5 && /plenty/.test(words()), words());
+      button("🙋 Find them!").click();
+      assert(/all 5 things/.test(words()) && !button("💡 Hint").hidden && $$(".twins-found", stage).length === 0, words());
+      for (const c of [0, 1, 2, 3, 5]) cells(0)[c].click();
+      assert(/🎉/.test(words()), words());
+      button("🙈 My own").click();
+      const was = TG.picture();
+      cells(1)[0].click();
+      button("🖼️ Other one").click();
+      eq([TG.picture() !== was, kinds()], [true, []]);
+      button("🌱 3").click();
+      eq([TG.puzzle().changes.length, button("Next ▶").hidden], [3, false]);
+      noNull();
     });
   }
 

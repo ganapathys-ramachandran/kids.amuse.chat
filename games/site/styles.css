@@ -845,7 +845,7 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game.widget.game:has(> .twins) { grid-template-columns: minmax(0, 1fr) 10rem; column-gap: 0.5rem; padding: 0.4rem; }
   #game.widget > .twins { max-width: 100%; }
   #game:has(> .twins) > .row-buttons { margin: 0 0 0.3rem; gap: 0.3rem; }
-  #game:has(> .twins) .btn { padding: 0.3rem 0.55rem; font-size: 0.85rem; }
+  #game:has(> .twins) .btn { padding: 0.3rem 0.35rem; font-size: 0.8rem; }
   #game:has(> .twins) > .bot-line { margin: 0 0 0.3rem; padding: 0.3rem 0.5rem; font-size: 0.85rem; line-height: 1.25; min-height: 0; }
   #game:has(> div > .word-grid) > div:last-child { display: contents; }
   #game:has(> div > .word-grid) > div > :not(.word-grid) { grid-column: 2; min-width: 0; }

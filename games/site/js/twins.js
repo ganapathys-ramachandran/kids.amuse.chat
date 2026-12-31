@@ -1,4 +1,5 @@
 // Spot the difference: tap whatever is not the same, in either picture. No clock, and a wrong tap costs nothing.
+// 🙈 My own: a child changes things in the right picture, one tap at a time, and somebody else finds them.
 (function (root) {
   "use strict";
   const T = root.TwinsLogic;
@@ -11,6 +12,7 @@
   let which = Math.floor(rand() * PICTURES.length);
   let puzzle = null;
   let found = [];
+  let mine = null; // while a child makes a puzzle: which ninth was changed, and how
 
   const svg = (tag, attrs, ...kids) => {
     const n = document.createElementNS(NS, tag);
@@ -24,7 +26,9 @@
   const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const board = el("div", { className: "twins", role: "group", "aria-label": "Two pictures that are nearly the same" });
   const hint = small("💡 Hint");
-  const next = el("button", { type: "button", className: "btn small", textContent: "Next picture ▶" });
+  const next = el("button", { type: "button", className: "btn small", textContent: "Next ▶" });
+  const own = small("");
+  const MOST = 5;
   const done = () => found.length === puzzle.changes.length;
   const left = () => puzzle.changes.length - found.length;
 
@@ -75,25 +79,63 @@
         b.setAttribute("aria-label", `${side ? "Right" : "Left"} picture, place ${cell + 1}: ${what}${found.includes(cell) ? ", found" : ""}`);
       });
     }
-    hint.hidden = done();
-    next.classList.toggle("ghost", !done());
+    hint.hidden = Boolean(mine) || done();
+    next.classList.toggle("ghost", !mine && !done());
+    next.textContent = mine ? "🙋 Find them!" : "Next ▶";
+    own.textContent = mine ? "🖼️ Other one" : "🙈 My own";
+  }
+
+  function press(k) {
+    for (const [key, b] of Object.entries(levels)) {
+      b.classList.toggle("ghost", key !== k);
+      b.setAttribute("aria-pressed", String(key === k));
+    }
   }
 
   function fresh(k, picture = which) {
     level = k;
     which = picture;
+    mine = null;
     puzzle = T.make(PICTURES[which].things, k, rand);
     found = [];
-    for (const [key, b] of Object.entries(levels)) {
-      b.classList.toggle("ghost", key !== k);
-      b.setAttribute("aria-pressed", String(key === k));
-    }
-    line.textContent = `Nearly twins! Find ${puzzle.changes.length} things that differ, and tap them.`;
+    press(k);
+    line.textContent = `Find ${puzzle.changes.length} things that differ, and tap them.`;
     draw();
   }
 
+  function make(picture = which) {
+    which = picture;
+    mine = {};
+    puzzle = T.own(PICTURES[which].things, mine);
+    found = [];
+    press(null);
+    draw();
+    say(line, "Tap a thing to change it. Tap again for another change. 🤫");
+    root.GamesUI.inSight(line);
+  }
+
+  function alter(cell) {
+    const kind = T.nextKind(puzzle.sides[0][cell].what, mine[cell]);
+    if (kind && !mine[cell] && puzzle.changes.length === MOST) return say(line, `${MOST} changes are plenty! Now hand it over.`);
+    mine[cell] = kind;
+    puzzle = T.own(PICTURES[which].things, mine);
+    draw();
+    const n = puzzle.changes.length;
+    say(line, `${kind ? T.tell(puzzle.changes.find((c) => c.cell === cell)) : `The ${puzzle.sides[0][cell].what} is as it was.`} ${n === 1 ? "1 change" : `${n} changes`} so far.`);
+  }
+
+  function hand() {
+    if (!puzzle.changes.length) return say(line, "It's still the same! Tap a thing to change it first.");
+    mine = null;
+    draw();
+    const n = puzzle.changes.length;
+    say(line, `Hand it over! Can they find ${n === 1 ? "the one thing" : `all ${n} things`} you changed?`);
+    root.GamesUI.inSight(line);
+  }
+
   function tap(x, y) {
-    if (done()) return say(line, "You found them all! Tap Next picture ▶ for another.");
+    if (mine) return alter(3 * Math.min(2, Math.floor(y / 40)) + Math.min(2, Math.floor(x / 40)));
+    if (done()) return say(line, "You found them all! Tap Next ▶ for another.");
     const change = T.changeAt(puzzle, x, y);
     if (!change) return say(line, "That's the same in both. Look left, look right, and try again. 👀");
     if (found.includes(change.cell)) return say(line, `You found that one already! ${left()} to go.`);
@@ -109,12 +151,14 @@
     say(line, "Look inside the ring, left and right. What's different? ✨");
     root.GamesUI.inSight(line);
   });
-  next.addEventListener("click", () => fresh(level, (which + 1) % PICTURES.length));
+  const other = () => (which + 1) % PICTURES.length;
+  next.addEventListener("click", () => (mine ? hand() : fresh(level, other())));
+  own.addEventListener("click", () => make(mine ? other() : which));
 
   stage.replaceChildren(
     el("div", { className: "row-buttons", role: "group", "aria-label": "How many differences?" }, ...Object.values(levels)),
     line, board,
-    el("div", { className: "row-buttons" }, hint, next)
+    el("div", { className: "row-buttons" }, hint, next, own)
   );
   fresh("easy");
   root.TwinsGame = { puzzle: () => puzzle, found: () => found, picture: () => which, tap }; // hooks for tests

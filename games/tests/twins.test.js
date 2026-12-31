@@ -40,3 +40,18 @@ test("a tap on something that is the same finds nothing", () => {
   const calm = p.sides[0].filter((t) => !p.changes.some((c) => c.cell === t.cell));
   assert.ok(calm.some((t) => T.changeAt(p, t.x, t.y - t.size / 2) === null));
 });
+
+test("a child's own puzzle: one tap after another goes through every change and back, and each can be found", () => {
+  const taps = (what) => { const all = []; for (let k = T.nextKind(what, null); k; k = T.nextKind(what, k)) all.push(k); return all; };
+  assert.deepEqual(taps("🏠"), ["other", "gone", "small"]);
+  assert.deepEqual(taps("🐄"), ["other", "gone", "small", "turned"], "turning a cow shows");
+  for (const { name, things } of PICTURES) {
+    assert.deepEqual(T.own(things, {}).changes, []);
+    for (const t of things) for (const kind of taps(t[0])) {
+      const cell = T.cellOf(t), p = T.own(things, { [cell]: kind });
+      assert.deepEqual(p.changes.map((c) => [c.cell, c.kind, c.side, c.was]), [[cell, kind, 1, t[0]]], name);
+      assert.ok(!same(p.sides[0][cell], p.sides[1][cell]));
+      assert.equal(T.changeAt(p, t[1], t[2] - t[3] / 2), p.changes[0]);
+    }
+  }
+});
