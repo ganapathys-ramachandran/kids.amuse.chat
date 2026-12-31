@@ -900,7 +900,9 @@ def stories_for(part: Path) -> dict[Path, str]:
                            + "\n".join(cards) + "\n      </ul>\n    </details>")
         shelves.append("    </div>")
         # Buttons to the bookshelf: the two daily cards fill a phone's first screen, and the books are below them.
+        icon, _, name = word("tonightHeading", code).partition(" ")  # first: at bedtime nobody wants to choose a shelf
         jump = "\n".join([f'    <nav class="jump" aria-label="{esc(word("bookshelf", code))}">']
+                         + [f'      <a class="night" href="#tonight"><span aria-hidden="true">{esc(icon)}</span> {esc(name)}</a>']
                          + [f'      <a href="#cat-{key}"><span aria-hidden="true">{esc(row["emoji"])}</span> {esc(row.get(code) or row["en"])}</a>'
                             for key, row in categories.items() if key in shown and row["under"] == "-"] + ["    </nav>"])
         lang_menu = menu(code, langs, lambda c: (("" if c == "en" else f"{c}/") if en else ("../" if c == "en" else f"../{c}/")))

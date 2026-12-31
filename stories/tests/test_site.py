@@ -136,6 +136,9 @@ class StoriesSiteTests(unittest.TestCase):
             parts = re.findall(r'<h2 class="category" id="([^"]+)"><span aria-hidden="true">[^<]+</span> ([^<]+)</h2>', html)
             self.assertGreaterEqual(len(parts), 4, rel)
             self.assertEqual(re.findall(r'<a href="#([^"]+)"><span aria-hidden="true">[^<]+</span> ([^<]+)</a>', nav.group(0)), parts, rel)
+            # …and at bedtime nobody wants to choose a shelf: tonight's story is the first button, with the name of its card
+            night = re.search(r'<nav[^>]+>\s*<a class="night" href="#tonight"><span aria-hidden="true">🌙</span> ([^<]+)</a>', nav.group(0))
+            self.assertIn(f'<h2 id="tonight-h">🌙 {night.group(1)}</h2>', html, rel)
 
     def test_proverb_of_the_day_lists_every_proverb_with_one_showing(self):
         # User, 2026-12-07: "proverb of the day through Thenkachi Ko. Swaminathan stories" (our own stories in
