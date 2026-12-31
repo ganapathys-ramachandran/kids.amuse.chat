@@ -1729,6 +1729,48 @@
 
   /* ---------- Three in a row ---------- */
 
+  if (GAME === "twins") {
+    const TG = window.TwinsGame, cells = (side) => $$(".twins-half", stage)[side].querySelectorAll(".twins-cell"), words = () => $(".bot-line").textContent;
+    const calm = () => [0, 1, 2, 3, 4, 5, 6, 7, 8].find((i) => !window.TwinsLogic.changeAt(TG.puzzle(), (i % 3) * 40 + 20, Math.floor(i / 3) * 40 + 20));
+    test("two pictures side by side, with nine places each a finger can hit", async () => {
+      aboveBoard(".twins");
+      eq([cells(0).length, cells(1).length, $$(".twins-half svg", stage).length], [9, 9, 2]);
+      const [a, b] = $$(".twins-half", stage).map((x) => x.getBoundingClientRect());
+      assert(Math.abs(a.top - b.top) < 1 && b.left > a.right && Math.abs(a.width - a.height) < 2, "side by side, and square");
+      noNull();
+    });
+    test("the same in both costs nothing; a difference gets a ring in both pictures", async () => {
+      cells(0)[calm()].click();
+      eq(TG.found().length, 0);
+      assert(/same in both/.test(words()), words());
+      const { cell } = TG.puzzle().changes[0];
+      cells(1)[cell].click();
+      eq([TG.found(), $$(".twins-found", stage).length], [[cell], 2]);
+      assert(/2 to go/.test(words()), words());
+      cells(0)[cell].click();
+      assert(/already/.test(words()) && TG.found().length === 1, words());
+    });
+    test("the hint rings one that is not found yet, and the last one ends it", async () => {
+      button("💡 Hint").click();
+      eq($$(".twins-glow", stage).length, 2);
+      for (const c of TG.puzzle().changes) cells(c.side)[c.cell].click();
+      assert(/🎉/.test(words()), words());
+      eq([button("💡 Hint").hidden, TG.found().length], [true, 3]);
+    });
+    test("the next picture is another one, with the same number to find", async () => {
+      const was = TG.picture();
+      button("🌳 5").click();
+      eq([TG.picture(), TG.puzzle().changes.length, TG.found().length], [was, 5, 0]);
+      button("Next picture ▶").click();
+      assert(TG.picture() !== was && TG.puzzle().changes.length === 5);
+      noNull();
+    });
+    test("each place says what is in it, for somebody who cannot see it", async () => {
+      const said = [0, 1].map((side) => [...cells(side)].map((b) => b.getAttribute("aria-label").replace(/^(Left|Right) picture, /, "")));
+      eq(said[0].filter((x, i) => x !== said[1][i]).length, 5);
+    });
+  }
+
   if (GAME === "jigsaw") {
     const JG = window.JigsawGame, L = window.JigsawLogic, piece = (i) => $$(".jig-piece", stage)[i], words = () => $(".bot-line").textContent;
     const swap = ([a, b]) => { piece(a).click(); piece(b).click(); };

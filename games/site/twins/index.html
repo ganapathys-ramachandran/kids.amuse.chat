@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>Spot the difference · Amuse Games</title>
+  <meta name="description" content="Two pictures that are nearly the same. Find 3, 4 or 5 things that are different. A free spot-the-difference game for kids, new every time, no sign-up.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fff7e6'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23c92a2a' stroke-width='14'/%3E%3C/svg%3E">
+  <meta name="author" content="Ganapathy Subramanian Ramachandran">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../js/games-logic.js" defer></script>
+  <script src="../js/games-ui.js" defer></script>
+  <script src="../js/shared/keep-place.js" defer></script>
+  <script src="../js/jigsaw-logic.js" defer></script>
+  <script src="../js/twins-logic.js" defer></script>
+  <script src="../js/twins.js" defer></script>
+  <script src="../js/shared/visits.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><span class="logo" aria-hidden="true">🎮</span> <span>Amuse <small><span>Spot the difference</span></small></span></a>
+      <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a>
+    </div>
+  </header>
+
+  <main class="wrap game-page" id="main">
+    <h1>👯 Spot the difference</h1>
+    <section id="game" class="widget game"></section>
+    <noscript><p class="noscript">This game needs JavaScript turned on. Ask a grown-up to help!</p></noscript>
+    <p class="back"><a href="../">← All games</a></p>
+    <details class="how">
+      <summary>How to play</summary>
+      <ul>
+        <li>Look at the left picture, then at the right one. Tap anything that isn't the same. Either picture will do.</li>
+        <li>Something may be gone, or something else is standing there. With 4, a thing can be smaller. With 5, it can look the other way.</li>
+        <li>There's no clock, and a wrong tap costs nothing.</li>
+        <li>💡 puts a ring around one of them.</li>
+      </ul>
+      <p>It needs no phone: put ten things on a table and look well. Then close your eyes while somebody changes one of them. What is it?</p>
+    </details>
+    <p class="small-print">Pictures aren't saved. Nothing about you is stored or sent.</p>
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
+  </main>
+
+  <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the
+       visitor is put in the URL, and no referrer is sent. Only a total is kept. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p=/games/twins" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>
