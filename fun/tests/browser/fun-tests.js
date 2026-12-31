@@ -341,7 +341,24 @@
       await tap("We give up");
       await tap("Bye for now");
       await tap("Just one more");
-      assert(labels().length === 1 && /actor/.test(labels()[0]), labels().join());
+      assert(labels().length === 2 && labels().every((l) => /actor/.test(l)), labels().join());
+    });
+    test("two actors get one secret with something for each of them", async () => {
+      const pair = () => TABLES[1].find((r) => all().includes(`You two are ${r.act}.`));
+      await tap("two actors");
+      const first = pair();
+      assert(first && all().includes(first.how) && /who is who/.test(all()), all());
+      await tap("Another one");
+      const a = pair();
+      assert(a && a !== first, "another one for two");
+      await tap("Wipe it away");
+      assert(!all().includes(a.act) && !all().includes(a.how), "wiped away: " + all());
+      await tap("We forgot");
+      await tap("looking away");
+      assert(pair() === a, "the same one again");
+      await tap("Wipe it away");
+      await tap("They got it");
+      assert(all().includes(`It was ${a.act}!`), all());
     });
   } else if (TOOL === "hunt") {
     const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
