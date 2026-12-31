@@ -9,6 +9,7 @@ On the same day, whole new games, stories and chapters come before small additio
 |---|---|---|---|---|
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | 🎬 | Flip book | draw a few pages, and your drawing moves | art/flip/ |
+| 2026-12-30 | 🎪 | Put on a show | pick four acts, and you're the star | fun/show/ |
 | 2026-12-30 | 🐾 | Guess my animal | think of one, and Vadai works it out | fun/guess/ |
 | 2026-12-30 | 🦜 | Copy the parrot | hear a tiny tune, and play it back | music/#parrot |
 | 2026-12-30 | 🎶 | Make up a tune | five keys, and any order sounds good | music/#tune |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🛍️ | The laddu sign | maths: can a true sign fool you? | study/maths/ |
 | 2026-12-30 | ⚖️ | The stuck stone | science: how a small push lifts a lot | study/science/ |
 | 2026-12-30 | 🧠 | Two new AI games | train a brain cell, clean up some noise | study/ai/ |
-| 2026-12-30 | 🎲 | Mixed bag | a bit of every chapter, shaken up | study/ |

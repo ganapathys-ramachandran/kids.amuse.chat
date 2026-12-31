@@ -201,3 +201,15 @@ test("Guess my animal: when the child guesses, the secret always still fits, and
     assert.ok(g.could(heard).length <= 8, `${secret.name}: ${g.could(heard).length} left`);
   }
 });
+
+test("Put on a show: plenty to choose from, short enough for a button, and no joke that only a food can tell", () => {
+  const JOKES = require("../site/js/data-jokes.js");
+  const { jokes, knocks } = L.stage(JOKES);
+  assert.ok(jokes.length >= 30 && knocks.length >= 12, `${jokes.length} ${knocks.length}`);
+  assert.ok(knocks.every(L.isKnock) && !jokes.some(L.isKnock));
+  assert.ok(!jokes.some((r) => r.ask === "What did I say to the sambar?") && jokes.every((r) => !/\b(I|my)\b/.test(r.ask) && r.ask.length <= 56));
+  for (const [name, key] of [["riddles", "riddle"], ["twisters", "line"]]) {
+    const rows = L.short(require(`../site/js/data-${name}.js`), key);
+    assert.ok(rows.length >= 25 && rows.every((r) => r[key].length <= 56), `${name}: ${rows.length}`);
+  }
+});

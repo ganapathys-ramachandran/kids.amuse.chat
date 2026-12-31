@@ -171,6 +171,16 @@ class FunSiteTests(unittest.TestCase):
         self.assertGreaterEqual(len(mine), 25)
         self.assertEqual(mine, study)
 
+    def test_the_twisters_card_counts_its_languages(self):
+        # It said "Eight" for a while after French and Japanese came.
+        table = (ROOT / "content/data/twisters.md").read_text(encoding="utf-8")
+        langs = {m.split(" ", 1)[1] for m in re.findall(r"(?m)^\| (\S+ \w+) \|", table)}
+        card = next(c for c in CHATS if c["id"] == "twisters")
+        words = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen".split()
+        self.assertTrue(card["card"].startswith(f"{words[len(langs)]} languages"), f"{len(langs)}: {sorted(langs)}")
+        for lang in langs:
+            self.assertIn(lang, card["description"])
+
     def test_author_license_and_copyright(self):
         for rel, page in self.pages.items():
             metas = {m.get("name"): m.get("content") for m in page.all("meta")}

@@ -221,6 +221,53 @@
         await another("Another");
       }
     });
+  } else if (TOOL === "show") {
+    const bubbles = (n) => $$(".bubble").slice(-n).map((b) => b.textContent);
+    const [, JOKES, RIDDLES, TWISTERS] = TABLES;
+    const picked = {};
+    test("a stage name of two words, and three things to choose from for each act", async () => {
+      await tap("It's me");
+      assert(labels().length === 4 && labels().every((l) => rows.some((r) => r.first === l)), String(labels()));
+      picked.first = labels()[1];
+      await tap(picked.first);
+      picked.last = labels()[2];
+      await tap(picked.last);
+      assert(bubbles(2)[0].startsWith(`The ${picked.first} ${picked.last}!`) && labels().length === 4, String(bubbles(2)));
+      const before = labels().slice(0, 3);
+      await tap("Show me others");
+      assert(labels().length === 4 && labels().slice(0, 3).every((l) => !before.includes(l)), "three new ones");
+    });
+    test("every act is shown to the end before the show, so nobody is stuck on stage", async () => {
+      picked.joke = JOKES.find((r) => r.ask === labels()[0]);
+      await tap(labels()[0]);
+      assert(bubbles(2)[0].endsWith(plain(picked.joke.punch)), bubbles(2)[0]);
+      picked.knock = JOKES.find((r) => `🚪 ${r.ask}` === labels()[1]);
+      await tap(labels()[1]);
+      assert(bubbles(2)[0].endsWith(plain(picked.knock.punch)), bubbles(2)[0]);
+      picked.riddle = RIDDLES.find((r) => plain(r.riddle) === labels()[2]);
+      await tap(labels()[2]);
+      assert(bubbles(2)[0].includes(picked.riddle.answer), bubbles(2)[0]);
+      picked.twister = TWISTERS.find((r) => labels()[0].endsWith(r.line));
+      await tap(labels()[0]);
+      assert(/1\. a joke .*2\. a knock-knock .*3\. a riddle .*4\. a tongue twister/.test(bubbles(2)[0]) && labels().join() === "🎬 Start the show!", bubbles(2)[0]);
+    });
+    const perform = async (first) => {
+      const { joke, knock, riddle, twister } = picked;
+      const said = [];
+      const hear = () => $$(".msg-me").pop() && said.push(...bubbles(3).filter((b) => b.startsWith("🎤") && !said.includes(b)));
+      await tap(first); hear();
+      for (const t of ["They clapped", joke.reply, "Next act", "Who's there?", knock.reply, "Next act", "They need a hint", "Tell them", "Next act", "Now everybody", "The end"]) { await tap(t); hear(); }
+      for (const line of [`Please welcome… The ${picked.first} ${picked.last}!`, joke.ask, joke.punch, "Knock, knock!", `${knock.ask}.`, knock.punch, riddle.riddle, riddle.hint, riddle.answer, twister.line])
+        assert(said.includes(`🎤 ${plain(line)}`), `"${line}" was not said: ${said.join(" | ")}`);
+      assert(/^🎤 Thank you/.test(bubbles(3)[0]) && labels().length === 3, bubbles(3)[0]);
+    };
+    test("the show: every line to say has a 🎤, in the right order, and it can be done again for somebody who missed it", async () => {
+      await perform("Start the show");
+      await perform("The same show again");
+      await tap("Bye for now");
+      await tap("One more show");
+      assert(labels().length === 4 && !labels().includes(picked.first), "new names first");
+    });
   } else if (TOOL === "guess") {
     const animals = window.FunLogic.animals(rows);
     const asked = () => TABLES[1].find((q) => lastBubble().replace(/^\d+\. /, "") === plain(q.ask));
@@ -358,7 +405,8 @@
       // Ten at most, or fourteen short ones (two or three sit in a row): both fit a phone.
       assert(all.length >= 1 && all.length <= (all.join("").length <= 160 ? 14 : 10), `${all.length} replies: ${all}`);
       assert(new Set(all).size === all.length, "two replies are the same: " + all);
-      for (const l of all) assert(l.length >= 2 && l.length <= 28, `"${l}" is ${l.length} letters`);
+      const most = TOOL === "show" && all.length <= 4 ? 60 : 28; // in the show a reply is a whole joke or riddle to choose, never more than three and "others"
+      for (const l of all) assert(l.length >= 2 && l.length <= most, `"${l}" is ${l.length} letters`);
       assert(lastBubble().trim() && lastBubble().length <= 330, lastBubble());
       assert(!/[*{}]|\bnull\b|\bundefined\b/.test($$(".bubble").map((b) => b.textContent).join(" ")), "stray signs: " + lastBubble());
       await tap(all[Math.floor(rand() * all.length)]);

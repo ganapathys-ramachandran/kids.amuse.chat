@@ -136,7 +136,16 @@
     };
   }
 
-  const api = { animals, guesser, shuffle, any, groups, dealer, hand, isKnock, jokeSteps, question, fibs, dayNumber, ofTheDay, fill, story };
+  // For a child on a stage. A joke a food tells about itself ("What did I say to the sambar?") makes no sense there, and a choice is a
+  // button, so it's short.
+  const SHORT = 56;
+  const short = (rows, key) => rows.filter((r) => r[key].length <= SHORT);
+  function stage(jokes) {
+    const mine = /\b(I|I'm|I'll|I've|me|my|we|us|our)\b/;
+    return { knocks: jokes.filter(isKnock), jokes: short(jokes, "ask").filter((r) => !isKnock(r) && !mine.test(r.ask)) };
+  }
+
+  const api = { stage, short, animals, guesser, shuffle, any, groups, dealer, hand, isKnock, jokeSteps, question, fibs, dayNumber, ofTheDay, fill, story };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FunLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

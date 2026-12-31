@@ -15,5 +15,6 @@
  "festivals": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "shadows": {"min_rows": 20, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 260, "tap": 28}},
  "animals": {"min_rows": 40, "unique": "name", "columns": {"emoji": 4, "name": 22, "yes": 80, "maybe": 120}, "plain": ["name"]},
- "animal-questions": {"min_rows": 25, "unique": "ask", "columns": {"id": 12, "ask": 70, "tap": 28, "clue": 40}, "plain": ["tap", "clue"]}
+ "animal-questions": {"min_rows": 25, "unique": "ask", "columns": {"id": 12, "ask": 70, "tap": 28, "clue": 40}, "plain": ["tap", "clue"]},
+ "stage-names": {"min_rows": 8, "unique": "first", "columns": {"first": 14, "last": 14}, "plain": ["first", "last"]}
 }
