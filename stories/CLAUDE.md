@@ -163,6 +163,7 @@ Aesop, not Panchatantra; The Brahmin and the Mongoose is too sad.) Ideas next: H
 Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 30 words; < 700 words a story).
 
 ## Tests
+  14 (2026-12-30): the palace in the sky, after MomJunction's retelling (https://www.momjunction.com/articles/story-of-tenali-raman-and-dream-palace-of-king-krishnadevaraya_00578554); the school with no roof is ours, to show what the king's wish costs.
 - `python3 -m unittest discover tests`: static + privacy checks for every page, story Markdown rules, the
   builder refusing broken stories, and `test_browser.py`: a real story page (English and Tamil) in headless
   Chrome (page turning, no reading aloud, privacy spy).

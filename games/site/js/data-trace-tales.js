@@ -577,6 +577,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "palace-in-the-sky",
+  "title": "The Palace in the Sky",
+  "picture": "🏰☁️",
+  "riddle": "It has no walls and no door, and it costs nothing at all. You visit it with your eyes shut, and in the morning it's gone. What is it?",
+  "hint": "The king had one, and so did the old man.",
+  "answer": "dream"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "palace-in-the-sky",
+  "title": "வானத்தில் ஓர் அரண்மனை",
+  "picture": "🏰☁️",
+  "riddle": "சுவரும் இல்லை, கதவும் இல்லை, காசும் வேண்டாம். கண்ணை மூடினால் போகலாம். காலையில் காணாமல் போய்விடும். அது என்ன?",
+  "hint": "அரசரும் ஒன்று கண்டார். அந்தத் தாத்தாவும் ஒன்று கண்டார்.",
+  "answer": "கனவு"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
