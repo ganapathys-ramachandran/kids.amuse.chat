@@ -1729,6 +1729,58 @@
 
   /* ---------- Three in a row ---------- */
 
+  if (GAME === "tower") {
+    const TW = window.TowerGame, plate = (i) => $$(".tower-plate", stage)[i], words = () => $(".bot-line").textContent;
+    const go = (...list) => { for (const [a, b] of list) { plate(a).click(); plate(b).click(); } };
+    test("three dosais in the pan, and the words above them", async () => {
+      aboveBoard(".tower");
+      eq(plate(0).querySelectorAll(".dosai").length, 3);
+      eq(plate(1).getAttribute("aria-label"), "Spare plate: empty");
+      noNull();
+    });
+    test("lift, put down, put back; a big one never goes on a small one", async () => {
+      plate(1).click();
+      assert(/Nothing here/.test(words()), words());
+      plate(0).click();
+      eq($$(".dosai.up", stage).length, 1);
+      plate(0).click();
+      eq([$$(".dosai.up", stage).length, TW.moves()], [0, 0]);
+      go([0, 1], [0, 1]);
+      assert(/squash/.test(words()), words());
+      eq([TW.moves(), $$(".dosai.up", stage).length], [1, 1], "still lifted, for another try");
+      plate(2).click();
+      eq(TW.state(), [[3], [1], [2]]);
+    });
+    test("the hint shows two plates, and following it always gets there", async () => {
+      for (let k = 0; k < 9 && TW.state()[2].length < 3; k++) {
+        button("💡 Hint").click();
+        const [a, b] = $$(".tower-plate.glow", stage);
+        assert(a && b, "two plates glow");
+        const { next } = window.TowerLogic.plan(TW.state());
+        go([next.from, next.to]);
+      }
+      eq(TW.state()[2], [3, 2, 1]);
+      eq(button("💡 Hint").hidden, true);
+    });
+    test("the fewest moves win three stars, and one more dosai is offered", async () => {
+      button("Start again 🔄").click();
+      go([0, 2], [0, 1], [2, 1], [0, 2], [1, 0], [1, 2], [0, 2]);
+      assert(/⭐⭐⭐/.test(words()), words());
+      plate(2).click();
+      eq(TW.moves(), 7, "the game is over");
+      button("One more dosai ▶").click();
+      eq(TW.state()[0], [4, 3, 2, 1]);
+      eq(button("🌿 4").getAttribute("aria-pressed"), "true");
+    });
+    test("five dosais fit on a plate", async () => {
+      button("🌳 5").click();
+      const top = $(".size-1", stage);
+      plate(0).click();
+      assert($(".dosai.up", stage).getBoundingClientRect().top >= plate(0).getBoundingClientRect().top, "a lifted one stays on the board");
+      assert(top, "drawn");
+    });
+  }
+
   if (GAME === "three") {
     const TG = window.ThreeGame;
     const cell = (i) => $(`.three-cell[data-i="${i}"]`, stage);
