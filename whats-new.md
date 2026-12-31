@@ -10,6 +10,8 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
 | 2026-12-30 | 🗺️ | Treasure hunt | five clues, all round your home | fun/hunt/ |
+| 2026-12-30 | 🏰 | The palace in the sky | who robbed the old man? The king! | stories/tenali-raman/palace-in-the-sky/ |
+| 2026-12-30 | 👃 | Pongal says! | touch your nose, in Tamil | study/tamil/ |
 | 2026-12-30 | 🌀 | The looping kolam | one line round every dot. Can you? | art/kolam/ |
 | 2026-12-30 | 🔑 | The secret letter | coding: can you read QBSUZ? | study/coding/ |
 | 2026-12-30 | 👸 | Savitri's clever wish | she walks behind Yama, and talks | stories/mahabharata/savitri/ |
@@ -17,5 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🔢 | Hide a picture | make one, and hide it behind numbers | art/number/ |
 | 2026-12-30 | 🔐 | The locked lunch box | maths: how many ways to open it? | study/maths/ |
 | 2026-12-30 | 🟦 | Dots and boxes | close a box, and go again! | games/boxes/ |
-| 2026-12-30 | 🕺 | Wiggle time | up, up, up! Walk like a crab | fun/wiggle/ |
-| 2026-12-30 | 🍞 | The bread with a beard | science: who lives on a slice? | study/science/ |

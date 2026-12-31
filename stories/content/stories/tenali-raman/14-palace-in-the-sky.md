@@ -29,7 +29,7 @@ Days went by. "Not finished yet?" asked the king, every morning. All the builder
 "Where is Raman?" asked the king. "He's at home, thinking," said a guard. "He said it might take him until Friday."
 
 ## 👴🦯
-On Friday, a very old man came to the court. He had a stick, a bent back, and a white beard down to his knees. "Justice, Majesty!" he cried. "Somebody has taken everything I had!"
+On Friday, a very old man came to the court. He had a stick, a bent back, and a big, fluffy white beard. "Justice, Majesty!" he cried. "Somebody has taken everything I had!"
 
 ## 😠⚖️
 The king jumped up. "In my land? Tell me who it was! I'll make him give it all back, down to the last coin." "You promise?" asked the old man. "I promise!" said the king. The old man looked at his feet. "It was you, Majesty."
