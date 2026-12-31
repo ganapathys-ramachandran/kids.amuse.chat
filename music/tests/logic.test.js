@@ -463,13 +463,13 @@ test("every song parses, fits on the keys at its octave, and has a credit", () =
       const index = n.midi - L.BASE_MIDI - 12 * o;
       assert.ok(index >= 0 && index <= (L.isLong(notes) ? 14 : 12), `${song.id}: ${n.midi} is on the phone-sized keyboard`);
     }
-    assert.equal(L.isLong(notes), song.id === "auld", `${song.id}: a phone shows two more keys only where they are needed`);
+    assert.equal(L.isLong(notes), ["auld", "jacques"].includes(song.id), `${song.id}: a phone shows two more keys only where they are needed`);
   }
 });
 
 test("the lines of a song are equally long, so its beat never stumbles", () => {
   // Not here: songs that start with an upbeat, whose lines share a bar.
-  const even = { mary: 8, haenschen: 8, clair: 8, frogs: 16, london: 8, ode: 16, twinkle: 8, boat: 12, jingle: 16, birthday: 12, lullaby: 12 };
+  const even = { mary: 8, haenschen: 8, clair: 8, frogs: 16, london: 8, ode: 16, twinkle: 8, boat: 12, jacques: 16, jingle: 16, birthday: 12, lullaby: 12 };
   for (const [id, long] of Object.entries(even)) {
     const lines = [];
     for (const n of L.parseSong(L.songById(id).notes)) lines[n.phrase] = (lines[n.phrase] || 0) + n.beats;
@@ -732,7 +732,7 @@ test("make up a tune: keys of the raga join in any octave, the last ones are kep
 
 test("a round: every line is as long as the first, and the lines sound good together", () => {
   const rounds = L.SONGS.filter((s) => s.round);
-  assert.deepEqual(rounds.map((s) => s.id).sort(), ["boat", "frogs"]);
+  assert.deepEqual(rounds.map((s) => s.id).sort(), ["boat", "frogs", "jacques"]);
   for (const song of rounds) {
     const notes = L.parseSong(song.notes);
     const lines = [];
@@ -818,4 +818,13 @@ test("Auld Lang Syne: white keys only, five different notes, and both halves end
   assert.equal(line(3), line(7));
   assert.equal(line(2), line(6));
   assert.equal(notes[notes.length - 1].beats, 6);
+});
+
+test("Frère Jacques: every line says the same thing twice, and it can be played as a round", () => {
+  const notes = L.parseSong(L.songById("jacques").notes);
+  for (let p = 0; p < 4; p++) {
+    const line = notes.filter((n) => n.phrase === p).map((n) => `${n.midi}:${n.beats}`);
+    assert.deepEqual(line.slice(0, line.length / 2), line.slice(line.length / 2), `line ${p + 1}`);
+  }
+  assert.ok(L.songById("jacques").round);
 });

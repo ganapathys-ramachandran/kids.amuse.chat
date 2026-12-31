@@ -391,6 +391,9 @@
     // It rocks in 6/8: a beat here is an eighth note in the score, so every line is 12 long.
     { id: "boat", group: "more", round: true, title: "Row Your Boat", from: "an old American round, in print by 1881", bpm: 160,
       notes: "C-- C-- C- D E-- | E- D E- F G----- | C' C' C' G G G E E E C C C | G- F E- D C-----" },
+    // Half beats. In F; the last line's low C and the third line's high D are 14 keys apart: see isLong.
+    { id: "jacques", group: "more", round: true, title: "Frère Jacques", from: "an old French round", bpm: 200,
+      notes: "F- G- A- F- F- G- A- F- | A- A#- C'--- A- A#- C'--- | C' D' C' A# A- F- C' D' C' A# A- F- | F- C- F--- F- C- F---" },
     { id: "macdonald", group: "more", title: "Old MacDonald", from: "a traditional farm song", bpm: 110,
       notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
     { id: "oldman", group: "more", title: "This Old Man", from: "an old English counting song", bpm: 160,

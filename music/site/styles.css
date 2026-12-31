@@ -156,6 +156,7 @@ button { font: inherit; color: inherit; }
 /* A round: the parrot sits on the key it sings */
 .key { position: relative; }
 .key.parrot-on::after { content: "🦜"; position: absolute; top: 0.3rem; left: 0; right: 0; font-size: 1.3rem; text-align: center; pointer-events: none; }
+.lesson-from > .raga:only-of-type { margin: 0.35rem 0 0.1rem 0.2rem; } /* its ring stays off the words above */
 .raga { min-height: 40px; margin: 0 0.3rem 0.2rem 0; padding: 0.2rem 0.7rem; font: inherit; font-weight: 700; cursor: pointer; background: transparent; color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; }
 .raga[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 @keyframes glow { 50% { box-shadow: inset 0 0 0 4px var(--lit), 0 0 2px var(--lit); } }
