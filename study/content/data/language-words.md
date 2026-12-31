@@ -319,6 +319,12 @@ English readers. A fluent reader is welcome to check and add more.
 | es | poem | mano | mano | ✋ | hand |
 | es | poem | sincero | seensero | 💛 | honest |
 | es | poem | poema | poema | 📜 | poem |
+| es | body | ojo | oho | 👁️ | eye |
+| es | body | oreja | oreha | 👂 | ear |
+| es | body | nariz | narees | 👃 | nose |
+| es | body | boca | boka | 👄 | mouth |
+| es | body | mano | mano | ✋ | hand |
+| es | body | pierna | pyerna | 🦵 | leg |
 | de | hello | Hallo | hah loh | 👋 | hello |
 | de | hello | danke | dankeh | 💛 | thank you |
 | de | hello | ja | yah | 👍 | yes |

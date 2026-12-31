@@ -27,6 +27,7 @@
   "esJoining",
   "esStory",
   "esPoem",
+  "esBody",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -586,6 +587,43 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "Churro says!",
+   "hub": "spanish16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "ojo",
+    "nariz",
+    "mano"
+   ],
+   "scenes": [
+    "spanish16",
+    "c16a",
+    "c16b",
+    "c16c",
+    "c16d",
+    "c16e",
+    "c16game",
+    "c16home",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -624,7 +662,7 @@
   },
   "games1": {
    "say": [
-    "Games first? My favourite way to learn! 🎮 These five are the easiest."
+    "Games first? My favourite way to learn! 🎮 These four are the easiest."
    ],
    "replies": [
     {
@@ -644,10 +682,6 @@
      "to": "c4game"
     },
     {
-     "label": "🔢 One to ten",
-     "to": "c5game"
-    },
-    {
      "label": "More games ▶",
      "to": "games2"
     },
@@ -663,6 +697,10 @@
    ],
    "replies": [
     {
+     "label": "🔢 One to ten",
+     "to": "c5game"
+    },
+    {
      "label": "🐾 Animal friends",
      "to": "c6game"
     },
@@ -673,14 +711,6 @@
     {
      "label": "🌈 Colours",
      "to": "c8game"
-    },
-    {
-     "label": "💬 Little sentences",
-     "to": "c9game"
-    },
-    {
-     "label": "🏃 Who's doing what?",
-     "to": "c10game"
     },
     {
      "label": "More games ▶",
@@ -694,9 +724,17 @@
   },
   "games3": {
    "say": [
-    "The trickiest ones! 🎮 Take your time. Nobody is counting."
+    "Whole sentences now! 🎮 Take your time. Nobody is counting."
    ],
    "replies": [
+    {
+     "label": "💬 Little sentences",
+     "to": "c9game"
+    },
+    {
+     "label": "🏃 Who's doing what?",
+     "to": "c10game"
+    },
     {
      "label": "🔎 Question words",
      "to": "c11game"
@@ -705,6 +743,21 @@
      "label": "⏳ Past, now or later?",
      "to": "c12game"
     },
+    {
+     "label": "More games ▶",
+     "to": "games4"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
+    }
+   ]
+  },
+  "games4": {
+   "say": [
+    "The trickiest ones! 🎮 And one where you have to touch your nose."
+   ],
+   "replies": [
     {
      "label": "🧩 Join two ideas",
      "to": "c13game"
@@ -718,6 +771,10 @@
      "to": "c15game"
     },
     {
+     "label": "👃 Churro says!",
+     "to": "c16game"
+    },
+    {
      "label": "The first games",
      "to": "games1"
     },
@@ -729,7 +786,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -822,7 +879,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: join ideas, read a story, and meet a poem about a rose."
+    "🌳 **High**: join ideas, read a story, meet a poem about a rose, and then get up and play!"
    ],
    "replies": [
     {
@@ -836,6 +893,10 @@
     {
      "label": "Chapter 15 · A white rose",
      "to": "spanish15"
+    },
+    {
+     "label": "Chapter 16 · Churro says!",
+     "to": "spanish16"
     },
     {
      "label": "🎲 Mixed bag",
@@ -2386,7 +2447,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games1"
+     "to": "games2"
     }
    ]
   },
@@ -3453,7 +3514,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -3719,7 +3780,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -4523,7 +4584,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -4789,7 +4850,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5058,7 +5119,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5192,7 +5253,323 @@
   "c15q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ The one you hold out to a friend. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋"
+    "Correct! ✅ The one you hold out to a friend. 🎓 That's the whole poem! *Dosai read it to the very end, and only got a little bit crumbly. Then Churro jumped up. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "spanish16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! So close! Mango is mango. Mano is hand. 🎓 That's the whole poem! *Dosai read it to the very end, and only got a little bit crumbly. Then Churro jumped up. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "spanish16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "spanish16": {
+   "say": [
+    "📖 **Chapter 16: Churro says!**",
+    "*The book was closed, and the plates were empty. \"Nobody goes home yet,\" said Churro. \"First, **Simón dice**!\"*",
+    "That's *Simon says*. Then get up, please! 🧍 You'll need all of you, from your nose to your toes."
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    "First, your face. Say each word, and touch it!",
+    {
+     "list": [
+      "**ojo** (*oho*) · eye 👁️",
+      "**oreja** (*oreha*) · ear 👂",
+      "**nariz** (*narees*) · nose 👃"
+     ]
+    },
+    {
+     "who": "churro",
+     "text": "An **ojo** looks like two eyes and a nose. Look: **o j o**! 👀"
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    "Three more, and then we can play.",
+    {
+     "list": [
+      "**boca** (*boka*) · mouth 👄",
+      "**mano** (*mano*) · hand ✋",
+      "**pierna** (*pyerna*) · leg 🦵"
+     ]
+    },
+    {
+     "who": "vada",
+     "text": "**Mano** ends in **o**, but it's **la mano**. It tricks everybody once. 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Now the magic word ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    "**¡Tócate…!** (*tokateh*) means **touch your…!** Now add the nose:",
+    "**la nariz** 👃 → **¡Tócate la nariz!** (*tokateh la narees*) · Touch your nose!",
+    "But it really says *the* nose. Whose else would it be?"
+   ],
+   "replies": [
+    {
+     "label": "Try some more ▶",
+     "to": "c16d"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16d": {
+   "say": [
+    {
+     "list": [
+      "**¡Tócate la oreja!** (*tokateh la oreha*) · Touch your ear! 👂",
+      "**¡Levanta la mano!** (*lebanta la mano*) · Put your hand up! ✋",
+      "**¡Cierra los ojos!** (*syerra los ohos*) · Close your eyes! 😌"
+     ]
+    },
+    {
+     "who": "poori",
+     "text": "I closed them. Who took the last churro? 🎈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c16e"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16e": {
+   "say": [
+    "Here's a tasty one. In Spain, a sandwich in crusty bread is a **bocadillo** (*bokadeeyo*). 🥖",
+    "Can you see the **boca** hiding in it? The word means *a little bite*. Some of them are as long as your arm!"
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Point to it on yourself first. Then tap! 👃",
+    {
+     "widget": "esBody"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games4"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** One of you is Churro. **Churro dice** (*deeseh*) means *Churro says*. *Churro dice:* **¡Tócate la nariz!** Everybody touches their nose. But without *Churro dice*, nobody moves! Then swap, and go faster."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which one do you smell churros with?"
+   ],
+   "replies": [
+    {
+     "label": "La oreja",
+     "to": "c16q1No"
+    },
+    {
+     "label": "La nariz",
+     "to": "c16q1Yes"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Your nariz knew before you did. 👃"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! An oreja hears them going *crunch*. The nose is la nariz (narees)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "What does ¡Cierra los ojos! (syerra los ohos) tell you to do?"
+   ],
+   "replies": [
+    {
+     "label": "Close your eyes",
+     "to": "c16q2Yes"
+    },
+    {
+     "label": "Touch your ear",
+     "to": "c16q2No"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And no peeping! 😌"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! There's an ojo hiding in it, and that's an eye. It means: close your eyes!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "spanish16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "Churro dice: put your hand up! Which one is it?"
+   ],
+   "replies": [
+    {
+     "label": "¡Tócate la nariz!",
+     "to": "c16q3No"
+    },
+    {
+     "label": "¡Levanta la mano!",
+     "to": "c16q3Yes"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 🎓 And you've finished Dosai's whole school! *They played until Abuela won. Abuela always wins.* Play it with somebody at home today. **¡Adiós!** (*adyos*) 👋"
    ],
    "replies": [
     {
@@ -5205,10 +5582,10 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! So close! Mango is mango. Mano is hand. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋"
+    "Not quite! That one is for your nose. The hand one is ¡Levanta la mano! 🎓 And you've finished Dosai's whole school! *They played until Abuela won. Abuela always wins.* Play it with somebody at home today. **¡Adiós!** (*adyos*) 👋"
    ],
    "replies": [
     {

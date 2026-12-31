@@ -11,7 +11,7 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-31 | 🐇 | The moon in the lake | a tiny rabbit and a king with a trunk. | stories/panchatantra/moon-lake/ |
 | 2026-12-31 | 🦚 | Draw a peacock | or a lamp, one easy step at a time. | art/draw/ |
 | 2026-12-31 | 😴 | An army, or a friend? | Shh! Krishna is having a nap. | stories/mahabharata/friend-or-army/ |
-| 2026-12-31 | 💬 | Games in 6 languages | 91 of them! Tamil, Hindi, Mandarin… | study/ |
+| 2026-12-31 | 💬 | Games in 6 languages | 92 of them! Tamil, Hindi, Mandarin… | study/ |
 | 2026-12-31 | 🍲 | The pots with babies | three big pots, and a baby in each! | stories/tenali-raman/pots-that-had-babies/ |
 | 2026-12-31 | 🎲 | Mix two up | have a tail, or hug a cloud? Both! | fun/rather/ |
 | 2026-12-31 | 😮 | The giant mouth | Hanuman flies right in. And out again! | stories/ramayana/giant-mouth/ |

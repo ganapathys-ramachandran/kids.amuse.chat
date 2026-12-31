@@ -2484,6 +2484,54 @@
   "meaning": "poem"
  },
  {
+  "lang": "es",
+  "set": "body",
+  "word": "ojo",
+  "sound": "oho",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "es",
+  "set": "body",
+  "word": "oreja",
+  "sound": "oreha",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "es",
+  "set": "body",
+  "word": "nariz",
+  "sound": "narees",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "es",
+  "set": "body",
+  "word": "boca",
+  "sound": "boka",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "es",
+  "set": "body",
+  "word": "mano",
+  "sound": "mano",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "es",
+  "set": "body",
+  "word": "pierna",
+  "sound": "pyerna",
+  "emoji": "🦵",
+  "meaning": "leg"
+ },
+ {
   "lang": "de",
   "set": "hello",
   "word": "Hallo",

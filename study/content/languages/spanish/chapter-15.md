@@ -65,7 +65,7 @@ Read the word from the poem. What does it mean? 🌹
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it together 🏠](#c15home)
 → [Chapter 15 start](#spanish15)
-→ [More games 🎮](#games3)
+→ [More games 🎮](#games4)
 
 ## c15home
 
@@ -125,14 +125,14 @@ What does mano mean?
 
 ## c15q3Yes @pongal
 
-Correct! ✅ The one you hold out to a friend. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋
+Correct! ✅ The one you hold out to a friend. 🎓 That's the whole poem! *Dosai read it to the very end, and only got a little bit crumbly. Then Churro jumped up. To be continued…*
 
+→ [Chapter 16 ▶](#spanish16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
-Not quite! So close! Mango is mango. Mano is hand. 🎓 You finished Dosai's whole school! *Dosai read it to the very end, and only got a little bit crumbly.* Read one Spanish sign or label today. **¡Adiós!** (*adyos*) 👋
+Not quite! So close! Mango is mango. Mano is hand. 🎓 That's the whole poem! *Dosai read it to the very end, and only got a little bit crumbly. Then Churro jumped up. To be continued…*
 
+→ [Chapter 16 ▶](#spanish16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

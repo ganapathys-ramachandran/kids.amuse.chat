@@ -445,6 +445,6 @@
     games[`${lang}Story`] = wordGame(lang, "story", "What happened? 📖");
     games[`${lang}Poem`] = wordGame(lang, "poem", "Words from the poem 📜");
   }
-  games.taBody = wordGame("ta", "body", "Head to toe 👃"); // Tamil first; a language joins when its own chapter 16 is there
+  for (const lang of ["ta", "es"]) games[`${lang}Body`] = wordGame(lang, "body", "Head to toe 👃"); // a language joins when its own chapter 16 is there
   root.IdlyGames = games;
 })(typeof window !== "undefined" ? window : undefined);
