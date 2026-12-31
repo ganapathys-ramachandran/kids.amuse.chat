@@ -8,7 +8,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 |---|---|---|
 | `site/index.html` | Four cards (Draw pad, Flip book, Colouring pages, Join the dots) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours, 🌈 rainbow + eraser, 3 brush sizes, 🎨 Fill, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
-| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 59 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
+| `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 60 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
 | `site/dots/` | Join the dots (2026-12-28): 21 hidden pictures in three sizes (up to 10, 20, 25 dots), counted in ones, twos, fives or tens; tap or slide; 🖨️ Print | `js/dots.js`, `js/dots-pictures.js` |
 | `site/flip/` | Flip book (2026-12-30): eight pages, the one before shows faintly; 🎬 Play, 📋 Copy page before, 10 stickers, 👀 Show me, 🎲 Idea, 🐢 Slowly, ↩️ Undo, 💾 Save (one PNG of all the pages, to print and staple) | `js/flip.js`, `js/flip-logic.js` |
 

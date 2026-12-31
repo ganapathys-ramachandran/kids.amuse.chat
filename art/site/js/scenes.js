@@ -799,6 +799,28 @@
         ...t.move("bob", null, t.path("M 244 262 L 222 250 L 226 266 Z"), t.ellipse(256, 262, 20, 14), t.path("M 282 246 L 296 250 L 282 256 Z"), t.circle(274, 250, 11), t.circle(277, 248, 3)), // a bird that heard the news
       ];
     } },
+    riversnake: { label: "🐍 The river snake", group: "stories", story: "little-gods/dance-on-the-snake", draw: (t) => {
+      const hood = (x, y, at) => t.path(`M ${at - 11} 196 Q ${(at + x) / 2 - 16} ${y + 66} ${x - 27} ${y + 22} Q ${x - 40} ${y - 26} ${x} ${y - 27} Q ${x + 40} ${y - 26} ${x + 27} ${y + 22} Q ${(at + x) / 2 + 16} ${y + 66} ${at + 11} 196 Z`);
+      const head = (x, y) => [t.path(`M ${x} ${y - 19} Q ${x + 24} ${y - 18} ${x + 18} ${y} Q ${x + 13} ${y + 17} ${x} ${y + 18} Q ${x - 13} ${y + 17} ${x - 18} ${y} Q ${x - 24} ${y - 18} ${x} ${y - 19} Z`), t.circle(x - 9, y - 6, 5), t.circle(x + 9, y - 6, 5),
+        t.path(`M ${x - 9} ${y + 6} Q ${x} ${y + 11} ${x + 9} ${y + 6} Q ${x + 7} ${y + 13} ${x + 3} ${y + 14} L ${x + 3} ${y + 23} L ${x + 8} ${y + 31} L ${x} ${y + 27} L ${x - 8} ${y + 31} L ${x - 3} ${y + 23} L ${x - 3} ${y + 14} Q ${x - 7} ${y + 13} ${x - 9} ${y + 6} Z`)]; // a smile, and a forked tongue
+      const hump = (x) => t.path(`M ${x - 40} 232 Q ${x - 38} 178 ${x} 178 Q ${x + 38} 178 ${x + 40} 232 L ${x + 16} 232 Q ${x + 14} 204 ${x} 204 Q ${x - 14} 204 ${x - 16} 232 Z`);
+      const lotus = (x, y) => [t.ellipse(x, y + 7, 25, 7), t.path(`M ${x} ${y + 6} Q ${x - 30} ${y - 2} ${x - 22} ${y - 14} Q ${x - 6} ${y - 10} ${x} ${y + 6} Z`), t.path(`M ${x} ${y + 6} Q ${x + 30} ${y - 2} ${x + 22} ${y - 14} Q ${x + 6} ${y - 10} ${x} ${y + 6} Z`), t.path(`M ${x} ${y + 6} Q ${x - 15} ${y - 10} ${x} ${y - 24} Q ${x + 15} ${y - 10} ${x} ${y + 6} Z`)];
+      return [
+        t.sky(), t.ground(166), ...t.move("twinkle", null, t.circle(268, 34, 18)),
+        t.path("M 0 188 Q 75 180 150 188 Q 225 196 300 188 L 300 300 L 0 300 Z"), // the river, clean again
+        hump(48), hump(252),
+        ...t.move("sway", [150, 226],
+          ...[[46, 124, 128], [254, 124, 172], [90, 76, 138], [210, 76, 162]].flatMap(([x, y, at]) => [hood(x, y, at), ...head(x, y)]),
+          t.path("M 158 34 Q 150 14 172 3 Q 188 18 168 38 Z"), t.circle(170, 17, 5.5), // somebody's peacock feather
+          hood(150, 60, 150), ...head(150, 60),
+          t.path("M 118 240 Q 128 208 112 180 Q 150 160 188 180 Q 172 208 182 240 Z"), // the one body they all share
+          t.path("M 130 186 Q 150 176 170 186 L 165 200 Q 150 192 135 200 Z"), t.path("M 134 207 Q 150 199 166 207 L 168 221 Q 150 213 132 221 Z")),
+        t.path("M 0 226 Q 25 218 50 226 Q 75 234 100 226 Q 125 218 150 226 Q 175 234 200 226 Q 225 218 250 226 Q 275 234 300 226 L 300 300 L 0 300 Z"),
+        ...t.move("bob", null, ...lotus(56, 246), ...lotus(246, 250)),
+        ...t.move("bob", null, t.path("M 128 272 L 108 260 L 108 286 Z"), t.ellipse(146, 272, 24, 13), t.circle(158, 268, 3.5)), // the fish are back
+        ...t.move("bob", null, t.path("M 196 286 L 210 277 L 210 295 Z"), t.ellipse(186, 286, 15, 8), t.circle(178, 284, 2.5)),
+      ];
+    } },
     moonlake: { label: "🐇 The moon lake", group: "stories", story: "panchatantra/moon-lake", draw: (t) => {
       const piece = (y, w) => t.path(`M ${108 - w} ${y} Q 108 ${y - 22} ${108 + w} ${y} Q 108 ${y + 22} ${108 - w} ${y} Z`); // of the moon, in the water
       return [

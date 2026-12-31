@@ -8,6 +8,7 @@ riddle: It has no legs, so it can't dance. But somebody danced on it! What is it
 hint: It says ssss. This one said it a hundred and one times at once.
 answer: snake
 credit: From the Bhagavata Purana (book 10, chapter 16), retold for kids. The old story is a real fight; we have kept to the dance. The bubbles and the lullaby are ours.
+colour: riversnake
 ---
 
 ## 🌊🐄
