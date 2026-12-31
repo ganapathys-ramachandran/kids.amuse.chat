@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 🔮 | Guess my answer | how well do you two know each other? | fun/rather/ |
 | 2026-12-31 | 👃 | Grandma says! | touch your nose, in Mandarin | study/mandarin/ |
 | 2026-12-31 | 🦢 | The golden garden | a wet swan flies out of a dry cave! | stories/ramayana/golden-garden/ |
 | 2026-12-31 | 🍱 | Build your own maze | then see who can solve it | games/maze/ |
@@ -16,6 +17,5 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-31 | 🐍 | Dance on the snake | one small boy, a hundred and one heads! | stories/little-gods/dance-on-the-snake/ |
 | 2026-12-31 | 👡 | Sandals on the throne | who is king of Ayodhya? A pair of shoes! | stories/ramayana/sandals/ |
 | 2026-12-31 | 🐇 | The moon in the lake | a tiny rabbit and a king with a trunk. | stories/panchatantra/moon-lake/ |
-| 2026-12-31 | 🦚 | Draw a peacock | or a lamp, one easy step at a time. | art/draw/ |
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |

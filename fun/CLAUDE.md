@@ -17,6 +17,7 @@ Served at https://kids.amuse.chat/fun/.
 - Links to other corners go under a chat: the `more` column in `chats.md` (plain links written by the builder, so the scripts still never set an address).
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
 - **🙋 Quiz Vadai!** (2026-12-31) after every five trivia questions: the child asks something only they know and says three answers out loud; Vadai guesses a number, never the same twice. No typing, nothing heard or kept.
+- **🔮 Guess my answer** (2026-12-31) in Would you rather, for two: one thinks, the other guesses, both show one finger or two on "three!". Four turns, swapping; the score is the pair's.
 - **🎲 Mix two up** (2026-12-31) in Would you rather: a child only ever answered what we wrote. One choice each from two rows, shaken together, with "🌀 Both at once!" to act out.
   So every `a`/`b` starts with what you'd do ("Have…", "Live…"), and `ifa`/`ifb` make sense alone; a row that starts with "It" is left out of the mix.
 - **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every

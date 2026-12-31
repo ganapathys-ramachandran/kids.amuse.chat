@@ -626,12 +626,33 @@
     });
   }
 
+  if (TOOL === "rather") test("🔮 Guess my answer: four turns, both choices on the screen, and a score for the pair", async () => {
+    const rows = window.AmuseData.rather;
+    const said = () => $$(".bubble").map((n) => n.textContent);
+    await ready();
+    for (const [start, hits, end] of [["(for two)", 4, /^All four!/], ["Play again", 3, /^3 out of 4!/], ["Play again", 1, /^One out of four!/], ["Play again", 0, /^None at all!/]]) {
+      await tap(start);
+      for (let turn = 1; turn <= 4; turn++) {
+        const [hello, , one, two] = said().slice(-5);
+        assert(turn === 1 ? /thinker/.test(hello) : hello.startsWith(`Turn ${turn} of 4`), hello);
+        assert(rows.some((r) => one.endsWith(plain(r.a)) && two.endsWith(plain(r.b))), `${one} / ${two}`);
+        await tap("We're ready");
+        assert(labels().length === 2, labels().join(" / "));
+        await tap(turn <= hits ? "The same!" : "Different!");
+        if (turn < 4) await tap("Swap");
+      }
+      await tap("How did we do?");
+      assert(end.test(lastBubble()), lastBubble());
+    }
+    await tap("Next one");
+    assert(labels().length === 2, "and back to the questions for one, where the next test starts");
+  });
+
   if (TOOL === "rather") test("🎲 Mix two up: one choice from each of two questions, each with its own answer, and both at once", async () => {
     const rows = window.AmuseData.rather;
     const answer = {};
     rows.forEach((r) => { answer[r.a] = [r, r.ifa]; answer[r.b] = [r, r.ifb]; });
     await ready();
-    await tap("Let's go");
     assert(labels().length === 2, "a written question has two answers");
     await tap(labels()[0]);
     await tap("We agree");
