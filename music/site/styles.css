@@ -328,6 +328,7 @@ button { font: inherit; color: inherit; }
 /* Phones: one octave (C to C) so keys stay finger-sized. */
 @media (max-width: 34rem) {
   .key.extra { display: none; }
+  .longer .key.extra:nth-child(-n + 15) { display: flex; } /* a song that climbs two keys past the octave */
   .keyboard { height: 14rem; }
   .knob { width: 56px; height: 56px; }
   .pad-says { font-size: 1rem; }

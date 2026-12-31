@@ -400,6 +400,9 @@
       notes: "E- E- E--- E- E- E--- | E- G- C-- D E------- | F- F- F-- F F- E- E- E E | E- D- D- E- D--- G---" },
     { id: "birthday", group: "more", title: "Happy Birthday", from: "the Hill sisters' tune, 1893 (free to use)", bpm: 200, // half beats: the first two notes of a line are quick
       notes: "C C D- C- F- E--- | C C D- C- G- F--- | C C C'- A- F- E- D- | A# A# A- F- G- F---" },
+    // In F it needs only white keys, but it climbs to D', one white key past a phone's last one: see isLong.
+    { id: "auld", group: "more", title: "Auld Lang Syne", from: "Scotland, for midnight on New Year's Eve", bpm: 180, // half beats
+      notes: "C- F-- F F- A- G-- F G- A- | F-- F A- C'- D'----- | D'- C'-- A A- F- G-- F G- A- | F-- D D- C- F----- | D'- C'-- A A- F- G-- F G- | D'- C'-- A A- C'- D'----- | D'- C'-- A A- F- G-- F G- A- | F-- D D- C- F-----" },
     { id: "lullaby", group: "more", title: "Brahms' Lullaby", from: "Johannes Brahms, 1868", bpm: 140,
       notes: "E E G-- E E- G--- | E G C'- B-- A A- G- | D E F- D- D E F--- | D F B A G- B- C'--- | C C C'--- A F G--- | E C F- G- A- G--- | C C C'--- A F G--- | E C F- E- D- C---" },
     { id: "sarali1", group: "carnatic", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,
@@ -679,6 +682,9 @@
   }
 
   /** The octave shift that puts a song's notes on the keys (the 17 keys span C to the E above). */
+  /** A song that climbs past the thirteenth key: a phone then shows two keys more. */
+  const isLong = (notes) => notes.some((n) => n.midi - BASE_MIDI - 12 * octaveForSong(notes) > 12);
+
   function octaveForSong(notes) {
     const lo = Math.min(...notes.map((n) => n.midi));
     return clampOctave(Math.floor((lo - BASE_MIDI) / 12));
@@ -731,7 +737,7 @@
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
-    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
+    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };

@@ -8,6 +8,7 @@ On the same day, whole new games, stories and chapters come before small additio
 | date | emoji | title | words | link |
 |---|---|---|---|---|
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
+| 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
 | 2026-12-30 | 💡 | The night of the lamps | Botty talks with 1s and 0s: Coding 11 | study/coding/ |
 | 2026-12-30 | 🐟 | Three Fish and a Net | a plan, a quick idea, and “we’ll see” | stories/panchatantra/three-fish/ |
 | 2026-12-30 | 🧩 | Mixed-up picture | swap the pieces, and mend it | games/jigsaw/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🥣 | Mix the paints | yellow and blue make…? | art/mix/ |
 | 2026-12-30 | 😀 | Happy or sad? | three keys, and a chord has a mood | music/#mood |
 | 2026-12-30 | 📅 | The wrong Friday | why does your birthday move? | study/maths/ |
-| 2026-12-30 | 🐾 | Find an animal | tap 🐘 and see all its stories | stories/#animals |

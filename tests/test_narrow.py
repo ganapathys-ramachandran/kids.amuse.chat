@@ -395,7 +395,12 @@ f.onload = async () => {
     if (how === "alone") press("song-" + song); else d.querySelector("#lesson-from button").click();
     await rest(300); whole(`${song} ${how}: the title`, d.getElementById("lesson-title")); whole(`${song} ${how}: the piano`, d.getElementById("keyboard"));
   }
+  const whites = () => [...d.querySelectorAll("#keyboard .key.white")].filter((k) => k.offsetWidth);
+  press("song-auld"); await rest(300); // climbs past the octave: nine white keys, still as wide as a finger
+  whole("Auld Lang Syne: the title", d.getElementById("lesson-title")); whole("Auld Lang Syne: the piano", d.getElementById("keyboard"));
+  if (whites().length !== 9 || whites().some((k) => k.offsetWidth < 34) || whites()[8].getBoundingClientRect().right > w.innerWidth) out.push(`Auld Lang Syne: ${whites().map((k) => k.offsetWidth)}`);
   press("mood"); await rest(300);
+  if (whites().length !== 8) out.push(`after it: ${whites().length} white keys`);
   computer("the chords"); whole("the chords' title", d.getElementById("lesson-title")); whole("the chords' piano", d.getElementById("keyboard"));
   press("tune"); await rest(300);
   computer("a tune"); whole("the tune's title", d.getElementById("lesson-title")); whole("the tune's piano", d.getElementById("keyboard"));

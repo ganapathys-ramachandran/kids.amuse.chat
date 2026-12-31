@@ -461,8 +461,9 @@ test("every song parses, fits on the keys at its octave, and has a credit", () =
     const o = L.octaveForSong(notes);
     for (const n of notes) {
       const index = n.midi - L.BASE_MIDI - 12 * o;
-      assert.ok(index >= 0 && index <= 12, `${song.id}: ${n.midi} is on the phone-sized keyboard`);
+      assert.ok(index >= 0 && index <= (L.isLong(notes) ? 14 : 12), `${song.id}: ${n.midi} is on the phone-sized keyboard`);
     }
+    assert.equal(L.isLong(notes), song.id === "auld", `${song.id}: a phone shows two more keys only where they are needed`);
   }
 });
 
@@ -494,7 +495,7 @@ test("songs come in groups, the easy ones first, and an easy one is short on not
 
 test("the newer tunes fill whole bars, so Listen keeps time", () => {
   // [beats in a bar, beats before the first full bar when the last bar is a full one]
-  for (const [id, bar, before] of [["haenschen", 8, 0], ["clair", 16, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0]]) {
+  for (const [id, bar, before] of [["haenschen", 8, 0], ["clair", 16, 0], ["saints", 4, 3], ["london", 8, 0], ["oldman", 8, 0], ["auld", 8, 0], ["lullaby", 6, 0], ["sarali3", 8, 0]]) {
     const beats = L.parseSong(L.songById(id).notes).reduce((n, x) => n + x.beats, 0);
     assert.equal(beats % bar, before, `${id}: ${beats} beats`);
   }
@@ -808,4 +809,13 @@ test("a round: the parrot keeps your speed, but never runs or falls asleep", () 
   for (let i = 0; i < 8; i++) assert.ok(press((at += 0.01)) >= usual / 2);
   const when = [1, 0.9, 0.9, 5].map((t) => L.afterLast(lesson, t));
   assert.ok(when.every((t, i) => !i || t - when[i - 1] > 0.14) && when[3] === 5, "in order, one at a time, and it catches up");
+});
+
+test("Auld Lang Syne: white keys only, five different notes, and both halves end the same way", () => {
+  const notes = L.parseSong(L.songById("auld").notes);
+  const line = (p) => notes.filter((n) => n.phrase === p).map((n) => `${n.midi}:${n.beats}`).join(" ");
+  assert.deepEqual([...new Set(notes.map((n) => L.noteName(n.midi)))].sort(), ["A", "C", "D", "F", "G"]);
+  assert.equal(line(3), line(7));
+  assert.equal(line(2), line(6));
+  assert.equal(notes[notes.length - 1].beats, 6);
 });
