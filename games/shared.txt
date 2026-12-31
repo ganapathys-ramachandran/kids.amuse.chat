@@ -2,6 +2,7 @@
 coding-logic.js
 coding-games.js
 keep-place.js
+surprise.js
 visits.js
 # Tables another part owns, built into site/js/data-<name>.js here too.
 study/content/data/language-letters.md

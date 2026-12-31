@@ -221,7 +221,7 @@ class GamesSiteTests(unittest.TestCase):
         self.assertIn("[hidden] { display: none !important; }", (SITE / "styles.css").read_text(encoding="utf-8"))
 
     def test_shared_code_matches_shared(self):
-        for name in ("coding-logic.js", "coding-games.js", "keep-place.js", "visits.js"):
+        for name in ("coding-logic.js", "coding-games.js", "keep-place.js", "surprise.js", "visits.js"):
             self.assertEqual((SITE / "js" / "shared" / name).read_text(encoding="utf-8"),
                              (REPO / "shared" / "js" / name).read_text(encoding="utf-8"), name)
 

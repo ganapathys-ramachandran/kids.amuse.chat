@@ -152,7 +152,7 @@ class FunSiteTests(unittest.TestCase):
                   "eval", "Function", "innerHTML", "outerHTML", "insertAdjacentHTML", "write", "import", "Worker",
                   "getUserMedia", "mediaDevices", "open", "toDataURL"]
         scripts = {f"js/{c['script']}.js" for c in CHATS} | {f"js/data-{n}.js" for c in CHATS for n in c["tables"].split()}
-        self.assertEqual(set(self.js), scripts | {"js/fun-chat.js", "js/fun-logic.js", "js/surprise.js", "js/shared/visits.js"})
+        self.assertEqual(set(self.js), scripts | {"js/fun-chat.js", "js/fun-logic.js", "js/shared/surprise.js", "js/shared/visits.js"})
         for name, src in self.js.items():
             code = code_only(src)
             for b in banned:
@@ -189,9 +189,9 @@ class FunSiteTests(unittest.TestCase):
         self.assertIn(f'© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">{AUTHOR}</a>',
                       self.pages["index.html"].html)
 
-    def test_shared_visits_matches_shared(self):
-        self.assertEqual((SITE / "js" / "shared" / "visits.js").read_text(encoding="utf-8"),
-                         (REPO / "shared" / "js" / "visits.js").read_text(encoding="utf-8"))
+    def test_shared_code_matches_shared(self):
+        for name in ("surprise.js", "visits.js"):
+            self.assertEqual((SITE / "js" / "shared" / name).read_text(encoding="utf-8"), (REPO / "shared" / "js" / name).read_text(encoding="utf-8"), name)
 
 
 class FriendsTests(unittest.TestCase):

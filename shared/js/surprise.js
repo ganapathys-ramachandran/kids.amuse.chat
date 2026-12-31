@@ -1,4 +1,4 @@
-// 🎲 Surprise me, on Fun's front page: opens one of the chats, for a child who can't decide or can't read the cards yet.
+// 🎲 Surprise me, on the front pages of Fun and Games: opens one of the cards, for a child who can't decide or can't read the cards yet.
 // It taps the card itself, so it only goes where the page already leads. Without JavaScript there is no button.
 (function (root) {
   "use strict";
