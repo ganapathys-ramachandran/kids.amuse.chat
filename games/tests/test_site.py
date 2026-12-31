@@ -76,6 +76,10 @@ class GamesSiteTests(unittest.TestCase):
     def setUp(self):
         self.pages = {rel: Page(rel) for rel in PAGES}
 
+    def test_reduce_motion_never_takes_away_time(self):
+        for js in (SITE / "js").rglob("*.js"):
+            self.assertNotRegex(js.read_text(encoding="utf-8"), r"reduceMotion \? 0", f"{js.name}: a child still needs time to look and listen")
+
     def test_every_page_is_known(self):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))

@@ -156,6 +156,7 @@ function next() {
       memory: (w, $) => { const at = {}; w.MemoryGame.state().deck.forEach((id, i) => (at[id] = at[id] || []).push(i)); for (const pair of Object.values(at)) for (const i of pair) $(".card")[i].click(); return "Play again 🔄"; },
       chess: (w, $, b) => { b("🧩 Mate in one · Intermediate").click(); const m = w.ChessLogic.matingMoves(w.ChessGame.state())[0]; w.ChessGame.tap(m.from); w.ChessGame.tap(m.to); return "Next puzzle"; },
       ladders: async (w, $, b) => { b("🎲 Roll").click(); for (let k = 0; k < 80 && !/Botty rolled/.test($(".bot-line")[0].textContent); k++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 200)); return "🎲 Roll"; },
+      rhythm: (w, $, b) => { const G = w.RhythmGame; b("Two players").click(); while (G.pattern().length < 8) { for (const id of [...G.pattern(), "hat"]) $(`.pad-${id}`)[0].click(); } return "New beat 🔄"; },
       spot: (w, $, b) => { for (let k = 0; k < 8; k++) { b("🤖 AI-made").click(); if (k < 7) b("Next picture ▶").click(); } return "Play again 🔄"; },
     }[(page.match(/^games\\/(\\w+)\\/index/) || [])[1]];
     if (wins) {
@@ -431,7 +432,8 @@ const out = [], pages = {
   "games/trail/index.html": ["", ".trail", ".bot-line", ".trail ~ .row-buttons"],
   "games/words/index.html": ["", ".word-grid", ".word-list", ".bot-line"],
   "games/rangoli/index.html": ["", ".rangoli", ".swatches"],
-  "games/rhythm/index.html": ["", ".pads", "#game .btn", ".bot-line"],
+  "games/rhythm/index.html": [".listen", ".pads", ".listen", ".bot-line"],
+  "games/rhythm/index.html#two": [".teams .btn:last-child", ".pads", ".listen", ".players", ".bot-line"],
   "games/tamil/index.html": ["", ".tiles", ".train", ".bot-line"],
   "games/abc/index.html": ["", ".tiles", ".train", ".bot-line"],
   "games/maze/index.html#solved": ["", ".result", ".result + .row-buttons .btn"],

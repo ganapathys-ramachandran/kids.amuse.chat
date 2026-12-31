@@ -291,6 +291,8 @@
       assert(G.PADS.every((p) => pad(p).disabled), "pads locked while Botty plays");
       await waitFor(() => R.phase() === "yours", "your turn");
       eq(window.__hits, R.pattern(), "the drums Botty played");
+      const t = window.__times.slice(-3);
+      assert(t[1] - t[0] > 400 && t[2] - t[1] > 400, `one after the other, not all at once: ${t}`);
       assert(G.PADS.every((p) => !pad(p).disabled));
     });
 
@@ -313,6 +315,48 @@
       assert(/Perfect copy!/.test($(".bot-line").textContent));
       assert(/^Round 2 · 4 beats · best round: 1$/.test($(".tally").textContent), $(".tally").textContent);
       noNull();
+    });
+
+    test("a harder level starts longer, and Advanced shows no lights; a new game stops the old beat", async () => {
+      button("▶ Listen to Botty").click();
+      button("Advanced").click();
+      eq([R.level(), R.pattern().length, R.phase()], [1, 4, "ready"]);
+      window.__hits.length = 0;
+      button("▶ Listen to Botty").click();
+      let lit = 0;
+      await waitFor(() => { lit += $$(".pad.lit", stage).length; return R.phase() === "yours"; }, "your turn");
+      eq(window.__hits, R.pattern(), "only the new beat");
+      eq(lit, 0, "ears only");
+      pad(R.pattern()[0]).click();
+      eq($$(".pad.lit", stage).length, 1, "a child's own tap still lights up");
+    });
+
+    test("two people make a beat: tap it all, add one; a slip only means try again", async () => {
+      button("Two players").click();
+      eq([R.pattern(), R.turn(), R.phase()], [[], 0, "yours"]);
+      assert(!shown($(".levels", stage)) && button("▶ Hear it again").disabled);
+      pad("kick").click(); // the elephant begins
+      eq([R.pattern(), R.turn()], [["kick"], 1]);
+      pad("clap").click();
+      assert(/^Oops! It goes: 🥁\. Try again, 🦚 Peacock!$/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      eq([R.pattern(), R.turn()], [["kick"], 1], "nobody is out, and nothing is lost");
+      button("▶ Hear it again").click();
+      await waitFor(() => R.phase() === "yours", "the peacock's turn");
+      while (R.pattern().length < G.MAX_BEATS) {
+        for (const id of R.pattern()) pad(id).click();
+        assert(/add one more/.test($(".bot-line").textContent), $(".bot-line").textContent);
+        pad("hat").click();
+      }
+      eq(R.pattern(), ["kick", ...Array(7).fill("hat")]);
+      window.__hits.length = 0;
+      button("▶ Hear it").click();
+      await waitFor(() => R.phase() === "ready", "the whole beat");
+      eq(window.__hits, R.pattern());
+      button("New beat 🔄").click();
+      eq([R.pattern(), R.turn()], [[], 1], "the next one starts");
+      noNull();
+      button("Just me").click();
+      eq(R.pattern().length, 4, "back to Botty, on the same level");
     });
   }
 

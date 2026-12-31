@@ -19,7 +19,8 @@
   const rand = () => (typeof root.IdlyRandom === "function" ? root.IdlyRandom() : Math.random());
 
   const reduceMotion = !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion ? 0 : ms));
+  // Always real time: "reduce motion" is about things that slide and spin, not about how long a child may look.
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const starsText = (n) => (n > 0 ? "⭐".repeat(n) + "☆".repeat(3 - n) : "");
 

@@ -126,12 +126,18 @@
 
   const PADS = Object.freeze(["kick", "snare", "hat", "clap"]);
   const MAX_BEATS = 8;
-  const beatsFor = (level) => Math.min(MAX_BEATS, 2 + Math.max(1, Math.floor(level || 1)));
+  // `gap`: thousandths of a second from one beat to the next. Without lights it's ears only.
+  const RHYTHM_LEVELS = Object.freeze({
+    Beginner: { start: 3, gap: 520, lights: true },
+    Intermediate: { start: 4, gap: 380, lights: true },
+    Advanced: { start: 4, gap: 450, lights: false },
+  });
+  const beatsFor = (level, start = 3) => Math.min(MAX_BEATS, start - 1 + Math.max(1, Math.floor(level || 1)));
 
-  // A pattern for a level: 3 beats at level 1, one more each level, up to 8.
-  function rhythmPattern(level, rand) {
+  // A pattern for a round: `start` beats in the first, one more each round, up to 8.
+  function rhythmPattern(level, rand, start = 3) {
     const out = [];
-    for (let i = 0; i < beatsFor(level); i++) out.push(PADS[pick(rand, PADS.length)]);
+    for (let i = 0; i < beatsFor(level, start); i++) out.push(PADS[pick(rand, PADS.length)]);
     return out;
   }
 
@@ -142,12 +148,19 @@
     return taps.length === pattern.length ? "done" : "going";
   }
 
+  // A beat made by people taking turns: tap all of it, then add one. "going" and "copied" are right so far, then "added".
+  function chainTap(beat, taps, id) {
+    if (taps.length === beat.length) return "added";
+    if (beat[taps.length] !== id) return "wrong";
+    return taps.length + 1 === beat.length ? "copied" : "going";
+  }
+
   const api = {
     seeded, shuffle,
     mazeKind, mazeStars,
     MEMORY_FACES, MEMORY_FRIENDS, MEMORY_NAMES, MEMORY_LEVELS, memoryFaces, memoryHello, newMemory, flip, closeMiss, memoryStars, PEOPLE, newTeam, teamAfter, leaders,
     SPOT_ANSWERS, spotRounds, spotRight,
-    PADS, MAX_BEATS, beatsFor, rhythmPattern, checkTaps,
+    PADS, MAX_BEATS, RHYTHM_LEVELS, beatsFor, rhythmPattern, checkTaps, chainTap,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GamesLogic = api;

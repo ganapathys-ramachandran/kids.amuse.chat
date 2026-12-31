@@ -23,7 +23,8 @@
   <script>
     // Record every drum hit (the real drums still play).
     window.__hits = [];
-    (function () { const real = window.AmuseDrums.hit; window.AmuseDrums.hit = (p) => { window.__hits.push(p); real(p); }; })();
+    window.__times = [];
+    (function () { const real = window.AmuseDrums.hit; window.AmuseDrums.hit = (p) => { window.__hits.push(p); window.__times.push(performance.now()); real(p); }; })();
   </script>
   <script src="../../site/js/rhythm.js"></script>
   <script src="game-tests.js"></script>

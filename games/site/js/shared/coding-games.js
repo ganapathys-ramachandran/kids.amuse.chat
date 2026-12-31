@@ -5,7 +5,8 @@
   "use strict";
   const L = root.CodingLogic;
   const reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion ? 0 : ms));
+  // Always real time: "reduce motion" is about things that slide and spin, not about how long a child may look.
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   function el(tag, props, ...children) {
     const node = document.createElement(tag);

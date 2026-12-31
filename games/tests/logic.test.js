@@ -158,13 +158,30 @@ test("spot rounds: 8 per game, some of each answer, all different, and answers a
 /* ---------- Rhythm copycat ---------- */
 
 test("rhythm: patterns grow one beat a level up to 8, using only the four pads", () => {
-  assert.deepEqual([1, 2, 3, 6, 10].map(G.beatsFor), [3, 4, 5, 8, 8]);
+  assert.deepEqual([1, 2, 3, 6, 10].map((n) => G.beatsFor(n)), [3, 4, 5, 8, 8]);
   const r = G.seeded(2);
   for (let level = 1; level <= 10; level++) {
     const p = G.rhythmPattern(level, r);
     assert.equal(p.length, G.beatsFor(level));
     for (const pad of p) assert.ok(G.PADS.includes(pad));
   }
+});
+
+test("rhythm: harder levels start longer, and never pass 8", () => {
+  for (const { start, gap } of Object.values(G.RHYTHM_LEVELS)) {
+    assert.equal(G.rhythmPattern(1, G.seeded(3), start).length, start);
+    assert.equal(G.rhythmPattern(9, G.seeded(3), start).length, G.MAX_BEATS);
+    assert.ok(gap >= 350, "time to hear each one");
+  }
+});
+
+test("rhythm: together, tap the whole beat and then add one", () => {
+  assert.equal(G.chainTap([], [], "hat"), "added", "the first one just begins");
+  const beat = ["kick", "clap"];
+  assert.equal(G.chainTap(beat, [], "kick"), "going");
+  assert.equal(G.chainTap(beat, ["kick"], "clap"), "copied");
+  assert.equal(G.chainTap(beat, ["kick"], "hat"), "wrong");
+  assert.equal(G.chainTap(beat, beat, "hat"), "added");
 });
 
 test("rhythm: taps are right so far, wrong at the first mistake, or done", () => {
