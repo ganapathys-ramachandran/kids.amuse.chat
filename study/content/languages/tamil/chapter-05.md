@@ -63,6 +63,7 @@ Which number is it? 🔢
 → [Chapter 5 quiz ▶](#c5q1)
 → [Try it together 🏠](#c5home)
 → [Chapter 5 start](#tamil5)
+→ [More games 🎮](#games2)
 
 ## c5home
 

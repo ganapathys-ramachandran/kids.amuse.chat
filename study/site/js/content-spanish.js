@@ -605,6 +605,10 @@
      "to": "menu"
     },
     {
+     "label": "Let's play a game!",
+     "to": "games1"
+    },
+    {
      "label": "✨ Magic pencil",
      "to": "pencil"
     },
@@ -615,6 +619,111 @@
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "games1": {
+   "say": [
+    "Games first? My favourite way to learn! 🎮 These five are the easiest."
+   ],
+   "replies": [
+    {
+     "label": "👀 First letters",
+     "to": "c1game"
+    },
+    {
+     "label": "🕵️ More letters",
+     "to": "c2game"
+    },
+    {
+     "label": "👂 Letters join hands",
+     "to": "c3game"
+    },
+    {
+     "label": "👋 First words",
+     "to": "c4game"
+    },
+    {
+     "label": "🔢 One to ten",
+     "to": "c5game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games2"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
+    }
+   ]
+  },
+  "games2": {
+   "say": [
+    "A bit trickier! 🎮 Say every word out loud, too."
+   ],
+   "replies": [
+    {
+     "label": "🐾 Animal friends",
+     "to": "c6game"
+    },
+    {
+     "label": "👨‍👩‍👧 My family",
+     "to": "c7game"
+    },
+    {
+     "label": "🌈 Colours",
+     "to": "c8game"
+    },
+    {
+     "label": "💬 Little sentences",
+     "to": "c9game"
+    },
+    {
+     "label": "🏃 Who's doing what?",
+     "to": "c10game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games3"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
+    }
+   ]
+  },
+  "games3": {
+   "say": [
+    "The trickiest ones! 🎮 Take your time. Nobody is counting."
+   ],
+   "replies": [
+    {
+     "label": "🔎 Question words",
+     "to": "c11game"
+    },
+    {
+     "label": "⏳ Past, now or later?",
+     "to": "c12game"
+    },
+    {
+     "label": "🧩 Join two ideas",
+     "to": "c13game"
+    },
+    {
+     "label": "📖 What happened?",
+     "to": "c14game"
+    },
+    {
+     "label": "🌹 A white rose",
+     "to": "c15game"
+    },
+    {
+     "label": "The first games",
+     "to": "games1"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
     }
    ]
   },
@@ -1105,6 +1214,10 @@
     {
      "label": "Chapter 1 start",
      "to": "spanish1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1435,6 +1548,10 @@
     {
      "label": "Chapter 2 start",
      "to": "spanish2"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1712,6 +1829,10 @@
     {
      "label": "Chapter 3 start",
      "to": "spanish3"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1986,6 +2107,10 @@
     {
      "label": "Chapter 4 start",
      "to": "spanish4"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2258,6 +2383,10 @@
     {
      "label": "Chapter 5 start",
      "to": "spanish5"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2523,6 +2652,10 @@
     {
      "label": "Chapter 6 start",
      "to": "spanish6"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -2785,6 +2918,10 @@
     {
      "label": "Chapter 7 start",
      "to": "spanish7"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3047,6 +3184,10 @@
     {
      "label": "Chapter 8 start",
      "to": "spanish8"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3309,6 +3450,10 @@
     {
      "label": "Chapter 9 start",
      "to": "spanish9"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3571,6 +3716,10 @@
     {
      "label": "Chapter 10 start",
      "to": "spanish10"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3833,6 +3982,10 @@
     {
      "label": "Chapter 11 start",
      "to": "spanish11"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4095,6 +4248,10 @@
     {
      "label": "Chapter 12 start",
      "to": "spanish12"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4363,6 +4520,10 @@
     {
      "label": "Chapter 13 start",
      "to": "spanish13"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4625,6 +4786,10 @@
     {
      "label": "Chapter 14 start",
      "to": "spanish14"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -4890,6 +5055,10 @@
     {
      "label": "Chapter 15 start",
      "to": "spanish15"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },

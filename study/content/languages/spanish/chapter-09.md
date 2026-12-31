@@ -59,6 +59,7 @@ Read the whole sentence. What does it say? 💬
 → [Chapter 9 quiz ▶](#c9q1)
 → [Try it together 🏠](#c9home)
 → [Chapter 9 start](#spanish9)
+→ [More games 🎮](#games2)
 
 ## c9home
 

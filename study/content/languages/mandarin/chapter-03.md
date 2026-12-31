@@ -75,6 +75,7 @@ Read the sound, then find the picture. 👂
 → [Chapter 3 quiz ▶](#c3q1)
 → [Try it together 🏠](#c3home)
 → [Chapter 3 start](#mandarin3)
+→ [More games 🎮](#games1)
 
 ## c3home
 

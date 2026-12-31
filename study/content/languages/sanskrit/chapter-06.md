@@ -53,6 +53,7 @@ Who is it? 🐾
 → [Chapter 6 quiz ▶](#c6q1)
 → [Try it together 🏠](#c6home)
 → [Chapter 6 start](#sanskrit6)
+→ [More games 🎮](#games2)
 
 ## c6home
 

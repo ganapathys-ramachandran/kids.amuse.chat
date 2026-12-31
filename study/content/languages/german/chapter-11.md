@@ -59,6 +59,7 @@ Read the question word. What is it asking? 🔎
 → [Chapter 11 quiz ▶](#c11q1)
 → [Try it together 🏠](#c11home)
 → [Chapter 11 start](#german11)
+→ [More games 🎮](#games3)
 
 ## c11home
 

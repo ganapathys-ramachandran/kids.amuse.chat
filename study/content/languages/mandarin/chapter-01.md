@@ -86,6 +86,7 @@ Look at the picture. What is it, or how do you say it? 👀
 → [Chapter 1 quiz ▶](#c1q1)
 → [Try it together 🏠](#c1home)
 → [Chapter 1 start](#mandarin1)
+→ [More games 🎮](#games1)
 
 ## c1home
 

@@ -59,6 +59,7 @@ Read the sentence. Past, now or later? ⏳
 → [Chapter 12 quiz ▶](#c12q1)
 → [Try it together 🏠](#c12home)
 → [Chapter 12 start](#sanskrit12)
+→ [More games 🎮](#games3)
 
 ## c12home
 

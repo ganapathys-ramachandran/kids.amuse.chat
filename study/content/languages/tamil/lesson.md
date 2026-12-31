@@ -45,9 +45,54 @@ Say each word out loud. Loudly is fine. The neighbours will learn it too.
 
 → [Start the story ▶](#tamil1)
 → [Pick a level](#menu)
+→ [Let's play a game!](#games1)
 → [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## games1
+
+Games first? My favourite way to learn! 🎮 These four are the easiest.
+
+→ [👀 First letters](#c1game)
+→ [🕵️ More letters](#c2game)
+→ [👂 Letters join hands](#c3game)
+→ [👋 First words](#c4game)
+→ [More games ▶](#games2)
+→ [Pick a level](#menu)
+
+## games2
+
+A bit trickier! 🎮 Say every word out loud, too.
+
+→ [🔢 One to ten](#c5game)
+→ [🐾 Animal friends](#c6game)
+→ [👨‍👩‍👧 My family](#c7game)
+→ [🌈 Colours](#c8game)
+→ [More games ▶](#games3)
+→ [Pick a level](#menu)
+
+## games3
+
+Now whole sentences! 🎮 Take your time. Nobody is counting.
+
+→ [💬 Little sentences](#c9game)
+→ [🏃 Who's doing what?](#c10game)
+→ [🔎 Question words](#c11game)
+→ [⏳ Past, now or later?](#c12game)
+→ [More games ▶](#games4)
+→ [Pick a level](#menu)
+
+## games4
+
+The trickiest ones! 🎮 And one where you have to touch your nose.
+
+→ [🧩 Join two ideas](#c13game)
+→ [📖 What happened?](#c14game)
+→ [📜 The Thirukkural](#c15game)
+→ [👃 Pongal says!](#c16game)
+→ [The first games](#games1)
+→ [Pick a level](#menu)
 
 ## menu
 

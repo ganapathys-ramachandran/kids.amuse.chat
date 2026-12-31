@@ -88,6 +88,7 @@ Picture detectives, ready? 🕵️
 → [Chapter 2 quiz ▶](#c2q1)
 → [Try it together 🏠](#c2home)
 → [Chapter 2 start](#mandarin2)
+→ [More games 🎮](#games1)
 
 ## c2home
 

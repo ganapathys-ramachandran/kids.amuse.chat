@@ -61,6 +61,7 @@ Which colour is it? 🌈
 → [Chapter 8 quiz ▶](#c8q1)
 → [Try it together 🏠](#c8home)
 → [Chapter 8 start](#german8)
+→ [More games 🎮](#games2)
 
 ## c8home
 

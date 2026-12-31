@@ -64,6 +64,7 @@ Read the big word. What does it mean? ✨
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it together 🏠](#c15home)
 → [Chapter 15 start](#sanskrit15)
+→ [More games 🎮](#games3)
 
 ## c15home
 

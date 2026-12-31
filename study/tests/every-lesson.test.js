@@ -154,13 +154,13 @@ for (const L of lessons) {
   });
 }
 
-// A child who just wants to play: every chapter's game is in the games menus, and each game leads back to them. Coding's hidden games stay hidden.
-const PLAY = { maths: 18, science: 18, coding: 12 };
+// A child who just wants to play: every chapter's game is in the games menus, and each game leads back to them. Coding's hidden games stay hidden; writing isn't one of the games (Magic pencil has its own button).
+const PLAY = { maths: 18, science: 18, coding: 12, tamil: 16, hindi: 15, sanskrit: 15, spanish: 15, german: 15, mandarin: 15 };
 for (const L of lessons.filter((x) => PLAY[x.LESSON])) {
   test(`[${L.LESSON}] every chapter's game is in "Let's play a game!", and leads back to the games`, () => {
     const F = L.FLOW;
     assert.ok(F[L.START].replies.some((r) => r.to === "games1"), "on the first screen");
-    const hasGame = (id) => !/secret$/.test(id) && F[id].say.some((x) => x && x.widget && !/^mix/.test(x.widget));
+    const hasGame = (id) => !/(secret|write|pencil)$/.test(id) && F[id].say.some((x) => x && x.widget && !/^mix/.test(x.widget));
     const menus = Object.keys(F).filter((id) => /^games\d$/.test(id));
     const listed = menus.flatMap((m) => F[m].replies.filter((r) => !/^(games\d|menu)$/.test(r.to)).map((r) => [r.to, m]));
     assert.equal(listed.length, PLAY[L.LESSON]);

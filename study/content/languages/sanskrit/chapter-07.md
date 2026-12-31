@@ -59,6 +59,7 @@ Who is it? 👨‍👩‍👧
 → [Chapter 7 quiz ▶](#c7q1)
 → [Try it together 🏠](#c7home)
 → [Chapter 7 start](#sanskrit7)
+→ [More games 🎮](#games2)
 
 ## c7home
 

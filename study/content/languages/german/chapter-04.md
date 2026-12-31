@@ -67,6 +67,7 @@ See the word, say the sound, tap the meaning. 👋
 → [Chapter 4 quiz ▶](#c4q1)
 → [Try it together 🏠](#c4home)
 → [Chapter 4 start](#german4)
+→ [More games 🎮](#games1)
 
 ## c4home
 

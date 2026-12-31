@@ -67,6 +67,7 @@ Which number is it? 🔢
 → [Chapter 5 quiz ▶](#c5q1)
 → [Try it together 🏠](#c5home)
 → [Chapter 5 start](#german5)
+→ [More games 🎮](#games1)
 
 ## c5home
 

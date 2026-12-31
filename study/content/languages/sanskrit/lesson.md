@@ -45,9 +45,46 @@ Say each word slowly. Sanskrit likes to be said clearly.
 
 → [Start the story ▶](#sanskrit1)
 → [Pick a level](#menu)
+→ [Let's play a game!](#games1)
 → [✨ Magic pencil](#pencil)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## games1
+
+Games first? My favourite way to learn! 🎮 These five are the easiest.
+
+→ [👀 First letters](#c1game)
+→ [🕵️ More letters](#c2game)
+→ [👂 Letters join hands](#c3game)
+→ [👋 First words](#c4game)
+→ [🔢 One to ten](#c5game)
+→ [More games ▶](#games2)
+→ [Pick a level](#menu)
+
+## games2
+
+A bit trickier! 🎮 Say every word out loud, too.
+
+→ [🐾 Animal friends](#c6game)
+→ [👨‍👩‍👧 My family](#c7game)
+→ [🌈 Colours](#c8game)
+→ [💬 Little sentences](#c9game)
+→ [🏃 Who's doing what?](#c10game)
+→ [More games ▶](#games3)
+→ [Pick a level](#menu)
+
+## games3
+
+The trickiest ones! 🎮 Take your time. Nobody is counting.
+
+→ [🔎 Question words](#c11game)
+→ [⏳ Past, now or later?](#c12game)
+→ [🧩 Join two ideas](#c13game)
+→ [📖 What happened?](#c14game)
+→ [📜 Wise old lines](#c15game)
+→ [The first games](#games1)
+→ [Pick a level](#menu)
 
 ## menu
 

@@ -70,6 +70,7 @@ Look at the letter. What does it say? 👀
 → [Chapter 1 quiz ▶](#c1q1)
 → [Try it together 🏠](#c1home)
 → [Chapter 1 start](#german1)
+→ [More games 🎮](#games1)
 
 ## c1home
 

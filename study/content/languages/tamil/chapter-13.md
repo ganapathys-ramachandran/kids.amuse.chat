@@ -62,6 +62,7 @@ Read the glue word. How does it join two ideas? 🧩
 → [Chapter 13 quiz ▶](#c13q1)
 → [Try it together 🏠](#c13home)
 → [Chapter 13 start](#tamil13)
+→ [More games 🎮](#games4)
 
 ## c13home
 

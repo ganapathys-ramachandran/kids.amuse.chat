@@ -59,6 +59,7 @@ Read each line of the story. What happened? 🐦
 → [Chapter 14 quiz ▶](#c14q1)
 → [Try it together 🏠](#c14home)
 → [Chapter 14 start](#tamil14)
+→ [More games 🎮](#games4)
 
 ## c14home
 

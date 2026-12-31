@@ -59,6 +59,7 @@ Read each line of the story. What happened? 🌱
 → [Chapter 14 quiz ▶](#c14q1)
 → [Try it together 🏠](#c14home)
 → [Chapter 14 start](#mandarin14)
+→ [More games 🎮](#games3)
 
 ## c14home
 

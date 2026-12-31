@@ -59,6 +59,7 @@ Read the sentence. Who's doing what? 🏃
 → [Chapter 10 quiz ▶](#c10q1)
 → [Try it together 🏠](#c10home)
 → [Chapter 10 start](#tamil10)
+→ [More games 🎮](#games3)
 
 ## c10home
 

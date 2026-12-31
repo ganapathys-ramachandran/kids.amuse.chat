@@ -85,6 +85,7 @@ Point to it on yourself first. Then tap! 👃
 → [Chapter 16 quiz ▶](#c16q1)
 → [Try it together 🏠](#c16home)
 → [Chapter 16 start](#tamil16)
+→ [More games 🎮](#games4)
 
 ## c16home
 
