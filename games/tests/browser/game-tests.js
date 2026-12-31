@@ -1727,6 +1727,58 @@
     });
   }
 
+  /* ---------- Three in a row ---------- */
+
+  if (GAME === "three") {
+    const TG = window.ThreeGame;
+    const cell = (i) => $(`.three-cell[data-i="${i}"]`, stage);
+    const words = () => $(".bot-line").textContent;
+    const lines = (list) => { for (const i of list) cell(i).click(); };
+    test("nine empty squares, and the words above them", async () => {
+      aboveBoard(".three");
+      eq($$(".three-cell", stage).length, 9);
+      eq(cell(4).getAttribute("aria-label"), "Centre: empty");
+      noNull();
+    });
+    test("you tap, then Botty does; a taken square says so", async () => {
+      cell(4).click();
+      eq(cell(4).textContent, "🥭");
+      cell(0).click(); // too early: Botty is thinking
+      eq(cell(0).textContent, "");
+      await waitFor(() => !TG.busy(), "Botty's move");
+      eq($$(".three-cell.side-1", stage).length, 1);
+      cell(4).click();
+      assert(/taken/.test(words()), words());
+      button("💡 Hint").click();
+      eq($$(".three-cell.glow", stage).length, 1);
+    });
+    test("a new game while Botty is thinking stops it", async () => {
+      $$(".three-cell", stage).find((c) => !c.textContent).click();
+      button("🌳 Advanced").click();
+      await new Promise((r) => setTimeout(r, 950));
+      eq($$(".three-cell", stage).filter((c) => c.textContent).length, 0);
+      eq(TG.state().turn, 0);
+    });
+    test("two people: the winning line is lit, the score counts, and the other one starts next", async () => {
+      button("🐘🦚").click();
+      eq(button("🌳 Advanced").disabled, true, "the levels are Botty's");
+      lines([0, 3, 1, 4, 2]);
+      eq($$(".three-cell.won", stage).map((c) => c.dataset.i), ["0", "1", "2"]);
+      assert(/Elephant wins/.test(words()), words());
+      eq(TG.score(), [1, 0, 0]);
+      cell(8).click();
+      eq(cell(8).textContent, "");
+      button("New 🔄").click();
+      eq(TG.state().turn, 1);
+    });
+    test("a full board is a draw", async () => {
+      lines([0, 1, 2, 4, 3, 5, 7, 6, 8]);
+      assert(/draw/.test(words()), words());
+      eq(TG.score(), [1, 0, 1]);
+      eq($$(".three-cell.won", stage).length, 0);
+    });
+  }
+
   /* ---------- Pallanguzhi ---------- */
 
   if (GAME === "pallanguzhi") {

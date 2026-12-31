@@ -448,6 +448,7 @@ const out = [], pages = {
   "games/memory/index.html#ten": [".levels .btn:last-child", ".memory", ".bot-line"],
   "games/quilt/index.html": ["", ".quilt", ".bot-line", ".quilt ~ .row-buttons"],
   "games/pallanguzhi/index.html": [".row-buttons .btn:nth-child(2)", ".cups", ".bot-line", ".cups ~ .cups-pile"],
+  "games/three/index.html": ["", ".three", ".bot-line", ".three-score"],
   "games/trail/index.html": ["", ".trail", ".bot-line", ".trail ~ .row-buttons"],
   "games/words/index.html": ["", ".word-grid", ".word-list", ".bot-line"],
   "games/rangoli/index.html": ["", ".rangoli", ".swatches"],
