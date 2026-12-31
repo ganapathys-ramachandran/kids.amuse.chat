@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 😮 | The giant mouth | Hanuman flies right in. And out again! | stories/ramayana/giant-mouth/ |
 | 2026-12-31 | 🤖 | Botty's 12 games | one menu for them all. Beep! | study/coding/ |
 | 2026-12-31 | 🐄 | The prince's big words | he'll beat an army. Then he sees it! | stories/mahabharata/big-words/ |
 | 2026-12-31 | 🎭 | Act it out | a frog waiting for a fly. No talking! | fun/act/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🗺️ | Treasure hunt | five clues, all round your home | fun/hunt/ |
 | 2026-12-30 | 🏰 | The palace in the sky | who robbed the old man? The king! | stories/tenali-raman/palace-in-the-sky/ |
 | 2026-12-30 | 👃 | Pongal says! | touch your nose, in Tamil | study/tamil/ |
-| 2026-12-30 | 🌀 | The looping kolam | one line round every dot. Can you? | art/kolam/ |

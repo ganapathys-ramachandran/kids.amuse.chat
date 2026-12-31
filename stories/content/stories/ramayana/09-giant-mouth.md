@@ -32,7 +32,7 @@ What a kind mountain! But Sita was waiting. "Thank you," said Hanuman. "I promis
 High above, the devas were watching. "He is strong," they said. "But is he clever, too? He'll need both." So they asked Surasa, the great mother of all the snakes, to find out.
 
 ## 😮🌊
-Surasa made herself as big as a storm cloud, and stood in the middle of the sea. "Stop!" she boomed. "Nobody gets past me without going into my mouth. That's the rule!"
+Surasa made herself as big as a mountain. She stood in the middle of the sea and stretched out her arms. "Stop!" she boomed. "Nobody gets past me without going into my mouth. That's the rule!"
 
 ## 🙏🐒
 Hanuman put his hands together. "Mother, I'm looking for Sita," he said. "Please let me go. I'll come to you afterwards. I promise!" "No, no," said Surasa. "First my mouth!" And she opened it wide.
