@@ -267,6 +267,16 @@ function next() {
           if (last > bar) cuts.push(`${card.puzzle.ask} its last row is off the screen (${Math.round(last)}, ${Math.round(bar)})`);
         }
         if (asked.size < w.IdlyLogic.DECISIONS.length) cuts.push("not every question came up");
+        await walk("l6train", "l5clean"); // cleaning, a wrong guess and a right one: the words, the speckles and the wishes stay in sight
+        const noise = d.querySelector(".noise"), { wish, options } = noise.puzzle, floor = d.querySelector(".more").parentElement.getBoundingClientRect().top;
+        const wishes = (o) => press(new RegExp(o.name.split(" ")[1]));
+        noise.scrollIntoView({ block: "start" }); await rest(50);
+        for (const [what, tap, words] of [["a clean", () => press(/Clean a bit/), /Cleaned 1 of 6/], ["a wrong guess", () => wishes(options.find((o) => o !== wish)), /Not that one/], ["a right guess", () => wishes(wish), /^Yes/], ["another wish", () => wishes(options.find((o) => o !== wish)), /Same speckles/]]) {
+          tap(); await rest(100);
+          says(`the noise, ${what}`, words);
+          const low = [...noise.querySelectorAll("button")].at(-1).getBoundingClientRect().bottom;
+          if (low > floor) cuts.push(`the noise, ${what}: its last button is off the screen (${Math.round(low)}, ${Math.round(floor)})`);
+        }
       } else {
       await walk(START, "c1recipe"); press(/^Spread it round/); await until(/Hmm, not yet/); says("the recipe", /Hmm, not yet/);
       await walk("c1recipe", "c4rule"); press(/rainy|sunny/); await until(/Rule changed/); says("the rule", /Rule changed/);

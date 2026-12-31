@@ -30,8 +30,20 @@ Then, step by step, they clean the noise away, nudging speckles toward what the 
 
 This is called **diffusion**. The AI learned how by studying millions of pictures with captions.
 
+→ [Let me clean some noise](#l5clean)
 → [AI music and stories](#l5music)
 → [Chapter 5 start](#level5)
+
+## l5clean @idly
+
+Here's a square full of speckles. 📺 Nobody can tell what it will be… not even me!
+
+{{widget noise}}
+
+I don't *find* a picture hiding in the speckles. I clean them toward the words I was given. New words, new picture! 🎨
+
+→ [AI music and stories](#l5music)
+→ [Show me the menu](#menu)
 
 ## l5music @dosa
 

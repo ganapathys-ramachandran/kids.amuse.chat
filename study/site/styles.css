@@ -245,6 +245,22 @@ a { color: var(--accent); }
 .stars { font-size: 0.75rem; margin-left: 0.3rem; }
 .book { font-style: italic; color: var(--muted); margin: 0.5rem 0 0; }
 
+/* Out of the noise (AI, chapter 5): the speckles beside the four wishes, so a phone shows both */
+.noise h3 { margin: 0 0 0.2rem; }
+.noise .bot-line.above { min-height: 3.3rem; margin: 0.2rem 0 0.4rem; line-height: 1.35; }
+.noise-row { display: flex; align-items: center; gap: 0.7rem; }
+.speckles { flex: 0 1 15rem; display: grid; grid-template-columns: repeat(12, 1fr); gap: 1px; padding: 4px; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; }
+.speckles i { aspect-ratio: 1; border-radius: 1px; }
+.speckles .on { background: var(--accent); }
+.noise .choices { flex: 1 0 auto; display: grid; gap: 0.35rem; margin: 0; justify-items: start; }
+.noise .choices button { min-height: 38px; padding: 0.2em 0.7em; white-space: nowrap; }
+.noise .choices button[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: var(--accent-ink); }
+@media (max-width: 340px) {
+  .noise-row { flex-direction: column; align-items: stretch; }
+  .speckles { flex: none; width: 9rem; align-self: center; }
+  .noise .choices { grid-template-columns: auto auto; justify-content: center; gap: 0.3rem; }
+  .noise .choices button { padding: 0.2em 0.5em; }
+}
 /* Train a brain cell (AI, chapter 6): three weights to nudge, five examples to get right */
 .neuron h3 { margin: 0 0 0.2rem; }
 .neuron .bot-line.above { min-height: 3rem; margin: 0.2rem 0; line-height: 1.35; }
@@ -507,7 +523,7 @@ a, button, summary { touch-action: manipulation; }
 button, summary { -webkit-user-select: none; user-select: none; }
 
 /* High contrast mode swaps colours for a few strong ones. Here the colour is the thing itself, so these keep their own (tests/test_high_contrast.py) */
-@media (forced-colors: active) { .face, .pixels, .meter, .quiz-tray, .quiz-blocks { forced-color-adjust: none; } }
+@media (forced-colors: active) { .face, .pixels, .speckles, .meter, .quiz-tray, .quiz-blocks { forced-color-adjust: none; } }
 
 /* A browser from before 2023 cannot mix colours: plain ones (tests/test_older_browsers.py) */
 @supports not (color: color-mix(in srgb, red, red)) {

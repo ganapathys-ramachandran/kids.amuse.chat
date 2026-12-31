@@ -86,10 +86,19 @@ Yay, games! 🎮 Pick one.
 → [Teach the robot](#teach)
 → [Dosai's word game](#words)
 → [Fair or unfair?](#bias)
-→ [Draw for Idly](#pixels)
 → [Train a brain cell](#l6train)
+→ [Out of the noise](#l5clean)
+→ [More games](#moregames)
+
+## moregames
+
+More games, coming up! 🎲
+
+→ [Draw for Idly](#pixels)
 → [Spot the fake!](#fake1)
 → [Pongal's quiz](#quiz1)
+→ [The first games](#games)
+→ [Show me the menu](#menu)
 
 ## bias
 

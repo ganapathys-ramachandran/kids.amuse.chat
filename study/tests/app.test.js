@@ -612,3 +612,23 @@ test("brain cell: every question can be done, isn't done at once, and just follo
   }
   assert.equal(asked.size, L.DECISIONS.length);
 });
+
+/* ---------- Out of the noise ---------- */
+
+test("noise: every picture is its own, starts as speckles that tell nothing, and ends as the picture", () => {
+  for (const w of L.WISHES) assert.ok(w.rows.length === L.SIDE && w.rows.every((r) => /^[#.]{12}$/.test(r)), w.name);
+  const apart = (a, b) => a.rows.join("").split("").filter((c, i) => c !== b.rows.join("")[i]).length;
+  for (const a of L.WISHES) for (const b of L.WISHES) if (a !== b) assert.ok(apart(a, b) >= 30, `${a.name} and ${b.name} look alike: ${apart(a, b)}`);
+  const wished = new Set();
+  for (let k = 0; k < 500; k++) {
+    const p = L.makeNoise(Math.random);
+    wished.add(p.wish.name);
+    assert.ok(new Set(p.options).size === 4 && p.options.includes(p.wish));
+    const real = p.wish.rows.join("").split("").map((c) => c === "#");
+    const wrong = Array.from({ length: L.CLEANS + 1 }, (_, n) => L.cleaned(p, p.wish, n).filter((on, i) => on !== real[i]).length);
+    for (let n = 1; n <= L.CLEANS; n++) assert.ok(wrong[n] <= wrong[n - 1], "a clean never makes it worse");
+    assert.equal(wrong[L.CLEANS], 0);
+    for (const o of p.options) assert.deepEqual(L.cleaned(p, o, 0), p.speckles, "at first the speckles are the same, whatever the wish");
+  }
+  assert.equal(wished.size, L.WISHES.length);
+});

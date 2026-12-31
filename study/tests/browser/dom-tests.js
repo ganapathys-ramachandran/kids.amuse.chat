@@ -428,6 +428,48 @@
     }
   });
 
+  /* ---------- Out of the noise ---------- */
+
+  test("noise: cleaning helps, a wrong guess is gentle, and the same speckles make another picture", async () => {
+    const { CLEANS, cleaned } = window.IdlyLogic;
+    await goTo("l5clean");
+    const w = $$("#log .noise").pop();
+    const line = () => $(".bot-line", w).textContent;
+    const shown = () => $$(".speckles i", w).map((c) => c.className === "on");
+    const looksLike = (wish, n) => eq(shown().join(), cleaned(w.puzzle, wish, n).join(), `${wish.name} after ${n}`);
+    const choice = (o) => $$(".choices button", w).find((b) => b.textContent === o.name);
+    const { wish, options } = w.puzzle;
+    looksLike(wish, 0);
+    btn(w, /Clean a bit/).click();
+    assert(/^Cleaned 1 of 6/.test(line()), line());
+    looksLike(wish, 1);
+    const other = options.find((o) => o !== wish);
+    choice(other).click();
+    assert(/^Not that one/.test(line()) && choice(other).disabled, line());
+    looksLike(wish, 2);
+    choice(wish).click();
+    assert(/^Yes, after 2 cleans!/.test(line()), line());
+    looksLike(wish, CLEANS);
+    assert(!choice(other).disabled, "every wish can be tried now");
+    choice(other).click();
+    assert(line().includes(other.name), line());
+    const end = Date.now() + 20000;
+    while (shown().join() !== cleaned(w.puzzle, other, CLEANS).join()) {
+      assert(Date.now() < end, "the other picture never came");
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    eq(choice(other).getAttribute("aria-pressed"), "true");
+    btn(w, /New speckles/).click();
+    looksLike(w.puzzle.wish, 0);
+    for (let i = 1; i <= CLEANS; i++) btn(w, /Clean a bit/).click();
+    assert(/^All clean/.test(line()), line());
+    btn(w, /Clean a bit/).click();
+    assert(/Which one is it/.test(line()), "still waiting for a guess");
+    for (const o of w.puzzle.options) if (o !== w.puzzle.wish) choice(o).click();
+    choice(w.puzzle.wish).click();
+    assert(/after 6 cleans/.test(line()), "it always ends well");
+  });
+
   /* ---------- Fair or unfair ---------- */
 
   const biasWidget = () => $$("#log .widget").filter((w) => $(".seen", w)).pop();

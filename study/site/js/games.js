@@ -413,5 +413,109 @@
     return card;
   }
 
-  root.IdlyGames = { teach, words, bias, pixels, neuron, el };
+  /* ---------- Out of the noise ---------- */
+
+  function noise(opts) {
+    const { CLEANS, makeNoise, cleaned } = root.IdlyLogic;
+    const solved = (opts && opts.solved) || (() => {});
+    const rand = (opts && opts.rand) || Math.random;
+    const cleansText = (n) => (n === 1 ? "1 clean" : `${n} cleans`);
+    let puzzle = null;
+    let cleans = 0;
+    let found = false;
+    let timer = 0;
+
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
+    const board = el("div", { className: "speckles", role: "img" });
+    const choices = el("div", { className: "choices" });
+    const main = el("button", { type: "button", className: "btn small" });
+    const card = el("div", { className: "widget noise" }, el("h3", { textContent: "Out of the noise 📺" }), line, el("div", { className: "noise-row" }, board, choices), el("div", { className: "row-buttons" }, main));
+
+    function paint(wish) {
+      const on = cleaned(puzzle, wish, cleans);
+      [...board.children].forEach((cell, i) => (cell.className = on[i] ? "on" : ""));
+      const done = cleans === CLEANS;
+      board.setAttribute("aria-label", found && done ? `A picture made of squares: ${wish.name}` : `Speckles, cleaned ${cleans} of ${CLEANS} times`);
+    }
+    function clean() {
+      cleans = Math.min(CLEANS, cleans + 1);
+      paint(puzzle.wish);
+    }
+
+    function choose(option, button) {
+      if (found) return wishFor(option, button);
+      if (option !== puzzle.wish) {
+        button.disabled = true;
+        const next = [...choices.children].find((b) => !b.disabled);
+        if (document.activeElement === document.body || document.activeElement === button) next.focus({ preventScroll: true });
+        const more = cleans < CLEANS;
+        clean();
+        line.textContent = `Not that one! ${more ? "I cleaned a bit more. Look again." : "It's all clean now. Look again."}`;
+        return;
+      }
+      found = true;
+      const after = cleans;
+      cleans = CLEANS;
+      paint(puzzle.wish);
+      for (const b of choices.children) {
+        b.disabled = false;
+        pressed(b, b === button);
+      }
+      line.textContent = `Yes, after ${cleansText(after)}! 🎉 Now tap another wish.`;
+      main.textContent = "🔀 New speckles";
+      solved();
+    }
+
+    // The same speckles, cleaned toward another wish: what the words of a prompt do.
+    function wishFor(option, button) {
+      clearInterval(timer);
+      for (const b of choices.children) pressed(b, b === button);
+      line.textContent = `Same speckles, but now the wish is ${option.name}!`;
+      cleans = calm ? CLEANS : 0;
+      paint(option);
+      if (calm) return;
+      timer = setInterval(() => {
+        cleans++;
+        paint(option);
+        if (cleans >= CLEANS || !card.isConnected) clearInterval(timer);
+      }, 350);
+    }
+
+    function begin() {
+      clearInterval(timer);
+      puzzle = makeNoise(rand);
+      card.puzzle = puzzle; // read-only hook for the browser tests
+      cleans = 0;
+      found = false;
+      board.replaceChildren(...puzzle.speckles.map(() => el("i")));
+      choices.replaceChildren(
+        ...puzzle.options.map((option) => {
+          const b = el("button", { type: "button", textContent: option.name });
+          b.addEventListener("click", () => {
+            choose(option, b);
+            reveal(line); // somebody who scrolled down still sees what I say
+          });
+          return b;
+        })
+      );
+      paint(puzzle.wish);
+      main.textContent = "🧹 Clean a bit";
+      line.textContent = "What will these speckles be? Clean a bit, and guess early!";
+    }
+
+    main.addEventListener("click", () => {
+      reveal(line);
+      if (found) return begin();
+      if (cleans === CLEANS) {
+        line.textContent = "It's all clean! Which one is it?";
+        return;
+      }
+      clean();
+      line.textContent = cleans === CLEANS ? "All clean! Which one is it?" : `Cleaned ${cleans} of ${CLEANS}. Can you see it yet?`;
+    });
+    begin();
+    return card;
+  }
+
+  root.IdlyGames = { teach, words, bias, pixels, neuron, noise, el };
 })(this);

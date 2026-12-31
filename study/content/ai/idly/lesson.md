@@ -4,7 +4,7 @@ start: start
 narrator: idly
 count: /study/ai
 graduated: l12grad
-widgets: teach | words | bias | pixels | neuron
+widgets: teach | words | bias | pixels | neuron | noise
 order: 1
 page: ai
 pageTitle: Lesson 1: AI

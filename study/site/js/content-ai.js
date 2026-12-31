@@ -13,7 +13,8 @@
   "words",
   "bias",
   "pixels",
-  "neuron"
+  "neuron",
+  "noise"
  ],
  "characters": {
   "idly": {
@@ -119,6 +120,7 @@
     "what",
     "where",
     "games",
+    "moregames",
     "bias",
     "biasExplain",
     "pixels",
@@ -311,6 +313,7 @@
    "scenes": [
     "level5",
     "l5noise",
+    "l5clean",
     "l5music",
     "l5artists",
     "l5creditQ",
@@ -1019,12 +1022,27 @@
      "to": "bias"
     },
     {
-     "label": "Draw for Idly",
-     "to": "pixels"
-    },
-    {
      "label": "Train a brain cell",
      "to": "l6train"
+    },
+    {
+     "label": "Out of the noise",
+     "to": "l5clean"
+    },
+    {
+     "label": "More games",
+     "to": "moregames"
+    }
+   ]
+  },
+  "moregames": {
+   "say": [
+    "More games, coming up! 🎲"
+   ],
+   "replies": [
+    {
+     "label": "Draw for Idly",
+     "to": "pixels"
     },
     {
      "label": "Spot the fake!",
@@ -1033,6 +1051,14 @@
     {
      "label": "Pongal's quiz",
      "to": "quiz1"
+    },
+    {
+     "label": "The first games",
+     "to": "games"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
     }
    ]
   },
@@ -2980,12 +3006,36 @@
    ],
    "replies": [
     {
+     "label": "Let me clean some noise",
+     "to": "l5clean"
+    },
+    {
      "label": "AI music and stories",
      "to": "l5music"
     },
     {
      "label": "Chapter 5 start",
      "to": "level5"
+    }
+   ]
+  },
+  "l5clean": {
+   "who": "idly",
+   "say": [
+    "Here's a square full of speckles. 📺 Nobody can tell what it will be… not even me!",
+    {
+     "widget": "noise"
+    },
+    "I don't *find* a picture hiding in the speckles. I clean them toward the words I was given. New words, new picture! 🎨"
+   ],
+   "replies": [
+    {
+     "label": "AI music and stories",
+     "to": "l5music"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
     }
    ]
   },
