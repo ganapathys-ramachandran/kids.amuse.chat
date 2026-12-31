@@ -42,7 +42,19 @@
   /* ---------- Tiffin gang memory match ---------- */
 
   const MEMORY_FACES = Object.freeze(["idly", "dosa", "poori", "vada", "pongal", "botty"]);
-  const MEMORY_NAMES = Object.freeze({ idly: "Idly", dosa: "Dosai", poori: "Poori", vada: "Vadai", pongal: "Pongal", botty: "Botty" });
+  // Everybody who can be on a card: the name (short, for a narrow card), how they say hello, and where they're from.
+  const MEMORY_FRIENDS = Object.freeze({
+    idly: ["Idly", "Vanakkam", "South India"], dosa: ["Dosai", "Vanakkam", "South India"], poori: ["Poori", "Namaste", "India"],
+    vada: ["Vadai", "Vanakkam", "South India"], pongal: ["Pongal", "Vanakkam", "Tamil Nadu"], botty: ["Botty", "Beep boop", "a box of old bolts"],
+    churro: ["Churro", "¡Hola", "Spain"], brezel: ["Brezel", "Hallo", "Germany"], bao: ["Bao", "Nǐ hǎo", "China"], taco: ["Taco", "¡Hola", "Mexico"],
+    falafel: ["Falafel", "Marhaba", "Egypt"], onigiri: ["Onigiri", "Konnichiwa", "Japan"], injera: ["Injera", "Selam", "Ethiopia"],
+    pierog: ["Pieróg", "Cześć", "Poland"], pizza: ["Pizza", "Ciao", "Italy"], baguette: ["Baguette", "Bonjour", "France"],
+  });
+  const MEMORY_NAMES = Object.freeze(Object.fromEntries(Object.entries(MEMORY_FRIENDS).map(([id, f]) => [id, f[0]])));
+  const memoryHello = (id) => `${MEMORY_FRIENDS[id][1]}! says ${MEMORY_FRIENDS[id][0]}, from ${MEMORY_FRIENDS[id][2]}.`;
+  const MEMORY_LEVELS = Object.freeze({ Beginner: 6, Intermediate: 8, Advanced: 10 }); // pairs; the cards are four in a row
+  // The home gang for a first game; after that anybody may come.
+  const memoryFaces = (pairs, rand, first) => (first && pairs === MEMORY_FACES.length ? MEMORY_FACES : shuffle(Object.keys(MEMORY_FRIENDS), rand).slice(0, pairs));
 
   // `up` = the cards face up right now (0, 1 or 2 of them); `matched` = cards in found pairs.
   function newMemory(rand, faces = MEMORY_FACES) {
@@ -133,7 +145,7 @@
   const api = {
     seeded, shuffle,
     mazeKind, mazeStars,
-    MEMORY_FACES, MEMORY_NAMES, newMemory, flip, closeMiss, memoryStars, PEOPLE, newTeam, teamAfter, leaders,
+    MEMORY_FACES, MEMORY_FRIENDS, MEMORY_NAMES, MEMORY_LEVELS, memoryFaces, memoryHello, newMemory, flip, closeMiss, memoryStars, PEOPLE, newTeam, teamAfter, leaders,
     SPOT_ANSWERS, spotRounds, spotRight,
     PADS, MAX_BEATS, beatsFor, rhythmPattern, checkTaps,
   };

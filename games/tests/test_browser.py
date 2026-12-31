@@ -92,7 +92,7 @@ class BrowserTests(unittest.TestCase):
         self.check("maze", 6)
 
     def test_memory(self):
-        self.check("memory", 5)
+        self.check("memory", 6)
 
     def test_spot(self):
         self.check("spot", 5)

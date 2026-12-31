@@ -183,6 +183,26 @@
       button("🧒").click();
     });
 
+    test("levels: more cards, new friends, a face for each, and every pair says hello", async () => {
+      const G = window.GamesLogic;
+      for (const [name, pairs] of Object.entries(G.MEMORY_LEVELS)) {
+        button(name).click();
+        eq([window.MemoryGame.level(), cards().length, button(name).getAttribute("aria-pressed")], [name, pairs * 2, "true"]);
+        const all = pairsOf();
+        for (const [a, b] of all.slice(0, -1)) {
+          cards()[a].click();
+          const face = $(".face, .botty", cards()[a]);
+          assert(["botty", "idly"].includes(state().deck[a]) || getComputedStyle(face).borderBottomColor !== "rgb(224, 164, 58)", `no face for ${state().deck[a]}`);
+          cards()[b].click();
+          eq($(".bot-line").textContent, `👋 ${G.memoryHello(state().deck[a])}`);
+        }
+        for (const i of all[pairs - 1]) cards()[i].click();
+        assert($(".bot-line").textContent.endsWith(`All ${pairs} pairs in ${pairs} moves!`), $(".bot-line").textContent);
+      }
+      button("Beginner").click();
+      noNull();
+    });
+
     test("two people: a pair is another go, a miss passes the phone, and everyone is cheered", async () => {
       assert(!shown($(".players", stage)), "no scores when alone");
       button("🐘🦚").click();

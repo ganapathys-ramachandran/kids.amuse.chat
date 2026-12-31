@@ -1,4 +1,4 @@
-// Tiffin gang memory match: flip two cards, find the pairs. Alone, or two or three people passing one phone.
+// Tiffin gang memory match: flip two cards, find the pairs, and hear each friend say hello. Alone, or two or three people passing one phone.
 (function (root) {
   "use strict";
   const G = root.GamesLogic;
@@ -12,6 +12,8 @@
   let cards = [];
   let busy = false;
   let team = G.newTeam(1);
+  let level = "Beginner";
+  let games = 0;
   let first = 0; // who starts, when people play together
 
   // Who plays: the buttons show it, so nobody has to read.
@@ -23,10 +25,23 @@
     });
     return b;
   });
+  const levels = Object.keys(G.MEMORY_LEVELS).map((name) => {
+    const b = el("button", { type: "button", className: "btn small", textContent: name });
+    b.addEventListener("click", () => {
+      if (busy) return;
+      level = name;
+      start(team.pairs.length, 0);
+    });
+    return b;
+  });
   const scores = el("p", { className: "players" });
   const together = () => team.pairs.length > 1;
 
   function drawTeam() {
+    for (const b of levels) {
+      b.classList.toggle("ghost", b.textContent !== level);
+      b.setAttribute("aria-pressed", String(b.textContent === level));
+    }
     teams.forEach((b, i) => {
       const on = i + 1 === team.pairs.length;
       b.classList.toggle("ghost", !on);
@@ -70,7 +85,7 @@
     const who = G.PEOPLE[team.turn];
     if (event !== "miss") team = G.teamAfter(team, event); // after a miss the turn passes once the cards are back
     if (together()) drawTeam();
-    if (event === "match") say(line, together() ? `A pair! 🎉 ${who.token} ${who.name} gets another go.` : `A pair! 🎉 Moves: ${state.moves}`);
+    if (event === "match") say(line, together() ? `${G.memoryHello(state.deck[i])} ${who.token} ${who.name} gets another go!` : `👋 ${G.memoryHello(state.deck[i])}`);
     else if (event === "flip") line.textContent = `Now find its partner…${together() ? "" : ` Moves: ${state.moves}`}`;
     else if (event === "miss") {
       line.textContent = `Not a pair. Remember where they are!${together() ? "" : ` Moves: ${state.moves}`}`;
@@ -97,7 +112,11 @@
     first = starter;
     team = G.newTeam(count, first);
     drawTeam();
-    state = G.newMemory(rand);
+    state = G.newMemory(rand, G.memoryFaces(G.MEMORY_LEVELS[level], rand, !games));
+    games++;
+    const rows = state.deck.length / 4;
+    board.style.setProperty("--rows", rows);
+    board.style.setProperty("--room", { 3: "19rem", 4: "10.2rem", 5: "12rem" }[rows]); // what else is on the screen with the cards (styles.css)
     busy = false;
     again.hidden = true;
     cards = state.deck.map((_, i) => {
@@ -109,10 +128,11 @@
     const p = G.PEOPLE[team.turn];
     line.textContent = together() ? `Pick an animal each. A pair means another go! ${p.token} ${p.name} starts.` : "Tap a card to flip it.";
     draw();
+    if (games > 1) root.GamesUI.inSight(board);
   }
 
   again.addEventListener("click", () => start(team.pairs.length, first + 1)); // the next one starts
-  stage.replaceChildren(el("div", { className: "row-buttons teams", role: "group", "aria-label": "Who is playing?" }, ...teams), scores, board, line, el("div", { className: "row-buttons" }, again));
+  stage.replaceChildren(el("div", { className: "row-buttons levels" }, ...levels), el("div", { className: "row-buttons teams", role: "group", "aria-label": "Who is playing?" }, ...teams), scores, board, line, el("div", { className: "row-buttons" }, again));
   start(1, 0);
-  root.MemoryGame = { state: () => state, team: () => team }; // read-only hook for the browser tests
+  root.MemoryGame = { state: () => state, team: () => team, level: () => level }; // read-only hook for the browser tests
 })(typeof window !== "undefined" ? window : undefined);

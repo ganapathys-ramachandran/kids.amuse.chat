@@ -46,6 +46,28 @@ test("memory deck: every face twice, shuffled, nothing face up or matched", () =
   for (const f of G.MEMORY_FACES) assert.ok(G.MEMORY_NAMES[f], f);
 });
 
+test("memory: three levels, sixteen friends, the home gang first, then somebody new", () => {
+  assert.deepEqual(Object.values(G.MEMORY_LEVELS), [6, 8, 10]);
+  const all = Object.keys(G.MEMORY_FRIENDS);
+  assert.equal(all.length, 16);
+  const rand = G.seeded(7);
+  assert.deepEqual(G.memoryFaces(6, rand, true), G.MEMORY_FACES, "the first game");
+  const met = new Set();
+  for (let i = 0; i < 40; i++) {
+    for (const pairs of Object.values(G.MEMORY_LEVELS)) {
+      const faces = G.memoryFaces(pairs, rand, false);
+      assert.equal(new Set(faces).size, pairs);
+      faces.forEach((f) => met.add(f));
+    }
+  }
+  assert.deepEqual([...met].sort(), all.slice().sort(), "everybody comes sooner or later");
+  for (const id of all) {
+    assert.ok(G.MEMORY_NAMES[id].length <= 8, `${id}: too long for a narrow card`);
+    assert.ok(G.memoryHello(id).length <= 52, G.memoryHello(id));
+  }
+  assert.equal(G.memoryHello("injera"), "Selam! says Injera, from Ethiopia.");
+});
+
 test("memory: flip, miss, close, match, done; illegal flips are ignored", () => {
   let s = G.newMemory(G.seeded(3), ["a", "b"]);
   const pos = (id) => s.deck.map((x, i) => (x === id ? i : -1)).filter((i) => i >= 0);

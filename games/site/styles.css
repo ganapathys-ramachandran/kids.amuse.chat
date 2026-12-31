@@ -89,6 +89,32 @@ a { color: var(--accent); }
 /* Pongal: a cosy bowl */
 .face-pongal { --body: #fff1b8; --edge: #d4a017; width: 2em; height: 1.3em; border-radius: 0.3em 0.3em 1.1em 1.1em; }
 
+/* Vegetarian food friends from other countries. */
+/* Churro, Spain: a ridged, sugary stick */
+.face-churro { --edge: #9a5a1c; width: 2.6em; height: 0.95em; border-radius: 0.3em; transform: rotate(8deg); background: repeating-linear-gradient(0deg, #d99a4e 0 0.14em, #e8b36c 0.14em 0.28em); }
+/* Brezel, Germany: eyes in the two big holes */
+.face-brezel {
+  --edge: #6b3810; width: 2.1em; height: 1.7em; gap: 0.62em; border-radius: 50% 50% 45% 45% / 45% 45% 55% 55%; padding-bottom: 0.25em;
+  background: radial-gradient(circle at 29% 42%, #fff3dc 0 0.3em, transparent 0.33em), radial-gradient(circle at 71% 42%, #fff3dc 0 0.3em, transparent 0.33em),
+    radial-gradient(circle at 50% 84%, #fff3dc 0 0.17em, transparent 0.2em), #b0682c;
+}
+/* Bao, China: a steamed bun with a twist on top */
+.face-bao { --edge: #b9a27f; width: 1.9em; height: 1.55em; border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%; padding-top: 0.25em; background: repeating-conic-gradient(from 126deg at 50% 0, #fffaf0 0 15deg, #e3d3b8 15deg 18deg); }
+/* Taco, Mexico: a folded shell with green on top */
+.face-taco { --edge: #a86a12; width: 2.2em; height: 1.35em; border-radius: 1.1em 1.1em 0.25em 0.25em; background: radial-gradient(ellipse at 50% 115%, #f2c14e 0 76%, #6aa92f 78%); }
+/* Falafel, Egypt: crispy, with green specks */
+.face-falafel { --edge: #5f3d14; width: 1.7em; height: 1.6em; background: radial-gradient(circle at 25% 28%, #6b8e23 0 0.09em, transparent 0.11em), radial-gradient(circle at 72% 78%, #6b8e23 0 0.09em, transparent 0.11em), radial-gradient(circle at 35% 80%, #6b8e23 0 0.08em, transparent 0.1em), #b98238; }
+/* Onigiri, Japan: a rounded triangle in a seaweed jacket */
+.face-onigiri { --edge: #8d8f86; width: 1.9em; height: 1.75em; border-radius: 50% 50% 28% 28% / 80% 80% 22% 22%; background: linear-gradient(#fffefa 66%, #2f4a35 68%); }
+/* Injera, Ethiopia: big, soft and full of tiny holes */
+.face-injera { --edge: #94744a; width: 2.4em; height: 1.5em; background: radial-gradient(circle, #b8966a 0 0.045em, transparent 0.06em) 0 0 / 0.32em 0.32em, #dfc6a0; }
+/* Pieróg, Poland: half a circle with a crimped edge */
+.face-pierog { --edge: #c08f3c; width: 2.2em; height: 1.3em; border-radius: 0.2em 0.2em 1.1em 1.1em; border-style: dashed; border-top-style: solid; background: #fbe9bd; }
+/* Baguette, France: long and golden, with cuts across the top */
+.face-baguette { --edge: #8f5a1e; width: 2.7em; height: 1.05em; border-radius: 1em / 0.55em; transform: rotate(-7deg); background: repeating-linear-gradient(115deg, #dc9f4f 0 0.42em, #f7dfae 0.42em 0.56em); }
+/* Margherita, Italy: a slice, crust up */
+.face-pizza { --edge: #b5651d; width: 1.9em; height: 1.75em; border-width: 0.3em 0.1em 0.1em; border-radius: 28% 28% 50% 50% / 16% 16% 84% 84%; background: radial-gradient(circle at 24% 22%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 56% 78%, #d6402b 0 0.15em, transparent 0.17em), radial-gradient(circle at 74% 20%, #3f8f2f 0 0.1em, transparent 0.12em), #ffd76a; }
+
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
@@ -173,6 +199,8 @@ a.corner:hover { border-color: var(--accent); }
   font: inherit; font-weight: 800; cursor: pointer; transition: transform 0.15s, background-color 0.15s;
 }
 .card .back { font-size: 1.6rem; margin: 0; }
+.memory { scroll-margin: 4.2rem 0 6rem; } /* the header above, the words below */
+.memory .card { width: 100%; min-height: 0; max-height: calc((100vh - var(--room, 19rem)) / var(--rows, 3)); max-height: calc((100svh - var(--room, 19rem)) / var(--rows, 3)); } /* all the cards and the words on one screen */
 .card.up { background: var(--bg); color: var(--fg); transform: rotateY(0); }
 .card.matched { border-color: var(--good); opacity: 0.85; }
 .card .name { font-size: 0.8rem; }
@@ -704,7 +732,8 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game > :is(.chess, .sudoku, .ladders, .quilt, .trail, .rangoli), #game > div > .word-grid, .snake-board { width: 100%; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
   .play-box:has(> .snake-board) { width: 100%; max-width: min(100%, 100vh - 1rem); max-width: min(100%, 100svh - 1rem); }
   #game > .memory { width: 100%; max-width: 75vh; max-width: 75svh; gap: 0.3rem; }
-  .memory .card { aspect-ratio: auto; height: calc(25vh - 0.6rem); height: calc(25svh - 0.6rem); gap: 0; }
+  #game > .memory { scroll-margin: 0.3rem 0; }
+  .memory .card { aspect-ratio: auto; max-height: none; height: calc((100vh - 2.6rem) / max(4, var(--rows, 3))); height: calc((100svh - 2.6rem) / max(4, var(--rows, 3))); gap: 0; }
   .cb { font-size: 1.6rem; }
   .game > .robot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 1rem; align-items: start; }
   .game > .robot > :not(.robot-grid) { grid-column: 2; min-width: 0; }
