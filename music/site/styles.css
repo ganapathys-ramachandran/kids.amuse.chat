@@ -317,7 +317,8 @@ button { font: inherit; color: inherit; }
   border: 2px solid var(--rule); background: transparent; border-radius: 999px; padding: 0.1em 0.75em;
   font-size: 0.8rem; min-height: 32px; cursor: pointer; color: var(--muted);
 }
-.tidy[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); }
+.tidy[aria-pressed="true"], #loop-oops { border-color: var(--accent); color: var(--fg); }
+#loop-oops { font-weight: 700; }
 .tidy[aria-pressed="true"]::before { content: "✓ "; color: var(--accent); }
 .loop-status { margin: 0.25rem 0 0.35rem; font-size: 0.85rem; color: var(--muted); min-height: 1.3em; }
 .loop-buttons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; }

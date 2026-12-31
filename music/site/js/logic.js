@@ -279,6 +279,16 @@
     return ev;
   }
 
+  /** The newest sound that was played, not a square of the Beat maker (those have their own switch). */
+  const lastPlayed = (loop) => loop.events.filter((ev) => !ev.grid).pop() || null;
+
+  /** Takes back the newest played sound: one wrong note needn't cost the whole loop. Returns it, or null. */
+  function takeBack(loop) {
+    const ev = lastPlayed(loop);
+    if (ev) loop.events.splice(loop.events.indexOf(ev), 1);
+    return ev;
+  }
+
   /** How long a recorded note lasts, from key down to key up, kept between a blip and the whole loop. */
   const noteLength = (loop, seconds) => Math.min(loop.len, Math.max(0.08, Number.isFinite(seconds) ? seconds : 0.3));
 
@@ -798,7 +808,7 @@
     KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, nextInstrument, pct, knobParams, faderGain, knobWord,
     LOOP, TEMPO_MIN, TEMPO_MAX, BAR_CHOICES, beatSeconds, loopBeats, loopSeconds, stepSeconds, quantize,
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
-    clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
+    clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, lastPlayed, takeBack, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,

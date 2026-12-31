@@ -1242,6 +1242,16 @@
     setStatus(`It's back! ${loop.events.length === 1 ? "1 sound" : `${loop.events.length} sounds`} ready to play.`);
   }
 
+  function oops() {
+    if (!L.takeBack(loop)) return;
+    const n = loop.events.length;
+    if (!n && !state.recording) stopTransport(); // nothing left to go round
+    updateLoopUi();
+    if (!L.lastPlayed(loop)) $("loop-record").focus(); // the button has just gone from under the finger
+    if (n) setStatus(`Took back the last sound. ${n} left.`);
+    else setStatus(state.recording ? "Took it back. Still recording: play something!" : "Took it back. The loop is empty again.");
+  }
+
   function updateLoopUi() {
     const n = loop.events.length;
     const running = L.isRunning(loop);
@@ -1255,6 +1265,7 @@
     $("loop-clear").replaceChildren(el("span", "", undo ? "↶" : "✕"), undo ? " Undo" : " Clear");
     $("loop-clear").firstChild.setAttribute("aria-hidden", "true");
     $("loop-save").disabled = n === 0 || saving;
+    $("loop-oops").hidden = !L.lastPlayed(loop);
     $("loop-tidy").setAttribute("aria-pressed", String(state.tidy));
     const sounds = n === 1 ? "1 sound" : `${n} sounds`;
     if (n >= loop.cfg.maxEvents) setStatus(`Loop is full (${sounds})! Clear it to start fresh.`);
@@ -1301,6 +1312,7 @@
     $("loop-stop").addEventListener("click", stop);
     $("loop-clear").addEventListener("click", clearOrUndo);
     $("loop-save").addEventListener("click", saveSong);
+    $("loop-oops").addEventListener("click", oops);
     $("loop-tidy").addEventListener("click", () => {
       state.tidy = !state.tidy;
       updateLoopUi();

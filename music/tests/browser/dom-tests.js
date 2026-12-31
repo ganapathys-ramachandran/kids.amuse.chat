@@ -403,6 +403,38 @@
     eq(app.loop.startedAt, null, "Play does nothing on an empty loop");
   });
 
+  test("Oops! takes back one played sound at a time, and leaves the Beat maker's squares alone", async () => {
+    fresh();
+    const b = $("#loop-oops");
+    assert(b.hidden, "an empty loop has nothing to take back");
+    $("#step-snare-4").click();
+    const squares = app.loop.events.length;
+    assert(squares > 0 && b.hidden, "squares have their own switch");
+    $("#loop-record").click();
+    await sleep(300);
+    key("keydown", "Digit1");
+    await sleep(100);
+    key("keydown", "KeyG");
+    key("keyup", "KeyG");
+    eq(app.loop.events.length, squares + 2);
+    assert(!b.hidden, "something was played");
+    b.click();
+    eq(app.loop.events.length, squares + 1);
+    eq(app.loop.events.filter((ev) => ev.type === "note").length, 0, "the newest one went");
+    eq($("#loop-status").textContent, `Took back the last sound. ${squares + 1} left.`);
+    assert(app.loop.startedAt !== null && $("#loop-record").getAttribute("aria-pressed") === "true", "still recording");
+    b.click();
+    eq(app.loop.events.length, squares);
+    assert(app.loop.events.every((ev) => ev.grid) && b.hidden, "only squares are left");
+    eq(document.activeElement.id, "loop-record");
+    $("#step-snare-4").click();
+    key("keydown", "Digit1");
+    $("#loop-record").click();
+    b.click();
+    eq(app.loop.startedAt, null, "an empty loop stops going round");
+    eq($("#loop-status").textContent, "Took it back. The loop is empty again.");
+  });
+
   test("record a beat and a note; they come back round at the same spot in the loop", async () => {
     fresh();
     $("#loop-record").click();
