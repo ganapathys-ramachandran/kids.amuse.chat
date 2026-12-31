@@ -9,7 +9,7 @@
 (function (root) {
   "use strict";
 
-  const GROUPS = Object.freeze({ new: "✨ New", animals: "🐾 Animals", stories: "📖 From the stories", music: "🎵 Music", go: "🚂 Go", places: "🏡 Outdoors", festive: "🎉 Festive", yummy: "🍦 Yummy" });
+  const GROUPS = Object.freeze({ new: "🔀 New every time", animals: "🐾 Animals", stories: "📖 From the stories", music: "🎵 Music", go: "🚂 Go", places: "🏡 Outdoors", festive: "🎉 Festive", yummy: "🍦 Yummy" });
 
   // The peacock's open tail: long feathers from behind its body (each with an eye), and a row of short ones in front.
   function feathers(t) {
@@ -771,6 +771,22 @@
         ...t.move("bob", null, ...holes, ...dove(42, 122), ...dove(120, 110), ...dove(192, 110), ...dove(256, 122), ...dove(150, 62), ...dove(82, 66)),
         t.path("M 62 274 Q 44 274 46 252 Q 48 230 70 232 Q 92 236 92 274 Z"), t.circle(48, 224, 9), t.circle(78, 222, 11), t.path("M 86 244 Q 60 252 40 242 Q 48 220 70 222 Q 86 226 86 244 Z"), t.circle(41, 242, 5), t.circle(60, 234, 4), // a mouse friend waits
         ...t.move("wag", [90, 268], t.path("M 88 262 Q 116 274 124 248 L 132 252 Q 124 286 86 274 Z")),
+      ];
+    } },
+    tailchair: { label: "🐒 Tail chair", group: "stories", story: "ramayana/angadas-foot", draw: (t) => { // nobody gave Angada a chair, so he rolled one out of his tail
+      const pillar = (x) => [t.rect(x - 14, 44, 28, 212), t.rect(x - 21, 28, 42, 18), t.rect(x - 21, 244, 42, 18)];
+      const lamp = (x) => t.move("sway", [x, 0], t.rect(x - 2, 0, 4, 30), t.path(`M ${x} 20 Q ${x + 18} 44 ${x} 52 Q ${x - 18} 44 ${x} 20 Z`), t.path(`M ${x - 16} 48 L ${x + 16} 48 Q ${x + 14} 68 ${x} 70 Q ${x - 14} 68 ${x - 16} 48 Z`));
+      return [
+        t.sky(), t.ground(252), ...pillar(30), ...pillar(270), ...lamp(82), ...lamp(218),
+        ...t.move("wag", [206, 200], t.path("M 196 204 Q 244 196 236 156 Q 230 136 212 142 Q 200 150 210 162 Q 217 162 215 154 Q 226 154 224 168 Q 222 186 194 188 Z")), // the end of the tail
+        ...[270, 248, 226, 204].map((y, i) => t.ellipse(150, y, 68 - i * 4, 19)), // rolled round and round
+        t.ellipse(150, 152, 32, 42), t.ellipse(150, 156, 19, 28),
+        t.ellipse(122, 186, 24, 13), t.ellipse(178, 186, 24, 13), t.ellipse(108, 204, 11, 16), t.ellipse(192, 204, 11, 16), // knees and feet
+        t.path("M 124 124 Q 98 142 112 178 Q 120 184 127 176 Q 120 154 134 142 Z"), t.path("M 176 124 Q 202 142 188 178 Q 180 184 173 176 Q 180 154 166 142 Z"),
+        t.circle(116, 90, 13), t.circle(184, 90, 13), t.circle(115, 90, 7), t.circle(185, 90, 7),
+        t.circle(150, 88, 32), t.path("M 150 80 Q 136 66 127 82 Q 124 94 130 104 Q 150 124 170 104 Q 176 94 173 82 Q 164 66 150 80 Z"), // head and face
+        t.circle(140, 86, 5), t.circle(160, 86, 5), t.ellipse(150, 96, 5, 3), t.path("M 137 102 Q 150 107 163 102 Q 150 118 137 102 Z"),
+        ...t.move("twinkle", null, t.path("M 124 66 L 118 34 L 136 48 L 150 24 L 164 48 L 182 34 L 176 66 Q 150 56 124 66 Z"), t.circle(150, 49, 6)),
       ];
     } },
     veena: { label: "🪕 Veena", group: "music", draw: (t) => [

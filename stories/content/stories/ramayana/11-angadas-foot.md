@@ -7,6 +7,7 @@ ask: When did you say no, even though everybody else said yes?
 riddle: A whole hall full of strong men pulled at me, and I didn't move one bit. What am I?
 hint: You have two of them. Angada needed only one.
 answer: foot
+colour: tailchair
 credit: The foot nobody could lift is told in later Ramayanas, such as the one by Tulsidas, and in village plays. In the oldest one, by Valmiki, Angada takes the message to Ravana too. The jokes, and what Angada says at the very end, are ours.
 ---
 
