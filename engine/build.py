@@ -44,7 +44,7 @@ TEMPLATE = ROOT / "engine" / "templates" / "lesson.html"
 STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
-UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "retell", "retellHow", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
+UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "retell", "retellHow", "mix", "mixHow", "mixNo", "mixDone", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
            "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "tonightMore", "animalsHeading", "animalsHow", "animals", "bookshelf")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
@@ -840,7 +840,7 @@ def stories_for(part: Path) -> dict[Path, str]:
                           "colour": (f'        <p class="colour-it"><a class="btn small" href="{root}../art/colour/#{v["meta"]["colour"]}{"" if en else "-" + code}">'
                                      f'{esc(word("colour", code)).replace(" →", "&nbsp;→")}</a></p>\n' if v["meta"].get("colour") else ""),
                           "next": next_html, "count": count, "langs": lang_menu,
-                          "ui": esc(json.dumps({key: word(key, code) for key in ("back", "next")}, ensure_ascii=False)),
+                          "ui": esc(json.dumps({key: word(key, code) for key in ("back", "next", "mix", "mixHow", "mixNo", "mixDone")}, ensure_ascii=False)),
                           "lessonWord": esc(word("lesson", code)), "allStories": esc(word("allStories", code)),
                           "retold": esc(word("retold", code))}
                 here = f'{ADDRESS}/{site["part"]}/{book["id"]}/{story["id"]}/' + ("" if en else f"{code}/")

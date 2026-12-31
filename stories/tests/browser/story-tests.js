@@ -116,8 +116,37 @@
     assert(back.disabled && document.activeElement === next, "at the start: Next");
   });
 
+  test("🔀 mixed-up pictures: tapped in order, a wrong one is only a hint, and then the whole story is back", async () => {
+    R.show(R.pages - 1);
+    const box = $(".retell");
+    box.open = true;
+    const words = () => box.querySelector("p").textContent;
+    const pics = () => $$(".retell li").map((li) => li.textContent);
+    const all = pics();
+    const usual = words();
+    button(L.mix).click();
+    const left = () => $$(".retell li button").filter((b) => !b.disabled);
+    const order = R.pages > 6 ? 6 : R.pages;
+    eq([left().length, words()], [order, L.mixHow]);
+    const want = all.filter((p) => left().some((b) => b.textContent === p)); // the story's own order
+    const wrong = left().find((b) => b.textContent !== want[0]);
+    wrong.click();
+    eq([words(), $$(".retell .wave").length, left().length], [L.mixNo, 0, order]);
+    wrong.click();
+    eq($(".retell .wave").textContent, want[0], "after two, the right one waves");
+    want.forEach((p, i) => {
+      left().find((b) => b.textContent === p).click();
+      if (i < want.length - 1) eq([left().length, $$(".retell .wave").length, left().includes(document.activeElement)], [order - 1 - i, 0, true], "by key, the focus goes on");
+    });
+    eq([pics(), words()], [all, L.mixDone], "all of them, in order, to tell the story");
+    button(L.mix).click();
+    box.open = false;
+    await new Promise((r) => setTimeout(r, 100));
+    eq([pics(), words()], [all, usual], "closed and opened: as it was");
+  });
+
   test("no reading aloud: no listen buttons, and the speech engine is never used", async () => {
-    eq($$("button").length, 2, "just Back and Next");
+    eq($$("button").map((b) => b.textContent), [L.mix, L.back, L.next], "no other buttons");
     assert(!/🔊|Read to me|படித்துக் காட்டு/.test(document.body.textContent), "no listen words");
     eq(speech.spoken, [], "nothing was spoken");
   });

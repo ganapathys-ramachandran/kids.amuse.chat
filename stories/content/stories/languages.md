@@ -15,6 +15,10 @@ for it is added here, its pages use the English words. {n} is a number.
 | talk | 💬 Talk about it: | 💬 பேசுவோம்: |
 | retell | 🎬 Now you tell it! | 🎬 இப்போது நீங்கள் சொல்லுங்கள்! |
 | retellHow | Follow the pictures, and tell the story to somebody in your own words. | படங்களை வரிசையாகப் பார்த்து, உங்கள் சொந்த வார்த்தைகளில் யாருக்காவது கதை சொல்லுங்கள். |
+| mix | 🔀 Mix them up | 🔀 படங்களைக் கலைத்துப் போடுங்கள் |
+| mixHow | What happened first? Tap the pictures in order. | எது முதலில் நடந்தது? படங்களை வரிசையாகத் தொடுங்கள். |
+| mixNo | Something else happened before that. | அதற்கு முன்பு வேறொன்று நடந்தது. |
+| mixDone | 🎉 That's how it went! Now tell it. | 🎉 கதை இப்படித்தான் நடந்தது! இப்போது நீங்கள் சொல்லுங்கள். |
 | riddle | ✍️ Do you remember? | ✍️ நினைவிருக்கிறதா? |
 | hint | 💡 Hint | 💡 குறிப்பு |
 | answer | 🔑 Answer | 🔑 விடை |

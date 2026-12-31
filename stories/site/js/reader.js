@@ -80,11 +80,83 @@
         if (Math.abs(dx) > 60) turn(dx < 0 ? 1 : -1);
       });
     }
+    mixUp(doc, main.querySelector(".retell"), T, el);
     show(0);
     return { show, page: () => at, pages: pages.length };
   }
 
-  const api = { start };
+  // 🔀 Under "Now you tell it!": a few of the story's pictures, mixed up, to tap in the order they happened. Six at most, always with
+  // the first and the last. A wrong tap is only a hint, and after two the right one waves.
+  const MOST = 6;
+  const some = (n) => (n <= MOST ? Array.from({ length: n }, (_, i) => i) : Array.from({ length: MOST }, (_, i) => Math.round((i * (n - 1)) / (MOST - 1))));
+  function mixed(list, rand) {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.min(i, Math.floor(rand() * (i + 1)));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out.every((x, i) => x === list[i]) ? out.reverse() : out; // never in the right order already
+  }
+
+  function mixUp(doc, box, T, el) {
+    const strip = box && box.querySelector("ol");
+    const how = box && box.querySelector("p");
+    if (!strip || !how) return;
+    const all = [...strip.children].map((li) => li.textContent);
+    const told = [...strip.children];
+    const usual = how.textContent;
+    const again = el("button", { type: "button", className: "btn ghost small", textContent: T("mix", "🔀 Mix them up") });
+    how.setAttribute("aria-live", "polite");
+    box.append(again);
+    again.addEventListener("click", () => {
+      const order = some(all.length).map((i) => all[i]);
+      let at = 0;
+      let misses = 0;
+      how.textContent = T("mixHow", "What happened first?");
+      strip.classList.add("mixed");
+      const buttons = mixed(order, Math.random).map((art) => {
+        const b = el("button", { type: "button", textContent: art });
+        b.addEventListener("click", (e) => {
+          const byKey = !e.detail; // a finger needs no ring round the next picture: it would look like a hint
+          if (b.disabled) return;
+          if (art !== order[at]) {
+            misses++;
+            how.textContent = T("mixNo", "Something else happened before that.");
+            if (misses > 1) buttons.find((x) => !x.disabled && x.textContent === order[at]).classList.add("wave");
+            return;
+          }
+          misses = 0;
+          at++;
+          for (const x of buttons) x.classList.remove("wave");
+          b.setAttribute("data-at", String(at));
+          b.disabled = true;
+          if (at < order.length) {
+            how.textContent = T("mixHow", "What happened first?");
+            if (byKey) buttons.find((x) => !x.disabled).focus({ preventScroll: true });
+            return;
+          }
+          how.textContent = T("mixDone", "🎉 That's how it went!");
+          strip.classList.remove("mixed");
+          strip.replaceChildren(...told);
+          if (byKey) again.focus({ preventScroll: true });
+        });
+        return b;
+      });
+      strip.replaceChildren(...buttons.map((b) => {
+        const li = el("li");
+        li.append(b);
+        return li;
+      }));
+    });
+    box.addEventListener("toggle", () => { // folded away and back: the whole story, in order
+      if (box.matches("[open]")) return;
+      strip.classList.remove("mixed");
+      strip.replaceChildren(...told);
+      how.textContent = usual;
+    });
+  }
+
+  const api = { start, some, mixed };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else if (root && root.document) root.StoryReader = start(root.document);
 })(typeof window !== "undefined" ? window : undefined);

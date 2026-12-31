@@ -27,6 +27,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 
 - **🎬 Now you tell it!** (loop, 2026-12-30: after a story a child could talk, answer and write, but not tell it back): the pages' own little pictures, numbered, in a closed `<details>` under the
   question. Made by `retell_html` in `engine/build.py` from the page headings, so every story has it with nothing to write. A page's emoji should therefore say what happens on it.
+  **🔀 Mix them up** (2026-12-31): six of them at most, mixed, to tap in the order they happened (`mixUp` in `reader.js`); a wrong tap is a hint, after two the right one is framed. Its words are `mix…` in `languages.md`.
 
 - **✍️ Do you remember?** (user, 2026-12-28: "Book view was great should be extended to stories as well"): optional `riddle:`, `hint:`,
   `answer:` (one word) in a story's front matter, every story, in English and Tamil. After the lesson: the riddle, hint and answer in closed `<details>`

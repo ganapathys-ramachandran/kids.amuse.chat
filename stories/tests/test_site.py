@@ -282,7 +282,7 @@ class StoriesSiteTests(unittest.TestCase):
             self.assertIn('<details class="lang-menu">', html, f"{rel}: a language menu")
             self.assertIn(f'<span class="on" lang="{code}" aria-current="true">', html, f"{rel}: the current language is marked")
             ui = json.loads(html_lib.unescape(re.search(r'data-ui="([^"]*)"', html).group(1)))
-            self.assertEqual(set(ui), {"back", "next"}, rel)
+            self.assertEqual(set(ui), {"back", "next", "mix", "mixHow", "mixNo", "mixDone"}, rel)
             self.assertNotRegex(html, r"🔊|data-voices|read aloud|Read to me", f"{rel}: no reading aloud")
 
     def test_pictures_are_local_small_and_belong_to_a_story(self):
