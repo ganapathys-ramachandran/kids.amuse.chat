@@ -24,7 +24,10 @@
   "boxGame",
   "angleGame",
   "chanceGame",
-  "averageGame"
+  "averageGame",
+  "mixEasy",
+  "mixMiddle",
+  "mixHigh"
  ],
  "characters": {
   "idly": {
@@ -734,6 +737,10 @@
      "to": "menuC"
     },
     {
+     "label": "🎲 Mixed bag",
+     "to": "mixE"
+    },
+    {
      "label": "🌿 Intermediate",
      "to": "menuM"
     },
@@ -763,6 +770,10 @@
     {
      "label": "Who's at the fair? 🎪",
      "to": "fair"
+    },
+    {
+     "label": "🎲 Mixed bag",
+     "to": "mixM"
     },
     {
      "label": "🌳 High",
@@ -796,8 +807,78 @@
      "to": "maths16"
     },
     {
+     "label": "🎲 Mixed bag",
+     "to": "mixH"
+    },
+    {
      "label": "🌿 Intermediate",
      "to": "menuM"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "mixE": {
+   "say": [
+    "Been here before? 🎲 These questions come from chapters 1 to 9. They're new every time, and each one says which chapter it came from.",
+    {
+     "widget": "mixEasy"
+    }
+   ],
+   "replies": [
+    {
+     "label": "🌱 Beginner",
+     "to": "menuE"
+    },
+    {
+     "label": "🎲 A harder bag",
+     "to": "mixM"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "mixM": {
+   "say": [
+    "A bigger bag! 🎲 Mostly the newer chapters, 10 to 12, with some old friends from before.",
+    {
+     "widget": "mixMiddle"
+    }
+   ],
+   "replies": [
+    {
+     "label": "🌿 Intermediate",
+     "to": "menuM"
+    },
+    {
+     "label": "🎲 The biggest bag",
+     "to": "mixH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "mixH": {
+   "say": [
+    "The biggest bag of all! 🎲 Anything from the whole story can come out.",
+    {
+     "widget": "mixHigh"
+    }
+   ],
+   "replies": [
+    {
+     "label": "🌳 High",
+     "to": "menuH"
+    },
+    {
+     "label": "🎲 An easier bag",
+     "to": "mixE"
     },
     {
      "label": "All levels",

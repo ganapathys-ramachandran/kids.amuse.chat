@@ -3,7 +3,7 @@ lesson: tamil
 start: start
 narrator: pongal
 count: /study/tamil
-widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taPoem
+widgets: taPencil | taWrite | taVowels | taWrite2 | taConsonants | taJoins | taHello | taNumbers | taAnimals | taFamily | taColours | taTalk | taActions | taQuestions | taTime | taJoining | taStory | taPoem | mixEasy | mixMiddle | mixHigh
 order: 1
 page: tamil
 pageTitle: Lesson 5: Tamil
@@ -67,6 +67,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Class 1 · Letters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
+→ [🎲 Mixed bag](#mixE)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)
 
@@ -77,6 +78,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Chapter 10 · Action words](#tamil10)
 → [Chapter 11 · Questions](#tamil11)
 → [Chapter 12 · Time travel](#tamil12)
+→ [🎲 Mixed bag](#mixM)
 → [🌳 High](#menuH)
 → [All levels](#menu)
 
@@ -87,6 +89,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Chapter 13 · Joining ideas](#tamil13)
 → [Chapter 14 · Read a story](#tamil14)
 → [Chapter 15 · Thirukkural](#tamil15)
+→ [🎲 Mixed bag](#mixH)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)
 
@@ -97,6 +100,36 @@ Learn to write every Tamil letter, one stroke at a time. A green dot shows where
 {{widget taPencil}}
 
 → [Class 1 · Letters](#menuA)
+→ [All levels](#menu)
+
+## mixE
+
+Been here before? 🎲 These questions come from chapters 1 to 9. They're new every time, and each one says which chapter it came from.
+
+{{widget mixEasy}}
+
+→ [🌱 Elementary](#menuE)
+→ [🎲 A harder bag](#mixM)
+→ [All levels](#menu)
+
+## mixM
+
+A bigger bag! 🎲 Mostly the newer chapters, 10 to 12, with some old friends from before.
+
+{{widget mixMiddle}}
+
+→ [🌿 Middle](#menuM)
+→ [🎲 The biggest bag](#mixH)
+→ [All levels](#menu)
+
+## mixH
+
+The biggest bag of all! 🎲 Anything from the whole story can come out.
+
+{{widget mixHigh}}
+
+→ [🌳 High](#menuH)
+→ [🎲 An easier bag](#mixE)
 → [All levels](#menu)
 
 ## menuA

@@ -3,7 +3,7 @@ lesson: hindi
 start: start
 narrator: poori
 count: /study/hindi
-widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk | hiActions | hiQuestions | hiTime | hiJoining | hiStory | hiPoem
+widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk | hiActions | hiQuestions | hiTime | hiJoining | hiStory | hiPoem | mixEasy | mixMiddle | mixHigh
 order: 2
 page: hindi
 pageTitle: Lesson 5: Hindi
@@ -67,6 +67,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Class 1 · Letters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
+→ [🎲 Mixed bag](#mixE)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)
 
@@ -77,6 +78,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Chapter 10 · Action words](#hindi10)
 → [Chapter 11 · Questions](#hindi11)
 → [Chapter 12 · Time travel](#hindi12)
+→ [🎲 Mixed bag](#mixM)
 → [🌳 High](#menuH)
 → [All levels](#menu)
 
@@ -87,7 +89,38 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Chapter 13 · Joining ideas](#hindi13)
 → [Chapter 14 · Read a story](#hindi14)
 → [Chapter 15 · A poem by Kabir](#hindi15)
+→ [🎲 Mixed bag](#mixH)
 → [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## mixE
+
+Been here before? 🎲 These questions come from chapters 1 to 9. They're new every time, and each one says which chapter it came from.
+
+{{widget mixEasy}}
+
+→ [🌱 Elementary](#menuE)
+→ [🎲 A harder bag](#mixM)
+→ [All levels](#menu)
+
+## mixM
+
+A bigger bag! 🎲 Mostly the newer chapters, 10 to 12, with some old friends from before.
+
+{{widget mixMiddle}}
+
+→ [🌿 Middle](#menuM)
+→ [🎲 The biggest bag](#mixH)
+→ [All levels](#menu)
+
+## mixH
+
+The biggest bag of all! 🎲 Anything from the whole story can come out.
+
+{{widget mixHigh}}
+
+→ [🌳 High](#menuH)
+→ [🎲 An easier bag](#mixE)
 → [All levels](#menu)
 
 ## menuA

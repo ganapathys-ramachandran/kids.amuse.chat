@@ -3,7 +3,7 @@ lesson: mandarin
 start: start
 narrator: idly
 count: /study/mandarin
-widgets: zhPencil | zhWrite | zhVowels | zhWrite2 | zhConsonants | zhJoins | zhHello | zhNumbers | zhAnimals | zhFamily | zhColours | zhTalk | zhActions | zhQuestions | zhTime | zhJoining | zhStory | zhPoem
+widgets: zhPencil | zhWrite | zhVowels | zhWrite2 | zhConsonants | zhJoins | zhHello | zhNumbers | zhAnimals | zhFamily | zhColours | zhTalk | zhActions | zhQuestions | zhTime | zhJoining | zhStory | zhPoem | mixEasy | mixMiddle | mixHigh
 order: 6
 page: mandarin
 pageTitle: Lesson 5: Mandarin
@@ -68,6 +68,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Class 1 · Characters](#menuA)
 → [Class 2 · Words](#menuB)
 → [Class 3 · Talking](#menuC)
+→ [🎲 Mixed bag](#mixE)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)
 
@@ -78,6 +79,7 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Chapter 10 · Action words](#mandarin10)
 → [Chapter 11 · Questions](#mandarin11)
 → [Chapter 12 · Time travel](#mandarin12)
+→ [🎲 Mixed bag](#mixM)
 → [🌳 High](#menuH)
 → [All levels](#menu)
 
@@ -88,7 +90,38 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 → [Chapter 13 · Joining ideas](#mandarin13)
 → [Chapter 14 · Read a story](#mandarin14)
 → [Chapter 15 · Moon poem](#mandarin15)
+→ [🎲 Mixed bag](#mixH)
 → [🌿 Middle](#menuM)
+→ [All levels](#menu)
+
+## mixE
+
+Been here before? 🎲 These questions come from chapters 1 to 9. They're new every time, and each one says which chapter it came from.
+
+{{widget mixEasy}}
+
+→ [🌱 Elementary](#menuE)
+→ [🎲 A harder bag](#mixM)
+→ [All levels](#menu)
+
+## mixM
+
+A bigger bag! 🎲 Mostly the newer chapters, 10 to 12, with some old friends from before.
+
+{{widget mixMiddle}}
+
+→ [🌿 Middle](#menuM)
+→ [🎲 The biggest bag](#mixH)
+→ [All levels](#menu)
+
+## mixH
+
+The biggest bag of all! 🎲 Anything from the whole story can come out.
+
+{{widget mixHigh}}
+
+→ [🌳 High](#menuH)
+→ [🎲 An easier bag](#mixE)
 → [All levels](#menu)
 
 ## menuA

@@ -3,7 +3,7 @@ lesson: maths
 start: start
 narrator: vada
 count: /study/maths
-widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame | averageGame
+widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame | averageGame | mixEasy | mixMiddle | mixHigh
 order: 1
 page: maths
 pageTitle: Lesson 3: Maths
@@ -71,6 +71,7 @@ Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 
 → [Part 1 · Missing idlis](#menuA)
 → [Part 2 · Golden spoon](#menuB)
 → [Part 3 · Who did it?](#menuC)
+→ [🎲 Mixed bag](#mixE)
 → [🌿 Intermediate](#menuM)
 → [All levels](#menu)
 
@@ -82,6 +83,7 @@ Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 
 → [Chapter 11 · Dance floor](#maths11)
 → [Chapter 12 · Below zero](#maths12)
 → [Who's at the fair? 🎪](#fair)
+→ [🎲 Mixed bag](#mixM)
 → [🌳 High](#menuH)
 → [All levels](#menu)
 
@@ -93,7 +95,38 @@ Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 
 → [Chapter 14 · Turning map](#maths14)
 → [Chapter 15 · The lucky jar](#maths15)
 → [Chapter 16 · The laddu sign](#maths16)
+→ [🎲 Mixed bag](#mixH)
 → [🌿 Intermediate](#menuM)
+→ [All levels](#menu)
+
+## mixE
+
+Been here before? 🎲 These questions come from chapters 1 to 9. They're new every time, and each one says which chapter it came from.
+
+{{widget mixEasy}}
+
+→ [🌱 Beginner](#menuE)
+→ [🎲 A harder bag](#mixM)
+→ [All levels](#menu)
+
+## mixM
+
+A bigger bag! 🎲 Mostly the newer chapters, 10 to 12, with some old friends from before.
+
+{{widget mixMiddle}}
+
+→ [🌿 Intermediate](#menuM)
+→ [🎲 The biggest bag](#mixH)
+→ [All levels](#menu)
+
+## mixH
+
+The biggest bag of all! 🎲 Anything from the whole story can come out.
+
+{{widget mixHigh}}
+
+→ [🌳 High](#menuH)
+→ [🎲 An easier bag](#mixE)
 → [All levels](#menu)
 
 ## menuA

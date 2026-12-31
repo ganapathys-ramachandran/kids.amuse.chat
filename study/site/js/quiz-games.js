@@ -144,23 +144,25 @@
   }
 
   function quiz(title, hint, make, cheer) {
-    return (opts) => {
+    const game = (opts) => {
       const solved = (opts && opts.solved) || noop;
       const rand = (opts && opts.rand) || Math.random;
       let rounds = [];
       let at = 0;
       const count = el("span", { className: "quiz-count" });
+      const tip = el("span");
       const ask = el("p", { className: "quiz-ask" });
       const look = el("div");
       const choices = el("div", { className: "choices quiz-choices" });
       const line = el("p", { className: "bot-line", "aria-live": "polite" });
       const next = el("button", { type: "button", className: "btn small", hidden: true });
-      const card = el("div", { className: "widget quiz" }, el("h3", { textContent: title }), el("p", { className: "hint" }, count, ` · ${hint}`), look, ask, choices, line, next);
+      const card = el("div", { className: "widget quiz" }, el("h3", { textContent: title }), el("p", { className: "hint" }, count, tip), look, ask, choices, line, next);
 
       function show() {
         const round = rounds[at];
         card.round = round; // read-only hook for the browser tests
         count.textContent = `${at + 1} of ${rounds.length}`;
+        tip.textContent = ` · ${round.hint || hint}`;
         ask.textContent = round.ask;
         look.replaceChildren(picture(round));
         line.textContent = "Tap your answer.";
@@ -203,6 +205,25 @@
       begin();
       return card;
     };
+    return Object.assign(game, { hint, make }); // for the mixed bag
+  }
+
+  // 🎲 A few questions from many chapters at once, for a child who comes back. It asks the lesson itself which game each
+  // chapter has, so a new chapter joins by itself; "tap the steps in order" games have no single question to lend.
+  // `newest` is where the level starts: every chapter from there on is in, then others from before it.
+  const MIX = 8;
+  function mixedBag(newest, last) {
+    const make = (rand) => {
+      const { CHAPTERS, FLOW } = root.IdlyFlow;
+      const gameOf = (ch) => ch.solved.map((s) => FLOW[s.split(":")[0]].say.find((item) => item && item.widget)).filter(Boolean).map((item) => games[item.widget])[0];
+      const all = CHAPTERS.filter((ch) => ch.n <= last && gameOf(ch) && gameOf(ch).make);
+      const order = [...Q.shuffle(all.filter((ch) => ch.n >= newest), rand), ...Q.shuffle(all.filter((ch) => ch.n < newest), rand)];
+      const dealt = order.map((ch) => Q.shuffle(gameOf(ch).make(rand), rand).map((round) => ({ ...round, chapter: ch.n, hint: `Chapter ${ch.n}: ${gameOf(ch).hint}` })));
+      const bag = [];
+      for (let turn = 0; bag.length < MIX && dealt.some((d) => d[turn]); turn++) bag.push(...dealt.map((d) => d[turn]).filter(Boolean));
+      return Q.shuffle(bag.slice(0, MIX), rand);
+    };
+    return quiz("Mixed bag 🎲", "", make, "You remembered so much! 🎉");
   }
 
   // Tap the steps in the right order. Rows: { set, emoji, step }, already in order in the table.
@@ -321,25 +342,31 @@
   // Two Maths games lead to Join the dots, in Art: the same counting in twos, fives and tens, with a surprise at the end.
   // The link waits until the game is won, so nobody is called away in the middle.
   const DOTS = "../../art/dots/";
-  const withDots = (game, text) => (opts) => {
+  const withDots = (game, text) => Object.assign((opts) => {
     const link = el("p", { className: "pencil-link", hidden: true }, el("a", { href: DOTS, textContent: `🔢 Join the dots: ${text}` }));
     const solved = (opts && opts.solved) || noop;
     const card = game({ ...opts, solved: () => { link.hidden = false; reveal(link); solved(); } });
     card.append(link);
     return card;
-  };
+  }, { hint: game.hint, make: game.make });
 
   const things = (set, ask) => (rand) => Q.groups(data["science-things"], set, ask, rand);
   const words = (lang, set) => (rand) => Q.words(data["language-words"], lang, set, rand);
   const wordQuiz = (lang, set, title) => quiz(title, `Read the ${Q.SENTENCES.includes(set) ? "sentence" : "word"}, then tap what it means.`, words(lang, set), "You know them all! 🎉");
 
-  const wordGame = (lang, set, title) => (opts) => {
-    const card = wordQuiz(lang, set, title)(opts);
-    if (set in WRITE) card.append(writeLink(lang, set));
-    return card;
+  const wordGame = (lang, set, title) => {
+    const game = wordQuiz(lang, set, title);
+    return Object.assign((opts) => {
+      const card = game(opts);
+      if (set in WRITE) card.append(writeLink(lang, set));
+      return card;
+    }, { hint: game.hint, make: game.make });
   };
 
   const games = {
+    mixEasy: mixedBag(1, 9),
+    mixMiddle: mixedBag(10, 12),
+    mixHigh: mixedBag(13, 99),
     trayGame: withDots(quiz("Count the trays 🍽️", "Don't count one by one. Use the rows!", (rand) => Q.trays(rand), "Super counting! 🎉"), "2 4 6"),
     sliceGame: quiz("Chutney slices 🥞", "Count the slices, then the green ones.", (rand) => Q.slices(rand), "Fair and square! 🎉"),
     trailGame: quiz("The number trail 👣", "Find the jump between the numbers.", (rand) => Q.trails(rand), "You cracked the trail! 🎉"),

@@ -210,6 +210,42 @@
     }
   });
 
+  test("🎲 the mixed bag: questions from its own chapters, each one says which, new ones every time", async () => {
+    const hintOf = (n) => {
+      const scene = F.CHAPTERS.find((ch) => ch.n === n).solved[0].split(":")[0];
+      return window.IdlyGames[F.FLOW[scene].say.find((i) => i && i.widget).widget].hint;
+    };
+    for (const [scene, newest, last] of [["mixE", 1, 9], ["mixM", 10, 12], ["mixH", 13, 99]]) {
+      const { make } = window.IdlyGames[F.FLOW[scene].say.find((i) => i && i.widget).widget];
+      const seen = new Set();
+      const bags = new Set();
+      const lends = F.CHAPTERS.map((ch) => ch.n).filter((n) => n <= last && hintOf(n));
+      for (let i = 0; i < 60; i++) {
+        const bag = make(Math.random);
+        assert(bag.length === 8, `${scene}: ${bag.length} questions`);
+        for (const r of bag) {
+          assert(r.chapter <= last && r.hint === `Chapter ${r.chapter}: ${hintOf(r.chapter)}`, `${scene}: ${r.hint}`);
+          assert(r.options.length > 1 && r.options[r.answer] && r.why, `${scene}: ${r.ask}`);
+          seen.add(r.chapter);
+        }
+        for (const n of lends.filter((k) => k >= newest).slice(0, 8)) if (newest > 1) assert(bag.some((r) => r.chapter === n), `${scene}: chapter ${n} is always in`);
+        assert(new Set(bag.map((r) => r.chapter)).size === Math.min(8, lends.length), `${scene}: as many chapters as fit`);
+        bags.add(JSON.stringify(bag));
+      }
+      assert(seen.size === lends.length, `${scene}: every chapter turns up: ${[...seen]}`);
+      assert(bags.size > 50, `${scene}: only ${bags.size} different bags`);
+    }
+    await go("mixE");
+    const card = $$("#log .widget").pop();
+    const hint = () => card.querySelector(".hint").textContent;
+    for (let i = 1; i <= 8; i++) {
+      assert(hint() === `${i} of 8 · ${card.round.hint}`, hint());
+      $$(".quiz-choices button", card)[card.round.answer].click();
+      if (i < 8) card.querySelector(".btn.small").click();
+    }
+    assert(/You remembered so much/.test(card.querySelector(".bot-line").textContent), "a cheer at the end");
+  });
+
   test("PRIVACY: nothing stored or sent but the fixed chapter counts", async () => {
     assert(window.__spy.calls.length === 0, JSON.stringify(window.__spy.calls.slice(0, 3)));
     assert(window.__spy.errors.length === 0, JSON.stringify(window.__spy.errors.slice(0, 3)));

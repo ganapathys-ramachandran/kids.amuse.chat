@@ -3,7 +3,7 @@ lesson: science
 start: start
 narrator: poori
 count: /study/science
-widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame | machineGame
+widgets: stateGame | sinkGame | seedGame | magnetGame | lightGame | soundGame | bodyGame | rainGame | planetGame | changeBackGame | wireGame | chainGame | bendGame | atomGame | testGame | machineGame | mixEasy | mixMiddle | mixHigh
 order: 1
 page: science
 pageTitle: Lesson 4: Science
@@ -65,6 +65,7 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 16 chapters i
 → [Part 1 · Puff and grow](#menuA)
 → [Part 2 · Pull, shine, boing](#menuB)
 → [Part 3 · Me, rain and space](#menuC)
+→ [🎲 Mixed bag](#mixE)
 → [🌿 Intermediate](#menuM)
 → [All levels](#menu)
 
@@ -75,6 +76,7 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 16 chapters i
 → [Chapter 10 · Dough again?](#science10)
 → [Chapter 11 · Dark kitchen](#science11)
 → [Chapter 12 · Garden munch](#science12)
+→ [🎲 Mixed bag](#mixM)
 → [🌳 High](#menuH)
 → [All levels](#menu)
 
@@ -86,7 +88,38 @@ Pick a level! 🔬 Start at Beginner if you're new here. There are 16 chapters i
 → [Chapter 14 · Smallest crumb](#science14)
 → [Chapter 15 · Paper race](#science15)
 → [Chapter 16 · The stuck stone](#science16)
+→ [🎲 Mixed bag](#mixH)
 → [🌿 Intermediate](#menuM)
+→ [All levels](#menu)
+
+## mixE
+
+Been here before? 🎲 These questions come from chapters 1 to 9. They're new every time, and each one says which chapter it came from.
+
+{{widget mixEasy}}
+
+→ [🌱 Beginner](#menuE)
+→ [🎲 A harder bag](#mixM)
+→ [All levels](#menu)
+
+## mixM
+
+A bigger bag! 🎲 Mostly the newer chapters, 10 to 12, with some old friends from before.
+
+{{widget mixMiddle}}
+
+→ [🌿 Intermediate](#menuM)
+→ [🎲 The biggest bag](#mixH)
+→ [All levels](#menu)
+
+## mixH
+
+The biggest bag of all! 🎲 Anything from the whole story can come out.
+
+{{widget mixHigh}}
+
+→ [🌳 High](#menuH)
+→ [🎲 An easier bag](#mixE)
 → [All levels](#menu)
 
 ## menuA
