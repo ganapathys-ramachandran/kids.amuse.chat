@@ -1,6 +1,6 @@
 // Dosai Dash: ride a motorbike down a 3-lane road. Dodge cars and cones, grab coins; in maths mode ride
 // through the gate with the right answer. Steer with ⬅️ ➡️, the arrow keys, or tap either side of the
-// road. Drawn on a canvas; nothing is saved (the best score lasts only while the page is open).
+// road. Five towns, a dosai for each, and the sea at the end. Drawn on a canvas; nothing is saved (the best score lasts only while the page is open).
 (function (root) {
   "use strict";
   const B = root.BikeLogic;
@@ -50,7 +50,7 @@
     maths = m;
     sync();
     reset();
-    line.textContent = m ? "Ride through the gate with the right answer! Dodge everything else." : "Dodge the cars and cones, and grab the coins! 🪙";
+    line.textContent = m ? "Ride through the gate with the right answer! Dodge everything else." : "Five hot dosais, five towns! Dodge the cars and cones, and grab coins. 🪙";
   }
   function sync() {
     for (const [k, b] of Object.entries(levels)) {
@@ -117,6 +117,24 @@
     }
     ctx.fillStyle = "rgba(255,255,255,0.75)";
     for (let k = 1; k < B.LANES; k++) for (let y = off; y < H; y += stripe * 2) ctx.fillRect(k * lane - 2, y, 4, stripe);
+    // Town signs: the next one, and the one just passed. Beyond the last one there is only sea.
+    for (const k of [state.stops - 1, state.stops]) {
+      const y = Y(B.signY(state, k));
+      if (!B.TOWNS[k] || y < -30 || y > H + 30) continue;
+      if (k === B.TOWNS.length - 1) {
+        ctx.fillStyle = "#1c7ed6";
+        ctx.fillRect(0, 0, W, y);
+        ctx.fillStyle = "#ffe8a3";
+        ctx.fillRect(0, y - 26, W, 14);
+      }
+      ctx.fillStyle = "#2b8a3e";
+      ctx.fillRect(0, y - 14, W, 28);
+      ctx.fillStyle = "#fff";
+      ctx.font = `800 ${Math.round(lane * 0.19)}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${B.TOWNS[k].emoji} ${B.TOWNS[k].name}`, W / 2, y);
+    }
     // Gate
     if (state.gate) {
       const g = state.gate;
@@ -193,7 +211,7 @@
     }
     // On-road sign: hearts and score, and the question while a gate is coming (always in view).
     const g0 = state.gate;
-    const sign = `${"❤️".repeat(state.lives)}  ${B.score(state)}` + (g0 && !g0.done ? `   ${g0.q.text} = ?` : "");
+    const sign = `${"❤️".repeat(state.lives)}  🥞 ${state.stops}/${B.TOWNS.length}` + (g0 && !g0.done ? `   ${g0.q.text} = ?` : "");
     ctx.font = `800 ${Math.round(W / 17)}px system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -203,13 +221,26 @@
     ctx.fill();
     ctx.fillStyle = "#212529";
     ctx.fillText(sign, W / 2, 8 + W / 20);
+    // Just past a town: its little fact, on the calm road, where a rider can read it.
+    const passed = B.TOWNS[state.stops - 1];
+    if (passed && !state.over && B.signY(state, state.stops - 1) < B.BIKE_Y + B.CALM * 1.6) {
+      const y = 8 + W / 10 + 22;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      roundRect(8, y - 17, W - 16, 34, 10);
+      ctx.fill();
+      ctx.fillStyle = "#212529";
+      ctx.font = "700 15px system-ui, sans-serif";
+      ctx.fillText(passed.fact, W / 2, y, W - 32);
+    }
     if (state.over) {
       ctx.fillStyle = "rgba(0,0,0,0.45)";
       ctx.fillRect(0, 0, W, H);
     }
-    hud.textContent = `${"❤️".repeat(state.lives)}${"🤍".repeat(B.LIVES - state.lives)}  ·  Score ${B.score(state)}  ·  🪙 ${state.coins}${maths ? `  ·  ✅ ${state.right}` : ""}`;
+    hud.textContent = `${"❤️".repeat(state.lives)}${"🤍".repeat(B.LIVES - state.lives)}  ·  🥞 ${state.stops} of ${B.TOWNS.length}  ·  🪙 ${state.coins}${maths ? `  ·  ✅ ${state.right}` : ""}`;
     const g = state.gate;
-    ask.textContent = g && !g.done ? `Ride through: ${g.q.text} = ?` : maths ? "Watch for the next maths gate…" : "";
+    const town = B.TOWNS[state.stops];
+    const words = g && !g.done ? `Ride through: ${g.q.text} = ?` : town ? `Next town: ${town.name} ${town.emoji}` : "";
+    if (ask.textContent !== words) ask.textContent = words;
     canvas.setAttribute("aria-label", `Road. Bike in the ${["left", "middle", "right"][state.lane]} lane. ${state.lives} hearts.`);
   }
 
@@ -223,13 +254,21 @@
       say(line, `✅ ${s.gate.q.text} = ${s.gate.q.answer}! +10`);
     }
     else if (s.last === "wrong") say(line, `Oops, ${s.gate.q.text} = ${s.gate.q.answer}. Next gate!`);
-    else if (s.last === "over") {
+    else if (s.last === "stop") {
+      const town = B.TOWNS[s.stops - 1];
+      root.GamesUI.celebrate({ small: true });
+      say(line, `🥞 One for ${town.name}! ${town.fact}`);
+    }
+    else if (s.last === "over" || s.last === "home") {
       stop();
       const sc = B.score(s);
       const isBest = sc > best;
       best = Math.max(best, sc);
-      if (isBest && sc > 0) root.GamesUI.celebrate();
-      say(line, `🏁 Race over! Score ${sc}${isBest ? " (your best this visit!)" : `. Best this visit: ${best}`}. Ride again?`);
+      if (s.last === "home" || (isBest && sc > 0)) root.GamesUI.celebrate();
+      const score = `Score ${sc}${isBest ? ", your best this visit!" : `. Best this visit: ${best}.`}`;
+      const last = B.TOWNS[B.TOWNS.length - 1];
+      say(line, s.last === "home" ? `🌊 ${last.name}! ${last.fact} All ${s.stops} dosais are there, still hot! ${score}`
+        : `💥 Race over! ${s.stops ? `${s.stops} of ${B.TOWNS.length} dosais got there` : "The dosais are still on the bike"}. ${score} Ride again?`);
       go.textContent = "▶ Ride again";
     }
   }
@@ -260,7 +299,7 @@
     go.disabled = true;
     board.hide();
     for (const b of [...Object.values(levels), ...Object.values(modeButtons)]) b.disabled = true;
-    line.textContent = maths ? "Go! Ride through the right answers. ⬅️ ➡️" : "Go! Dodge and grab coins. ⬅️ ➡️";
+    line.textContent = maths ? "Go! Ride through the right answers. ⬅️ ➡️" : "Go! Dodge, and grab coins. ⬅️ ➡️";
     lastTime = root.performance.now();
     frame = root.requestAnimationFrame(loop);
   }
@@ -313,6 +352,6 @@
   board.show();
   sync();
   draw();
-  line.textContent = "Steer with ⬅️ ➡️ (or tap either side of the road). Dodge cars and cones, grab coins! 🪙";
+  line.textContent = "Five hot dosais, from Chennai down to the sea! 🥞 Steer with ⬅️ ➡️, or tap either side of the road.";
   root.BikeGame = { state: () => state, advance, steer, stop, running: () => running, best: () => best }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

@@ -1,5 +1,5 @@
 // Pure logic for Dosai Dash: a motorbike on a 3-lane road. Dodge cars and cones, grab coins, and in
-// maths mode ride through the gate with the right answer. No DOM, no storage. Positions are in
+// maths mode ride through the gate with the right answer. Five hot dosais go from Chennai to the sea, one for every town. No DOM, no storage. Positions are in
 // "road units": y = 0 at the top of the screen, 100 at the bottom; the bike rides at BIKE_Y.
 (function (root) {
   "use strict";
@@ -10,10 +10,19 @@
   const LIVES = 3;
   const SAFE_TIME = 1.2; // seconds of blinking after a bump, when nothing can hurt you
   const LEVELS = Object.freeze({
-    easy: { speed: 28, gap: 34, maxSpeed: 40, label: "🌱 Beginner" },
-    fast: { speed: 38, gap: 28, maxSpeed: 58, label: "🏍️ Intermediate" },
-    turbo: { speed: 48, gap: 24, maxSpeed: 75, label: "🚀 Advanced" },
+    easy: { speed: 28, gap: 34, maxSpeed: 40, leg: 700, label: "🌱 Beginner" },
+    fast: { speed: 38, gap: 28, maxSpeed: 58, leg: 1000, label: "🏍️ Intermediate" },
+    turbo: { speed: 48, gap: 24, maxSpeed: 75, leg: 1400, label: "🚀 Advanced" },
   });
+  // The towns on the way, from north to south (read against Wikipedia, 2026-12-31). `leg` in LEVELS is the road from one to the next.
+  const TOWNS = Object.freeze([
+    { name: "Kanchipuram", emoji: "🧵", fact: "Silk saris are woven here." },
+    { name: "Tiruchirappalli", emoji: "⛰️", fact: "A temple sits on top of a giant rock!" },
+    { name: "Madurai", emoji: "🌼", fact: "Mmm, the town of jasmine flowers." },
+    { name: "Tirunelveli", emoji: "🍯", fact: "Famous for its halwa. Sticky!" },
+    { name: "Kanyakumari", emoji: "🌊", fact: "Three seas meet here. No more road!" },
+  ]);
+  const CALM = 50; // a stretch without anything after a town, to read about it
   const GATE_EVERY = 6; // in maths mode, every 6th row is an answer gate
   const pick = (rand, n) => Math.min(n - 1, Math.floor(rand() * n));
 
@@ -53,12 +62,15 @@
     const L = LEVELS[level] ? level : "fast";
     return {
       level: L, maths: !!maths, lane: 1, speed: LEVELS[L].speed, dist: 0, nextRow: 20, rows: 0,
-      things: [], gate: null, coins: 0, right: 0, wrong: 0, lives: LIVES, safe: 0, over: false, last: "",
+      things: [], gate: null, coins: 0, right: 0, wrong: 0, stops: 0, lives: LIVES, safe: 0, over: false, last: "",
     };
   }
 
   const steer = (s, dir) => (s.over ? s : { ...s, lane: Math.max(0, Math.min(LANES - 1, s.lane + (dir === "left" ? -1 : dir === "right" ? 1 : 0))) });
   const score = (s) => Math.floor(s.dist / 10) + s.coins * 2 + s.right * 10;
+
+  /** How far down the screen the sign of town number k is (0 is the first town). */
+  const signY = (s, k) => BIKE_Y - ((k + 1) * LEVELS[s.level].leg - s.dist);
 
   // Add the next row of road: a maths gate, or 1-2 blockers (never all 3 lanes) and maybe a coin.
   function spawn(s, rand) {
@@ -86,6 +98,11 @@
     s.speed = Math.min(L.maxSpeed, s.speed + dt * 0.6);
     s.safe = Math.max(0, s.safe - dt);
     while (s.dist >= s.nextRow) {
+      const y = signY(s, s.stops);
+      if (y > -30 && (y < 10 || s.stops === TOWNS.length - 1)) { // no car, cone or gate on top of a sign, and none beyond the last one: that's the sea
+        s.nextRow += 14;
+        continue;
+      }
       spawn(s, rand);
       s.nextRow += L.gap * (s.gate && !s.gate.done && s.gate.y < 0 ? 1.4 : 1);
     }
@@ -127,11 +144,17 @@
       s.lives = 0;
       s.over = true;
       s.last = "over";
+    } else if (signY(s, s.stops) >= BIKE_Y) {
+      s.stops += 1; // a dosai for this town, and a thank-you heart
+      s.nextRow += CALM;
+      s.lives = Math.min(LIVES, s.lives + 1);
+      s.over = s.stops === TOWNS.length;
+      s.last = s.over ? "home" : "stop";
     }
     return s;
   }
 
-  const api = { LANES, BIKE_Y, HIT, LIVES, LEVELS, GATE_EVERY, question, newRace, steer, step, score };
+  const api = { LANES, BIKE_Y, HIT, LIVES, LEVELS, TOWNS, signY, CALM, GATE_EVERY, question, newRace, steer, step, score };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.BikeLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

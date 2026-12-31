@@ -1589,12 +1589,31 @@
       assert(!button("🌱 Beginner").disabled, "levels unlocked when stopped");
       BG.advance(1);
       assert(BG.state().dist > 5, "the road moves");
-      BG.advance(120); // never steering: the cars win
-      assert(BG.state().over, "race over");
-      assert(/Race over! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      for (let k = 0; k < 300 && !BG.state().over; k++) BG.advance(1); // never steering: the cars win
+      eq(BG.state().last, "over");
+      assert(/Race over! .*dosais.* Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
       onBoard("▶ Ride again");
       assert(BG.best() > 0);
       noNull();
+    });
+    test("five towns: the next one is named, each gets its dosai, and the sea is the end", async () => {
+      button("▶ Ride again").click();
+      BG.stop();
+      assert(/^Next town: Kanchipuram/.test($(".bike-ask").textContent), $(".bike-ask").textContent);
+      const seen = [];
+      for (let k = 0; k < 30 * 240 && !BG.state().over; k++) {
+        const s = BG.state();
+        const risk = (l) => s.things.filter((t) => t.kind !== "coin" && t.lane === l && t.y > BL.BIKE_Y - 30 && t.y < BL.BIKE_Y + BL.HIT).length;
+        const want = [s.lane, 0, 1, 2].sort((a, b) => risk(a) - risk(b))[0];
+        while (BG.state().lane !== want) BG.steer(want < BG.state().lane ? "left" : "right");
+        BG.advance(1 / 30);
+        if (BG.state().last === "stop") seen.push($(".bot-line").textContent);
+      }
+      eq(BG.state().last, "home");
+      assert(seen.length === 4 && seen.every((w, i) => w.includes(BL.TOWNS[i].name)), seen.join());
+      assert(/Kanyakumari!.*All 5 dosais/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(/🥞 5 of 5/.test($(".bike-hud").textContent), $(".bike-hud").textContent);
+      onBoard("▶ Ride again");
     });
     test("maths race: gates ask a question and a right answer scores", async () => {
       button("➕ Maths race").click();

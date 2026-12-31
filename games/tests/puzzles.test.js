@@ -452,29 +452,37 @@ test("bike: steering stays on the road; rows never block all three lanes", () =>
 test("bike: a bump costs a heart (with a safe moment after); three bumps end the race", () => {
   const r = seeded(2);
   let s = B.newRace("easy", false);
-  let bumps = 0;
-  for (let k = 0; k < 30 * 120 && !s.over; k++) {
+  for (let k = 0; k < 30 * 200 && !s.over; k++) {
+    const before = s.lives;
     s = B.step(s, 1 / 30, r);
     if (s.last === "crash") {
-      bumps += 1;
-      assert.equal(s.lives, B.LIVES - bumps);
+      assert.equal(s.lives, before - 1);
       assert.ok(s.safe > 0);
     }
+    if (s.last === "stop") assert.equal(s.lives, Math.min(B.LIVES, before + 1), "a town gives a heart back");
   }
   assert.ok(s.over);
-  assert.equal(s.lives, 0);
+  assert.deepEqual([s.lives, s.last], [0, "over"]);
   assert.equal(B.step(s, 1, r), s, "nothing moves after the race");
 });
 
-test("bike: a careful rider survives two minutes on every level and gets every maths gate right", () => {
+test("bike: a careful rider gets all five dosais to the sea on every level, and every maths gate right", () => {
   for (const level of Object.keys(B.LEVELS)) {
     const r = seeded(level.length * 7);
     let s = B.newRace(level, true);
-    for (let k = 0; k < 30 * 120; k++) {
+    let seconds = 0;
+    const stops = [];
+    while (!s.over && seconds < 240) {
       const want = autopilot(s);
       for (let n = 0; n < 2 && s.lane !== want; n++) s = B.steer(s, want < s.lane ? "left" : "right");
       s = B.step(s, 1 / 30, r);
+      seconds += 1 / 30;
+      if (s.last === "stop") stops.push(s.stops);
+      const sign = B.signY(s, s.stops);
+      if (s.stops < B.TOWNS.length) for (const t of [...s.things, ...(s.gate ? [s.gate] : [])]) assert.ok(Math.abs(t.y - sign) > 10, "nothing hides a sign");
     }
+    assert.deepEqual([s.last, s.stops, stops.join()], ["home", B.TOWNS.length, "1,2,3,4"], level);
+    assert.ok(seconds > 60 && seconds < 150, `${level}: ${Math.round(seconds)} seconds is a ride, not a journey of days`);
     assert.equal(s.lives, B.LIVES, `${level}: no bumps`);
     assert.ok(s.right >= 5, `${level}: ${s.right} gates`);
     assert.equal(s.wrong, 0, level);

@@ -128,7 +128,7 @@ class BrowserTests(unittest.TestCase):
         self.check("quilt", 7)
 
     def test_bike(self):
-        self.check("bike", 6)
+        self.check("bike", 7)
 
     def test_tumble(self):
         self.check("tumble", 5)
