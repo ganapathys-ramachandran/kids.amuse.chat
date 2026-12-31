@@ -405,9 +405,9 @@
       $(".btn", w).click();
     }
     const { word, key } = w.round;
-    w.style.width = "255px"; // the smallest phone
+    w.style.cssText = 'width: 255px; font-family: Verdana, "DejaVu Sans", sans-serif; letter-spacing: 0.4px'; // the smallest phone, with letters as wide as GitHub's
     assert(picks().every((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().right <= w.getBoundingClientRect().right), "the buttons fit");
-    w.style.width = "";
+    w.style.cssText = "";
     picks()[2].click();
     assert(/Nobody in town knows that word/.test(line()), line());
     for (let i = 0; i < key + 1; i++) picks()[1].click();
