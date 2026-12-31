@@ -196,7 +196,7 @@ test("the pages say how many colouring pictures there really are", () => {
 
 test("✏️ Draw with me: every drawing has a few short steps, and stays on the paper", () => {
   const { DRAWINGS } = require("../site/js/draw-steps.js");
-  assert.ok(DRAWINGS.length >= 14);
+  assert.ok(DRAWINGS.length >= 16);
   assert.equal(new Set(DRAWINGS.map((d) => d.id)).size, DRAWINGS.length);
   assert.equal(new Set(DRAWINGS.map((d) => d.emoji)).size, DRAWINGS.length);
   for (const { id, name, steps } of DRAWINGS) {

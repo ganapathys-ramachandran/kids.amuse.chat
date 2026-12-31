@@ -12,6 +12,11 @@
     return `M${at(k, 21)}A7 7 0 1 1 ${at(k + 1, 21)}`;
   }).join("");
 
+  // The peacock's fan: eight feathers, half a circle round its body.
+  const fanAt = (k, r) => [n(50 - r * Math.cos(k * Math.PI / 8)), n(62 - r * Math.sin(k * Math.PI / 8))];
+  const fan = `M38 66L${fanAt(0, 40).join(" ")}` + Array.from({ length: 8 }, (_, k) => `A8.5 8.5 0 0 1 ${fanAt(k + 1, 40).join(" ")}`).join("") + "L62 66";
+  const fanEyes = Array.from({ length: 8 }, (_, k) => ring(...fanAt(k + 0.5, 37), 3.5)).join("");
+
   const DRAWINGS = [
     { id: "cat", emoji: "🐱", name: "a cat", steps: [
       { say: "A big round face.", d: ring(50, 43, 25) },
@@ -111,6 +116,21 @@
       { say: "Three wheels! You can see two.", d: ring(31, 63, 8) + ring(74, 63, 8) + ring(31, 63, 2.5) + ring(74, 63, 2.5) },
       { say: "A lamp, and a line along the side.", d: ring(81, 46, 3) + "M18 48H45" },
       { say: "Someone inside, on the way home.", d: ring(32, 27, 7) + ring(29.5, 26, 0.9) + ring(34.5, 26, 0.9) + "M29 29.5Q32 32.5 35 29.5" },
+    ] },
+    { id: "peacock", emoji: "🦚", name: "a peacock", steps: [
+      { say: "A body like a pear.", d: "M50 38Q57 38 57 45Q56 53 62 61Q65 76 50 76Q35 76 38 61Q44 53 43 45Q43 38 50 38Z" },
+      { say: "Two eyes, and a beak.", d: ring(46.8, 45, 1.2) + ring(53.2, 45, 1.2) + "M48 49H52L50 53Z" },
+      { say: "A little crown on top.", d: "M50 38L45.5 33M50 38V32M50 38L54.5 33" + ring(44.5, 31.8, 1.4) + ring(50, 30.6, 1.4) + ring(55.5, 31.8, 1.4) },
+      { say: "Eight big feathers, like a fan.", d: fan },
+      { say: "A spot on each. Ta-da!", d: fanEyes },
+    ] },
+    { id: "lamp", emoji: "🪔", name: "a lamp", steps: [
+      { say: "A bowl with a pointy lip.", d: "M14 44H66Q75 44 82 38Q82 66 52 68H36Q17 66 14 44Z" },
+      { say: "A foot to stand on.", d: "M36 68L30 76H58L52 68" },
+      { say: "A flame, like a drop.", d: "M81 38Q70 27 81 8Q92 27 81 38Z" },
+      { say: "A tiny flame inside it.", d: "M81 35Q77 30 81 22Q85 30 81 35Z" },
+      { say: "A wavy pattern on the bowl.", d: "M20 52Q26 62 32 53Q38 63 44 53Q50 63 56 53Q62 62 69 51" },
+      { say: "Now let it shine!", d: "M70 11L65 6M67 21L60 19M68 31L62 33M92 11L96 7M94 21L97 20" },
     ] },
   ];
 
