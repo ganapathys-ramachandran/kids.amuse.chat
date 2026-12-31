@@ -55,6 +55,10 @@
       lastWho = null;
       add(el("p", "msg-me", text));
     }
+    // Takes every bubble away but the child's own last answer: for a secret that the next player mustn't scroll up to.
+    function forget() {
+      while (log.children.length > 1) log.firstChild.remove();
+    }
     // lines: [[who, text], …], then the buttons: [[label, what happens], …]
     function say(lines, buttons) {
       const mine = ++turn;
@@ -115,7 +119,7 @@
         },
       };
     }
-    return { say, guess, rests };
+    return { say, forget, guess, rests };
   }
 
   // Everything a chat needs: its rows (from the tables its page names), the talk, and picking at random.

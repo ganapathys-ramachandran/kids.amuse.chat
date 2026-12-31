@@ -70,4 +70,6 @@ Served at https://kids.amuse.chat/fun/.
   are the well-known hand shapes (Art of Manliness, ParentCircle); crocodile, spider and elephant are plain to see. Left out: the deer or fox with two fingers
   up, which is also a political sign in some countries. Kerala's tholpavakoothu and its 21 days: Wikipedia. Not yet tried on a real wall by a person.
 - **New Year countdown** (2026-12-30): first in Festivals and in What's new until about 2 January, then below New Year's Day. The child and Taco count down in turns by tapping, at any hour, because midnight is late. Greetings: Omniglot, Duolingo.
+- **Treasure hunt** (2026-12-30: everything here was played on one spot; a hunt takes the whole home and needed a printer elsewhere): `js/hunt.js`, places in `data/hunt-clues.md`. The hider hears a place first, and `forget()` in `fun-chat.js`
+  takes that bubble away before the others come back (tested). "We haven't got one" gives another clue. Only places a small child can reach and touch safely, and never a hurry: silly walks, no running.
 - **Wiggle time** (2026-12-30: nothing on the site got a child out of the chair): eleven moving games in `data/wiggle.md`, each easy to do sitting down or on wheels; nothing about anybody's size or strength.

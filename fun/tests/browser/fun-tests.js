@@ -239,6 +239,51 @@
       await ready();
       assert(/The next morning/.test(lastBubble()) && labels().some((l) => /Make it a book/.test(l)) && labels().some((l) => /A new story/.test(l)), labels().join());
     });
+  } else if (TOOL === "hunt") {
+    const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
+    const place = () => rows.find((r) => all().includes(plain(r.clue)) && $$(".bubble").slice(-3).some((b) => b.textContent.endsWith(r.clue)));
+    test("the hider hears a place, and the others can't scroll up to it", async () => {
+      await tap("Yes, with a treasure");
+      await tap("I'm the hider");
+      const first = rows.find((r) => all().includes(r.hide));
+      assert(first, all());
+      await tap("Another place");
+      const secret = rows.find((r) => all().includes(r.hide));
+      assert(secret && secret !== first && !all().includes(first.hide), "one place at a time");
+      await tap("It's hidden");
+      assert(!all().includes(secret.hide) && !/Shhh/.test(all()), "wiped away: " + all());
+      const been = [];
+      for (let n = 1; n <= 4; n++) {
+        assert(all().includes(`Clue ${n} of 5`), all());
+        been.push(place().place);
+        if (n === 2) {
+          await tap("We haven't got one");
+          assert(!been.includes(place().place), "another place, the same number");
+          been.push(place().place);
+          await tap("A hint");
+          assert(rows.some((r) => r.hint === lastBubble()) && labels().length === 2, lastBubble());
+        }
+        await tap("Found it");
+      }
+      assert(new Set(been).size === 5 && !been.includes(secret.place), "never the secret place too early: " + been);
+      assert(/The last clue/.test(all()) && place() === secret && labels().length === 2, all());
+      await tap("I've got it");
+      assert(/You found it/.test(all()) && labels().length === 3, all());
+    });
+    test("then the child hides it, or there's a hunt with no treasure at all", async () => {
+      await tap("Now I'll hide it");
+      await tap("I'm the hider");
+      await tap("It's hidden");
+      for (let i = 0; i < 4; i++) await tap("Found it");
+      await tap("I've got it");
+      await tap("Another hunt");
+      await tap("No treasure");
+      for (let i = 0; i < 5; i++) await tap("Found it");
+      assert(/And the treasure\?/.test(lastBubble()), lastBubble());
+      await tap("Bye for now");
+      await tap("Just one more");
+      assert(labels().length === 2, labels().join());
+    });
   } else if (TOOL === "riddles") {
     test("a child can make a riddle of their own, and go back to the others", async () => {
       await tap("Make my own");
