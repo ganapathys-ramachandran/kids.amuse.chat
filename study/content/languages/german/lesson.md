@@ -3,7 +3,7 @@ lesson: german
 start: start
 narrator: vada
 count: /study/german
-widgets: dePencil | deWrite | deVowels | deWrite2 | deConsonants | deJoins | deHello | deNumbers | deAnimals | deFamily | deColours | deTalk | deActions | deQuestions | deTime | deJoining | deStory | dePoem | mixEasy | mixMiddle | mixHigh
+widgets: dePencil | deWrite | deVowels | deWrite2 | deConsonants | deJoins | deHello | deNumbers | deAnimals | deFamily | deColours | deTalk | deActions | deQuestions | deTime | deJoining | deStory | dePoem | deBody | mixEasy | mixMiddle | mixHigh
 order: 5
 page: german
 pageTitle: Lesson 5: German
@@ -53,13 +53,12 @@ Say each word out loud. Loudly, if the neighbours are friendly.
 
 ## games1
 
-Games first? My favourite way to learn! 🎮 These five are the easiest.
+Games first? My favourite way to learn! 🎮 These four are the easiest.
 
 → [👀 First letters](#c1game)
 → [🕵️ More letters](#c2game)
 → [👂 Letters join hands](#c3game)
 → [👋 First words](#c4game)
-→ [🔢 One to ten](#c5game)
 → [More games ▶](#games2)
 → [Pick a level](#menu)
 
@@ -67,29 +66,38 @@ Games first? My favourite way to learn! 🎮 These five are the easiest.
 
 A bit trickier! 🎮 Say every word out loud, too.
 
+→ [🔢 One to ten](#c5game)
 → [🐾 Animal friends](#c6game)
 → [👨‍👩‍👧 My family](#c7game)
 → [🌈 Colours](#c8game)
-→ [💬 Little sentences](#c9game)
-→ [🏃 Who's doing what?](#c10game)
 → [More games ▶](#games3)
 → [Pick a level](#menu)
 
 ## games3
 
-The trickiest ones! 🎮 Take your time. Nobody is counting.
+Whole sentences now! 🎮 Take your time. Nobody is counting.
 
+→ [💬 Little sentences](#c9game)
+→ [🏃 Who's doing what?](#c10game)
 → [🔎 Question words](#c11game)
 → [⏳ Past, now or later?](#c12game)
+→ [More games ▶](#games4)
+→ [Pick a level](#menu)
+
+## games4
+
+The trickiest ones! 🎮 And one where you have to touch your nose.
+
 → [🧩 Join two ideas](#c13game)
 → [📖 What happened?](#c14game)
 → [🌙 A song for the moon](#c15game)
+→ [👃 Brezel says!](#c16game)
 → [The first games](#games1)
 → [Pick a level](#menu)
 
 ## menu
 
-Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all.
 
 → [🌱 Elementary](#menuE)
 → [🌿 Middle](#menuM)
@@ -122,11 +130,12 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 
 ## menuH
 
-🌳 **High**: join ideas, read a story about a magic pot, and meet a song about the moon.
+🌳 **High**: join ideas, read a story about a magic pot, meet a song about the moon, and then get up and play!
 
 → [Chapter 13 · Joining ideas](#german13)
 → [Chapter 14 · Read a story](#german14)
 → [Chapter 15 · The moon song](#german15)
+→ [Chapter 16 · Brezel says!](#german16)
 → [🎲 Mixed bag](#mixH)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)

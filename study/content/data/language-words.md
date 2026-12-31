@@ -401,6 +401,12 @@ English readers. A fluent reader is welcome to check and add more.
 | de | poem | hell | hel | 💡 | bright |
 | de | poem | klar | klahr | 💧 | clear |
 | de | poem | Wald | valt | 🌲 | forest |
+| de | body | Auge | owgeh | 👁️ | eye |
+| de | body | Ohr | ohr | 👂 | ear |
+| de | body | Nase | nahzeh | 👃 | nose |
+| de | body | Mund | moont | 👄 | mouth |
+| de | body | Hand | hant | ✋ | hand |
+| de | body | Bein | bine | 🦵 | leg |
 | zh | hello | 你好 | nǐ hǎo | 👋 | hello |
 | zh | hello | 谢谢 | xièxie | 💛 | thank you |
 | zh | hello | 是 | shì | 👍 | yes |

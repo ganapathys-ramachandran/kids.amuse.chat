@@ -63,7 +63,7 @@ Read the sentence, and tap what it means. 💬
 → [Chapter 9 quiz ▶](#c9q1)
 → [Try it together 🏠](#c9home)
 → [Chapter 9 start](#german9)
-→ [More games 🎮](#games2)
+→ [More games 🎮](#games3)
 
 ## c9home
 

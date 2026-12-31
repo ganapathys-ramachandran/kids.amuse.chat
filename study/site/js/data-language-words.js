@@ -3140,6 +3140,54 @@
   "meaning": "forest"
  },
  {
+  "lang": "de",
+  "set": "body",
+  "word": "Auge",
+  "sound": "owgeh",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "de",
+  "set": "body",
+  "word": "Ohr",
+  "sound": "ohr",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "de",
+  "set": "body",
+  "word": "Nase",
+  "sound": "nahzeh",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "de",
+  "set": "body",
+  "word": "Mund",
+  "sound": "moont",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "de",
+  "set": "body",
+  "word": "Hand",
+  "sound": "hant",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "de",
+  "set": "body",
+  "word": "Bein",
+  "sound": "bine",
+  "emoji": "🦵",
+  "meaning": "leg"
+ },
+ {
   "lang": "zh",
   "set": "hello",
   "word": "你好",

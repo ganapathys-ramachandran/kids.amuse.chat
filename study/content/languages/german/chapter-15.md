@@ -67,7 +67,7 @@ Read the word from the song. What does it mean? 🌙
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it together 🏠](#c15home)
 → [Chapter 15 start](#german15)
-→ [More games 🎮](#games3)
+→ [More games 🎮](#games4)
 
 ## c15home
 
@@ -129,16 +129,16 @@ What does **hell** mean in German?
 
 Correct! ✅ Hell und klar: bright and clear. 💡
 
-🎓 You finished Vadai's whole school! *Vadai looked up at the moon through the hole in the middle. It fitted exactly.* Find one German word at home today. **Tschüss!** 👋
+🎓 That's the whole song! *Vadai looked up at the moon through the hole in the middle. It fitted exactly. To be continued…*
 
+→ [Chapter 16 ▶](#german16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
 Not quite! Hello is Hallo. Hell means bright.
 
-🎓 You finished Vadai's whole school! *Vadai looked up at the moon through the hole in the middle. It fitted exactly.* Find one German word at home today. **Tschüss!** 👋
+🎓 That's the whole song! *Vadai looked up at the moon through the hole in the middle. It fitted exactly. To be continued…*
 
+→ [Chapter 16 ▶](#german16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
