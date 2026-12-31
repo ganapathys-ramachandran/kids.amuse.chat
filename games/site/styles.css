@@ -349,8 +349,14 @@ a.corner:hover { border-color: var(--accent); }
 .sq.box-bottom { border-bottom: 3px solid var(--fg); }
 .sq.sel { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
 .sq.clash { color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, var(--card)); text-decoration: underline wavy 2px; text-underline-offset: 3px; } /* never by colour alone */
+.sudoku.pictures .sq { font-size: 1.9rem; line-height: 1; }
+.sudoku.pictures.size-6 .sq { font-size: 1.6rem; }
+.sudoku.pictures.size-9 .sq { font-size: 1.2rem; }
+.sudoku.pictures .sq.clash { text-decoration: none; box-shadow: inset 0 0 0 3px var(--bad); } /* a picture can't turn red */
 .numpad { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
 .btn.num { min-width: 2.6rem; position: relative; }
+#game .numpad.pictures .btn.num:not(:last-child) { padding: 0.1rem 0.3rem; font-size: 1.5rem; line-height: 1.3; background: var(--card); border: 2px solid var(--accent); }
+#game .numpad.pictures .btn.num.all { border-color: var(--rule); }
 .num.all::after { content: "✓"; position: absolute; top: 0; right: 0.3rem; font-size: 0.75rem; }
 
 /* Letter snake */

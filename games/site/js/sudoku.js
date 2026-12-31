@@ -1,9 +1,15 @@
 // Sudoku: 4x4 (beginner), 6x6 (intermediate) and 9x9 (advanced). Tap a square, then a number. No typing.
+// 🍎 Pictures: the same puzzle with fruit and vegetables, for a child who doesn't read numbers yet.
 (function (root) {
   "use strict";
   const S = root.SudokuLogic;
   const { el, rand, starsText, say } = root.GamesUI;
   const LABELS = { 4: "4×4 · Beginner", 6: "6×6 · Intermediate", 9: "9×9 · Advanced" };
+
+  const PICTURES = [["🍎", "apple"], ["🍌", "banana"], ["🍇", "grapes"], ["🥕", "carrot"], ["🥥", "coconut"], ["🥦", "broccoli"], ["🍉", "melon"], ["🍋", "lemon"], ["🍄", "mushroom"]];
+  let pictures = false; // only how it looks: the puzzle and what is filled in stay
+  const face = (n) => (pictures ? PICTURES[n - 1][0] : String(n));
+  const named = (n) => (pictures ? PICTURES[n - 1][1] : String(n));
 
   const stage = document.getElementById("game");
   const sizes = {};
@@ -17,6 +23,7 @@
   const line = el("p", { className: "bot-line above", "aria-live": "polite" });
   const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
   const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "New puzzle 🔄" });
+  const look = el("button", { type: "button", className: "btn ghost small", textContent: "🍎 Pictures" });
   let game = null;
   let grid = [];
   let selected = -1;
@@ -50,7 +57,7 @@
     });
     board.replaceChildren(...cells);
     pad.replaceChildren(...Array.from({ length: size }, (_, k) => {
-      const b = el("button", { type: "button", className: "btn small num", textContent: String(k + 1), "aria-label": `Put ${k + 1}` });
+      const b = el("button", { type: "button", className: "btn small num", textContent: face(k + 1), "aria-label": `Put ${named(k + 1)}` });
       b.addEventListener("click", () => put(k + 1));
       return b;
     }), (() => {
@@ -58,21 +65,33 @@
       b.addEventListener("click", () => put(0));
       return b;
     })());
-    const rule = `Fill every row, column and box with 1 to ${size}, once each. Tap a square, then a number.`;
-    line.textContent = todays ? root.GamesUI.DAILY + rule : rule;
+    line.textContent = (todays ? root.GamesUI.DAILY : "") + rule();
     hint.disabled = false;
     draw();
   }
 
+  const rule = () => (pictures ? `Every row, column and box has all ${game.size} pictures, once each. Tap a square, then a picture.`
+    : `Fill every row, column and box with 1 to ${game.size}, once each. Tap a square, then a number.`);
+
+  look.addEventListener("click", () => {
+    pictures = !pictures;
+    look.textContent = pictures ? "🔢 Numbers" : "🍎 Pictures";
+    [...pad.children].slice(0, game.size).forEach((b, k) => { b.textContent = face(k + 1); });
+    draw();
+    if (!S.isSolved(grid, game.size)) line.textContent = rule();
+  });
+
   function draw() {
+    board.classList.toggle("pictures", pictures);
+    pad.classList.toggle("pictures", pictures);
     const clash = new Set(S.conflicts(grid, game.size));
     cells.forEach((b, i) => {
       const r = Math.floor(i / game.size);
       const c = i % game.size;
-      b.textContent = grid[i] ? String(grid[i]) : "";
+      b.textContent = grid[i] ? face(grid[i]) : "";
       b.classList.toggle("sel", i === selected);
       b.classList.toggle("clash", clash.has(i));
-      b.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${grid[i] || "empty"}${game.puzzle[i] ? " (given)" : ""}${clash.has(i) ? ", clashes" : ""}`);
+      b.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}: ${grid[i] ? named(grid[i]) : "empty"}${game.puzzle[i] ? " (given)" : ""}${clash.has(i) ? ", clashes" : ""}`);
     });
     tick(clash);
   }
@@ -84,7 +103,7 @@
       const all = at.length === game.size && !at.some((i) => clash.has(i));
       b.classList.toggle("all", all);
       b.classList.toggle("ghost", all);
-      b.setAttribute("aria-label", `Put ${k + 1}${all ? " (all of them are in)" : ""}`);
+      b.setAttribute("aria-label", `Put ${named(k + 1)}${all ? " (all of them are in)" : ""}`);
     });
   }
 
@@ -112,7 +131,8 @@
       selected = -1;
       draw();
     } else if (S.conflicts(grid, game.size).length) {
-      line.textContent = "Some numbers clash (red, with a wavy line). A number can only be once in each row, column and box.";
+      line.textContent = pictures ? "Two the same! (The red squares.) A picture can only be once in each row, column and box."
+        : "Some numbers clash (red, with a wavy line). A number can only be once in each row, column and box.";
     } else {
       const left = grid.filter((x) => !x).length;
       line.textContent = `${left} square${left === 1 ? "" : "s"} to go.`;
@@ -136,7 +156,7 @@
     say(line, line.textContent);
   });
   fresh.addEventListener("click", () => start(game ? game.size : 4));
-  stage.replaceChildren(el("div", { className: "row-buttons levels sizes" }, ...S.SIZES.map((n) => sizes[n])), line, board, pad, el("div", { className: "row-buttons" }, hint, fresh, daily));
+  stage.replaceChildren(el("div", { className: "row-buttons levels sizes" }, ...S.SIZES.map((n) => sizes[n])), line, board, pad, el("div", { className: "row-buttons" }, hint, fresh, look, daily));
   start(4);
   root.SudokuGame = { game: () => game, grid: () => grid.slice(), hints: () => hints }; // read-only hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

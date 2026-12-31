@@ -1132,6 +1132,32 @@
       eq(sq().length, 81);
       eq(L.countSolutions(S.game().puzzle, 9, 2), 1);
     });
+    test("🍎 Pictures: the same puzzle in fruit, and back again, with nothing lost", async () => {
+      button("4×4 · Beginner").click();
+      const g = S.game();
+      const todo = g.puzzle.flatMap((v, i) => (v ? [] : [i]));
+      put(todo[0], g.solution[todo[0]]);
+      const before = S.grid();
+      button("🍎 Pictures").click();
+      eq([S.grid(), S.game() === g], [before, true]);
+      assert(sq().every((b, i) => (before[i] ? !/\d/.test(b.textContent) && b.textContent : b.textContent === "")), "no numbers left");
+      assert(/then a picture/.test($(".bot-line").textContent) && /Row 1, column 1: (empty|[a-z]+)/.test(sq()[0].getAttribute("aria-label")), sq()[0].getAttribute("aria-label"));
+      const pics = $$(".num", stage).slice(0, 4).map((b) => b.textContent.slice(0, 2));
+      eq(new Set(pics).size, 4);
+      assert($$(".num", stage).slice(0, 4).every((b) => parseFloat(getComputedStyle(b).fontSize) >= 24 && b.offsetHeight >= 36), "big enough to see");
+      const wrong = L.peers(4, todo[1]).find((p) => S.grid()[p]);
+      sq()[todo[1]].click();
+      $$(".num", stage)[S.grid()[wrong] - 1].click();
+      assert(sq()[todo[1]].classList.contains("clash") && /Two the same/.test($(".bot-line").textContent), $(".bot-line").textContent);
+      assert(getComputedStyle(sq()[todo[1]]).boxShadow !== "none", "a frame, since a picture can't turn red");
+      todo.slice(1).forEach((i) => { sq()[i].click(); $$(".num", stage)[g.solution[i] - 1].click(); });
+      assert($(".bot-line").textContent.startsWith("⭐⭐⭐ Solved!"), $(".bot-line").textContent);
+      button("9×9 · Advanced").click();
+      eq(new Set($$(".num", stage).slice(0, 9).map((b) => b.getAttribute("aria-label"))).size, 9, "still pictures, nine of them");
+      button("🔢 Numbers").click();
+      eq($$(".num", stage).slice(0, 9).map((b) => parseInt(b.textContent, 10)), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+      noNull();
+    });
   }
 
   /* ---------- Letter snake ---------- */
