@@ -760,6 +760,25 @@
         t.path("M 134 172 L 134 142 Q 136 124 150 116 Q 164 124 166 142 L 166 172 Z"), t.path("M 108 150 L 108 132 Q 117 118 126 132 L 126 150 Z"), t.path("M 174 150 L 174 132 Q 183 118 192 132 L 192 150 Z"),
         t.path("M 62 206 Q 34 206 36 184 Q 40 164 64 168 Q 74 150 98 160 Q 118 146 140 160 Q 162 146 184 160 Q 210 148 226 166 Q 254 162 258 184 Q 258 206 232 206 Z")),
     ] },
+    potbabies: { label: "🍼 Pots with babies", group: "stories", story: "tenali-raman/pots-that-had-babies", draw: (t) => {
+      // One big pot with a tiny one peeping out: (x, y) is the middle of its rim, k its size.
+      const family = (x, y, k) => {
+        const X = (n) => +(x + n * k).toFixed(1), Y = (n) => +(y + n * k).toFixed(1), R = (n) => +(n * k).toFixed(1);
+        return [
+          ...t.move("bob", null, t.path(`M ${X(-15)} ${Y(-40)} Q ${X(-36)} ${Y(-22)} ${X(-24)} ${Y(6)} L ${X(24)} ${Y(6)} Q ${X(36)} ${Y(-22)} ${X(15)} ${Y(-40)} Z`), // the baby
+            t.ellipse(x, Y(-42), R(21), R(7)), t.circle(X(-10), Y(-22), R(5)), t.circle(X(10), Y(-22), R(5)), t.ellipse(x, Y(-12), R(6), R(4))),
+          t.path(`M ${X(-34)} ${Y(4)} Q ${X(-72)} ${Y(30)} ${X(-58)} ${Y(74)} Q ${X(-46)} ${Y(104)} ${x} ${Y(104)} Q ${X(46)} ${Y(104)} ${X(58)} ${Y(74)} Q ${X(72)} ${Y(30)} ${X(34)} ${Y(4)} Z`),
+          t.ellipse(x, Y(4), R(46), R(10)), // rim
+          t.circle(X(-20), Y(40), R(8)), t.circle(X(20), Y(40), R(8)), t.circle(X(-41), Y(56), R(8)), t.circle(X(41), Y(56), R(8)), // eyes and cheeks
+          t.path(`M ${X(-22)} ${Y(58)} Q ${x} ${Y(68)} ${X(22)} ${Y(58)} Q ${x} ${Y(90)} ${X(-22)} ${Y(58)} Z`), // a proud smile
+        ];
+      };
+      return [
+        t.sky(), t.ground(214), t.ellipse(150, 262, 142, 30), t.ellipse(150, 262, 112, 20), // a mat
+        ...t.move("twinkle", null, t.star(34, 52, 16), t.star(150, 34, 18), t.star(266, 52, 16)),
+        ...family(54, 134, 0.8), ...family(246, 134, 0.8), ...family(150, 162, 0.98),
+      ];
+    } },
     flyingnet: { label: "🕊️ The net that flew", group: "stories", story: "panchatantra/net-that-flew", draw: (t) => {
       const knot = (i, r) => [150 + (i - 2.5) * (44 - r * 2), 128 + r * 21 + (6 + r * 5) * Math.sin((i * Math.PI) / 5)].map((n) => n.toFixed(1)).join(" ");
       const holes = [0, 1, 2].flatMap((r) => [0, 1, 2, 3, 4].map((i) => t.path(`M ${knot(i, r)} L ${r ? knot(i + 0.5, r + 0.5) : knot(i + 0.5, 0)} L ${knot(i + 1, r)} L ${knot(i + 1, r + 1)} L ${knot(i + 0.5, r + 1.5)} L ${knot(i, r + 1)} Z`)));

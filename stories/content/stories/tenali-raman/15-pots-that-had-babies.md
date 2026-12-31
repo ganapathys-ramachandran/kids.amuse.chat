@@ -8,6 +8,7 @@ riddle: It has a round belly and sits on the fire, but it never gets a tummy ach
 hint: Raman borrowed three of them.
 answer: pot
 credit: A folk tale told about Tenali Raman, and in other countries about Nasreddin, who borrows a pot from a neighbour. In the old tale the big pots die, and never come back. The sneeze, giving them back, and the feast, are ours.
+colour: potbabies
 ---
 
 ## 🏪🍲
