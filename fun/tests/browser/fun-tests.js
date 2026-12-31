@@ -137,6 +137,20 @@
       }
       assert(seen.size === rows.length, `${seen.size} of ${rows.length}`);
     });
+    test("every kind asks its own question, and our own stories are there", async () => {
+      const kinds = [...new Set(rows.map((r) => r.kind))];
+      const asked = [];
+      await tap(row().right);
+      for (const kind of kinds) {
+        await tap("Other puzzles");
+        await tap(kind);
+        assert(row().kind === kind, lastBubble());
+        asked.push($$(".bubble").slice(-2)[0].textContent);
+        await tap(row().right);
+      }
+      assert(new Set(asked).size === kinds.length && asked.every((q) => /\?$/.test(q) && !/undefined/.test(q)), asked.join(" / "));
+      assert(rows.filter((r) => /our story shelf/.test(r.kind)).length >= 8, "our own stories");
+    });
   } else if (TOOL === "trivia") {
     const row = () => rows.find((r) => $$(".bubble").some((b) => b === $$(".bubble").pop() && b.textContent === r.question));
     test("Vadai says hello, and offers every topic", async () => {

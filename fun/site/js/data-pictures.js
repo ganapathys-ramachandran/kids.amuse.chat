@@ -238,6 +238,78 @@
   "why": "A boy, a lamp and a genie. What would you wish for?"
  },
  {
+  "kind": "📚 From our story shelf",
+  "pictures": "🐇 🐘 🌕 💧",
+  "right": "The Moon Lake",
+  "wrong1": "The talkative tortoise",
+  "wrong2": "The bridge to Lanka",
+  "hint": "Somebody small talks to somebody very big, at night.",
+  "why": "A rabbit, an elephant king, and a moon that shivers in the water. *Plop!* went the trunk."
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "🐢 🦢 🦢 🤐",
+  "right": "The talkative tortoise",
+  "wrong1": "The Moon Lake",
+  "wrong2": "The net that flew",
+  "hint": "Two friends can fly, and one can't. Just don't open your mouth!",
+  "why": "Two birds, one stick, and a tortoise who had to keep quiet. Guess what she did."
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "🕊️ 🕸️ 🐭",
+  "right": "The net that flew",
+  "wrong1": "The blue jackal",
+  "wrong2": "Krishna and the butter pot",
+  "hint": "It's too heavy for one. And for all of them together?",
+  "why": "The doves flapped all at once, and up went the net! Then a mouse nibbled them free."
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "🐺 🪣 💙 👑",
+  "right": "The blue jackal",
+  "wrong1": "The clever rabbit",
+  "wrong2": "The Moon Lake",
+  "hint": "He fell into something, and came out another colour.",
+  "why": "A jackal fell into blue dye, and everybody took him for a king. Until he howled."
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "🦁 🐇 🕳️ 💦",
+  "right": "The clever rabbit",
+  "wrong1": "The blue jackal",
+  "wrong2": "The talkative tortoise",
+  "hint": "Who is that other lion, down in the well?",
+  "why": "The rabbit showed the lion another lion, deep in a well. It was only his own face!"
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "👦 🧈 🏺 🙈",
+  "right": "Krishna and the butter pot",
+  "wrong1": "The mango race",
+  "wrong2": "The bridge to Lanka",
+  "hint": "The pot hangs high up. Somebody little is very good at climbing.",
+  "why": "Little Krishna and his friends, one on top of the other. And butter all round his mouth."
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "🐘 🦚 🥭 🌍",
+  "right": "The mango race",
+  "wrong1": "Krishna and the butter pot",
+  "wrong2": "The clever rabbit",
+  "hint": "One flies right round the world. The other walks round his parents.",
+  "why": "Murugan flew off on his peacock. Ganesha walked round his mother and father: they were his world."
+ },
+ {
+  "kind": "📚 From our story shelf",
+  "pictures": "🐒 🐿️ 🪨 🌊",
+  "right": "The bridge to Lanka",
+  "wrong1": "The net that flew",
+  "wrong2": "The mango race",
+  "hint": "Everybody brings big stones. And somebody tiny brings sand, in its fur!",
+  "why": "The monkeys brought rocks to cross the sea. A little squirrel helped as well, and Rama saw it."
+ },
+ {
   "kind": "💬 A saying",
   "pictures": "☔ 🐱 🐶",
   "right": "It's raining cats and dogs",

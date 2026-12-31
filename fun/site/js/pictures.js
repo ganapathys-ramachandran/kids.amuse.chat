@@ -11,8 +11,8 @@
   const YES = ["Yes!", "You cracked it!", "That's it!", "Clever!"];
   const NO = ["Not that one.", "Good idea, but no.", "Nearly!"];
   const kinds = [["🎲 Mix them up", () => { kind = null; ask(); }], ...L.groups(PICTURES, "kind").map((k) => [k, () => { kind = k; ask(); }])];
-  const QUESTION = { "🧩": "Which word is it?", "📖": "Which story is it?", "💬": "What do people say?", "🍲": "All this goes in. What comes out?" };
-  const MAKE = { "🍲": "write today's dinner in pictures, and let somebody guess it." }; // the others: a word
+  const QUESTION = { "🧩": "Which word is it?", "📖": "Which story is it?", "📚": "It's on our story shelf. Which one is it?", "💬": "What do people say?", "🍲": "All this goes in. What comes out?" };
+  const MAKE = { "🍲": "write today's dinner in pictures, and let somebody guess it.", "📚": "draw a story you like in three little pictures, and let somebody guess it." }; // the others: a word
 
   function ask() {
     const p = deal(kind);
