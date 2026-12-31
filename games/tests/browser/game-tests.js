@@ -1729,6 +1729,73 @@
 
   /* ---------- Three in a row ---------- */
 
+  if (GAME === "jigsaw") {
+    const JG = window.JigsawGame, L = window.JigsawLogic, piece = (i) => $$(".jig-piece", stage)[i], words = () => $(".bot-line").textContent;
+    const swap = ([a, b]) => { piece(a).click(); piece(b).click(); };
+    test("four pieces, none at home, and the words above them", async () => {
+      aboveBoard(".jigsaw");
+      eq([$$(".jig-piece", stage).length, L.home(JG.order())], [4, 0]);
+      const [w, h] = [piece(0).getBoundingClientRect().width, piece(0).getBoundingClientRect().height];
+      assert(Math.abs(w - h) < 2 && w > 60, `${w} by ${h}`);
+      noNull();
+    });
+    test("tap two to swap; the same one twice puts it back", async () => {
+      const before = JG.order();
+      piece(1).click();
+      eq($$(".held", stage).length, 1);
+      piece(1).click();
+      eq([$$(".held", stage).length, JG.order()], [0, before]);
+      swap([0, 1]);
+      eq(JG.order(), L.swap(before, 0, 1));
+    });
+    test("the hint mends it, and a piece that is home stays", async () => {
+      button("🌿 9").click();
+      eq($$(".jig-piece", stage).length, 9);
+      for (let k = 0; k < 9 && !L.done(JG.order()); k++) {
+        button("💡 Hint").click();
+        const glow = $$(".jig-piece", stage).map((b, i) => (b.classList.contains("glow") ? i : -1)).filter((i) => i >= 0);
+        eq(glow.length, 2);
+        swap(glow);
+        const at = JG.order().findIndex((p, i) => p === i);
+        assert(at >= 0, "one more is home");
+        if (L.done(JG.order())) break;
+        piece(at).click();
+        assert(/home already/.test(words()) && !$(".held", stage), words());
+      }
+      assert(/🎉/.test(words()), words());
+      eq([button("💡 Hint").hidden, $(".jigsaw").classList.contains("whole")], [true, true]);
+    });
+    test("a peek shows the whole picture, and nothing has moved after it", async () => {
+      const was = JG.picture();
+      button("Next picture ▶").click();
+      assert(JG.picture() !== was && L.home(JG.order()) === 0, "a new one, mixed up");
+      const before = JG.order(), parts = () => $$(".jig-piece svg", stage).map((s) => s.getAttribute("viewBox")).join();
+      const mixed = parts();
+      button("👀 Peek").click();
+      assert(parts() !== mixed && $(".whole", stage), "whole");
+      button("👀 Peek").click();
+      eq([parts(), JG.order()], [mixed, before]);
+    });
+    test("a piece can be dragged to its place, and off the board it goes back", async () => {
+      button("🌳 16").click();
+      const mid = (i) => { const r = piece(i).getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; };
+      const fire = (node, type, at) => node.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, ...at }));
+      const pull = (a, to) => { fire(piece(a), "pointerdown", mid(a)); fire(window, "pointermove", to); fire(window, "pointerup", to); };
+      const before = JG.order(), [a, b] = L.hint(before);
+      pull(a, { clientX: -50, clientY: -50 });
+      eq([JG.order(), $$(".moving", stage).length], [before, 0]);
+      pull(a, mid(b));
+      eq(JG.order(), L.swap(before, a, b));
+      assert(piece(b).classList.contains("home") && !piece(a).style.transform, "home");
+    });
+    test("arrow keys walk over the board, and Enter's click keeps the place", async () => {
+      piece(5).focus();
+      piece(5).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      assert(document.activeElement === piece(9), "one row down");
+      eq($$(".jig-piece", stage).filter((x) => x.tabIndex === 0).length, 1, "one stop for Tab");
+    });
+  }
+
   if (GAME === "tower") {
     const TW = window.TowerGame, plate = (i) => $$(".tower-plate", stage)[i], words = () => $(".bot-line").textContent;
     const go = (...list) => { for (const [a, b] of list) { plate(a).click(); plate(b).click(); } };

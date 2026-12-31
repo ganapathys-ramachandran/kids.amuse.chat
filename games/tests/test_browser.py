@@ -142,6 +142,9 @@ class BrowserTests(unittest.TestCase):
     def test_pallanguzhi(self):
         self.check("pallanguzhi", 5)
 
+    def test_jigsaw(self):
+        self.check("jigsaw", 6)
+
     def test_tower(self):
         self.check("tower", 5)
 
