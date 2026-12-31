@@ -27,6 +27,7 @@ test("no piece starts at home, and following the hint always mends the picture",
 });
 
 test("every ninth of every picture has something in it, and nothing hangs over the edge", () => {
+  assert.ok(J.PICTURES.length >= 12, "enough that a keen child meets a new one");
   for (const { name, things, sky, ground } of J.PICTURES) {
     const parts = new Set(things.map(([, x, y, size]) => 3 * Math.min(2, Math.floor((y - size / 2) / 40)) + Math.floor(x / 40)));
     assert.equal(parts.size, 9, name);
