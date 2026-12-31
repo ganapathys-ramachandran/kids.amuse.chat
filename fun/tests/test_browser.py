@@ -113,6 +113,31 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(status, "pass", f"harness did not finish (status {status})\n{report}")
         self.assertGreaterEqual(len(results), minimum)
 
+    def test_surprise_me_on_the_front_page(self):
+        """The real page's own cards, with every tap on one caught before it leads away."""
+        chrome = find_chrome()
+        if not chrome:
+            self.skipTest("Chrome not found; set CHROME=/path/to/chrome") if not os.environ.get("CI") else self.fail("Chrome not found in CI")
+        main = re.search(r"<main.*?</main>", (SITE / "index.html").read_text(encoding="utf-8"), re.S).group(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "front.html"
+            page.write_text(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Fun</title></head><body>{main}
+              <pre id="results" data-status="running">[]</pre><script src="{(SITE / "js" / "surprise.js").as_uri()}"></script>
+              <script>
+                const went = [];
+                document.addEventListener("click", (e) => {{ const a = e.target.closest("a"); if (a) {{ e.preventDefault(); went.push(a.getAttribute("href")); }} }});
+                const all = document.querySelectorAll(".jump button");
+                for (let i = 0; i < 600; i++) all[0].click();
+                const out = document.getElementById("results");
+                out.textContent = JSON.stringify({{ buttons: [...all].map((b) => b.textContent), first: document.querySelector(".jump").firstElementChild === all[0], went }});
+                out.dataset.status = "pass";
+              </script></body></html>""", encoding="utf-8")
+            _, got = run_harness(chrome, page)
+        self.assertEqual((got["buttons"], got["first"]), (["🎲 Surprise me"], True))
+        self.assertEqual(len(got["went"]), 600)
+        self.assertEqual(set(got["went"]), {f"{c['id']}/" for c in CHATS} - {"feelings/"}, "every chat turns up, but never Feelings")
+        self.assertFalse([a for a, b in zip(got["went"], got["went"][1:]) if a == b], "never the same one twice running")
+
     def test_every_chat(self):
         # Three at a time: each is its own Chrome.
         with ThreadPoolExecutor(3) as pool:

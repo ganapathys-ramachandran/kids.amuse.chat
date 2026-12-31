@@ -152,7 +152,7 @@ class FunSiteTests(unittest.TestCase):
                   "eval", "Function", "innerHTML", "outerHTML", "insertAdjacentHTML", "write", "import", "Worker",
                   "getUserMedia", "mediaDevices", "open", "toDataURL"]
         scripts = {f"js/{c['script']}.js" for c in CHATS} | {f"js/data-{n}.js" for c in CHATS for n in c["tables"].split()}
-        self.assertEqual(set(self.js), scripts | {"js/fun-chat.js", "js/fun-logic.js", "js/shared/visits.js"})
+        self.assertEqual(set(self.js), scripts | {"js/fun-chat.js", "js/fun-logic.js", "js/surprise.js", "js/shared/visits.js"})
         for name, src in self.js.items():
             code = code_only(src)
             for b in banned:

@@ -18,6 +18,7 @@ Served at https://kids.amuse.chat/fun/.
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
 - **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every
   4 to 6, Pongal counts them, suggests something to do with somebody near, and offers more or "👋 Bye for now" (`rests` in `fun-chat.js`; Trivia has its round of five). "Just one more!" after the goodbye is one, then the goodbye comes back.
+- **🎲 Surprise me** (2026-12-31: 21 cards on five phone screens, and nothing for a child who can't decide or can't read yet): `js/surprise.js` adds a button before Laugh, Think and Together and taps a card for the child. Never Feelings, never the same one twice running.
 - `/fun/today/` picks by the date only, the same for everybody. The home page links to it.
 
 ## Words
