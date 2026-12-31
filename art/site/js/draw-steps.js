@@ -164,6 +164,38 @@
       { say: "Two strong legs. Two hide behind.", d: "M38 58.8V74H46V61.5M57 61.6V74H65V59.3" },
       { say: "Spots, and a leaf for lunch!", d: ring(45, 45, 3) + ring(56, 42, 3.5) + ring(62, 51, 2.5) + "M10 19Q4 14 3 23Q9 25 10 19Z" },
     ] },
+    { id: "train", emoji: "🚂", name: "a train", steps: [
+      { say: "A long box, lying down.", d: "M34 38H80V60H34Z" },
+      { say: "A tall cabin, with a flat roof.", d: "M14 22H34V60H14ZM10 16H38V22H10Z" },
+      { say: "Three big wheels.", d: ring(24, 68, 8) + ring(50, 68, 8) + ring(71, 68, 8) },
+      { say: "A window, and a funnel in front.", d: "M19 28H29V38H19ZM66 38V27H62V21H76V27H72V38" },
+      { say: "A pointy nose, to clear the way.", d: "M80 47L94 60H80" },
+      { say: "Puffs of smoke. Choo-choo!", d: ring(65, 13, 3.5) + ring(55, 9, 4.5) + ring(44, 8, 3) },
+    ] },
+    { id: "penguin", emoji: "🐧", name: "a penguin", steps: [
+      { say: "A tall egg for the body.", d: oval(50, 44, 20, 30) },
+      { say: "A white tummy, up to the eyes.", d: "M50 27Q44 18 38 24Q33 31 37 40Q32 62 50 68Q68 62 63 40Q67 31 62 24Q56 18 50 27Z" },
+      { say: "Two eyes, and a pointy beak.", d: ring(44, 30, 2) + ring(56, 30, 2) + "M46 35H54L50 41Z" },
+      { say: "Two wings, to swim with.", d: "M30.7 36Q18 46 20 60Q28 58 30.7 52M69.3 36Q82 46 80 60Q72 58 69.3 52" },
+      { say: "Two feet, like little fans.", d: "M40 70Q29 71 30 77H47L46.4 73.5M60 70Q71 71 70 77H53L53.6 73.5" },
+      { say: "A scarf, because it's cold!", d: "M30.5 44Q50 54 69.5 44M30.3 50Q50 60 69.7 50M58 54V66H65V52" },
+    ] },
+    { id: "bee", emoji: "🐝", name: "a bee", steps: [
+      { say: "A fat egg, lying down.", d: oval(48, 48, 24, 16) },
+      { say: "Three round stripes.", d: "M42 32.5Q50 48 42 63.5M54 32.5Q62 48 54 63.5M64 36Q71 48 64 60" },
+      { say: "Two wings, up in the air.", d: "M44 32Q26 10 42 8Q54 10 50 32M52 32Q58 10 72 14Q78 24 58 33" },
+      { say: "One eye, and a smile.", d: ring(33, 44, 2.5) + "M27 53Q32 58 37 54" },
+      { say: "Two feelers, and a tiny sting.", d: "M30 37.4Q24 28 16 30M35 34.6Q32 24 24 21" + ring(14, 30.5, 1.8) + ring(22, 20, 1.8) + "M71.5 45L80 48L71.5 51" },
+      { say: "Little lines, to show how it flew.", d: "M84 50L88 53M90 57L91 62M89 66L85 69M80 71L75 72M70 71L65 69" },
+    ] },
+    { id: "icecream", emoji: "🍦", name: "an ice cream", steps: [
+      { say: "A pointy cone.", d: "M32 42H68L50 78Z" },
+      { say: "A big round scoop on top.", d: "M32 42H30A20 16 0 0 1 70 42H68" },
+      { say: "One more scoop. Why not?", d: "M37 30A14 11 0 1 1 63 30" },
+      { say: "Lines on the cone, like a net.", d: "M44 42L56 66M56 42L62 54M56 42L44 66M44 42L38 54" },
+      { say: "A cherry, right at the top.", d: ring(50, 11, 4) + "M50 7Q52 3 57 2.5" },
+      { say: "Two eyes and a smile. Yum!", d: ring(43, 34, 1.5) + ring(57, 34, 1.5) + "M45 37.5Q50 42 55 37.5" },
+    ] },
   ];
 
   const api = { DRAWINGS };

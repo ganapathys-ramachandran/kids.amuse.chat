@@ -224,7 +224,7 @@ test("✏️ Draw with me: every drawing has a few short steps, and stays on the
   assert.equal(new Set(DRAWINGS.map((d) => d.id)).size, DRAWINGS.length);
   assert.equal(new Set(DRAWINGS.map((d) => d.emoji)).size, DRAWINGS.length);
   for (const { id, name, steps } of DRAWINGS) {
-    assert.match(name, /^an? [a-z]+$/, id);
+    assert.match(name, /^an? [a-z]+( [a-z]+)?$/, id);
     assert.ok(steps.length >= 4 && steps.length <= 6, id);
     for (const { say, d } of steps) {
       assert.ok(say.length <= 44 && /[.!?]$/.test(say), `${id}: ${say}`);
