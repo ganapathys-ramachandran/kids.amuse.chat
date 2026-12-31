@@ -752,6 +752,41 @@ test("a round: every line is as long as the first, and the lines sound good toge
   }
 });
 
+test("up or down: two of each to guess, on white keys, wide leaps first, and never a half step", () => {
+  const starts = new Set();
+  for (let seed = 1; seed < 200; seed++) {
+    let s = seed * 104729; // small seeds all begin the same way
+    const g = L.createClimb(() => (s = (s * 16807) % 2147483647) / 2147483647);
+    assert.deepEqual(g.plan.slice(0, 3).map((p) => p.way), ["up", "down", "same"]);
+    const ears = g.plan.filter((p) => p.ear);
+    assert.deepEqual([ears.length, ears.map((p) => p.way).sort()], [L.CLIMB.guesses, ["down", "down", "same", "same", "up", "up"]]);
+    const apart = [];
+    for (const { way, steps: [a, b] } of g.plan) {
+      assert.ok(L.CLIMB.whites.includes(a) && L.CLIMB.whites.includes(b));
+      assert.equal(way, b > a ? "up" : b < a ? "down" : "same");
+      if (way !== "same") assert.ok(Math.abs(b - a) >= 2, "easy enough to hear");
+    }
+    for (const p of ears) if (p.way !== "same") apart.push(Math.abs(p.steps[1] - p.steps[0]));
+    assert.deepEqual(apart, apart.slice().sort((x, y) => y - x), "closer and closer");
+    starts.add(ears[0].steps[0]);
+    while (!g.done) {
+      const [a, b] = g.notes.map((n) => n.midi);
+      if (g.ear) {
+        assert.deepEqual(L.climbPress(g, a), { waits: true });
+        assert.equal(L.climbGuess(g, "up"), g.way === "up");
+        assert.equal(L.climbGuess(g, g.way), null, "one answer each");
+      } else {
+        assert.equal(L.climbGuess(g, g.way), null);
+        assert.equal(L.climbPress(g, a + 12).ok, false, "a C from the other end would turn up into down");
+        assert.deepEqual([L.climbPress(g, a).whole, L.climbPress(g, b).whole], [false, true]);
+      }
+      L.climbStep(g);
+    }
+    assert.equal(g.right, 2);
+  }
+  assert.ok(starts.size > 4);
+});
+
 test("happy or sad: real major and minor chords on the phone keyboard, two of each to guess, never the same place twice", () => {
   for (let seed = 1; seed < 60; seed++) {
     let s = seed * 7919;

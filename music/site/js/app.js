@@ -112,7 +112,7 @@
     if (lesson && lesson.kind === "song") lessonKey(midi, t);
     if (lesson && lesson.kind === "parrot") parrotKey(midi);
     if (lesson && lesson.kind === "tune") tuneKey(midi, t);
-    if (lesson && lesson.kind === "mood") moodKey(midi);
+    if (lesson && EARS[lesson.kind]) earKey(midi);
   }
 
   function release(source) {
@@ -462,12 +462,12 @@
     }
     $("parrot").addEventListener("click", startParrot);
     $("tune").addEventListener("click", () => startTune());
-    $("mood").addEventListener("click", startMood);
+    for (const kind of Object.keys(EARS)) $(kind).addEventListener("click", () => startEar(kind));
     $("lesson-listen").addEventListener("click", () => (lesson && lesson.kind === "parrot" && !lesson.done ? parrotTurn(0) : listen()));
     $("lesson-restart").addEventListener("click", () => {
       if (lesson && lesson.kind === "parrot") startParrot();
       else if (lesson && lesson.kind === "tune") startTune(lesson.raga.id);
-      else if (lesson && lesson.kind === "mood") startMood();
+      else if (lesson && EARS[lesson.kind]) startEar(lesson.kind);
       else if (lesson) startAgain(lesson.byHeart);
     });
     $("lesson-heart").addEventListener("click", () => {
@@ -478,7 +478,7 @@
 
   function markPicked(id) {
     $("parrot").setAttribute("aria-pressed", String(id === "parrot"));
-    for (const k of ["tune", "mood"]) $(k).setAttribute("aria-pressed", String(id === k));
+    for (const k of ["tune", ...Object.keys(EARS)]) $(k).setAttribute("aria-pressed", String(id === k));
     for (const s of L.SONGS) $("song-" + s.id).setAttribute("aria-pressed", String("song-" + s.id === id));
     for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
@@ -603,69 +603,90 @@
     parrotTurn(1300);
   }
 
-  /* Happy or sad? Three keys make a chord, and the middle one changes its mood. First to play, then to hear. */
-  const FACES = { happy: "😀", sad: "😢" };
+  /* The ear games: first to play with glowing keys, then to hear with none.
+     Happy or sad? Three keys make a chord, and the middle one changes its mood.
+     Up or down? Two keys, one after the other: did it go up like a bird, down like a fish, or stay like a turtle? */
+  const EARS = {
+    mood: {
+      create: L.createMood, step: L.moodStep, press: L.moodPress, guess: L.moodGuess, sound: L.MOOD,
+      hello: "Three keys together are called a chord. Can a chord have a mood?",
+      faces: { happy: "😀", sad: "😢" },
+      played: { happy: "😀 All together! Many people say: this one is happy.", sad: "😢 Hear that? Many people say: this one is sad." },
+      truth: (l) => l.mood, was: (mood) => `this is the ${mood} one.`,
+    },
+    climb: {
+      create: L.createClimb, step: L.climbStep, press: L.climbPress, guess: L.climbGuess, sound: L.CLIMB,
+      hello: "Sounds can go up, down, or stay. Can your ear tell?",
+      faces: { up: "🐦", down: "🐟", same: "🐢" },
+      played: { up: "🐦 It went up, like a bird!", down: "🐟 It went down, like a diving fish!", same: "🐢 It stayed, like a sleepy turtle!" },
+      truth: (l) => l.way, was: (way) => ({ up: "it goes up.", down: "it goes down.", same: "it stays the same." })[way],
+    },
+  };
 
-  function startMood() {
+  function startEar(kind) {
     stopListening();
-    lesson = L.createMood(Math.random);
-    markPicked("mood");
+    lesson = EARS[kind].create(Math.random);
+    markPicked(kind);
     setOctave(0);
-    openLesson("Three keys together are called a chord. Can a chord have a mood?", $("keyboard"));
+    openLesson(EARS[kind].hello, $("keyboard"));
   }
 
-  function moodKey(midi) {
-    const res = L.moodPress(lesson, midi);
+  function earKey(midi) {
+    const game = EARS[lesson.kind];
+    const res = game.press(lesson, lesson.kind === "climb" ? midi - 12 * state.octave : midi);
     if (!res.ok) return;
     renderLesson();
     if (!res.whole) return;
-    $("lesson-status").textContent = lesson.mood === "happy" ? "😀 All together! Many people say: this one is happy." : "😢 Hear that? Many people say: this one is sad.";
-    listenTimers.push(root.setTimeout(() => playChord(moodOn), 500)); // the last key first, then all three
+    $("lesson-status").textContent = game.played[game.truth(lesson)];
+    listenTimers.push(root.setTimeout(() => playEar(earOn), 500)); // the last key first, then all of it again
   }
 
-  function moodOn() {
-    L.moodStep(lesson);
+  function earOn() {
+    const { step, faces } = EARS[lesson.kind];
+    step(lesson);
     if (lesson.done) {
       renderLesson();
       return lightWave(keyEls);
     }
     layStrip();
     if (lesson.ear && !$("lesson-from").querySelector("button")) {
-      $("lesson-from").replaceChildren(...["happy", "sad"].map((mood) => {
-        const b = button("raga", `${FACES[mood]} ${mood[0].toUpperCase()}${mood.slice(1)}`);
-        b.addEventListener("click", () => moodSaid(mood));
+      $("lesson-from").replaceChildren(...Object.keys(faces).map((name) => {
+        const b = button("raga", `${faces[name]} ${name[0].toUpperCase()}${name.slice(1)}`);
+        b.addEventListener("click", () => earSaid(name));
         return b;
       }));
     }
     renderLesson();
-    if (lesson.ear) playChord();
+    if (lesson.ear) playEar();
   }
 
-  function moodSaid(mood) {
-    const right = L.moodGuess(lesson, mood);
+  function earSaid(name) {
+    const { guess, truth, faces, was } = EARS[lesson.kind];
+    const right = guess(lesson, name);
     if (right === null) return;
     stopListening();
     renderLesson();
-    $("lesson-status").textContent = right ? `Yes! ${FACES[lesson.mood]} You heard it.` : `Listen again: this is the ${lesson.mood} one. ${FACES[lesson.mood]}`;
-    playChord(moodOn);
+    $("lesson-status").textContent = right ? `Yes! ${faces[truth(lesson)]} You heard it.` : `Listen again: ${was(truth(lesson))} ${faces[truth(lesson)]}`;
+    playEar(earOn);
   }
 
-  /** The three keys at once, and then on to whatever comes next. */
-  function playChord(after) {
+  /** The keys at once (a chord) or one after the other, and then on to whatever comes next. */
+  function playEar(after) {
     const e = sound();
     if (!e || !lesson) return;
     stopListening();
     const start = e.now() + 0.05;
-    for (const n of lesson.notes) {
+    const { ring, gap } = EARS[lesson.kind].sound;
+    for (const [i, n] of lesson.notes.entries()) {
       const midi = n.midi + 12 * state.octave;
-      e.playNote(midi, state.voice, start, L.MOOD.ring, 0.7);
-      if (!lesson.ear || lesson.waits) light(keyFor(midi), "loop-lit", 0.05, L.MOOD.ring); // no peeping
+      e.playNote(midi, state.voice, start + i * gap, ring, 0.7);
+      if (!lesson.ear || lesson.waits) light(keyFor(midi), "loop-lit", 0.05 + i * gap, ring); // no peeping
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
     listenTimers.push(root.setTimeout(() => {
       stopListening();
       if (after) after();
-    }, L.MOOD.ring * 1000 + 400));
+    }, (ring + gap * (lesson.notes.length - 1)) * 1000 + 400));
   }
 
   function renderMood() {
@@ -679,6 +700,19 @@
       : ear ? "👂 I'll play one. Is it happy or sad?"
       : at % 2 ? "Now only the middle key moves, one step to the left. Play all three!"
       : "Play the three glowing keys, in any order.";
+    showGuide();
+  }
+
+  function renderClimb() {
+    const { notes, index, at, ear, waits, done, right } = lesson;
+    notes.forEach((n, i) => {
+      lessonNotes[i].textContent = ear && !waits ? "?" : L.nameOf(n.midi, state.naming);
+      lessonNotes[i].classList.toggle("done", !ear && i < index);
+      lessonNotes[i].classList.toggle("now", !ear && i === index);
+    });
+    $("lesson-status").textContent = done ? `🌟 You heard ${right} of ${L.CLIMB.guesses} straight away! Low sounds live on the left, high ones on the right.`
+      : ear ? "👂 Two sounds. Do they go up, go down, or stay the same?"
+      : ["Play the glowing key, then the next one.", "Now the other way round!", "And now the same key, two times."][at];
     showGuide();
   }
 
@@ -801,7 +835,7 @@
 
   /** The key the lesson wants next, in the current octave, or null. */
   function guideIndex() {
-    if (lesson && (lesson.kind === "tune" || lesson.kind === "mood")) return null;
+    if (lesson && (lesson.kind === "tune" || EARS[lesson.kind])) return null;
     const target = L.lessonTarget(lesson);
     if (!target || lesson.kind === "rhythm" || !L.lessonGlows(lesson)) return null;
     if (lesson.kind === "parrot") return target.midi - L.BASE_MIDI; // the same key in every octave
@@ -811,7 +845,8 @@
 
   function showGuide() {
     const g = guideIndex();
-    const wanted = lesson && lesson.kind === "mood" && !lesson.ear && !lesson.waits ? lesson.notes.filter((_, i) => !lesson.pressed.includes(i)).map((n) => n.midi - L.BASE_MIDI) : [g];
+    const toPlay = lesson && EARS[lesson.kind] && !lesson.ear && !lesson.waits;
+    const wanted = !toPlay ? [g] : lesson.notes.filter((_, i) => (lesson.kind === "climb" ? i === lesson.index : !lesson.pressed.includes(i))).map((n) => n.midi - L.BASE_MIDI);
     keyEls.forEach((k, i) => k.classList.toggle("guide", wanted.includes(i)));
     const raga = lesson && lesson.kind === "tune" ? lesson.raga : null;
     keyEls.forEach((k, i) => {
@@ -831,8 +866,9 @@
     else if (lesson.kind === "parrot") renderParrot();
     else if (lesson.kind === "tune") renderTune();
     else if (lesson.kind === "mood") renderMood();
+    else if (lesson.kind === "climb") renderClimb();
     else renderSong();
-    const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot" && lesson.kind !== "mood"; // takes the place of Listen, so nothing moves
+    const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot" && !EARS[lesson.kind]; // takes the place of Listen, so nothing moves
     $("lesson-heart").hidden = !offer;
     $("lesson-listen").hidden = offer;
     followStrip();
@@ -915,7 +951,7 @@
     const start = e.now() + 0.15;
     const up = lesson.kind === "parrot" ? 12 * state.octave : 0; // the parrot sings where your keys are
     if (lesson.kind === "rhythm") return listenRhythm(e, start);
-    if (lesson.kind === "mood") return lesson.waits && !lesson.done ? undefined : playChord();
+    if (EARS[lesson.kind]) return lesson.waits && !lesson.done ? undefined : playEar();
     if (lesson.kind === "tune" && !lesson.notes.length) {
       $("lesson-status").textContent = "Play a few keys with a dot first. Then I'll play them back!";
       return;

@@ -581,7 +581,7 @@
   /** What an instrument plays when it is picked: C E G and the next C, in steps from C, seconds between them, and how long each rings. */
   const HELLO = { steps: [0, 4, 7, 12], gap: 0.18, ring: 0.25, last: 0.7 };
 
-  const MOOD = { shown: [0, 5], roots: [0, 1, 2, 3, 4, 5], guesses: 4, ring: 1.6 };
+  const MOOD = { shown: [0, 5], roots: [0, 1, 2, 3, 4, 5], guesses: 4, ring: 1.6, gap: 0 };
 
   const chord = (root, mood) => MOODS[mood].map((k) => ({ midi: BASE_MIDI + root + k, beats: 1, phrase: 0 }));
 
@@ -617,12 +617,59 @@
     return { ok: true, whole: lesson.waits };
   }
 
-  function moodGuess(lesson, mood) {
+  /** One answer for each question; null when it isn't time for one. */
+  function earGuess(lesson, truth, said) {
     if (!lesson.ear || lesson.waits || lesson.done) return null;
     lesson.waits = true;
-    if (mood === lesson.mood) lesson.right++;
-    return mood === lesson.mood;
+    if (said === truth) lesson.right++;
+    return said === truth;
   }
+
+  const moodGuess = (lesson, mood) => earGuess(lesson, lesson.mood, mood);
+
+  /* ---------- Up or down? Two keys, one after the other ---------- */
+
+  // White keys of the phone keyboard only. `leaps`: how many white keys apart the moving questions are, wide first, then closer.
+  const CLIMB = {
+    whites: [0, 2, 4, 5, 7, 9, 11, 12],
+    shown: [["up", 0, 7], ["down", 7, 0], ["same", 4, 4]],
+    leaps: [5, 3, 2, 1],
+    guesses: 6, ring: 0.6, gap: 0.7,
+  };
+
+  /** First the child plays one that goes up, one that goes down and one that stays; then says what it hears, twice each. */
+  function createClimb(rand) {
+    const pick = (list) => list[Math.min(list.length - 1, Math.floor(rand() * list.length))];
+    const plan = CLIMB.shown.map(([way, a, b]) => ({ way, steps: [a, b] }));
+    const ways = ["up", "up", "down", "down", "same", "same"];
+    const leaps = CLIMB.leaps.slice();
+    while (ways.length) {
+      const way = ways.splice(ways.indexOf(pick(ways)), 1)[0];
+      const leap = way === "same" ? 0 : leaps.shift();
+      const pairs = CLIMB.whites.slice(leap).map((high, i) => [CLIMB.whites[i], high]).filter(([low, high]) => !leap || high - low > 1); // E and F are too close
+      const [low, high] = pick(pairs);
+      plan.push({ way, steps: way === "down" ? [high, low] : [low, high], ear: true });
+    }
+    return climbStep({ kind: "climb", piece: { title: "🐦 Up or down?" }, plan, at: -1, right: 0, done: false });
+  }
+
+  function climbStep(lesson) {
+    lesson.at++;
+    if (lesson.at >= lesson.plan.length) return Object.assign(lesson, { done: true, waits: true });
+    const { way, steps, ear } = lesson.plan[lesson.at];
+    return Object.assign(lesson, { notes: steps.map((k) => ({ midi: BASE_MIDI + k, beats: 1, phrase: 0 })), way, ear: Boolean(ear), index: 0, waits: false });
+  }
+
+  /** The two keys in their order. Not any octave: a C from the other end would turn up into down. */
+  function climbPress(lesson, midi) {
+    if (lesson.waits || lesson.ear || lesson.done) return { waits: true };
+    if (midi !== lesson.notes[lesson.index].midi) return { ok: false };
+    lesson.index++;
+    lesson.waits = lesson.index === lesson.notes.length;
+    return { ok: true, whole: lesson.waits };
+  }
+
+  const climbGuess = (lesson, way) => earGuess(lesson, lesson.way, way);
 
   /* ---------- Learn a rhythm, on the drums or the mridangam ---------- */
 
@@ -753,6 +800,7 @@
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
+    CLIMB, createClimb, climbStep, climbPress, climbGuess,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

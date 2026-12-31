@@ -406,6 +406,8 @@ f.onload = async () => {
   press("mood"); await rest(300);
   if (whites().length !== 8) out.push(`after it: ${whites().length} white keys`);
   computer("the chords"); whole("the chords' title", d.getElementById("lesson-title")); whole("the chords' piano", d.getElementById("keyboard"));
+  press("climb"); await rest(300);
+  computer("up or down"); whole("up or down: its title", d.getElementById("lesson-title")); whole("up or down: the piano", d.getElementById("keyboard"));
   press("tune"); await rest(300);
   computer("a tune"); whole("the tune's title", d.getElementById("lesson-title")); whole("the tune's piano", d.getElementById("keyboard"));
   press("lesson-stop"); if (!seen(d.querySelector(".loop-bar"))) out.push("the recording bar did not come back");

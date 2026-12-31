@@ -963,6 +963,44 @@
     eq([plucked().length, dots()], [before, []], "a song sends the tambura away");
   });
 
+  test("🐦 Up or down: play it up, down and the same, then your ear says which, even an octave higher", async () => {
+    fresh();
+    $("#climb").click();
+    $("#octave-up").click();
+    eq([$("#climb").getAttribute("aria-pressed"), $("#mood").getAttribute("aria-pressed")], ["true", "false"]);
+    const glowing = () => $$("#keyboard .key.guide").map((k) => keys().indexOf(k));
+    const played = () => since().filter((c) => c.fn === "playNote");
+    const wait = async (at) => { for (let i = 0; i < 100 && app.lesson.at !== at; i++) await sleep(50); };
+    const line = () => $("#lesson-status").textContent;
+    for (const [at, [a, b, words]] of [[0, 7, /up, like a bird/], [7, 0, /down, like a diving fish/], [4, 4, /sleepy turtle/]].entries()) {
+      eq(glowing(), [a]);
+      keys()[2].click();
+      eq(glowing(), [a], "other keys are only sounds");
+      keys()[a].click();
+      eq(glowing(), [b]);
+      keys()[b].click();
+      assert(words.test(line()), line());
+      await wait(at + 1);
+    }
+    const says = (way) => $$("#lesson-from button").find((b) => b.textContent.toLowerCase().includes(way));
+    const chips = () => $$("#lesson-notes .lesson-note").map((n) => n.textContent);
+    for (let at = 3; at < 9; at++) {
+      eq([glowing(), chips()], [[], ["?", "?"]], "for the ear, and no peeping");
+      const [x, y] = played().slice(-2), way = app.lesson.way;
+      eq([Math.sign(y.midi - x.midi), y.when > x.when], [{ up: 1, down: -1, same: 0 }[way], true], "one after the other, as asked");
+      says(at === 3 ? { up: "down", down: "same", same: "up" }[way] : way).click();
+      says(way).click(); // too late: counts once
+      assert(at === 3 ? /^Listen again: it (goes|stays)/.test(line()) : /^Yes!/.test(line()), line());
+      assert(!chips().includes("?"), "now the keys are shown");
+      await wait(at + 1);
+    }
+    assert(/^🌟 You heard 5 of 6/.test(line()), line());
+    $("#lesson-restart").click();
+    eq([app.lesson.kind, app.lesson.at, glowing()], ["climb", 0, [0]]);
+    $("#lesson-stop").click();
+    eq(glowing(), []);
+  });
+
   test("😀 Happy or sad: three keys make a chord, the middle one changes it, then your ear says which", async () => {
     fresh();
     $("#mood").click();
