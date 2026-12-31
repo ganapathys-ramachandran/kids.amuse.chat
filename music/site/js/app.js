@@ -667,6 +667,7 @@
   function earOn() {
     EARS[lesson.kind].step(lesson);
     if (lesson.done) {
+      if (lesson.kind === "guess") offerSongs();
       renderLesson();
       return lightWave(keyEls);
     }
@@ -751,9 +752,25 @@
     showGuide();
   }
 
+  /** After Guess the song: three of its songs, each a tap away from being learnt. */
+  function offerSongs() {
+    const box = $("lesson-from");
+    const focused = box.contains(document.activeElement);
+    box.replaceChildren(...L.guessOffers(lesson).map((id) => {
+      const { emoji, title } = L.songById(id);
+      const b = button("raga", `${emoji} ${title}`);
+      b.addEventListener("click", () => {
+        startLesson(id);
+        $("lesson-listen").focus({ preventScroll: true });
+      });
+      return b;
+    }));
+    if (focused) box.firstChild.focus({ preventScroll: true });
+  }
+
   function renderGuess() {
     const { done, right } = lesson;
-    $("lesson-status").textContent = done ? `🌟 You knew ${right} of ${L.GUESS.guesses} straight away! You can learn to play them all: look under "Learn a song".`
+    $("lesson-status").textContent = done ? `🌟 You knew ${right} of ${L.GUESS.guesses} straight away! Which one will you learn to play?`
       : "👂 Which song begins like this? Tap its picture.";
     showGuide();
   }

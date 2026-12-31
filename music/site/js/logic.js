@@ -715,7 +715,13 @@
   }
 
   const guessPress = () => ({ waits: true }); // the keys are only sounds here
-  const guessGuess = (lesson, id) => earGuess(lesson, lesson.id, id);
+  function guessGuess(lesson, id) {
+    const right = earGuess(lesson, lesson.id, id);
+    if (right === false) lesson.plan[lesson.at].missed = true;
+    return right;
+  }
+  /** Three songs of this game to learn next: the ones that were hard to guess come first. */
+  const guessOffers = (lesson) => [...lesson.plan.filter((p) => p.missed), ...lesson.plan.filter((p) => !p.missed)].slice(0, GUESS.choices).map((p) => p.id);
 
   /* ---------- Learn a rhythm, on the drums or the mridangam ---------- */
 
@@ -851,7 +857,7 @@
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     CLIMB, createClimb, climbStep, climbPress, climbGuess,
-    GUESS, createGuess, guessStep, guessPress, guessGuess,
+    GUESS, createGuess, guessStep, guessPress, guessGuess, guessOffers,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

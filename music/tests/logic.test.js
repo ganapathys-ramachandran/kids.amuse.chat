@@ -801,6 +801,9 @@ test("guess the song: five different songs, three pictures each, and no two that
       L.guessStep(g);
     }
     assert.ok(g.right <= L.GUESS.guesses);
+    const offers = L.guessOffers(g), missed = g.plan.filter((p) => p.missed).map((p) => p.id);
+    assert.equal(missed.length, L.GUESS.guesses - g.right);
+    assert.deepEqual([offers.length, new Set(offers).size, offers.slice(0, missed.length)], [3, 3, missed.slice(0, 3)], "the hard ones first");
   }
   assert.deepEqual([places.size, asked.size], [L.GUESS.choices, L.GUESS.songs.length], "every place and every song has its turn");
 });

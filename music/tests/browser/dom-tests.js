@@ -1070,6 +1070,16 @@
     choices()[app.lesson.choices.indexOf(app.lesson.id)].click();
     assert(/^Yes!/.test(line()), line());
     eq(app.lesson.right, 1);
+    app.lesson.at = 4; // as if this had been the last one
+    choices()[2].focus();
+    await wait(5);
+    eq([app.lesson.done, choices().length, document.activeElement === choices()[0]], [true, 3, true], "three songs to learn");
+    assert(/^🌟 You knew 1 of 5/.test(line()), line());
+    const first = choices()[0].textContent;
+    choices()[0].click();
+    eq([app.lesson.kind, app.lesson.piece.id, first.endsWith(app.lesson.piece.title)], ["song", id, true], "the one that was hard to guess");
+    eq($$("#keyboard .key.guide").length, 1, "and its first key glows");
+    $("#guess").click();
     $("#lesson-restart").click();
     eq([app.lesson.kind, app.lesson.at], ["guess", 0]);
     $("#lesson-stop").click();
