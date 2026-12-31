@@ -457,6 +457,7 @@ const out = [], pages = {
   "games/maze/index.html": ["", ".robot-grid", ".robot .row-buttons", ".robot .bot-line"],
   "games/ladders/index.html": ["", ".ladders", ".ladders-controls", ".bot-line"],
   "games/memory/index.html": ["", ".memory", ".bot-line"],
+  "games/memory/index.html#partners": [".teams .btn:last-child", ".memory", ".bot-line"],
   "games/memory/index.html#ten": [".levels .btn:last-child", ".memory", ".bot-line"],
   "games/quilt/index.html": ["", ".quilt", ".bot-line", ".quilt ~ .row-buttons"],
   "games/pallanguzhi/index.html": [".row-buttons .btn:nth-child(2)", ".cups", ".bot-line", ".cups ~ .cups-pile"],

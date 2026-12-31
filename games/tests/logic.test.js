@@ -192,3 +192,15 @@ test("rhythm: taps are right so far, wrong at the first mistake, or done", () =>
   assert.equal(G.checkTaps(p, ["kick", "hat", "clap"]), "done");
   assert.equal(G.checkTaps(p, ["kick", "hat", "clap", "kick"]), "wrong", "an extra tap is a mistake");
 });
+
+test("memory partners: every picture once, enough for the biggest game, short words, and a card for each half", () => {
+  const all = Object.values(G.MEMORY_PARTNERS);
+  assert.ok(all.length >= Math.max(...Object.values(G.MEMORY_LEVELS)) + 5);
+  const pictures = all.flatMap(([a, , b]) => [a, b]);
+  assert.equal(new Set(pictures).size, pictures.length);
+  for (const [, , , , why] of all) assert.ok(why.length <= 54, why);
+  const ids = G.memoryPartners(10, () => 0.4);
+  assert.equal(new Set(ids).size, 10);
+  const deck = ["lock", "web", "lock", "web"];
+  assert.deepEqual([0, 1, 2, 3].map((i) => G.partnerCard(deck, i)[1]), ["a key", "a spider", "a lock", "a web"]);
+});

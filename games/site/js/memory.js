@@ -1,4 +1,4 @@
-// Tiffin gang memory match: flip two cards, find the pairs, and hear each friend say hello. Alone, or two or three people passing one phone.
+// Memory match: flip two cards and find the pairs: twins of the tiffin gang, who say hello, or things that belong together (key and lock). Alone, or two or three people passing one phone.
 (function (root) {
   "use strict";
   const G = root.GamesLogic;
@@ -13,6 +13,7 @@
   let busy = false;
   let team = G.newTeam(1);
   let level = "Beginner";
+  let partners = false; // things that belong together, instead of twins
   let games = 0;
   let first = 0; // who starts, when people play together
 
@@ -34,6 +35,13 @@
     });
     return b;
   });
+  const kind = el("button", { type: "button", className: "btn small words", textContent: "🔑🔒 Partners" });
+  kind.addEventListener("click", () => {
+    if (busy) return;
+    partners = !partners;
+    start(team.pairs.length, 0);
+  });
+  const hello = (id) => (partners ? G.MEMORY_PARTNERS[id][4] : G.memoryHello(id));
   const scores = el("p", { className: "players" });
   const together = () => team.pairs.length > 1;
 
@@ -47,6 +55,8 @@
       b.classList.toggle("ghost", !on);
       b.setAttribute("aria-pressed", String(on));
     });
+    kind.classList.toggle("ghost", !partners);
+    kind.setAttribute("aria-pressed", String(partners));
     scores.hidden = !together();
     scores.replaceChildren(...(together() ? team.pairs.map((n, i) => el("span", { className: i === team.turn ? "now" : "", textContent: `${G.PEOPLE[i].token} ${n}` })) : []));
   }
@@ -67,11 +77,12 @@
     cards.forEach((b, i) => {
       const up = state.up.includes(i) || state.matched.includes(i);
       const id = state.deck[i];
+      const [thing, name] = partners ? G.partnerCard(state.deck, i) : [null, G.MEMORY_NAMES[id]];
       b.classList.toggle("up", up);
       b.classList.toggle("matched", state.matched.includes(i));
-      if (up) b.replaceChildren(faceOf(id), el("span", { className: "name", textContent: G.MEMORY_NAMES[id] }));
+      if (up) b.replaceChildren(...(thing ? [el("span", { className: "thing", textContent: thing, "aria-hidden": "true" })] : [faceOf(id), el("span", { className: "name", textContent: name })]));
       else b.replaceChildren(el("span", { className: "back", textContent: "?", "aria-hidden": "true" }));
-      b.setAttribute("aria-label", up ? `Card ${i + 1}: ${G.MEMORY_NAMES[id]}` : `Card ${i + 1}, face down`);
+      b.setAttribute("aria-label", up ? `Card ${i + 1}: ${name}` : `Card ${i + 1}, face down`);
       b.disabled = state.matched.includes(i);
     });
   }
@@ -85,8 +96,8 @@
     const who = G.PEOPLE[team.turn];
     if (event !== "miss") team = G.teamAfter(team, event); // after a miss the turn passes once the cards are back
     if (together()) drawTeam();
-    if (event === "match") say(line, together() ? `${G.memoryHello(state.deck[i])} ${who.token} ${who.name} gets another go!` : `👋 ${G.memoryHello(state.deck[i])}`);
-    else if (event === "flip") line.textContent = `Now find its partner…${together() ? "" : ` Moves: ${state.moves}`}`;
+    if (event === "match") say(line, together() ? `${hello(state.deck[i])} ${who.token} ${who.name} gets another go!` : `${partners ? "🤝" : "👋"} ${hello(state.deck[i])}`);
+    else if (event === "flip") line.textContent = `${partners ? "What goes with it?" : "Now find its partner…"}${together() ? "" : ` Moves: ${state.moves}`}`;
     else if (event === "miss") {
       line.textContent = `Not a pair. Remember where they are!${together() ? "" : ` Moves: ${state.moves}`}`;
       busy = true;
@@ -112,7 +123,7 @@
     first = starter;
     team = G.newTeam(count, first);
     drawTeam();
-    state = G.newMemory(rand, G.memoryFaces(G.MEMORY_LEVELS[level], rand, !games));
+    state = G.newMemory(rand, partners ? G.memoryPartners(G.MEMORY_LEVELS[level], rand) : G.memoryFaces(G.MEMORY_LEVELS[level], rand, !games));
     games++;
     const rows = state.deck.length / 4;
     board.style.setProperty("--rows", rows);
@@ -126,13 +137,13 @@
     });
     board.replaceChildren(...cards);
     const p = G.PEOPLE[team.turn];
-    line.textContent = together() ? `Pick an animal each. A pair means another go! ${p.token} ${p.name} starts.` : "Tap a card to flip it.";
+    line.textContent = together() ? `Pick an animal each. A pair means another go! ${p.token} ${p.name} starts.` : partners ? "Which two belong together? Tap a card." : "Tap a card to flip it.";
     draw();
     if (games > 1) root.GamesUI.inSight(board);
   }
 
   again.addEventListener("click", () => start(team.pairs.length, first + 1)); // the next one starts
-  stage.replaceChildren(el("div", { className: "row-buttons levels" }, ...levels), el("div", { className: "row-buttons teams", role: "group", "aria-label": "Who is playing?" }, ...teams), scores, board, line, el("div", { className: "row-buttons" }, again));
+  stage.replaceChildren(el("div", { className: "row-buttons levels" }, ...levels), el("div", { className: "row-buttons teams", role: "group", "aria-label": "Who is playing, and with which cards?" }, ...teams, kind), scores, board, line, el("div", { className: "row-buttons" }, again));
   start(1, 0);
-  root.MemoryGame = { state: () => state, team: () => team, level: () => level }; // read-only hook for the browser tests
+  root.MemoryGame = { state: () => state, team: () => team, level: () => level, partners: () => partners }; // read-only hook for the browser tests
 })(typeof window !== "undefined" ? window : undefined);

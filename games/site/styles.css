@@ -204,6 +204,7 @@ a.corner:hover { border-color: var(--accent); }
 .card.up { background: var(--bg); color: var(--fg); transform: rotateY(0); }
 .card.matched { border-color: var(--good); opacity: 0.85; }
 .card .name { font-size: 0.8rem; }
+.card .thing { font-size: 2.1rem; line-height: 1.1; }
 .card .face { font-size: 1.25rem; }
 @media (max-width: 22rem) { .card { padding-inline: 0.2rem; } .card .face { font-size: 1.1rem; } .card .name { font-size: 0.72rem; } }
 .botty { font-size: 1.8rem; line-height: 1; }
@@ -625,6 +626,7 @@ a.corner:hover { border-color: var(--accent); }
 .sqr.crowd .tokens span { width: 50%; display: grid; place-items: center; }
 .teams { gap: 0.35rem; }
 .teams .btn { padding-inline: 0.4rem; white-space: nowrap; letter-spacing: -0.14em; }
+.teams .btn.words { letter-spacing: normal; } /* a word among the pictures */
 @media (max-width: 22rem) { .teams .btn { font-size: 0.8rem; } }
 .ladders-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .ladders-art .ladder line { stroke: #8d5a2b; stroke-width: 0.07; stroke-linecap: round; }

@@ -203,6 +203,22 @@
       noNull();
     });
 
+    test("partners: two different pictures that belong together, and why", async () => {
+      const G = window.GamesLogic;
+      button("🔑🔒 Partners").click();
+      eq([window.MemoryGame.partners(), button("🔑🔒 Partners").getAttribute("aria-pressed"), cards().length], [true, "true", 12]);
+      for (const [a, b] of pairsOf().slice(0, -1)) {
+        cards()[a].click();
+        assert($(".bot-line").textContent.startsWith("What goes with it?"), $(".bot-line").textContent);
+        cards()[b].click();
+        const [first, , second, , why] = G.MEMORY_PARTNERS[state().deck[a]];
+        eq([$(".thing", cards()[a]).textContent, $(".thing", cards()[b]).textContent, $(".bot-line").textContent], [first, second, `🤝 ${why}`]);
+      }
+      noNull();
+      button("🔑🔒 Partners").click();
+      eq([window.MemoryGame.partners(), $$(".thing", stage).length], [false, 0]);
+    });
+
     test("two people: a pair is another go, a miss passes the phone, and everyone is cheered", async () => {
       assert(!shown($(".players", stage)), "no scores when alone");
       button("🐘🦚").click();

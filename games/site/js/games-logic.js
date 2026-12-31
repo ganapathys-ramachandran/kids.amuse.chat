@@ -39,7 +39,35 @@
     return 1;
   }
 
-  /* ---------- Tiffin gang memory match ---------- */
+  /* ---------- Memory match ---------- */
+  // Two pictures that belong together, and what to say when they meet. No picture may fit two pairs.
+  const MEMORY_PARTNERS = Object.freeze({
+    rain: ["🌧️", "rain", "☂️", "an umbrella", "Rain needs an umbrella. Or a good jump in a puddle!"],
+    honey: ["🐝", "a bee", "🍯", "honey", "Bees make the honey. Thank you, bees!"],
+    lock: ["🔑", "a key", "🔒", "a lock", "The key opens the lock. Click!"],
+    shoe: ["🧦", "socks", "👟", "a shoe", "Socks first, then the shoe. The other way looks funny."],
+    web: ["🕷️", "a spider", "🕸️", "a web", "The spider spins its own web. No string needed!"],
+    chick: ["🐔", "a hen", "🐣", "a chick", "Cheep! The chick has found its mum."],
+    butterfly: ["🐛", "a caterpillar", "🦋", "a butterfly", "The caterpillar grows up into a butterfly!"],
+    banana: ["🐒", "a monkey", "🍌", "a banana", "The monkey has found the banana. Of course!"],
+    carrot: ["🐰", "a rabbit", "🥕", "a carrot", "A carrot is a treat for a rabbit. Crunch!"],
+    moon: ["🚀", "a rocket", "🌙", "the Moon", "Three, two, one… to the Moon!"],
+    notebook: ["✏️", "a pencil", "📒", "a notebook", "A pencil and a notebook: now you can draw anything."],
+    goal: ["⚽", "a ball", "🥅", "a goal", "The ball is in the net. Goal!"],
+    party: ["🎂", "a cake", "🎈", "a balloon", "A cake and a balloon. Whose birthday is it?"],
+    bed: ["😴", "a sleepy face", "🛏️", "a bed", "Off to bed. Shhh!"],
+    spoon: ["🥣", "a bowl", "🥄", "a spoon", "A bowl and a spoon. Breakfast is ready!"],
+    wool: ["🐑", "a sheep", "🧶", "wool", "The sheep's woolly coat turns into yarn."],
+    fire: ["🔥", "a fire", "🚒", "a fire engine", "Nee-naw! The fire engine puts out the fire."],
+    bath: ["🧼", "soap", "🛁", "a bath", "Soap and a bath. Bubbles everywhere!"],
+    rails: ["🚂", "a train", "🛤️", "the rails", "The train runs on its rails. Choo-choo!"],
+  });
+  const memoryPartners = (pairs, rand) => shuffle(Object.keys(MEMORY_PARTNERS), rand).slice(0, pairs);
+  // The two cards of a pair show different pictures: the first card in the deck has the first one. → [emoji, name]
+  function partnerCard(deck, i) {
+    const at = deck.indexOf(deck[i]) === i ? 0 : 2;
+    return MEMORY_PARTNERS[deck[i]].slice(at, at + 2);
+  }
 
   const MEMORY_FACES = Object.freeze(["idly", "dosa", "poori", "vada", "pongal", "botty"]);
   // Everybody who can be on a card: the name (short, for a narrow card), how they say hello, and where they're from.
@@ -158,7 +186,7 @@
   const api = {
     seeded, shuffle,
     mazeKind, mazeStars,
-    MEMORY_FACES, MEMORY_FRIENDS, MEMORY_NAMES, MEMORY_LEVELS, memoryFaces, memoryHello, newMemory, flip, closeMiss, memoryStars, PEOPLE, newTeam, teamAfter, leaders,
+    MEMORY_PARTNERS, memoryPartners, partnerCard, MEMORY_FACES, MEMORY_FRIENDS, MEMORY_NAMES, MEMORY_LEVELS, memoryFaces, memoryHello, newMemory, flip, closeMiss, memoryStars, PEOPLE, newTeam, teamAfter, leaders,
     SPOT_ANSWERS, spotRounds, spotRight,
     PADS, MAX_BEATS, RHYTHM_LEVELS, beatsFor, rhythmPattern, checkTaps, chainTap,
   };
