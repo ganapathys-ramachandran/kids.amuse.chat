@@ -227,6 +227,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "angadas-foot",
+  "title": "Angada's Foot",
+  "picture": "🦶🏰",
+  "riddle": "A whole hall full of strong men pulled at me, and I didn't move one bit. What am I?",
+  "hint": "You have two of them. Angada needed only one.",
+  "answer": "foot"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "angadas-foot",
+  "title": "அங்கதனின் கால்",
+  "picture": "🦶🏰",
+  "riddle": "ஒரு மண்டபம் நிறைய பலசாலிகள் என்னை இழுத்தார்கள். நான் கொஞ்சம்கூட அசையவில்லை. நான் யார்?",
+  "hint": "உங்களிடம் இரண்டு இருக்கின்றன. அங்கதனுக்கு ஒன்றே போதும்.",
+  "answer": "கால்"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "sleeping-giant",
   "title": "The Giant Who Wouldn't Wake Up",
   "picture": "😴🥁",
