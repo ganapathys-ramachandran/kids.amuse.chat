@@ -74,8 +74,20 @@ Nobody types the weights in! Training sets them: guess, check, nudge. Remember h
 
 Big AIs have **billions** of weights. Not even their makers can say exactly what each one does. That's why AI can surprise everyone.
 
+→ [Let me train a brain cell](#l6train)
 → [Is it like my brain?](#l6brain)
 → [Chapter 6 start](#level6)
+
+## l6train @idly
+
+Here's one of my brain cells. 🧠 I add up the clues, and say Yes if the total is **more than 0**. But how much should each clue count? You train me!
+
+{{widget neuron}}
+
+Guess, check, nudge. Real training is just this, with billions of weights, and a computer doing the nudging. 🤯
+
+→ [Is it like my brain?](#l6brain)
+→ [Show me the menu](#menu)
 
 ## l6brain @poori
 

@@ -87,6 +87,7 @@ Yay, games! 🎮 Pick one.
 → [Dosai's word game](#words)
 → [Fair or unfair?](#bias)
 → [Draw for Idly](#pixels)
+→ [Train a brain cell](#l6train)
 → [Spot the fake!](#fake1)
 → [Pongal's quiz](#quiz1)
 

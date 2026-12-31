@@ -111,6 +111,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Tamil read** (2026-12-28): மெய் letters wear a dot (க்), and க is already க் + அ, so it's க் plus ஆ that makes கா (the lesson had called க, ங, ச… மெய்).
   நண்பன் is a boy (தோழி a girl), நீ is for friends (நீங்கள் for elders), the kural is spelt out in sounds. A word over 10 letters is drawn smaller
   (`isLong`), or it broke in the middle on a phone.
+- **🧠 Train a brain cell** (loop, 2026-12-30: all of AI's games were in chapter 1, and eleven chapters only talk and ask): `neuron` widget in chapter 6 (`l6train`), also under "Let's play a game!".
+  Three clues with weights to nudge, five examples with the right answer; `makeDecision` in `logic.js` makes them from hidden weights, so it can always be done, and following the hints always gets
+  there (tested). Not counted. The hint, the clues and all five rows fit a small phone at once (`tests/test_narrow.py`): that's why it has only two replies.
 - **🎲 Mixed bag** (loop, 2026-12-30: every game had "Play again", but a child who came back had to walk through a chapter to reach one): scenes `mixE/M/H` in Maths, Science and the six languages,
   one per level menu. Eight questions from as many chapters as fit; the card says which chapter each came from, so a stuck child knows where to go. `mixedBag` in `quiz-games.js` asks the lesson for its
   chapters, so a new quiz chapter joins by itself. "Tap the steps in order" games can't lend one question (Science 3, 8, 9, 12, 15). A round must make sense on its own, away from its game.
@@ -219,7 +222,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   next word). Exported for Node.
 - Copy lives in `content/` (see above). Reply labels <= 28 chars, messages <= 240 chars (in every
   story combination), balanced `**bold**`, no raw HTML, never ask a child for personal info.
-- `site/js/games.js`: the four game widgets (teach, words, bias, pixels). `engine/js/chat.js` (copied to `site/js/engine/`): renders the chat; exposes
+- `site/js/games.js`: the five game widgets (teach, words, bias, pixels, neuron). `engine/js/chat.js` (copied to `site/js/engine/`): renders the chat; exposes
   `window.IdlyChat` (`rich`, `startOver`) for the browser tests only.
 - DOM is built with `textContent`/`createElement` only, never HTML strings.
 

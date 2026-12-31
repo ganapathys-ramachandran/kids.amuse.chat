@@ -15,7 +15,7 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
 | 2026-12-30 | 🛍️ | The laddu sign | maths: can a true sign fool you? | study/maths/ |
 | 2026-12-30 | ⚖️ | The stuck stone | science: how a small push lifts a lot | study/science/ |
+| 2026-12-30 | 🧠 | Train a brain cell | AI: nudge it until all five are right | study/ai/ |
 | 2026-12-30 | 🎲 | Mixed bag | a bit of every chapter, shaken up | study/ |
 | 2026-12-30 | 🃏 | Memory with 16 friends | 20 cards, and each pair says hello | games/memory/ |
 | 2026-12-30 | 🎬 | Now you tell it! | pictures at the end of every story | stories/ |
-| 2026-12-30 | ☎️ | Family far away | games for a phone call, under “More” | fun/screenoff/ |

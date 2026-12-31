@@ -323,5 +323,95 @@
     );
   }
 
-  root.IdlyGames = { teach, words, bias, pixels, el };
+  /* ---------- Train a brain cell ---------- */
+
+  function neuron(opts) {
+    const { MOST, total, wrongOnes, makeDecision } = root.IdlyLogic;
+    const solved = (opts && opts.solved) || (() => {});
+    const rand = (opts && opts.rand) || Math.random;
+    const signed = (n) => (n > 0 ? `+${n}` : String(n).replace("-", "−"));
+    const answer = (yes) => (yes ? "Yes" : "No");
+    let puzzle = null;
+    let weights = [];
+    let nudges = 0;
+    let done = false;
+
+    const title = el("h3");
+    const line = el("p", { className: "bot-line above", "aria-live": "polite" });
+    const dials = el("ul", { className: "dials" });
+    const rows = el("tbody");
+    const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "🔀 New question" });
+    const card = el(
+      "div",
+      { className: "widget neuron" },
+      title,
+      line,
+      dials,
+      el("table", null, el("thead", null, el("tr", null, ...["Clues", "Answer", "I say"].map((t) => el("th", { textContent: t, scope: "col" })))), rows),
+      el("div", { className: "row-buttons" }, fresh)
+    );
+
+    function render(words) {
+      const wrong = wrongOnes(weights, puzzle.examples);
+      puzzle.examples.forEach((e, i) => {
+        const sum = total(weights, e.on);
+        const bad = wrong.includes(e);
+        rows.children[i].className = e === wrong[0] ? "look" : "";
+        rows.children[i].lastChild.textContent = `${signed(sum)}: ${answer(sum > 0)} ${bad ? "❌" : "✅"}`;
+      });
+      weights.forEach((w, i) => (dials.children[i].querySelector(".dial-num").textContent = signed(w)));
+      if (words) line.textContent = words;
+      else if (!wrong.length) {
+        line.textContent = `All ${puzzle.examples.length} right after ${nudges} nudges! 🎉 You trained me!`;
+        if (!done) solved();
+        done = true;
+      } else {
+        const e = wrong[0];
+        line.textContent = `${e.on.map((i) => puzzle.clues[i][0]).join("")} should be ${answer(e.yes)}. Nudge ${e.on.length > 1 ? "one clue" : "that clue"} ${e.yes ? "up (+)" : "down (−)"}.`;
+      }
+    }
+
+    function nudge(i, by) {
+      const to = weights[i] + by;
+      if (Math.abs(to) > MOST) return render(`${puzzle.clues[i][1]} can't go past ${signed(weights[i])}. Try another clue!`);
+      weights[i] = to;
+      nudges++;
+      render();
+      reveal(line); // somebody who scrolled down still sees the hint
+    }
+
+    function begin() {
+      puzzle = makeDecision(rand);
+      weights = puzzle.clues.map(() => 0);
+      nudges = 0;
+      done = false;
+      card.puzzle = puzzle; // read-only hook for the browser tests
+      title.textContent = puzzle.ask;
+      dials.replaceChildren(
+        ...puzzle.clues.map(([emoji, name], i) => {
+          const button = (by, text, word) => {
+            const b = el("button", { type: "button", textContent: text, "aria-label": `${name}: ${word}` });
+            b.addEventListener("click", () => nudge(i, by));
+            return b;
+          };
+          return el("li", null, el("span", null, el("span", { textContent: `${emoji} `, "aria-hidden": "true" }), el("span", { className: "dial-num" })), el("span", { className: "name", textContent: name }), el("span", { className: "nudge" }, button(-1, "−", "down"), button(1, "+", "up")));
+        })
+      );
+      rows.replaceChildren(
+        ...puzzle.examples.map((e) =>
+          el("tr", null, el("td", { textContent: e.on.map((i) => puzzle.clues[i][0]).join(""), "aria-label": e.on.map((i) => puzzle.clues[i][1]).join(", ") }), el("td", { textContent: answer(e.yes) }), el("td"))
+        )
+      );
+      render("I say No to everything! Nudge my clues until every row is ✅.");
+    }
+
+    fresh.addEventListener("click", () => {
+      begin();
+      reveal(title);
+    });
+    begin();
+    return card;
+  }
+
+  root.IdlyGames = { teach, words, bias, pixels, neuron, el };
 })(this);

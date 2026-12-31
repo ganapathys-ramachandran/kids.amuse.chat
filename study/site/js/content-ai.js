@@ -12,7 +12,8 @@
   "teach",
   "words",
   "bias",
-  "pixels"
+  "pixels",
+  "neuron"
  ],
  "characters": {
   "idly": {
@@ -355,6 +356,7 @@
     "l6parkQNo",
     "l6layers",
     "l6training",
+    "l6train",
     "l6brain",
     "l6secret",
     "l6home",
@@ -1019,6 +1021,10 @@
     {
      "label": "Draw for Idly",
      "to": "pixels"
+    },
+    {
+     "label": "Train a brain cell",
+     "to": "l6train"
     },
     {
      "label": "Spot the fake!",
@@ -3385,12 +3391,36 @@
    ],
    "replies": [
     {
+     "label": "Let me train a brain cell",
+     "to": "l6train"
+    },
+    {
      "label": "Is it like my brain?",
      "to": "l6brain"
     },
     {
      "label": "Chapter 6 start",
      "to": "level6"
+    }
+   ]
+  },
+  "l6train": {
+   "who": "idly",
+   "say": [
+    "Here's one of my brain cells. 🧠 I add up the clues, and say Yes if the total is **more than 0**. But how much should each clue count? You train me!",
+    {
+     "widget": "neuron"
+    },
+    "Guess, check, nudge. Real training is just this, with billions of weights, and a computer doing the nudging. 🤯"
+   ],
+   "replies": [
+    {
+     "label": "Is it like my brain?",
+     "to": "l6brain"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
     }
    ]
   },

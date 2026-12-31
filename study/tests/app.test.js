@@ -587,3 +587,28 @@ test("pickStory gives every detail a chance, and secrets are sometimes hidden", 
   for (const k of ["weather", "sender", "cousin", "trip"]) assert.equal(seen[k].size, 3, k);
   for (const k of ["secret1", "secret2", "secret3"]) assert.equal(seen[k].size, 2, k);
 });
+
+/* ---------- Train a brain cell ---------- */
+
+test("brain cell: every question can be done, isn't done at once, and just following the hints gets there", () => {
+  const asked = new Set();
+  for (let i = 0; i < 2000; i++) {
+    const { ask, clues, examples, hidden } = L.makeDecision(Math.random);
+    asked.add(ask);
+    assert.equal(clues.length, 3);
+    assert.equal(new Set(examples.map((e) => e.on.join())).size, 5, "five different examples");
+    assert.deepEqual(L.wrongOnes(hidden, examples), [], "the hidden weights get them all right");
+    assert.ok(hidden.every((w) => w && Math.abs(w) <= 3));
+    const weights = [0, 0, 0];
+    assert.ok(L.wrongOnes(weights, examples).length >= 2, "something to do");
+    let nudges = 0;
+    for (let bad; (bad = L.wrongOnes(weights, examples)[0]); ) {
+      // The clue that is furthest from its end: "nudge one of its clues".
+      const i2 = bad.on.slice().sort((a, b) => (bad.yes ? weights[a] - weights[b] : weights[b] - weights[a]))[Math.floor(Math.random() * bad.on.length)];
+      const to = weights[i2] + (bad.yes ? 1 : -1);
+      if (Math.abs(to) <= L.MOST) weights[i2] = to;
+      assert.ok(++nudges < 400, `${ask} ${JSON.stringify(examples)}: still not done, ${weights}`);
+    }
+  }
+  assert.equal(asked.size, L.DECISIONS.length);
+});

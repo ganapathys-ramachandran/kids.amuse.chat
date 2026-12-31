@@ -393,10 +393,44 @@
     }
   });
 
+  /* ---------- Train a brain cell ---------- */
+
+  const btn = (w, re) => $$("button", w).find((b) => re.test(b.textContent));
+
+  test("brain cell: starts at 0, each hint is worth following, and all five right wins once", async () => {
+    await goTo("l6train");
+    const w = $$("#log .neuron").pop();
+    const line = () => $(".bot-line", w).textContent;
+    const nums = () => $$(".dial-num", w).map((n) => n.textContent).join(" ");
+    const signed = (n) => (n > 0 ? `+${n}` : String(n).replace("-", "−"));
+    for (let game = 0; game < 3; game++) {
+      const { hidden, clues, examples, ask } = w.puzzle;
+      eq($("h3", w).textContent, ask);
+      eq(nums(), "0 0 0");
+      const marks = () => $$("tbody tr", w).map((r) => r.lastChild.textContent);
+      eq(marks().length, 5);
+      examples.forEach((e, i) => assert(marks()[i] === (e.yes ? "0: No ❌" : "0: No ✅"), marks()[i]));
+      const dial = (i, up) => $$(".dials li", w)[i].querySelectorAll("button")[up ? 1 : 0];
+      dial(0, true).click();
+      eq(nums(), "+1 0 0");
+      const bad = $$("tr.look", w);
+      eq(bad.length, 1, "one row to look at");
+      assert(line().startsWith(`${bad[0].firstChild.textContent} should be ${bad[0].children[1].textContent}. Nudge`), line());
+      dial(0, false).click();
+      hidden.forEach((h, i) => {
+        for (let k = 0; k < Math.abs(h); k++) dial(i, h > 0).click();
+      });
+      assert(/^All 5 right after \d+ nudges/.test(line()) && marks().every((m) => m.endsWith("✅")), line());
+      eq(nums(), hidden.map(signed).join(" "));
+      for (let k = 0; k < 6; k++) dial(0, true).click();
+      assert(line().startsWith(`${clues[0][1]} can't go past +5`), line());
+      btn(w, /New question/).click();
+    }
+  });
+
   /* ---------- Fair or unfair ---------- */
 
   const biasWidget = () => $$("#log .widget").filter((w) => $(".seen", w)).pop();
-  const btn = (w, re) => $$("button", w).find((b) => re.test(b.textContent));
 
   test("bias game: Idly wrongly says the black cat isn't a cat, then learns", async () => {
     await goTo("bias");

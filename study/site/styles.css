@@ -245,6 +245,21 @@ a { color: var(--accent); }
 .stars { font-size: 0.75rem; margin-left: 0.3rem; }
 .book { font-style: italic; color: var(--muted); margin: 0.5rem 0 0; }
 
+/* Train a brain cell (AI, chapter 6): three weights to nudge, five examples to get right */
+.neuron h3 { margin: 0 0 0.2rem; }
+.neuron .bot-line.above { min-height: 3rem; margin: 0.2rem 0; line-height: 1.35; }
+.dials { list-style: none; margin: 0 0 0.3rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.dials li { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.dials .name { flex: 1; font-size: 0.75rem; line-height: 1.15; color: var(--muted); }
+.dial-num { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nudge { display: flex; justify-content: center; align-self: stretch; gap: 0.25rem; margin-top: 0.2rem; }
+.nudge button { flex: 0 1 42px; min-width: 0; height: 42px; padding: 0; font: inherit; font-size: 1.4rem; font-weight: 700; line-height: 1; cursor: pointer; background: var(--card); color: var(--accent); border: 2px solid var(--accent); border-radius: 12px; }
+.neuron table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.neuron th { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.neuron th, .neuron td { padding: 0.06rem 0.3rem; line-height: 1.35; text-align: left; border-bottom: 1px solid var(--rule); }
+.neuron th, .neuron td { white-space: nowrap; }
+.neuron td:last-child { font-weight: 700; }
+.neuron .look td { background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 
@@ -499,4 +514,5 @@ button, summary { -webkit-user-select: none; user-select: none; }
   .robot-grid .cell.trail { background: rgba(232, 89, 12, 0.22); }
   .msg.chapter .bubble { background: rgba(224, 164, 58, 0.14); }
   .trace-guide { fill: rgba(134, 128, 120, 0.4); }
+  .neuron .look td { background: rgba(232, 89, 12, 0.14); }
 }

@@ -146,7 +146,41 @@
     return grid.reduce((sum, row) => sum + row.reduce((a, b) => a + (b === 1 ? 1 : 0), 0), 0);
   }
 
+  /* ---------- One brain cell (Chapter 6): clues times weights, added up, "yes" if it's more than 0 ---------- */
+
+  // Two clues that speak for it and one that speaks against, so every answer makes sense at home too.
+  const DECISIONS = [
+    { ask: "Go to the park? 🌳", clues: [["☀️", "Sunny"], ["👫", "Friends going"], ["📚", "Homework left"]] },
+    { ask: "Fly the kite? 🪁", clues: [["💨", "Windy"], ["🧵", "New string"], ["🌧️", "Raining"]] },
+    { ask: "Eat ice cream? 🍨", clues: [["🥵", "Hot day"], ["🎂", "A birthday"], ["🤧", "Sore throat"]] },
+    { ask: "Time for bed? 🛏️", clues: [["🌙", "Dark out"], ["🥱", "Yawning"], ["🎉", "Party tonight"]] },
+    { ask: "Wear a coat? 🧥", clues: [["❄️", "Cold"], ["💨", "Windy"], ["🏃", "Running"]] },
+  ];
+  const MOST = 5; // a weight goes from -5 to 5
+  const EXAMPLES = 5;
+
+  /** What the clues that are there add up to. */
+  const total = (weights, on) => on.reduce((sum, i) => sum + weights[i], 0);
+  /** The examples these weights get wrong. */
+  const wrongOnes = (weights, examples) => examples.filter((e) => total(weights, e.on) > 0 !== e.yes);
+
+  /** A question and five examples with their right answers. A hidden set of weights made them, so it can always be done. */
+  function makeDecision(rand) {
+    const upTo = (n) => Math.floor(rand() * n);
+    const { ask, clues } = DECISIONS[upTo(DECISIONS.length)];
+    for (;;) {
+      const hidden = [1 + upTo(3), 1 + upTo(3), -1 - upTo(3)];
+      const left = [[0], [1], [2], [0, 1], [0, 2], [1, 2], [0, 1, 2]];
+      const examples = Array.from({ length: EXAMPLES }, () => left.splice(upTo(left.length), 1)[0]).map((on) => ({ on, yes: total(hidden, on) > 0 }));
+      const yes = examples.filter((e) => e.yes).length;
+      // Not all one answer, and never done by the first two or three nudges.
+      const tooEasy = [[1, 0, 0], [0, 1, 0], [1, 1, 0], [1, 1, -1]].some((w) => !wrongOnes(w, examples).length);
+      if (yes >= 2 && yes <= EXAMPLES - 1 && !tooEasy) return { ask, clues, examples, hidden };
+    }
+  }
+
   const api = {
+    DECISIONS, MOST, total, wrongOnes, makeDecision,
     CLUES, TRAINING, TESTING, learn, guess, STORYBOOK, buildBigrams, nextWords,
     BIAS, labelsOf, biasGuess, GRID, PICTURES, parsePicture, countOn,
   };

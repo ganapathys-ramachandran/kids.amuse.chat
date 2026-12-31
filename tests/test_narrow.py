@@ -234,7 +234,7 @@ function next() {
       if (!/Every shape/.test(d.querySelector(".art-line").textContent)) cuts.push("the picture was not finished");
       if (Math.abs(look("finished") - at) > 1) cuts.push("the picture jumped when it was finished");
     }
-    if (page === "study/coding/index.html") { // a game inside a lesson: what it says after a tap is between the header and the replies, on a small phone
+    if (page === "study/coding/index.html" || page === "study/ai/index.html") { // a game inside a lesson: what it says after a tap is between the header and the replies, on a small phone
       f.style.width = "375px"; f.style.height = "553px";
       const d = f.contentDocument, w = f.contentWindow, { FLOW, START } = w.IdlyFlow, rest = (ms) => new Promise((r) => setTimeout(r, ms));
       const scroll = w.Element.prototype.scrollIntoView;
@@ -254,9 +254,24 @@ function next() {
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > d.querySelector(".more").parentElement.getBoundingClientRect().top) cuts.push(`${what}: its words are off the screen`);
       };
       const press = (words) => [...[...d.querySelectorAll(".msg.wide")].at(-1).querySelectorAll("button")].find((b) => words.test(b.textContent) && !b.disabled).click();
+      if (page === "study/ai/index.html") { // a nudge changes the hint above and the rows below: all in sight at once
+        await walk(START, "l6train");
+        const card = d.querySelector(".neuron"), bar = d.querySelector(".more").parentElement.getBoundingClientRect().top, asked = new Set();
+        for (let k = 0; k < 200 && asked.size < w.IdlyLogic.DECISIONS.length; k++) { // every question: some clues have longer names
+          if (asked.has(card.puzzle.ask)) { press(/New question/); continue; }
+          asked.add(card.puzzle.ask);
+          card.scrollIntoView({ block: "start" }); await rest(50); // where the chat puts a game; its smooth scrolling does not run in here
+          [...card.querySelectorAll(".nudge button")].at(-1).click(); await rest(100);
+          says(card.puzzle.ask, /should be (Yes|No)\. Nudge/);
+          const last = [...card.querySelectorAll("tr")].at(-1).getBoundingClientRect().bottom;
+          if (last > bar) cuts.push(`${card.puzzle.ask} its last row is off the screen (${Math.round(last)}, ${Math.round(bar)})`);
+        }
+        if (asked.size < w.IdlyLogic.DECISIONS.length) cuts.push("not every question came up");
+      } else {
       await walk(START, "c1recipe"); press(/^Spread it round/); await until(/Hmm, not yet/); says("the recipe", /Hmm, not yet/);
       await walk("c1recipe", "c4rule"); press(/rainy|sunny/); await until(/Rule changed/); says("the rule", /Rule changed/);
       press(/Test the rule/); await until(/Perfect rule|wrong/); says("the rule tested", /Perfect rule|wrong/);
+      }
     }
     found.push([...row, [...new Set(cuts)]]);
     f.remove(); open--; next();
