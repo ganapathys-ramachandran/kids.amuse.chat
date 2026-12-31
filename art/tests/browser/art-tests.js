@@ -488,6 +488,56 @@
     });
   }
 
+  if (TOOL === "number") {
+    const P = window.NumberPaint, N = window.NumberPictures;
+    const said = () => $(".number-line").textContent;
+    const cells = () => $$(".number-cell");
+    const mid = (c) => { const r = c.getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: true }; };
+    const slide = (a, b) => { a.dispatchEvent(new PointerEvent("pointerdown", mid(a))); window.dispatchEvent(new PointerEvent("pointermove", mid(b))); window.dispatchEvent(new PointerEvent("pointerup")); };
+    const count = () => P.state().done.filter(Boolean).length;
+    test("a hundred numbers, number 1 on the brush, and nothing given away", async () => {
+      $(".number-pad").scrollIntoView({ block: "center" });
+      eq(cells().length, 100);
+      assert(/^1 is sky blue/.test(said()), said());
+      assert(!/heart/.test(document.body.innerText.replace($("#results").textContent, "")), "the name is a surprise");
+      eq($$(".number-cell.mine").every((c) => c.textContent === "1"), true);
+      eq($$(".number-key").map((k) => getComputedStyle(k).color), ["rgb(33, 37, 41)", "rgb(255, 255, 255)", "rgb(33, 37, 41)"], "dark numbers on light paints");
+      noNull();
+    });
+    test("a sliding finger colours a whole row, and never another number", async () => {
+      slide(cells()[0], cells()[9]);
+      eq(count(), 10);
+      slide(cells()[10], cells()[19]); // two gaps of red in this row
+      eq(count(), 16);
+      window.dispatchEvent(new PointerEvent("pointermove", mid(cells()[29]))); // the finger is up
+      eq(count(), 16);
+    });
+    test("another number says its name, kindly, and stays white", async () => {
+      slide(cells()[12], cells()[12]);
+      assert(/That one is a 2/.test(said()), said());
+      eq(count(), 16);
+    });
+    test("Enter colours, and the arrows move", async () => {
+      cells()[0].focus();
+      cells()[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      cells()[10].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      eq(document.activeElement, cells()[20]);
+      cells()[20].click();
+      eq(count(), 17);
+    });
+    test("every picture can be finished: each number leads to the next, and the name comes last", async () => {
+      for (let p = 0; p < N.PICTURES.length; p++) {
+        P.show(p);
+        for (let guard = 0; guard < 9 && count() < 100; guard++) for (const c of $$(".number-cell.mine")) c.click();
+        eq(count(), 100);
+        assert(said().includes(N.PICTURES[p].name), said());
+        eq($$(".number-key").every((k) => k.textContent === "✓"), true);
+      }
+      button("Next picture ▶").click();
+      eq([P.state().at, count()], [0, 0]);
+    });
+  }
+
   if (TOOL === "dots") {
     const J = window.JoinDots;
     const board = $(".dots-pad");

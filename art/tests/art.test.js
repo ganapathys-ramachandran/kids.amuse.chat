@@ -262,3 +262,14 @@ test("fill: stops at a line, paints its soft rim, says when it reached the sides
   assert.equal(A.floodFill(data, w, h, 0, 0, [200, 10, 10]).painted, 0);
   assert.equal(A.floodFill(data, w, h, -1, 99, [1, 2, 3]).painted, 0, "outside the paper");
 });
+
+test("colour by number: ten by ten, known colours, few enough paints, and no picture twice", () => {
+  const { INKS, PICTURES, lettersOf } = require("../site/js/number-pictures.js");
+  assert.equal(new Set(PICTURES.map((p) => p.name)).size, PICTURES.length);
+  for (const { name, rows } of PICTURES) {
+    assert.equal(rows.length, 10, name);
+    for (const r of rows) assert.match(r, new RegExp(`^[${Object.keys(INKS).join("")}]{10}$`), `${name}: ${r}`);
+    const letters = lettersOf(rows);
+    assert.ok(letters.length >= 3 && letters.length <= 7, `${name}: ${letters.length} colours`);
+  }
+});

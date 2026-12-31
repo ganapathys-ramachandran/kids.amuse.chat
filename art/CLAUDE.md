@@ -38,6 +38,8 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - **🎬 Flip book** (2026-12-30: a coloured picture comes alive, but a child could never make their own drawing move): a page is a list of marks (`flip-logic.js`), so undo, clear and copy are all "take the last mark off".
   Page canvases are see-through and the eraser takes ink away, or the page before could not show under this one. Empty pages are skipped. **Never play faster than `SPEEDS.fast`** (5 pages a second): quicker flashing can make
   some people ill (tested). A film rests after 6 rounds. 👀 Show me plays a film of its own; the child's pages are never touched.
+- **🔟 Colour by number** (2026-12-30): ten hidden pictures of 10x10 squares in `js/number-pictures.js` (a letter for each square; the most used colour is number 1), page `js/number.js`. A square takes only its
+  own colour, so nothing can go wrong; the brush's squares are tinted; a done number picks the next. New picture = one entry; look at it finished.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or
@@ -45,7 +47,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 
 ## Privacy (tested)
 - Nothing typed, stored or sent; pictures stay on the device unless the child saves one. One counter pixel per page
-  (`/art`, `/art/draw`, `/art/colour`, `/art/dots`, `/art/flip`) and the shared visit total. The browser privacy test allows only
+  (`/art`, `/art/draw`, `/art/colour`, `/art/number`, `/art/dots`, `/art/flip`) and the shared visit total. The browser privacy test allows only
   `createObjectURL` of image/png or image/svg+xml and the download click.
 
 ## Tests

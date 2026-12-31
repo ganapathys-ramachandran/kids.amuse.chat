@@ -252,13 +252,27 @@ body { word-spacing: 0.06em; }
 
 /* Colouring and drawing on a wide screen: the picture on the left, its paints and buttons beside it, so nothing scrolls away */
 @media screen and (min-width: 56rem), screen and (min-width: 35rem) and (max-height: 28rem) { /* …and on a phone turned sideways */
-  body:has(#art > .colour-page, #art > .pad) { --max: 62rem; }
-  #art:has(> .colour-page, > .pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.2rem; align-items: start; }
-  #art > :not(.colour-page, .pad) { grid-column: 2; min-width: 0; }
+  body:has(#art > .colour-page, #art > .pad, #art > .number-pad) { --max: 62rem; }
+  #art:has(> .colour-page, > .pad, > .number-pad) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.2rem; align-items: start; }
+  #art > :not(.colour-page, .pad, .number-pad) { grid-column: 2; min-width: 0; }
   #art > .colour-page { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 11rem); margin-top: 0; }
   #art > .pad { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 125vh - 14rem); margin-top: 0; }
+  #art > .number-pad { grid-column: 1; grid-row: 1 / -1; margin-top: 0; }
   #art.choosing:has(> .colour-page) { display: block; }
 }
+
+/* Colour by number: a square of a hundred squares. The brush's own squares are tinted, so a child sees where to go */
+.number-pad { width: 100%; max-width: min(100%, max(14rem, 100vh - 17.2rem), 34rem); max-width: min(100%, max(14rem, 100svh - 17.2rem), 34rem); aspect-ratio: 1; margin: 0.3rem auto; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: 1fr; background: #ced4da; border: 2px solid #868e96; border-radius: 8px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.number-cell { min-width: 0; min-height: 0; padding: 0; border: 1px solid #ced4da; background: #f8f9fa; color: #495057; font: inherit; font-size: clamp(0.75rem, 3.4vmin, 1.1rem); line-height: 1; cursor: pointer; }
+.number-cell.mine { background: #ffec99; color: #212529; font-weight: 800; }
+.number-cell.full { background: var(--c); border-color: var(--c); }
+.number-cell:focus-visible { outline: 3px solid #c2410c; outline-offset: -3px; }
+.number-pad.done { animation: dots-show 0.8s; }
+.number-keys { gap: 0.6rem; }
+.number-keys .swatch.number-key { flex: 0 1 2.7rem; color: #fff; font-weight: 800; font-size: 1.1rem; }
+.number-keys .swatch.number-key.light { color: #212529; }
+.number-line { min-height: 2.9rem; display: grid; place-items: center; margin: 0.2rem 0; line-height: 1.3; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .number-pad.done { animation: none; } }
 
 /* Join the dots: a square of paper that leaves room for its buttons (svh: what a phone's own bars leave) */
 .dots-pad { width: 100%; max-width: min(100%, max(14rem, 100vh - 20rem), 34rem); max-width: min(100%, max(14rem, 100svh - 20rem), 34rem); aspect-ratio: 1; background: #fffdf7; user-select: none; -webkit-user-select: none; }
@@ -281,7 +295,7 @@ body { word-spacing: 0.06em; }
 @keyframes dots-wave { 50% { r: 15px; } }
 @keyframes dots-show { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dots-dot.wave circle, .dots-more { animation: none; } }
-@media screen and (min-width: 56rem) { #art > .dots-pad { max-width: min(100%, 100vh - 11rem); } }
+@media screen and (min-width: 56rem) { #art > :is(.dots-pad, .number-pad) { max-width: min(100%, 100vh - 11rem); } }
 
 /* Flip book: a low, wide paper with the page before showing through, and its eight pages in a row below */
 .flip-paper { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; max-width: min(100%, max(13rem, 150vh - 29rem), 36rem); max-width: min(100%, max(13rem, 150svh - 29rem), 36rem); }
@@ -319,7 +333,7 @@ body { word-spacing: 0.06em; }
 /* A phone turned sideways: the header scrolls away, and the whole paper fits the low screen (scripts bring it into view) */
 @media screen and (min-width: 35rem) and (max-height: 28rem) {
   .site-header { position: static; }
-  #art > :is(.colour-page, .dots-pad) { max-width: min(100%, 100vh - 0.8rem); max-width: min(100%, 100svh - 0.8rem); }
+  #art > :is(.colour-page, .dots-pad, .number-pad) { max-width: min(100%, 100vh - 0.8rem); max-width: min(100%, 100svh - 0.8rem); }
   #art > .pad:not(.dots-pad) { max-width: min(100%, 125vh - 1rem); max-width: min(100%, 125svh - 1rem); }
   #art > :is(.swatches, .row-buttons, .art-line) { margin-block: 0.2rem; }
   #art > .swatches { flex-wrap: nowrap; gap: 0.2rem; align-items: center; }
