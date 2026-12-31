@@ -132,6 +132,38 @@
       { say: "A wavy pattern on the bowl.", d: "M20 52Q26 62 32 53Q38 63 44 53Q50 63 56 53Q62 62 69 51" },
       { say: "Now let it shine!", d: "M70 11L65 6M67 21L60 19M68 31L62 33M92 11L96 7M94 21L97 20" },
     ] },
+    { id: "dog", emoji: "🐶", name: "a dog", steps: [
+      { say: "A face, a bit like a potato.", d: "M34 22Q50 12 66 22Q73 42 64 56Q50 68 36 56Q27 42 34 22Z" },
+      { say: "Two floppy ears.", d: "M34 22Q18 18 16 38Q17 54 26 50Q31 45 31 36M66 22Q82 18 84 38Q83 54 74 50Q69 45 69 36" },
+      { say: "Two shiny eyes.", d: ring(42, 34, 3) + ring(58, 34, 3) },
+      { say: "A big nose, and a smile.", d: oval(50, 44, 5, 3.5) + "M50 47.5V52M50 52Q44 58 39 52M50 52Q56 58 61 52" },
+      { say: "Tongue out! It's warm today.", d: "M46 54.6V60Q46 64.5 50 64.5Q54 64.5 54 60V54.6" },
+      { say: "A patch round one eye. Woof!", d: ring(58, 34, 7.5) },
+    ] },
+    { id: "rabbit", emoji: "🐰", name: "a rabbit", steps: [
+      { say: "A round face, low on the paper.", d: ring(50, 54, 20) },
+      { say: "Two long ears. Longer! Yes.", d: "M39 37Q28 6 38 4Q48 5 47 34M61 37Q72 6 62 4Q52 5 53 34" },
+      { say: "Two eyes, near the top.", d: ring(43, 48, 2.8) + ring(57, 48, 2.8) },
+      { say: "A small nose, and a smile.", d: "M47.5 54H52.5L50 57ZM50 57Q49 62 43 60M50 57Q51 62 57 60" },
+      { say: "Two front teeth, for carrots.", d: "M46.5 61V67H53.5V61M50 60V67" },
+      { say: "Whiskers, two on each side.", d: "M36 55L20 51M36 59L20 62M64 55L80 51M64 59L80 62" },
+    ] },
+    { id: "robot", emoji: "🤖", name: "a robot", steps: [
+      { say: "A box for the head.", d: "M34 11H66V34H34Z" },
+      { say: "A bigger box, on a short neck.", d: "M46 34V39M54 34V39M30 39H70V64H30Z" },
+      { say: "Round eyes, and a flat mouth.", d: ring(43, 19.5, 4) + ring(57, 19.5, 4) + "M42 27H58V30.5H42ZM47.3 27V30.5M52.7 27V30.5" },
+      { say: "Arms that bend, with round hands.", d: "M30 44H20V55M70 44H80V55" + ring(20, 58.5, 3.5) + ring(80, 58.5, 3.5) },
+      { say: "Two legs with flat feet.", d: "M41 64V75H33M59 64V75H67" },
+      { say: "Buttons, and an antenna. Beep!", d: "M50 11V6" + ring(50, 4.2, 1.8) + ring(39, 47, 2.5) + ring(50, 47, 2.5) + ring(61, 47, 2.5) + "M37 55H63" },
+    ] },
+    { id: "dinosaur", emoji: "🦕", name: "a dinosaur", steps: [
+      { say: "A body like an egg, lying down.", d: oval(52, 48, 22, 14) },
+      { say: "A long, long neck.", d: "M31 43.8Q23 34 20 22M40 36.3Q31 28 27 19.8" },
+      { say: "A small head, with a smile.", d: oval(20, 16, 9, 6) + ring(18, 14, 1.2) + "M12 17.5Q16 20 20 18" },
+      { say: "A tail that never ends.", d: "M70 40Q84 44 97 30Q91 58 71 55" },
+      { say: "Two strong legs. Two hide behind.", d: "M38 58.8V74H46V61.5M57 61.6V74H65V59.3" },
+      { say: "Spots, and a leaf for lunch!", d: ring(45, 45, 3) + ring(56, 42, 3.5) + ring(62, 51, 2.5) + "M10 19Q4 14 3 23Q9 25 10 19Z" },
+    ] },
   ];
 
   const api = { DRAWINGS };
