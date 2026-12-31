@@ -9,6 +9,7 @@ path with exactly one CNAME.
 import re
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -138,7 +139,7 @@ class HomeTests(unittest.TestCase):
         tags = {t for t, _ in self.page.tags}
         for banned in ("input", "textarea", "select", "form", "iframe", "object", "embed"):
             self.assertNotIn(banned, tags)
-        self.assertEqual([a for t, a in self.page.tags if t == "script"], [{"src": "js/visits.js", "defer": None}])
+        self.assertEqual([a for t, a in self.page.tags if t == "script"], [{"src": "js/visits.js", "defer": None}, {"src": "js/updated.js", "defer": None}])
         d = csp(self.page)
         self.assertEqual(d["default-src"], ["'none'"])
         self.assertEqual(d["script-src"], ["'self'"])
@@ -210,6 +211,20 @@ class LetterFontTests(unittest.TestCase):
 
 
 class AssembleTests(unittest.TestCase):
+    def test_the_home_page_says_when_it_was_published(self):
+        india = timezone(timedelta(hours=5, minutes=30))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "_site"
+            assemble_site.assemble(out, datetime(2026, 12, 31, 0, 5, tzinfo=india))
+            page = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn('Last updated <time datetime="2026-12-30T18:35Z">30 December 2026, 6:35 pm UTC</time>', page)
+            assemble_site.assemble(out)  # by itself: now
+            shown = re.search(r'Last updated <time datetime="([^"]+)Z"', (out / "index.html").read_text(encoding="utf-8")).group(1)
+            self.assertLess(abs(datetime.now(timezone.utc) - datetime.fromisoformat(shown + "+00:00")), timedelta(minutes=2))
+        self.assertNotIn("Last updated", re.sub(r"<!--.*?-->", "", (HOME / "index.html").read_text(encoding="utf-8")), "the source has no time to go stale")
+        with self.assertRaises(SystemExit):
+            assemble_site.stamp("<main></main>", datetime.now(timezone.utc))
+
     def test_each_part_at_its_path_with_one_cname(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "_site"

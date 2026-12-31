@@ -31,8 +31,8 @@ together); private, free, no ads.
 - **Project checks** (user, 2026-12-27: "modular for anyone to submit… some sort of discipline or checks, if some checks are missing flag
   then"): `tools/check_project.py`, first CI step in `test`. Errors block a PR; warnings ask a person. Every table needs rules
   (`<part>/content/rules.json`) or a test; every part needs tests, notes, CI, SECTIONS and docs. `tests/test_check_project.py` breaks each on purpose.
-- Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has one script (`js/visits.js`, the
-  visit total) and one counter pixel (`p=/`). Every page except the two chat pages shows "👀 N visits and counting"
+- Privacy promises are the same everywhere: see each part's CLAUDE.md. The home page has two scripts (`js/visits.js`, the
+  visit total, and `js/updated.js`: "Last updated" under What's new, stamped by `tools/assemble_site.py` at publishing, 2026-12-30) and one counter pixel (`p=/`). Every page except the two chat pages shows "👀 N visits and counting"
   from `shared/js/visits.js` (identical copies in home, study, music and games; tests check). GoatCounter site `amusechat`; paths `/`, `/study...`, `/music` unchanged.
 
 ## Modular layout (user, 2026-12-05: "make kids.amuse.chat modular before games")

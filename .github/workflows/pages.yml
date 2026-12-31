@@ -59,7 +59,7 @@ jobs:
       - name: Home page and the assembled site
         run: |
           python -m unittest discover tests -v
-          node --test tests/fonts.test.js
+          node --test tests/fonts.test.js tests/updated.test.js
       - name: Engine (and every generated file is up to date)
         if: ${{ !cancelled() }} # one run shows every failure; any of them still stops the publishing
         run: |
