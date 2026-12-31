@@ -213,3 +213,13 @@ test("Put on a show: plenty to choose from, short enough for a button, and no jo
     assert.ok(rows.length >= 25 && rows.every((r) => r[key].length <= 56), `${name}: ${rows.length}`);
   }
 });
+
+test("Picture puzzles: only pictures, the kinds have a question, and a hint doesn't give the answer away", () => {
+  const rows = require("../site/js/data-pictures.js");
+  for (const r of rows) {
+    assert.ok(!/[\p{L}\p{N}]/u.test(r.pictures), r.pictures);
+    assert.ok("🧩📖💬".includes(r.kind.split(" ")[0]), r.kind);
+    assert.equal(r.kind.startsWith("🧩"), r.pictures.split(" + ").length === 2, r.pictures);
+    assert.ok(!r.hint.toLowerCase().includes(r.right.toLowerCase()), r.hint);
+  }
+});

@@ -46,7 +46,7 @@
       const row = el("div", `msg who-${who}`);
       const face = el("span", `face face-${who}`, el("span"), el("span"));
       face.setAttribute("aria-hidden", "true");
-      const words = el("p", "bubble", ...rich(text));
+      const words = el("p", /[a-z0-9]/i.test(text) ? "bubble" : "bubble pictures", ...rich(text)); // nothing but pictures: bigger
       row.append(el("span", "msg-face", lastWho === who ? "" : face), el("div", "msg-body", ...(lastWho === who ? [] : [el("span", "msg-name", NAMES[who])]), words));
       lastWho = who;
       add(row);

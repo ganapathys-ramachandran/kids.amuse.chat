@@ -89,6 +89,44 @@
       await tap("They groaned");
       await tap("Another");
     });
+  } else if (TOOL === "pictures") {
+    const row = () => { const p = $$(".bubble.pictures").pop(); return rows.find((r) => r.pictures === p.textContent); };
+    test("three kinds and a mix, and the puzzle is big", async () => {
+      await ready();
+      assert(labels().join() === ["🎲 Mix them up", ...new Set(rows.map((r) => r.kind))].join(), String(labels()));
+      await tap("Word sums");
+      assert(row().kind === "🧩 Word sums" && lastBubble() === row().pictures, lastBubble());
+      assert(parseFloat(getComputedStyle($$(".bubble").pop()).fontSize) > 30, "big pictures");
+      assert($$(".bubble.pictures").length === 1, "words stay their own size");
+    });
+    test("a hint, once; a wrong guess goes away and helps, too", async () => {
+      const r = row();
+      await tap("A hint");
+      assert(lastBubble() === `💡 ${r.hint}` && labels().length === 3, lastBubble());
+      await tap(r.wrong1);
+      assert(lastBubble().includes(r.hint) && labels().length === 2, lastBubble());
+      await tap(r.right);
+      assert(lastBubble() === r.why, lastBubble());
+    });
+    test("after four, it's the child's turn to draw one", async () => {
+      for (let i = 0; i < 3; i++) {
+        await tap("Next one");
+        await tap(row().right);
+      }
+      assert(/That's 4! Now make one yourself/.test(lastBubble()), lastBubble());
+    });
+    test("every puzzle comes, and its answer is accepted", async () => {
+      await tap("Other puzzles");
+      await tap("Mix them up");
+      const seen = new Set();
+      for (let i = 0; i < 2 * rows.length && seen.size < rows.length; i++) { // the first few were dealt already
+        const r = row();
+        seen.add(r.pictures);
+        await tap(r.right);
+        await tap(labels()[0]);
+      }
+      assert(seen.size === rows.length, `${seen.size} of ${rows.length}`);
+    });
   } else if (TOOL === "trivia") {
     const row = () => rows.find((r) => $$(".bubble").some((b) => b === $$(".bubble").pop() && b.textContent === r.question));
     test("Vadai says hello, and offers every topic", async () => {

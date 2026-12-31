@@ -62,6 +62,8 @@ Served at https://kids.amuse.chat/fun/.
 - **Guess my animal** (2026-12-30: every other chat has the site asking; here the child has the secret, then chooses the questions): `animals.md` (58) and `animal-questions.md` (36), `guess.js`, `guesser` in `fun-logic.js`
   (each answer makes an animal more or less likely, so one slip doesn't spoil it). An animal is what a child sees, not what a book says. `fun.test.js` plays each one 40 times: about 7 questions, and nearly always found.
   Add the animal, run the test; if it's hard to find, give it fewer `maybe`s or add a question. Vadai says which clue told: no pretend magic. No facts to look up here.
+- **🖼️ Picture puzzles** (2026-12-30: everything in Fun was words to read; this one starts with pictures): `pictures.js`, `content/data/pictures.md`. Word sums, stories, sayings. A bubble with no letters
+  is shown big (`.bubble.pictures`, in `fun-chat.js`). A wrong guess gives the hint. After four, Pongal asks for one drawn on paper. Emoji from 2019 or before only.
 - **🎪 Put on a show** (2026-12-30: a child heard jokes, riddles and twisters every day but was never the one on stage): `show.js` with the tables of the other chats, plus `stage-names.md`. A stage name, four acts, each
   whispered to the end first (`practise`), then the show, with the phone as prompter: only lines with a 🎤 are said aloud. `stage` in `fun-logic.js` leaves out jokes a food tells about itself ("What did I say…"); choices are 56 letters at most, because they are buttons (elsewhere 28: here there are never more than four).
 - **Shadow show** (2026-12-30; Screen off only asked "Can you make an elephant?"): a torch, never a flame or a hot lamp (tested). Bird, dog, rabbit and snail

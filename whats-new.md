@@ -11,6 +11,7 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | ⭕ | Three in a row | mangoes against coconuts | games/three/ |
 | 2026-12-30 | 🐛 | The missing caterpillar | science: where did Munch go? | study/science/ |
+| 2026-12-30 | 🖼️ | Picture puzzles | 🌧️ and 🎀 make… what? | fun/pictures/ |
 | 2026-12-30 | 🥣 | Mix the paints | yellow and blue make…? | art/mix/ |
 | 2026-12-30 | 😀 | Happy or sad? | three keys, and a chord has a mood | music/#mood |
 | 2026-12-30 | 📅 | The wrong Friday | why does your birthday move? | study/maths/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🥞 | Dosai tower | never a big one on a small one! | games/tower/ |
 | 2026-12-30 | 🐓 | Animal talk | who says “wan wan” in Japan? | fun/trivia/ |
 | 2026-12-30 | 🔟 | Colour by number | slide, and a hidden picture comes out | art/number/ |
-| 2026-12-30 | 🎬 | Flip book | draw a few pages, and your drawing moves | art/flip/ |
