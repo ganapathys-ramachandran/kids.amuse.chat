@@ -709,6 +709,28 @@
  },
  {
   "lang": "en",
+  "book": "tenali-raman",
+  "shelf": "😄 Tenali Raman",
+  "story": "cat-and-the-milk",
+  "title": "The Cat Who Said No to Milk",
+  "picture": "🐈🥛",
+  "riddle": "It's white, and it comes from a cow. Drink it fast, and you grow a white moustache! What is it?",
+  "hint": "Raman's cat doesn't want any.",
+  "answer": "milk"
+ },
+ {
+  "lang": "ta",
+  "book": "tenali-raman",
+  "shelf": "😄 தெனாலி ராமன்",
+  "story": "cat-and-the-milk",
+  "title": "பால் வேண்டாம் என்ற பூனை",
+  "picture": "🐈🥛",
+  "riddle": "வெள்ளையாக இருக்கும். பசு தரும். வேகமாகக் குடித்தால் வெள்ளை மீசை முளைக்கும்! அது என்ன?",
+  "hint": "ராமனின் பூனைக்கு அது வேண்டாம்.",
+  "answer": "பால்"
+ },
+ {
+  "lang": "en",
   "book": "panchatantra",
   "shelf": "🦁 Panchatantra",
   "story": "monkey-and-crocodile",
