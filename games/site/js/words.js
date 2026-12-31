@@ -13,6 +13,7 @@
   const area = el("div", { className: "word-area" });
   let themeAt = Math.floor(rand() * NAMES.length);
   let solvedJumbles = 0;
+  let jumbleRow = null;
   let level = "easy";
 
   /* ---------- Word search ---------- */
@@ -140,13 +141,14 @@
 
   function jumbled() {
     const all = NAMES.flatMap((t) => THEMES[t]);
-    const row = all[Math.floor(rand() * all.length)];
+    const row = (jumbleRow = root.GamesUI.another(all, jumbleRow)); // never the same word twice in a row
     const letters = W.jumble(row.word, rand);
     let typed = [];
     const slots = el("div", { className: "slots", translate: false, "aria-live": "polite" });
     const tiles = el("div", { className: "tiles", translate: false, role: "group", "aria-label": "Letters" });
     const line = el("p", { className: "bot-line", "aria-live": "polite", textContent: "Tap the letters to unscramble the word." });
     const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Undo" });
+    const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
     const next = el("button", { type: "button", className: "btn", textContent: "Next word ▶", hidden: true });
     const buttons = letters.map((letter, i) => {
       const b = el("button", { type: "button", className: "tile", textContent: letter, "aria-label": `Letter ${letter}` });
@@ -157,6 +159,7 @@
       slots.replaceChildren(...row.word.split("").map((_, i) => el("span", { className: "slot" + (typed[i] != null ? " full" : ""), textContent: typed[i] != null ? letters[typed[i]] : "" })));
       buttons.forEach((b, i) => (b.hidden = typed.includes(i)));
       undo.disabled = typed.length === 0 || !next.hidden;
+      hint.disabled = !next.hidden;
     }
     function tap(i) {
       if (typed.includes(i) || !next.hidden) return;
@@ -181,10 +184,19 @@
       typed.pop();
       draw();
     });
+    // The letters that are right so far stay, and the next one comes: nobody gets stuck on a word.
+    hint.addEventListener("click", () => {
+      let right = 0;
+      while (right < typed.length && letters[typed[right]] === row.word[right]) right++;
+      typed = typed.slice(0, right);
+      const letter = row.word[right];
+      line.textContent = right ? `Next comes ${letter}. 💡` : `It starts with ${letter}. 💡`;
+      tap(letters.findIndex((l, i) => l === letter && !typed.includes(i)));
+    });
     next.addEventListener("click", jumbled);
     tiles.replaceChildren(...buttons);
     draw();
-    area.replaceChildren(el("p", { className: "clue", textContent: `Clue: ${row.clue}` }), slots, tiles, el("div", { className: "row-buttons" }, undo), line, el("div", { className: "row-buttons" }, next));
+    area.replaceChildren(el("p", { className: "clue", textContent: `Clue: ${row.clue}` }), slots, tiles, el("div", { className: "row-buttons" }, hint, undo), line, el("div", { className: "row-buttons" }, next));
     root.WordsGame = { mode: "jumble", word: row.word, letters: letters.slice(), solved: () => solvedJumbles }; // read-only hook for tests
   }
 

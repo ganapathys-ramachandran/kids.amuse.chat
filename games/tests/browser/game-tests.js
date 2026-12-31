@@ -986,6 +986,26 @@
       assert($(".bot-line").textContent.startsWith(`✅ ${g.word}!`), $(".bot-line").textContent);
       assert(shown(button("Next word ▶")));
     });
+    test("jumbled words: 💡 Hint keeps what's right, adds the next letter, and never leaves a child stuck; another word comes next", async () => {
+      const line = () => $(".bot-line").textContent;
+      const slots = () => $$(".slot", stage).map((s) => s.textContent).join("");
+      let last = window.WordsGame.word;
+      for (let round = 0; round < 12; round++) {
+        button("Next word ▶").click();
+        const { word, letters } = window.WordsGame;
+        assert(word !== last, "a new word");
+        last = word;
+        const wrong = letters.findIndex((l) => l !== word[0]);
+        $$(".tile", stage)[wrong].click();
+        button("💡 Hint").click();
+        eq(slots(), word[0], "the wrong letter goes, the right one comes");
+        assert(line().includes(`starts with ${word[0]}`), line());
+        button("💡 Hint").click();
+        eq(slots(), word.slice(0, 2));
+        for (let k = 0; k < word.length - 2; k++) button("💡 Hint").click();
+        assert(line().startsWith(`✅ ${word}!`) && button("💡 Hint").disabled && shown(button("Next word ▶")), line());
+      }
+    });
   }
 
   /* ---------- Sudoku ---------- */
