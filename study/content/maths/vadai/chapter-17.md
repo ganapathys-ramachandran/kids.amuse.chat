@@ -142,16 +142,16 @@ Which year has a 29 February?
 
 Correct! ✅ 2028 ÷ 4 = 507, and nothing is left over.
 
-🎓 You solved every case in Tiffin Town: 17 of them! *On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: "I wasn't wrong. I was early!"* **The end.** 🎉
+*On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: "I wasn't wrong. I was early!"* 🎉 *Then somebody began to shake a lunch box…*
 
+→ [Chapter 18 ▶](#maths18)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c17q3No @pongal
 
 Share 2030 by 4, and 2 are left over. But 2028 ÷ 4 = 507, with nothing left: that's a leap year.
 
-🎓 You solved every case in Tiffin Town: 17 of them! *On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: "I wasn't wrong. I was early!"* **The end.** 🎉
+*On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: "I wasn't wrong. I was early!"* 🎉 *Then somebody began to shake a lunch box…*
 
+→ [Chapter 18 ▶](#maths18)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

@@ -145,7 +145,7 @@ test("maths 10-15: the marked answer is right, and the only right one, in hundre
 // Every game there is, as [name, rounds].
 function everyGame(seed) {
   const rand = seeded(seed);
-  const out = ["trays", "slices", "trails", "places", "shares", "changes", "clocks", "shapes", "charts", "percents", "areas", "temps", "boxes", "angles", "chances", "averages", "days"].map((g) => [g, Q[g](rand)]);
+  const out = ["trays", "slices", "trails", "places", "shares", "changes", "clocks", "shapes", "charts", "percents", "areas", "temps", "boxes", "angles", "chances", "averages", "days", "ways"].map((g) => [g, Q[g](rand)]);
   for (const set of new Set(THINGS.map((r) => r.set))) out.push([set, Q.groups(THINGS, set, "which?", rand)]);
   for (const [, l] of LESSONS) {
     for (const set of new Set(WORDS.filter((r) => r.lang === l).map((r) => r.set))) out.push([`${l} ${set}`, Q.words(WORDS, l, set, rand)]);
@@ -238,6 +238,20 @@ test("maths 16: the average is what's left when the bags are levelled, one laddu
     turns.add(right(last));
   }
   assert.equal(turns.size, 2, "both ways come up");
+});
+
+test("maths 18: every way counted one by one is as many as the marked answer", () => {
+  const count = (sizes) => sizes.reduce((all, n) => all.flatMap((way) => Array.from({ length: n }, (_, i) => [...way, i])), [[]]).length;
+  for (let seed = 1; seed <= 200; seed++) {
+    const rounds = Q.ways(seeded(seed));
+    wellFormed(rounds, 4);
+    const n = rounds.map((r) => r.ask.match(/\d+/g).map(Number));
+    assert.equal(right(rounds[0]), String(count(n[0])));
+    assert.equal(right(rounds[1]), String(count(n[1])));
+    assert.equal(right(rounds[2]), String(count([n[2][0], n[2][0]])));
+    assert.equal(n[3][0], count([n[3][1], n[3][1]]));
+    assert.equal(right(rounds[3]), String(count([n[3][1], n[3][1], n[3][1]])));
+  }
 });
 
 test("science: every thing has its group; every game has something from each group", () => {

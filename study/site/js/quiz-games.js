@@ -404,6 +404,7 @@
     atomGame: quiz("How many kinds? ⚛️", "One kind of atom is an element.", things("atoms", "how many kinds of atom?"), "Small atoms, big brain! 🎉"),
     averageGame: quiz("Level the bags 🛍️", "Put them all together, then share them out fairly.", (rand) => Q.averages(rand), "On average, you're brilliant! 🎉"),
     dayGame: quiz("Which day is it? 📅", "Take out the whole weeks, then walk on.", (rand) => Q.days(rand), "You could run a calendar! 🎉"),
+    waysGame: quiz("How many ways? 🔐", "Don't add the choices: multiply them!", (rand) => Q.ways(rand), "Click! You opened them all! 🎉"),
     testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),
     tinyGame: quiz("Helpers or trouble? 🔍", "They're all too small to see. What do they do?", things("tiny", "helpers or trouble?"), "Now go and wash those clever hands! 🎉"),

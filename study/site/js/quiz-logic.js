@@ -297,6 +297,28 @@
     });
   }
 
+  /* Maths 18: how many ways? One of each: multiply. Two kinds of things, then three, then a lock, then the same lock with one more ring. */
+  const PLATES = Object.freeze([["🥞🥥", "dosais", "chutneys", "lunches"], ["🍚🥕", "kinds of rice", "vegetables", "lunches"], ["🍦🍓", "ice creams", "toppings", "cups"], ["👕👖", "tops", "pairs of trousers", "outfits"]]);
+  function ways(rand) {
+    const [emoji, one, two, all] = PLATES[pick(rand, PLATES.length)];
+    const a = 2 + pick(rand, 3), b = a + 1 + pick(rand, 2); // 2-4 and 3-6, never the same
+    const [hats, tops, shoes] = shuffle([2, 3, 2 + pick(rand, 3)], rand);
+    const ring = 3 + pick(rand, 3); // 3-5 pictures
+    const next = 3 + pick(rand, 3);
+    const plus = "That's the choices added up. But each one can go with every other one!";
+    return [
+      withOptions({ emoji, ask: `${a} ${one} and ${b} ${two}. You take one of each. How many different ${all} are there?`, why: `${a} × ${b} = ${a * b}. Each of the ${a} can go with ${b} others` },
+        String(a * b), [a + b, a * b + a, a * b - 1].map(String), rand, `Take the first of the ${a}. It can go with ${b} others. Then do the same for the next one.`, { [a + b]: plus }),
+      withOptions({ emoji: "🎩👕👟", ask: `${hats} hats, ${tops} tops and ${shoes} pairs of shoes. How many different outfits?`, why: `${hats} × ${tops} × ${shoes} = ${hats * tops * shoes}` },
+        String(hats * tops * shoes), [hats + tops + shoes, hats * tops, hats * tops * shoes + 2].map(String), rand, `First the hats and tops: ${hats} × ${tops}. Then each of those with ${shoes} pairs of shoes.`,
+        { [hats + tops + shoes]: plus, [hats * tops]: "That's only the hats and tops. Don't go out without shoes!" }),
+      withOptions({ emoji: "🔒", ask: `A lock has two rings, with ${ring} pictures on each. How many ways are there to set it?`, why: `${ring} × ${ring} = ${ring * ring}` },
+        String(ring * ring), [2 * ring, ring * ring - ring, ring * ring + 1].map(String), rand, `For each picture on the first ring, there are ${ring} on the second.`, { [2 * ring]: plus }),
+      withOptions({ emoji: "🔐", ask: `A lock has ${next * next} ways. Now it gets one more ring, with ${next} pictures. How many ways now?`, why: `${next * next} × ${next} = ${next ** 3}. One ring more, and it's ${next} times as hard to guess` },
+        String(next ** 3), [next * next + next, next * next * 2].map(String), rand, `Each of the ${next * next} ways can now end in ${next} different pictures.`, { [next * next + next]: `It's many more than that! Each of the ${next * next} old ways can end in ${next} different pictures.` }),
+    ];
+  }
+
   /* Maths 17: days of the week. Whole weeks bring the same day back; only what is left over moves it on. Then a birthday, a year
      later (365 = 52 weeks and 1 day), and once more with a 29 February in between (366: 2 days). */
   const DAYS = Object.freeze(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
@@ -387,7 +409,7 @@
         r.letter, own.map((o) => o.letter), rand, "", (w) => `${w} says “${own.find((o) => o.letter === w).sound}”.`));
   }
 
-  const api = { DAYS, days, SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
+  const api = { ways, DAYS, days, SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

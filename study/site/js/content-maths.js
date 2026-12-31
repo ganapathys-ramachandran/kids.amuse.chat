@@ -26,6 +26,7 @@
   "chanceGame",
   "averageGame",
   "dayGame",
+  "waysGame",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -701,6 +702,43 @@
     "c17q3Yes",
     "c17q3No"
    ]
+  },
+  {
+   "n": 18,
+   "title": "The locked lunch box",
+   "hub": "maths18",
+   "ends": [
+    "c18q3Yes",
+    "c18q3No"
+   ],
+   "solved": [
+    "c18game"
+   ],
+   "secrets": [],
+   "words": [
+    "multiply",
+    "code",
+    "clue"
+   ],
+   "scenes": [
+    "maths18",
+    "c18a",
+    "c18b",
+    "c18c",
+    "c18d",
+    "c18e",
+    "c18home",
+    "c18game",
+    "c18q1",
+    "c18q1Yes",
+    "c18q1No",
+    "c18q2",
+    "c18q2Yes",
+    "c18q2No",
+    "c18q3",
+    "c18q3Yes",
+    "c18q3No"
+   ]
   }
  ],
  "scenes": {
@@ -731,7 +769,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 17 chapters in all."
+    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 18 chapters in all."
    ],
    "replies": [
     {
@@ -824,7 +862,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: a box called x, a map full of turns, a jar of luck, a sign that may be lying, and a birthday on the move. 🎁"
+    "🌳 **High**: a box called x, a map full of turns, and a jar of luck. 🎁 Then come a sign that may be lying, a birthday on the move and a box that won't open."
    ],
    "replies": [
     {
@@ -840,6 +878,25 @@
      "to": "maths15"
     },
     {
+     "label": "Chapters 16 to 18",
+     "to": "menuI"
+    },
+    {
+     "label": "🎲 Mixed bag",
+     "to": "mixH"
+    },
+    {
+     "label": "All levels",
+     "to": "menu"
+    }
+   ]
+  },
+  "menuI": {
+   "say": [
+    "🌳 **High**, the newest cases: a sign, a calendar and a lock. 🔐"
+   ],
+   "replies": [
+    {
      "label": "Chapter 16 · The laddu sign",
      "to": "maths16"
     },
@@ -848,8 +905,12 @@
      "to": "maths17"
     },
     {
-     "label": "🎲 Mixed bag",
-     "to": "mixH"
+     "label": "Chapter 18 · Locked box",
+     "to": "maths18"
+    },
+    {
+     "label": "Chapters 13 to 15",
+     "to": "menuH"
     },
     {
      "label": "All levels",
@@ -1081,7 +1142,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance, averages and the calendar.",
+    "Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance, averages and counting ways.",
     "The numbers change every time. From chapter 10 on, look for 🏠 **Do it together**: something small to try, away from the screen.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
@@ -6081,7 +6142,336 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ 2028 ÷ 4 = 507, and nothing is left over.",
-    "🎓 You solved every case in Tiffin Town: 17 of them! *On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: \"I wasn't wrong. I was early!\"* **The end.** 🎉"
+    "*On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: \"I wasn't wrong. I was early!\"* 🎉 *Then somebody began to shake a lunch box…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 18 ▶",
+     "to": "maths18"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c17q3No": {
+   "who": "pongal",
+   "say": [
+    "Share 2030 by 4, and 2 are left over. But 2028 ÷ 4 = 507, with nothing left: that's a leap year.",
+    "*On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: \"I wasn't wrong. I was early!\"* 🎉 *Then somebody began to shake a lunch box…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 18 ▶",
+     "to": "maths18"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths18": {
+   "say": [
+    "📖 **Chapter 18: The locked lunch box**",
+    "*Lunchtime. Everybody was eating, except Dosai. Dosai was shaking a shiny new lunch box. It had a lock with three rings, and on each ring were four pictures: 🥭 🥥 🌶️ 🍋.*",
+    {
+     "who": "dosa",
+     "text": "Only three pictures in the right order, and it opens. And I forgot them! 😩"
+    },
+    "Then we'll have to try. But how many ways are there? 🔍"
+   ],
+   "replies": [
+    {
+     "label": "Count them ▶",
+     "to": "c18a"
+    },
+    {
+     "label": "Chapter 18 quiz",
+     "to": "c18q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c18a": {
+   "say": [
+    "Start small. Think of **one** ring: 4 pictures, so 4 ways.",
+    "Now two rings. Put 🥭 first: the second ring can be 🥭, 🥥, 🌶️ or 🍋. That's 4. Put 🥥 first: 4 more. And 🌶️, and 🍋.",
+    {
+     "who": "idly",
+     "text": "Four fours! 4 × 4 = 16!"
+    },
+    "Yes! Don't add the choices. **Multiply** them."
+   ],
+   "replies": [
+    {
+     "label": "And with three rings? ▶",
+     "to": "c18b"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18b": {
+   "say": [
+    "Each of those 16 can go with 4 pictures on the last ring. So 4 × 4 × 4 = **64** ways.",
+    {
+     "who": "dosa",
+     "text": "Sixty-four?! If I need five seconds for each…"
+    },
+    "64 × 5 = 320 seconds. That's more than five minutes. Your lunch will wait. Will you?",
+    {
+     "who": "dosa",
+     "text": "No! 😫"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Then think, Dosai! ▶",
+     "to": "c18c"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18c": {
+   "say": [
+    {
+     "who": "dosa",
+     "text": "Hmm. It began with a mango. I'm sure of it!"
+    },
+    "That's a **clue**! Now the first ring has only 1 way: 1 × 4 × 4 = **16**. One clue, and 48 ways are gone.",
+    {
+     "who": "dosa",
+     "text": "And… all three pictures were different!"
+    },
+    "Even better. After 🥭 there are 3 left for the second ring, and then 2 for the last one: 1 × 3 × 2 = **6**."
+   ],
+   "replies": [
+    {
+     "label": "Try all six ▶",
+     "to": "c18d"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18d": {
+   "say": [
+    {
+     "list": [
+      "🥭🥥🌶️ No.",
+      "🥭🥥🍋 No.",
+      "🥭🌶️🥥 No.",
+      "🥭🌶️🍋 No.",
+      "🥭🍋🥥 No!",
+      "🥭🍋🌶️ …"
+     ]
+    },
+    "*Click!*",
+    {
+     "who": "dosa",
+     "text": "It's open! And look, there's a note on top of the lemon rice. \"The **code** is mango, lemon, chilli. Don't forget!\" 🙈"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What a place for a note! ▶",
+     "to": "c18e"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18e": {
+   "say": [
+    "So how do you make a lock *harder* to open? Add a ring! With four rings it's 4 × 64 = **256** ways.",
+    "A phone does the same with numbers. Every place has 10 ways, 0 to 9. Four places: 10,000 ways. Six places: a **million**!",
+    "And don't give away clues. A code is only for you, and for the grown-ups who look after you."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c18game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c18home"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18home": {
+   "say": [
+    "🏠 **Do it together:** put 2 tops and 3 pairs of trousers (or skirts) on the bed. How many different outfits can you make? Guess first, then lay out every one.",
+    "Now bring 2 hats. How many now?",
+    "And one for the bus: how many days could you go out before you had to wear the same thing again?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c18game"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18game": {
+   "say": [
+    "How many ways are there? Don't add the choices: multiply them! 🔐",
+    {
+     "widget": "waysGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 18 quiz ▶",
+     "to": "c18q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c18home"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 I have 3 kinds of dosai and 4 chutneys. You take one of each. How many different lunches are there?"
+   ],
+   "replies": [
+    {
+     "label": "12",
+     "to": "c18q1Yes"
+    },
+    {
+     "label": "7",
+     "to": "c18q1No"
+    }
+   ]
+  },
+  "c18q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Every dosai can go with 4 chutneys: 3 × 4 = 12."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q2"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18q1No": {
+   "who": "pongal",
+   "say": [
+    "That's how many things are on my table. But each dosai can go with every chutney: 3 × 4 = 12 lunches!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q2"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18q2": {
+   "who": "pongal",
+   "say": [
+    "A lock gets one more ring, with 4 pictures on it. What happens to the number of ways?"
+   ],
+   "replies": [
+    {
+     "label": "4 more ways",
+     "to": "c18q2No"
+    },
+    {
+     "label": "4 times as many",
+     "to": "c18q2Yes"
+    }
+   ]
+  },
+  "c18q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Every old way can now end in 4 pictures."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q3"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18q2No": {
+   "who": "pongal",
+   "say": [
+    "Many more than that! Every old way can now end in 4 pictures. So it's 4 times as many."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c18q3"
+    },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    }
+   ]
+  },
+  "c18q3": {
+   "who": "pongal",
+   "say": [
+    "Three rings with 4 pictures each, and you know the first picture. How many ways are left to try?"
+   ],
+   "replies": [
+    {
+     "label": "16",
+     "to": "c18q3Yes"
+    },
+    {
+     "label": "63",
+     "to": "c18q3No"
+    }
+   ]
+  },
+  "c18q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 1 × 4 × 4 = 16. One good clue saves a lot of work.",
+    "🎓 You solved every case in Tiffin Town: 18 of them! *Dosai chose a new code, told nobody, and wrote it down nowhere. The next day at lunch, there was a shout: \"Vadaiii! I need you again!\"* **The end.** 🍋"
    ],
    "replies": [
     {
@@ -6094,11 +6484,11 @@
     }
    ]
   },
-  "c17q3No": {
+  "c18q3No": {
    "who": "pongal",
    "say": [
-    "Share 2030 by 4, and 2 are left over. But 2028 ÷ 4 = 507, with nothing left: that's a leap year.",
-    "🎓 You solved every case in Tiffin Town: 17 of them! *On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: \"I wasn't wrong. I was early!\"* **The end.** 🎉"
+    "A clue does much more than that! The first ring has just 1 way now: 1 × 4 × 4 = 16.",
+    "🎓 You solved every case in Tiffin Town: 18 of them! *Dosai chose a new code, told nobody, and wrote it down nowhere. The next day at lunch, there was a shout: \"Vadaiii! I need you again!\"* **The end.** 🍋"
    ],
    "replies": [
     {
