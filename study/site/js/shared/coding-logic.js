@@ -452,6 +452,19 @@
   // The next option after `value` (wrapping round): how tapping a part of the rule changes it.
   const cycle = (list, value) => list[(list.indexOf(value) + 1) % list.length];
 
+  /* ---------- Chapter 11: numbers and letters with lamps (binary) ---------- */
+
+  const LAMPS = Object.freeze([8, 4, 2, 1]);
+  const LAMP_WORDS = ["HI", "GO", "OK", "ME", "HA"]; // two letters each, none after O: O is 15, all four lamps
+  const lampSum = (on) => LAMPS.reduce((n, worth, i) => n + (on[i] ? worth : 0), 0);
+  const lampBits = (n) => LAMPS.map((worth) => (n & worth ? 1 : 0)).join("");
+  // Three numbers, each a bit harder (two lamps, two or three, three), then the two letters of a word: A is 1, B is 2…
+  function lampRounds(rand) {
+    const one = (list) => list[Math.floor(rand() * list.length)];
+    const word = one(LAMP_WORDS);
+    return [...[[3, 5, 6], [7, 9, 10], [11, 13, 14]].map((list) => ({ n: one(list) })), ...[...word].map((letter, i) => ({ n: letter.charCodeAt(0) - 64, letter, word, last: i === word.length - 1 }))];
+  }
+
   const api = {
     RECIPE, RECIPE_JUMBLED, isNextStep,
     DIRS, ARROWS, MAX_BLOCKS, MAX_TIMES, PUZZLES,
@@ -461,6 +474,7 @@
     MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
     EVENTS, ACTIONS, makeEventPuzzle, fireEvents, eventOrder,
     makeSortPuzzle, inversions, swapNeighbours, isSorted,
+    LAMPS, lampSum, lampBits, lampRounds,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

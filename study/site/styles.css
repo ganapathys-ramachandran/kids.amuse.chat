@@ -380,6 +380,13 @@ a.lesson:hover { border-color: var(--accent); }
 .var-box { font-size: 1.15rem; font-weight: 800; margin: 0.4rem 0; overflow-wrap: anywhere; }
 .fn-def { margin: 0.3rem 0; padding: 0.5rem 0.8rem; border-radius: 12px; border: 2px dashed var(--accent); font-weight: 800; }
 .fn-stage { font-size: 1.4rem; min-height: 2rem; margin: 0.4rem 0; overflow-wrap: anywhere; }
+.lamps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; max-width: 24rem; margin: 0.6rem auto; }
+.lamp { display: grid; justify-items: center; min-width: 0; padding: 0.4rem 0; border: 3px solid var(--rule); border-radius: 1rem; background: #343a40; color: #f1f3f5; font: inherit; line-height: 1.25; cursor: pointer; }
+.lamp-light { font-size: 1.7rem; filter: grayscale(1) brightness(0.6); }
+.lamp strong { font-size: 1.25rem; }
+.lamp.on { border-color: #e8590c; background: #ffe066; color: #2b2622; }
+.lamp.on .lamp-light { filter: none; }
+.lamp:disabled { cursor: default; opacity: 1; }
 .sort-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; row-gap: 0.5rem; max-width: 24rem; margin: 0.6rem auto; }
 .sort-item { grid-row: 1; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
 .sort-item small { color: var(--muted); font-weight: 700; margin-top: 0.2rem; }

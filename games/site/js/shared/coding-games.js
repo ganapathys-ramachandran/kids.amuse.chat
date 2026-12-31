@@ -599,6 +599,76 @@
     return card;
   }
 
+  /* ---------- Chapter 11: Botty's lamps (binary) ---------- */
+
+  function lampGame(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let rounds = [];
+    let at = 0;
+    let on = [];
+    let taps = 0;
+    const goal = el("p", { className: "quiz-ask" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const next = el("button", { type: "button", className: "btn small", hidden: true });
+    const lamps = L.LAMPS.map((worth, i) => {
+      const b = el("button", { type: "button", className: "lamp" }, el("span", { className: "lamp-light", textContent: "💡", "aria-hidden": "true" }), el("strong", { textContent: String(worth) }), el("small"));
+      b.addEventListener("click", () => flip(i));
+      return b;
+    });
+    const card = el("div", { className: "widget var-card lamp-card" }, el("h3", { textContent: "Botty's lamps 💡" }), goal, el("div", { className: "lamps", role: "group", "aria-label": "Four lamps" }, ...lamps), line, next);
+
+    function draw(done) {
+      lamps.forEach((b, i) => {
+        b.classList.toggle("on", on[i]);
+        b.disabled = done;
+        b.setAttribute("aria-pressed", String(on[i]));
+        b.setAttribute("aria-label", `Lamp worth ${L.LAMPS[i]}, ${on[i] ? "on" : "off"}`);
+        b.lastChild.textContent = on[i] ? "1" : "0";
+      });
+    }
+    function show() {
+      const r = rounds[at];
+      card.round = r; // read-only hook for the browser tests
+      on = L.LAMPS.map(() => false);
+      taps = 0;
+      goal.textContent = `${at + 1} of ${rounds.length} · ${r.letter ? `The letter ${r.letter} is number ${r.n}. Show ${r.n}!` : `Show the number ${r.n}!`}`;
+      line.textContent = "Tap a lamp to switch it on or off.";
+      next.hidden = true;
+      draw(false);
+    }
+    function flip(i) {
+      const { n, word, letter, last } = rounds[at];
+      on[i] = !on[i];
+      taps++;
+      const sum = L.lampSum(on);
+      const parts = L.LAMPS.filter((_, k) => on[k]).join(" + ");
+      draw(sum === n);
+      if (sum !== n) {
+        const help = taps > 5 ? " Start with the biggest lamp that isn't too big." : "";
+        return say(line, sum < n ? `${sum ? `That makes ${sum}. ` : "All dark! "}You need ${n - sum} more.${help}` : `That makes ${sum}: ${sum - n} too many. Switch something off.${help}`);
+      }
+      say(line, `Yes! ✅ ${parts === String(n) ? `Just the ${n}` : `${parts} = ${n}`}. Botty writes it ${L.lampBits(n)}.${letter ? (last ? ` And the word is ${word}! 🎉` : ` That's ${letter}. One more letter!`) : ""}`);
+      next.textContent = last ? "🔀 Play again" : "Next ▶";
+      next.hidden = false;
+      reveal(next);
+      if (last) solved();
+    }
+    function begin() {
+      rounds = L.lampRounds(rand);
+      at = 0;
+      show();
+    }
+    next.addEventListener("click", () => {
+      at++;
+      if (at < rounds.length) show();
+      else begin();
+      reveal(goal);
+    });
+    begin();
+    return card;
+  }
+
   /* ---------- Chapter 4: Botty's weather rule (if / else) ---------- */
 
   function ruleGame(kind, opts) {
@@ -688,5 +758,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, lampGame, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

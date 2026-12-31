@@ -69,7 +69,7 @@ The big tower maze! 🗼 It's 6 squares wide and twisty. Plan a route, use **loo
 
 That's you! You've learned instructions, sequences, loops, if/else, debugging, variables, functions, events and algorithms. Real coders use exactly these every day. 🌟
 
-🔍 *Secret 10 of 10 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 10 of 11 found! One more is waiting…*
 
 → [What happens next? ▶](#c10share)
 → [Chapter 10 start](#code10)
@@ -87,8 +87,9 @@ Then they spot bugs you missed, and you make it even better. Coding is a team ga
 
 *Botty zoomed through the twisty maze, up the tower, and placed a golden dosa right on top. The crowd went wild!* 🥞🎆
 
-{friend} hugged Botty. "You're not a silly robot any more." Botty beeped softly: "I HAD A GOOD TEACHER." It meant *you*. 💛 **The end… for now!**
+{friend} hugged Botty. "You're not a silly robot any more." Botty beeped softly: "I HAD A GOOD TEACHER." It meant *you*. 💛 Then its loudspeaker went *krrk*. *To be continued…*
 
+→ [Go to Chapter 11 ▶](#code11)
 → [Chapter 10 quiz](#c10q1)
 → [Try it at home 🏠](#c10home)
 → [Chapter 10 start](#code10)
@@ -141,7 +142,7 @@ Not quite! 😊 Never give up: find the bug, fix it, and the program gets better
 
 ## c10q3 @pongal
 
-Last one of all! Which of these did Botty learn on its big adventure?
+Last one! Which of these did Botty learn on its big adventure?
 
 → [Loops and functions](#c10q3Yes)
 → [How to fly](#c10q3No)
@@ -150,16 +151,16 @@ Last one of all! Which of these did Botty learn on its big adventure?
 
 Correct! ✅ Loops, functions and much more. And so did you!
 
-You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
+You finished **Chapter 10**! 🏆 But look, up on the tower… why are the lamps blinking?
 
-→ [Chapter 10 start](#code10)
+→ [Go to Chapter 11 ▶](#code11)
 → [Show me the menu](#menu)
 
 ## c10q3No @pongal
 
 Not quite! 🦅 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!
 
-You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
+You finished **Chapter 10**! 🏆 But look, up on the tower… why are the lamps blinking?
 
-→ [Chapter 10 start](#code10)
+→ [Go to Chapter 11 ▶](#code11)
 → [Show me the menu](#menu)

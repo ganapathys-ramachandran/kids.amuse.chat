@@ -367,6 +367,28 @@
     await waitFor(() => !button(w, "▶ Test").disabled && /handled every event/.test($(".bot-line", w).textContent), "the passing test");
   });
 
+  test("lamps: too little and too much are said, and the right lamps end every round, up to the word", async () => {
+    await goTo("c11lamps");
+    const w = lastWidget();
+    assert(w.classList.contains("lamp-card"), "the lamp card");
+    const lamps = $$(".lamp", w), line = () => $(".bot-line", w).textContent, worth = [8, 4, 2, 1];
+    eq(lamps.length, 4);
+    for (let k = 0; k < 5; k++) {
+      const { n, letter, word } = w.round;
+      if (!k) {
+        lamps[0].click();
+        assert(/too many/.test(line()) && lamps[0].getAttribute("aria-pressed") === "true", line()); // the first number is always under 8
+        lamps[0].click();
+        assert(/All dark/.test(line()), line());
+      }
+      lamps.forEach((b, i) => { if (n & worth[i]) b.click(); });
+      assert(/Yes!/.test(line()) && lamps.every((b) => b.disabled), line());
+      eq(lamps.map((b) => b.lastChild.textContent).join(""), n.toString(2).padStart(4, "0"));
+      if (k === 4) assert(letter && line().includes(word), line());
+      $(".btn", w).click();
+    }
+    assert(/^1 of 5/.test($(".quiz-ask", w).textContent), "and again");
+  });
   test("tiffin sort: swapping wrong-way neighbours sorts the boxes in the fewest swaps", async () => {
     await goTo("c9sort");
     const w = lastWidget();

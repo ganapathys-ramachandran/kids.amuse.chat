@@ -575,3 +575,19 @@ test("tiffin sort: jumbles need at least 3 swaps, and swapping wrong-way neighbo
   assert.equal(L.inversions([3, 2, 1]), 3);
   assert.equal(L.moveLabel("nope"), "");
 });
+
+test("lamps: every number has its own switches, and every round can be done", () => {
+  for (let n = 0; n <= 15; n++) {
+    assert.equal(L.lampBits(n), n.toString(2).padStart(4, "0"));
+    assert.equal(L.lampSum([...L.lampBits(n)].map(Number)), n);
+  }
+  const words = new Set();
+  for (let seed = 1; seed <= 200; seed++) {
+    const rounds = L.lampRounds(L.seeded(seed));
+    assert.equal(rounds.length, 5);
+    for (const r of rounds) assert.ok(r.n >= 1 && r.n <= 15, JSON.stringify(r));
+    assert.equal(rounds.slice(3).map((r) => String.fromCharCode(64 + r.n)).join(""), rounds[4].word);
+    words.add(rounds[4].word);
+  }
+  assert.equal(words.size, 5);
+});

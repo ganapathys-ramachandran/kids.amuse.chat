@@ -20,7 +20,8 @@
   "magicWords",
   "eventGame",
   "sortGame",
-  "finale"
+  "finale",
+  "lampGame"
  ],
  "characters": {
   "idly": {
@@ -108,7 +109,8 @@
    "secret7": 0.5,
    "secret8": 0.5,
    "secret9": 0.5,
-   "secret10": 0.5
+   "secret10": 0.5,
+   "secret11": 0.5
   }
  },
  "chapters": [
@@ -532,6 +534,45 @@
     "c10q3Yes",
     "c10q3No"
    ]
+  },
+  {
+   "n": 11,
+   "title": "The night of the lamps",
+   "hub": "code11",
+   "ends": [
+    "c11q3Yes",
+    "c11q3No"
+   ],
+   "solved": [
+    "c11lamps"
+   ],
+   "secrets": [
+    "c11secret"
+   ],
+   "words": [
+    "switch",
+    "binary",
+    "byte"
+   ],
+   "scenes": [
+    "code11",
+    "c11a",
+    "c11b",
+    "c11c",
+    "c11lamps",
+    "c11secret",
+    "c11end",
+    "c11home",
+    "c11q1",
+    "c11q1Yes",
+    "c11q1No",
+    "c11q2",
+    "c11q2Yes",
+    "c11q2No",
+    "c11q3",
+    "c11q3Yes",
+    "c11q3No"
+   ]
   }
  ],
  "scenes": {
@@ -562,7 +603,7 @@
   },
   "menu": {
    "say": [
-    "Pick a chapter! 📚 Each one is a little trickier than the last. There are 10 in all."
+    "Pick a chapter! 📚 Each one is a little trickier than the last. There are 11 in all."
    ],
    "replies": [
     {
@@ -570,8 +611,12 @@
      "to": "menuA"
     },
     {
-     "label": "Chapters 5 to 10",
+     "label": "Chapters 5 to 8",
      "to": "menuB"
+    },
+    {
+     "label": "Chapters 9 to 11",
+     "to": "menuC"
     },
     {
      "label": "Meet the gang",
@@ -605,14 +650,14 @@
      "to": "code4"
     },
     {
-     "label": "Chapters 5 to 10",
+     "label": "Chapters 5 to 8",
      "to": "menuB"
     }
    ]
   },
   "menuB": {
    "say": [
-    "Chapters 5 to 10: Botty gets clever. 🧠"
+    "Chapters 5 to 8: Botty gets clever. 🧠"
    ],
    "replies": [
     {
@@ -632,6 +677,21 @@
      "to": "code8"
     },
     {
+     "label": "Chapters 1 to 4",
+     "to": "menuA"
+    },
+    {
+     "label": "Chapters 9 to 11",
+     "to": "menuC"
+    }
+   ]
+  },
+  "menuC": {
+   "say": [
+    "Chapters 9 to 11: big plans, and small lamps. 💡"
+   ],
+   "replies": [
+    {
      "label": "Chapter 9 · Tiffin sort",
      "to": "code9"
     },
@@ -640,8 +700,12 @@
      "to": "code10"
     },
     {
-     "label": "Chapters 1 to 4",
-     "to": "menuA"
+     "label": "Chapter 11 · The lamps",
+     "to": "code11"
+    },
+    {
+     "label": "Chapters 5 to 8",
+     "to": "menuB"
     }
    ]
   },
@@ -679,7 +743,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 This is **Coding**: instructions, loops and bugs first, then variables, functions and algorithms, all as a story with puzzles.",
+    "Hello, grown-up! 👋 This is **Coding**: instructions, loops and bugs first, then variables, functions, algorithms and 1s and 0s, all as a story with puzzles.",
     "It changes a little each play. Stuck on a puzzle? Pretend to be the robot, and do *exactly* what your child says.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and solved, and secrets found). No names, answers or locations."
    ],
@@ -837,7 +901,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 10 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 11 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -1215,7 +1279,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 10 found! Remember that X…*"
+    "🔍 *Secret 2 of 11 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1521,7 +1585,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 10 found!*"
+    "🔍 *Secret 3 of 11 found!*"
    ],
    "replies": [
     {
@@ -1918,7 +1982,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 10 found! More are hiding in Chapters 5 to 10.*"
+    "🔍 *Secret 4 of 11 found! More are hiding in Chapters 5 to 10.*"
    ],
    "replies": [
     {
@@ -2264,7 +2328,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 10 found! More are hiding in Chapters 6 to 10.*"
+    "🔍 *Secret 5 of 11 found! More are hiding in Chapters 6 to 10.*"
    ],
    "replies": [
     {
@@ -2630,7 +2694,7 @@
    "say": [
     "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
     "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
-    "🔍 *Secret 6 of 10 found! More are hiding in Chapters 7 to 10.*"
+    "🔍 *Secret 6 of 11 found! More are hiding in Chapters 7 to 10.*"
    ],
    "replies": [
     {
@@ -2979,7 +3043,7 @@
    "say": [
     "*Vadai found an old recipe card in Paati's (that's Grandma's) kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
     "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
-    "🔍 *Secret 7 of 10 found! More are hiding in Chapters 8 to 10.*"
+    "🔍 *Secret 7 of 11 found! More are hiding in Chapters 8 to 10.*"
    ],
    "replies": [
     {
@@ -3323,7 +3387,7 @@
    "say": [
     "*Vadai pressed a key on the Amuse music keyboard, and it played a note.* 🎹🕵️",
     "Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂",
-    "🔍 *Secret 8 of 10 found! More are hiding in Chapters 9 and 10.*"
+    "🔍 *Secret 8 of 11 found! More are hiding in Chapters 9 and 10.*"
    ],
    "replies": [
     {
@@ -3673,7 +3737,7 @@
    "say": [
     "*Vadai visited the Tiffin Town library. The librarian found a book among thousands in seconds!* 📚🕵️",
     "Her trick works because the books are **sorted**! Look in the middle. Too far? Try the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍",
-    "🔍 *Secret 9 of 10 found! The last one is hiding in Chapter 10.*"
+    "🔍 *Secret 9 of 11 found! The last one is hiding in Chapter 10.*"
    ],
    "replies": [
     {
@@ -4001,7 +4065,7 @@
    "say": [
     "*Behind the stage, Vadai found a little box with a bow. Inside was a tiny tag that said: for the coder who helped Botty.* 🎁🕵️",
     "That's you! You've learned instructions, sequences, loops, if/else, debugging, variables, functions, events and algorithms. Real coders use exactly these every day. 🌟",
-    "🔍 *Secret 10 of 10 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 10 of 11 found! One more is waiting…*"
    ],
    "replies": [
     {
@@ -4035,9 +4099,13 @@
    "who": "dosa",
    "say": [
     "*Botty zoomed through the twisty maze, up the tower, and placed a golden dosa right on top. The crowd went wild!* 🥞🎆",
-    "{friend} hugged Botty. \"You're not a silly robot any more.\" Botty beeped softly: \"I HAD A GOOD TEACHER.\" It meant *you*. 💛 **The end… for now!**"
+    "{friend} hugged Botty. \"You're not a silly robot any more.\" Botty beeped softly: \"I HAD A GOOD TEACHER.\" It meant *you*. 💛 Then its loudspeaker went *krrk*. *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 11 ▶",
+     "to": "code11"
+    },
     {
      "label": "Chapter 10 quiz",
      "to": "c10q1"
@@ -4155,7 +4223,7 @@
   "c10q3": {
    "who": "pongal",
    "say": [
-    "Last one of all! Which of these did Botty learn on its big adventure?"
+    "Last one! Which of these did Botty learn on its big adventure?"
    ],
    "replies": [
     {
@@ -4172,12 +4240,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ Loops, functions and much more. And so did you!",
-    "You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+    "You finished **Chapter 10**! 🏆 But look, up on the tower… why are the lamps blinking?"
    ],
    "replies": [
     {
-     "label": "Chapter 10 start",
-     "to": "code10"
+     "label": "Go to Chapter 11 ▶",
+     "to": "code11"
     },
     {
      "label": "Show me the menu",
@@ -4189,12 +4257,303 @@
    "who": "pongal",
    "say": [
     "Not quite! 🦅 Botty can't fly (yet). It learned loops, functions and lots more, and so did you!",
-    "You finished **Chapter 10**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+    "You finished **Chapter 10**! 🏆 But look, up on the tower… why are the lamps blinking?"
    ],
    "replies": [
     {
-     "label": "Chapter 10 start",
-     "to": "code10"
+     "label": "Go to Chapter 11 ▶",
+     "to": "code11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code11": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 11: The night of the lamps**",
+    "*Krrk.* That was Botty's loudspeaker. Botty opened its mouth, and out came… nothing. Not one beep! 😶",
+    "*So it rolled up the tower, to four big lamps. On, off, off, off. Then on, off, off, on.*"
+   ],
+   "replies": [
+    {
+     "label": "What does it mean? ▶",
+     "to": "c11a"
+    },
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11a": {
+   "who": "idly",
+   "say": [
+    "I know this one! Deep inside, a computer is full of tiny switches. Billions of them! And a **switch** knows only two things: on and off.",
+    "We write 1 for on, and 0 for off. Numbers made of just 1s and 0s are called **binary**. (Say *by-nuh-ree*.)"
+   ],
+   "replies": [
+    {
+     "label": "Only 1 and 0? ▶",
+     "to": "c11b"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    }
+   ]
+  },
+  "c11b": {
+   "who": "vada",
+   "say": [
+    "So how do you say *six*? Easy! Every lamp is worth something: **8, 4, 2 and 1**. Each one is double the next.",
+    "Switch on the 4 and the 2, and add them up. Six! 🕵️"
+   ],
+   "replies": [
+    {
+     "label": "And how do you say a word? ▶",
+     "to": "c11c"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    }
+   ]
+  },
+  "c11c": {
+   "who": "idly",
+   "say": [
+    "Give every letter a number! A is 1, B is 2, C is 3… so H is 8, and I is 9.",
+    "Real computers have a much longer list, with letters from all over the world. Even 🥞 has a number!"
+   ],
+   "replies": [
+    {
+     "label": "Help Botty talk ▶",
+     "to": "c11lamps"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    }
+   ]
+  },
+  "c11lamps": {
+   "who": "dosa",
+   "say": [
+    "You're at the lamps now! 💡 First three numbers, then a secret word for the whole town.",
+    {
+     "widget": "lampGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c11end"
+    },
+    {
+     "label": "🔦 More lamps?",
+     "to": "c11secret",
+     "when": "secret11"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    }
+   ]
+  },
+  "c11secret": {
+   "who": "vada",
+   "say": [
+    "*Vadai found four more lamps in the cellar.* Eight in a row! The new ones are worth 16, 32, 64 and 128.",
+    "Eight switches together are called a **byte**. One byte can be any number from 0 to 255. And one photo on a phone? That takes *millions* of bytes. 🤯",
+    "🔍 *Secret 11 of 11 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c11end"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    }
+   ]
+  },
+  "c11end": {
+   "who": "dosa",
+   "say": [
+    "*Down in Tiffin Town, one window blinked back. Then another. Soon the whole town was blinking at Botty.* 🏘️✨",
+    "In the morning, {friend} mended the loudspeaker. \"THANK YOU,\" said Botty. Then it blinked at you, just like last night: on, off, off, off. On, off, off, on. Now you can read it! 💛 **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 quiz",
+     "to": "c11q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c11home"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** write 8, 4, 2 and 1 on four pieces of paper, and lay them in a row. Face up is on, face down is off. Make a number, and let somebody read it. Then swap!",
+    "Brave? Send each other a word, one letter at a time."
+   ],
+   "replies": [
+    {
+     "label": "Play the lamp game ▶",
+     "to": "c11lamps"
+    },
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    }
+   ]
+  },
+  "c11q1": {
+   "who": "pongal",
+   "say": [
+    "Lamp quiz! 🥣 What can one tiny switch in a computer be?"
+   ],
+   "replies": [
+    {
+     "label": "On or off",
+     "to": "c11q1Yes"
+    },
+    {
+     "label": "Any number at all",
+     "to": "c11q1No"
+    }
+   ]
+  },
+  "c11q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Just those two. That's why we write them as 1 and 0."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c11q2"
+    }
+   ]
+  },
+  "c11q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! One switch is only on or off. You need several together to make bigger numbers."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c11q2"
+    }
+   ]
+  },
+  "c11q2": {
+   "who": "pongal",
+   "say": [
+    "The 4 and the 1 are on. The 8 and the 2 are off. Which number is it?"
+   ],
+   "replies": [
+    {
+     "label": "5",
+     "to": "c11q2Yes"
+    },
+    {
+     "label": "41",
+     "to": "c11q2No"
+    }
+   ]
+  },
+  "c11q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 4 + 1 = 5. A computer writes it 0101."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c11q3"
+    }
+   ]
+  },
+  "c11q2No": {
+   "who": "pongal",
+   "say": [
+    "Good idea, but we don't put them side by side. We add them up: 4 + 1 = 5."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c11q3"
+    }
+   ]
+  },
+  "c11q3": {
+   "who": "pongal",
+   "say": [
+    "All four lamps are on: 8, 4, 2 and 1. What's that?"
+   ],
+   "replies": [
+    {
+     "label": "15",
+     "to": "c11q3Yes"
+    },
+    {
+     "label": "4",
+     "to": "c11q3No"
+    }
+   ]
+  },
+  "c11q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 8 + 4 + 2 + 1 = 15. That's as far as four lamps can go.",
+    "You finished **Chapter 11**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c11q3No": {
+   "who": "pongal",
+   "say": [
+    "There are four lamps, yes! But add up what they're worth: 8 + 4 + 2 + 1 = 15.",
+    "You finished **Chapter 11**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 11 start",
+     "to": "code11"
     },
     {
      "label": "Show me the menu",
