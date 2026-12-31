@@ -821,6 +821,25 @@
         ...t.move("bob", null, t.path("M 196 286 L 210 277 L 210 295 Z"), t.ellipse(186, 286, 15, 8), t.circle(178, 284, 2.5)),
       ];
     } },
+    umbrella: { label: "☂️ Three small steps", group: "stories", story: "little-gods/three-small-steps", draw: (t) => {
+      const ring = (x, y, r) => `M ${x - r} ${y} A ${r} ${r} 0 0 1 ${x + r} ${y} A ${r} ${r} 0 0 1 ${x - r} ${y} Z`;
+      // m: 1 with the big toe on the left, -1 on the right. Sole and toes are one shape, so one tap colours them all.
+      const foot = (x, y, m) => t.path(`M ${x - 10 * m} ${y - 2} Q ${x - 11 * m} ${y - 16} ${x} ${y - 16} Q ${x + 12 * m} ${y - 16} ${x + 10 * m} ${y - 2} Q ${x + 8 * m} ${y + 8} ${x + 7 * m} ${y + 14} Q ${x + 3 * m} ${y + 23} ${x - 4 * m} ${y + 18} Q ${x - 9 * m} ${y + 13} ${x - 5 * m} ${y + 7} Q ${x - 3 * m} ${y + 3} ${x - 10 * m} ${y - 2} Z `
+        + [[-10, -20, 4.5], [-3, -24, 3.5], [3, -24.5, 3.2], [8, -22, 3], [12, -18, 2.8]].map(([dx, dy, r]) => ring(x + dx * m, y + dy, r)).join(" "));
+      const pillar = (x) => [t.rect(x - 14, 20, 28, 180), t.rect(x - 20, 4, 40, 18), t.rect(x - 20, 190, 40, 20)];
+      return [
+        t.sky(), t.ground(200), ...pillar(22), ...pillar(278),
+        ...t.move("twinkle", null, ...[[46, 26], [66, 34], [88, 28], [212, 28], [234, 34], [254, 26]].map(([x, y]) => t.circle(x, y, 9))), // marigolds
+        ...t.move("sway", [150, 226],
+          t.path("M 146 100 L 154 100 L 154 214 Q 154 230 168 230 L 168 238 Q 146 238 146 214 Z"),
+          t.path("M 150 34 Q 62 40 54 116 Q 78 100 102 116 Q 104 62 150 34 Z"), t.path("M 150 34 Q 104 62 102 116 Q 126 100 150 116 Z"),
+          t.path("M 150 34 Q 196 62 198 116 Q 174 100 150 116 Z"), t.path("M 150 34 Q 238 40 246 116 Q 222 100 198 116 Q 196 62 150 34 Z"), t.circle(150, 28, 7)),
+        t.path("M 50 182 Q 60 172 96 182 Q 116 202 100 222 Q 74 236 48 222 Q 32 202 50 182 Z"), t.rect(56, 164, 36, 16), t.path("M 41 199 Q 74 211 107 199 L 107 209 Q 74 221 41 209 Z"), // the boy's little water pot
+        t.path("M 262 168 Q 282 158 284 142 L 293 146 Q 291 180 266 192 Z"), t.path("M 200 222 Q 186 190 206 170 Q 232 158 258 170 Q 278 190 264 222 Q 232 238 200 222 Z"), t.rect(212, 150, 40, 16), // the king's golden one
+        t.path("M 232 180 L 243 194 L 232 208 L 221 194 Z"),
+        foot(74, 272, -1), foot(150, 272, 1), foot(226, 272, -1), // one, two, three
+      ];
+    } },
     moonlake: { label: "🐇 The moon lake", group: "stories", story: "panchatantra/moon-lake", draw: (t) => {
       const piece = (y, w) => t.path(`M ${108 - w} ${y} Q 108 ${y - 22} ${108 + w} ${y} Q 108 ${y + 22} ${108 - w} ${y} Z`); // of the moon, in the water
       return [

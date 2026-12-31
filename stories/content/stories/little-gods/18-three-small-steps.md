@@ -8,6 +8,7 @@ riddle: The little boy came in under it, so everybody saw it before they saw him
 hint: You open it when it rains.
 answer: umbrella
 credit: From the Bhagavata Purana (book 8, chapters 18 to 22), retold for kids. That the king comes home at Onam is told in Kerala. The mango tree and "I still have me" are ours.
+colour: umbrella
 ---
 
 ## 👑🥭
