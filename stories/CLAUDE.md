@@ -165,3 +165,4 @@ Tenali Rama. Keep them gentle (tests ban scary words) and sentences short (max 3
   builder refusing broken stories, and `test_browser.py`: a real story page (English and Tamil) in headless
   Chrome (page turning, no reading aloud, privacy spy).
 - `node --test tests/reader.test.js`: no story, no reader; no speech code.
+- **The Net That Flew** (2026-12-30, Panchatantra 20): checked against two old texts, Edwin Arnold's *Book of Good Counsels* (Gutenberg 13268) and *Folk-lore of the Telugus* (Wikisource): the king warns, isn't cross with the one who wanted the rice, all fly up at once, and he asks the mouse to free the others first.

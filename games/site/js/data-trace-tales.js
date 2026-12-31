@@ -995,6 +995,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "net-that-flew",
+  "title": "The Net That Flew",
+  "picture": "🕊️🕸️",
+  "riddle": "Who cut the net and set all the doves free?",
+  "hint": "A very small friend, with a long tail and sharp teeth.",
+  "answer": "mouse"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "net-that-flew",
+  "title": "பறந்து போன வலை",
+  "picture": "🕊️🕸️",
+  "riddle": "வலையைக் கடித்து எல்லாப் புறாக்களையும் விடுவித்தது யார்?",
+  "hint": "மிகச் சின்ன நண்பன். நீளமான வால், கூர்மையான பற்கள்.",
+  "answer": "எலி"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
