@@ -7,6 +7,7 @@ name: spot-the-ai
 Each round describes a picture and how it reached you. Kids decide: a real photo, made by AI, or check first? Then Vadai shares the clue.
 `answer` is `real`, `ai` or `check`. Keep each `picture` under 180 characters and each `clue` under 160.
 Every play picks 8 rounds in a random order: two real, three AI-made and three to check.
+No picture comes back until its kind has run out: 12 AI-made, 12 to check and 8 real make four games.
 
 **What may be a clue** (2026-12-28): newer AI makes tidy hands, neat writing, blur and crumbs. So never teach that a messy or blurry picture is real, or that a
 perfect one is AI. `real` needs somebody who was there, or several sources you trust. `ai` needs a label or a mistake no camera makes. Everything else is `check`.
@@ -35,3 +36,13 @@ perfect one is AI. `real` needs somebody who was there, or several sources you t
 | A pumpkin as big as a bus! The page only says "WOW!!!" | check | Giant pumpkins do exist, but as big as a bus? Big surprise, big check: does a newspaper show it, too? |
 | A friend sends you a picture of your teacher doing something very silly. | check | It may be made up, and it could hurt somebody. Don't pass it on. Show it to a grown-up you trust. |
 | A strange blue lion. An app says: "90% sure this is AI." | check | Those apps make mistakes, too. Ask better questions: who made it, and where was it first? |
+| A spider in its web after the rain. It has ten legs, and one of them is also a leaf. | ai | A spider has eight legs. Knowing real things makes you a very good detective! |
+| A video of a man pouring juice. The jug never gets emptier, and the glass fills up before he starts. | ai | Videos can be AI, too. Watch whether things behave the way they do in your kitchen. |
+| Two friends play chess. Their board has nine squares along one side and seven along the other. | ai | A chessboard is eight by eight. AI often gets the look right and the counting wrong. |
+| Your big sister asked an app to show you as an astronaut. There you are, floating past Saturn! | ai | You've never been to Saturn (yet!). AI can put people in places where they've never been. |
+| A double rainbow. You and your neighbour both ran outside and saw it, and your neighbour took the photo. | real | Two of you saw it with your own eyes. Look at the second rainbow: its colours are the other way round! |
+| A bootprint on the Moon, in a library book about the first people who landed there. | real | It's in books and museums all over the world, and the space agency shows it, too. Many places you can trust agree. |
+| A video of a dog playing the piano, really well. It has a million likes. | check | A million likes don't make it true. They only tell you that lots of people enjoyed it. |
+| Snow on the pyramids in Egypt! There's a date on the picture, but no name. | check | Strange weather does happen. A newspaper from that day, or a weather report, could tell you more. |
+| A video of somebody very famous, who says that everybody must buy a magic toothbrush. | check | AI can copy a face and a voice. With a grown-up, look for it on that person's own page. |
+| A brand-new animal, half deer and half owl. "Scientists are amazed!" says the page. | check | Which scientists? A real discovery has names, and a museum or a university talks about it. |

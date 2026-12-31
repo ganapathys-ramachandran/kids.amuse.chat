@@ -141,9 +141,18 @@
   const SPOT_ANSWERS = Object.freeze(["real", "ai", "check"]);
 
   // `n` rounds from the picture list, half real and half AI-made when possible, in a random order.
-  function spotRounds(rows, n, rand) {
+  // `seen` (a Set, kept by the page while it is open) holds the pictures already shown: new ones first, and a kind that has run out starts again.
+  function spotRounds(rows, n, rand, seen = new Set()) {
     const good = (rows || []).filter((r) => r && SPOT_ANSWERS.includes(r.answer) && r.picture && r.clue);
-    const some = (answer, count) => shuffle(good.filter((r) => r.answer === answer), rand).slice(0, count);
+    const some = (answer, count) => {
+      const kind = shuffle(good.filter((r) => r.answer === answer), rand);
+      const fresh = kind.filter((r) => !seen.has(r.picture));
+      const old = kind.filter((r) => seen.has(r.picture));
+      if (fresh.length < count) for (const r of old) seen.delete(r.picture);
+      const take = [...fresh, ...old].slice(0, count);
+      for (const r of take) seen.add(r.picture);
+      return take;
+    };
     const third = Math.ceil(n / 3); // of 8: three to check, three AI-made, two real
     const take = [...some("check", third), ...some("ai", third), ...some("real", n - 2 * third)];
     return shuffle(take.length < n ? good.slice(0, n) : take, rand);

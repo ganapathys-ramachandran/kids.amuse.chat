@@ -112,6 +112,56 @@
   "picture": "A strange blue lion. An app says: \"90% sure this is AI.\"",
   "answer": "check",
   "clue": "Those apps make mistakes, too. Ask better questions: who made it, and where was it first?"
+ },
+ {
+  "picture": "A spider in its web after the rain. It has ten legs, and one of them is also a leaf.",
+  "answer": "ai",
+  "clue": "A spider has eight legs. Knowing real things makes you a very good detective!"
+ },
+ {
+  "picture": "A video of a man pouring juice. The jug never gets emptier, and the glass fills up before he starts.",
+  "answer": "ai",
+  "clue": "Videos can be AI, too. Watch whether things behave the way they do in your kitchen."
+ },
+ {
+  "picture": "Two friends play chess. Their board has nine squares along one side and seven along the other.",
+  "answer": "ai",
+  "clue": "A chessboard is eight by eight. AI often gets the look right and the counting wrong."
+ },
+ {
+  "picture": "Your big sister asked an app to show you as an astronaut. There you are, floating past Saturn!",
+  "answer": "ai",
+  "clue": "You've never been to Saturn (yet!). AI can put people in places where they've never been."
+ },
+ {
+  "picture": "A double rainbow. You and your neighbour both ran outside and saw it, and your neighbour took the photo.",
+  "answer": "real",
+  "clue": "Two of you saw it with your own eyes. Look at the second rainbow: its colours are the other way round!"
+ },
+ {
+  "picture": "A bootprint on the Moon, in a library book about the first people who landed there.",
+  "answer": "real",
+  "clue": "It's in books and museums all over the world, and the space agency shows it, too. Many places you can trust agree."
+ },
+ {
+  "picture": "A video of a dog playing the piano, really well. It has a million likes.",
+  "answer": "check",
+  "clue": "A million likes don't make it true. They only tell you that lots of people enjoyed it."
+ },
+ {
+  "picture": "Snow on the pyramids in Egypt! There's a date on the picture, but no name.",
+  "answer": "check",
+  "clue": "Strange weather does happen. A newspaper from that day, or a weather report, could tell you more."
+ },
+ {
+  "picture": "A video of somebody very famous, who says that everybody must buy a magic toothbrush.",
+  "answer": "check",
+  "clue": "AI can copy a face and a voice. With a grown-up, look for it on that person's own page."
+ },
+ {
+  "picture": "A brand-new animal, half deer and half owl. \"Scientists are amazed!\" says the page.",
+  "answer": "check",
+  "clue": "Which scientists? A real discovery has names, and a museum or a university talks about it."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

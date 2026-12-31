@@ -51,8 +51,9 @@
     again.hidden = false;
   }
 
+  const seen = new Set(); // in memory only
   function start() {
-    rounds = G.spotRounds(ROWS, ROUNDS, rand);
+    rounds = G.spotRounds(ROWS, ROUNDS, rand, seen);
     at = 0;
     score = 0;
     again.hidden = true;

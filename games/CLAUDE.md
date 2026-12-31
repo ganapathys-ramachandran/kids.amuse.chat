@@ -45,6 +45,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - **Letter snake** waits for the first arrow after ▶ Start (it used to hit the wall while a child was still reading). **Word search** has three
   levels (`LEVELS` in `words-logic.js`): 6×6 with four words, 8×8 with six, and 8×8 with some words downhill; 💡 Hint glows on a first letter.
   Slide a finger along a word, as on paper, or tap its two ends (2026-12-30; `lineTo` forgives a wobble).
+- **Spot the AI, four games without a repeat** (2026-12-31): 32 pictures (12 AI-made, 12 to check, 8 real); `seen` in `spot.js` lives in memory only.
 - **Spot the AI** (2026-12-28): it used to teach "messy or blurry means real", which is no longer true (School Library Journal, News Literacy Project,
   Malwarebytes). Now there's a third answer, 🔍 Check first, and three questions: who made it, where was it first, who else shows it. The rules for a
   new round are in its table. AI Chapter 1's fake-spotting scenes say the same.
@@ -81,7 +82,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - `python3 -m unittest discover tests`: static + privacy checks for every page, plus `test_browser.py`,
   which plays each game in headless Chrome (`tests/browser/<game>.html` + `game-tests.js`, privacy spy).
 - `node --test tests/`: logic, data, maze solvability, unique Sudoku solutions, word grids, snake moves.
-- Ideas for later: puzzle of the day (same for everyone that day, from the date), more Spot the AI rounds.
+- Ideas for later: puzzle of the day (same for everyone that day, from the date).
 - **Practice sheets** (loop round 3, 2026-12-28): 🖨️ Print in Magic pencil puts one letter or word on one page of paper: big with numbered dots and
   arrows, pale to trace, dotted to join, empty boxes. `js/trace-sheet.js` (`plan()` pure and tested for every letter and word), print styles at
   the end of `styles.css`, `window.print()` only. Look at a sample with headless Chrome's `--print-to-pdf` and `trace/index.html#ta`.

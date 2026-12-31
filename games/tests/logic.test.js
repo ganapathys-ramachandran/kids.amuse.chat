@@ -155,6 +155,16 @@ test("spot rounds: 8 per game, some of each answer, all different, and answers a
   assert.deepEqual(G.spotRounds([{ picture: "x", answer: "maybe", clue: "y" }], 8, G.seeded(1)), [], "bad rows are skipped");
 });
 
+test("spot: four games in a row without a picture coming back, and then it goes on", () => {
+  for (let seed = 1; seed < 20; seed++) {
+    const rand = G.seeded(seed);
+    const seen = new Set();
+    const shown = [1, 2, 3, 4].flatMap(() => G.spotRounds(SPOT, 8, rand, seen).map((r) => r.picture));
+    assert.equal(new Set(shown).size, 32);
+    for (let game = 5; game < 9; game++) assert.equal(new Set(G.spotRounds(SPOT, 8, rand, seen).map((r) => r.picture)).size, 8);
+  }
+});
+
 /* ---------- Rhythm copycat ---------- */
 
 test("rhythm: patterns grow one beat a level up to 8, using only the four pads", () => {
