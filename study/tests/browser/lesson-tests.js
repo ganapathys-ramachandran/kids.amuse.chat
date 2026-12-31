@@ -104,6 +104,7 @@
       const card = $$("#log .widget").pop();
       const line = card.querySelector(".bot-line");
       const solved = `${F.COUNT_BASE}/level${ch.n}/solved`;
+      const firstSteps = String(card.steps);
       const buttons = () => $$(".quiz-choices button", card);
       assert(!sent().includes(solved), "not won yet");
       if (card.steps) {
@@ -114,7 +115,14 @@
         b(card.steps[2]).click();
         assert(card.querySelectorAll(".glow").length === 1 && b(card.steps[0]).matches(".glow"), "two misses: the right one glows");
         assert(/glowing/.test(line.textContent), line.textContent);
-        for (const s of card.steps) b(s).click();
+        const [first, title] = [card.steps, card.querySelector("h3").textContent];
+        for (const s of first) b(s).click();
+        const again = card.querySelector(".btn.small");
+        if (again.textContent !== "🔀 Play again") {
+          again.click();
+          assert(card.steps.join() !== first.join() && card.querySelector("h3").textContent !== title && again.hidden, "another one to put in order");
+          for (const s of card.steps) b(s).click();
+        }
       } else {
         const total = Number(card.querySelector(".quiz-count").textContent.split(" of ")[1]);
         for (let i = 0; i < total; i++) {
@@ -139,6 +147,7 @@
       assert(!again.hidden && again.textContent === "🔀 Play again");
       again.click();
       assert(buttons().length > 1 && buttons().every((b) => !b.disabled), "a fresh game");
+      assert(String(card.steps) === firstSteps, "and round to the first steps again");
     });
   }
 

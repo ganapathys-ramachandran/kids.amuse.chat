@@ -125,6 +125,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **📺 Out of the noise** (loop, 2026-12-30: chapter 5 only told how picture AI starts from speckles): `noise` widget in `l5clean`. Clean step by step, guess early, then tap another wish and watch
   the *same* speckles become something else: that's what a prompt does. At 0 cleans the wish changes nothing, so nobody can guess (tested). Pictures are 12x12 rows in `WISHES` (`logic.js`); any two
   must differ in at least 30 squares. The games list is now two scenes (`games`, `moregames`), because a scene holds seven replies.
+- **A second one to put in order** (2026-12-31: "Play again" gave the same six steps): Science 12 goes on to a chain in the sea, Science 17 to a frog's life (`second` in `inOrder`, rows in `science-steps.md`). Seeds, rain, planets and the fair test have only one right order.
 - **🎲 Mixed bag** (loop, 2026-12-30: every game had "Play again", but a child who came back had to walk through a chapter to reach one): scenes `mixE/M/H` in Maths, Science and the six languages,
   one per level menu. Eight questions from as many chapters as fit; the card says which chapter each came from, so a stuck child knows where to go. `mixedBag` in `quiz-games.js` asks the lesson for its
   chapters, so a new quiz chapter joins by itself. "Tap the steps in order" games can't lend one question (Science 3, 8, 9, 12, 15). A round must make sense on its own, away from its game.

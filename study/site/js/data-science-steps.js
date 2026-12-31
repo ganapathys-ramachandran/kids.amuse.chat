@@ -134,6 +134,36 @@
   "step": "An eagle eats the snake"
  },
  {
+  "set": "seachain",
+  "emoji": "☀️",
+  "step": "The Sun shines on the sea"
+ },
+ {
+  "set": "seachain",
+  "emoji": "🌿",
+  "step": "Tiny green plankton makes food"
+ },
+ {
+  "set": "seachain",
+  "emoji": "🦐",
+  "step": "A shrimp eats the plankton"
+ },
+ {
+  "set": "seachain",
+  "emoji": "🐟",
+  "step": "A little fish eats the shrimp"
+ },
+ {
+  "set": "seachain",
+  "emoji": "🦑",
+  "step": "A squid eats the little fish"
+ },
+ {
+  "set": "seachain",
+  "emoji": "🐬",
+  "step": "A dolphin eats the squid"
+ },
+ {
   "set": "test",
   "emoji": "❓",
   "step": "Ask a question"
@@ -192,6 +222,36 @@
   "set": "life",
   "emoji": "🦋",
   "step": "A butterfly comes out"
+ },
+ {
+  "set": "froglife",
+  "emoji": "🥚",
+  "step": "Eggs like jelly in a pond"
+ },
+ {
+  "set": "froglife",
+  "emoji": "🌊",
+  "step": "A tadpole wriggles out"
+ },
+ {
+  "set": "froglife",
+  "emoji": "🦵",
+  "step": "Two back legs grow"
+ },
+ {
+  "set": "froglife",
+  "emoji": "💪",
+  "step": "Two front legs pop out"
+ },
+ {
+  "set": "froglife",
+  "emoji": "🤏",
+  "step": "The tail gets smaller and smaller"
+ },
+ {
+  "set": "froglife",
+  "emoji": "🐸",
+  "step": "A little frog hops out"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

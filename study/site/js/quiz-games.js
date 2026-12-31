@@ -231,21 +231,30 @@
   }
 
   // Tap the steps in the right order. Rows: { set, emoji, step }, already in order in the table.
-  function inOrder(title, hint, set, cheer, words = { first: "What happens first?", early: "Not yet! Something else has to happen before that. 🔍", next: "Yes! ✅ And then?" }) {
+  // `second` = { set, title, cheer, label }: another one to put in order, so playing again isn't the same game. They take turns.
+  function inOrder(title, hint, set, cheer, words = { first: "What happens first?", early: "Not yet! Something else has to happen before that. 🔍", next: "Yes! ✅ And then?" }, second = null) {
     return (opts) => {
       const solved = (opts && opts.solved) || noop;
       const rand = (opts && opts.rand) || Math.random;
-      const steps = data["science-steps"].filter((r) => r.set === set).map((r) => `${r.emoji} ${r.step}`);
+      const rounds = [{ set, title, cheer }, ...(second ? [second] : [])];
+      let round = -1;
+      let steps = [];
       const done = el("ol", { className: "recipe-done", "aria-label": "Steps so far" });
       const pile = el("div", { className: "choices quiz-choices" });
       const line = el("p", { className: "bot-line", "aria-live": "polite" });
       const again = el("button", { type: "button", className: "btn small", textContent: "🔀 Play again" });
       const card = el("div", { className: "widget quiz" }, el("h3", { textContent: title }), el("p", { className: "hint", textContent: hint }), done, pile, line, again);
-      card.steps = steps; // read-only hook for the browser tests
 
       function begin() {
         let at = 0;
         let misses = 0;
+        round = (round + 1) % rounds.length;
+        const now = rounds[round];
+        const after = rounds[round + 1];
+        steps = data["science-steps"].filter((r) => r.set === now.set).map((r) => `${r.emoji} ${r.step}`);
+        card.steps = steps; // read-only hook for the browser tests
+        card.querySelector("h3").textContent = now.title;
+        again.textContent = after ? after.label : "🔀 Play again";
         done.replaceChildren();
         again.hidden = true;
         line.textContent = words.first;
@@ -263,7 +272,7 @@
             b.remove();
             done.append(el("li", { textContent: text }));
             if (at < steps.length) return say(line, words.next);
-            say(line, cheer);
+            say(line, now.cheer);
             again.hidden = false;
             reveal(again);
             solved();
@@ -399,7 +408,8 @@
     changeBackGame: quiz("Can it go back? 🔁", "Could you get the old thing back again?", things("change", "can it go back?"), "No going back: you're a scientist now! 🎉"),
     wireGame: quiz("Mend the torch 🔦", "Metals let electricity through. Most other things stop it.", things("wire", "what does the torch do?"), "Let there be light! 🎉"),
     chainGame: inOrder("Who eats what? 🔗", "Tap the links in order. Each one needs the one before.", "chain", "Every link counts! 🎉",
-      { first: "Where does it all begin?", early: "Not yet! What does that one need first? 🔍", next: "Yes! ✅ And who comes next?" }),
+      { first: "Where does it all begin?", early: "Not yet! What does that one need first? 🔍", next: "Yes! ✅ And who comes next?" },
+      { set: "seachain", title: "Who eats what, in the sea? 🌊", cheer: "From the Sun to a dolphin! 🎉", label: "🌊 Now in the sea" }),
     bendGame: quiz("Bounce or bend? 💡", "Off something shiny, it bounces. Through something clear, it bends.", things("bend", "what does the light do?"), "Brilliant! 🎉"),
     atomGame: quiz("How many kinds? ⚛️", "One kind of atom is an element.", things("atoms", "how many kinds of atom?"), "Small atoms, big brain! 🎉"),
     averageGame: quiz("Level the bags 🛍️", "Put them all together, then share them out fairly.", (rand) => Q.averages(rand), "On average, you're brilliant! 🎉"),
@@ -409,7 +419,8 @@
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),
     tinyGame: quiz("Helpers or trouble? 🔍", "They're all too small to see. What do they do?", things("tiny", "helpers or trouble?"), "Now go and wash those clever hands! 🎉"),
     lifeGame: inOrder("Munch grows up 🦋", "Tap the steps in order, from the egg on.", "life", "Up, up and away! 🎉",
-      { first: "How does it all begin?", early: "Not yet! Something else happens before that. 🔍", next: "Yes! ✅ And then?" }),
+      { first: "How does it all begin?", early: "Not yet! Something else happens before that. 🔍", next: "Yes! ✅ And then?" },
+      { set: "froglife", title: "A frog grows up 🐸", cheer: "Ribbit! A tadpole no more! 🎉", label: "🐸 Now a frog" }),
   };
   const letterGame = (lang, set, title) =>
     quiz(title, `Look closely at the ${lang === "zh" ? "picture" : "letter"}, then tap.`, (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");

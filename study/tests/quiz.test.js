@@ -274,7 +274,7 @@ test("science: every thing has its group; every game has something from each gro
   }
   const steps = (set) => STEPS.filter((s) => s.set === set).map((s) => s.step);
   assert.deepEqual(steps("planets"), ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]);
-  for (const set of ["seed", "rain", "chain", "test", "life"]) assert.equal(steps(set).length, 6);
+  for (const set of ["seed", "rain", "chain", "seachain", "test", "life", "froglife"]) assert.equal(steps(set).length, 6);
 });
 
 test("languages: the same words in each, no duplicates, in their own script", () => {

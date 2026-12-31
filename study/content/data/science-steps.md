@@ -34,6 +34,12 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | chain | 🐸 | A frog eats the grasshopper |
 | chain | 🐍 | A snake eats the frog |
 | chain | 🦅 | An eagle eats the snake |
+| seachain | ☀️ | The Sun shines on the sea |
+| seachain | 🌿 | Tiny green plankton makes food |
+| seachain | 🦐 | A shrimp eats the plankton |
+| seachain | 🐟 | A little fish eats the shrimp |
+| seachain | 🦑 | A squid eats the little fish |
+| seachain | 🐬 | A dolphin eats the squid |
 | test | ❓ | Ask a question |
 | test | 💭 | Say your guess |
 | test | ☝️ | Plan a test that changes one thing |
@@ -46,3 +52,9 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | life | 🌿 | It becomes a chrysalis |
 | life | 🔧 | Inside, wings are built |
 | life | 🦋 | A butterfly comes out |
+| froglife | 🥚 | Eggs like jelly in a pond |
+| froglife | 🌊 | A tadpole wriggles out |
+| froglife | 🦵 | Two back legs grow |
+| froglife | 💪 | Two front legs pop out |
+| froglife | 🤏 | The tail gets smaller and smaller |
+| froglife | 🐸 | A little frog hops out |
