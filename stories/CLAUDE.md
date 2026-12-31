@@ -25,6 +25,9 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   warning in `tools/check_project.py`, so anyone can still drop a story in; no question may be used twice). In a sacred story, ask about the
   child's own life, never whether the story is true or a god was right.
 
+- **🎬 Now you tell it!** (loop, 2026-12-30: after a story a child could talk, answer and write, but not tell it back): the pages' own little pictures, numbered, in a closed `<details>` under the
+  question. Made by `retell_html` in `engine/build.py` from the page headings, so every story has it with nothing to write. A page's emoji should therefore say what happens on it.
+
 - **✍️ Do you remember?** (user, 2026-12-28: "Book view was great should be extended to stories as well"): optional `riddle:`, `hint:`,
   `answer:` (one word) in a story's front matter, every story, in English and Tamil. After the lesson: the riddle, hint and answer in closed `<details>`
   (no JavaScript), and a link to that story's page in Magic pencil's 📚 Stories book (`games/trace/#ta-tales/blue-jackal`), to trace it and write it alone.

@@ -44,7 +44,7 @@ TEMPLATE = ROOT / "engine" / "templates" / "lesson.html"
 STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
-UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
+UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "retell", "retellHow", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
            "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "bookshelf")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
@@ -728,6 +728,12 @@ def stories_for(part: Path) -> dict[Path, str]:
             fail(rel(md), f"a story has 4 to 14 pages, this has {len(pages)}")
         return {"meta": meta, "pages": pages, "riddle": riddle}
 
+    def retell_html(pages: list[dict], code: str) -> str:
+        """Every page's little picture again, in order: enough to tell the whole story back. Closed, so the last page stays short."""
+        strip = "".join(f"<li>{esc(p['art'])}</li>" for p in pages)
+        return (f'        <details class="retell"><summary>{esc(word("retell", code))}</summary>\n'
+                f'          <p>{esc(word("retellHow", code))}</p>\n          <ol>{strip}</ol>\n        </details>\n')
+
     def riddle_html(r: dict | None, code: str, pencil: str) -> str:
         """The story's riddle under its moral. The hint and the answer stay closed until they are asked for."""
         if not r:
@@ -829,6 +835,7 @@ def stories_for(part: Path) -> dict[Path, str]:
                           "bookTitle": esc(book_meta["title"]), "moral": esc(v["meta"]["moral"]), "pages": pages,
                           "ask": (f'        <p class="ask"><strong>{esc(word("talk", code))}</strong> {esc(v["meta"]["ask"])}</p>\n'
                                   if v["meta"].get("ask") else ""),
+                          "retell": retell_html(v["pages"], code),
                           "riddle": riddle_html(v["riddle"], code, f"{root}../games/trace/#{code}-tales/{story['id']}"),
                           "colour": (f'        <p class="colour-it"><a class="btn small" href="{root}../art/colour/#{v["meta"]["colour"]}{"" if en else "-" + code}">'
                                      f'{esc(word("colour", code)).replace(" →", "&nbsp;→")}</a></p>\n' if v["meta"].get("colour") else ""),

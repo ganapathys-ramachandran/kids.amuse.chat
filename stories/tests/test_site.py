@@ -230,6 +230,16 @@ class StoriesSiteTests(unittest.TestCase):
             up = "../" * (3 if not code else 4)
             self.assertIn(f'href="{up}games/trace/#{code or "en"}-tales/{stem[3:]}"', block, rel)
 
+    def test_now_you_tell_it_has_every_pages_picture_in_order_and_stays_closed(self):
+        for rel, page in self.pages.items():
+            if rel in SHELVES:
+                continue
+            block = re.search(r'<details class="retell"><summary>(.+?)</summary>\s*<p>.+?</p>\s*<ol>(.*?)</ol>', page.html, re.S)
+            self.assertIsNotNone(block, rel)
+            pages = re.findall(r'<article class="page">\s*<div class="art" aria-hidden="true">(.*?)</div>', page.html)
+            self.assertEqual(re.findall(r"<li>(.*?)</li>", block.group(2)), pages, rel)
+            self.assertIn("இப்போது" if LANG[rel] == "ta" else "Now you tell it!", block.group(1), rel)
+
     def test_story_pages_have_every_page_then_the_moral_and_link_on(self):
         for rel, page in self.pages.items():
             if rel in SHELVES:

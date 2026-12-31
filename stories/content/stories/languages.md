@@ -13,6 +13,8 @@ for it is added here, its pages use the English words. {n} is a number.
 | next | Next ▶ | அடுத்து ▶ |
 | lesson | The lesson | கதை சொல்லும் பாடம் |
 | talk | 💬 Talk about it: | 💬 பேசுவோம்: |
+| retell | 🎬 Now you tell it! | 🎬 இப்போது நீங்கள் சொல்லுங்கள்! |
+| retellHow | Follow the pictures, and tell the story to somebody in your own words. | படங்களை வரிசையாகப் பார்த்து, உங்கள் சொந்த வார்த்தைகளில் யாருக்காவது கதை சொல்லுங்கள். |
 | riddle | ✍️ Do you remember? | ✍️ நினைவிருக்கிறதா? |
 | hint | 💡 Hint | 💡 குறிப்பு |
 | answer | 🔑 Answer | 🔑 விடை |

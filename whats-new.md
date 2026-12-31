@@ -16,6 +16,6 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🛍️ | The laddu sign | maths: can a true sign fool you? | study/maths/ |
 | 2026-12-30 | ⚖️ | The stuck stone | science: how a small push lifts a lot | study/science/ |
 | 2026-12-30 | 🃏 | Memory with 16 friends | 20 cards, and each pair says hello | games/memory/ |
+| 2026-12-30 | 🎬 | Now you tell it! | pictures at the end of every story | stories/ |
 | 2026-12-30 | ☎️ | Family far away | games for a phone call, under “More” | fun/screenoff/ |
 | 2026-12-30 | 🐸 | The Frogs' Song | six white keys, and a lot of hopping | music/ |
-| 2026-12-30 | 🥻 | A big blue samosa | a story: folding Paati's long saree | stories/proverbs/sheet-of-paper/ |
