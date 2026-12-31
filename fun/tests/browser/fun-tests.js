@@ -388,6 +388,34 @@
       await tap("Just one more");
       assert(labels().length === 2, labels().join());
     });
+  } else if (TOOL === "twisters") {
+    test("make one up: a sound, who, what and where make a twister, and every piece has the sound in it", async () => {
+      await ready();
+      await tap("Make one up");
+      const sounds = labels();
+      assert(sounds.length === 4, String(sounds));
+      for (const sound of sounds) {
+        const letter = sound.split(" ")[1][0].toLowerCase();
+        await tap(sound);
+        const picked = [];
+        for (let part = 0; part < 3; part++) {
+          assert(labels().length === 3, String(labels()));
+          for (const l of labels()) {
+            const words = l.toLowerCase().split(" ");
+            assert(part < 2 ? words[0][0] === letter && words.filter((w) => w[0] === letter).length >= 2 : words.some((w) => w[0] === letter), l);
+          }
+          picked.push(labels()[part]);
+          await tap(picked[part]);
+        }
+        const line = `${picked.join(" ")}.`;
+        assert($$(".bubble").some((b) => b.textContent === line), line);
+        await tap("Done!");
+        assert(lastBubble() === line, "and now fast: " + lastBubble());
+        await tap("No mistakes");
+        await tap("They did it");
+        await tap("Make one up");
+      }
+    });
   } else if (TOOL === "riddles") {
     test("a child can make a riddle of their own, and go back to the others", async () => {
       await tap("Make my own");
