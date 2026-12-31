@@ -401,6 +401,8 @@
     averageGame: quiz("Level the bags 🛍️", "Put them all together, then share them out fairly.", (rand) => Q.averages(rand), "On average, you're brilliant! 🎉"),
     testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),
+    lifeGame: inOrder("Munch grows up 🦋", "Tap the steps in order, from the egg on.", "life", "Up, up and away! 🎉",
+      { first: "How does it all begin?", early: "Not yet! Something else happens before that. 🔍", next: "Yes! ✅ And then?" }),
   };
   const letterGame = (lang, set, title) =>
     quiz(title, `Look closely at the ${lang === "zh" ? "picture" : "letter"}, then tap.`, (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");

@@ -25,6 +25,7 @@
   "atomGame",
   "testGame",
   "machineGame",
+  "lifeGame",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -647,6 +648,42 @@
     "c16q3Yes",
     "c16q3No"
    ]
+  },
+  {
+   "n": 17,
+   "title": "The missing caterpillar",
+   "hub": "science17",
+   "ends": [
+    "c17q3Yes",
+    "c17q3No"
+   ],
+   "solved": [
+    "c17game"
+   ],
+   "secrets": [],
+   "words": [
+    "life cycle",
+    "chrysalis",
+    "metamorphosis"
+   ],
+   "scenes": [
+    "science17",
+    "c17a",
+    "c17b",
+    "c17c",
+    "c17d",
+    "c17home",
+    "c17game",
+    "c17q1",
+    "c17q1Yes",
+    "c17q1No",
+    "c17q2",
+    "c17q2Yes",
+    "c17q2No",
+    "c17q3",
+    "c17q3Yes",
+    "c17q3No"
+   ]
   }
  ],
  "scenes": {
@@ -677,7 +714,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔬 Start at Beginner if you're new here. There are 16 chapters in all."
+    "Pick a level! 🔬 Start at Beginner if you're new here. There are 17 chapters in all."
    ],
    "replies": [
     {
@@ -766,7 +803,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: winking stars, the smallest crumb in the world, a great paper race, and a stone that won't move. 🛩️"
+    "🌳 **High**: winking stars, the smallest crumb in the world, a great paper race, a stone that won't move, and a missing caterpillar. 🛩️"
    ],
    "replies": [
     {
@@ -786,12 +823,12 @@
      "to": "science16"
     },
     {
-     "label": "🎲 Mixed bag",
-     "to": "mixH"
+     "label": "Chapter 17 · Who took Munch?",
+     "to": "science17"
     },
     {
-     "label": "🌿 Intermediate",
-     "to": "menuM"
+     "label": "🎲 Mixed bag",
+     "to": "mixH"
     },
     {
      "label": "All levels",
@@ -980,7 +1017,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests and levers.",
+    "Hello, grown-up! 👋 **Beginner** goes from steam and magnets to the body, rain and space. **Intermediate** is changes, circuits and food chains. **High** is light, atoms, fair tests, levers and how a caterpillar changes.",
     "Most chapters have something to try at home. Please stay close, above all with water, glass, magnets and batteries, and keep little hands away from sockets.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
@@ -6036,7 +6073,314 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ A smaller push, over a longer way.",
-    "🎓 You did it, scientist: 16 chapters! *Poori pulled out the list. There was only one line on it: \"How do you lift a very heavy stone?\" Poori ticked it off, and turned the paper over. There was plenty of room for more.* **The end.** 🎉"
+    "*Poori pulled out the list. There was only one line on it: \"How do you lift a very heavy stone?\" Poori ticked it off, and turned the paper over. Then came a shout from the garden.* 🐛"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 17 ▶",
+     "to": "science17"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16q3No": {
+   "who": "pongal",
+   "say": [
+    "What a cheap ramp! No, you pay with a longer way. The push gets smaller.",
+    "*Poori pulled out the list. There was only one line on it: \"How do you lift a very heavy stone?\" Poori ticked it off, and turned the paper over. Then came a shout from the garden.* 🐛"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 17 ▶",
+     "to": "science17"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "science17": {
+   "say": [
+    "📖 **Chapter 17: The missing caterpillar**",
+    "*Munch* is gone! 😱 Munch is my caterpillar. Green, very hungry, lives on Paati's lime plant. Yesterday: munching. Today: nobody!",
+    {
+     "who": "idly",
+     "text": "There's only a funny little green bag, hanging from a twig."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Look at the bag ▶",
+     "to": "c17a"
+    },
+    {
+     "label": "Chapter 17 quiz",
+     "to": "c17q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c17a": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Don't touch it, Poori! That bag *is* Munch. It's called a **chrysalis**. (Say *kris-uh-lis*.)"
+    },
+    {
+     "who": "vada",
+     "text": "Munch began as an egg, smaller than a mustard seed. Then came the caterpillar, with one job: eat! Its skin can't stretch much, so it slips out of the old one again and again."
+    },
+    "I only did that once, with a jumper."
+   ],
+   "replies": [
+    {
+     "label": "What's Munch doing in there?",
+     "to": "c17b"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17b": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Being rebuilt! Much of the caterpillar's body is taken apart, and wings, long legs and a new mouth are made. A big change like that is called **metamorphosis**. (Say *meta-morf-uh-sis*.)"
+    },
+    {
+     "who": "idly",
+     "text": "So it all turns into soup?"
+    },
+    {
+     "who": "vada",
+     "text": "People often say so. But scientists looked inside, and it's never *all* soup. Some parts stay, and are used again."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Does Munch forget me? ▶",
+     "to": "c17c"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17c": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "Good question! Scientists taught some caterpillars to keep away from one smell. Weeks later they were moths. And many of them *still* kept away from it!"
+    },
+    "So a moth can remember being a caterpillar? 🤯",
+    {
+     "who": "vada",
+     "text": "One smell, at least. Nobody knows if it remembers *you*."
+    }
+   ],
+   "replies": [
+    {
+     "label": "Does everybody do this? ▶",
+     "to": "c17d"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17d": {
+   "say": [
+    {
+     "who": "vada",
+     "text": "No! A baby grasshopper looks like a small grasshopper without wings. It grows, bit by bit, and never makes a chrysalis."
+    },
+    {
+     "who": "vada",
+     "text": "But bees, beetles, flies and ants do it like Munch: egg, young one, a long rest, grown-up. Then new eggs, and round it goes. That's a **life cycle**. 🔁"
+    },
+    "*Crack.* Vadai! The bag is *opening*!"
+   ],
+   "replies": [
+    {
+     "label": "Help Munch along ▶",
+     "to": "c17game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c17home"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17home": {
+   "say": [
+    "🏠 **Do it together:** go on a leaf hunt. Look for leaves with holes, then look *under* them. Is anybody there? Look with your eyes, not your fingers: some caterpillars have hairs that itch.",
+    "Draw what you find, and look again in two days. What's different?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c17game"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17game": {
+   "say": [
+    "From an egg to the sky! Put Munch's life in order. 🦋",
+    {
+     "widget": "lifeGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 17 quiz ▶",
+     "to": "c17q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c17home"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 What is a chrysalis?"
+   ],
+   "replies": [
+    {
+     "label": "A bag that Munch bought",
+     "to": "c17q1No"
+    },
+    {
+     "label": "Munch, changing",
+     "to": "c17q1Yes"
+    }
+   ]
+  },
+  "c17q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It hangs very still outside, and it's very busy inside."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q2"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17q1No": {
+   "who": "pongal",
+   "say": [
+    "There are no shops for that! The chrysalis is Munch, changing into a butterfly."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q2"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17q2": {
+   "who": "pongal",
+   "say": [
+    "Which one never makes a chrysalis or rests like one?"
+   ],
+   "replies": [
+    {
+     "label": "A grasshopper",
+     "to": "c17q2Yes"
+    },
+    {
+     "label": "A beetle",
+     "to": "c17q2No"
+    }
+   ]
+  },
+  "c17q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It looks like a small grasshopper from the start, and grows bit by bit."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q3"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17q2No": {
+   "who": "pongal",
+   "say": [
+    "Beetles have that long rest, too. It's the grasshopper that grows bit by bit."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q3"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "science17"
+    }
+   ]
+  },
+  "c17q3": {
+   "who": "pongal",
+   "say": [
+    "Moths kept away from a smell that they had learned about as caterpillars. What does that tell us?"
+   ],
+   "replies": [
+    {
+     "label": "Something was remembered",
+     "to": "c17q3Yes"
+    },
+    {
+     "label": "Moths have no noses",
+     "to": "c17q3No"
+    }
+   ]
+  },
+  "c17q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Not everything is made new. Something from the old days stays.",
+    "🎓 You did it, scientist: 17 chapters! *The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* **The end.** Or the beginning? 🥚"
    ],
    "replies": [
     {
@@ -6049,11 +6393,11 @@
     }
    ]
   },
-  "c16q3No": {
+  "c17q3No": {
    "who": "pongal",
    "say": [
-    "What a cheap ramp! No, you pay with a longer way. The push gets smaller.",
-    "🎓 You did it, scientist: 16 chapters! *Poori pulled out the list. There was only one line on it: \"How do you lift a very heavy stone?\" Poori ticked it off, and turned the paper over. There was plenty of room for more.* **The end.** 🎉"
+    "They smell very well, with their feelers! It tells us that something was remembered.",
+    "🎓 You did it, scientist: 17 chapters! *The new butterfly flew once round Poori's head, and over the wall.* It didn't even say goodbye! *Then Poori looked under a leaf, and there was one tiny, round egg.* **The end.** Or the beginning? 🥚"
    ],
    "replies": [
     {

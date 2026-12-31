@@ -162,6 +162,36 @@
   "set": "test",
   "emoji": "📣",
   "step": "Tell everybody what you found"
+ },
+ {
+  "set": "life",
+  "emoji": "🥚",
+  "step": "An egg on a leaf"
+ },
+ {
+  "set": "life",
+  "emoji": "🐛",
+  "step": "A tiny caterpillar hatches"
+ },
+ {
+  "set": "life",
+  "emoji": "🍃",
+  "step": "It eats, and grows a lot"
+ },
+ {
+  "set": "life",
+  "emoji": "🌿",
+  "step": "It becomes a chrysalis"
+ },
+ {
+  "set": "life",
+  "emoji": "🔧",
+  "step": "Inside, wings are built"
+ },
+ {
+  "set": "life",
+  "emoji": "🦋",
+  "step": "A butterfly comes out"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

@@ -40,3 +40,9 @@ Each `set` is one "tap the steps in order" game. The rows are in the right order
 | test | 📏 | Do it, and measure |
 | test | 🔁 | Do it again, to be sure |
 | test | 📣 | Tell everybody what you found |
+| life | 🥚 | An egg on a leaf |
+| life | 🐛 | A tiny caterpillar hatches |
+| life | 🍃 | It eats, and grows a lot |
+| life | 🌿 | It becomes a chrysalis |
+| life | 🔧 | Inside, wings are built |
+| life | 🦋 | A butterfly comes out |

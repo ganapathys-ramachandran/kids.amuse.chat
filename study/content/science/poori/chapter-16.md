@@ -139,16 +139,16 @@ A ramp makes it easier to bring a heavy box up. What do you pay for that?
 
 Correct! ✅ A smaller push, over a longer way.
 
-🎓 You did it, scientist: 16 chapters! *Poori pulled out the list. There was only one line on it: "How do you lift a very heavy stone?" Poori ticked it off, and turned the paper over. There was plenty of room for more.* **The end.** 🎉
+*Poori pulled out the list. There was only one line on it: "How do you lift a very heavy stone?" Poori ticked it off, and turned the paper over. Then came a shout from the garden.* 🐛
 
+→ [Chapter 17 ▶](#science17)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c16q3No @pongal
 
 What a cheap ramp! No, you pay with a longer way. The push gets smaller.
 
-🎓 You did it, scientist: 16 chapters! *Poori pulled out the list. There was only one line on it: "How do you lift a very heavy stone?" Poori ticked it off, and turned the paper over. There was plenty of room for more.* **The end.** 🎉
+*Poori pulled out the list. There was only one line on it: "How do you lift a very heavy stone?" Poori ticked it off, and turned the paper over. Then came a shout from the garden.* 🐛
 
+→ [Chapter 17 ▶](#science17)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
