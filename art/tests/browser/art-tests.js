@@ -582,6 +582,14 @@
       button("↩️ Undo").click();
       assert(F.isEmpty(B.pages[1]));
     });
+    test("↩️ while a finger is still drawing: no ink is left that the page doesn't have", () => {
+      send("pointerdown", [20, 20]);
+      send("pointermove", [60, 20]);
+      button("↩️ Undo").click();
+      send("pointermove", [100, 20]);
+      send("pointerup", [100, 20]);
+      assert(F.isEmpty(B.pages[1]) && !inked(40, 20) && !inked(80, 20) && !inked(80, 20, thumb(2).querySelector("canvas")));
+    });
     test("copy, the eraser, clear and undo", () => {
       button("📋 Copy page before").click();
       assert(inked(100, 100) && /one thing/.test(said()), said());

@@ -149,7 +149,7 @@ button { font: inherit; color: inherit; }
 .key.white.guide:not(.down) { background: #fff3bf; }
 .key.black.guide:not(.down) { background: #5c4a00; }
 /* Make up a tune: the raga's five keys wear a dot, the others step back (they still sound) */
-.key.fits::before { content: ""; width: 0.8rem; height: 0.8rem; margin-bottom: 0.2rem; border-radius: 50%; background: var(--accent); }
+.key.fits::before { content: ""; width: 0.8rem; height: 0.8rem; margin-bottom: 0.2rem; border-radius: 50%; background: #6741d9; } /* not --accent: that is pale in the dark, and the keys never are */
 .key.black.fits::before { background: var(--lit); }
 .key.white.rests:not(.down) { background: #ddd5c9; }
 .key.rests .key-note { opacity: 0.45; }

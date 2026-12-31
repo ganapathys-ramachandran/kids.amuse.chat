@@ -56,6 +56,12 @@ class HomeTests(unittest.TestCase):
     def setUp(self):
         self.page = Page(HOME / "index.html")
 
+    def test_the_readme_counts_the_games(self):
+        # It said 18 for a while after two more had come.
+        root = Path(__file__).resolve().parent.parent
+        cards = (root / "games/site/index.html").read_text(encoding="utf-8").count('class="corner-name"')
+        self.assertIn(f"{cards} little games", (root / "README.md").read_text(encoding="utf-8"))
+
     def test_domain(self):
         self.assertEqual((HOME / "CNAME").read_text().strip(), DOMAIN)
 

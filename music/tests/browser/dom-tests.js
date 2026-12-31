@@ -889,6 +889,7 @@
     const plucked = () => since().filter((c) => c.fn === "playNote" && c.level < 1);
     const tune = () => since().filter((c) => c.fn === "playNote" && !(c.level < 1));
     eq(dots(), [0, 2, 4, 7, 9]);
+    eq(getComputedStyle(keys()[0], "::before").backgroundColor, "rgb(103, 65, 217)", "a dark dot on a light key, in dark mode too");
     assert(keys()[1].classList.contains("rests") && /^Mohanam/.test(status()), status());
     $("#lesson-listen").click();
     assert(/first/.test(status()) && tune().length === 0, status());
@@ -912,6 +913,14 @@
     keys()[0].click();
     await sleep(3000);
     assert(plucked().length > asleep, "a key wakes it");
+    const again = () => $("#lesson-restart").textContent.trim();
+    eq(again(), "↺ New tune", "it wipes the tune, so it says so");
+    $("#loop-record").click();
+    keys()[2].click();
+    await sleep(3000);
+    eq(app.loop.events.map((e) => e.midi), [62], "a recording has the child's keys, not the tambura");
+    $("#loop-stop").click();
+    $("#loop-clear").click();
     $$("#lesson-from .raga")[2].click();
     eq([dots(), app.lesson.notes.length, document.activeElement.textContent], [[0, 3, 5, 8, 10], 0, "Hindolam"]);
     $("#lesson-stop").click();
@@ -921,6 +930,7 @@
     $("#tune").click();
     $("#song-buns").click();
     const before = plucked().length;
+    eq(again(), "↺ From the top");
     await sleep(4000);
     eq([plucked().length, dots()], [before, []], "a song sends the tambura away");
   });

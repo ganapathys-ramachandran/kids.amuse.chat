@@ -71,6 +71,7 @@
   }
 
   function show() {
+    fingers.clear(); // a line still being drawn when the page changes ends here
     drawPage(canvas, pages[now]);
     drawPage(ghost, now ? pages[now - 1] : []);
     sync();
@@ -165,7 +166,7 @@
     stickers.forEach((b, k) => b.setAttribute("aria-pressed", String(F.STICKERS[k] === sticker)));
     thumbs.forEach(({ b, small }, i) => {
       const empty = F.isEmpty(pages[i]);
-      drawPage(small, pages[i]);
+      if (i === now) drawPage(small, pages[i]); // the others have not changed
       b.setAttribute("aria-pressed", String(i === now));
       b.setAttribute("aria-label", `Page ${i + 1}${empty ? ", empty" : ""}`);
     });

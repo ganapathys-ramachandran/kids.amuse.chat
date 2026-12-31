@@ -471,6 +471,7 @@
     if (instrument.previousElementSibling !== $("lesson")) instrument.before($("lesson"));
     $("lesson").hidden = false;
     $("lesson-title").textContent = lesson.piece.title;
+    $("lesson-restart").lastChild.textContent = lesson.kind === "tune" || lesson.kind === "parrot" ? " New tune" : " From the top"; // there it wipes the tune: say so
     $("lesson-from").replaceChildren(...[].concat(from));
     layStrip();
     renderLesson();

@@ -8,14 +8,14 @@ Live: https://kids.amuse.chat
 | | |
 |---|---|
 | [**Study**](https://kids.amuse.chat/study/) (`study/`) | Story lessons told as tap-only chats: AI, coding, maths, science, and a beginners' language school for Tamil, Hindi, Sanskrit, Spanish, German and Mandarin. |
-| [**Games**](https://kids.amuse.chat/games/) (`games/`) | 18 little games in four groups: puzzles, words and letters, arcade, and make and explore. |
-| [**Fun**](https://kids.amuse.chat/fun/) (`fun/`) | Small chats with food friends from around the world: jokes, riddles, trivia, tongue twisters, a story maker, recipes, feelings, festivals, screen-off games and little experiments. |
+| [**Games**](https://kids.amuse.chat/games/) (`games/`) | 20 little games in four groups: puzzles, words and letters, arcade, and make and explore. |
+| [**Fun**](https://kids.amuse.chat/fun/) (`fun/`) | Small chats with food friends from around the world: jokes, riddles, trivia, tongue twisters, a story maker, a little show to put on, recipes, feelings, festivals, screen-off games and little experiments. |
 | [**Art**](https://kids.amuse.chat/art/) (`art/`) | A draw pad with mirror and kaleidoscope magic and stickers, a flip book that makes a drawing move, 54 colouring pages, some new every time, and 21 join-the-dots surprises. |
-| [**Stories**](https://kids.amuse.chat/stories/) (`stories/`) | Picture-book stories in English and Tamil: the Ramayana (Sacred stories) and Panchatantra tales, retold in our own words. More languages welcome by pull request. |
-| [**Music**](https://kids.amuse.chat/music/) (`music/`) | A little instrument: piano and synth keys, drums, sound knobs and a loop recorder. |
+| [**Stories**](https://kids.amuse.chat/stories/) (`stories/`) | Picture-book stories in English and Tamil: the Ramayana, the Mahabharata and other sacred stories, the Panchatantra, Tenali Raman and a proverb a day, retold in our own words. More languages welcome by pull request. |
+| [**Music**](https://kids.amuse.chat/music/) (`music/`) | A little instrument: piano and synth keys, drums, songs to learn, a parrot to copy, tunes to make up, sound knobs and a loop recorder. |
 
 Each folder has its own README and tests. The published site is assembled by
-`tools/assemble_site.py` (home page at `/`, then `/study/`, `/games/`, `/music/` and `/stories/`) and deployed to GitHub
+`tools/assemble_site.py` (home page at `/`, then a folder for each part) and deployed to GitHub
 Pages on every push to `main`.
 
 ## Contributing
