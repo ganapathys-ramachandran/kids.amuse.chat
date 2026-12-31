@@ -1072,6 +1072,7 @@
     const offer = lesson.done && !lesson.byHeart && lesson.kind !== "parrot" && !EARS[lesson.kind]; // takes the place of Listen, so nothing moves
     $("lesson-heart").hidden = !offer;
     $("lesson-listen").hidden = offer;
+    renderPace();
     followStrip();
   }
 
@@ -1167,7 +1168,7 @@
       $("lesson-status").textContent = "Play a few keys with a dot first. Then I'll play them back!";
       return;
     }
-    const timeline = lesson.kind === "tune" ? L.tuneTimeline(lesson.notes) : (lesson.round ? L.roundTimeline : L.songTimeline)(lesson.notes, lesson.song.bpm);
+    const timeline = lesson.kind === "tune" ? L.tuneTimeline(lesson.notes) : (lesson.round ? L.roundTimeline : L.songTimeline)(lesson.notes, lesson.song.bpm * pace().times);
     for (const n of timeline) {
       // Hand each note to the engine just before it's due, so Stop can cancel the rest.
       listenTimers.push(root.setTimeout(() => {
@@ -1180,12 +1181,13 @@
     const total = timeline.reduce((m, n) => Math.max(m, n.at + n.dur), 0);
     listenTimers.push(root.setTimeout(() => {
       stopListening();
+      nextPace();
       if (after) after();
     }, total * 1000 + 300));
   }
 
   function listenRhythm(e, start, notes = lesson.notes) {
-    const timeline = L.rhythmTimeline(notes, lesson.rhythm.bpm, lesson.rhythm.perBeat);
+    const timeline = L.rhythmTimeline(notes, lesson.rhythm.bpm * pace().times, lesson.rhythm.perBeat);
     for (const n of timeline) {
       listenTimers.push(root.setTimeout(() => {
         e.drum(n.drum, start + n.at);
@@ -1194,7 +1196,30 @@
     }
     $("lesson-listen").setAttribute("aria-pressed", "true");
     const total = timeline.reduce((m, n) => Math.max(m, n.at + n.dur), 0);
-    listenTimers.push(root.setTimeout(stopListening, total * 1000 + 300));
+    listenTimers.push(root.setTimeout(() => {
+      stopListening();
+      nextPace();
+    }, total * 1000 + 300));
+  }
+
+  /** Heard to the end, a song or rhythm can be heard slower, then faster, then as before: the same button, and it says which. */
+  const pace = () => L.PACES[(lesson && lesson.speed) || 0];
+
+  function nextPace() {
+    if (!lesson || (lesson.kind !== "song" && lesson.kind !== "rhythm")) return;
+    lesson.speed = ((lesson.speed || 0) + 1) % L.PACES.length; // `lesson.pace` is the child's own, in a round
+    renderPace();
+  }
+
+  function renderPace() {
+    const b = $("lesson-listen");
+    const { emoji, name } = pace();
+    const picture = doc.createElement("span");
+    picture.setAttribute("aria-hidden", "true");
+    picture.textContent = emoji;
+    b.replaceChildren(picture, ` ${name}`);
+    if (pace().times === 1) b.removeAttribute("aria-label");
+    else b.setAttribute("aria-label", `Listen: ${name}`);
   }
 
   function stopListening() {

@@ -1307,6 +1307,40 @@
     eq($("#lesson-listen").getAttribute("aria-pressed"), "false");
   });
 
+  test("🐢 heard to the end, a song plays slower, then faster, then as before; a new lesson starts at its own speed", async () => {
+    fresh();
+    const button = $("#lesson-listen");
+    const says = () => button.textContent.trim();
+    const total = L.parseSong(L.songById("buns").notes).length;
+    const gaps = []; // the time between the first two notes, at each speed
+    $("#song-buns").click();
+    for (const [now, next] of [["♪ Listen", "🐢 Slower"], ["🐢 Slower", "🐇 Faster"], ["🐇 Faster", "♪ Listen"]]) {
+      eq(says(), now);
+      button.click();
+      await sleep(300);
+      button.click(); // once more from the start: the speed stays
+      eq(says(), now);
+      for (let i = 0; i < 300 && button.getAttribute("aria-pressed") === "true"; i++) await sleep(100);
+      const played = callsOf("playNote").slice(-total);
+      gaps.push(played[1].when - played[0].when);
+      eq(says(), next);
+    }
+    assert(gaps[1] > gaps[0] * 1.4 && gaps[2] < gaps[0] * 0.8, gaps.join());
+    button.click();
+    for (let i = 0; i < 300 && button.getAttribute("aria-pressed") === "true"; i++) await sleep(100);
+    eq([says(), button.getAttribute("aria-label")], ["🐢 Slower", "Listen: Slower"]);
+    $("#song-mary").click();
+    eq([says(), button.getAttribute("aria-label")], ["♪ Listen", null], "a new song, its own speed");
+    $("#rhythm-thomnam").click();
+    button.click();
+    for (let i = 0; i < 300 && button.getAttribute("aria-pressed") === "true"; i++) await sleep(100);
+    eq(says(), "🐢 Slower", "rhythms too");
+    $("#song-frogs").click();
+    app.lesson.pace = 0.4; // how fast the child plays: a round keeps it, and it isn't Listen's speed
+    $("#keyboard .key.guide").click();
+    eq([app.lesson.index, says()], [1, "♪ Listen"]);
+  });
+
   test("🙋 My name's tune: tap the letters, take one off, then play it on the glowing keys", () => {
     const tile = (l) => $$(".name-keys button").find((b) => b.textContent === l);
     const letters = () => $$("#lesson-notes .lesson-note").map((c) => c.textContent).join("");

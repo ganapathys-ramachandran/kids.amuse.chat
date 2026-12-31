@@ -756,6 +756,9 @@
 
   /* ---------- Learn a rhythm, on the drums or the mridangam ---------- */
 
+  // How fast Listen plays a song or rhythm: first as it goes, then slower to catch every note, then faster for fun.
+  const PACES = [{ emoji: "♪", name: "Listen", times: 1 }, { emoji: "🐢", name: "Slower", times: 0.6 }, { emoji: "🐇", name: "Faster", times: 1.5 }];
+
   // Rhythms are the drums of one kit (kick, snare, hat, clap, or thom, tha, dhi, nam), one per step, with one "-" per extra step and
   // "|" between phrases. `perBeat` is how many strokes fit in one beat: Carnatic students play the same
   // pattern in first speed (1 per beat), then second speed (2 per beat), and so on.
@@ -916,6 +919,7 @@
   }
 
   const api = {
+    PACES,
     NOTE_NAMES, BASE_MIDI, OCTAVE_MIN, OCTAVE_MAX, OCTAVE_WORDS, PIANO_CODES, OCTAVE_DOWN, OCTAVE_UP,
     codeLabel, isBlack, noteName, midiToFreq, pianoKeys, clampOctave, noteForIndex, noteForCode,
     KITS, DRUMS, drumsOf, drumForCode, drumById, KNOBS, FADER_START, INSTRUMENTS, FAMILIES, VOICES, nextInstrument, pct, knobParams, faderGain, knobWord,
