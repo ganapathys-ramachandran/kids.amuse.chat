@@ -71,6 +71,7 @@ Poori spilled green chutney on some slices. How much of each dosa is covered? �
 
 → [Share the dosa ▶](#c2share)
 → [Chapter 2 quiz](#c2q1)
+→ [More games 🎮](#games1)
 
 ## c2share
 

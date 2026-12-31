@@ -85,6 +85,7 @@ What will the magnet pick up? Say your prediction first! 🧲
 
 → [A magnet hunt at home ▶](#c4home)
 → [Chapter 4 quiz](#c4q1)
+→ [More games 🎮](#games1)
 
 ## c4home
 

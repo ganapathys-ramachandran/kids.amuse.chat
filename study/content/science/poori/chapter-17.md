@@ -82,6 +82,7 @@ From an egg to the sky! Put Munch's life in order. 🦋
 → [Chapter 17 quiz ▶](#c17q1)
 → [Try it at home 🏠](#c17home)
 → [Chapter 17 start](#science17)
+→ [More games 🎮](#games3)
 
 ## c17q1 @pongal
 

@@ -108,6 +108,7 @@ How many ways are there? Don't add the choices: multiply them! 🔐
 → [Chapter 18 quiz ▶](#c18q1)
 → [Try it at home 🏠](#c18home)
 → [Chapter 18 start](#maths18)
+→ [More games 🎮](#games3)
 
 ## c18q1 @pongal
 

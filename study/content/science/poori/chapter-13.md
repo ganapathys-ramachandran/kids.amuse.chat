@@ -73,6 +73,7 @@ Does the light bounce off, or does it bend on its way through? 💡
 → [Chapter 13 quiz ▶](#c13q1)
 → [Try it at home 🏠](#c13home)
 → [Chapter 13 start](#science13)
+→ [More games 🎮](#games3)
 
 ## c13q1 @pongal
 

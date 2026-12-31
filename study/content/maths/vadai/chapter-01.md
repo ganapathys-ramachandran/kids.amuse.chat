@@ -49,6 +49,7 @@ Here are Pongal's trays. Use the rows! 🕵️
 
 → [A detective trick ▶](#c1turn)
 → [Chapter 1 quiz](#c1q1)
+→ [More games 🎮](#games1)
 
 ## c1turn
 

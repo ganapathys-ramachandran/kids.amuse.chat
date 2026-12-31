@@ -742,12 +742,121 @@
      "to": "menu"
     },
     {
+     "label": "Let's play a game!",
+     "to": "games1"
+    },
+    {
      "label": "Meet the gang",
      "to": "friends"
     },
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "games1": {
+   "say": [
+    "Games first? Good, that's how I learn, too! 🎮 These six are the easiest."
+   ],
+   "replies": [
+    {
+     "label": "🧊 Solid, liquid or gas?",
+     "to": "c1game"
+    },
+    {
+     "label": "🛁 Sink or float?",
+     "to": "c2game"
+    },
+    {
+     "label": "🌱 Wake the seed",
+     "to": "c3game"
+    },
+    {
+     "label": "🧲 What will it pick up?",
+     "to": "c4game"
+    },
+    {
+     "label": "💡 Light or shadow?",
+     "to": "c5game"
+    },
+    {
+     "label": "🎵 High or low?",
+     "to": "c6game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games2"
+    }
+   ]
+  },
+  "games2": {
+   "say": [
+    "Six more! 🎮 Say your guess out loud, and then find out."
+   ],
+   "replies": [
+    {
+     "label": "🧍 Who does this job?",
+     "to": "c7game"
+    },
+    {
+     "label": "🌦️ The puddle trip",
+     "to": "c8game"
+    },
+    {
+     "label": "🪐 Fly past the planets",
+     "to": "c9game"
+    },
+    {
+     "label": "🔁 Can it change back?",
+     "to": "c10game"
+    },
+    {
+     "label": "🔦 Light the torch",
+     "to": "c11game"
+    },
+    {
+     "label": "🔗 Who eats whom?",
+     "to": "c12game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games3"
+    }
+   ]
+  },
+  "games3": {
+   "say": [
+    "The trickiest six. 🎮 Even I guess wrong sometimes. Puff!"
+   ],
+   "replies": [
+    {
+     "label": "🌈 Bounce or bend?",
+     "to": "c13game"
+    },
+    {
+     "label": "🔬 One kind of atom?",
+     "to": "c14game"
+    },
+    {
+     "label": "🧪 A good test",
+     "to": "c15game"
+    },
+    {
+     "label": "⚙️ Find the machine",
+     "to": "c16game"
+    },
+    {
+     "label": "🦋 From egg to butterfly",
+     "to": "c17game"
+    },
+    {
+     "label": "🔍 Tiny helpers",
+     "to": "c18game"
+    },
+    {
+     "label": "The first games",
+     "to": "games1"
     }
    ]
   },
@@ -1326,6 +1435,10 @@
     {
      "label": "Chapter 1 start",
      "to": "science1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1631,6 +1744,10 @@
     {
      "label": "Chapter 2 quiz",
      "to": "c2q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1943,6 +2060,10 @@
     {
      "label": "Chapter 3 quiz",
      "to": "c3q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2267,6 +2388,10 @@
     {
      "label": "Chapter 4 quiz",
      "to": "c4q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2589,6 +2714,10 @@
     {
      "label": "Chapter 5 quiz",
      "to": "c5q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2918,6 +3047,10 @@
     {
      "label": "Chapter 6 quiz",
      "to": "c6q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -3238,6 +3371,10 @@
     {
      "label": "Chapter 7 quiz",
      "to": "c7q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3549,6 +3686,10 @@
     {
      "label": "Chapter 8 quiz",
      "to": "c8q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3870,6 +4011,10 @@
     {
      "label": "Chapter 9 quiz",
      "to": "c9q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4223,6 +4368,10 @@
     {
      "label": "Chapter 10 start",
      "to": "science10"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4530,6 +4679,10 @@
     {
      "label": "Chapter 11 start",
      "to": "science11"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4838,6 +4991,10 @@
     {
      "label": "Chapter 12 start",
      "to": "science12"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -5129,6 +5286,10 @@
     {
      "label": "Chapter 13 start",
      "to": "science13"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -5417,6 +5578,10 @@
     {
      "label": "Chapter 14 start",
      "to": "science14"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -5702,6 +5867,10 @@
     {
      "label": "Chapter 15 start",
      "to": "science15"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -6016,6 +6185,10 @@
     {
      "label": "Chapter 16 start",
      "to": "science16"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -6323,6 +6496,10 @@
     {
      "label": "Chapter 17 start",
      "to": "science17"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -6675,6 +6852,10 @@
     {
      "label": "Chapter 18 start",
      "to": "science18"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },

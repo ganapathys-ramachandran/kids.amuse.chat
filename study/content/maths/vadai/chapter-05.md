@@ -81,6 +81,7 @@ Share the snacks fairly. Watch out: sometimes I ask what's left over! 🍬
 
 → [So who took it? ▶](#c5clue)
 → [Chapter 5 quiz](#c5q1)
+→ [More games 🎮](#games1)
 
 ## c5clue
 

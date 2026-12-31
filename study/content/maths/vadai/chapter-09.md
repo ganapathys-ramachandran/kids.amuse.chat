@@ -72,6 +72,7 @@ Here are some days from my notebook. What do the bars say? 📊
 
 → [Who was it? ▶](#c9end)
 → [Chapter 9 quiz](#c9q1)
+→ [More games 🎮](#games2)
 
 ## c9end
 

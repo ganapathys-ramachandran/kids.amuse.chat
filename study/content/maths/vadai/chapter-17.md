@@ -88,6 +88,7 @@ Take out the whole weeks, then walk on. Which day is it? 📅
 → [Chapter 17 quiz ▶](#c17q1)
 → [Try it at home 🏠](#c17home)
 → [Chapter 17 start](#maths17)
+→ [More games 🎮](#games3)
 
 ## c17q1 @pongal
 

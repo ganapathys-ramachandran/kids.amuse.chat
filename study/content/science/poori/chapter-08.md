@@ -81,6 +81,7 @@ Help our puddle travel to the sky and back! 🌦️
 
 → [Make a puddle test ▶](#c8home)
 → [Chapter 8 quiz](#c8q1)
+→ [More games 🎮](#games2)
 
 ## c8home
 

@@ -58,6 +58,7 @@ What's in the box? Do the same thing to both sides. 🎁
 → [Chapter 13 quiz ▶](#c13q1)
 → [Try it at home 🏠](#c13home)
 → [Chapter 13 start](#maths13)
+→ [More games 🎮](#games3)
 
 ## c13q1 @pongal
 

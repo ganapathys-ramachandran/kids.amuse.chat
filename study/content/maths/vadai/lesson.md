@@ -51,8 +51,45 @@ No scary sums here. Just clues, snacks and *you*.
 
 → [Start the story ▶](#maths1)
 → [Pick a level](#menu)
+→ [Let's play a game!](#games1)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## games1
+
+Games first? A detective likes that! 🎮 These six are the easiest.
+
+→ [🥟 Count the trays](#c1game)
+→ [🫓 How much is covered?](#c2game)
+→ [👣 The number trail](#c3game)
+→ [📦 Crates and packets](#c4game)
+→ [🍬 Share the snacks](#c5game)
+→ [🛍️ Give the change](#c6game)
+→ [More games ▶](#games2)
+
+## games2
+
+Six more! 🎮 Some are easy, and some need a bit of thinking.
+
+→ [🕰️ What time is it?](#c7game)
+→ [📐 Count the sides](#c8game)
+→ [📊 Read the bars](#c9game)
+→ [🏷️ The big sale](#c10game)
+→ [🕺 Tiles or steps?](#c11game)
+→ [🌡️ The cold lift](#c12game)
+→ [More games ▶](#games3)
+
+## games3
+
+The trickiest six. 🎮 Every wrong guess is a clue, too.
+
+→ [🎁 What's in the box?](#c13game)
+→ [🧭 The missing turn](#c14game)
+→ [🏺 The lucky jar](#c15game)
+→ [⚖️ Make them the same](#c16game)
+→ [📅 Which day is it?](#c17game)
+→ [🔐 How many ways?](#c18game)
+→ [The first games](#games1)
 
 ## menu
 

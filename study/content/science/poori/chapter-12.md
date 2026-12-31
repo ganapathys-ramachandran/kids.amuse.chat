@@ -84,6 +84,7 @@ Build the chain. Start with the one that needs nobody! 🔗
 → [Chapter 12 quiz ▶](#c12q1)
 → [Try it at home 🏠](#c12home)
 → [Chapter 12 start](#science12)
+→ [More games 🎮](#games2)
 
 ## c12q1 @pongal
 

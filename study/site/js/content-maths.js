@@ -758,12 +758,121 @@
      "to": "menu"
     },
     {
+     "label": "Let's play a game!",
+     "to": "games1"
+    },
+    {
      "label": "Meet the gang",
      "to": "friends"
     },
     {
      "label": "I'm a grown-up",
      "to": "grownups"
+    }
+   ]
+  },
+  "games1": {
+   "say": [
+    "Games first? A detective likes that! 🎮 These six are the easiest."
+   ],
+   "replies": [
+    {
+     "label": "🥟 Count the trays",
+     "to": "c1game"
+    },
+    {
+     "label": "🫓 How much is covered?",
+     "to": "c2game"
+    },
+    {
+     "label": "👣 The number trail",
+     "to": "c3game"
+    },
+    {
+     "label": "📦 Crates and packets",
+     "to": "c4game"
+    },
+    {
+     "label": "🍬 Share the snacks",
+     "to": "c5game"
+    },
+    {
+     "label": "🛍️ Give the change",
+     "to": "c6game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games2"
+    }
+   ]
+  },
+  "games2": {
+   "say": [
+    "Six more! 🎮 Some are easy, and some need a bit of thinking."
+   ],
+   "replies": [
+    {
+     "label": "🕰️ What time is it?",
+     "to": "c7game"
+    },
+    {
+     "label": "📐 Count the sides",
+     "to": "c8game"
+    },
+    {
+     "label": "📊 Read the bars",
+     "to": "c9game"
+    },
+    {
+     "label": "🏷️ The big sale",
+     "to": "c10game"
+    },
+    {
+     "label": "🕺 Tiles or steps?",
+     "to": "c11game"
+    },
+    {
+     "label": "🌡️ The cold lift",
+     "to": "c12game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games3"
+    }
+   ]
+  },
+  "games3": {
+   "say": [
+    "The trickiest six. 🎮 Every wrong guess is a clue, too."
+   ],
+   "replies": [
+    {
+     "label": "🎁 What's in the box?",
+     "to": "c13game"
+    },
+    {
+     "label": "🧭 The missing turn",
+     "to": "c14game"
+    },
+    {
+     "label": "🏺 The lucky jar",
+     "to": "c15game"
+    },
+    {
+     "label": "⚖️ Make them the same",
+     "to": "c16game"
+    },
+    {
+     "label": "📅 Which day is it?",
+     "to": "c17game"
+    },
+    {
+     "label": "🔐 How many ways?",
+     "to": "c18game"
+    },
+    {
+     "label": "The first games",
+     "to": "games1"
     }
    ]
   },
@@ -1257,6 +1366,10 @@
     {
      "label": "Chapter 1 quiz",
      "to": "c1q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1640,6 +1753,10 @@
     {
      "label": "Chapter 2 quiz",
      "to": "c2q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -1946,6 +2063,10 @@
     {
      "label": "Chapter 3 quiz",
      "to": "c3q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2281,6 +2402,10 @@
     {
      "label": "Chapter 4 quiz",
      "to": "c4q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2605,6 +2730,10 @@
     {
      "label": "Chapter 5 quiz",
      "to": "c5q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -2929,6 +3058,10 @@
     {
      "label": "Chapter 6 quiz",
      "to": "c6q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games1"
     }
    ]
   },
@@ -3245,6 +3378,10 @@
     {
      "label": "Chapter 7 quiz",
      "to": "c7q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3563,6 +3700,10 @@
     {
      "label": "Chapter 8 quiz",
      "to": "c8q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -3871,6 +4012,10 @@
     {
      "label": "Chapter 9 quiz",
      "to": "c9q1"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4183,6 +4328,10 @@
     {
      "label": "Chapter 10 start",
      "to": "maths10"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4437,6 +4586,10 @@
     {
      "label": "Chapter 11 start",
      "to": "maths11"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4686,6 +4839,10 @@
     {
      "label": "Chapter 12 start",
      "to": "maths12"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games2"
     }
    ]
   },
@@ -4934,6 +5091,10 @@
     {
      "label": "Chapter 13 start",
      "to": "maths13"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -5189,6 +5350,10 @@
     {
      "label": "Chapter 14 start",
      "to": "maths14"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -5437,6 +5602,10 @@
     {
      "label": "Chapter 15 start",
      "to": "maths15"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -5731,6 +5900,10 @@
     {
      "label": "Chapter 16 start",
      "to": "maths16"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -6023,6 +6196,10 @@
     {
      "label": "Chapter 17 start",
      "to": "maths17"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },
@@ -6352,6 +6529,10 @@
     {
      "label": "Chapter 18 start",
      "to": "maths18"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
     }
    ]
   },

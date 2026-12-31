@@ -60,6 +60,7 @@ Take the lift up or down, and mind the zero. 🌡️
 → [Chapter 12 quiz ▶](#c12q1)
 → [Try it at home 🏠](#c12home)
 → [Chapter 12 start](#maths12)
+→ [More games 🎮](#games2)
 
 ## c12q1 @pongal
 

@@ -87,6 +87,7 @@ Crates, packets and loose ones. What's the number? 📦
 
 → [Look on the shelf ▶](#c4clue)
 → [Chapter 4 quiz](#c4q1)
+→ [More games 🎮](#games1)
 
 ## c4clue
 

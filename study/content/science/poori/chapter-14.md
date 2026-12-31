@@ -73,6 +73,7 @@ One kind of atom, or more than one? 🔬
 → [Chapter 14 quiz ▶](#c14q1)
 → [Try it at home 🏠](#c14home)
 → [Chapter 14 start](#science14)
+→ [More games 🎮](#games3)
 
 ## c14q1 @pongal
 

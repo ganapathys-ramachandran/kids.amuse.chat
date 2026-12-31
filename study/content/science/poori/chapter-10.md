@@ -77,6 +77,7 @@ Can we get the old thing back? You decide! 🔁
 → [Chapter 10 quiz ▶](#c10q1)
 → [Try it at home 🏠](#c10home)
 → [Chapter 10 start](#science10)
+→ [More games 🎮](#games2)
 
 ## c10q1 @pongal
 

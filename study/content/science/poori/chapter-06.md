@@ -81,6 +81,7 @@ Listen in your head. Is the sound high or low? 🎵
 
 → [Make a band ▶](#c6home)
 → [Chapter 6 quiz](#c6q1)
+→ [More games 🎮](#games1)
 
 ## c6home
 

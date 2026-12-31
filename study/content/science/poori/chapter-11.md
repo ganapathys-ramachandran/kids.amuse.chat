@@ -82,6 +82,7 @@ Will the torch light up if we put this in the gap? 🔦
 → [Chapter 11 quiz ▶](#c11q1)
 → [Try it at home 🏠](#c11home)
 → [Chapter 11 start](#science11)
+→ [More games 🎮](#games2)
 
 ## c11q1 @pongal
 

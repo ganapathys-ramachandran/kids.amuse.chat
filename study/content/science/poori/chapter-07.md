@@ -81,6 +81,7 @@ Every part has a job. Who does this one? 🧍
 
 → [Count your heartbeat ▶](#c7home)
 → [Chapter 7 quiz](#c7q1)
+→ [More games 🎮](#games2)
 
 ## c7home
 

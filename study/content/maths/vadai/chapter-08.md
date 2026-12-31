@@ -75,6 +75,7 @@ Count the sides. Don't be fooled if a shape is tilted! 📐
 
 → [Now the mud marks ▶](#c8clue)
 → [Chapter 8 quiz](#c8q1)
+→ [More games 🎮](#games2)
 
 ## c8clue
 

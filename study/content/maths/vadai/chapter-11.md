@@ -61,6 +61,7 @@ Tiles to cover it, or steps around it? Read carefully! 🕺
 → [Chapter 11 quiz ▶](#c11q1)
 → [Try it at home 🏠](#c11home)
 → [Chapter 11 start](#maths11)
+→ [More games 🎮](#games2)
 
 ## c11q1 @pongal
 

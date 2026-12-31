@@ -62,6 +62,7 @@ Find the missing piece of the turn. 🧭
 → [Chapter 14 quiz ▶](#c14q1)
 → [Try it at home 🏠](#c14home)
 → [Chapter 14 start](#maths14)
+→ [More games 🎮](#games3)
 
 ## c14q1 @pongal
 

@@ -81,6 +81,7 @@ How much light gets through? Hold it up to the lamp in your mind! 💡
 
 → [Make shadow animals ▶](#c5home)
 → [Chapter 5 quiz](#c5q1)
+→ [More games 🎮](#games1)
 
 ## c5home
 

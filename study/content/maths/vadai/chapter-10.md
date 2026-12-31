@@ -62,6 +62,7 @@ How much would you save? Halve it, or share by 10. 🏷️
 → [Chapter 10 quiz ▶](#c10q1)
 → [Try it at home 🏠](#c10home)
 → [Chapter 10 start](#maths10)
+→ [More games 🎮](#games2)
 
 ## c10q1 @pongal
 

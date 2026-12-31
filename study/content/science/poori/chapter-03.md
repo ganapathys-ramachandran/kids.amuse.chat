@@ -81,6 +81,7 @@ Can you help our sleepy seed grow? 🌱
 
 → [Grow one yourself ▶](#c3home)
 → [Chapter 3 quiz](#c3q1)
+→ [More games 🎮](#games1)
 
 ## c3home
 

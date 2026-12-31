@@ -74,6 +74,7 @@ Oh no, I'd go broke! Don't add. Count up from 30 to 50: that's ₹20.
 
 → [Back to the case ▶](#c6clue)
 → [Chapter 6 quiz](#c6q1)
+→ [More games 🎮](#games1)
 
 ## c6clue
 

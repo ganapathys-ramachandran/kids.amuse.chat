@@ -81,6 +81,7 @@ Each bar is one bag of laddus. Make them all the same! 🛍️
 → [Chapter 16 quiz ▶](#c16q1)
 → [Try it at home 🏠](#c16home)
 → [Chapter 16 start](#maths16)
+→ [More games 🎮](#games3)
 
 ## c16q1 @pongal
 

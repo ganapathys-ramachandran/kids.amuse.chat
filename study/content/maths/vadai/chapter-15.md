@@ -58,6 +58,7 @@ Look at the jar. How likely is it? 🏺
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it at home 🏠](#c15home)
 → [Chapter 15 start](#maths15)
+→ [More games 🎮](#games3)
 
 ## c15q1 @pongal
 

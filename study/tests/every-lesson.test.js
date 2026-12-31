@@ -153,3 +153,17 @@ for (const L of lessons) {
     }
   });
 }
+
+// A child who just wants to play: every chapter's game of Maths and Science is in the games menus, and each game leads back to them.
+for (const L of lessons.filter((x) => ["maths", "science"].includes(x.LESSON))) {
+  test(`[${L.LESSON}] every chapter's game is in "Let's play a game!", and leads back to the games`, () => {
+    const F = L.FLOW;
+    assert.ok(F[L.START].replies.some((r) => r.to === "games1"), "on the first screen");
+    const menus = ["games1", "games2", "games3"];
+    const listed = menus.flatMap((m) => F[m].replies.filter((r) => /^c\d+game$/.test(r.to)).map((r) => [r.to, m]));
+    const games = Object.keys(F).filter((id) => /^c\d+game$/.test(id));
+    assert.ok(games.length >= 18, `${games.length} games`);
+    assert.deepEqual(listed.map(([id]) => id).sort(), games.sort());
+    for (const [id, m] of listed) assert.ok(F[id].replies.some((r) => r.to === m), `${id} leads back to ${m}`);
+  });
+}

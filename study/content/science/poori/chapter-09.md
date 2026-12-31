@@ -83,6 +83,7 @@ Fly past all eight planets. Start nearest the Sun! ☀️
 
 → [Time to go home ▶](#c9end)
 → [Chapter 9 quiz](#c9q1)
+→ [More games 🎮](#games2)
 
 ## c9end
 

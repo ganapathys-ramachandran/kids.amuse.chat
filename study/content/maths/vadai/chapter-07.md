@@ -73,6 +73,7 @@ Short hand first, then the long one. What time is it? 🕰️
 
 → [Half past four… ▶](#c7clue)
 → [Chapter 7 quiz](#c7q1)
+→ [More games 🎮](#games2)
 
 ## c7clue
 

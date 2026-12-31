@@ -108,6 +108,7 @@ Solid, liquid or gas? Help me sort them! 🧊💧🌬️
 → [Next clue: water! ▶](#c1water)
 → [Chapter 1 quiz](#c1q1)
 → [Chapter 1 start](#science1)
+→ [More games 🎮](#games1)
 
 ## c1home
 

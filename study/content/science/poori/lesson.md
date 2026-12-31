@@ -45,8 +45,45 @@ So let's be scientists, you and me.
 
 → [Start the story ▶](#science1)
 → [Pick a level](#menu)
+→ [Let's play a game!](#games1)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
+
+## games1
+
+Games first? Good, that's how I learn, too! 🎮 These six are the easiest.
+
+→ [🧊 Solid, liquid or gas?](#c1game)
+→ [🛁 Sink or float?](#c2game)
+→ [🌱 Wake the seed](#c3game)
+→ [🧲 What will it pick up?](#c4game)
+→ [💡 Light or shadow?](#c5game)
+→ [🎵 High or low?](#c6game)
+→ [More games ▶](#games2)
+
+## games2
+
+Six more! 🎮 Say your guess out loud, and then find out.
+
+→ [🧍 Who does this job?](#c7game)
+→ [🌦️ The puddle trip](#c8game)
+→ [🪐 Fly past the planets](#c9game)
+→ [🔁 Can it change back?](#c10game)
+→ [🔦 Light the torch](#c11game)
+→ [🔗 Who eats whom?](#c12game)
+→ [More games ▶](#games3)
+
+## games3
+
+The trickiest six. 🎮 Even I guess wrong sometimes. Puff!
+
+→ [🌈 Bounce or bend?](#c13game)
+→ [🔬 One kind of atom?](#c14game)
+→ [🧪 A good test](#c15game)
+→ [⚙️ Find the machine](#c16game)
+→ [🦋 From egg to butterfly](#c17game)
+→ [🔍 Tiny helpers](#c18game)
+→ [The first games](#games1)
 
 ## menu
 

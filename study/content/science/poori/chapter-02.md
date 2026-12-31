@@ -79,6 +79,7 @@ Say your prediction, then see. 🛁
 
 → [Try it at home ▶](#c2home)
 → [Chapter 2 quiz](#c2q1)
+→ [More games 🎮](#games1)
 
 ## c2home
 

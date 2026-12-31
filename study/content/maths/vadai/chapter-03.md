@@ -68,6 +68,7 @@ The trail goes on and on. Find each jump! 👣
 
 → [Who made the trail? ▶](#c3end)
 → [Chapter 3 quiz](#c3q1)
+→ [More games 🎮](#games1)
 
 ## c3end
 

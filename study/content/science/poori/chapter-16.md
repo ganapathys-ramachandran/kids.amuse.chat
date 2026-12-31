@@ -85,6 +85,7 @@ Simple machines are hiding everywhere! Which one is it? ⚙️
 → [Chapter 16 quiz ▶](#c16q1)
 → [Try it at home 🏠](#c16home)
 → [Chapter 16 start](#science16)
+→ [More games 🎮](#games3)
 
 ## c16q1 @pongal
 
