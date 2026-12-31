@@ -382,6 +382,22 @@
         await another("Another");
       }
     });
+    test("my turn: a child who can't think of anything gets a new idea each time, and can still say how it went", async () => {
+      if (labels().some((l) => l.startsWith("Number"))) for (let n = 1; n <= 3 && !labels().some((l) => l.includes("My turn")); n++) await tap(`Number ${n}`);
+      await tap("My turn");
+      await tap("Help me think");
+      const seen = new Set();
+      for (let i = 0; i < 6; i++) {
+        const [about, fib] = $$(".bubble").slice(-3).map((b) => b.textContent);
+        assert(/\?$/.test(about) && fib.startsWith("Then slip in a fib:") && !seen.has(about), about);
+        seen.add(about);
+        assert(labels().length === 3 && labels()[0] === "They caught me!", String(labels()));
+        if (i < 5) await tap("Another idea");
+      }
+      await tap("I fooled them");
+      assert(/tell them the truth/.test(lastBubble()), lastBubble());
+      await another("Another");
+    });
   } else if (TOOL === "show") {
     const bubbles = (n) => $$(".bubble").slice(-n).map((b) => b.textContent);
     const [, JOKES, RIDDLES, TWISTERS] = TABLES;
