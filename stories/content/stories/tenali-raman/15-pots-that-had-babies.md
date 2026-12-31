@@ -20,7 +20,7 @@ In Vijayanagara lived a man called Somu, who lent out pots. Big shiny ones, for 
 The next day, he knocked on Somu's door. "Three of your biggest pots, please. My aunts are coming." He paid the high price, and never said a word about it.
 
 ## 🍲🍼
-Two days later he was back, with three big pots. And inside each one sat a tiny little pot! "What's this?" asked Somu. "Congratulations!" said Raman. "Your pots have had babies!"
+Two days later he was back, with three big pots. And inside each one sat a tiny little pot! Somu put his hands on his cheeks. "What's this?" "Congratulations!" said Raman. "Your pots have had babies!"
 
 ## 🤔🤑
 Somu looked at the tiny pots. They were pretty. They were copper. And they were free! "Ah yes," he said quickly. "I thought they looked a bit round." And he put all six on his shelf.
