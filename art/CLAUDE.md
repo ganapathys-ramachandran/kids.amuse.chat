@@ -42,7 +42,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 - **🥣 Mix the paints** (2026-12-30): five paints, twelve colours to find (`FINDS` in `js/mix-logic.js`, page `js/mix.js`). Blended from the hand-painted corners of a red-yellow-blue cube, as screen colours would mix
   yellow and blue to grey. A find counts by its shares, so twice as much is the same colour. A new one = one entry, clearly different to the eye (tested).
 - **🔟 Colour by number** (2026-12-30): ten hidden pictures of 10x10 squares in `js/number-pictures.js` (a letter for each square; the most used colour is number 1), page `js/number.js`. A square takes only its
-  own colour, so nothing can go wrong; the brush's squares are tinted; a done number picks the next. New picture = one entry; look at it finished.
+  own colour, so nothing can go wrong; the brush's squares are tinted; a done number picks the next. New picture = one entry; look at it finished. **✏️ Make one** (2026-12-30): a squares picture of a child's own (`js/number-make.js`: undo, mirror, 🎲 a picture to change), hidden behind numbers for somebody else to find; both boards are `js/square-grid.js`.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or

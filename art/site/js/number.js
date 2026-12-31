@@ -1,10 +1,11 @@
 // Colour by number: pick a number's paint, tap or slide over its squares, and a hidden picture comes out. A square only takes its own
-// colour, so nothing can go wrong. When a number is done, the next one is picked. Nothing is kept: the picture lives on this page only.
+// colour, so nothing can go wrong. When a number is done, the next one is picked. ✏️ Make one opens number-make.js: a child's own picture,
+// hidden behind numbers for somebody else. Nothing is kept: the picture lives on this page only.
 (function (root) {
   "use strict";
   const N = root.NumberPictures;
   const doc = root.document;
-  const SIDE = 10;
+  const { SIDE, squareGrid } = root.SquareGrid;
   const el = (tag, props, ...kids) => {
     const n = doc.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
@@ -17,19 +18,20 @@
   const stage = doc.getElementById("art");
   const line = el("p", { className: "art-line number-line", "aria-live": "polite" });
   const palette = el("div", { className: "swatches number-keys", role: "group", "aria-label": "Paints" });
-  const board = el("div", { className: "number-pad", role: "group", "aria-label": "Squares to colour" });
-  const next = el("button", { type: "button", className: "btn small", textContent: "Next picture ▶" });
-  const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Start again" });
-  let at = 0;
+  // While a finger slides, other numbers say nothing.
+  const { board, cells } = squareGrid("Squares to colour", { start: () => {}, square: (i, sliding) => { if (!sliding || numberOf(i) === paint) colour(i); } });
+  const next = el("button", { type: "button", className: "btn small", textContent: "Next ▶" });
+  const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "🧹 Again" });
+  const own = el("button", { type: "button", className: "btn ghost small", textContent: "✏️ Make one" });
+  let at = 0; // -1: a child's own
+  let picture = N.PICTURES[0];
   let letters = []; // letters[0] is number 1
-  let cells = [];
   let keys = [];
   let done = [];
   let paint = 0; // which number is on the brush
-  let last = null; // the square a sliding finger was on
 
   const ink = (k) => N.INKS[letters[k]];
-  const numberOf = (i) => letters.indexOf(N.PICTURES[at].rows[Math.floor(i / SIDE)][i % SIDE]);
+  const numberOf = (i) => letters.indexOf(picture.rows[Math.floor(i / SIDE)][i % SIDE]);
   const left = (k) => cells.reduce((n, _, i) => n + (!done[i] && numberOf(i) === k ? 1 : 0), 0);
   const finished = () => done.every(Boolean);
 
@@ -37,6 +39,7 @@
     keys.forEach((b, k) => {
       const more = left(k);
       b.textContent = more ? String(k + 1) : "✓";
+      b.classList.toggle("long", k > 8); // 10 and 11, in a picture of a child's own with every paint
       b.setAttribute("aria-pressed", String(k === paint && !finished()));
       b.setAttribute("aria-label", `${k + 1}: ${ink(k)[0]}, ${more ? `${more} left` : "done"}`);
     });
@@ -63,8 +66,8 @@
     cells[i].style.setProperty("--c", ink(k)[1]);
     cells[i].classList.add("full");
     if (finished()) {
-      const { name, emoji } = N.PICTURES[at];
-      line.textContent = `${emoji} It's ${name}! You found it.`;
+      const { name, emoji } = picture;
+      line.textContent = at < 0 ? "🎉 You found the hidden picture! Now you make one, and hide it." : `${emoji} It's ${name}! You found it.`;
       sync();
     } else if (!left(k)) {
       const more = letters.findIndex((_, j) => left(j) > 0);
@@ -76,59 +79,45 @@
     }
   }
 
-  function show(i) {
+  function show(i, rows) {
     at = i;
-    letters = N.lettersOf(N.PICTURES[at].rows);
+    picture = rows ? { rows } : N.PICTURES[at];
+    letters = N.lettersOf(picture.rows);
     done = Array(SIDE * SIDE).fill(false);
-    cells = done.map((_, k) => el("button", { type: "button", className: "number-cell", textContent: String(numberOf(k) + 1), tabIndex: k ? -1 : 0 }));
+    cells.forEach((c, k) => {
+      c.classList.remove("full");
+      c.textContent = String(numberOf(k) + 1);
+    });
     keys = letters.map((_, k) => {
       const b = el("button", { type: "button", className: `swatch number-key${"syiw".includes(letters[k]) ? " light" : ""}${letters[k] === "w" ? " white" : ""}` });
       b.style.setProperty("--c", ink(k)[1]);
       b.addEventListener("click", () => pick(k));
       return b;
     });
-    board.replaceChildren(...cells);
     palette.replaceChildren(...keys);
     pick(0);
   }
 
-  // A finger: down on a square, then sliding. A quick one jumps, so the places in between count, too. While it slides, other numbers say nothing.
-  const under = (x, y) => cells.indexOf(doc.elementFromPoint(x, y));
-  board.addEventListener("pointerdown", (e) => {
-    const i = under(e.clientX, e.clientY);
-    if (i < 0) return;
-    if (e.pointerId !== undefined && board.hasPointerCapture && e.target.hasPointerCapture && e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
-    last = [e.clientX, e.clientY];
-    colour(i);
-  });
-  root.addEventListener("pointermove", (e) => {
-    if (!last) return;
-    const [x, y] = last;
-    const steps = Math.ceil(Math.hypot(e.clientX - x, e.clientY - y) / 8);
-    for (let s = 1; s <= steps; s++) {
-      const i = under(x + ((e.clientX - x) * s) / steps, y + ((e.clientY - y) * s) / steps);
-      if (i >= 0 && last && numberOf(i) === paint) colour(i);
-    }
-    if (last) last = [e.clientX, e.clientY];
-  });
-  for (const end of ["pointerup", "pointercancel"]) root.addEventListener(end, () => { last = null; });
-  // Keys: one stop for Tab, arrows inside, Enter or Space colours.
-  board.addEventListener("click", (e) => { if (e.detail === 0 && cells.includes(e.target)) colour(cells.indexOf(e.target)); });
-  board.addEventListener("keydown", (e) => {
-    const i = cells.indexOf(e.target);
-    const to = { ArrowLeft: i % SIDE ? i - 1 : i, ArrowRight: i % SIDE < SIDE - 1 ? i + 1 : i, ArrowUp: i - SIDE, ArrowDown: i + SIDE }[e.key];
-    if (i < 0 || to === undefined) return;
-    e.preventDefault();
-    if (!cells[to]) return;
-    cells[i].tabIndex = -1;
-    cells[to].tabIndex = 0;
-    cells[to].focus();
-  });
   next.addEventListener("click", () => show((at + 1) % N.PICTURES.length));
-  fresh.addEventListener("click", () => show(at));
+  fresh.addEventListener("click", () => show(at, at < 0 ? picture.rows : undefined));
 
-  stage.replaceChildren(palette, line, board, el("div", { className: "row-buttons" }, next, fresh));
+  const puzzle = [palette, line, board, el("div", { className: "row-buttons number-buttons" }, next, own, fresh)];
+  const sideways = root.matchMedia("(min-width: 35rem) and (max-height: 28rem)");
+  function swap(nodes) { // the page may be scrolled: paints, words, squares and buttons all come into sight
+    stage.replaceChildren(...nodes);
+    const r = stage.getBoundingClientRect();
+    if (sideways.matches) nodes[2].scrollIntoView({ block: "center" });
+    else if (r.top < 60 || r.bottom > root.innerHeight) stage.scrollIntoView({ block: "start" });
+  }
+  const maker = root.NumberMake((rows) => {
+    swap(puzzle);
+    show(-1, rows);
+    line.textContent = `Hidden! Now pass it on. 🤫 1 is ${ink(0)[0].toLowerCase()}: tap or slide over the 1s.`;
+  }, () => swap(puzzle));
+  own.addEventListener("click", () => swap(maker.nodes));
+
+  stage.replaceChildren(...puzzle);
   show(0);
-  if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) board.scrollIntoView({ block: "center" }); // a phone turned sideways
+  if (sideways.matches) board.scrollIntoView({ block: "center" }); // a phone turned sideways
   root.NumberPaint = { show, state: () => ({ at, paint, done: done.slice(), letters: letters.slice() }) }; // hooks for tests
 })(typeof window !== "undefined" ? window : undefined);

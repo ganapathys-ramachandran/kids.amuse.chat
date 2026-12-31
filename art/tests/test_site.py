@@ -125,7 +125,7 @@ class ArtSiteTests(unittest.TestCase):
                   "EventSource", "sendBeacon", "Image", "postMessage", "serviceWorker", "location", "history", "referrer",
                   "eval", "Function", "innerHTML", "outerHTML", "insertAdjacentHTML", "write", "import", "Worker",
                   "getUserMedia", "mediaDevices", "open", "toDataURL"]
-        self.assertEqual(sorted(self.js), ["js/art-logic.js", "js/colour.js", "js/dots-pictures.js", "js/dots.js", "js/draw-steps.js", "js/draw.js", "js/flip-logic.js", "js/flip.js", "js/ideas.js", "js/mix-logic.js", "js/mix.js", "js/number-pictures.js", "js/number.js", "js/save.js", "js/scenes.js", "js/shared/visits.js"])
+        self.assertEqual(sorted(self.js), ["js/art-logic.js", "js/colour.js", "js/dots-pictures.js", "js/dots.js", "js/draw-steps.js", "js/draw.js", "js/flip-logic.js", "js/flip.js", "js/ideas.js", "js/mix-logic.js", "js/mix.js", "js/number-make.js", "js/number-pictures.js", "js/number.js", "js/save.js", "js/scenes.js", "js/shared/visits.js", "js/square-grid.js"])
         for name, src in self.js.items():
             code = code_only(src)
             for b in banned:

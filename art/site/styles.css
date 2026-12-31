@@ -289,9 +289,14 @@ body { word-spacing: 0.06em; }
 .number-cell.full { background: var(--c); border-color: var(--c); }
 .number-cell:focus-visible { outline: 3px solid #c2410c; outline-offset: -3px; }
 .number-pad.done { animation: dots-show 0.8s; }
+.number-cell.full.own { border-color: #ced4da; } /* your own picture: the squares stay easy to see */
 .number-keys { gap: 0.6rem; }
+#art:has(> .number-pad) { scroll-margin-top: 4rem; }
+@media (max-width: 34rem) { .number-buttons { flex-wrap: nowrap; justify-content: center; gap: 0.35rem; } .number-buttons .btn { min-width: 0; padding-inline: 0.6rem; } }
+.make-keys { gap: 0.25rem; flex-wrap: nowrap; }
 .number-keys .swatch.number-key { flex: 0 1 2.7rem; color: #fff; font-weight: 800; font-size: 1.1rem; }
 .number-keys .swatch.number-key.light { color: #212529; }
+.number-keys .swatch.number-key.long { padding: 0; font-size: 0.8rem; letter-spacing: -0.03em; }
 .number-line { min-height: 2.9rem; display: grid; place-items: center; margin: 0.2rem 0; line-height: 1.3; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .number-pad.done { animation: none; } }
 

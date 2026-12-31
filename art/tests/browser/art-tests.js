@@ -574,8 +574,47 @@
         assert(said().includes(N.PICTURES[p].name), said());
         eq($$(".number-key").every((k) => k.textContent === "✓"), true);
       }
-      button("Next picture ▶").click();
+      button("Next ▶").click();
       eq([P.state().at, count()], [0, 0]);
+    });
+    test("a picture of your own: paint, undo, the mirror, an idea", async () => {
+      button("✏️ Make one").click();
+      $(".number-pad").scrollIntoView({ block: "center" });
+      const colours = () => cells().map((c) => c.style.getPropertyValue("--c"));
+      eq(new Set(colours()).size, 1);
+      button("🔢 Hide it!").click();
+      assert(/One colour only/.test(said()), said());
+      slide(cells()[0], cells()[4]);
+      eq(colours().filter((c) => c === "#e03131").length, 5);
+      button("↩️ Undo").click();
+      eq(new Set(colours()).size, 1, "one stroke, one undo");
+      eq(button("↩️ Undo").disabled, true);
+      button("🪞 Mirror").click();
+      $('.number-key[data-ink="g"]').click();
+      cells()[20].click();
+      eq([colours()[20], colours()[29], colours()[21]], ["#2f9e44", "#2f9e44", "#ffffff"]);
+      button("🎲 Idea").click();
+      assert(/a heart. Change it/.test(said()), said());
+      cells()[0].click();
+      eq(colours()[9], "#2f9e44");
+      noNull();
+    });
+    test("hidden behind numbers, somebody else finds it, and the maker still has it", async () => {
+      button("🔢 Hide it!").click();
+      assert(/Hidden! Now pass it on/.test(said()), said());
+      eq(P.state().at, -1);
+      eq([cells()[0].textContent, cells()[9].textContent], ["4", "4"], "two green squares: the rarest colour");
+      eq($$(".number-cell.full").length, 0);
+      for (let guard = 0; guard < 9 && count() < 100; guard++) for (const c of $$(".number-cell.mine")) c.click();
+      eq(count(), 100);
+      assert(/You found the hidden picture/.test(said()), said());
+      button("🧹 Again").click();
+      eq([P.state().at, count()], [-1, 0]);
+      button("✏️ Make one").click();
+      eq(cells()[0].style.getPropertyValue("--c"), "#2f9e44");
+      button("← Back").click();
+      button("Next ▶").click();
+      eq([P.state().at, cells()[0].textContent], [0, "1"]);
     });
   }
 
