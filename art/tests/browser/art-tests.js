@@ -529,6 +529,72 @@
     });
   }
 
+  if (TOOL === "kolam") {
+    const P = window.KolamPad, K = window.KolamLogic;
+    const said = () => $(".kolam-line").textContent;
+    const paths = () => $$(".kolam-strings path");
+    const gate = (i) => $$(".kolam-gate")[i].dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    test("it opens with a kolam, and the words say what to do", async () => {
+      eq([P.state().n, $$(".kolam-dots circle").length, $$(".kolam-gate").length], [5, 25, 40]);
+      assert(paths().length <= 5 && /Tap between two dots/.test(said()), said());
+      noNull();
+    });
+    test("Clear leaves a ring round every dot; a tap joins them on all four sides, or on one", async () => {
+      button("3 by 3 dots").click();
+      button("🧹 Clear").click();
+      eq(paths().length, 9);
+      gate(0);
+      eq([P.state().joined.filter(Boolean).length, paths().length], [4, 5]);
+      assert(/^5 lines, and it was 9/.test(said()), said());
+      button("🪞 Mirror").click();
+      gate(0);
+      eq([P.state().joined.filter(Boolean).length, paths().length], [3, 6]);
+      button("🪞 Mirror").click();
+    });
+    test("a tap near a place between two dots counts, too", async () => {
+      button("🧹 Clear").click();
+      const box = $(".kolam-pad").getBoundingClientRect(), u = box.width / 320;
+      $(".kolam-pad").dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: box.left + (10 + 60) * u, clientY: box.top + (10 + 48) * u }));
+      assert(P.state().joined[K.gateAt(3, 0, 0, true)], "the first two dots");
+    });
+    test("one single line is cheered, and white; Undo goes back, over a new size as well", async () => {
+      const one = K.surprise(3, () => 0.3 + Math.random() * 0.5);
+      P.set(3, one);
+      if (K.lines(3, one).length === 1) {
+        assert(/One single line/.test(said()), said());
+        eq(paths()[0].getAttribute("stroke"), "#ffffff");
+      }
+      button("7 by 7 dots").click();
+      eq($$(".kolam-dots circle").length, 49);
+      button("↩️ Undo").click();
+      eq(P.state(), { n: 3, joined: one, mirror: true });
+    });
+    test("Draw it: the lines draw themselves, and a tap ends that", async () => {
+      button("✍️ Draw it").click();
+      assert($(".kolam-pad").classList.contains("drawing") && /✍️/.test(said()), said());
+      gate(1);
+      assert(!$(".kolam-pad").classList.contains("drawing"));
+    });
+    test("keys: arrows walk from place to place, Enter changes one", async () => {
+      button("🧹 Clear").click();
+      const g = $$(".kolam-gate");
+      g[0].focus();
+      const key = (k) => document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+      key("ArrowRight");
+      assert(document.activeElement !== g[0] && g.includes(document.activeElement));
+      eq($$('.kolam-gate[tabindex="0"]').length, 1);
+      key("Enter");
+      eq(document.activeElement.getAttribute("aria-pressed"), "true");
+    });
+    test("Save makes one PNG, here on the device", async () => {
+      const made = () => window.__spy.calls.filter((x) => x.what === "createObjectURL").map((x) => x.detail);
+      button("💾 Save").click();
+      await waitFor(() => made().length === 1, "the picture");
+      eq(made(), ["image/png"]);
+      assert(/Saved to this device/.test(said()), said());
+    });
+  }
+
   if (TOOL === "number") {
     const P = window.NumberPaint, N = window.NumberPictures;
     const said = () => $(".number-line").textContent;

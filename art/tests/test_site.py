@@ -19,7 +19,7 @@ TOTAL_URL = f"https://{COUNTER_HOST}/counter/TOTAL.json"
 AUTHOR = "Ganapathy Subramanian Ramachandran"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
-PAGES = {"index.html": "/art", "draw/index.html": "/art/draw", "colour/index.html": "/art/colour", "dots/index.html": "/art/dots", "number/index.html": "/art/number", "mix/index.html": "/art/mix", "flip/index.html": "/art/flip"}
+PAGES = {"index.html": "/art", "draw/index.html": "/art/draw", "colour/index.html": "/art/colour", "dots/index.html": "/art/dots", "number/index.html": "/art/number", "mix/index.html": "/art/mix", "kolam/index.html": "/art/kolam", "flip/index.html": "/art/flip"}
 ALLOWED_EXTERNAL = {
     "https://www.ganapathy.xyz", "https://ko-fi.com/ganapathy", CC_BY, REPO_URL, f"{REPO_URL}/blob/main/LICENSE",
     f"{REPO_URL}/blob/main/CONTRIBUTORS.md",
@@ -64,8 +64,8 @@ class ArtSiteTests(unittest.TestCase):
         found = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
         self.assertEqual(found, sorted(PAGES))
         links = [a["href"] for a in self.pages["index.html"].all("a") if "corner" in a.get("class", "").split()]
-        self.assertEqual(links, ["draw/", "flip/", "colour/", "mix/", "number/", "dots/"])
-        for rel in ("draw/index.html", "colour/index.html", "dots/index.html", "flip/index.html", "number/index.html", "mix/index.html"):
+        self.assertEqual(links, ["draw/", "flip/", "colour/", "kolam/", "mix/", "number/", "dots/"])
+        for rel in ("draw/index.html", "colour/index.html", "dots/index.html", "flip/index.html", "number/index.html", "mix/index.html", "kolam/index.html"):
             self.assertIn("../", [a.get("href") for a in self.pages[rel].all("a")], f"{rel} links back")
 
     def test_strict_csp_and_no_inline_code(self):
@@ -125,7 +125,7 @@ class ArtSiteTests(unittest.TestCase):
                   "EventSource", "sendBeacon", "Image", "postMessage", "serviceWorker", "location", "history", "referrer",
                   "eval", "Function", "innerHTML", "outerHTML", "insertAdjacentHTML", "write", "import", "Worker",
                   "getUserMedia", "mediaDevices", "open", "toDataURL"]
-        self.assertEqual(sorted(self.js), ["js/art-logic.js", "js/colour.js", "js/dots-pictures.js", "js/dots.js", "js/draw-steps.js", "js/draw.js", "js/flip-logic.js", "js/flip.js", "js/ideas.js", "js/mix-logic.js", "js/mix.js", "js/number-make.js", "js/number-pictures.js", "js/number.js", "js/save.js", "js/scenes.js", "js/shared/visits.js", "js/square-grid.js"])
+        self.assertEqual(sorted(self.js), ["js/art-logic.js", "js/colour.js", "js/dots-pictures.js", "js/dots.js", "js/draw-steps.js", "js/draw.js", "js/flip-logic.js", "js/flip.js", "js/ideas.js", "js/kolam-logic.js", "js/kolam.js", "js/mix-logic.js", "js/mix.js", "js/number-make.js", "js/number-pictures.js", "js/number.js", "js/save.js", "js/scenes.js", "js/shared/visits.js", "js/square-grid.js"])
         for name, src in self.js.items():
             code = code_only(src)
             for b in banned:

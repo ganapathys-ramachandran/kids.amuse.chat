@@ -66,7 +66,7 @@
  {
   "topic": "🌾 Pongal",
   "who": "pongal",
-  "say": "**Make it:** draw a kolam, a pattern of dots and loops, with chalk outside your door. We've got a Rangoli maker in Games, too. Or cook sweet pongal: it's in our Kitchen corner. **Ask at home:** what are we thankful for today?",
+  "say": "**Make it:** draw a kolam, a pattern of dots and loops, with chalk outside your door. Try one first in Art: 🌀 Kolam. Or cook sweet pongal: it's in our Kitchen corner. **Ask at home:** what are we thankful for today?",
   "tap": "Next festival"
  },
  {

@@ -97,6 +97,9 @@ class BrowserTests(unittest.TestCase):
     def test_mix(self):
         self.check("mix", 4)
 
+    def test_kolam(self):
+        self.check("kolam", 6)
+
     def test_number(self):
         self.check("number", 5)
 

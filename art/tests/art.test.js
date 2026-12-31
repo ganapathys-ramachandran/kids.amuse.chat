@@ -295,3 +295,44 @@ test("mixing paints: the twelve colours are easy to tell apart, and behave like 
   assert.equal(M.recipe({ r: 1, y: 2 }), "1 red and 2 yellow");
   assert.equal(M.recipe({ r: 1, y: 1, b: 1 }), "red, yellow and blue");
 });
+
+test("kolam: every line comes back, every quarter round every dot is drawn once, and the counts are right", () => {
+  const K = require("../site/js/kolam-logic.js");
+  for (const n of K.SIZES) {
+    assert.equal(K.lines(n, K.blank(n)).length, n * n, "a ring for each dot");
+    assert.equal(K.lines(n, K.blank(n).map(() => true)).length, n, "all joined: as many lines as dots in a row");
+    for (let seed = 1; seed <= 20; seed++) {
+      const rand = seeded(seed * 977);
+      const joined = K.blank(n).map(() => rand() < 0.5);
+      const all = K.lines(n, joined);
+      assert.equal(all.reduce((sum, l) => sum + l.length, 0), 4 * n * n);
+      for (const l of all) {
+        for (const [x, y, dx, dy] of l) {
+          assert.ok(x > 0 && y > 0 && x < n * K.CELL && y < n * K.CELL && Math.abs(Math.hypot(dx, dy) - 1) < 1e-9);
+        }
+        assert.match(K.path(l), /^M[\d. ]+(C[-\d. ]+)+Z$/);
+      }
+    }
+  }
+  const [p, q] = K.lines(5, K.blank(5).map(() => true))[0].slice(1); // joined all round, a line runs straight on through the crossings
+  assert.ok(Math.abs((q[0] - p[0]) * p[3] - (q[1] - p[1]) * p[2]) < 1e-9 && (q[0] - p[0]) * p[2] > 0);
+  const two = K.tap(3, K.blank(3), K.gateAt(3, 0, 0, true), false);
+  assert.equal(K.lines(3, two).length, 8, "two rings become one figure of eight");
+});
+
+test("kolam: the mirror gives a gate its twins, and tapping twice changes nothing", () => {
+  const K = require("../site/js/kolam-logic.js");
+  assert.equal(K.twins(3, K.gateAt(3, 0, 0, true)).length, 4);
+  assert.equal(K.twins(3, K.gateAt(3, 1, 0, true)).length, 2, "on the middle row");
+  for (const n of K.SIZES) {
+    K.gates(n).forEach((_, i) => {
+      for (const t of K.twins(n, i)) assert.deepEqual(K.twins(n, t).sort(), K.twins(n, i).sort());
+      assert.deepEqual(K.tap(n, K.tap(n, K.blank(n), i, true), i, true), K.blank(n));
+    });
+    for (let seed = 1; seed <= 15; seed++) {
+      const joined = K.surprise(n, seeded(seed * 331));
+      assert.ok(K.lines(n, joined).length <= n, "a surprise has few lines");
+      joined.forEach((o, i) => K.twins(n, i).forEach((t) => assert.equal(joined[t], o, "the same on every side")));
+    }
+  }
+});

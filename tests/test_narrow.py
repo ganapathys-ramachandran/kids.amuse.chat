@@ -77,7 +77,7 @@ function next() {
       if (cards.some((c) => c.right > de.clientWidth)) cuts.push(`${book.className}: a card is off the page`);
       book.open = false;
     }
-    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "", "games/learnchess/index.html": "", "games/trace/index.html": "Skip ▶", "games/sudoku/index.html": "Put 9", "art/draw/index.html": "🧹 Clear", "art/mix/index.html": "💦 Wash the bowl", "art/number/index.html": "🧹 Again", "art/dots/index.html": "🎲 Another one", "art/flip/index.html": "Next page ▶" }[page]; // what a child taps next is on the screen, on a phone and in a car
+    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "", "games/learnchess/index.html": "", "games/trace/index.html": "Skip ▶", "games/sudoku/index.html": "Put 9", "art/draw/index.html": "🧹 Clear", "art/mix/index.html": "💦 Wash the bowl", "art/number/index.html": "🧹 Again", "art/dots/index.html": "🎲 Another one", "art/kolam/index.html": "🎲 Surprise", "art/flip/index.html": "Next page ▶" }[page]; // what a child taps next is on the screen, on a phone and in a car
     if (tap !== undefined) {
       const d = f.contentDocument, press = (label) => [...d.querySelectorAll("main button")].find((b) => b.getAttribute("aria-label") === label || b.textContent === label);
       for (const label of page.includes("maze") ? ["up", "left", "up", "right", "up", "down", "up", "left", "up", "right"] : []) press(`Add step: ${label}`).click(); // a long program
@@ -441,6 +441,7 @@ const out = [], pages = {
   "art/draw/index.html#lesson": [".sketch", ".pad", ".idea"],
   "art/flip/index.html": ["", ".flip-paper", ".swatches", ".art-line", ".flip-thumbs", ".flip-main"],
   "art/colour/index.html": [".thumb:nth-child(2)", ".colour-svg", ".swatches", ".paints", ".art-line"],
+  "art/kolam/index.html": ["", ".kolam-pad", ".kolam-top", ".kolam-line", ".kolam-buttons"],
   "art/mix/index.html": ["", ".mix-bowl", ".mix-finds", ".mix-line", ".mix-pots"],
   "art/number/index.html": ["", ".number-pad", ".number-keys", ".number-line", ".number-buttons"],
   "art/number/index.html#make": [".number-buttons .btn:nth-child(2)", ".number-pad", ".number-keys", ".number-line", ".row-buttons"],
