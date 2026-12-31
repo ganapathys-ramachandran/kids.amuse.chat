@@ -3890,6 +3890,54 @@
   "sound": "gùxiāng",
   "emoji": "🏡",
   "meaning": "home town"
+ },
+ {
+  "lang": "zh",
+  "set": "body",
+  "word": "眼睛",
+  "sound": "yǎnjing",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "zh",
+  "set": "body",
+  "word": "耳朵",
+  "sound": "ěrduo",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "zh",
+  "set": "body",
+  "word": "鼻子",
+  "sound": "bízi",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "zh",
+  "set": "body",
+  "word": "嘴巴",
+  "sound": "zuǐba",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "zh",
+  "set": "body",
+  "word": "手",
+  "sound": "shǒu",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "zh",
+  "set": "body",
+  "word": "腿",
+  "sound": "tuǐ",
+  "emoji": "🦵",
+  "meaning": "leg"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

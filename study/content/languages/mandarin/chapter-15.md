@@ -82,7 +82,7 @@ Read the word from the poem. What does it mean? 🌙
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it together 🏠](#c15home)
 → [Chapter 15 start](#mandarin15)
-→ [More games 🎮](#games3)
+→ [More games 🎮](#games4)
 
 ## c15home
 
@@ -144,16 +144,16 @@ How many beats are in each line?
 
 Correct! ✅ Count them on one hand. ✋
 
-🎓 You finished Idly's whole school! *Idly went home with a lantern, a poem, and a cousin's address.* Look for 人, 口 or 大 on a sign or a packet today. **再见！** (*zàijiàn*), see you again! 👋
+*The moon went behind a cloud. Then the door opened. "Still sitting?" somebody laughed. "Up, up, up!" To be continued…*
 
+→ [Chapter 16 ▶](#mandarin16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
 Not quite! Count again on one hand: five!
 
-🎓 You finished Idly's whole school! *Idly went home with a lantern, a poem, and a cousin's address.* Look for 人, 口 or 大 on a sign or a packet today. **再见！** (*zàijiàn*), see you again! 👋
+*The moon went behind a cloud. Then the door opened. "Still sitting?" somebody laughed. "Up, up, up!" To be continued…*
 
+→ [Chapter 16 ▶](#mandarin16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

@@ -281,14 +281,11 @@ test("languages: the same words in each, no duplicates, in their own script", ()
   const langs = [...new Set(WORDS.map((w) => w.lang))];
   assert.deepEqual(langs.sort(), Object.keys(SCRIPT).sort());
   const OWN = ["story", "poem"]; // each language has its own
-  const LATER = ["body"]; // chapter 16: all but Mandarin have it so far
-  const later = (l) => WORDS.filter((w) => w.lang === l && LATER.includes(w.set)).map((w) => w.meaning);
-  for (const l of langs) if (later(l).length) assert.deepEqual(later(l), later("ta"), `${l}: the same body words`);
-  const meanings = (l) => WORDS.filter((w) => w.lang === l && !OWN.includes(w.set) && !LATER.includes(w.set)).map((w) => `${w.set}:${w.meaning}`);
+  const meanings = (l) => WORDS.filter((w) => w.lang === l && !OWN.includes(w.set)).map((w) => `${w.set}:${w.meaning}`);
   for (const l of langs) {
     assert.deepEqual(meanings(l), meanings("ta"), `${l} teaches the same words`);
     const own = WORDS.filter((w) => w.lang === l);
-    const once = own.filter((w) => !(LATER.includes(w.set) && own.some((o) => o.set === "poem" && o.word === w.word && o.meaning === w.meaning))); // Spanish's mano comes back from the poem
+    const once = own.filter((w) => !(w.set === "body" && own.some((o) => o.set === "poem" && o.word === w.word && o.meaning === w.meaning))); // Spanish's mano comes back from the poem
     assert.equal(new Set(once.map((w) => w.word)).size, once.length, `${l}: no word twice`);
     for (const w of own) {
       // Some names are two words; sentences may also have commas and question marks.

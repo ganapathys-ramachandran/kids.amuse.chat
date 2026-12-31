@@ -27,6 +27,7 @@
   "zhJoining",
   "zhStory",
   "zhPoem",
+  "zhBody",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -588,6 +589,42 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "Grandma says!",
+   "hub": "mandarin16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "眼睛",
+    "耳朵",
+    "鼻子"
+   ],
+   "scenes": [
+    "mandarin16",
+    "c16a",
+    "c16b",
+    "c16c",
+    "c16d",
+    "c16game",
+    "c16home",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -626,7 +663,7 @@
   },
   "games1": {
    "say": [
-    "Games first? My favourite way to learn! 🎮 These five are the easiest."
+    "Games first? My favourite way to learn! 🎮 These four are the easiest."
    ],
    "replies": [
     {
@@ -646,10 +683,6 @@
      "to": "c4game"
     },
     {
-     "label": "🔢 One to ten",
-     "to": "c5game"
-    },
-    {
      "label": "More games ▶",
      "to": "games2"
     },
@@ -665,6 +698,10 @@
    ],
    "replies": [
     {
+     "label": "🔢 One to ten",
+     "to": "c5game"
+    },
+    {
      "label": "🐾 Animal friends",
      "to": "c6game"
     },
@@ -675,14 +712,6 @@
     {
      "label": "🌈 Colours",
      "to": "c8game"
-    },
-    {
-     "label": "💬 Little sentences",
-     "to": "c9game"
-    },
-    {
-     "label": "🏃 Who's doing what?",
-     "to": "c10game"
     },
     {
      "label": "More games ▶",
@@ -696,9 +725,17 @@
   },
   "games3": {
    "say": [
-    "The trickiest ones! 🎮 Take your time. Nobody is counting."
+    "Whole sentences now! 🎮 Take your time. Nobody is counting."
    ],
    "replies": [
+    {
+     "label": "💬 Little sentences",
+     "to": "c9game"
+    },
+    {
+     "label": "🏃 Who's doing what?",
+     "to": "c10game"
+    },
     {
      "label": "🔎 Question words",
      "to": "c11game"
@@ -707,6 +744,21 @@
      "label": "⏳ Past, now or later?",
      "to": "c12game"
     },
+    {
+     "label": "More games ▶",
+     "to": "games4"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
+    }
+   ]
+  },
+  "games4": {
+   "say": [
+    "The trickiest ones! 🎮 And one where you have to touch your nose."
+   ],
+   "replies": [
     {
      "label": "🧩 Join two ideas",
      "to": "c13game"
@@ -720,6 +772,10 @@
      "to": "c15game"
     },
     {
+     "label": "👃 Grandma says!",
+     "to": "c16game"
+    },
+    {
      "label": "The first games",
      "to": "games1"
     },
@@ -731,7 +787,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -824,7 +880,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: join ideas, read a very old story, and meet a poem about the moon."
+    "🌳 **High**: join ideas, read a very old story, meet a poem about the moon, and then get up and play!"
    ],
    "replies": [
     {
@@ -838,6 +894,10 @@
     {
      "label": "Chapter 15 · Moon poem",
      "to": "mandarin15"
+    },
+    {
+     "label": "Chapter 16 · Grandma says!",
+     "to": "mandarin16"
     },
     {
      "label": "🎲 Mixed bag",
@@ -2409,7 +2469,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games1"
+     "to": "games2"
     }
    ]
   },
@@ -3500,7 +3560,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -3772,7 +3832,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -4593,7 +4653,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -4861,7 +4921,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5152,7 +5212,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5287,7 +5347,305 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ Count them on one hand. ✋",
-    "🎓 You finished Idly's whole school! *Idly went home with a lantern, a poem, and a cousin's address.* Look for 人, 口 or 大 on a sign or a packet today. **再见！** (*zàijiàn*), see you again! 👋"
+    "*The moon went behind a cloud. Then the door opened. \"Still sitting?\" somebody laughed. \"Up, up, up!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "mandarin16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Count again on one hand: five!",
+    "*The moon went behind a cloud. Then the door opened. \"Still sitting?\" somebody laughed. \"Up, up, up!\" To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "mandarin16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "mandarin16": {
+   "say": [
+    "📖 **Chapter 16: Grandma says!**",
+    "*It was Bao's grandma, with her sleeves rolled up. \"You've read enough,\" she said. \"Now we play!\"*",
+    "Get up, please! 🧍 For this one you need all of you, from your nose to your toes."
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    "Say each word, and touch it!",
+    {
+     "list": [
+      "**眼睛** (*yǎnjing*) · eye 👁️",
+      "**耳朵** (*ěrduo*) · ear 👂",
+      "**鼻子** (*bízi*) · nose 👃",
+      "**嘴巴** (*zuǐba*) · mouth 👄"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "And the rest of me? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    {
+     "list": [
+      "**手** (*shǒu*) · hand ✋",
+      "**腿** (*tuǐ*) · leg 🦵"
+     ]
+    },
+    "You've drawn **手** before! And look at its friends, **目** (eye) and **口** (mouth). Long ago, all three were little drawings of the real thing. 🖌️"
+   ],
+   "replies": [
+    {
+     "label": "And the nose? ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    "Here's a nose secret! 👃",
+    "**自** (*zì*) was once a drawing of a nose. Today it means *myself*. And you can still find it, sitting on top of the word for nose: **鼻**.",
+    {
+     "who": "vada",
+     "text": "So *myself* is a nose? Then I have a very round self. 🕵️"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Now the magic words ▶",
+     "to": "c16d"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16d": {
+   "say": [
+    "What does Grandma say when we play?",
+    {
+     "list": [
+      "**摸鼻子！** (*mō bízi*) · Touch your nose! 👃",
+      "**拍手！** (*pāi shǒu*) · Clap your hands! 👏",
+      "**闭上眼睛！** (*bìshang yǎnjing*) · Close your eyes! 😌"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Point to it on yourself first. Then tap! 👃",
+    {
+     "widget": "zhBody"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games4"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** One of you is Grandma. **奶奶说** (*nǎinai shuō*) means *Grandma says*. *奶奶说:* **拍手！** Everybody claps. But without *奶奶说*, nobody moves! Then swap, and go faster.",
+    {
+     "who": "bao",
+     "text": "In Hong Kong, it's the *teacher* who says it! 🤍"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 **自** means *myself*. What was it a drawing of, long ago?"
+   ],
+   "replies": [
+    {
+     "label": "A nose",
+     "to": "c16q1Yes"
+    },
+    {
+     "label": "A teapot",
+     "to": "c16q1No"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ A nose! Can you see it on top of 鼻?"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Though some noses do drip a little. It was a nose, and it still sits on top of 鼻."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "Which one do you hear with?"
+   ],
+   "replies": [
+    {
+     "label": "眼睛 (yǎnjing)",
+     "to": "c16q2No"
+    },
+    {
+     "label": "耳朵 (ěrduo)",
+     "to": "c16q2Yes"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 耳朵, ěrduo. Give them a little wiggle. 👂"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Those are your eyes, and they're very quiet. You hear with your 耳朵 (ěrduo)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "mandarin16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "Grandma says: 拍手！ What do you do?"
+   ],
+   "replies": [
+    {
+     "label": "Clap my hands",
+     "to": "c16q3Yes"
+    },
+    {
+     "label": "Close my eyes",
+     "to": "c16q3No"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And that clapping was for you. 👏",
+    "🎓 And you finished Idly's whole school! *Idly went home with a lantern, a poem, and a cousin's address.* Play it with somebody today. **再见！** (*zàijiàn*), see you again! 👋"
    ],
    "replies": [
     {
@@ -5300,11 +5658,11 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Count again on one hand: five!",
-    "🎓 You finished Idly's whole school! *Idly went home with a lantern, a poem, and a cousin's address.* Look for 人, 口 or 大 on a sign or a packet today. **再见！** (*zàijiàn*), see you again! 👋"
+    "Not quite! For your eyes she says 闭上眼睛！ This one is for your hands, 手. Clap! 👏",
+    "🎓 And you finished Idly's whole school! *Idly went home with a lantern, a poem, and a cousin's address.* Play it with somebody today. **再见！** (*zàijiàn*), see you again! 👋"
    ],
    "replies": [
     {

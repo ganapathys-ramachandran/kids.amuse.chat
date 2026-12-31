@@ -61,7 +61,7 @@ Read the sentence. What's happening? 🏃
 → [Chapter 10 quiz ▶](#c10q1)
 → [Try it together 🏠](#c10home)
 → [Chapter 10 start](#mandarin10)
-→ [More games 🎮](#games2)
+→ [More games 🎮](#games3)
 
 ## c10home
 

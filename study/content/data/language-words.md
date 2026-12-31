@@ -495,3 +495,9 @@ English readers. A fluent reader is welcome to check and add more.
 | zh | poem | 举头 | jǔ tóu | 🙆 | lift your head |
 | zh | poem | 低头 | dī tóu | 🙇 | lower your head |
 | zh | poem | 故乡 | gùxiāng | 🏡 | home town |
+| zh | body | 眼睛 | yǎnjing | 👁️ | eye |
+| zh | body | 耳朵 | ěrduo | 👂 | ear |
+| zh | body | 鼻子 | bízi | 👃 | nose |
+| zh | body | 嘴巴 | zuǐba | 👄 | mouth |
+| zh | body | 手 | shǒu | ✋ | hand |
+| zh | body | 腿 | tuǐ | 🦵 | leg |

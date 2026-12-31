@@ -444,7 +444,7 @@
     games[`${lang}Joining`] = wordGame(lang, "joining", "Glue words 🧩");
     games[`${lang}Story`] = wordGame(lang, "story", "What happened? 📖");
     games[`${lang}Poem`] = wordGame(lang, "poem", "Words from the poem 📜");
+    games[`${lang}Body`] = wordGame(lang, "body", "Head to toe 👃");
   }
-  for (const lang of ["ta", "hi", "sa", "es", "de"]) games[`${lang}Body`] = wordGame(lang, "body", "Head to toe 👃"); // a language joins when its own chapter 16 is there
   root.IdlyGames = games;
 })(typeof window !== "undefined" ? window : undefined);

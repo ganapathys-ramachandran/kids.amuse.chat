@@ -55,7 +55,7 @@
   "kind": "words",
   "set": "body",
   "name": "👃 Head to toe",
-  "langs": "ta hi sa es de"
+  "langs": "ta hi sa es de zh"
  },
  {
   "kind": "lines",
