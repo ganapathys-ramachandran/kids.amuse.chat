@@ -167,6 +167,28 @@
       }
       assert(/You knew 4 straight away/.test(lastBubble()), lastBubble());
     });
+    test("🙋 Quiz Vadai: three guesses, never the same number twice, and the third is sure", async () => {
+      const guessed = () => Number((/^Is it number (\d)\?$/.exec(lastBubble()) || [])[1]);
+      await tap("Quiz Vadai");
+      for (const nopes of [0, 1, 2]) {
+        await tap("Got one");
+        await tap("said them");
+        const seen = [guessed()];
+        for (let i = 0; i < nopes; i++) {
+          await tap("Nope");
+          if (i < 1) seen.push(guessed());
+        }
+        assert(seen.every((n) => n >= 1 && n <= 3) && new Set(seen).size === seen.length, seen.join());
+        if (nopes < 2) await tap("Yes!");
+        else assert($$(".bubble").slice(-2)[0].textContent.includes(`Then it's number ${6 - seen[0] - seen[1]}!`), $$(".bubble").slice(-2)[0].textContent);
+        assert(/somebody near you/.test(lastBubble()) && labels().length === 2, lastBubble());
+        if (nopes < 2) await tap("Quiz Vadai again");
+      }
+      await tap("More questions");
+      const r = row();
+      assert(r, lastBubble());
+      await tap(r.right);
+    });
     test("every question gets asked, and its answer is accepted", async () => {
       await tap("Pick a topic");
       await tap("Surprise me");
