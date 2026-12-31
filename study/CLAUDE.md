@@ -69,10 +69,10 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 
 ## Lessons 3-5: Maths, Science, Languages (Tamil, Hindi, Sanskrit) (2026-12-13; user: "still maths and science are in the kitchen. add that
    as well", "how about adding learning tamil language. sanskrit language and other languages")
-- Maths and Science have 16 chapters, each language 15. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
+- Maths and Science have 17 chapters, each language 15. The first nine come in 3 parts or classes of 3 (`menuA/B/C`). Chapters 4-9 of Maths and Science added 2026-12-14 (user: "maths and science chapters").
   - Maths (Vadai): 1 times tables as rows, 2 fractions, 3 patterns/odd/even; then one mystery (Pongal's golden spoon; a crow took it):
     4 place value, 5 division + remainder, 6 rupees and change, 7 the clock, 8 shapes, 9 tally + bar chart. Those are Beginner; since 2026-12-27
-    (user: "beginner intermediate and high") Intermediate = 10 percentages, 11 area/perimeter, 12 below zero; High = 13 x, 14 angles, 15 chance, 16 averages (2026-12-30: a true sign that doesn't tell all; whole-number averages that are never one of the bars).
+    (user: "beginner intermediate and high") Intermediate = 10 percentages, 11 area/perimeter, 12 below zero; High = 13 x, 14 angles, 15 chance, 17 the calendar (2026-12-30: remainders, why a birthday moves on by a day, 29 February), 16 averages (2026-12-30: a true sign that doesn't tell all; whole-number averages that are never one of the bars).
     Since 2026-12-30 chapters 1-9 have one, too, and so do Science 1 and 9, Coding (`c<n>home`) and AI (`l<n>home`): every chapter there is (`TogetherTests`): things every home has, no cooking.
     Chapters 10-15 each have a 🏠 "Do it together" scene (`c<n>home`) for the parent and child, away from the screen.
   - Science (Poori): 1 solid/liquid/gas (steam makes Poori puff), 2 sink or float (prediction), 3 seeds, 4 magnets, 5 light and shadow,

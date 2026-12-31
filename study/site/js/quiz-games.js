@@ -131,6 +131,10 @@
     }
     if (round.blocks) return crates(round.blocks);
     if (round.clock) return clockFace(round.clock);
+    if (round.week !== undefined) { // the days, with today lit
+      return el("div", { className: "quiz-week", role: "img", "aria-label": `The week, with ${Q.DAYS[round.week]} marked` },
+        ...Q.DAYS.map((d, i) => el("span", { textContent: d.slice(0, 3), className: i === round.week ? "on" : "" })));
+    }
     if (round.shape) return flatShape(round.shape);
     if (round.floor) return tiledFloor(round.floor);
     if (round.angle) return turnPieces(round.angle);
@@ -399,6 +403,7 @@
     bendGame: quiz("Bounce or bend? 💡", "Off something shiny, it bounces. Through something clear, it bends.", things("bend", "what does the light do?"), "Brilliant! 🎉"),
     atomGame: quiz("How many kinds? ⚛️", "One kind of atom is an element.", things("atoms", "how many kinds of atom?"), "Small atoms, big brain! 🎉"),
     averageGame: quiz("Level the bags 🛍️", "Put them all together, then share them out fairly.", (rand) => Q.averages(rand), "On average, you're brilliant! 🎉"),
+    dayGame: quiz("Which day is it? 📅", "Take out the whole weeks, then walk on.", (rand) => Q.days(rand), "You could run a calendar! 🎉"),
     testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),
     lifeGame: inOrder("Munch grows up 🦋", "Tap the steps in order, from the egg on.", "life", "Up, up and away! 🎉",

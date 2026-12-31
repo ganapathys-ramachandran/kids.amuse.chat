@@ -145,7 +145,7 @@ test("maths 10-15: the marked answer is right, and the only right one, in hundre
 // Every game there is, as [name, rounds].
 function everyGame(seed) {
   const rand = seeded(seed);
-  const out = ["trays", "slices", "trails", "places", "shares", "changes", "clocks", "shapes", "charts", "percents", "areas", "temps", "boxes", "angles", "chances", "averages"].map((g) => [g, Q[g](rand)]);
+  const out = ["trays", "slices", "trails", "places", "shares", "changes", "clocks", "shapes", "charts", "percents", "areas", "temps", "boxes", "angles", "chances", "averages", "days"].map((g) => [g, Q[g](rand)]);
   for (const set of new Set(THINGS.map((r) => r.set))) out.push([set, Q.groups(THINGS, set, "which?", rand)]);
   for (const [, l] of LESSONS) {
     for (const set of new Set(WORDS.filter((r) => r.lang === l).map((r) => r.set))) out.push([`${l} ${set}`, Q.words(WORDS, l, set, rand)]);
@@ -171,7 +171,7 @@ test("a wrong answer always gets help of its own, short, and never the answer it
 test("the help knows the usual slips, and its own sums are right", () => {
   const seen = new Set();
   for (let seed = 1; seed < 400; seed++) {
-    for (const [, rounds] of everyGame(seed).slice(0, 16)) for (const r of rounds) r.tips.forEach((tip, i) => {
+    for (const [, rounds] of everyGame(seed).slice(0, 17)) for (const r of rounds) r.tips.forEach((tip, i) => {
       for (const [, a, op, b, c] of tip.matchAll(/(?<![×+−] |\d)(\d+)°? ([+−×]) (\d+)°? = (\d+)/g)) {
         assert.equal({ "+": +a + +b, "−": a - b, "×": a * b }[op], Number(c), tip);
         seen.add(op);
@@ -192,6 +192,26 @@ test("maths: the clock says the time in words, and quarter to 1 comes after 12",
   assert.equal(said["4:30"], "It's 4:30, or half past 4.");
   assert.equal(said["12:45"], "It's 12:45, or quarter to 1.");
   assert.equal(said["9:00"], "It's 9:00, or 9 o'clock.");
+});
+
+test("maths 17: the day is the one a real calendar gives", () => {
+  const day = (d) => Q.DAYS[(d.getUTCDay() + 6) % 7];
+  const plus = (y, n) => new Date(Date.UTC(y, 5, 1 + n)); // from 1 June
+  for (let seed = 1; seed <= 200; seed++) {
+    const rounds = Q.days(seeded(seed));
+    wellFormed(rounds, 4);
+    rounds.forEach((r, k) => {
+      const from = Q.DAYS[r.week];
+      assert.ok(r.ask.includes(from));
+      // a real 1 June on that weekday, in a year with (or without) a 29 February before the next one
+      let y = 2001;
+      const leap = (x) => new Date(Date.UTC(x, 1, 29)).getUTCMonth() === 1;
+      while (day(plus(y, 0)) !== from || (k > 1 && leap(y + 1) !== (k === 3))) y++;
+      const n = k < 2 ? Number(r.ask.match(/in (\d+) days/)[1]) : 0;
+      assert.equal(right(r), day(k < 2 ? plus(y, n) : plus(y + 1, 0)), r.ask);
+      if (k < 2) assert.ok(n > 7 && n % 7, "more than a week, and never the same day");
+    });
+  }
 });
 
 test("maths 16: the average is what's left when the bags are levelled, one laddu at a time", () => {

@@ -135,16 +135,16 @@ Four friends eat 3 bananas each. An elephant eats 88. That's 100 bananas for 5 g
 
 Correct! ✅ One elephant can pull an average a very long way.
 
-🎓 You solved every case in Tiffin Town: 16 of them! *The next morning there was a new sign: "5 laddus in every bag. We counted!" And Dosai got three more.* **The end.** 🎉
+*The next morning there was a new sign: "5 laddus in every bag. We counted!" And Dosai got three more. "One for Idly's birthday," said Dosai. "It's on Friday, isn't it?" Is it? To be continued…*
 
+→ [Chapter 17 ▶](#maths17)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c16q3No @pongal
 
 Imagine the tummy ache! Nobody ate 20. One elephant can pull an average a very long way.
 
-🎓 You solved every case in Tiffin Town: 16 of them! *The next morning there was a new sign: "5 laddus in every bag. We counted!" And Dosai got three more.* **The end.** 🎉
+*The next morning there was a new sign: "5 laddus in every bag. We counted!" And Dosai got three more. "One for Idly's birthday," said Dosai. "It's on Friday, isn't it?" Is it? To be continued…*
 
+→ [Chapter 17 ▶](#maths17)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)

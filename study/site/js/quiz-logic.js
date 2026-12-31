@@ -297,6 +297,31 @@
     });
   }
 
+  /* Maths 17: days of the week. Whole weeks bring the same day back; only what is left over moves it on. Then a birthday, a year
+     later (365 = 52 weeks and 1 day), and once more with a 29 February in between (366: 2 days). */
+  const DAYS = Object.freeze(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
+  function days(rand) {
+    const later = (day, n) => DAYS[(day + n) % 7];
+    const starts = shuffle([0, 1, 2, 3, 4, 5, 6], rand);
+    return starts.slice(0, 4).map((week, k) => {
+      const day = DAYS[week];
+      const extra = k < 2 ? 1 + pick(rand, 4) : k - 1;
+      const right = later(week, extra);
+      const wrongs = [day, later(week, extra + 1), later(week, 6 + extra)];
+      if (k < 2) {
+        const weeks = k ? 2 + pick(rand, 3) : 1;
+        const n = weeks * 7 + extra;
+        return withOptions({ ask: `Today is ${day}. What day is it in ${n} days?`, week, why: `${n} days are ${weeks} ${weeks > 1 ? "weeks" : "week"} and ${extra} ${extra > 1 ? "days" : "day"}. So go on by ${extra} from ${day}: ${right}` },
+          right, wrongs, rand, `Take out the whole weeks first: ${weeks} × 7 = ${weeks * 7}. How many days are left? Start counting on the day after ${day}.`,
+          { [day]: `It's ${day} again after ${weeks * 7} days. But you need ${n}: walk on a bit more.` });
+      }
+      return withOptions({ ask: `Your birthday is on a ${day} this year. And next year? There's ${k === 2 ? "no" : "a"} 29 February in between.`, week,
+        why: k === 2 ? `365 days are 52 weeks and 1 day, so it moves on by one: ${right}` : `366 days are 52 weeks and 2 days, so it moves on by two: ${right}` },
+      right, wrongs, rand, k === 2 ? "A year is 52 weeks and 1 day. So how far does it move on?" : "With a 29 February it's 52 weeks and 2 days. So how far does it move on?",
+      { [day]: "It would be the same day after 52 whole weeks. But a year is a little longer than that." });
+    });
+  }
+
   /* Science: which group does each thing belong to? Rows: { set, emoji, name, group, why }. */
   function groups(rows, set, ask, rand, n = 6) {
     const own = rows.filter((r) => r.set === set);
@@ -362,7 +387,7 @@
         r.letter, own.map((o) => o.letter), rand, "", (w) => `${w} says “${own.find((o) => o.letter === w).sound}”.`));
   }
 
-  const api = { SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
+  const api = { DAYS, days, SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

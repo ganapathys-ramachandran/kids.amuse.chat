@@ -25,6 +25,7 @@
   "angleGame",
   "chanceGame",
   "averageGame",
+  "dayGame",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -664,6 +665,42 @@
     "c16q3Yes",
     "c16q3No"
    ]
+  },
+  {
+   "n": 17,
+   "title": "The wrong Friday",
+   "hub": "maths17",
+   "ends": [
+    "c17q3Yes",
+    "c17q3No"
+   ],
+   "solved": [
+    "c17game"
+   ],
+   "secrets": [],
+   "words": [
+    "remainder",
+    "leap year",
+    "29 February"
+   ],
+   "scenes": [
+    "maths17",
+    "c17a",
+    "c17b",
+    "c17c",
+    "c17d",
+    "c17home",
+    "c17game",
+    "c17q1",
+    "c17q1Yes",
+    "c17q1No",
+    "c17q2",
+    "c17q2Yes",
+    "c17q2No",
+    "c17q3",
+    "c17q3Yes",
+    "c17q3No"
+   ]
   }
  ],
  "scenes": {
@@ -694,7 +731,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 16 chapters in all."
+    "Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 17 chapters in all."
    ],
    "replies": [
     {
@@ -787,7 +824,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: a box called x, a map full of turns, a jar of luck, and a sign that may be lying. 🎁"
+    "🌳 **High**: a box called x, a map full of turns, a jar of luck, a sign that may be lying, and a birthday on the move. 🎁"
    ],
    "replies": [
     {
@@ -807,12 +844,12 @@
      "to": "maths16"
     },
     {
-     "label": "🎲 Mixed bag",
-     "to": "mixH"
+     "label": "Chapter 17 · Wrong Friday",
+     "to": "maths17"
     },
     {
-     "label": "🌿 Intermediate",
-     "to": "menuM"
+     "label": "🎲 Mixed bag",
+     "to": "mixH"
     },
     {
      "label": "All levels",
@@ -1044,7 +1081,7 @@
   "grownups": {
    "who": "pongal",
    "say": [
-    "Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance and averages.",
+    "Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance, averages and the calendar.",
     "The numbers change every time. From chapter 10 on, look for 🏠 **Do it together**: something small to try, away from the screen.",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
@@ -5752,7 +5789,299 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ One elephant can pull an average a very long way.",
-    "🎓 You solved every case in Tiffin Town: 16 of them! *The next morning there was a new sign: \"5 laddus in every bag. We counted!\" And Dosai got three more.* **The end.** 🎉"
+    "*The next morning there was a new sign: \"5 laddus in every bag. We counted!\" And Dosai got three more. \"One for Idly's birthday,\" said Dosai. \"It's on Friday, isn't it?\" Is it? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 17 ▶",
+     "to": "maths17"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16q3No": {
+   "who": "pongal",
+   "say": [
+    "Imagine the tummy ache! Nobody ate 20. One elephant can pull an average a very long way.",
+    "*The next morning there was a new sign: \"5 laddus in every bag. We counted!\" And Dosai got three more. \"One for Idly's birthday,\" said Dosai. \"It's on Friday, isn't it?\" Is it? To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 17 ▶",
+     "to": "maths17"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "maths17": {
+   "say": [
+    "📖 **Chapter 17: The wrong Friday**",
+    "*Friday. Pongal had a cake, balloons and eight little hats. \"Idly's birthday was on a Friday last year,\" said Pongal. \"So here we are!\" But nobody came. Not even Idly.*",
+    {
+     "who": "pongal",
+     "text": "Did they all forget? 🎈"
+    },
+    "Nobody forgot. Somebody moved the day! Hand me that calendar. 🔍"
+   ],
+   "replies": [
+    {
+     "label": "Look for the clue ▶",
+     "to": "c17a"
+    },
+    {
+     "label": "Chapter 17 quiz",
+     "to": "c17q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c17a": {
+   "say": [
+    "Every **7** days, the same day comes back. Friday, and 7 days later: Friday. 14 days later: Friday again!",
+    "So what about **10** days after a Friday? Take out the whole week: 10 − 7 = 3. Now walk 3 days on: Saturday, Sunday, **Monday**.",
+    "What's left when the whole weeks are out is called the **remainder**."
+   ],
+   "replies": [
+    {
+     "label": "Now try a whole year ▶",
+     "to": "c17b"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17b": {
+   "say": [
+    "A year has 365 days. And 52 weeks are 52 × 7 = **364** days.",
+    {
+     "who": "idly",
+     "text": "So there's one day left over!"
+    },
+    "And that's our thief! One extra day, so every birthday walks **one day on** each year. Friday last year, Saturday this year. The party is *tomorrow*, Pongal!",
+    {
+     "who": "pongal",
+     "text": "Phew! Then nobody touches the cake. 🎂"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Is it always one day? ▶",
+     "to": "c17c"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17c": {
+   "say": [
+    "Not always! The Earth needs about 365 days **and a quarter** to go once round the Sun. Four quarters make a whole day. So about every four years we get an extra one: **29 February**.",
+    "A year like that is a **leap year**. It has 366 days: 52 weeks and *two* days.",
+    "So when a 29 February comes in between, your birthday leaps over a day. *Hop!* 🐸"
+   ],
+   "replies": [
+    {
+     "label": "Which years are they? ▶",
+     "to": "c17d"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17d": {
+   "say": [
+    "Share the year by 4. Nothing left over? It's a leap year: **2028**, 2032, 2036. (A quarter is a tiny bit too much, so now and then one is left out. 2100 won't have a 29 February!)",
+    {
+     "who": "idly",
+     "text": "And if you're *born* on 29 February?"
+    },
+    "Then you grow up as fast as everybody else! Most years you choose: cake on 28 February, or on 1 March."
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c17game"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c17home"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17home": {
+   "say": [
+    "🏠 **Do it together:** make two fists, side by side. Start on the first knuckle: January. The dip after it: February. Next knuckle: March. Go on to December, without your thumbs.",
+    "Every month on a knuckle has 31 days! And July and August? Two knuckles, next to each other. ✊✊",
+    "Then find your birthday in this year's calendar. Which day will it be next year?"
+   ],
+   "replies": [
+    {
+     "label": "Play the game ▶",
+     "to": "c17game"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17game": {
+   "say": [
+    "Take out the whole weeks, then walk on. Which day is it? 📅",
+    {
+     "widget": "dayGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 17 quiz ▶",
+     "to": "c17q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c17home"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Today is Monday. What day is it in 9 days?"
+   ],
+   "replies": [
+    {
+     "label": "Wednesday",
+     "to": "c17q1Yes"
+    },
+    {
+     "label": "Monday",
+     "to": "c17q1No"
+    }
+   ]
+  },
+  "c17q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 7 days bring you back to Monday, and 2 more make Wednesday."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q2"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17q1No": {
+   "who": "pongal",
+   "say": [
+    "That's after 7 days. There are 2 left over: Tuesday, Wednesday!"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q2"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17q2": {
+   "who": "pongal",
+   "say": [
+    "Why does your birthday move on by a day each year?"
+   ],
+   "replies": [
+    {
+     "label": "One day is left over",
+     "to": "c17q2Yes"
+    },
+    {
+     "label": "The calendar is broken",
+     "to": "c17q2No"
+    }
+   ]
+  },
+  "c17q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 365 days are 52 whole weeks, and one more day."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q3"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17q2No": {
+   "who": "pongal",
+   "say": [
+    "It works very well! 365 days are 52 whole weeks and one more day. That one moves everything on."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c17q3"
+    },
+    {
+     "label": "Chapter 17 start",
+     "to": "maths17"
+    }
+   ]
+  },
+  "c17q3": {
+   "who": "pongal",
+   "say": [
+    "Which year has a 29 February?"
+   ],
+   "replies": [
+    {
+     "label": "2028",
+     "to": "c17q3Yes"
+    },
+    {
+     "label": "2030",
+     "to": "c17q3No"
+    }
+   ]
+  },
+  "c17q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ 2028 ÷ 4 = 507, and nothing is left over.",
+    "🎓 You solved every case in Tiffin Town: 17 of them! *On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: \"I wasn't wrong. I was early!\"* **The end.** 🎉"
    ],
    "replies": [
     {
@@ -5765,11 +6094,11 @@
     }
    ]
   },
-  "c16q3No": {
+  "c17q3No": {
    "who": "pongal",
    "say": [
-    "Imagine the tummy ache! Nobody ate 20. One elephant can pull an average a very long way.",
-    "🎓 You solved every case in Tiffin Town: 16 of them! *The next morning there was a new sign: \"5 laddus in every bag. We counted!\" And Dosai got three more.* **The end.** 🎉"
+    "Share 2030 by 4, and 2 are left over. But 2028 ÷ 4 = 507, with nothing left: that's a leap year.",
+    "🎓 You solved every case in Tiffin Town: 17 of them! *On Saturday everybody came. There were eight hats, one cake, and Pongal in the middle: \"I wasn't wrong. I was early!\"* **The end.** 🎉"
    ],
    "replies": [
     {

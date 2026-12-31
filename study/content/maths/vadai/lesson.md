@@ -3,11 +3,11 @@ lesson: maths
 start: start
 narrator: vada
 count: /study/maths
-widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame | averageGame | mixEasy | mixMiddle | mixHigh
+widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame | averageGame | dayGame | mixEasy | mixMiddle | mixHigh
 order: 1
 page: maths
 pageTitle: Lesson 3: Maths
-description: Maths detective stories on Amuse: times tables, fractions, big numbers, sharing, money, time, shapes and charts, then percentages, area, algebra, angles, chance and averages, with Vadai. Tap-only games for kids, free, no sign-up.
+description: Maths detective stories on Amuse: times tables, fractions, big numbers, sharing, money, time, shapes and charts, then percentages, area, algebra, angles, chance, averages and the calendar, with Vadai. Tap-only games for kids, free, no sign-up.
 face: vada
 subtitle: Lesson 3 · maths with Vadai
 subtitleShort: Maths
@@ -56,7 +56,7 @@ No scary sums here. Just clues, snacks and *you*.
 
 ## menu
 
-Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 16 chapters in all.
+Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 17 chapters in all.
 
 → [🌱 Beginner](#menuE)
 → [🌿 Intermediate](#menuM)
@@ -89,14 +89,14 @@ Pick a level! 🔍 Start at Beginner if you're new to detective work. There are 
 
 ## menuH
 
-🌳 **High**: a box called x, a map full of turns, a jar of luck, and a sign that may be lying. 🎁
+🌳 **High**: a box called x, a map full of turns, a jar of luck, a sign that may be lying, and a birthday on the move. 🎁
 
 → [Chapter 13 · A box called x](#maths13)
 → [Chapter 14 · Turning map](#maths14)
 → [Chapter 15 · The lucky jar](#maths15)
 → [Chapter 16 · The laddu sign](#maths16)
+→ [Chapter 17 · Wrong Friday](#maths17)
 → [🎲 Mixed bag](#mixH)
-→ [🌿 Intermediate](#menuM)
 → [All levels](#menu)
 
 ## mixE
@@ -196,7 +196,7 @@ Food friends came from all over the world for the Tiffin Town fair! 🎪
 
 ## grownups @pongal
 
-Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance and averages.
+Hello, grown-up! 👋 **Beginner** is times tables, fractions, division, money, time and shapes. **Intermediate** adds percentages, area and negative numbers. **High** adds algebra, angles, chance, averages and the calendar.
 
 The numbers change every time. From chapter 10 on, look for 🏠 **Do it together**: something small to try, away from the screen.
 
