@@ -9,6 +9,8 @@ On the same day, whole new games, stories and chapters come before small additio
 |---|---|---|---|---|
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |
+| 2026-12-30 | 🕊️ | The net that flew | caught! So they fly off, net and all | stories/panchatantra/net-that-flew/ |
+| 2026-12-30 | 🔢 | Hide a picture | make one, and hide it behind numbers | art/number/ |
 | 2026-12-30 | 🔐 | The locked lunch box | maths: how many ways to open it? | study/maths/ |
 | 2026-12-30 | 🟦 | Dots and boxes | close a box, and go again! | games/boxes/ |
 | 2026-12-30 | 🕺 | Wiggle time | up, up, up! Walk like a crab | fun/wiggle/ |
@@ -17,5 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 👯 | Spot the difference | two pictures: what has changed? | games/twins/ |
 | 2026-12-30 | 🎩 | Magic tricks | ten to learn, with their secrets | fun/magic/ |
 | 2026-12-30 | 🦁 | Six more to draw | a lion, an owl, a snail, step by step | art/draw/ |
-| 2026-12-30 | 💡 | The night of the lamps | Botty talks with 1s and 0s: Coding 11 | study/coding/ |
-| 2026-12-30 | 🐟 | Three Fish and a Net | a plan, a quick idea, and “we’ll see” | stories/panchatantra/three-fish/ |
