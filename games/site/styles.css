@@ -643,6 +643,8 @@ a.corner:hover { border-color: var(--accent); }
 @media (max-width: 34rem) {
   .chess-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
   .chess-modes .btn { padding: 0.35rem 0.4rem; font-size: 0.8rem; line-height: 1.25; border-radius: 14px; }
+  .chess-options:has(> .btn:nth-child(3):last-child) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; } /* who plays, in one row */
+  .chess-options > .btn:first-child:nth-last-child(3), .chess-options > .btn:first-child:nth-last-child(3) ~ .btn { padding-inline: 0.2rem; font-size: 0.8rem; }
   .chess-options:has(> :nth-child(6)) { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; } /* six pieces in one row */
   .chess-options > :nth-last-child(n + 6), .chess-options > :nth-last-child(n + 6) ~ * { padding: 0.3rem 0; font-size: 0.74rem; line-height: 1.3; border-radius: 12px; word-spacing: 100vw; }
 }
@@ -680,6 +682,7 @@ a.corner:hover { border-color: var(--accent); }
 .cb.pb { color: #222; text-shadow: 0 0 1px #fff; }
 .cb.sel { box-shadow: inset 0 0 0 4px var(--accent); }
 .cb.last { background-image: linear-gradient(rgba(255, 212, 59, 0.45), rgba(255, 212, 59, 0.45)); }
+.cb.dot { border-radius: 0; } /* .dot is another game's round button: a square has corners */
 .cb.dot::after { content: ""; width: 30%; height: 30%; border-radius: 50%; background: rgba(0, 0, 0, 0.28); position: absolute; }
 .cb.hit { box-shadow: inset 0 0 0 4px rgba(224, 49, 49, 0.75); }
 .chess > .cb.sel:focus-visible { box-shadow: inset 0 0 0 3px #1c1917, inset 0 0 0 9px var(--accent); }

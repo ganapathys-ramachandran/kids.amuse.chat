@@ -65,7 +65,7 @@
           if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < side / 3) return; // a finger that shakes while it taps
           const { from } = drag;
           if (view.selected !== from) tap(from);
-          drag.ghost = el("span", { className: "cb pw ghost-piece", "aria-hidden": "true", textContent: squares[from].textContent });
+          drag.ghost = el("span", { className: `cb ${C.colourOf(view.state.board[from]) === "w" ? "pw" : "pb"} ghost-piece`, "aria-hidden": "true", textContent: squares[from].textContent });
           drag.ghost.style.width = `${side}px`;
           stage.append(drag.ghost);
           draw(view);

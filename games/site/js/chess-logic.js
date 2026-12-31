@@ -191,9 +191,10 @@
   // What to say when a tap does nothing, so that nobody is left wondering. from: the piece that's picked, or -1.
   function nudge(s, from, to) {
     const there = s.board[to];
+    const mine = s.turn === "w" ? "white" : "black";
     if (from >= 0) return `Your ${NAMES[s.board[from].toUpperCase()]} can't go there. The squares with a dot or a red edge are open to it.`;
-    if (there) return `That ${NAMES[there.toUpperCase()]} isn't yours. You play the white ones: tap one of those first.`;
-    return "First tap one of your white pieces. Then tap where it should go.";
+    if (there) return `That ${NAMES[there.toUpperCase()]} isn't yours. You play the ${mine} ones: tap one of those first.`;
+    return `First tap one of your ${mine} pieces. Then tap where it should go.`;
   }
 
   function insufficient(board) {
@@ -311,15 +312,29 @@
       - ((a.capture ? VALUE[a.capture.toUpperCase()] * 10 - VALUE[a.piece.toUpperCase()] : 0) + (a.promo ? 800 : 0)));
   }
 
-  // Score for the side to move (negamax with alpha-beta).
-  function search(s, depth, alpha, beta, ply) {
+  // Let every exchange finish before counting the pieces, or a queen that takes a guarded pawn looks clever.
+  function settled(s, alpha, beta) {
+    const now = (s.turn === "w" ? 1 : -1) * evaluate(s.board);
+    if (now >= beta) return now;
+    let best = now;
+    for (const m of order(legalMoves(s).filter((x) => x.capture))) {
+      const v = -settled(makeMove(s, m), -beta, -Math.max(alpha, best));
+      if (v > best) best = v;
+      if (best >= beta) break;
+    }
+    return best;
+  }
+
+  // Score for the side to move (negamax with alpha-beta). leaf: how to judge the place where the looking ahead stops.
+  function search(s, depth, alpha, beta, ply, leaf = null) {
     const moves = legalMoves(s);
     if (!moves.length) return inCheck(s) ? -MATE + ply : 0;
     if (s.half >= 100 || insufficient(s.board)) return 0;
+    if (depth === 0 && leaf) return leaf(s, alpha, beta);
     if (depth === 0) return (s.turn === "w" ? 1 : -1) * evaluate(s.board);
     let best = -Infinity;
     for (const m of order(moves)) {
-      const v = -search(makeMove(s, m), depth - 1, -beta, -alpha, ply + 1);
+      const v = -search(makeMove(s, m), depth - 1, -beta, -alpha, ply + 1, leaf);
       if (v > best) best = v;
       if (v > alpha) alpha = v;
       if (alpha >= beta) break;
@@ -327,7 +342,7 @@
     return best;
   }
 
-  const BOTTIES = Object.freeze({ gentle: { depth: 1, slack: 120, label: "🌱 Gentle Botty" }, clever: { depth: 3, slack: 0, label: "🤖 Clever Botty" } });
+  const BOTTIES = Object.freeze({ gentle: { depth: 1, slack: 120, label: "🌱 Gentle Botty", short: "🌱 Gentle" }, clever: { depth: 3, slack: 0, label: "🤖 Clever Botty", short: "🤖 Clever" } });
 
   // Botty's move. Gentle Botty looks one move ahead and picks among the good-enough moves (so it
   // makes friendly mistakes, but always takes a checkmate); Clever Botty looks three moves ahead.
@@ -342,9 +357,28 @@
     return fine[pick(rand, fine.length)].m;
   }
 
+  // What to suggest to a child: a move that is about as good as the best, and of those the one a teacher would show first
+  // (the middle of the board, new pieces into the game, castling; not the queen too early, nor a pawn at the edge).
+  function advice(s) {
+    const scored = legalMoves(s).map((m) => ({ m, v: -search(makeMove(s, m), 1, -Infinity, Infinity, 1, settled) }));
+    if (!scored.length) return null;
+    const top = Math.max(...scored.map((x) => x.v));
+    const home = s.turn === "w" ? 7 : 0;
+    const lesson = ({ from, to, piece, castle }) => {
+      const k = piece.toUpperCase();
+      const c = to % 8;
+      if (castle) return 80;
+      if (k === "P") return (c === 3 || c === 4) && Math.abs(from - to) === 16 ? 60 : c < 2 || c > 5 ? -20 : 0;
+      if (k === "N" || k === "B") return Math.floor(from / 8) === home ? 50 : 0;
+      return s.full < 9 ? -50 : 0;
+    };
+    const near = scored.filter((x) => (top > MATE / 2 ? x.v === top : x.v >= top - 40));
+    return near.reduce((a, b) => (b.v + lesson(b.m) > a.v + lesson(a.m) ? b : a)).m;
+  }
+
   const api = {
     START, VALUE, NAMES, TIPS, PUZZLES, BOTTIES, MATE, colourOf, other, sqName, sqIndex, fromFEN, attacked, inCheck,
-    pieceMoves, makeMove, legalMoves, whyNot, nudge, status, describe, starHunt, matingMoves, evaluate, search, bottyMove,
+    pieceMoves, makeMove, legalMoves, whyNot, nudge, status, describe, starHunt, matingMoves, evaluate, search, bottyMove, advice,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.ChessLogic = api;

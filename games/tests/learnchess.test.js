@@ -85,6 +85,7 @@ test("learn chess: a tap that does nothing gets an answer", () => {
   const s = L.position(L.LESSONS[0].game.fen);
   assert.match(C.nudge(s, -1, sq("h5")), /First tap one of your white/);
   assert.match(C.nudge(s, -1, sq("d7")), /That pawn isn't yours/);
+  assert.match(C.nudge({ ...s, turn: "b" }, -1, sq("h5")), /First tap one of your black/);
   assert.match(C.nudge(s, sq("d2"), sq("h5")), /Your pawn can't go there/);
 });
 
@@ -111,4 +112,13 @@ test("learn chess: the first game is gentle: even taking turns at random wins it
     wins += L.outcome(game.kind, s) === "w" ? 1 : 0;
   }
   assert.ok(wins >= 5, `${wins} of 60`);
+});
+
+test("advice for a child: the middle first, new pieces next, and always the checkmate or the free piece", () => {
+  let s = C.fromFEN(C.START);
+  assert.ok(["e4", "d4"].includes(C.sqName(C.advice(s).to)), C.describe(C.advice(s)));
+  s = C.fromFEN("rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2");
+  assert.notEqual(C.advice(s).piece, "q", "the queen stays at home");
+  for (const p of C.PUZZLES.slice(0, 5)) assert.equal(C.status(C.makeMove(C.fromFEN(p.fen), C.advice(C.fromFEN(p.fen)))), "checkmate");
+  assert.equal(C.describe(C.advice(C.fromFEN("4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1"))), "knight c3 → d5, takes the queen");
 });

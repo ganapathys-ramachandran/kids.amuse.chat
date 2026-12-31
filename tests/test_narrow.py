@@ -220,6 +220,8 @@ function next() {
         b.click();
         const low = d.querySelector(".chess").getBoundingClientRect().bottom;
         if (low > 554) cuts.push(`${b.textContent}: the board ends at ${Math.round(low)}`);
+        const tops = new Set([...d.querySelectorAll(".chess-options > *")].map((x) => Math.round(x.getBoundingClientRect().top)));
+        if (tops.size > 1) cuts.push(`${b.textContent}: its choices take ${tops.size} rows`);
       }
     }
     if (page === "games/learnchess/index.html") { // Botty's words, all of the board and its buttons, on a small phone, in every lesson

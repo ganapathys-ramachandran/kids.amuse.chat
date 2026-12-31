@@ -2338,6 +2338,41 @@
       eq(CG.state().board, start);
       noNull();
     });
+    const chessSays = () => $(".bot-line", stage).textContent;
+    const step = (from, to) => { sq(CL.sqIndex(from)).click(); sq(CL.sqIndex(to)).click(); };
+    test("a hint in the whole game: first only the piece, then where it would go", async () => {
+      button("New game 🔄").click();
+      button("💡 Hint").click();
+      eq([$$(".cb.look", stage).length, $$(".cb.sel", stage).length], [1, 0]);
+      assert(/^💡 I'd move the glowing (pawn|knight)\. Where to\?/.test(chessSays()), chessSays());
+      const glows = $(".cb.look", stage).dataset.i;
+      button("💡 Hint").click();
+      eq([$(".cb.look", stage).dataset.i, $(".cb.sel", stage).dataset.i], [glows, glows], "the same piece, and now it's picked, too");
+      assert(/→ [a-h][1-8]/.test(chessSays()), chessSays());
+    });
+    test("two of us: White and Black in turn, and Botty keeps out of it", async () => {
+      button("👫 Two of us").click();
+      assert(/White's turn/.test(chessSays()), chessSays());
+      sq(CL.sqIndex("e7")).click();
+      assert(/You play the white ones/.test(chessSays()), chessSays());
+      step("f2", "f3");
+      eq([CG.state().turn, CG.busy()], ["b", false]);
+      assert(/Black's turn/.test(chessSays()), chessSays());
+      sq(CL.sqIndex("a2")).click();
+      assert(/You play the black ones/.test(chessSays()), chessSays());
+      button("💡 Hint").click();
+      eq(CL.colourOf(CG.state().board[$(".cb.look", stage).dataset.i]), "b", "a hint for the one whose turn it is");
+      step("e7", "e5");
+      eq($$(".cb.look", stage).length, 0);
+      button("↩️ Take back").click();
+      eq(CG.state().turn, "b", "one move back, not two");
+      step("e7", "e5");
+      step("g2", "g4");
+      step("d8", "h4");
+      assert(/Checkmate! 🎉 Black wins/.test(chessSays()), chessSays());
+      button("🤖 Clever").click();
+      assert(/You're White/.test(chessSays()), chessSays());
+    });
   }
 
   /* ---------- Puzzle of the day (Sudoku, Snail trail, Paati's quilt) ---------- */

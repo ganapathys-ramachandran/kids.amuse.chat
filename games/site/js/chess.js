@@ -1,5 +1,6 @@
 // Chess corner: ♞ Meet the pieces (collect stars to learn how each piece moves), 🧩 Mate in one
-// (puzzles), and 🤖 Play Botty (a full game against Gentle or Clever Botty). Tap a piece, then a square, or drag it there.
+// (puzzles), and 🤖 Play Botty (a full game against Gentle or Clever Botty, or 👫 two people
+// on one screen). Tap a piece, then a square, or drag it there.
 // Nothing is saved.
 (function (root) {
   "use strict";
@@ -34,7 +35,7 @@
   let hintAt = -1;
   let busy = false;
   // Play Botty
-  let botty = "gentle";
+  let botty = "gentle"; // or "two": two people, White and Black in turn
   let past = [];
 
   function setMode(k) {
@@ -159,8 +160,8 @@
     last = null;
     stars = [];
     hintAt = -1;
-    options.replaceChildren(...Object.entries(C.BOTTIES).map(([k, v]) => {
-      const b = el("button", { type: "button", className: "btn small" + (k === botty ? "" : " ghost"), textContent: v.label });
+    options.replaceChildren(...[...Object.entries(C.BOTTIES).map(([k, v]) => [k, v.short]), ["two", "👫 Two of us"]].map(([k, label]) => {
+      const b = el("button", { type: "button", className: "btn small" + (k === botty ? "" : " ghost"), textContent: label });
       b.setAttribute("aria-pressed", String(k === botty));
       b.addEventListener("click", () => {
         if (busy) return;
@@ -171,18 +172,35 @@
     }));
     const undo = el("button", { type: "button", className: "btn ghost small", textContent: "↩️ Take back" });
     const fresh = el("button", { type: "button", className: "btn ghost small", textContent: "New game 🔄" });
+    const hint = el("button", { type: "button", className: "btn ghost small", textContent: "💡 Hint" });
+    hint.addEventListener("click", advise);
     undo.addEventListener("click", takeBack);
     fresh.addEventListener("click", () => !busy && startGame());
-    actions.replaceChildren(undo, fresh);
-    line.textContent = `You're White, ${C.BOTTIES[botty].label} is Black. Drag a piece, or tap it and then a square.`;
+    actions.replaceChildren(hint, undo, fresh);
+    line.textContent = botty === "two" ? `Sit side by side. One is White, one is Black. ${whose()}` : `You're White, ${C.BOTTIES[botty].label} is Black. Drag a piece, or tap it and then a square.`;
+    draw();
+  }
+
+  const whose = () => (state.turn === "w" ? "⚪ White's turn." : "⚫ Black's turn.");
+
+  /** 💡 First the piece to move, so there's still something to find; asked again, the square, too. */
+  function advise() {
+    if (!yourTurn()) return;
+    const m = C.advice(state);
+    const again = hintAt === m.from;
+    hintAt = m.from;
+    selected = again ? m.from : -1;
+    say(line, again ? `💡 I'd try the ${C.describe(m)}.` : `💡 I'd move the glowing ${C.NAMES[m.piece.toUpperCase()]}. Where to? Tap Hint again, and I'll tell you.`);
     draw();
   }
 
   function over() {
     const st = C.status(state);
     if (st === "play") return false;
-    if (st === "checkmate" && state.turn === "b") root.GamesUI.celebrate();
-    if (st === "checkmate") say(line, state.turn === "b" ? "♚ Checkmate! 🎉 You beat Botty!" : "♚ Checkmate. Botty wins this one! Tap New game for a rematch.");
+    const two = botty === "two";
+    if (st === "checkmate" && (two || state.turn === "b")) root.GamesUI.celebrate();
+    if (st === "checkmate" && two) say(line, `♚ Checkmate! 🎉 ${state.turn === "b" ? "White" : "Black"} wins. Shake hands, and swap sides?`);
+    else if (st === "checkmate") say(line, state.turn === "b" ? "♚ Checkmate! 🎉 You beat Botty!" : "♚ Checkmate. Botty wins this one! Tap New game for a rematch.");
     else if (st === "stalemate") say(line, "Stalemate! The side to move has no legal move but isn't in check. It's a draw. 🤝");
     else say(line, "It's a draw. 🤝 Not enough pieces left to checkmate (or 50 moves with no capture).");
     root.GamesUI.inSight(actions);
@@ -194,8 +212,10 @@
     state = C.makeMove(state, m);
     last = m;
     selected = -1;
+    hintAt = -1;
     draw();
     if (over()) return;
+    if (botty === "two") return say(line, `${whose()} ${C.inCheck(state) ? "Check! Protect your king." : `(${C.describe(m)}.)`}`);
     busy = true;
     line.textContent = `${C.inCheck(state) ? "Check! " : ""}Botty is thinking… 🤔`;
     root.setTimeout(() => {
@@ -214,8 +234,9 @@
     state = past.pop();
     last = null;
     selected = -1;
+    hintAt = -1;
     draw();
-    line.textContent = "Taken back. Try a different move!";
+    line.textContent = `Taken back. ${botty === "two" ? whose() : "Try a different move!"}`;
   }
 
   /* ---------- Tapping ---------- */
@@ -224,9 +245,9 @@
     if (busy || !state) return false;
     if (mode === "meet") return stars.length > 0;
     if (mode === "mate") return C.status(state) !== "checkmate";
-    return state.turn === "w" && C.status(state) === "play";
+    return (botty === "two" || state.turn === "w") && C.status(state) === "play";
   }
-  const isMine = (i) => Boolean(state.board[i]) && C.colourOf(state.board[i]) === "w";
+  const isMine = (i) => Boolean(state.board[i]) && C.colourOf(state.board[i]) === (mode === "play" ? state.turn : "w");
 
   function tap(i) {
     if (!yourTurn()) return;
