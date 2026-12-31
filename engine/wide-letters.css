@@ -1,0 +1,7 @@
+/* Only for the browser tests. GitHub's computers have wider letters than a Mac, and twice something that fitted here
+   stopped an update there (the chess board, the secret letter's buttons). So the tests use wide letters everywhere.
+   Verdana is found on a Mac and made a little wider still; Linux has none, and uses its own DejaVu Sans as it is. */
+@font-face { font-family: "Wide Letters"; src: local("Verdana"); font-weight: 100 500; size-adjust: 104%; }
+@font-face { font-family: "Wide Letters"; src: local("Verdana Bold"), local("Verdana-Bold"); font-weight: 600 900; size-adjust: 104%; }
+@font-face { font-family: "Wide Emoji"; src: local("Apple Color Emoji"); size-adjust: 125%; unicode-range: U+2190-2BFF, U+FE0F, U+1F000-1FAFF; }
+html, body, button { font-family: "Wide Emoji", "Wide Letters", "DejaVu Sans", "Amuse Letters", sans-serif; }

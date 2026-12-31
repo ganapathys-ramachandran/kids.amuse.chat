@@ -27,7 +27,7 @@ import headless  # noqa: E402
 CHATS = build.table(build.front_matter((SITE.parent / "content" / "chats.md").read_text(encoding="utf-8"), "chats.md")[1], "chats.md")
 HARNESS = """<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Fun browser tests</title><link rel="stylesheet" href="{css}"></head>
+<head><meta charset="utf-8"><title>Fun browser tests</title><link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{wide}"></head>
 <body data-tool="{id}" data-script="{script}">
   <section id="fun" class="fun-chat" data-tables="{tables}"></section>
   <pre id="results" data-status="running">[]</pre>
@@ -42,7 +42,7 @@ def harness_for(chat):
     files = [BROWSER / "spy.js", *(js / f"data-{n}.js" for n in chat["tables"].split()), js / "fun-logic.js", js / "fun-chat.js",
              js / f"{chat['script']}.js", BROWSER / "fun-tests.js"]
     tags = "\n  ".join(f'<script src="{f.as_uri()}"></script>' for f in files)
-    return HARNESS.format(css=(SITE / "styles.css").as_uri(), scripts=tags, id=chat["id"], script=chat["script"], tables=chat["tables"])
+    return HARNESS.format(css=(SITE / "styles.css").as_uri(), wide=(SITE.parent.parent / "engine" / "wide-letters.css").as_uri(), scripts=tags, id=chat["id"], script=chat["script"], tables=chat["tables"])
 
 CANDIDATES = [
     os.environ.get("CHROME", ""),

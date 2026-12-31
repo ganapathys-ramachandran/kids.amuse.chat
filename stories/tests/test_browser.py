@@ -91,6 +91,8 @@ def make_harness(story: Path, out: Path, voices: str, extra: str = "") -> Path:
     page = page.replace(f'<script src="{root}js/reader.js" defer></script>',
                         f'<script>window.__voices = {voices}; window.__ownPicture = {own_picture}; {extra}</script>\n  <script src="spy.js"></script>\n  <script src="fake-speech.js"></script>\n'
                         '  <script src="../../site/js/reader.js" defer></script>\n  <script src="story-tests.js" defer></script>')
+    wide = (BROWSER.parent.parent.parent / "engine" / "wide-letters.css").read_text(encoding="utf-8")
+    page = page.replace("</head>", f"<style>{wide}</style>\n</head>")  # written in: the spy counts every file that is loaded
     page = page.replace("</body>", '  <pre id="results" data-status="running">[]</pre>\n</body>')
     out.write_text(page, encoding="utf-8")
     return out
