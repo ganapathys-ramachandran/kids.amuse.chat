@@ -12,6 +12,7 @@
  "acts": {"min_rows": 30, "unique": "act", "columns": {"emoji": 8, "act": 45, "how": 70}, "plain": ["act", "how"]},
  "riddle-clues": {"min_rows": 16, "unique": "answer", "columns": {"who": "face", "one": 90, "two": 90, "three": 90, "four": 90, "answer": 40, "why": 120}, "plain": ["answer"]},
  "acts-two": {"min_rows": 14, "unique": "act", "columns": {"emoji": 8, "act": 45, "how": 70}, "plain": ["act", "how"]},
+ "fortunes": {"min_rows": 30, "unique": "fortune", "columns": {"emoji": 4, "fortune": 90}, "plain": ["fortune"]},
  "awards": {"min_rows": 24, "unique": "award", "columns": {"emoji": 4, "award": 45, "do": 80}, "plain": ["award"]},
  "whys": {"min_rows": 40, "unique": "say", "guide": true, "columns": {"topic": 27, "who": "face", "say": 260, "tap": 28}},
  "kitchen": {"min_rows": 25, "unique": "say", "guide": true, "columns": {"topic": 28, "who": "face", "say": 240, "tap": 28}},

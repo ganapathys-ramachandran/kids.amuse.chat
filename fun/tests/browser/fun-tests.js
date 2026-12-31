@@ -351,6 +351,29 @@
       await ready();
       assert(told().length === 6 && /^Once there was /.test(told()[0]) && !/[{}]|undefined/.test(told().join()), told().join("\n"));
     });
+  } else if (TOOL === "fortunes") {
+    test("♨️ any idli has a new note in it, it can be passed on, made up, and the end says it's only a joke", async () => {
+      const [FORTUNES] = TABLES;
+      const seen = new Set();
+      await ready();
+      for (let i = 0; i < 12; i++) {
+        assert(labels().length === 3, labels().join());
+        await tap(["left one", "middle one", "right one"][i % 3]);
+        const f = FORTUNES.find((x) => lastBubble().includes(x.fortune));
+        assert(f && !seen.has(f.fortune), `an old note: ${lastBubble()}`);
+        seen.add(f.fortune);
+        if (i % 4 === 1) {
+          await tap("When will it");
+          assert(!labels().some((l) => /When will it/.test(l)), "asked once");
+        }
+        await tap("Pass the plate");
+      }
+      await tap("left one");
+      await tap("make one up");
+      assert(/silly, and make it kind/.test(lastBubble()), lastBubble());
+      await tap("full");
+      assert(/come true/.test(lastBubble()), lastBubble());
+    });
   } else if (TOOL === "awards") {
     const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
     const prize = () => rows.find((r) => lastBubble().includes(`The golden spoon for ${r.award}!`));
