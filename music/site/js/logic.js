@@ -578,6 +578,9 @@
 
   // The middle key makes the difference: 4 keys above the lowest is a major chord, 3 a minor one. All fit the phone keyboard.
   const MOODS = { happy: [0, 4, 7], sad: [0, 3, 7] };
+  /** What an instrument plays when it is picked: C E G and the next C, in steps from C, seconds between them, and how long each rings. */
+  const HELLO = { steps: [0, 4, 7, 12], gap: 0.18, ring: 0.25, last: 0.7 };
+
   const MOOD = { shown: [0, 5], roots: [0, 1, 2, 3, 4, 5], guesses: 4, ring: 1.6 };
 
   const chord = (root, mood) => MOODS[mood].map((k) => ({ midi: BASE_MIDI + root + k, beats: 1, phrase: 0 }));
@@ -749,7 +752,7 @@
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
     lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, isLong, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, kitOf, parseRhythm, rhythmById, createRhythmLesson,
-    rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
+    rhythmPress, rhythmTimeline, HELLO, PARROT, createParrot, parrotPress, MOOD, createMood, moodStep, moodPress, moodGuess,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

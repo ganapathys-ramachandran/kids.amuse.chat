@@ -688,8 +688,8 @@
     fresh();
     eq($$("#instruments .family").map((f) => f.getAttribute("aria-label")), ["Classic", "From India", "Amuse originals"]);
     eq($$("#instruments .seg-btn").length, L.INSTRUMENTS.length);
-    eq($$('#instruments [aria-label="From India"] .seg-btn').map((b) => b.textContent), ["Flute", "Veena", "Harmonium"]);
-    eq($$('#instruments [aria-label="Amuse originals"] .seg-btn').map((b) => b.textContent), ["Glass Garden", "Robo Choir", "Bubble Bass"]);
+    eq($$('#instruments [aria-label="From India"] .seg-btn').map((b) => b.lastChild.textContent), ["Flute", "Veena", "Harmonium"]);
+    eq($$('#instruments [aria-label="Amuse originals"] .seg-btn').map((b) => b.lastChild.textContent), ["Glass Garden", "Robo Choir", "Bubble Bass"]);
     for (const id of ["flute", "veena", "harmonium", "glass", "choir", "bubble"]) {
       $("#voice-" + id).click();
       eq($("#voice-" + id).getAttribute("aria-pressed"), "true");
@@ -699,6 +699,34 @@
       key("keyup", "KeyA");
       eq(callsOf("noteOn").pop(), { fn: "noteOn", midi: 60, voice: id });
     }
+  });
+
+  test("an instrument has a picture and says hello when picked: cut short by a key, quiet in a lesson and over a loop", async () => {
+    fresh();
+    assert($$("#instruments .seg-btn").every((b) => b.firstChild.getAttribute("aria-hidden") === "true"), "a picture on each, for the eye only");
+    const hello = () => since().filter((c) => c.fn === "playNote").map((c) => [c.midi, c.voice]);
+    $("#voice-veena").click();
+    await sleep(800);
+    eq(hello(), L.HELLO.steps.map((s) => [60 + s, "veena"]));
+    eq(app.loop.events.length, 0, "and it isn't recorded");
+    fresh();
+    $("#voice-flute").click();
+    $("#voice-choir").click();
+    keys()[0].click();
+    await sleep(800);
+    assert(hello().length <= 1, `a key cuts it short: ${JSON.stringify(hello())}`);
+    fresh();
+    $("#tune").click();
+    $("#voice-glass").click();
+    await sleep(300);
+    eq(hello().filter(([, v]) => v === "glass"), [], "quiet in a lesson");
+    $("#lesson-stop").click();
+    fresh();
+    $("#loop-record").click();
+    $("#voice-glass").click();
+    await sleep(300);
+    eq(hello(), [], "quiet while the loop records");
+    $("#loop-stop").click();
   });
 
   test("Sa Ri Ga names the keys in sargam, and says the letter too", () => {

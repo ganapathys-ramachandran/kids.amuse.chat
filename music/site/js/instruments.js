@@ -36,7 +36,7 @@
 
   const INSTRUMENTS = [
     {
-      id: "piano", family: "classic", name: "Piano",
+      id: "piano", family: "classic", name: "Piano", emoji: "🎹",
       about: "Hammers hit strings, so each note starts strong and slowly fades.",
       voice(v) {
         v.tone("triangle", v.f, { level: 0.6 });
@@ -46,7 +46,7 @@
       },
     },
     {
-      id: "flute", family: "india", name: "Flute",
+      id: "flute", family: "india", name: "Flute", emoji: "🎋",
       about: "A bamboo flute (venu or bansuri): you blow across a hole, so it sounds soft and breathy and holds as long as your breath.",
       voice(v) {
         v.tone("sine", v.f, { level: 0.55 });
@@ -56,7 +56,7 @@
       },
     },
     {
-      id: "veena", family: "india", name: "Veena",
+      id: "veena", family: "india", name: "Veena", emoji: "🪕",
       about: "The veena is a big Carnatic string instrument. Strings are plucked and slide into the note, so it twangs and then rings.",
       voice(v) {
         // Bright at first, then the filter closes; a tiny slide up into the note (a gamaka).
@@ -67,7 +67,7 @@
       },
     },
     {
-      id: "harmonium", family: "india", name: "Harmonium",
+      id: "harmonium", family: "india", name: "Harmonium", emoji: "🌬️",
       about: "Air pumped by hand flows past metal reeds. It holds a note for as long as you press, a bit like a reedy organ.",
       voice(v) {
         // Two reeds beat gently against each other, plus a soft one an octave down.
@@ -79,7 +79,7 @@
       },
     },
     {
-      id: "synth", family: "classic", name: "Synth",
+      id: "synth", family: "classic", name: "Synth", emoji: "⚡",
       about: "An electronic sound made from buzzy waves. Try it with Squelch and Thickness in the advanced layout.",
       voice(v) {
         v.tone("sawtooth", v.f, { level: 0.32, detune: -6 });
@@ -91,7 +91,7 @@
     // Amuse originals: instruments that don't exist anywhere else, designed for this site with help
     // from an AI. Each one shows off a different way of making sound.
     {
-      id: "glass", family: "original", name: "Glass Garden",
+      id: "glass", family: "original", name: "Glass Garden", emoji: "🔮",
       about: "Made up for Amuse with help from an AI. One wave wobbles another super fast (that's called FM), at a ratio that doesn't quite fit, so each note rings like a glass bell.",
       voice(v) {
         v.fm(v.f, { ratio: 3.5, index: 3, indexTo: 0.4, time: 0.5, level: 0.5 });
@@ -100,7 +100,7 @@
       },
     },
     {
-      id: "choir", family: "original", name: "Robo Choir",
+      id: "choir", family: "original", name: "Robo Choir", emoji: "🤖",
       about: "Made up for Amuse with help from an AI. Buzzy waves go through filters shaped like a mouth saying \"aah\", so a row of robots sings your notes.",
       voice(v) {
         // Formants: the resonances that make an "aah" sound like "aah", whatever the pitch.
@@ -111,7 +111,7 @@
       },
     },
     {
-      id: "bubble", family: "original", name: "Bubble Bass",
+      id: "bubble", family: "original", name: "Bubble Bass", emoji: "🛁",
       about: "Made up for Amuse with help from an AI. Every note starts high and drops into place really fast, so it goes bloop. Try it in the low octaves!",
       voice(v) {
         v.filter({ type: "lowpass", hz: 6 * v.f, to: 1.5 * v.f, time: 0.12, q: 4 });
@@ -185,6 +185,8 @@
     }
     for (const i of INSTRUMENTS) {
       if (!FAMILIES.some((f) => f.id === i.family)) out.push(`${i.id}: unknown family ${i.family}`);
+      if (!/^\p{Extended_Pictographic}\uFE0F?$/u.test(i.emoji || "")) out.push(`${i.id}: needs one emoji`);
+      if (INSTRUMENTS.some((o) => o !== i && o.emoji === i.emoji)) out.push(`${i.id}: another instrument has ${i.emoji}`);
       if (typeof i.voice !== "function") out.push(`${i.id}: no voice()`);
       if (!i.about || i.about.length < 20 || i.about.length > 220) out.push(`${i.id}: about should be 20..220 characters`);
       if (/[<>]/.test(i.about || "")) out.push(`${i.id}: about must be plain text`);

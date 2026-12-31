@@ -24,6 +24,8 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   Choir (saws through an "aah" formant bank), Bubble Bass (pitch drops an octave into each note). Each
   has a one-line "about"; originals say they were made up with help from an AI. **Note names**: `C D E` or Carnatic sargam
   `Sa Ri Ga` with C as Sa (black keys Ri₁, Ga₁, Ma₂, Da₁, Ni₁).
+- **Instruments say hello** (2026-12-30: a tap on "Veena" made no sound, and the keys were scrolled away; eight buttons with words only): each has an `emoji` (one each, tested) and plays C E G C when picked
+  (`HELLO`, `sayHello`). Never recorded, cut short by a key, silent in a lesson and while the loop runs. The veena's picture is a banjo and the harmonium's a puff of air: emoji has neither instrument.
 - **Two buttons under the keys** (2026-12-30: "🎵 Learn a song ↓", "🥁 Drums ↓"): the first screen of a phone shows only the piano, and nothing said there was more below. They also
   lead from a finished song back to the list.
 - **A picture for every song** (2026-12-30: twenty-one buttons with words only, so a child who can't read yet couldn't choose): `emoji` in `SONGS`, a different one each (tested), hidden from screen readers.

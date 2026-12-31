@@ -20,7 +20,7 @@
     if (id) b.id = id;
     return b;
   }
-  /** The picture on a song's or a rhythm's button, for a child who can't read yet. */
+  /** The picture on a song's, a rhythm's or an instrument's button, for a child who can't read yet. */
   function pictureOf(piece) {
     const pic = el("span", "", piece.emoji + " ");
     pic.setAttribute("aria-hidden", "true");
@@ -98,6 +98,7 @@
 
   function press(source, index) {
     release(source);
+    hushHello();
     const midi = L.noteForIndex(index, state.octave);
     const e = sound();
     if (midi == null || !e) return;
@@ -225,6 +226,27 @@
     $("instrument-about").textContent = inst.about;
   }
 
+  /**
+   * The instrument says hello, so a tap here is heard without going back up to the keys. Handed over a note at a time, so anything
+   * else you play cuts it short. Quiet in a lesson (the ear games are listening) and while the loop plays or records.
+   */
+  let helloTimers = [];
+  function hushHello() {
+    helloTimers.forEach(root.clearTimeout);
+    helloTimers = [];
+  }
+  function sayHello() {
+    hushHello();
+    if (lesson || L.isRunning(loop)) return;
+    const e = sound();
+    if (!e) return;
+    const { steps, gap, ring, last } = L.HELLO;
+    const start = e.now() + 0.05;
+    helloTimers = steps.map((step, i) => root.setTimeout(() => {
+      e.playNote(L.BASE_MIDI + 12 * state.octave + step, state.voice, start + i * gap, i === steps.length - 1 ? last : ring);
+    }, i * gap * 1000));
+  }
+
   function setNaming(n) {
     if (!L.NAMINGS.includes(n)) return;
     state.naming = n;
@@ -246,8 +268,12 @@
       const btns = el("div", "seg seg-wrap");
       for (const inst of members) {
         const b = button("seg-btn", inst.name, "voice-" + inst.id);
+        b.prepend(pictureOf(inst));
         b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", () => setVoice(inst.id));
+        b.addEventListener("click", () => {
+          setVoice(inst.id);
+          sayHello();
+        });
         btns.append(b);
       }
       row.append(btns);
@@ -515,6 +541,7 @@
 
   /** The lesson sits right above what it is played on, so a child sees the words and the glow together. */
   function openLesson(from, instrument) {
+    hushHello();
     if (lesson.kind !== "tune") hushTambura();
     if (instrument.previousElementSibling !== $("lesson")) instrument.before($("lesson"));
     $("lesson").hidden = false;
@@ -1059,6 +1086,7 @@
   function startTransport(e) {
     if (L.isRunning(loop)) return;
     for (const ev of loop.events) ev.bornPass = -1; // a fresh start: every recorded sound plays from pass 0
+    hushHello();
     loop.startedAt = e.now() + 0.05;
     scheduledTo = loop.startedAt;
     $("groove-status").textContent = "";
@@ -1258,6 +1286,7 @@
     doc.addEventListener("visibilitychange", () => {
       if (!doc.hidden) return;
       releaseAll();
+      hushHello();
       hushTambura();
     });
     doc.body.classList.add("ready");
@@ -1275,6 +1304,7 @@
     reset() {
       clear();
       releaseAll();
+      hushHello();
       stopLesson();
       L.setBars(loop, L.LOOP.bars);
       $("tempo").setValue(L.LOOP.bpm);
