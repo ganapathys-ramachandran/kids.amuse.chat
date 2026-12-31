@@ -127,7 +127,7 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
 - Add a proverb by dropping `NN-slug.md` (+ `.ta.md`) in proverbs/; it joins the daily rotation automatically.
 
 ## Other books (autonomous run, 2026-12-07)
-- 🪔 Little Stories of the Gods (`little-gods/`, sacred): mango of wisdom, laughing moon, butter pot, Govardhana,
+- 🪔 Little Stories of the Gods (`little-gods/`, sacred; 17, Krishna Dances on the Snake (2026-12-31), from Bhagavata Purana 10.16: 101 heads with jewels, the kadamba tree, the footprints among the cows', Ramanaka island, Garuda; the fight and the blood are left out, and nobody may jump into water alone): mango of wisdom, laughing moon, butter pot, Govardhana,
   Sudama, Dhruva, Prahlada (Narasimha: "the proud king's power came to an end"),
   the fruit seller (2026-12-28; Bhagavata Purana 10.11.10-11: grain spilled on the way, a basket of jewels. She has no name there),
   roasted fruit (2026-12-29; Avvaiyar and Murugan at Pazhamudircholai, a folk tale told in many ways. "What I have learnt is a handful of sand" is the saying linked to her. She laughs at herself: nobody is put to shame),

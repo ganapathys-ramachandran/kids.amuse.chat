@@ -3195,6 +3195,28 @@
  },
  {
   "lang": "en",
+  "book": "little-gods",
+  "shelf": "🪔 Little Stories of the Gods",
+  "story": "dance-on-the-snake",
+  "title": "Krishna Dances on the Snake",
+  "picture": "🐍💃",
+  "riddle": "It has no legs, so it can't dance. But somebody danced on it! What is it?",
+  "hint": "It says ssss. This one said it a hundred and one times at once.",
+  "answer": "snake"
+ },
+ {
+  "lang": "ta",
+  "book": "little-gods",
+  "shelf": "🪔 தெய்வங்களின் குட்டிக் கதைகள்",
+  "story": "dance-on-the-snake",
+  "title": "பாம்பின் மேல் கண்ணன் நடனம்",
+  "picture": "🐍💃",
+  "riddle": "அதற்குக் கால் இல்லை, அதனால் நடனம் ஆட முடியாது. ஆனால் அதன் மேலேயே ஒருவன் நடனம் ஆடினான்! அது என்ன?",
+  "hint": "அது \"ஸ்ஸ்ஸ்\" என்று சொல்லும். இந்தக் கதையில் ஒரே நேரத்தில் நூற்றியொரு முறை சொன்னது.",
+  "answer": "பாம்பு"
+ },
+ {
+  "lang": "en",
   "book": "proverbs",
   "shelf": "💬 Proverb of the day",
   "story": "small-drops",
