@@ -117,6 +117,28 @@
   "lang": "en",
   "book": "ramayana",
   "shelf": "🏹 Ramayana",
+  "story": "sandals",
+  "title": "Sandals on the Throne",
+  "picture": "👡👑",
+  "riddle": "Who sat on the throne of Ayodhya for fourteen years?",
+  "hint": "There were two of them, a left one and a right one.",
+  "answer": "sandals"
+ },
+ {
+  "lang": "ta",
+  "book": "ramayana",
+  "shelf": "🏹 இராமாயணம்",
+  "story": "sandals",
+  "title": "அரியணையில் பாதுகைகள்",
+  "picture": "👡👑",
+  "riddle": "பதினான்கு ஆண்டுகள் அயோத்தியின் அரியணையில் இருந்தது எது?",
+  "hint": "அவை இரண்டு. ஒன்று இடது, ஒன்று வலது.",
+  "answer": "பாதுகைகள்"
+ },
+ {
+  "lang": "en",
+  "book": "ramayana",
+  "shelf": "🏹 Ramayana",
   "story": "golden-deer",
   "title": "The Golden Deer",
   "picture": "🦌✨",
