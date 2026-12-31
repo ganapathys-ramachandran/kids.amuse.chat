@@ -203,6 +203,30 @@
     });
   }
 
+  if (F.COUNT_BASE.endsWith("/maths")) test("🔐 the lunch box: turn the rings, the clues save work, six ways at most", async () => {
+    await go("c18d");
+    const card = $$("#log .widget").pop();
+    const line = card.querySelector(".bot-line");
+    const pull = card.querySelector(".btn.small");
+    const turn = (want) => $$(".lock-ring", card).forEach((b, i) => {
+      for (let n = 0; n < 4 && b.textContent !== want[i]; n++) b.click();
+      assert(b.textContent === want[i], `ring ${i + 1} shows ${b.textContent}`);
+    });
+    const pullAt = (want) => (turn([...want.split(" ")]), pull.click(), line.textContent);
+    assert(/all three are different/.test(pullAt("🥭 🥭 🥥")), line.textContent);
+    assert(/begins with 🥭/.test(pullAt("🥥 🥭 🍋")), line.textContent);
+    assert(!card.querySelector(".lock-tried").textContent, "a try that no clue allows isn't one of the six");
+    assert(/5 left/.test(pullAt("🥭 🥥 🌶️")), line.textContent);
+    assert(/tried that one/.test(pullAt("🥭 🥥 🌶️")), line.textContent);
+    for (const way of ["🥭 🥥 🍋", "🥭 🌶️ 🥥", "🥭 🌶️ 🍋", "🥭 🍋 🥥"]) pullAt(way);
+    assert(/only one way left/.test(line.textContent), line.textContent);
+    assert(/try number 6/.test(pullAt("🥭 🍋 🌶️")) && card.classList.contains("won"), line.textContent);
+    $$(".lock-ring", card)[0].click();
+    assert(/open already/.test(line.textContent), line.textContent);
+    pull.click();
+    assert(!card.classList.contains("won") && !card.querySelector(".lock-tried").textContent && /Six ways again/.test(line.textContent), "a new box");
+  });
+
   if (F.COUNT_BASE.endsWith("/maths")) test("counting in rows and in fives leads to Join the dots", async () => {
     for (const [scene, words] of [["c1game", "2 4 6"], ["c9game", "5 10 15"]]) {
       await go(scene);

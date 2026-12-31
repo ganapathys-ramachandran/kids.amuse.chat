@@ -399,3 +399,16 @@ test("clock: the hands in words are where the hands are", () => {
   assert.match(Q.hands([7, 0]), /at 12. .*points at 7/);
   assert.match(Q.hands([12, 15]), /at 3. .*just after 12/);
 });
+
+test("maths 18: the clues leave six ways to try, whatever the code, and the story's box opens with mango, lemon, chilli", () => {
+  assert.equal(Q.lockCode(null).map((n) => Q.RINGS[n][1]).join(), "mango,lemon,chilli");
+  const all = [0, 1, 2, 3].flatMap((a) => [0, 1, 2, 3].flatMap((b) => [0, 1, 2, 3].map((c) => [a, b, c])));
+  for (let seed = 1; seed <= 100; seed++) {
+    const code = Q.lockCode(seeded(seed));
+    const told = all.map((set) => Q.tryLock(code, set, []));
+    const count = (word) => told.filter((t) => t === word).length;
+    assert.deepEqual([count("yes"), count("no"), count("start"), count("twice")], [1, 5, 48, 10]); // 64 ways, 16 after one clue, 6 after two
+    const miss = all[told.indexOf("no")];
+    assert.equal(Q.tryLock(code, miss, [miss]), "again");
+  }
+});

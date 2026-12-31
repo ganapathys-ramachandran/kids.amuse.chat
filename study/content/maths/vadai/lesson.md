@@ -3,7 +3,7 @@ lesson: maths
 start: start
 narrator: vada
 count: /study/maths
-widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame | averageGame | dayGame | waysGame | mixEasy | mixMiddle | mixHigh
+widgets: trayGame | sliceGame | trailGame | placeGame | shareGame | changeGame | clockGame | shapeGame | chartGame | percentGame | areaGame | tempGame | boxGame | angleGame | chanceGame | averageGame | dayGame | waysGame | lockBox | mixEasy | mixMiddle | mixHigh
 order: 1
 page: maths
 pageTitle: Lesson 3: Maths
@@ -81,13 +81,20 @@ Six more! 🎮 Some are easy, and some need a bit of thinking.
 
 ## games3
 
-The trickiest six. 🎮 Every wrong guess is a clue, too.
+The trickiest ones. 🎮 Every wrong guess is a clue, too.
 
 → [🎁 What's in the box?](#c13game)
 → [🧭 The missing turn](#c14game)
 → [🏺 The lucky jar](#c15game)
 → [⚖️ Make them the same](#c16game)
 → [📅 Which day is it?](#c17game)
+→ [More games ▶](#games4)
+
+## games4
+
+Two games with a lock! 🔐 In one you count the ways, and in the other you turn the rings.
+
+→ [🔒 Open the lunch box](#c18d)
 → [🔐 How many ways?](#c18game)
 → [The first games](#games1)
 

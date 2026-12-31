@@ -230,6 +230,68 @@
     return quiz("Mixed bag 🎲", "", make, "You remembered so much! 🎉");
   }
 
+  // Maths 18: a lunch box to open. Turn three rings, pull, and the clues say which ways are worth a try.
+  function lockBox(opts) {
+    const rand = (opts && opts.rand) || Math.random;
+    const WAYS = 6;
+    const pic = (n) => Q.RINGS[n][0];
+    let code, set, tried, isOpen;
+    const face = el("div", { className: "lock-face", "aria-hidden": "true" });
+    const clue = el("p", { className: "hint" });
+    const rings = [0, 1, 2].map((i) => {
+      const b = el("button", { type: "button", className: "lock-ring" });
+      b.addEventListener("click", () => {
+        if (isOpen) return say(line, "It's open already! 🍋 Take another box?");
+        set[i] = (set[i] + 1) % Q.RINGS.length;
+        draw();
+      });
+      return b;
+    });
+    const pull = el("button", { type: "button", className: "btn small" });
+    const list = el("p", { className: "lock-tried" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const card = el("div", { className: "widget quiz lock" }, el("h3", { textContent: "Dosai's lunch box 🔐" }), clue, face, el("div", { className: "lock-rings", role: "group", "aria-label": "The three rings" }, ...rings), pull, list, line);
+
+    function draw() {
+      rings.forEach((b, i) => {
+        b.textContent = pic(set[i]);
+        b.setAttribute("aria-label", `Ring ${i + 1}: ${Q.RINGS[set[i]][1]}`);
+      });
+      face.textContent = isOpen ? "🔓🍚🍋" : "🔒";
+      card.classList.toggle("won", isOpen);
+      pull.textContent = isOpen ? "🔐 Another box" : "Pull! 💪";
+      list.textContent = tried.length ? `Tried: ${tried.map((t) => t.map(pic).join("")).join("  ·  ")}` : "";
+    }
+    function begin(first) {
+      code = Q.lockCode(first ? null : rand);
+      card.code = code; // read-only hook for the browser tests
+      set = [code[0], code[0], code[0]];
+      tried = [];
+      isOpen = false;
+      clue.textContent = `Dosai remembers two things: it begins with ${pic(code[0])}, and all three are different.`;
+      line.textContent = first ? "Turn the rings, then pull!" : "A new box, a new code. Six ways again!";
+      draw();
+    }
+    pull.addEventListener("click", () => {
+      if (isOpen) return begin(false);
+      const told = Q.tryLock(code, set, tried);
+      if (told === "no") tried.push([...set]);
+      isOpen = told === "yes";
+      draw();
+      const left = WAYS - tried.length;
+      const n = tried.length + 1;
+      say(line, {
+        yes: n === 1 ? "Click! First try! What luck! 🎉" : `Click! Open, on try number ${n}! 🎉`,
+        no: left === 1 ? "No. But now there's only one way left! 🔍" : `No. Good, that's one way fewer: ${left} left.`,
+        again: "You've tried that one. Look at your list! 📝",
+        start: `Save your muscles! Dosai is sure it begins with ${pic(code[0])}.`,
+        twice: "Two are the same. Dosai says all three are different!",
+      }[told]);
+    });
+    begin(true);
+    return card;
+  }
+
   // Tap the steps in the right order. Rows: { set, emoji, step }, already in order in the table.
   // `second` = { set, title, cheer, label }: another one to put in order, so playing again isn't the same game. They take turns.
   function inOrder(title, hint, set, cheer, words = { first: "What happens first?", early: "Not yet! Something else has to happen before that. 🔍", next: "Yes! ✅ And then?" }, second = null) {
@@ -414,6 +476,7 @@
     atomGame: quiz("How many kinds? ⚛️", "One kind of atom is an element.", things("atoms", "how many kinds of atom?"), "Small atoms, big brain! 🎉"),
     averageGame: quiz("Level the bags 🛍️", "Put them all together, then share them out fairly.", (rand) => Q.averages(rand), "On average, you're brilliant! 🎉"),
     dayGame: quiz("Which day is it? 📅", "Take out the whole weeks, then walk on.", (rand) => Q.days(rand), "You could run a calendar! 🎉"),
+    lockBox,
     waysGame: quiz("How many ways? 🔐", "Don't add the choices: multiply them!", (rand) => Q.ways(rand), "Click! You opened them all! 🎉"),
     testGame: inOrder("A fair test 🧪", "Tap the steps in order, like a scientist.", "test", "Now you can test anything! 🎉"),
     machineGame: quiz("Which machine is it? ⚙️", "A lever turns on one point. A ramp is a slope. A wheel rolls.", things("machine", "which simple machine?"), "What a clever machine you are! 🎉"),

@@ -27,6 +27,7 @@
   "averageGame",
   "dayGame",
   "waysGame",
+  "lockBox",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -726,6 +727,7 @@
     "c18b",
     "c18c",
     "c18d",
+    "c18f",
     "c18e",
     "c18home",
     "c18game",
@@ -843,7 +845,7 @@
   },
   "games3": {
    "say": [
-    "The trickiest six. 🎮 Every wrong guess is a clue, too."
+    "The trickiest ones. 🎮 Every wrong guess is a clue, too."
    ],
    "replies": [
     {
@@ -865,6 +867,21 @@
     {
      "label": "📅 Which day is it?",
      "to": "c17game"
+    },
+    {
+     "label": "More games ▶",
+     "to": "games4"
+    }
+   ]
+  },
+  "games4": {
+   "say": [
+    "Two games with a lock! 🔐 In one you count the ways, and in the other you turn the rings."
+   ],
+   "replies": [
+    {
+     "label": "🔒 Open the lunch box",
+     "to": "c18d"
     },
     {
      "label": "🔐 How many ways?",
@@ -6434,7 +6451,7 @@
    ],
    "replies": [
     {
-     "label": "Try all six ▶",
+     "label": "Try them yourself ▶",
      "to": "c18d"
     },
     {
@@ -6445,26 +6462,43 @@
   },
   "c18d": {
    "say": [
+    "Only six ways left, and here's the lunch box. Can you open it? Tap a ring to turn it. 🔐",
     {
-     "list": [
-      "🥭🥥🌶️ No.",
-      "🥭🥥🍋 No.",
-      "🥭🌶️🥥 No.",
-      "🥭🌶️🍋 No.",
-      "🥭🍋🥥 No!",
-      "🥭🍋🌶️ …"
-     ]
+     "widget": "lockBox"
+    }
+   ],
+   "replies": [
+    {
+     "label": "So what was the code? ▶",
+     "to": "c18f"
     },
+    {
+     "label": "Chapter 18 start",
+     "to": "maths18"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games4"
+    }
+   ]
+  },
+  "c18f": {
+   "say": [
     "*Click!*",
     {
      "who": "dosa",
      "text": "It's open! And look, there's a note on top of the lemon rice. \"The **code** is mango, lemon, chilli. Don't forget!\" 🙈"
-    }
+    },
+    "How did we never miss one? We went in order: first every way with 🥥 in the middle, then 🌶️, then 🍋."
    ],
    "replies": [
     {
      "label": "What a place for a note! ▶",
      "to": "c18e"
+    },
+    {
+     "label": "🔐 Open another box",
+     "to": "c18d"
     },
     {
      "label": "Chapter 18 start",
@@ -6532,7 +6566,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },

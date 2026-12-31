@@ -409,7 +409,18 @@
         r.letter, own.map((o) => o.letter), rand, "", (w) => `${w} says “${own.find((o) => o.letter === w).sound}”.`));
   }
 
-  const api = { ways, DAYS, days, SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
+  /* Maths 18, the lunch box itself: three rings, four pictures, and two clues that leave six ways. The first box opens as in the story. */
+  const RINGS = Object.freeze([["🥭", "mango"], ["🥥", "coconut"], ["🌶️", "chilli"], ["🍋", "lemon"]]);
+  const lockCode = (rand) => (rand ? shuffle([0, 1, 2, 3], rand).slice(0, 3) : [0, 3, 2]);
+  /* What a try tells: "start" and "twice" don't fit a clue, "again" was tried before; "no" is one way fewer; "yes" opens it. */
+  function tryLock(code, set, tried) {
+    if (set.join() === code.join()) return "yes";
+    if (set[0] !== code[0]) return "start";
+    if (new Set(set).size < 3) return "twice";
+    return tried.some((t) => t.join() === set.join()) ? "again" : "no";
+  }
+
+  const api = { RINGS, lockCode, tryLock, ways, DAYS, days, SENTENCES, isLong, shuffle, trays, slices, trails, places, shares, changes, clocks, hands, shapes, charts, percents, areas, temps, boxes, angles, chances, averages, groups, words, letters, joins, FRACTIONS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuizLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

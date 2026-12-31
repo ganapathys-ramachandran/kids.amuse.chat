@@ -57,23 +57,29 @@ That's a **clue**! Now the first ring has only 1 way: 1 × 4 × 4 = **16**. One 
 
 Even better. After 🥭 there are 3 left for the second ring, and then 2 for the last one: 1 × 3 × 2 = **6**.
 
-→ [Try all six ▶](#c18d)
+→ [Try them yourself ▶](#c18d)
 → [Chapter 18 start](#maths18)
 
 ## c18d
 
-- 🥭🥥🌶️ No.
-- 🥭🥥🍋 No.
-- 🥭🌶️🥥 No.
-- 🥭🌶️🍋 No.
-- 🥭🍋🥥 No!
-- 🥭🍋🌶️ …
+Only six ways left, and here's the lunch box. Can you open it? Tap a ring to turn it. 🔐
+
+{{widget lockBox}}
+
+→ [So what was the code? ▶](#c18f)
+→ [Chapter 18 start](#maths18)
+→ [More games 🎮](#games4)
+
+## c18f
 
 *Click!*
 
 @dosa: It's open! And look, there's a note on top of the lemon rice. "The **code** is mango, lemon, chilli. Don't forget!" 🙈
 
+How did we never miss one? We went in order: first every way with 🥥 in the middle, then 🌶️, then 🍋.
+
 → [What a place for a note! ▶](#c18e)
+→ [🔐 Open another box](#c18d)
 → [Chapter 18 start](#maths18)
 
 ## c18e
@@ -108,7 +114,7 @@ How many ways are there? Don't add the choices: multiply them! 🔐
 → [Chapter 18 quiz ▶](#c18q1)
 → [Try it at home 🏠](#c18home)
 → [Chapter 18 start](#maths18)
-→ [More games 🎮](#games3)
+→ [More games 🎮](#games4)
 
 ## c18q1 @pongal
 
