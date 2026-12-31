@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 🥄 | The golden spoons | silly prizes for your whole family | fun/awards/ |
 | 2026-12-31 | 👦 | Too young? | he counts to thirteen, and he wins! | stories/mahabharata/too-young/ |
 | 2026-12-31 | 📖 | The big recipe book | coding: 1,000 pages, only ten looks! | study/coding/ |
 | 2026-12-31 | 🔮 | Guess my answer | how well do you two know each other? | fun/rather/ |
@@ -16,6 +17,5 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-31 | 🔎 | Clue by clue | one secret, four clues: who gets it? | fun/riddles/ |
 | 2026-12-31 | ☂️ | Three small steps | a very small boy, and a very big king | stories/little-gods/three-small-steps/ |
 | 2026-12-31 | 🚂 | Your name on a train | or your cat's. Choo choo! | games/abc/ |
-| 2026-12-31 | 🐍 | Dance on the snake | one small boy, a hundred and one heads! | stories/little-gods/dance-on-the-snake/ |
 | 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | 🎹 | A song for midnight | play Auld Lang Syne at New Year | music/ |

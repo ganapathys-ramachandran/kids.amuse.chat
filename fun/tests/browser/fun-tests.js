@@ -351,6 +351,28 @@
       await ready();
       assert(told().length === 6 && /^Once there was /.test(told()[0]) && !/[{}]|undefined/.test(told().join()), told().join("\n"));
     });
+  } else if (TOOL === "awards") {
+    const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
+    const prize = () => rows.find((r) => lastBubble().includes(`The golden spoon for ${r.award}!`));
+    test("an envelope, a winner who does something, a tie, and nobody goes without", async () => {
+      await tap("first envelope");
+      const a = prize();
+      assert(a && lastBubble().includes(a.emoji) && labels().length === 3, all());
+      await tap("We have a winner");
+      assert(lastBubble().startsWith("And now, live on stage: "), lastBubble());
+      await tap("no spoon yet");
+      assert(/really good at/.test(lastBubble()), lastBubble());
+      await tap("Next envelope");
+      const b = prize();
+      assert(b && b !== a, "another prize");
+      await tap("Another envelope");
+      assert(prize() && ![a, b].includes(prize()), "and another");
+      await tap("a tie");
+      assert(all().includes("a spoon for each of you"), all());
+      await tap("That's all");
+      await tap("Just one more");
+      assert(prize(), lastBubble());
+    });
   } else if (TOOL === "act") {
     const all = () => $$(".bubble").map((b) => b.textContent).join(" ");
     const secret = () => rows.find((r) => all().includes(`You are ${r.act}.`));
