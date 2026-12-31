@@ -516,6 +516,14 @@ test("the first gitam keeps to raga Malahari: no Ni, and no Ga on the way up", (
   for (const line of notes.split(" | ")) assert.equal(L.parseSong(line).reduce((n, x) => n + x.beats, 0), 12, line);
 });
 
+test("two rhythms don't count in fours: a waltz in threes, and one in fives", () => {
+  for (const [id, beat] of [["waltz", 3], ["five", 5]]) {
+    const steps = [];
+    for (const s of L.parseRhythm(L.RHYTHMS.find((r) => r.id === id).strokes)) steps[s.phrase] = (steps[s.phrase] || 0) + s.steps;
+    assert.ok(steps.length >= 4 && steps.every((n) => n === beat), `${id}: ${steps}`);
+  }
+});
+
 test("Au clair de la lune: the same line three times, another one third, and it ends where it began", () => {
   const n = L.parseSong(L.songById("clair").notes).map((x) => `${x.midi}:${x.beats}`);
   const [one, two, three, four] = [0, 11, 22, 33].map((i) => n.slice(i, i + 11).join(" "));
@@ -585,7 +593,7 @@ test("song timeline: notes back to back, long notes last longer, a small gap bet
 
 /* ---------- v3: mridangam rhythms ---------- */
 
-test("every rhythm parses, uses only mridangam strokes, and fills whole bars of 4 beats", () => {
+test("every rhythm parses, uses the strokes of one kit, and fills whole bars", () => {
   assert.deepEqual([...new Set(L.RHYTHMS.map(L.kitOf))], ["drums", "mridangam"]); // each kit in one piece
   assert.equal(new Set(L.RHYTHMS.map((r) => r.emoji)).size, L.RHYTHMS.length);
   const ids = new Set();
@@ -596,7 +604,7 @@ test("every rhythm parses, uses only mridangam strokes, and fills whole bars of 
     assert.ok(strokes.length >= 8, r.id);
     for (const s of strokes) assert.equal(L.drumById(s.drum).kit, L.kitOf(r), `${r.id}: ${s.drum}`);
     const beats = strokes.reduce((n, s) => n + s.steps, 0) / r.perBeat;
-    assert.equal(beats % 4, 0, `${r.id} lasts ${beats} beats`);
+    assert.equal(beats % ({ waltz: 3, five: 2.5 }[r.id] || 4), 0, `${r.id} lasts ${beats} beats`);
     assert.ok(r.bpm >= L.TEMPO_MIN && r.bpm <= L.TEMPO_MAX && [1, 2].includes(r.perBeat));
     assert.ok(r.title && r.from && !/[<>]/.test(r.title + r.from));
   }
