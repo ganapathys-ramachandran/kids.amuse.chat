@@ -27,6 +27,7 @@ REPO_URL = "https://github.com/ganapathys-ramachandran/kids.amuse.chat"
 ALLOWED_EXTERNAL = {
     "https://www.ganapathy.xyz",
     "https://ko-fi.com/ganapathy",
+    "https://amuse.chat/",  # the front page, with the side for grown-ups
     "https://creativecommons.org/licenses/by/4.0/",
     f"{REPO_URL}",
     f"{REPO_URL}/blob/main/LICENSE",
@@ -270,6 +271,10 @@ class AssembleTests(unittest.TestCase):
         blocks = {re.search(r"/\* A big screen.*?/\* end of the big screen \*/", (ROOT / p / "styles.css").read_text(encoding="utf-8"), re.S).group(0) for p in parts}
         self.assertEqual(len(blocks), 1, "the big screen styles differ between parts")
         self.assertRegex(blocks.pop(), r"@media screen and \(min-width: 62rem\).*html \{ font-size: 1\d\d(\.\d+)?%; \}")
+
+    def test_grown_ups_find_their_own_side(self):
+        links = re.findall(r'<a [^>]*href="https://amuse\.chat/"[^>]*>', (HOME / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(len(links), 2, "one near the top, one in the footer")
 
     def test_the_words_for_grown_ups_are_there_and_true(self):
         def words(page):
