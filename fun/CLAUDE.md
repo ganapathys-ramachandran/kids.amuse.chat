@@ -13,7 +13,7 @@ Served at https://kids.amuse.chat/fun/.
   scolded). `js/fun-logic.js` is pure (dealing without repeats, story filling, of the day). One small script per kind of chat.
 - **One hello, then the choices** (2026-12-28): a step-by-step chat has one `hello` row, with any safety rule in it (tested), so the first tap is already a choice.
   `settle()` in `fun-chat.js` never slides the start of the newest answer under the header (tested).
-- `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit, shadows): `hello` rows, topics, `bye`. New ones need no code.
+- `js/guide.js` runs any step-by-step table (whys, kitchen, feelings, festivals, screenoff, tryit, shadows, magic): `hello` rows, topics, `bye`. New ones need no code.
 - Links to other corners go under a chat: the `more` column in `chats.md` (plain links written by the builder, so the scripts still never set an address).
   More than ten topics (14 if their names are short, as in Feelings) come eight at a time, with "More of them".
 - **A good place to stop** (loop, 2026-12-28): jokes, riddles, would-you-rathers, fibs and twisters went on for ever, so a parent had to end the fun. After every
