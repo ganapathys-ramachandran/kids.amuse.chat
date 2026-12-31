@@ -539,6 +539,104 @@
     });
   }
 
+  if (TOOL === "flip") {
+    const B = window.FlipBook;
+    const F = window.FlipLogic;
+    const said = () => $(".art-line").textContent;
+    const inked = (x, y, c = B.canvas) => c.getContext("2d").getImageData(Math.round((x / F.W) * c.width), Math.round((y / F.H) * c.height), 1, 1).data[3] > 60;
+    const send = (type, [x, y], pointerId = 1) => {
+      const r = B.canvas.getBoundingClientRect();
+      B.canvas.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId, clientX: r.left + (x / F.W) * r.width, clientY: r.top + (y / F.H) * r.height }));
+    };
+    const stroke = (...pts) => {
+      send("pointerdown", pts[0]);
+      pts.slice(1).forEach((p) => send("pointermove", p));
+      send("pointerup", pts[pts.length - 1]);
+    };
+    const thumb = (n) => $$(".flip-thumb")[n - 1];
+    test("eight empty pages; nothing can be played, copied or saved yet", () => {
+      eq($$(".flip-thumb").map((b) => b.getAttribute("aria-label")), [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `Page ${n}, empty`));
+      assert(button("↩️ Undo").disabled && button("📋 Copy page before").disabled && button("💾 Save the pages").disabled);
+      button("🎬 Play").click();
+      assert(!B.playing() && /first/.test(said()), said());
+      noNull();
+    });
+    test("the ink lands under the finger, and the next page shows it faintly without having it", () => {
+      stroke([50, 100], [150, 100]);
+      assert(inked(100, 100) && inked(100, 100, thumb(1).querySelector("canvas")), "on the page and on its small copy");
+      button("🎬 Play").click();
+      assert(!B.playing() && /One page/.test(said()), said());
+      button("Next page ▶").click();
+      eq([B.now(), thumb(2).getAttribute("aria-pressed"), inked(100, 100), inked(100, 100, B.ghost)], [1, "true", false, true]);
+      assert(/faint/.test(said()), said());
+    });
+    test("two fingers draw two lines", () => {
+      send("pointerdown", [20, 20], 1);
+      send("pointerdown", [20, 180], 2);
+      send("pointermove", [80, 20], 1);
+      send("pointermove", [80, 180], 2);
+      send("pointerup", [80, 20], 1);
+      send("pointerup", [80, 180], 2);
+      assert(inked(50, 20) && inked(50, 180) && !inked(50, 100), "never one between them");
+      button("↩️ Undo").click();
+      button("↩️ Undo").click();
+      assert(F.isEmpty(B.pages[1]));
+    });
+    test("copy, the eraser, clear and undo", () => {
+      button("📋 Copy page before").click();
+      assert(inked(100, 100) && /one thing/.test(said()), said());
+      button("Eraser").click();
+      stroke([100, 80], [100, 120]);
+      assert(!inked(100, 100) && inked(60, 100) && inked(100, 100, B.ghost), "only this page is rubbed out");
+      button("↩️ Undo").click();
+      assert(inked(100, 100), "undo gives it back");
+      button("🧹 Clear page").click();
+      assert(!inked(100, 100) && button("🧹 Clear page").disabled);
+      button("↩️ Undo").click();
+      assert(inked(100, 100), "even a cleared page comes back");
+      button("↩️ Undo").click();
+    });
+    test("a sticker on each page, and 🎬 turns the pages, skipping empty ones, then comes back", async () => {
+      button("Sticker 🐟").click();
+      stroke([80, 60]);
+      thumb(4).click();
+      stroke([200, 60]);
+      eq(B.pages.map((p) => F.shown(p).length), [1, 1, 0, 1, 0, 0, 0, 0]);
+      eq(F.filled(B.pages), [0, 1, 3]);
+      button("🎬 Play").click();
+      assert(B.playing() && button("⏹️ Stop"));
+      const seen = new Set();
+      for (let i = 0; i < 40; i++) {
+        seen.add([inked(100, 100), inked(80, 60), inked(200, 60)].join());
+        await sleep(25);
+      }
+      eq([...seen].sort(), ["false,false,true", "false,true,false", "true,false,false"], "every page with something on it, and no empty one");
+      await waitFor(() => !B.playing(), "the film to rest");
+      assert(/The end/.test(said()) && B.now() === 3 && inked(200, 60) && !inked(80, 60), said());
+    });
+    test("👀 Show me plays a film of its own and leaves the child's pages alone; drawing stops it", async () => {
+      const before = JSON.stringify(B.pages);
+      button("👀 Show me").click();
+      assert(B.playing() && inked(150, 166), "the ground of the sample");
+      await sleep(500);
+      eq(JSON.stringify(B.pages), before);
+      thumb(5).click();
+      assert(!B.playing() && B.now() === 4 && !inked(150, 166));
+      button("👀 Show me").click();
+      stroke([150, 40]);
+      assert(!B.playing() && F.shown(B.pages[4]).length === 1 && !inked(150, 166), "the finger's mark is on the child's page");
+      button("🐢 Slowly").click();
+      eq(button("🐢 Slowly").getAttribute("aria-pressed"), "true");
+    });
+    test("💾 Save makes one PNG of the pages on this device", async () => {
+      button("💾 Save the pages").click();
+      await waitFor(() => /Saved to this device/.test(said()), "the save to finish");
+      const made = window.__spy.calls.filter((x) => x.what === "createObjectURL").map((x) => x.detail);
+      eq(made, ["image/png"]);
+      noNull();
+    });
+  }
+
   test("PRIVACY: nothing stored or sent; the only file made is the saved picture", async () => {
     const spy = window.__spy;
     const other = spy.calls.filter((x) => !(x.what === "createObjectURL" && /^image\/(png|svg\+xml)$/.test(x.detail)) && x.what !== "a.click");

@@ -6,10 +6,11 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 ## Pages
 | Page | What | Code |
 |---|---|---|
-| `site/index.html` | Three cards (Draw pad, Colouring pages, Join the dots) and a link to the Rangoli maker in Games | |
+| `site/index.html` | Four cards (Draw pad, Flip book, Colouring pages, Join the dots) and a link to the Rangoli maker in Games | |
 | `site/draw/` | Canvas draw pad: 9 colours, 🌈 rainbow + eraser, 3 brush sizes, ✏️ plain / 🪞 mirror / ✳️ kaleidoscope (8 ways), 10 stickers, ✨ Magic pattern, ↩️ Undo (15 steps), 🧹 Clear, 💾 Save (PNG) | `js/draw.js` |
 | `site/colour/` | SVG colouring: a new mandala each time (rings of petals, tiles or diamonds) and 53 more pictures in 8 groups; tap or Enter to fill; (2026-12-13) 🌈 rainbow swatch, dots/stripes/stars paints, ↩️ Undo, and a finished picture comes alive (🎬 Play again; off with reduced motion); 💾 Save (SVG, still) | `js/colour.js` |
 | `site/dots/` | Join the dots (2026-12-28): 21 hidden pictures in three sizes (up to 10, 20, 25 dots), counted in ones, twos, fives or tens; tap or slide; 🖨️ Print | `js/dots.js`, `js/dots-pictures.js` |
+| `site/flip/` | Flip book (2026-12-30): eight pages, the one before shows faintly; 🎬 Play, 📋 Copy page before, 10 stickers, 👀 Show me, 🎲 Idea, 🐢 Slowly, ↩️ Undo, 💾 Save (one PNG of all the pages, to print and staple) | `js/flip.js`, `js/flip-logic.js` |
 
 - `js/art-logic.js`: pure, Node-tested: `mirrorPoints`, colours/sizes/stickers, `PATTERNS`, `mandala(rand)` and the
   scenes as shape data. A shape's `move` (from `MOVES`) + optional `at` pivot pick its `.mv-*` animation in `styles.css`.
@@ -32,6 +33,9 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
   is only named, and the picture's name comes at the end. A new picture is one entry in `dots-pictures.js`: dots at least 32 apart, numbers that don't touch
   (tested); look at it finished and unjoined. A tap on the finished picture changes its colour.
   Linked from the home page ("Learning to count") and from Maths chapters 1 and 9 (`withDots` in Study's `quiz-games.js`).
+- **🎬 Flip book** (2026-12-30: a coloured picture comes alive, but a child could never make their own drawing move): a page is a list of marks (`flip-logic.js`), so undo, clear and copy are all "take the last mark off".
+  Page canvases are see-through and the eraser takes ink away, or the page before could not show under this one. Empty pages are skipped. **Never play faster than `SPEEDS.fast`** (5 pages a second): quicker flashing can make
+  some people ill (tested). A film rests after 6 rounds. 👀 Show me plays a film of its own; the child's pages are never touched.
 - 🖨️ Print (loop round 2, 2026-12-28): `window.print()`, nothing else; `@media print` in `styles.css` leaves only the picture and a
   "coloured by" line. Check it with headless Chrome's `--print-to-pdf`.
 - `js/save.js`: the only file allowed to make a file or link: a local `blob:` URL of a PNG (from `canvas.toBlob`) or
@@ -39,7 +43,7 @@ Read the root `CLAUDE.md` first. Copy style: warm, simple, kid-friendly.
 
 ## Privacy (tested)
 - Nothing typed, stored or sent; pictures stay on the device unless the child saves one. One counter pixel per page
-  (`/art`, `/art/draw`, `/art/colour`, `/art/dots`) and the shared visit total. The browser privacy test allows only
+  (`/art`, `/art/draw`, `/art/colour`, `/art/dots`, `/art/flip`) and the shared visit total. The browser privacy test allows only
   `createObjectURL` of image/png or image/svg+xml and the download click.
 
 ## Tests

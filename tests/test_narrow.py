@@ -75,7 +75,7 @@ function next() {
       if (cards.some((c) => c.right > de.clientWidth)) cuts.push(`${book.className}: a card is off the page`);
       book.open = false;
     }
-    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "", "games/learnchess/index.html": "", "games/trace/index.html": "Skip ▶", "games/sudoku/index.html": "Put 9", "art/draw/index.html": "🧹 Clear", "art/dots/index.html": "🎲 Another one" }[page]; // what a child taps next is on the screen, on a phone and in a car
+    const tap = { "games/maze/index.html": "▶ Run", "games/ladders/index.html": "🎲 Roll", "games/chess/index.html": "", "games/learnchess/index.html": "", "games/trace/index.html": "Skip ▶", "games/sudoku/index.html": "Put 9", "art/draw/index.html": "🧹 Clear", "art/dots/index.html": "🎲 Another one", "art/flip/index.html": "Next page ▶" }[page]; // what a child taps next is on the screen, on a phone and in a car
     if (tap !== undefined) {
       const d = f.contentDocument, press = (label) => [...d.querySelectorAll("main button")].find((b) => b.getAttribute("aria-label") === label || b.textContent === label);
       for (const label of page.includes("maze") ? ["up", "left", "up", "right", "up", "down", "up", "left", "up", "right"] : []) press(`Add step: ${label}`).click(); // a long program
@@ -83,6 +83,19 @@ function next() {
         f.style.width = `${w}px`; f.style.height = `${h}px`;
         const low = (tap ? press(tap) : d.querySelector(".chess").lastElementChild).getBoundingClientRect().bottom;
         if (low > h) cuts.push(`${w}x${h}: ${tap || "the last row"} is ${Math.round(low - h)} px below the screen`);
+      }
+      if (page.includes("flip")) { // a small phone: the paper, its pages and ▶ under every line of words, which never push them down
+        f.style.width = "375px"; f.style.height = "553px";
+        const at = () => Math.round(d.querySelector(".flip-paper").getBoundingClientRect().top), first = at(), F = f.contentWindow.FlipLogic, words = d.querySelector(".art-line");
+        const look = (what) => { const low = press("Next page ▶").getBoundingClientRect().bottom; if (low > 553 || at() !== first) cuts.push(`375x553, ${what}: the paper moved ${at() - first} px, the buttons end at ${Math.round(low)}`); };
+        look("at first");
+        for (const i of F.IDEAS) { press("🎲 Idea").click(); look(words.textContent); }
+        for (const b of ["🎬 Play", "Eraser", "Sticker 🐘"]) { press(b).click(); look(words.textContent); }
+        const pad = d.querySelector(".flip-page"), r = pad.getBoundingClientRect();
+        pad.dispatchEvent(new f.contentWindow.PointerEvent("pointerdown", { bubbles: true, pointerId: 1, clientX: r.left + 50, clientY: r.top + 50 }));
+        for (const b of ["🎬 Play", "Next page ▶", "📋 Copy page before", "🎬 Play", "⏹️ Stop", "🧹 Clear page"]) { press(b).click(); look(words.textContent); }
+        const [one, ten] = [press("Sticker ⚽"), press("Sticker 🎈")].map((b) => b.getBoundingClientRect().top);
+        if (Math.abs(one - ten) > 2) cuts.push("the stickers take two rows");
       }
       if (page.includes("trace")) { // a small phone with its browser's bars showing: a page's question and all of its paper
         f.style.width = "375px"; f.style.height = "553px";
@@ -397,6 +410,7 @@ f.src = "music/index.html"; document.body.append(f);
 const out = [], pages = {
   "art/draw/index.html": ["", ".pad", ".swatches", ".brushes"],
   "art/draw/index.html#lesson": [".sketch", ".pad", ".idea"],
+  "art/flip/index.html": ["", ".flip-paper", ".swatches", ".art-line", ".flip-thumbs", ".flip-main"],
   "art/colour/index.html": [".thumb:nth-child(2)", ".colour-svg", ".swatches", ".paints", ".art-line"],
   "art/dots/index.html": ["", ".dots-pad", ".dots-line"],
   "games/trace/index.html": ["", ".trace-pad", ".bot-line", ".trace-buttons"],

@@ -218,3 +218,32 @@ test("✏️ Draw with me: every drawing has a few short steps, and stays on the
     }
   }
 });
+
+test("🎬 Flip book: undo, wipes and copies, and a film that never flashes", () => {
+  const F = require("../site/js/flip-logic.js");
+  const pages = F.book();
+  assert.equal(pages.length, F.PAGES);
+  assert.equal(F.copyBefore(pages, 0), false, "no page before the first");
+  assert.equal(F.copyBefore(pages, 1), false, "nothing to copy yet");
+  const a = { colour: "#e03131", points: [[1, 1]] };
+  const b = { sticker: "🐟", at: [5, 5] };
+  pages[0].push(a, { wipe: true }, b);
+  assert.deepEqual(F.shown(pages[0]), [b], "what was wiped is gone");
+  assert.ok(F.copyBefore(pages, 1) && F.copyBefore(pages, 2));
+  pages[0].push(a);
+  assert.deepEqual([F.shown(pages[1]), F.shown(pages[2])], [[b], [b]], "a copy does not change when the first page does");
+  pages[3].push({ rub: true, points: [[1, 1]] });
+  assert.deepEqual(F.filled(pages), [0, 1, 2]);
+  pages[1].pop();
+  assert.ok(F.isEmpty(pages[1]));
+  for (const ms of Object.values(F.SPEEDS)) assert.ok(1000 / ms / 2 < 3, "light and dark fewer than three times a second");
+});
+
+test("🎬 Flip book: the example stays on the paper, every page differs, and the ideas are short", () => {
+  const F = require("../site/js/flip-logic.js");
+  const film = F.sample();
+  assert.equal(new Set(film.map((p) => JSON.stringify(p))).size, F.PAGES);
+  for (const p of film) for (const m of p) for (const [x, y] of m.points) assert.ok(x > 3 && x < F.W - 3 && y > 3 && y < F.H - 3, `${x}, ${y}`);
+  assert.equal(new Set(F.IDEAS).size, F.IDEAS.length);
+  for (const i of F.IDEAS) assert.ok(i.length <= 46 && /[.!]$/.test(i), i);
+});

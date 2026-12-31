@@ -283,6 +283,22 @@ body { word-spacing: 0.06em; }
 @media (prefers-reduced-motion: reduce) { .dots-dot.wave circle, .dots-more { animation: none; } }
 @media screen and (min-width: 56rem) { #art > .dots-pad { max-width: min(100%, 100vh - 11rem); } }
 
+/* Flip book: a low, wide paper with the page before showing through, and its eight pages in a row below */
+.flip-paper { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; max-width: min(100%, max(13rem, 150vh - 29rem), 36rem); max-width: min(100%, max(13rem, 150svh - 29rem), 36rem); }
+.flip-paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.flip-ghost { opacity: 0.28; pointer-events: none; }
+.playing .flip-ghost { display: none; }
+.flip-thumbs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.2rem; max-width: 36rem; margin: 0.4rem auto; }
+.flip-thumb { padding: 0; overflow: hidden; border: 2px solid var(--rule); border-radius: 8px; background: #fff; color: #5c534b; font: inherit; font-size: 0.8rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.flip-thumb canvas { display: block; width: 100%; aspect-ratio: 3 / 2; }
+.flip-thumb span { display: block; }
+.flip-thumb[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.flip-main { justify-content: center; margin: 0.4rem 0; }
+@media (max-width: 30rem) { .flip-main + .stickers { flex-wrap: nowrap; gap: 0.15rem; } .flip-main + .stickers .sticker { flex: 1 1 0; min-width: 0; padding: 0.1rem 0; font-size: 1.35rem; } }
+@media screen and (min-width: 56rem) { #art > .flip-paper { max-width: min(100%, 150vh - 16rem); } }
+@media screen and (min-width: 35rem) and (max-height: 28rem) { #art > .flip-paper { max-width: min(100%, 150vh - 1rem); max-width: min(100%, 150svh - 1rem); } }
+@media (max-width: 30rem) { .flip-main .btn { padding: 0.3em 0.7em; font-size: 0.85rem; } }
+
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
 .brand, .brand > span:last-child { min-width: 0; }
 .brand small { overflow-wrap: anywhere; }

@@ -97,6 +97,9 @@ class BrowserTests(unittest.TestCase):
     def test_dots(self):
         self.check("dots", 7)
 
+    def test_flip(self):
+        self.check("flip", 6)
+
 
 if __name__ == "__main__":
     unittest.main()
