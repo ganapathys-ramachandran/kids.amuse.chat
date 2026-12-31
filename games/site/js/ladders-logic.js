@@ -3,10 +3,15 @@
 (function (root) {
   "use strict";
 
+  // Slips anybody can put right, never a feeling: being cross or sad isn't naughty (that's what the Feelings chat says, too).
   const GOOD = Object.freeze(["You shared your lunch", "You helped a friend", "You said sorry", "You tidied up",
-    "You told the truth", "You waited your turn", "You watered the plants", "You read a book"]);
+    "You told the truth", "You waited your turn", "You watered the plants", "You read a book",
+    "You put out water for the birds", "You cheered for somebody", "You turned off the lights", "You helped to cook",
+    "You called your grandma", "You asked a new friend to play", "You tried one more time", "You gave somebody a hug"]);
   const OOPS = Object.freeze(["You skipped brushing", "You grabbed a toy", "You told a fib", "You pushed in the line",
-    "You dropped litter", "You were grumpy", "You forgot your homework", "You teased someone"]);
+    "You dropped litter", "You left the tap running", "You forgot your homework", "You teased someone",
+    "You slammed the door", "You hid your carrots", "You blamed the cat", "You left your toys on the stairs",
+    "You took the last laddu", "You talked over your grandma", "You woke the baby", "You forgot to say please"]);
   const BOARDS = Object.freeze({
     short: { size: 30, cols: 6, label: "🌱 Beginner", ladders: { 3: 10, 7: 19, 15: 26 }, snakes: { 13: 5, 21: 12, 28: 17 } },
     full: {
@@ -31,6 +36,15 @@
     if (li >= 0) return GOOD[li % GOOD.length];
     const si = Object.keys(board.snakes).map(Number).indexOf(n);
     return si >= 0 ? OOPS[si % OOPS.length] : "";
+  }
+
+  // The notes for one game: { square: note }, a different one on every ladder and snake.
+  function dealNotes(board, rand) {
+    const deal = (squares, list) => {
+      const rest = list.slice();
+      return Object.keys(squares).map((n) => [n, rest.splice(Math.min(rest.length - 1, Math.floor(rand() * rest.length)), 1)[0]]);
+    };
+    return Object.fromEntries([...deal(board.ladders, GOOD), ...deal(board.snakes, OOPS)]);
   }
 
   // Move from `from` by `roll`. Overshooting the last square bounces back. Then one ladder or snake.
@@ -63,12 +77,12 @@
     botty: ["kid", "botty"], two: ["elephant", "peacock"], three: ["elephant", "peacock", "monkey"], four: ["elephant", "peacock", "monkey", "turtle"],
   });
 
-  // `first` says who starts (0 is the first of the team), so that everyone gets a go at being first.
-  function newGame(boardName, teamName, first) {
+  // `first` says who starts (0 is the first of the team), so that everyone gets a go at being first. `rand` deals new notes.
+  function newGame(boardName, teamName, first, rand) {
     const name = BOARDS[boardName] ? boardName : "short";
     const team = Object.keys(TEAMS).includes(teamName) ? teamName : "botty";
     const players = TEAMS[team];
-    return { board: name, team, players, pos: Object.fromEntries(players.map((p) => [p, 0])), turn: players[(first || 0) % players.length], winner: null, turns: 0 };
+    return { board: name, team, players, pos: Object.fromEntries(players.map((p) => [p, 0])), turn: players[(first || 0) % players.length], winner: null, turns: 0, notes: rand ? dealNotes(BOARDS[name], rand) : {} };
   }
 
   const next = (s) => s.players[(s.players.indexOf(s.turn) + 1) % s.players.length];
@@ -86,10 +100,10 @@
       ...s, pos: { ...s.pos, [who]: m.to }, turns: s.turns + 1,
       winner: m.won ? who : null, turn: m.won ? who : next(s),
     };
-    return { state, move: { ...m, who } };
+    return { state, move: { ...m, note: s.notes[m.landed] || m.note, who } };
   }
 
-  const api = { GOOD, OOPS, BOARDS, PLAYERS, TEAMS, coords, note, noteAbout, move, rollDie, newGame, play };
+  const api = { GOOD, OOPS, BOARDS, PLAYERS, TEAMS, coords, note, dealNotes, noteAbout, move, rollDie, newGame, play };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LaddersLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

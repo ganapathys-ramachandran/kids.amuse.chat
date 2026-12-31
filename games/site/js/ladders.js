@@ -53,7 +53,7 @@
   function begin(name, who, starter) {
     team = who;
     first = starter || 0;
-    state = L.newGame(name, team, first);
+    state = L.newGame(name, team, first, Math.random);
     shown = { ...state.pos };
     for (const [k, b] of Object.entries(teams)) {
       b.className = "btn small" + (k === team ? "" : " ghost");

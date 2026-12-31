@@ -688,13 +688,32 @@ test("ladders: two, three or four people take turns in order, and any of them ca
   assert.equal(new Set(Object.values(LD.PLAYERS).map((p) => p.token)).size, Object.keys(LD.PLAYERS).length);
 });
 
+test("ladders: every game deals new notes, a different one on each ladder and snake, and no feeling is a slip", () => {
+  for (const [name, b] of Object.entries(LD.BOARDS)) {
+    const seen = new Set();
+    for (let seed = 1; seed <= 60; seed++) {
+      const s = LD.newGame(name, "two", 0, seeded(seed));
+      const [up, down] = [b.ladders, b.snakes].map((o) => Object.keys(o).map((n) => s.notes[n]));
+      assert.ok(up.every((n) => LD.GOOD.includes(n)) && down.every((n) => LD.OOPS.includes(n)), "good deeds go up");
+      assert.equal(new Set([...up, ...down]).size, up.length + down.length);
+      for (const n of [...up, ...down]) seen.add(n);
+      const at = Number(Object.keys(b.ladders)[0]);
+      const res = LD.play({ ...s, pos: { ...s.pos, elephant: at - 1 } }, 1);
+      assert.deepEqual([res.move.note, res.state.notes], [s.notes[at], s.notes], "the same all game long");
+    }
+    assert.equal(seen.size, LD.GOOD.length + LD.OOPS.length, `${name}: all of them get a turn`);
+  }
+  for (const n of LD.OOPS) assert.doesNotMatch(n, /grumpy|cross|angry|sad|cried|scared|shy/i);
+  assert.deepEqual([LD.GOOD.length, LD.OOPS.length, Math.max(...[...LD.GOOD, ...LD.OOPS].map((n) => n.length)) <= 34], [16, 16, true]);
+});
+
 test("ladders: every note reads well about somebody else", () => {
   for (const n of [...LD.GOOD, ...LD.OOPS]) {
     assert.equal(LD.noteAbout("You", n), n);
     assert.doesNotMatch(LD.noteAbout("Botty", n), /\byou|Botty were/i, n);
   }
   assert.equal(LD.noteAbout("Botty", "You shared your lunch"), "Botty shared their lunch");
-  assert.equal(LD.noteAbout("Turtle", "You were grumpy"), "Turtle was grumpy");
+  assert.equal(LD.noteAbout("Turtle", "You were late"), "Turtle was late");
 });
 
 /* ---------- Chess ---------- */
