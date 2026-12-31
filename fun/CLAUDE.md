@@ -67,3 +67,4 @@ Served at https://kids.amuse.chat/fun/.
 - **Shadow show** (2026-12-30; Screen off only asked "Can you make an elephant?"): a torch, never a flame or a hot lamp (tested). Bird, dog, rabbit and snail
   are the well-known hand shapes (Art of Manliness, ParentCircle); crocodile, spider and elephant are plain to see. Left out: the deer or fox with two fingers
   up, which is also a political sign in some countries. Kerala's tholpavakoothu and its 21 days: Wikipedia. Not yet tried on a real wall by a person.
+- **New Year countdown** (2026-12-30): first in Festivals and in What's new until about 2 January, then below New Year's Day. The child and Taco count down in turns by tapping, at any hour, because midnight is late. Greetings: Omniglot, Duolingo.

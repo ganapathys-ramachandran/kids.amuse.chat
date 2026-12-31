@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-30 | 🕛 | New Year countdown | with Taco, and it needn't be midnight | fun/festivals/ |
 | 2026-12-30 | ♞ | Learn chess with Botty | from the first pawn to checkmate | games/learnchess/ |
 | 2026-12-30 | 🎬 | Flip book | draw a few pages, and your drawing moves | art/flip/ |
 | 2026-12-30 | 🎪 | Put on a show | pick four acts, and you're the star | fun/show/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 🐚 | Pallanguzhi | Paati's game of cowries and cups | games/pallanguzhi/ |
 | 2026-12-30 | 🛍️ | The laddu sign | maths: can a true sign fool you? | study/maths/ |
 | 2026-12-30 | ⚖️ | The stuck stone | science: how a small push lifts a lot | study/science/ |
-| 2026-12-30 | 🧠 | Two new AI games | train a brain cell, clean up some noise | study/ai/ |

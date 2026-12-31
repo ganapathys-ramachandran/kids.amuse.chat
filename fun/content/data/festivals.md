@@ -11,6 +11,12 @@ The last `hello` row and the `bye` row offer the topics as buttons, so their `ta
 | topic | who | say | tap |
 |---|---|---|---|
 | hello | idly | Somewhere in the world, somebody is always getting ready for a party. 🎊 We'll be good guests: say hello, hear the story, and help to make something. Where to first? | - |
+| 🕛 New Year countdown | taco | The old year is nearly over! 🎆 Too sleepy for midnight? Then choose your *own* midnight. Seven o'clock is perfect. Call everybody, and find something to bang, like a pot and a wooden spoon. | We're ready! |
+| 🕛 New Year countdown | taco | First, a thank-you to the old year. Take turns, grandparents too: **what made you laugh this year?** I sat on a chilli. *Everybody* laughed. | It was my turn, too |
+| 🕛 New Year countdown | taco | Now stand up! We count down together, out loud and *slowly*. You start: **ten, nine, eight!** Tap when you've shouted it. | Ten! Nine! Eight! |
+| 🕛 New Year countdown | taco | **SEVEN! SIX! FIVE!** 🥁 My lettuce is shaking. Your turn again, a bit louder! | Four! Three! Two! |
+| 🕛 New Year countdown | taco | **ONE!!!** 🎉🎆🥳 **Happy New Year!** Bang the pots! Jump! Hug somebody! | Happy New Year! |
+| 🕛 New Year countdown | taco | Shout it like our friends: **¡Feliz año nuevo!** (Spanish), **Bonne année!** (*bon ah-nay*, French), **Frohes neues Jahr!** (*fro-es noy-es yahr*, German), **Puthandu vaazhthukkal!** (Tamil). **Ask at home:** what shall we try for the first time this year? | Next festival |
 | 🌾 Pongal | pongal | My very own festival! In January, in Tamil Nadu and in Tamil homes all over the world. Say **Pongal vaazhthukkal!** (*vaazh-thook-kal*). | Pongal vaazhthukkal! |
 | 🌾 Pongal | pongal | It's a thank-you party for the harvest. Thank you, Sun! Thank you, rain! There's a day for the cows, too. They get flowers and painted horns. | Lucky cows |
 | 🌾 Pongal | pongal | New rice and milk cook in a pot until it all boils over, and then everybody shouts **Pongalo Pongal!** Spilling is the whole point. I love this festival. | Pongalo Pongal! |

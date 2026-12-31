@@ -10,6 +10,42 @@
   "tap": "-"
  },
  {
+  "topic": "🕛 New Year countdown",
+  "who": "taco",
+  "say": "The old year is nearly over! 🎆 Too sleepy for midnight? Then choose your *own* midnight. Seven o'clock is perfect. Call everybody, and find something to bang, like a pot and a wooden spoon.",
+  "tap": "We're ready!"
+ },
+ {
+  "topic": "🕛 New Year countdown",
+  "who": "taco",
+  "say": "First, a thank-you to the old year. Take turns, grandparents too: **what made you laugh this year?** I sat on a chilli. *Everybody* laughed.",
+  "tap": "It was my turn, too"
+ },
+ {
+  "topic": "🕛 New Year countdown",
+  "who": "taco",
+  "say": "Now stand up! We count down together, out loud and *slowly*. You start: **ten, nine, eight!** Tap when you've shouted it.",
+  "tap": "Ten! Nine! Eight!"
+ },
+ {
+  "topic": "🕛 New Year countdown",
+  "who": "taco",
+  "say": "**SEVEN! SIX! FIVE!** 🥁 My lettuce is shaking. Your turn again, a bit louder!",
+  "tap": "Four! Three! Two!"
+ },
+ {
+  "topic": "🕛 New Year countdown",
+  "who": "taco",
+  "say": "**ONE!!!** 🎉🎆🥳 **Happy New Year!** Bang the pots! Jump! Hug somebody!",
+  "tap": "Happy New Year!"
+ },
+ {
+  "topic": "🕛 New Year countdown",
+  "who": "taco",
+  "say": "Shout it like our friends: **¡Feliz año nuevo!** (Spanish), **Bonne année!** (*bon ah-nay*, French), **Frohes neues Jahr!** (*fro-es noy-es yahr*, German), **Puthandu vaazhthukkal!** (Tamil). **Ask at home:** what shall we try for the first time this year?",
+  "tap": "Next festival"
+ },
+ {
   "topic": "🌾 Pongal",
   "who": "pongal",
   "say": "My very own festival! In January, in Tamil Nadu and in Tamil homes all over the world. Say **Pongal vaazhthukkal!** (*vaazh-thook-kal*).",
