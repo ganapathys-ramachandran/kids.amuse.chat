@@ -1940,6 +1940,74 @@
     });
   }
 
+  /* ---------- Dots and boxes ---------- */
+
+  if (GAME === "boxes") {
+    const BG = window.BoxesGame, BL = window.BoxesLogic;
+    const tapOn = (i) => $(`.boxes-tap[data-i="${i}"]`, stage);
+    const words = () => $(".bot-line").textContent;
+    test("nine boxes, 24 lines, and the words above them", async () => {
+      aboveBoard(".boxes");
+      eq($$(".boxes-tap", stage).length, 24);
+      eq($$(".boxes-home", stage).length, 9);
+      noNull();
+    });
+    test("a finger anywhere near a line gets that line", async () => {
+      const box = $(".boxes", stage).getBoundingClientRect();
+      const n = 3, side = 2 * n * 20 + 18;
+      $(".boxes", stage).scrollIntoView({ block: "center" });
+      const now = $(".boxes", stage).getBoundingClientRect();
+      for (let i = 0; i < 24; i++) {
+        const { x, y, flat } = BL.place(n, i);
+        for (const off of [-6, 0, 6]) { // beside the line, not on it
+          const px = now.left + ((9 + x * 20 + (flat ? 0 : off)) / side) * box.width, py = now.top + ((9 + y * 20 + (flat ? off : 0)) / side) * box.height;
+          const hit = document.elementFromPoint(px, py);
+          if (y === 0 && off < 0 || x === 0 && off < 0) continue; // the very rim
+          eq(hit && hit.dataset.i, String(i));
+        }
+      }
+    });
+    test("you draw, then Botty does; a line that's there says so; a hint glows", async () => {
+      tapOn(0).click();
+      eq($$(".boxes-line.side-0", stage).length, 1);
+      tapOn(5).click(); // too early: Botty is thinking
+      eq($$(".boxes-line.side-0", stage).length, 1);
+      await waitFor(() => !BG.busy(), "Botty's line");
+      eq($$(".boxes-line.side-1.last", stage).length, 1);
+      tapOn(0).click();
+      assert(/already/.test(words()), words());
+      button("💡 Hint").click();
+      eq($$(".boxes-line.glow", stage).length, 1);
+    });
+    test("two people: closing a box takes it, and the same one goes again", async () => {
+      button("🐘🦚").click();
+      const [top, bottom, left, right] = BL.round(3, 0);
+      for (const i of [top, bottom, left, right]) tapOn(i).click();
+      eq(BG.state().boxes[0], 1);
+      eq(BG.state().turn, 1);
+      eq($$(".boxes-home.side-1", stage).length, 1);
+      assert(/🦚 A box! Go again/.test(words()), words());
+      eq($(".boxes-score").textContent, "🐘 0 · 🦚 1");
+    });
+    test("Advanced has sixteen boxes; the arrow keys move from line to line; a whole game has an end", async () => {
+      button("🌳 Advanced").click();
+      eq($$(".boxes-tap", stage).length, 40);
+      const key = (k) => document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+      tapOn(0).focus();
+      key("ArrowRight");
+      eq(document.activeElement.dataset.i, "1");
+      key("ArrowDown");
+      eq(BL.place(4, Number(document.activeElement.dataset.i)), { x: 4, y: 1, flat: false });
+      while (!BL.over(BG.state())) tapOn(BL.free(BG.state())[0]).click();
+      assert(/wins|draw/.test(words()), words());
+      eq(button("💡 Hint").disabled, true);
+      tapOn(0).click();
+      assert(/over/.test(words()), words());
+      button("New 🔄").click();
+      eq(BG.state().turn, 1);
+    });
+  }
+
   /* ---------- Pallanguzhi ---------- */
 
   if (GAME === "pallanguzhi") {

@@ -82,7 +82,7 @@
   const celebrations = () => ({ parties, stickers: won.slice() }); // for tests
 
   // A phone turned sideways: the board is as tall as the screen (styles.css, at the end), so bring it there: when the page opens, and when the phone turns.
-  const BOARDS = ".chess, .sudoku, .ladders, .three, .tower, .jigsaw, .twins, .cups, .memory, .quilt, .trail:not(.cell), .word-grid, .rangoli, .robot-grid, .play-box, .pads, .tiles";
+  const BOARDS = ".chess, .sudoku, .ladders, .three, .boxes, .tower, .jigsaw, .twins, .cups, .memory, .quilt, .trail:not(.cell), .word-grid, .rangoli, .robot-grid, .play-box, .pads, .tiles";
   const onItsSide = root.matchMedia && root.matchMedia("(min-width: 35rem) and (max-height: 28rem)");
   function showBoard() {
     const board = onItsSide.matches && document.querySelector(BOARDS);

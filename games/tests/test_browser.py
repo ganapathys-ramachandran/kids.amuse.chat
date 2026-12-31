@@ -154,6 +154,9 @@ class BrowserTests(unittest.TestCase):
     def test_three(self):
         self.check("three", 5)
 
+    def test_boxes(self):
+        self.check("boxes", 5)
+
     def test_learnchess(self):
         self.check("learnchess", 8)
 
