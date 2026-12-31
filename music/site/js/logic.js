@@ -369,52 +369,52 @@
   // The Carnatic exercises are taught in raga Mayamalavagowla: the lower Ri and Da, two black keys (C# and G#).
   const SONG_GROUPS = { start: "Good to start with", more: "More tunes", carnatic: "Carnatic practice, in raga Mayamalavagowla" };
   const SONGS = [
-    { id: "buns", group: "start", title: "Hot Cross Buns", from: "an old English street cry", bpm: 90,
+    { id: "buns", group: "start", emoji: "🥯", title: "Hot Cross Buns", from: "an old English street cry", bpm: 90,
       notes: "E D C- | E D C- | C C C C D D D D | E D C-" },
-    { id: "mary", group: "start", title: "Mary's Little Lamb", from: "an American nursery rhyme, 1830", bpm: 100,
+    { id: "mary", group: "start", emoji: "🐑", title: "Mary's Little Lamb", from: "an American nursery rhyme, 1830", bpm: 100,
       notes: "E D C D E E E- | D D D- E G G- | E D C D E E E E | D D E D C---" },
-    { id: "haenschen", group: "start", title: "Hänschen klein", from: "a German children's song", bpm: 100,
+    { id: "haenschen", group: "start", emoji: "🎒", title: "Hänschen klein", from: "a German children's song", bpm: 100,
       notes: "G E E- F D D- | C D E F G G G- | G E E- F D D- | C E G G C--- | D D D D D E F- | E E E E E F G- | G E E- F D D- | C E G G C---" },
-    { id: "clair", group: "start", title: "Au clair de la lune", from: "an old French folk song", bpm: 120,
+    { id: "clair", group: "start", emoji: "🌙", title: "Au clair de la lune", from: "an old French folk song", bpm: 120,
       notes: "F F F G A- G- | F A G G F--- | F F F G A- G- | F A G G F--- | G G G G D- D- | G F E D C--- | F F F G A- G- | F A G G F---" },
     // Two beats here are one in the score, so that the frogs can hop in half beats.
-    { id: "frogs", group: "start", round: true, title: "The Frogs' Song", from: "an old German round, sung in Japan too", bpm: 160,
+    { id: "frogs", group: "start", round: true, emoji: "🐸", title: "The Frogs' Song", from: "an old German round, sung in Japan too", bpm: 160,
       notes: "C- D- E- F- E- D- C--- | E- F- G- A- G- F- E--- | C--- C--- C--- C--- | C C D D E E F F E- D- C---" },
-    { id: "london", group: "start", title: "London Bridge", from: "an old English singing game", bpm: 120,
+    { id: "london", group: "start", emoji: "🌉", title: "London Bridge", from: "an old English singing game", bpm: 120,
       notes: "G A G F E F G- | D E F- E F G- | G A G F E F G- | D- G- E C--" },
-    { id: "ode", group: "start", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 200, // half beats, for the long-short step at the end of a line
+    { id: "ode", group: "start", emoji: "😊", title: "Ode to Joy", from: "Beethoven's 9th Symphony, 1824", bpm: 200, // half beats, for the long-short step at the end of a line
       notes: "E- E- F- G- G- F- E- D- | C- C- D- E- E-- D D--- | E- E- F- G- G- F- E- D- | C- C- D- E- D-- C C---" },
-    { id: "twinkle", group: "start", title: "Twinkle, Twinkle", from: "an old French tune", bpm: 96,
+    { id: "twinkle", group: "start", emoji: "⭐", title: "Twinkle, Twinkle", from: "an old French tune", bpm: 96,
       notes: "C C G G A A G- | F F E E D D C- | G G F F E E D- | G G F F E E D- | C C G G A A G- | F F E E D D C-" },
-    { id: "saints", group: "start", title: "When the Saints", from: "an African American spiritual", bpm: 130,
+    { id: "saints", group: "start", emoji: "🎺", title: "When the Saints", from: "an African American spiritual", bpm: 130,
       notes: "C E F G---- | C E F G---- | C E F G- E- C- E- D---- | E E D C-- C E- G G G F---- | E F G- E- C- D- C---" },
     // It rocks in 6/8: a beat here is an eighth note in the score, so every line is 12 long.
-    { id: "boat", group: "more", round: true, title: "Row Your Boat", from: "an old American round, in print by 1881", bpm: 160,
+    { id: "boat", group: "more", round: true, emoji: "🚣", title: "Row Your Boat", from: "an old American round, in print by 1881", bpm: 160,
       notes: "C-- C-- C- D E-- | E- D E- F G----- | C' C' C' G G G E E E C C C | G- F E- D C-----" },
     // Half beats. In F; the last line's low C and the third line's high D are 14 keys apart: see isLong.
-    { id: "jacques", group: "more", round: true, title: "Frère Jacques", from: "an old French round", bpm: 200,
+    { id: "jacques", group: "more", round: true, emoji: "😴", title: "Frère Jacques", from: "an old French round", bpm: 200,
       notes: "F- G- A- F- F- G- A- F- | A- A#- C'--- A- A#- C'--- | C' D' C' A# A- F- C' D' C' A# A- F- | F- C- F--- F- C- F---" },
-    { id: "macdonald", group: "more", title: "Old MacDonald", from: "a traditional farm song", bpm: 110,
+    { id: "macdonald", group: "more", emoji: "🐮", title: "Old MacDonald", from: "a traditional farm song", bpm: 110,
       notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
-    { id: "oldman", group: "more", title: "This Old Man", from: "an old English counting song", bpm: 160,
+    { id: "oldman", group: "more", emoji: "👴", title: "This Old Man", from: "an old English counting song", bpm: 160,
       notes: "G- E- G--- G- E- G--- | A- G- F- E- D- E- F- | E F G- C- C C C- | C D E F G--- | G- D- D- F- E- D- C---" },
     // Two beats here are one in the score: there are quick notes in the middle of it. Every line is 16 long.
-    { id: "jingle", group: "more", title: "Jingle Bells", from: "James Lord Pierpont, 1857", bpm: 200,
+    { id: "jingle", group: "more", emoji: "🔔", title: "Jingle Bells", from: "James Lord Pierpont, 1857", bpm: 200,
       notes: "E- E- E--- E- E- E--- | E- G- C-- D E------- | F- F- F-- F F- E- E- E E | E- D- D- E- D--- G---" },
-    { id: "birthday", group: "more", title: "Happy Birthday", from: "the Hill sisters' tune, 1893 (free to use)", bpm: 200, // half beats: the first two notes of a line are quick
+    { id: "birthday", group: "more", emoji: "🎂", title: "Happy Birthday", from: "the Hill sisters' tune, 1893 (free to use)", bpm: 200, // half beats: the first two notes of a line are quick
       notes: "C C D- C- F- E--- | C C D- C- G- F--- | C C C'- A- F- E- D- | A# A# A- F- G- F---" },
     // In F it needs only white keys, but it climbs to D', one white key past a phone's last one: see isLong.
-    { id: "auld", group: "more", title: "Auld Lang Syne", from: "Scotland, for midnight on New Year's Eve", bpm: 180, // half beats
+    { id: "auld", group: "more", emoji: "🎆", title: "Auld Lang Syne", from: "Scotland, for midnight on New Year's Eve", bpm: 180, // half beats
       notes: "C- F-- F F- A- G-- F G- A- | F-- F A- C'- D'----- | D'- C'-- A A- F- G-- F G- A- | F-- D D- C- F----- | D'- C'-- A A- F- G-- F G- | D'- C'-- A A- C'- D'----- | D'- C'-- A A- F- G-- F G- A- | F-- D D- C- F-----" },
-    { id: "lullaby", group: "more", title: "Brahms' Lullaby", from: "Johannes Brahms, 1868", bpm: 140,
+    { id: "lullaby", group: "more", emoji: "👶", title: "Brahms' Lullaby", from: "Johannes Brahms, 1868", bpm: 140,
       notes: "E E G-- E E- G--- | E G C'- B-- A A- G- | D E F- D- D E F--- | D F B A G- B- C'--- | C C C'--- A F G--- | E C F- G- A- G--- | C C C'--- A F G--- | E C F- E- D- C---" },
-    { id: "sarali1", group: "carnatic", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,
+    { id: "sarali1", group: "carnatic", emoji: "🌱", title: "Sarali varisai 1", from: "the first Carnatic practice exercise", bpm: 80,
       notes: "C C# E F G G# B C' | C' B G# G F E C# C" },
-    { id: "sarali2", group: "carnatic", title: "Sarali varisai 2", from: "the second Carnatic practice exercise", bpm: 80,
+    { id: "sarali2", group: "carnatic", emoji: "🌿", title: "Sarali varisai 2", from: "the second Carnatic practice exercise", bpm: 80,
       notes: "C C# C C# C C# E F | C C# E F G G# B C' | C' B C' B C' B G# G | C' B G# G F E C# C" },
-    { id: "sarali3", group: "carnatic", title: "Sarali varisai 3", from: "the third Carnatic practice exercise", bpm: 80,
+    { id: "sarali3", group: "carnatic", emoji: "🌳", title: "Sarali varisai 3", from: "the third Carnatic practice exercise", bpm: 80,
       notes: "C C# E C C# E C C# | C C# E F G G# B C' | C' B G# C' B G# C' B | C' B G# G F E C# C" },
-    { id: "janta1", group: "carnatic", title: "Janta varisai 1", from: "the first Carnatic double-note exercise", bpm: 90,
+    { id: "janta1", group: "carnatic", emoji: "👯", title: "Janta varisai 1", from: "the first Carnatic double-note exercise", bpm: 90,
       notes: "C C C# C# E E F F | G G G# G# B B C' C' | C' C' B B G# G# G G | F F E E C# C# C C" },
   ];
 

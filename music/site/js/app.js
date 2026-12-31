@@ -410,6 +410,10 @@
         box.append(name);
       }
       const b = button("chip", song.title, "song-" + song.id);
+      const pic = document.createElement("span"); // for a child who can't read yet
+      pic.setAttribute("aria-hidden", "true");
+      pic.textContent = song.emoji + " ";
+      b.prepend(pic);
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", () => startLesson(song.id));
       box.append(b);

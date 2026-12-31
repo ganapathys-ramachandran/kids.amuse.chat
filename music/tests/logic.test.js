@@ -828,3 +828,8 @@ test("Frère Jacques: every line says the same thing twice, and it can be played
   }
   assert.ok(L.songById("jacques").round);
 });
+
+test("every song has a picture of its own, so a child who can't read yet can pick one", () => {
+  for (const song of L.SONGS) assert.match(song.emoji || "", /^\p{Extended_Pictographic}\uFE0F?$/u, song.id);
+  assert.equal(new Set(L.SONGS.map((s) => s.emoji)).size, L.SONGS.length);
+});

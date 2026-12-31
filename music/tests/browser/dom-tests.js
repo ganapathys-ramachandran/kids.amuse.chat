@@ -1142,6 +1142,7 @@
   test("choosing a rhythm switches to the mridangam and makes the first pad glow", () => {
     fresh();
     eq($$("#rhythms .chip").map((b) => b.textContent), L.RHYTHMS.map((r) => r.title));
+    eq($$("#songs .chip").map((b) => b.textContent), L.SONGS.map((x) => `${x.emoji} ${x.title}`));
     $("#rhythm-tdtn1").click();
     eq(app.state.kit, "mridangam");
     assert(!$("#lesson").hidden);

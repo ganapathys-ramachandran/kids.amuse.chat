@@ -26,6 +26,7 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   `Sa Ri Ga` with C as Sa (black keys Ri₁, Ga₁, Ma₂, Da₁, Ni₁).
 - **Two buttons under the keys** (2026-12-30: "🎵 Learn a song ↓", "🥁 Drums ↓"): the first screen of a phone shows only the piano, and nothing said there was more below. They also
   lead from a finished song back to the list.
+- **A picture for every song** (2026-12-30: twenty-one buttons with words only, so a child who can't read yet couldn't choose): `emoji` in `SONGS`, a different one each (tested), hidden from screen readers.
 - **Learn a song** (both layouts): pick a song, the next key glows (`.key.guide`), the lesson waits for
   the right key (gentle "a little higher/lower" hint, no timer or score), note strip shows progress,
   Listen plays it on the current instrument (Done cancels), From the top restarts. Songs are only
