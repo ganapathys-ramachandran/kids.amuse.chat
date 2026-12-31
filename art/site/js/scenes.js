@@ -779,6 +779,29 @@
         ...family(54, 134, 0.8), ...family(246, 134, 0.8), ...family(150, 162, 0.98),
       ];
     } },
+    moonlake: { label: "🐇 The moon lake", group: "stories", story: "panchatantra/moon-lake", draw: (t) => {
+      const piece = (y, w) => t.path(`M ${108 - w} ${y} Q 108 ${y - 22} ${108 + w} ${y} Q 108 ${y + 22} ${108 - w} ${y} Z`); // of the moon, in the water
+      return [
+        t.sky(), t.ground(150),
+        t.circle(108, 56, 40), // the moon, and the rabbit in it
+        t.path("M 84 52 Q 84 42 95 41 Q 103 21 112 23 Q 114 34 104 45 Q 118 29 126 35 Q 124 47 107 53 Q 134 54 133 74 Q 130 87 112 87 L 94 87 Q 87 82 96 77 Q 93 68 96 62 Q 84 61 84 52 Z"),
+        ...t.move("twinkle", null, t.star(34, 40, 15), t.star(186, 34, 14), t.star(262, 50, 16)),
+        ...t.move("sway", [108, 200], piece(168, 24), piece(193, 29), piece(218, 23)),
+        t.ellipse(148, 250, 44, 15), t.ellipse(148, 250, 24, 7), // rings where the trunk goes in
+        t.path("M 0 246 Q 4 206 34 202 L 60 202 Q 86 210 84 246 Q 40 258 0 246 Z"), // her rock
+        ...t.move("bob", null, t.path("M 36 146 Q 22 116 34 110 Q 46 116 45 144 Z"), t.path("M 50 144 Q 50 112 62 110 Q 70 120 59 148 Z"),
+          t.circle(26, 194, 9), t.ellipse(44, 184, 19, 21), t.circle(48, 156, 16), t.circle(54, 154, 4)),
+        t.path("M 176 262 Q 196 238 300 240 L 300 282 Q 220 290 176 262 Z"), // the bank
+        t.path("M 276 140 Q 300 150 297 210 L 285 208 Q 290 176 270 164 Z"), // tail
+        t.rect(204, 196, 26, 56), t.rect(254, 196, 26, 56), t.ellipse(234, 170, 54, 46),
+        t.path("M 166 104 L 160 78 L 174 90 L 184 72 L 194 90 L 208 80 L 202 106 Z"), // crown
+        t.circle(182, 140, 38),
+        t.path("M 146 134 Q 128 190 140 250 L 157 250 Q 150 200 170 172 Z"), // trunk
+        t.path("M 168 164 Q 160 186 176 194 Q 184 184 182 170 Z"), // tusk
+        t.path("M 196 112 Q 240 102 238 146 Q 232 180 206 168 Q 190 142 196 112 Z"), // ear
+        t.circle(168, 134, 5),
+      ];
+    } },
     flyingnet: { label: "🕊️ The net that flew", group: "stories", story: "panchatantra/net-that-flew", draw: (t) => {
       const knot = (i, r) => [150 + (i - 2.5) * (44 - r * 2), 128 + r * 21 + (6 + r * 5) * Math.sin((i * Math.PI) / 5)].map((n) => n.toFixed(1)).join(" ");
       const holes = [0, 1, 2].flatMap((r) => [0, 1, 2, 3, 4].map((i) => t.path(`M ${knot(i, r)} L ${r ? knot(i + 0.5, r + 0.5) : knot(i + 0.5, 0)} L ${knot(i + 1, r)} L ${knot(i + 1, r + 1)} L ${knot(i + 0.5, r + 1.5)} L ${knot(i, r + 1)} Z`)));

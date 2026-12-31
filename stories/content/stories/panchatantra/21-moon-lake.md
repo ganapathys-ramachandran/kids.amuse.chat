@@ -8,6 +8,7 @@ riddle: Who was shining in the lake when the elephant king bowed down?
 hint: Round and bright, high up at night. In the water it shivers when you touch it.
 answer: moon
 credit: From the third book of the Panchatantra, retold in our own words. The dry years, the rabbit called Vijaya and the moon shaking in the water are in the old story. So is the king, whose name means "four tusks" (our picture has only two). There, some rabbits are killed and the elephants never come back. The squashed front doors, the carrot soup and the far side of the lake are ours.
+colour: moonlake
 ---
 
 ## 🐘☀️
