@@ -8,6 +8,7 @@ riddle: It has no walls and no door, and it costs nothing at all. You visit it w
 hint: The king had one, and so did the old man.
 answer: dream
 credit: A well-known Tenali Raman tale. In the old story the old man says that the king and his soldiers took all his savings. The laddus, the school with no roof and the tower at the end are ours.
+colour: skypalace
 ---
 
 ## 😴☁️

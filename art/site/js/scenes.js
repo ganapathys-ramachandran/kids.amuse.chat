@@ -749,6 +749,30 @@
       t.ellipse(150, 162, 7, 9), t.path("M 150 174 Q 126 162 104 178 Q 126 192 150 183 Q 174 192 196 178 Q 174 162 150 174 Z"), t.path("M 134 192 Q 150 196 166 192 Q 164 208 150 208 Q 136 208 134 192 Z"),
     ] },
 
+    skypalace: { label: "☁️ Sky palace", group: "stories", story: "tenali-raman/palace-in-the-sky", draw: (t) => [ // the king's dream above, the tower they really built below
+      t.sky(), ...t.move("twinkle", null, t.star(34, 40, 14), t.star(268, 112, 13), t.star(28, 156, 11), t.star(222, 28, 11)),
+      t.path("M 262 22 Q 232 34 240 62 Q 254 84 280 70 Q 256 66 254 46 Q 254 32 262 22 Z"), // the moon
+      t.path("M 0 262 Q 70 224 150 252 Q 226 214 300 246 L 300 300 L 0 300 Z"),
+      t.rect(214, 234, 40, 52), t.path("M 208 236 L 208 218 L 218 218 L 218 226 L 229 226 L 229 218 L 239 218 L 239 226 L 250 226 L 250 218 L 260 218 L 260 236 Z"), t.path("M 225 286 L 225 268 Q 234 256 243 268 L 243 286 Z"), t.rect(228, 241, 12, 12),
+      ...t.move("bob", null,
+        t.rect(78, 96, 22, 74), t.rect(200, 96, 22, 74), t.path("M 74 98 Q 72 76 89 64 Q 106 76 104 98 Z"), t.path("M 196 98 Q 194 76 211 64 Q 228 76 226 98 Z"), // side towers
+        t.path("M 114 106 Q 98 66 150 40 Q 202 66 186 106 Z"), t.path("M 145 42 L 150 14 L 155 42 Z"), t.rect(100, 104, 100, 66), // dome and hall
+        t.path("M 134 172 L 134 142 Q 136 124 150 116 Q 164 124 166 142 L 166 172 Z"), t.path("M 108 150 L 108 132 Q 117 118 126 132 L 126 150 Z"), t.path("M 174 150 L 174 132 Q 183 118 192 132 L 192 150 Z"),
+        t.path("M 62 206 Q 34 206 36 184 Q 40 164 64 168 Q 74 150 98 160 Q 118 146 140 160 Q 162 146 184 160 Q 210 148 226 166 Q 254 162 258 184 Q 258 206 232 206 Z")),
+    ] },
+    flyingnet: { label: "🕊️ The net that flew", group: "stories", story: "panchatantra/net-that-flew", draw: (t) => {
+      const knot = (i, r) => [150 + (i - 2.5) * (44 - r * 2), 128 + r * 21 + (6 + r * 5) * Math.sin((i * Math.PI) / 5)].map((n) => n.toFixed(1)).join(" ");
+      const holes = [0, 1, 2].flatMap((r) => [0, 1, 2, 3, 4].map((i) => t.path(`M ${knot(i, r)} L ${r ? knot(i + 0.5, r + 0.5) : knot(i + 0.5, 0)} L ${knot(i + 1, r)} L ${knot(i + 1, r + 1)} L ${knot(i + 0.5, r + 1.5)} L ${knot(i, r + 1)} Z`)));
+      const dove = (x, y) => [
+        t.path(`M ${x - 16} ${y - 4} L ${x - 36} ${y - 12} L ${x - 38} ${y + 6} L ${x - 14} ${y + 7} Z`), t.path(`M ${x + 23} ${y - 14} L ${x + 36} ${y - 8} L ${x + 22} ${y - 4} Z`), // tail and beak
+        t.ellipse(x, y, 22, 14), t.circle(x + 17, y - 10, 10), t.path(`M ${x + 6} ${y + 1} Q ${x - 24} ${y - 8} ${x - 18} ${y - 44} Q ${x + 6} ${y - 32} ${x + 6} ${y + 1} Z`), t.circle(x + 20, y - 12, 4)];
+      return [
+        t.sky(), ...t.move("twinkle", null, t.circle(264, 34, 20)), ...t.move("drift", null, t.ellipse(40, 30, 28, 11)), t.ground(274),
+        ...t.move("bob", null, ...holes, ...dove(42, 122), ...dove(120, 110), ...dove(192, 110), ...dove(256, 122), ...dove(150, 62), ...dove(82, 66)),
+        t.path("M 62 274 Q 44 274 46 252 Q 48 230 70 232 Q 92 236 92 274 Z"), t.circle(48, 224, 9), t.circle(78, 222, 11), t.path("M 86 244 Q 60 252 40 242 Q 48 220 70 222 Q 86 226 86 244 Z"), t.circle(41, 242, 5), t.circle(60, 234, 4), // a mouse friend waits
+        ...t.move("wag", [90, 268], t.path("M 88 262 Q 116 274 124 248 L 132 252 Q 124 286 86 274 Z")),
+      ];
+    } },
     veena: { label: "🪕 Veena", group: "music", draw: (t) => [
       t.sky(), t.ellipse(150, 268, 142, 26), t.ellipse(150, 266, 112, 16), // a mat
       t.circle(82, 206, 34), t.path("M 50 200 Q 82 214 114 200 L 115 210 Q 82 224 49 210 Z"), // the small gourd

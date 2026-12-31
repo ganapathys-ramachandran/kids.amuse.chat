@@ -8,6 +8,7 @@ riddle: Who cut the net and set all the doves free?
 hint: A very small friend, with a long tail and sharp teeth.
 answer: mouse
 credit: From the old Indian story books Panchatantra and Hitopadesha, retold in our own words. The king's warning, the flying net and "my friends first" are in the old story. Little Puff's name and the hiccup are ours.
+colour: flyingnet
 ---
 
 ## 🕊️👑
