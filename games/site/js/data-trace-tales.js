@@ -1193,6 +1193,28 @@
  },
  {
   "lang": "en",
+  "book": "panchatantra",
+  "shelf": "🦁 Panchatantra",
+  "story": "monkeys-and-the-firefly",
+  "title": "The Monkeys Who Blew on a Firefly",
+  "picture": "🐒✨",
+  "riddle": "It has a lamp, but no wire. It has wings, but no feathers. Blow on it, and it only gets cross. What is it?",
+  "hint": "The monkeys thought it was a spark.",
+  "answer": "firefly"
+ },
+ {
+  "lang": "ta",
+  "book": "panchatantra",
+  "shelf": "🦁 பஞ்சதந்திரம்",
+  "story": "monkeys-and-the-firefly",
+  "title": "மின்மினியை ஊதிய குரங்குகள்",
+  "picture": "🐒✨",
+  "riddle": "விளக்கு உண்டு, கம்பி இல்லை. சிறகு உண்டு, இறகு இல்லை. ஊதினால் அணையாது, கோபம்தான் வரும்! அது யார்?",
+  "hint": "குரங்குகள் அதைத் தீப்பொறி என்று நினைத்தன.",
+  "answer": "மின்மினி"
+ },
+ {
+  "lang": "en",
   "book": "thiruvilaiyadal",
   "shelf": "🔱 Thiruvilaiyadal",
   "story": "indra-forgiven",
