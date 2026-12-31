@@ -27,7 +27,7 @@ Thanks for wanting to make it better! Suggestions and fixes are welcome as pull 
 ## Add a joke, a trivia question or a riddle (no coding, 5 minutes)
 
 1. Open the table in `fun/content/data/`: `jokes.md`, `trivia.md`, `riddles.md`, `rather.md`, `twisters.md`, `fibs.md`,
-   `story-pieces.md`, `kitchen.md`, `feelings.md`, `festivals.md`, `screenoff.md`, `tryit.md` or `shadows.md`.
+   `story-pieces.md`, `kitchen.md`, `feelings.md`, `festivals.md`, `screenoff.md`, `tryit.md` or `shadows.md`. A new animal for Guess my animal is one row in `animals.md`.
 2. Add a row. A new `kind`, `topic` or `lang` becomes a button by itself: a few `🎬 Movies` rows made the Movies topic.
 3. Run `python3 engine/build.py` and `python3 tools/check_project.py`. The second one tells you, line by line, what to fix.
 

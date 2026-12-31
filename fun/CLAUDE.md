@@ -59,6 +59,9 @@ Served at https://kids.amuse.chat/fun/.
   orange's jacket (air pockets in the peel: CSIRO Double Helix, FLEET "Sinking Oranges"), bendy water (static on a comb: UCL, National Geographic Kids;
   no balloon, because a burst one is a choking danger, and the last line keeps children away from wall sockets).
 - **Screen off, 15 places** (2026-12-30: ☎️ Family far away, voice only, rung up with a grown-up. 2026-12-29: 🛁 Bath time, whose first line is the rule: a grown-up stays the whole time, everybody sits, the phone keeps away from the water. 2026-12-28: 🚆 Train, bus or plane, quiet and in your seat, and 🧹 Tidying up, nothing sharp or glass): 🛒 At the shops (stay within reach of the trolley) and 🤒 Ill in bed (quiet, lying down; feeling worse means telling a grown-up).
+- **Guess my animal** (2026-12-30: every other chat has the site asking; here the child has the secret, then chooses the questions): `animals.md` (58) and `animal-questions.md` (36), `guess.js`, `guesser` in `fun-logic.js`
+  (each answer makes an animal more or less likely, so one slip doesn't spoil it). An animal is what a child sees, not what a book says. `fun.test.js` plays each one 40 times: about 7 questions, and nearly always found.
+  Add the animal, run the test; if it's hard to find, give it fewer `maybe`s or add a question. Vadai says which clue told: no pretend magic. No facts to look up here.
 - **Shadow show** (2026-12-30; Screen off only asked "Can you make an elephant?"): a torch, never a flame or a hot lamp (tested). Bird, dog, rabbit and snail
   are the well-known hand shapes (Art of Manliness, ParentCircle); crocodile, spider and elephant are plain to see. Left out: the deer or fox with two fingers
   up, which is also a political sign in some countries. Kerala's tholpavakoothu and its 21 days: Wikipedia. Not yet tried on a real wall by a person.

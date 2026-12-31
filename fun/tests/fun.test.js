@@ -137,3 +137,67 @@ test("the shadow show is safe in a dark room, and every animal is more than a sh
     assert.ok(SHADOWS.filter((r) => r.topic === t).length >= 3, `${t}: how to hold your hands, make it move, then something to do with it`);
   }
 });
+
+test("Guess my animal: every animal is found, and one wrong answer doesn't spoil the game", () => {
+  const ROWS = require("../site/js/data-animals.js");
+  const QUESTIONS = require("../site/js/data-animal-questions.js");
+  const animals = L.animals(ROWS);
+  const ids = QUESTIONS.map((q) => q.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const r of ROWS) {
+    const used = [...r.yes.split(" "), ...r.maybe.split(" ").filter((x) => x !== "-")];
+    assert.equal(new Set(used).size, used.length, `${r.name}: a question is there twice`);
+    for (const id of used) assert.ok(ids.includes(id), `${r.name}: no question "${id}"`);
+    assert.match(r.name, /^an? [a-z]+$/);
+  }
+  for (const id of ids) assert.ok(animals.some((a) => a.is(id) === "yes") && animals.some((a) => a.is(id) === "no"), `"${id}" tells nothing`);
+
+  // Plays as guess.js does: 14 questions at most, then three guesses, each after up to three more questions.
+  const play = (animal, rand, slip) => {
+    const g = L.guesser(animals, QUESTIONS, rand);
+    let asked = 0;
+    let most = 14;
+    for (let guess = 1; guess <= 3; guess++) {
+      for (let id; asked < most && g.top().p < 0.75 && (id = g.ask(asked < 3 ? 3 : 1)); asked++) {
+        const is = animal.is(id);
+        const honest = is === "maybe" ? (rand() < 0.5 ? "yes" : "no") : is;
+        g.heard(id, asked === slip ? (honest === "yes" ? "no" : "yes") : honest);
+      }
+      if (g.top().animal === animal) return { guess, asked };
+      g.not(g.top().animal);
+      most = asked + 3;
+    }
+    return { guess: 9, asked };
+  };
+  const rand = seeded(5);
+  const score = (slips) => {
+    const all = animals.map((a) => [a.name, Array.from({ length: 40 }, () => play(a, rand, slips ? Math.floor(rand() * 5) : -1))]);
+    const games = all.flatMap((x) => x[1]);
+    return { found: games.filter((g) => g.guess < 9).length / games.length, first: games.filter((g) => g.guess === 1).length / games.length,
+      asked: games.reduce((n, g) => n + g.asked, 0) / games.length, worst: all.map(([n, gs]) => [gs.filter((g) => g.guess < 9).length / 40, n]).sort((a, b) => a[0] - b[0]).slice(0, 5) };
+  };
+  const honest = score(false);
+  const slipped = score(true);
+  if (process.env.SHOW) console.log(honest, slipped);
+  assert.ok(honest.found > 0.97 && honest.first > 0.75 && honest.asked < 11, JSON.stringify(honest));
+  assert.ok(honest.worst[0][0] >= 0.8, `hard to find: ${JSON.stringify(honest.worst)}`);
+  assert.ok(slipped.found > 0.7, JSON.stringify(slipped));
+});
+
+test("Guess my animal: when the child guesses, the secret always still fits, and the questions narrow it down", () => {
+  const QUESTIONS = require("../site/js/data-animal-questions.js");
+  const animals = L.animals(require("../site/js/data-animals.js"));
+  const rand = seeded(11);
+  for (const secret of animals) {
+    const g = L.guesser(animals, QUESTIONS, rand);
+    const heard = [];
+    for (let ids; heard.length < 12 && g.could(heard).length > 1 && (ids = g.choices(4)).length;) {
+      assert.ok(ids.length <= 4 && new Set(ids).size === ids.length && !ids.some((id) => heard.some((h) => h[0] === id)), String(ids));
+      const a = secret.is(ids[0]);
+      heard.push([ids[0], a]);
+      g.heard(ids[0], a === "maybe" ? "unsure" : a);
+      assert.ok(g.could(heard).includes(secret), `${secret.name} after ${JSON.stringify(heard)}`);
+    }
+    assert.ok(g.could(heard).length <= 8, `${secret.name}: ${g.could(heard).length} left`);
+  }
+});

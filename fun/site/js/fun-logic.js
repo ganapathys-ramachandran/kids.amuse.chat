@@ -88,7 +88,55 @@
     return [picks.hero, picks.place, picks.trouble, picks.helper, picks.plan, picks.ending].map((p) => fill(p.text, names));
   }
 
-  const api = { shuffle, any, groups, dealer, hand, isKnock, jokeSteps, question, fibs, dayNumber, ofTheDay, fill, story };
+  // Guess my animal: an animal is right, wrong or "it depends" for every question, and whoever guesses keeps count of how likely each one is.
+  // A child may see an animal differently, or slip: one odd answer makes the right animal unlikely, never impossible.
+  const ANSWERS = { yes: { yes: 0.88, maybe: 0.32, no: 0.04 }, no: { yes: 0.04, maybe: 0.32, no: 0.88 }, unsure: { yes: 0.08, maybe: 0.36, no: 0.08 } };
+  function animals(rows) {
+    return rows.map((r) => {
+      const is = {};
+      for (const id of r.maybe.split(" ")) is[id] = "maybe";
+      for (const id of r.yes.split(" ")) is[id] = "yes";
+      return { ...r, is: (id) => is[id] || "no" };
+    });
+  }
+  function guesser(list, questions, rand) {
+    let left = list.map((animal) => ({ animal, p: 1 / list.length }));
+    let ids = questions.map((q) => q.id);
+    const even = () => {
+      const sum = left.reduce((n, x) => n + x.p, 0);
+      left.forEach((x) => { x.p /= sum; });
+      left.sort((a, b) => b.p - a.p);
+    };
+    // How much a question would tell: the closer yes and no are, and the fewer "it depends", the better.
+    const worth = (id) => {
+      const n = { yes: 0, maybe: 0, no: 0 };
+      left.forEach((x) => { n[x.animal.is(id)] += x.p; });
+      return Math.min(n.yes, n.no);
+    };
+    const best = () => ids.map((id) => ({ id, worth: worth(id) })).filter((q) => q.worth > 0.02).sort((a, b) => b.worth - a.worth);
+    return {
+      // The next question; the first ones are picked from the best few, so two games are never the same.
+      ask(few = 1) {
+        const id = any(best().slice(0, few), rand);
+        return id && id.id;
+      },
+      choices: (n) => shuffle(best().slice(0, n + 3), rand).slice(0, n).map((q) => q.id),
+      heard(id, answer) {
+        ids = ids.filter((x) => x !== id);
+        left.forEach((x) => { x.p *= ANSWERS[answer][x.animal.is(id)]; });
+        even();
+      },
+      top: () => left[0],
+      not(animal) {
+        left = left.filter((x) => x.animal !== animal);
+        if (left.length) even();
+      },
+      // The animals no answer has ruled out.
+      could: (heard) => left.map((x) => x.animal).filter((a) => heard.every(([id, answer]) => a.is(id) === "maybe" || answer === "maybe" || a.is(id) === answer)),
+    };
+  }
+
+  const api = { animals, guesser, shuffle, any, groups, dealer, hand, isKnock, jokeSteps, question, fibs, dayNumber, ofTheDay, fill, story };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FunLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

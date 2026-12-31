@@ -18,7 +18,7 @@ together); private, free, no ads.
 | `games/` | `/games/` | 20 games (2026-12-13: + Magic pencil tracing), each once, by category; levels are Beginner/Intermediate/Advanced; read `games/CLAUDE.md` |
 | `shared/js/` | | Code used by more than one part (listed in each part's `shared.txt`, copied by `engine/build.py`) |
 | `stories/` | `/stories/` | Picture-book stories in English and Tamil (sacred stories, fables, proverbs, Tenali Raman); read `stories/CLAUDE.md` |
-| `fun/` | `/fun/` | 14 small chats: jokes, riddles, trivia, whys, twisters, story maker, kitchen, feelings, festivals, screen-off games, experiments… (user, 2026-12-27); read `fun/CLAUDE.md` |
+| `fun/` | `/fun/` | 15 small chats: jokes, riddles, trivia, whys, twisters, story maker, kitchen, feelings, festivals, screen-off games, experiments… (user, 2026-12-27); read `fun/CLAUDE.md` |
 | `art/` | `/art/` | Art studio: draw pad (mirror, kaleidoscope, stickers, save PNG), colouring pages and join the dots; read `art/CLAUDE.md` |
 | `engine/` | | Shared story-chat engine + `build.py` (Markdown -> data, pages, cards). Read `engine/README.md` |
 | `tools/assemble_site.py` | | Builds `_site/` from the parts (CI only; `_site/` is ignored) |

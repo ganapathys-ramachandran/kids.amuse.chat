@@ -221,6 +221,50 @@
         await another("Another");
       }
     });
+  } else if (TOOL === "guess") {
+    const animals = window.FunLogic.animals(rows);
+    const asked = () => TABLES[1].find((q) => lastBubble().replace(/^\d+\. /, "") === plain(q.ask));
+    test("Vadai finds the elephant from honest answers, and says which clue gave it away", async () => {
+      await tap("I'll think of one");
+      await tap("I've got one");
+      const elephant = animals.find((a) => a.name === "an elephant");
+      let n = 0;
+      for (; asked(); n++) await tap({ yes: "Yes", no: "No", maybe: "Not sure" }[elephant.is(asked().id)]);
+      assert(n >= 4 && n <= 14, `${n} questions`);
+      assert(lastBubble() === "Is it an elephant? 🐘", lastBubble());
+      await tap("How did you know");
+      assert(/^It was .+ that told me\. And \d+ good answers from you\.$/.test(lastBubble()), lastBubble());
+    });
+    test("three wrong guesses, and the child has won", async () => {
+      await tap("I'll think of one");
+      await tap("I've got one");
+      let guesses = 0;
+      for (let i = 0; i < 40 && !labels().some((l) => l.includes("I'll guess yours")); i++) {
+        if (!asked()) guesses++;
+        await tap(asked() ? "Not sure" : "No!");
+      }
+      assert(guesses === 3 && $$(".bubble").slice(-2)[0].textContent.startsWith("You win! 🏆"), `${guesses} guesses`);
+    });
+    test("the child guesses: the answers are true, the number goes down, and the right one is always there to tap", async () => {
+      await tap("I'll guess yours");
+      const heard = [];
+      for (let i = 0; i < 14 && labels().length > 1; i++) {
+        const q = TABLES[1].find((x) => labels().includes(x.tap));
+        if (!q) break;
+        await tap(q.tap);
+        heard.push([q.id, lastBubble().startsWith("Yes") ? "yes" : lastBubble().startsWith("No") ? "no" : "maybe"]);
+      }
+      const fits = () => animals.filter((a) => heard.every(([id, x]) => x === "maybe" || [x, "maybe"].includes(a.is(id))));
+      const left = fits().length;
+      assert(left < 12, `${left} left`);
+      for (let i = 0; i < left && !/^Yes, /.test($$(".bubble").slice(-2)[0].textContent); i++) {
+        await tap("I know it");
+        const name = labels()[0];
+        assert(fits().some((a) => name === `${a.emoji} ${a.name}`), `${name} doesn't fit what Vadai said`);
+        await tap(name);
+      }
+      assert(/^Yes, an? .+ You found it with \d+ questions/.test($$(".bubble").slice(-2)[0].textContent), lastBubble());
+    });
   } else if (TOOL === "today") {
     test("today is a joke, a riddle and a question, the same each time", async () => {
       const L = window.FunLogic;
