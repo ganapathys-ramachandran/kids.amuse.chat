@@ -771,6 +771,12 @@ html:has(.chess, .bike-road, .tumble, .slice-area, .snake-board, .word-grid) { f
   #game:has(> .sudoku) { display: grid; grid-template-columns: 24rem minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 1.4rem; align-items: start; }
   #game:has(> .sudoku) > * { grid-column: 2; min-width: 0; }
   #game:has(> .sudoku) > .sudoku { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 13rem); }
+  /* …and Rangoli: the colours and the buttons beside the dots, so the whole pattern is on the screen */
+  #game:has(> .rangoli) { display: grid; grid-template-columns: minmax(0, 1fr) 19.5rem; grid-template-rows: repeat(5, auto) 1fr; column-gap: 1.4rem; align-items: start; }
+  #game:has(> .rangoli) > * { grid-column: 2; min-width: 0; }
+  #game:has(> .rangoli) > .rangoli { grid-column: 1; grid-row: 1 / -1; max-width: min(100%, 100vh - 13rem); margin: 0 auto; }
+  #game:has(> .rangoli) > :is(.swatches, .row-buttons) { gap: 0.4rem; }
+  #game:has(> .rangoli) > .row-buttons > .btn { padding-inline: 0.6rem; font-size: 0.88rem; }
 }
 /* Snakes & Ladders and chess on a low, wide screen (a car): the whole board, and what to tap, in sight */
 @media (min-width: 34.01rem) and (max-height: 56rem) {

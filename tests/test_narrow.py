@@ -474,6 +474,7 @@ const out = [], pages = {
   "games/trail/index.html": ["", ".trail", ".bot-line", ".trail ~ .row-buttons"],
   "games/words/index.html": ["", ".word-grid", ".word-list", ".bot-line"],
   "games/rangoli/index.html": ["", ".rangoli", ".swatches"],
+  "games/rangoli/index.html#wide": ["", ".rangoli", ".swatches", ".rangoli ~ .row-buttons", ".bot-line"],
   "games/rhythm/index.html": [".listen", ".pads", ".listen", ".bot-line"],
   "games/rhythm/index.html#two": [".teams .btn:last-child", ".pads", ".listen", ".players", ".bot-line"],
   "games/tamil/index.html": ["", ".tiles", ".train", ".bot-line"],
@@ -486,8 +487,9 @@ const out = [], pages = {
 let open = 0;
 for (const [page, [tap, ...parts]] of Object.entries(pages)) {
   const f = document.createElement("iframe");
+  const [W, H] = page.endsWith("#wide") ? [1000, 700] : [667, 375]; // a laptop, or a phone turned sideways
   open++;
-  f.style.cssText = "width:667px;height:375px;border:0";
+  f.style.cssText = `width:${W}px;height:${H}px;border:0`;
   f.onload = () => setTimeout(() => {
     const d = f.contentDocument, w = f.contentWindow;
     const scroll = w.Element.prototype.scrollIntoView;
@@ -511,14 +513,14 @@ for (const [page, [tap, ...parts]] of Object.entries(pages)) {
       if (page.endsWith("#solved") && !/Perfect/.test(d.querySelector(".result").textContent)) out.push("the maze was not solved");
       for (const what of parts) {
         const r = d.querySelector(what).getBoundingClientRect(), y = `${Math.round(r.top)} to ${Math.round(r.bottom)}`;
-        if (r.top < -1 || r.bottom > 376 || r.right > 668) out.push(`${page}: ${what} is off the screen (${y})`);
-        if (what === parts[0] && !/^music|rhythm|tamil|abc|#solved/.test(page) && r.height < 220) out.push(`${page}: ${what} is too small (${y})`);
+        if (r.top < -1 || r.bottom > H + 1 || r.right > W + 1) out.push(`${page}: ${what} is off the screen (${y})`);
+        if (what === parts[0] && !/^music|rhythm|tamil|abc|#solved/.test(page) && r.height < (H > 375 ? 340 : 220)) out.push(`${page}: ${what} is too small (${y})`);
       }
       if (page.endsWith("#lesson")) { // ✏️ Draw with me: the faint lines lie on the paper, not on the buttons beside it
         const [g, p] = [".with-me", ".pad"].map((q) => d.querySelector(q).getBoundingClientRect());
         if (Math.abs(g.left - p.left) > 1.5 || Math.abs(g.top - p.top) > 1.5 || Math.abs(g.width - p.width) > 1.5) out.push(`the faint lines are at ${Math.round(g.left)}, ${Math.round(g.top)}, the paper at ${Math.round(p.left)}, ${Math.round(p.top)}`);
       }
-      if (d.documentElement.scrollWidth > 667) out.push(`${page} slides sideways`);
+      if (d.documentElement.scrollWidth > W) out.push(`${page} slides sideways`);
       if (--open === 0) { const o = document.createElement("pre"); o.id = "out"; o.textContent = JSON.stringify(out); document.body.append(o); }
     }, page.endsWith("#solved") ? 9000 : 900);
   }, 600);
