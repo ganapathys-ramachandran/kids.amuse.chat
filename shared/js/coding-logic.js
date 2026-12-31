@@ -182,6 +182,17 @@
     return kind === "secret" ? PUZZLES.loops : PUZZLES.first;
   }
 
+  // A maze a child built: Botty in the top corner, the friend in the opposite one, walls wherever they like. `moves` is how
+  // many squares the shortest way is, or null when there's no way through. A long way gets the × buttons.
+  const OWN = Object.freeze({ size: 5, start: [0, 0], goal: [4, 4] });
+  function ownMaze(walls) {
+    const p = { ...OWN, walls: walls.map((w) => w.slice()), loops: false };
+    const moves = movesOf(p);
+    const loops = moves > 8;
+    const best = moves === null ? null : solve({ ...p, loops }).length;
+    return freezeAll({ ...p, start: OWN.start.slice(), goal: OWN.goal.slice(), loops, moves, best });
+  }
+
   /* ---------- Chapter 5: the bug hunt ---------- */
 
   // Botty's program for a maze, with exactly one wrong step: the shortest step-by-step route with one
@@ -487,7 +498,7 @@
     RECIPE, RECIPE_JUMBLED, isNextStep,
     DIRS, ARROWS, MAX_BLOCKS, MAX_TIMES, PUZZLES,
     isBlock, isWall, moveCount, run, addStep, setRepeat, undo, blockLabel,
-    KINDS, solve, seeded, transform, makeMaze, makeBug, turnStep,
+    KINDS, solve, seeded, transform, makeMaze, ownMaze, makeBug, turnStep,
     BOXES, MAX_BOX, makeVarPuzzle, varLine,
     MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
     EVENTS, ACTIONS, makeEventPuzzle, fireEvents, eventOrder,

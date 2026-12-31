@@ -120,6 +120,35 @@
       eq(card().puzzle.size, 6, "maze 7 is 6x6");
       noNull();
     });
+
+    test("a child builds a maze: boxes on and off, a blocked way is told, somebody solves it, and it can be changed", async () => {
+      const stars = window.MazeGame.total();
+      button("🍱 Build my own").click();
+      const line = () => $(".bot-line.above", stage).textContent;
+      const box = (x, y) => button(`Tiffin box in row ${y + 1}, column ${x + 1}`).click();
+      const who = () => button("🙋 Who can solve it?");
+      assert(who().disabled && /^Tap the squares/.test(line()), line());
+      box(1, 0);
+      assert(!who().disabled && /8 squares/.test(line()), line());
+      box(0, 1);
+      assert(who().disabled && /can't get through/.test(line()), line());
+      box(1, 0);
+      for (const [x, y] of [[1, 1], [2, 1], [3, 1], [1, 3], [2, 3], [3, 3], [4, 3]]) box(x, y);
+      assert(/twisty.* 16 squares/.test(line()), line());
+      eq($$(".cell[aria-pressed=true]", stage).length, 8);
+      who().click();
+      eq([card().puzzle.moves, Boolean(button("🔀 New maze", card()))], [16, false]);
+      const msg = await enterAndRun(L.solve(card().puzzle));
+      assert(msg.startsWith("⭐⭐⭐ Perfect!"), msg);
+      eq(window.MazeGame.total(), stars, "their stars aren't the child's");
+      button("🍱 Change my maze").click();
+      eq($$(".cell.wall", stage).length, 8, "still there");
+      button("Clear").click();
+      eq([$$(".cell.wall", stage).length, who().disabled], [0, true]);
+      button("🤖 Botty's mazes").click();
+      assert(/^Maze 7/.test($(".tally").textContent), $(".tally").textContent);
+      noNull();
+    });
   }
 
   /* ---------- Memory match ---------- */

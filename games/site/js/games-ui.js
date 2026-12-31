@@ -191,5 +191,5 @@
     return from[Math.floor(rand() * from.length)];
   }
 
-  root.GamesUI = { helper, another, el, rand, sleep, starsText, say, celebrate, celebrations, inSight, playBox, boardKeys, today, dailyRand, DAILY, DAILY_DONE };
+  root.GamesUI = { helper, another, el, rand, sleep, starsText, say, celebrate, celebrations, inSight, showBoard, playBox, boardKeys, today, dailyRand, DAILY, DAILY_DONE };
 })(typeof window !== "undefined" ? window : undefined);

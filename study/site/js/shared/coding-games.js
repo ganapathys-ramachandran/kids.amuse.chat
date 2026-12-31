@@ -110,7 +110,8 @@
     // Bug mode (Chapter 5): Botty already has a program with one wrong step; tap a step to turn it.
     const bugMode = kind === "bug";
     const mazeKind = bugMode ? "first" : kind === "finale" ? "secret" : kind; // the finale is a big 6x6 loops maze
-    let puzzle = L.makeMaze(mazeKind, rand);
+    const given = opts && opts.puzzle; // a maze somebody built (L.ownMaze): there is no other one to deal
+    let puzzle = given || L.makeMaze(mazeKind, rand);
     let program = [];
     const freshBug = () => {
       const made = L.makeBug(puzzle, rand);
@@ -288,7 +289,7 @@
       bugMode ? null : el("div", { className: "row-buttons moves" }, ...arrows, runBtn), // ▶ Run right under the board, however long the program grows
       repeats.length ? el("div", { className: "row-buttons" }, ...repeats) : null,
       list,
-      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, undoBtn, clearBtn, newBtn)
+      bugMode ? el("div", { className: "row-buttons" }, runBtn, newBtn) : el("div", { className: "row-buttons" }, undoBtn, clearBtn, given ? null : newBtn)
     );
     build();
     change(bugMode ? freshBug() : []);

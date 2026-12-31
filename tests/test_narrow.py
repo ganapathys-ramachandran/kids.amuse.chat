@@ -482,6 +482,7 @@ const out = [], pages = {
   "games/tamil/index.html": ["", ".tiles", ".train", ".bot-line"],
   "games/abc/index.html": ["", ".tiles", ".train", ".bot-line"],
   "games/abc/index.html#mine": [".row-buttons .btn:last-child", ".tiles", ".train", ".bot-line"],
+  "games/maze/index.html#mine": ["#game > .row-buttons .btn.ghost", ".maker .robot-grid", ".maker .bot-line", ".maker .row-buttons"],
   "games/maze/index.html#solved": ["", ".result", ".result + .row-buttons .btn"],
   "music/index.html": ["#songs button", ".keyboard", ".lesson-notes", ".lesson-status"],
   "music/index.html#name": ["#name", ".name-keys", ".lesson-notes", ".lesson-status"],

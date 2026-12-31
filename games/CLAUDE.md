@@ -6,7 +6,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 ## Games
 | Page | Game | Code |
 |---|---|---|
-| `site/maze/` | Botty's maze runs: endless mazes (levels 1-3 plain, 4-6 loops, 7+ 6x6 tunnels), ⭐ for fewest steps | `js/maze.js` + shared robot game |
+| `site/maze/` | Botty's maze runs: endless mazes (levels 1-3 plain, 4-6 loops, 7+ 6x6 tunnels), ⭐ for fewest steps; "🍱 Build my own" (2026-12-31): tap boxes into a 5x5 maze (`ownMaze` says how long the way is), then somebody else solves it | `js/maze.js` + shared robot game |
 | `site/memory/` | Tiffin gang memory match: 6, 8 or 10 pairs from 16 friends (2026-12-30; until then always the same six). A first game has the home gang, then anybody may come; **🔑🔒 Partners** (that night): two different pictures that belong together, 19 in `MEMORY_PARTNERS`, no picture fitting two pairs; a pair says hello in its own language (`MEMORY_FRIENDS` in `games-logic.js`; the faces are copied from Fun's stylesheet); alone or 2-3 people on one phone (2026-12-28: a pair means another go, the next one starts each game) | `js/memory.js` |
 | `site/spot/` | Spot the AI: 8 rounds (3 AI-made, 2 real, 3 🔍 check first) from `content/data/spot-the-ai.md` | `js/spot.js` |
 | `site/rhythm/` | Rhythm copycat: Botty plays a beat, kids copy it; +1 beat per round (up to 8). 2026-12-30: three levels (longer, quicker; Advanced shows no lights) and 2 or 3 people making one beat: tap it all, add a drum, nobody is ever out (`chainTap`) | `js/rhythm.js`, `js/drums.js` |

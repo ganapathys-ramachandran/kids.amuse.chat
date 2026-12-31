@@ -29,6 +29,26 @@ test("maze levels get harder, and every level's maze is solvable", () => {
   }
 });
 
+test("a child's own maze: how long the way is, no way at all, and never more steps than Botty can remember", () => {
+  assert.deepEqual([MAZE.ownMaze([]).moves, MAZE.ownMaze([[1, 0], [0, 1]]).moves, MAZE.ownMaze([[1, 0], [0, 1]]).best], [8, null, null]);
+  const snake = [0, 1, 2, 3].map((x) => [x, 1]).concat([1, 2, 3, 4].map((x) => [x, 3]));
+  const long = MAZE.ownMaze(snake);
+  assert.deepEqual([long.moves, long.loops, long.best], [16, true, 5]);
+  const r = G.seeded(4);
+  let open = 0;
+  for (let i = 0; i < 3000; i++) {
+    const walls = [];
+    for (let k = 1; k < 24; k++) if (r() < 0.35) walls.push([k % 5, Math.floor(k / 5)]);
+    const p = MAZE.ownMaze(walls);
+    if (p.moves === null) continue;
+    open++;
+    const program = MAZE.solve(p);
+    assert.ok(program.length === p.best && p.best <= MAZE.MAX_BLOCKS, JSON.stringify(walls));
+    assert.equal(MAZE.run(p, program).outcome, "goal");
+  }
+  assert.ok(open > 200, String(open));
+});
+
 test("maze stars: 3 for the best, 2 when close, 1 for any win, 0 for nonsense", () => {
   assert.equal(G.mazeStars(5, 5), 3);
   assert.equal(G.mazeStars(7, 5), 2);
