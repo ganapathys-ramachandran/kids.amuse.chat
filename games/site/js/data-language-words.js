@@ -1268,6 +1268,54 @@
   "meaning": "fruit"
  },
  {
+  "lang": "hi",
+  "set": "body",
+  "word": "आँख",
+  "sound": "aankh",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "hi",
+  "set": "body",
+  "word": "कान",
+  "sound": "kaan",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "hi",
+  "set": "body",
+  "word": "नाक",
+  "sound": "naak",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "hi",
+  "set": "body",
+  "word": "मुँह",
+  "sound": "munh",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "hi",
+  "set": "body",
+  "word": "हाथ",
+  "sound": "haath",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "hi",
+  "set": "body",
+  "word": "पैर",
+  "sound": "pair",
+  "emoji": "🦵",
+  "meaning": "leg"
+ },
+ {
   "lang": "sa",
   "set": "hello",
   "word": "नमस्ते",

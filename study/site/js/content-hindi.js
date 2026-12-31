@@ -27,6 +27,7 @@
   "hiJoining",
   "hiStory",
   "hiPoem",
+  "hiBody",
   "mixEasy",
   "mixMiddle",
   "mixHigh"
@@ -582,6 +583,43 @@
     "c15q3Yes",
     "c15q3No"
    ]
+  },
+  {
+   "n": 16,
+   "title": "Dadi says!",
+   "hub": "hindi16",
+   "ends": [
+    "c16q3Yes",
+    "c16q3No"
+   ],
+   "solved": [
+    "c16game"
+   ],
+   "secrets": [],
+   "words": [
+    "आँख",
+    "कान",
+    "नाक"
+   ],
+   "scenes": [
+    "hindi16",
+    "c16a",
+    "c16b",
+    "c16c",
+    "c16d",
+    "c16e",
+    "c16game",
+    "c16home",
+    "c16q1",
+    "c16q1Yes",
+    "c16q1No",
+    "c16q2",
+    "c16q2Yes",
+    "c16q2No",
+    "c16q3",
+    "c16q3Yes",
+    "c16q3No"
+   ]
   }
  ],
  "scenes": {
@@ -620,7 +658,7 @@
   },
   "games1": {
    "say": [
-    "Games first? My favourite way to learn! 🎮 These five are the easiest."
+    "Games first? My favourite way to learn! 🎮 These four are the easiest."
    ],
    "replies": [
     {
@@ -640,10 +678,6 @@
      "to": "c4game"
     },
     {
-     "label": "🔢 One to ten",
-     "to": "c5game"
-    },
-    {
      "label": "More games ▶",
      "to": "games2"
     },
@@ -659,6 +693,10 @@
    ],
    "replies": [
     {
+     "label": "🔢 One to ten",
+     "to": "c5game"
+    },
+    {
      "label": "🐾 Animal friends",
      "to": "c6game"
     },
@@ -669,14 +707,6 @@
     {
      "label": "🌈 Colours",
      "to": "c8game"
-    },
-    {
-     "label": "💬 Little sentences",
-     "to": "c9game"
-    },
-    {
-     "label": "🏃 Who's doing what?",
-     "to": "c10game"
     },
     {
      "label": "More games ▶",
@@ -690,9 +720,17 @@
   },
   "games3": {
    "say": [
-    "The trickiest ones! 🎮 Take your time. Nobody is counting."
+    "Whole sentences now! 🎮 Take your time. Nobody is counting."
    ],
    "replies": [
+    {
+     "label": "💬 Little sentences",
+     "to": "c9game"
+    },
+    {
+     "label": "🏃 Who's doing what?",
+     "to": "c10game"
+    },
     {
      "label": "🔎 Question words",
      "to": "c11game"
@@ -701,6 +739,21 @@
      "label": "⏳ Past, now or later?",
      "to": "c12game"
     },
+    {
+     "label": "More games ▶",
+     "to": "games4"
+    },
+    {
+     "label": "Pick a level",
+     "to": "menu"
+    }
+   ]
+  },
+  "games4": {
+   "say": [
+    "The trickiest ones! 🎮 And one where you have to touch your nose."
+   ],
+   "replies": [
     {
      "label": "🧩 Join two ideas",
      "to": "c13game"
@@ -714,6 +767,10 @@
      "to": "c15game"
     },
     {
+     "label": "👃 Dadi says!",
+     "to": "c16game"
+    },
+    {
      "label": "The first games",
      "to": "games1"
     },
@@ -725,7 +782,7 @@
   },
   "menu": {
    "say": [
-    "Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all."
+    "Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all."
    ],
    "replies": [
     {
@@ -818,7 +875,7 @@
   },
   "menuH": {
    "say": [
-    "🌳 **High**: join ideas, read a story, and meet a poem by Kabir."
+    "🌳 **High**: join ideas, read a story, meet a poem by Kabir, and then get up and play!"
    ],
    "replies": [
     {
@@ -832,6 +889,10 @@
     {
      "label": "Chapter 15 · A poem by Kabir",
      "to": "hindi15"
+    },
+    {
+     "label": "Chapter 16 · Dadi says!",
+     "to": "hindi16"
     },
     {
      "label": "🎲 Mixed bag",
@@ -2370,7 +2431,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games1"
+     "to": "games2"
     }
    ]
   },
@@ -3423,7 +3484,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -3689,7 +3750,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games2"
+     "to": "games3"
     }
    ]
   },
@@ -4493,7 +4554,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -4759,7 +4820,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5028,7 +5089,7 @@
     },
     {
      "label": "More games 🎮",
-     "to": "games3"
+     "to": "games4"
     }
    ]
   },
@@ -5162,7 +5223,320 @@
   "c15q3Yes": {
    "who": "pongal",
    "say": [
-    "Correct! ✅ Not one day sooner! 🎓 You finished Poori's whole school! *Poori sat under the mango tree and waited, very slowly.* Read one Hindi sign or book cover today."
+    "Correct! ✅ Not one day sooner! 🎓 That's Kabir's whole poem! *Poori sat under the mango tree and waited, very slowly. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "hindi16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c15q3No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Even with a hundred pots, it waits for its season. 🎓 That's Kabir's whole poem! *Poori sat under the mango tree and waited, very slowly. To be continued…*"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 ▶",
+     "to": "hindi16"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "hindi16": {
+   "say": [
+    "📖 **Chapter 16: Dadi says!**",
+    "*Dadi closed the little book and stood up. \"Enough sitting,\" she said. \"Now we play!\"*",
+    "Get up, please! 🧍 For this one you need all of you, from your nose to your toes."
+   ],
+   "replies": [
+    {
+     "label": "Let's go ▶",
+     "to": "c16a"
+    },
+    {
+     "label": "Chapter 16 quiz",
+     "to": "c16q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c16a": {
+   "say": [
+    "First, your face. Say each word, and touch it!",
+    {
+     "list": [
+      "**आँख** (*aankh*) · eye 👁️",
+      "**कान** (*kaan*) · ear 👂",
+      "**नाक** (*naak*) · nose 👃"
+     ]
+    },
+    "Now look at the last two again, very slowly. Do you see it? 👀"
+   ],
+   "replies": [
+    {
+     "label": "What is it? ▶",
+     "to": "c16b"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16b": {
+   "say": [
+    "**कान**, back to front, is **नाक**! *Kaan, naak.* Your ear turns round, and it's a nose! 🙃",
+    {
+     "who": "dosa",
+     "text": "I turned round, too. Still a dosai. 🥞"
+    }
+   ],
+   "replies": [
+    {
+     "label": "More ▶",
+     "to": "c16c"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16c": {
+   "say": [
+    "Three more, and then we can play.",
+    {
+     "list": [
+      "**मुँह** (*munh*) · mouth 👄",
+      "**हाथ** (*haath*) · hand ✋",
+      "**पैर** (*pair*) · leg, and foot, too 🦵"
+     ]
+    }
+   ],
+   "replies": [
+    {
+     "label": "Now the magic words ▶",
+     "to": "c16d"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16d": {
+   "say": [
+    "What does Dadi say when we play?",
+    {
+     "list": [
+      "**नाक छुओ!** (*naak chhuo*) · Touch your nose! 👃",
+      "**हाथ ऊपर करो!** (*haath oopar karo*) · Hands up! 🙌",
+      "**आँखें बंद करो!** (*aankhen band karo*) · Close your eyes! 😌"
+     ]
+    },
+    "They all end in the sound **ओ** (*o*). That's how you ask a friend to do something."
+   ],
+   "replies": [
+    {
+     "label": "Did you know? ▶",
+     "to": "c16e"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16e": {
+   "say": [
+    "When something smells very, very good, people say **मुँह में पानी आ गया** (*munh men paanee aa gayaa*): water has come into my mouth! 🤤",
+    {
+     "who": "pongal",
+     "text": "People say it about me. I try to stay humble. 🥣"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Play the word game ▶",
+     "to": "c16game"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16game": {
+   "say": [
+    "Point to it on yourself first. Then tap! 👃",
+    {
+     "widget": "hiBody"
+    }
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Try it together 🏠",
+     "to": "c16home"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games4"
+    }
+   ]
+  },
+  "c16home": {
+   "say": [
+    "🏠 **Do it together:** One of you is Dadi. **दादी कहती हैं** (*daadee kahtee hain*) means *Dadi says*. *दादी कहती हैं:* **नाक छुओ!** Everybody touches their nose. But without *दादी कहती हैं*, nobody moves! Then swap, and go faster."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 16 quiz ▶",
+     "to": "c16q1"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16q1": {
+   "who": "pongal",
+   "say": [
+    "Quiz time! 🥣 Which one do you smell mangoes with?"
+   ],
+   "replies": [
+    {
+     "label": "कान (kaan)",
+     "to": "c16q1No"
+    },
+    {
+     "label": "नाक (naak)",
+     "to": "c16q1Yes"
+    }
+   ]
+  },
+  "c16q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Sniff, sniff! 🥭"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16q1No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! That's your ear. Turn it round, and you have your nose: नाक (naak)."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q2"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16q2": {
+   "who": "pongal",
+   "say": [
+    "You see हाथ. What is it?"
+   ],
+   "replies": [
+    {
+     "label": "Hand",
+     "to": "c16q2Yes"
+    },
+    {
+     "label": "Eye",
+     "to": "c16q2No"
+    }
+   ]
+  },
+  "c16q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Give me five! ✋"
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16q2No": {
+   "who": "pongal",
+   "say": [
+    "Not quite! Eye is आँख (aankh). हाथ (haath) is your hand."
+   ],
+   "replies": [
+    {
+     "label": "Next question ▶",
+     "to": "c16q3"
+    },
+    {
+     "label": "Chapter 16 start",
+     "to": "hindi16"
+    }
+   ]
+  },
+  "c16q3": {
+   "who": "pongal",
+   "say": [
+    "Dadi says: close your eyes! Which one is it?"
+   ],
+   "replies": [
+    {
+     "label": "हाथ ऊपर करो!",
+     "to": "c16q3No"
+    },
+    {
+     "label": "आँखें बंद करो!",
+     "to": "c16q3Yes"
+    }
+   ]
+  },
+  "c16q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ आँखें are your eyes, and बंद is closed. 😌",
+    "🎓 And you finished Poori's whole school! *Poori touched one nose with two hands, and Dadi laughed until her glasses slipped.* Play it with somebody at home today. **नमस्ते!** 👋"
    ],
    "replies": [
     {
@@ -5175,10 +5549,11 @@
     }
    ]
   },
-  "c15q3No": {
+  "c16q3No": {
    "who": "pongal",
    "say": [
-    "Not quite! Even with a hundred pots, it waits for its season. 🎓 You finished Poori's whole school! *Poori sat under the mango tree and waited, very slowly.* Read one Hindi sign or book cover today."
+    "Not quite! That one puts your hands up. For the eyes, it's आँखें बंद करो!",
+    "🎓 And you finished Poori's whole school! *Poori touched one nose with two hands, and Dadi laughed until her glasses slipped.* Play it with somebody at home today. **नमस्ते!** 👋"
    ],
    "replies": [
     {

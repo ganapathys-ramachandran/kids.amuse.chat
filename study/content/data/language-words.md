@@ -167,6 +167,12 @@ English readers. A fluent reader is welcome to check and add more.
 | hi | poem | घड़ा | ghadaa | 🏺 | water pot |
 | hi | poem | ऋतु | ritu | 🍂 | season |
 | hi | poem | फल | phal | 🍎 | fruit |
+| hi | body | आँख | aankh | 👁️ | eye |
+| hi | body | कान | kaan | 👂 | ear |
+| hi | body | नाक | naak | 👃 | nose |
+| hi | body | मुँह | munh | 👄 | mouth |
+| hi | body | हाथ | haath | ✋ | hand |
+| hi | body | पैर | pair | 🦵 | leg |
 | sa | hello | नमस्ते | namaste | 🙏 | hello |
 | sa | hello | धन्यवादः | dhanyavaadah | 💛 | thank you |
 | sa | hello | आम् | aam | 👍 | yes |

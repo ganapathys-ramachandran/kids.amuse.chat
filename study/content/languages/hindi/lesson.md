@@ -3,7 +3,7 @@ lesson: hindi
 start: start
 narrator: poori
 count: /study/hindi
-widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk | hiActions | hiQuestions | hiTime | hiJoining | hiStory | hiPoem | mixEasy | mixMiddle | mixHigh
+widgets: hiPencil | hiWrite | hiVowels | hiWrite2 | hiConsonants | hiJoins | hiHello | hiNumbers | hiAnimals | hiFamily | hiColours | hiTalk | hiActions | hiQuestions | hiTime | hiJoining | hiStory | hiPoem | hiBody | mixEasy | mixMiddle | mixHigh
 order: 2
 page: hindi
 pageTitle: Lesson 5: Hindi
@@ -52,13 +52,12 @@ Say each word out loud. The louder, the puffier.
 
 ## games1
 
-Games first? My favourite way to learn! 🎮 These five are the easiest.
+Games first? My favourite way to learn! 🎮 These four are the easiest.
 
 → [👀 First letters](#c1game)
 → [🕵️ More letters](#c2game)
 → [👂 Letters join hands](#c3game)
 → [👋 First words](#c4game)
-→ [🔢 One to ten](#c5game)
 → [More games ▶](#games2)
 → [Pick a level](#menu)
 
@@ -66,29 +65,38 @@ Games first? My favourite way to learn! 🎮 These five are the easiest.
 
 A bit trickier! 🎮 Say every word out loud, too.
 
+→ [🔢 One to ten](#c5game)
 → [🐾 Animal friends](#c6game)
 → [👨‍👩‍👧 My family](#c7game)
 → [🌈 Colours](#c8game)
-→ [💬 Little sentences](#c9game)
-→ [🏃 Who's doing what?](#c10game)
 → [More games ▶](#games3)
 → [Pick a level](#menu)
 
 ## games3
 
-The trickiest ones! 🎮 Take your time. Nobody is counting.
+Whole sentences now! 🎮 Take your time. Nobody is counting.
 
+→ [💬 Little sentences](#c9game)
+→ [🏃 Who's doing what?](#c10game)
 → [🔎 Question words](#c11game)
 → [⏳ Past, now or later?](#c12game)
+→ [More games ▶](#games4)
+→ [Pick a level](#menu)
+
+## games4
+
+The trickiest ones! 🎮 And one where you have to touch your nose.
+
 → [🧩 Join two ideas](#c13game)
 → [📖 What happened?](#c14game)
 → [📜 A poem by Kabir](#c15game)
+→ [👃 Dadi says!](#c16game)
 → [The first games](#games1)
 → [Pick a level](#menu)
 
 ## menu
 
-Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in all.
+Pick a level! 🎒 Start at Elementary if you're new. There are 16 chapters in all.
 
 → [🌱 Elementary](#menuE)
 → [🌿 Middle](#menuM)
@@ -121,11 +129,12 @@ Pick a level! 🎒 Start at Elementary if you're new. There are 15 chapters in a
 
 ## menuH
 
-🌳 **High**: join ideas, read a story, and meet a poem by Kabir.
+🌳 **High**: join ideas, read a story, meet a poem by Kabir, and then get up and play!
 
 → [Chapter 13 · Joining ideas](#hindi13)
 → [Chapter 14 · Read a story](#hindi14)
 → [Chapter 15 · A poem by Kabir](#hindi15)
+→ [Chapter 16 · Dadi says!](#hindi16)
 → [🎲 Mixed bag](#mixH)
 → [🌿 Middle](#menuM)
 → [All levels](#menu)

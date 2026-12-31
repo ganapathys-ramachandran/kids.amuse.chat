@@ -281,7 +281,7 @@ test("languages: the same words in each, no duplicates, in their own script", ()
   const langs = [...new Set(WORDS.map((w) => w.lang))];
   assert.deepEqual(langs.sort(), Object.keys(SCRIPT).sort());
   const OWN = ["story", "poem"]; // each language has its own
-  const LATER = ["body"]; // chapter 16: Tamil, Spanish and German have it so far
+  const LATER = ["body"]; // chapter 16: Tamil, Hindi, Spanish and German have it so far
   const later = (l) => WORDS.filter((w) => w.lang === l && LATER.includes(w.set)).map((w) => w.meaning);
   for (const l of langs) if (later(l).length) assert.deepEqual(later(l), later("ta"), `${l}: the same body words`);
   const meanings = (l) => WORDS.filter((w) => w.lang === l && !OWN.includes(w.set) && !LATER.includes(w.set)).map((w) => `${w.set}:${w.meaning}`);

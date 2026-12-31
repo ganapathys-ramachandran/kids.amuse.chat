@@ -65,7 +65,7 @@ Read the word from the poem. What does it mean? 🧵
 → [Chapter 15 quiz ▶](#c15q1)
 → [Try it together 🏠](#c15home)
 → [Chapter 15 start](#hindi15)
-→ [More games 🎮](#games3)
+→ [More games 🎮](#games4)
 
 ## c15home
 
@@ -125,14 +125,14 @@ When does the fruit come?
 
 ## c15q3Yes @pongal
 
-Correct! ✅ Not one day sooner! 🎓 You finished Poori's whole school! *Poori sat under the mango tree and waited, very slowly.* Read one Hindi sign or book cover today.
+Correct! ✅ Not one day sooner! 🎓 That's Kabir's whole poem! *Poori sat under the mango tree and waited, very slowly. To be continued…*
 
+→ [Chapter 16 ▶](#hindi16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
 
 ## c15q3No @pongal
 
-Not quite! Even with a hundred pots, it waits for its season. 🎓 You finished Poori's whole school! *Poori sat under the mango tree and waited, very slowly.* Read one Hindi sign or book cover today.
+Not quite! Even with a hundred pots, it waits for its season. 🎓 That's Kabir's whole poem! *Poori sat under the mango tree and waited, very slowly. To be continued…*
 
+→ [Chapter 16 ▶](#hindi16)
 → [Show me the menu](#menu)
-→ [Back to the start](#start)
