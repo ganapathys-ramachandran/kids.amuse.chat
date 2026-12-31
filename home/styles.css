@@ -85,6 +85,27 @@ a.corner:hover { border-color: var(--accent); }
 .corner.soon { border-style: dashed; border-color: var(--rule); }
 .corner.soon .corner-name, .corner.soon .corner-go { color: var(--muted); }
 
+/* The New Year ball drop (js/newyear.js), once a year */
+.ball-drop { margin: 0 0 1rem; padding: 0.85rem 1.1rem 1rem; border-radius: 16px; border: 2px solid var(--edge); background: var(--card); text-align: center; }
+.ball-drop h2 { margin: 0 0 0.6rem; font-size: 1.25rem; }
+.ball-drop p { margin: 0.2rem 0; }
+.ball-sky { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; border-radius: 12px; }
+.ball-ball { transition: transform 0.3s linear; }
+.ball-clock { font-size: 2.4rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ball-news { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+.ball-news:empty { display: none; }
+.ball-next { color: var(--muted); }
+.ball-now { margin-top: 0.6rem; min-height: 2.75rem; padding: 0.5em 1.1em; border: 0; border-radius: 999px; background: #c2410c; color: #fff; font: inherit; font-weight: 700; word-spacing: 0.14em; cursor: pointer; }
+.ball-now:disabled { opacity: 0.55; cursor: default; }
+.ball-confetti { display: none; }
+.is-party .ball-confetti { display: inline; }
+.bit { animation: ball-bit 3.2s linear infinite; }
+.bit-2 { animation-duration: 4.1s; animation-delay: -1.3s; }
+.bit-3 { animation-duration: 3.6s; animation-delay: -2.2s; }
+.bit-4 { animation-duration: 4.6s; animation-delay: -0.7s; }
+@keyframes ball-bit { to { transform: translateY(190px); } }
+@media (prefers-reduced-motion: reduce) { .ball-ball { transition: none; } .bit { animation: none; transform: translateY(60px); } .bit-2 { transform: translateY(30px); } .bit-3 { transform: translateY(95px); } }
+
 .site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
 .copyright { font-size: 0.8rem; }
 
