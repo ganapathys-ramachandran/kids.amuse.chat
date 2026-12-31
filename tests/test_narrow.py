@@ -407,6 +407,8 @@ f.src = "music/index.html"; document.body.append(f);
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             site = (Path(tmp) / "site").resolve()
             assemble_site.assemble(site)
+            for css in site.rglob("styles.css"):  # GitHub's letters are wider than a Mac's, and so are some phones'
+                css.write_text(css.read_text(encoding="utf-8") + WIDE, encoding="utf-8")
             harness = site / "_music.html"
             harness.write_text(f"<!doctype html><body><script>{script}</script>", encoding="utf-8")
             touch = "--blink-settings=primaryPointerType=2,availablePointerTypes=2,primaryHoverType=1,availableHoverTypes=1"

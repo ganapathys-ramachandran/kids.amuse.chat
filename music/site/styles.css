@@ -350,6 +350,7 @@ button { font: inherit; color: inherit; }
 
 /* A small phone: slightly shorter keys during a lesson, so its words and whole keys fit on one screen */
 @media (max-width: 34rem) and (max-height: 46rem) { .lesson:not([hidden]) + .keyboard { height: 11.5rem; } }
+@media (max-width: 34rem) and (max-height: 36rem) { .lesson:not([hidden]) + .keyboard { height: 9.5rem; } } /* room for one more line of words, where letters are wider */
 
 /* Before anything is recorded, a small phone shows the whole piano: slightly shorter keys, and the bar without its beats (Safari leaves an iPhone SE 553 pixels) */
 @media (max-width: 34rem) and (max-height: 40rem) {
