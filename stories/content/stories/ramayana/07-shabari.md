@@ -3,6 +3,7 @@ title: Shabari's Berries
 emoji: 🍒🙏
 summary: Every morning for many years, Shabari sweeps the path and fills her basket, in case Rama comes today. One day, he does.
 moral: A small gift, given with love, is a big gift.
+bedtime: yes
 ask: What could you share that would make somebody feel welcome?
 riddle: What did Shabari sweep every morning?
 hint: You walk on it to reach somebody's door.

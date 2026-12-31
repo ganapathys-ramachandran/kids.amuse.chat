@@ -38,3 +38,4 @@ for it is added here, its pages use the English words. {n} is a number.
 | potdGo | Read today's story | இன்றைய கதையைப் படி |
 | tonightHeading | 🌙 A story for tonight | 🌙 இன்றிரவுக்கு ஒரு கதை |
 | tonightGo | Read it together | சேர்ந்து படிக்கலாம் |
+| tonightMore | 🔀 Another one | 🔀 வேறொரு கதை |

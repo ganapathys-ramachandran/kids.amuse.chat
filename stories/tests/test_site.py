@@ -168,10 +168,10 @@ class StoriesSiteTests(unittest.TestCase):
         # For a tired parent: one gentle story a night (`bedtime: yes`), the first without JavaScript. No danger, fights or hunters before lights out.
         folder = SITE.parent / "content" / "stories"
         gentle = [p for p in folder.glob("*/*.md") if re.search(r"^bedtime: yes$", p.read_text(encoding="utf-8"), re.M)]
-        self.assertGreaterEqual(len(gentle), 14, "two weeks of them")
+        self.assertGreaterEqual(len(gentle), 24, "more than three weeks of them")
         for p in gentle:
             text = p.read_text(encoding="utf-8")
-            self.assertLessEqual(len(text.split()), 320, f"{p.name}: short enough for a tired evening")
+            self.assertLessEqual(len(text.split()), 430, f"{p.name}: about three minutes aloud, short enough for a tired evening")
             self.assertNotRegex(text, r"(?i)\b(hunters?|snakes?|battles?|wars?|monsters?|thie(f|ves)|fought|trap(ped)?)\b(?!: )", p.name)
         want = sorted(f"{p.parent.name}/{p.name[3:].split('.')[0]}/" for p in gentle)
         for rel, code in SHELVES.items():
@@ -179,6 +179,7 @@ class StoriesSiteTests(unittest.TestCase):
             links = re.findall(r'class="potd-card" href="([^"]+)"', card)
             self.assertEqual(sorted(re.sub(r"^\.\./|(?<=/)[a-z]{2}/$", "", x) for x in links), want, rel)
             self.assertEqual(card.count('<li class="today">'), 1, rel)
+            self.assertRegex(card, r'<button type="button" class="[^"]*potd-more" hidden>🔀 [^<]+</button>\s*<ul', f"{rel}: hidden until the script can use it, and above the card")
 
     def test_sayings_from_known_people_name_them_and_the_source(self):
         # User, 2026-12-27: "if it's from some one like Buddha or Confucius mention them, with a story".

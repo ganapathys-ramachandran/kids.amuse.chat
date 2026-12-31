@@ -183,6 +183,19 @@ function next() {
         if (r.top < d.querySelector(".site-header").getBoundingClientRect().bottom || r.bottom > 554) cuts.push(`${b.textContent}: the board is off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)})`);
       }
     }
+    if (/^stories\\/(ta\\/)?index.html$/.test(page)) { // "Another one": each time another story, all of it on a small phone, and the button stays put
+      const d = f.contentDocument, w = f.contentWindow, b = d.querySelector(".potd-more"), seen = new Set();
+      f.style.width = "375px"; f.style.height = "553px";
+      d.querySelector("#tonight").scrollIntoView();
+      const top = d.querySelector(".site-header").getBoundingClientRect().bottom, count = d.querySelectorAll("#tonight li").length;
+      for (let k = 0; k < count - 1; k++) {
+        b.click();
+        const card = d.querySelector("#tonight .today a"), r = card.getBoundingClientRect();
+        seen.add(card.href);
+        if (b.getBoundingClientRect().top < top || r.bottom > 554) cuts.push(`tonight, ${card.getAttribute("href")}: off the screen (${Math.round(b.getBoundingClientRect().top)} to ${Math.round(r.bottom)})`);
+      }
+      if (seen.size < count - 1) cuts.push(`only ${seen.size} stories for tonight`);
+    }
     if (/games.(words|rangoli)/.test(page)) { // all the letters, or all the dots; a bigger grid of letters comes into sight with its list of words
       const d = f.contentDocument, w = f.contentWindow, scroll = w.Element.prototype.scrollIntoView;
       w.Element.prototype.scrollIntoView = function (o) { scroll.call(this, { ...o, behavior: "auto" }); };

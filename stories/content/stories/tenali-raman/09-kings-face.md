@@ -3,6 +3,7 @@ title: The King's Face at the Market
 emoji: 💰👑
 summary: The king gives everybody a bag of gold, with one tricky rule. They must see his face each time before they spend. But the king is not at the market!
 moral: When a puzzle looks impossible, look closely at what is already in your hand.
+bedtime: yes
 ask: When did you find an answer that was right in front of you all the time?
 riddle: The king's face was at the market all day. What was it on?
 hint: It is small, round and shiny, and it jingles in a bag.

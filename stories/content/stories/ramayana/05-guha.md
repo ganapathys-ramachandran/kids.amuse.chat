@@ -3,6 +3,7 @@ title: Guha and the Boat
 emoji: 🛶💛
 summary: On the way to the forest, Rama comes to a wide river. A friend is waiting there, with a boat and a very big heart.
 moral: A true friend is family, too.
+bedtime: yes
 ask: Which friend feels like family to you?
 riddle: What did Guha bring to the river in the morning?
 hint: It floats, and it needs an oar.

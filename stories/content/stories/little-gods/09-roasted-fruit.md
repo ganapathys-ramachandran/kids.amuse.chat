@@ -3,6 +3,7 @@ title: Roasted Fruit, or Not Roasted?
 emoji: 🌳🫐
 summary: Avvaiyar has read every book there is. Then a small boy up a tree asks her one question about fruit, and she has no answer.
 moral: However much we know, there is always more to learn, and anybody can teach it to us.
+bedtime: yes
 ask: What have you taught a grown-up?
 riddle: The soft fruit fell on the ground. What stuck to it, so that Avvaiyar had to blow?
 hint: You build castles with it on the beach.

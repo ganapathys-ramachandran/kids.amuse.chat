@@ -8,7 +8,7 @@ function fakePage(...lists) {
   const made = lists.map((list) => (Array.isArray(list) ? list : Array.from({ length: list }, (_, i) => `story-${i}/`)).map((href, i) => {
     const classes = new Set(i === 0 ? ["today"] : []);
     return {
-      classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), has: (c) => classes.has(c) },
+      classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)), has: (c) => classes.has(c), contains: (c) => classes.has(c) },
       querySelector: () => ({ getAttribute: () => href }),
     };
   }));
@@ -49,6 +49,23 @@ test("the proverb and tonight's story are never the same story", () => {
     const [p, t] = D.show(fakePage(proverbs, bedtime).doc, new Date(2027, 0, d));
     assert.notEqual(proverbs[p], bedtime[t], `day ${d}`);
   }
+});
+
+test("Another one goes through every story in turn, but never today's proverb", () => {
+  const items = fakePage(["a/", "b/", "c/", "d/"]).made[0]; // "a/" shows
+  assert.deepEqual([1, 2, 3, 4].map(() => (D.another(items, "c/"), showing(items)[0])), [1, 3, 0, 1]);
+  assert.deepEqual([1, 2].map(() => (D.another(items, null), showing(items)[0])), [2, 3], "with no proverb on the page");
+});
+
+test("a story picked with Another one is still there when the phone was only put down", () => {
+  const { doc, made } = fakePage(["p/"], ["a/", "b/", "c/"]);
+  const heard = {};
+  doc.addEventListener = (type, go) => (heard[type] = go);
+  D.keepUp(doc, () => new Date(2026, 11, 31, 20, 0));
+  D.another(made[1], "p/");
+  const picked = showing(made[1]);
+  heard.visibilitychange();
+  assert.deepEqual(showing(made[1]), picked);
 });
 
 test("with no card list on the page, or an empty one, nothing breaks", () => {

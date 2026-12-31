@@ -40,9 +40,10 @@ Served at https://kids.amuse.chat/stories/. Read the root `CLAUDE.md` first. Cop
   their title and description, as they have no picture.
 
 - **🌙 A story for tonight** (loop, 2026-12-28): the home page's "Bedtime" opened the whole bookshelf, so a tired parent still had to choose. Stories with
-  `bedtime: yes` (16: 11 proverbs, 3 Little Stories, 2 Tenali Raman) take turns on a second card under the proverb, `#tonight`; `of-the-day.js` picks both by
+  `bedtime: yes` (24 since 2026-12-30, each at most about three minutes aloud) take turns on a second card under the proverb, `#tonight`; `of-the-day.js` picks both by
   date and never shows one story in both. Read each in full before adding it: calm, warm ending, no danger (tested words). Left out on purpose: the
-  Ramayana's battle, the toothache, the hunters' trap.
+  Ramayana's battle, the toothache, the hunters' trap, the shouting man, the pen that breaks. **🔀 Another one** (2026-12-30) above the card is for "we know that one":
+  the next gentle story, never today's proverb. Nothing is remembered; putting the phone down for a moment keeps the card, a new day starts afresh.
 
 ## No reading aloud (user, 2026-12-07: "Voice is not right. Remove voice option for stories")
 - 🔊 Read to me, character voices and the speech code were removed. Tests make sure pages never use the

@@ -178,6 +178,8 @@ a.corner:hover { border-color: var(--accent); }
 /* 📅 Of the day: one card shows (the first without JavaScript; of-the-day.js picks today's). */
 .potd { margin: 1rem 0 1.4rem; }
 .potd h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+.potd-more { margin: 0 0 0.6rem; }
+.potd-more[hidden] { display: none; }
 .potd-list { list-style: none; margin: 0; padding: 0; }
 .potd-list > li { display: none; }
 .potd-list > li.today { display: block; }
@@ -187,6 +189,14 @@ a.corner:hover { border-color: var(--accent); }
 }
 #potd, #tonight { scroll-margin-top: 8rem; } /* clear of the sticky header */
 .tonight .potd-card { background: var(--night-bg); border-color: var(--night-edge); }
+/* Tonight's card changes with "Another one": the picture beside the title, so all of it stays on a small phone. */
+.tonight .potd-card { display: block; padding: 0.8rem 1rem; }
+.tonight .potd-emoji { font-size: 1.5rem; }
+.tonight .potd-name { font-size: 1.25rem; line-height: 1.3; }
+.tonight :is(.potd-by, .potd-desc, .potd-go) { display: block; margin-top: 0.3rem; }
+@media (max-width: 30rem) and (max-height: 38rem) {
+  .tonight .potd-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+}
 a.potd-card:hover { border-color: var(--accent); }
 .potd-emoji { font-size: 2.2rem; line-height: 1; }
 .potd-name { font-size: 1.35rem; font-weight: 800; }

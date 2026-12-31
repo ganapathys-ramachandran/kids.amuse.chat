@@ -5,6 +5,7 @@ by: A Korean proverb
 credit: The saying: A Korean proverb, from an old saying, baekjijangdo matdeulmyeon natda. The story is our own, in loving memory of Thenkachi Ko. Swaminathan and his radio tales.
 summary: Baekjijangdo matdeulmyeon natda, they say in Korea: even a sheet of paper is lighter with two. Meena wants to fold Paati's saree all by herself.
 moral: Even a small job is easier with somebody at the other end. You can ask!
+bedtime: yes
 ask: Which little job at home is more fun with two?
 riddle: The wind wrapped Meena up in the saree. What did she look like?
 hint: It has three corners, and potatoes inside.

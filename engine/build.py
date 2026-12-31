@@ -45,7 +45,7 @@ STORY_TEMPLATE = ROOT / "engine" / "templates" / "story.html"
 STORY_FILE_RX = re.compile(r"^(\d{2})-([a-z][a-z0-9-]{1,40})(?:\.([a-z]{2,3}))?\.md$")
 LANG_RX = re.compile(r"[a-z]{2,3}")
 UI_KEYS = ("name", "back", "next", "lesson", "allStories", "nextStory", "lastOne", "talk", "retell", "retellHow", "riddle", "hint", "answer", "write", "colour", "retold", "pages", "stories", "readStory", "aiPicture",
-           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "bookshelf")
+           "heading", "lead", "shelfTitle", "shelfDescription", "backHome", "potdHeading", "potdGo", "tonightHeading", "tonightGo", "tonightMore", "bookshelf")
 SHELF_TEMPLATE = ROOT / "engine" / "templates" / "shelf.html"
 ART_RX = re.compile(r"^[^\sA-Za-z0-9<>&\"'`]{1,24}$")
 SHELF_KEYS = ("part", "brand", "titleSuffix", "author", "license", "counterHost", "kofi", "themeColor")
@@ -918,8 +918,11 @@ def stories_for(part: Path) -> dict[Path, str]:
                              + (f'<span class="potd-by">{esc(v["by"])}</span> ' if v.get("by") else "") +
                              f'<span class="potd-desc">{esc(v["summary"])}</span> '
                              f'<span class="potd-go">{esc(word(ident + "Go", code))} →</span></a></li>')
+            # "We know that one": only js/of-the-day.js can change the card, so only it shows the button. Above the card, so it stays under the finger.
+            more = (f'      <button type="button" class="btn ghost small potd-more" hidden>{esc(word("tonightMore", code))}</button>\n'
+                    if ident == "tonight" and len(items) > 2 else "")
             return (f'    <section class="potd{" tonight" if ident == "tonight" else ""}" id="{ident}" aria-labelledby="{ident}-h">\n'
-                    f'      <h2 id="{ident}-h">{esc(word(ident + "Heading", code))}</h2>\n      <ul class="potd-list">\n'
+                    f'      <h2 id="{ident}-h">{esc(word(ident + "Heading", code))}</h2>\n{more}      <ul class="potd-list">\n'
                     + "\n".join(items) + "\n      </ul>\n    </section>") if items else ""
 
         told = [(b, s) for b in books for s in b["stories"] if code in s["versions"]]
