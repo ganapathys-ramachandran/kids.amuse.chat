@@ -308,6 +308,114 @@
   "wrong2": "A piece of cake",
   "hint": "It's a person who doesn't move much.",
   "why": "It means somebody who sits about all day. Up you get, potato!"
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🌾 🍅 🧀 🔥",
+  "right": "Pizza",
+  "wrong1": "Pancakes",
+  "wrong2": "Fruit salad",
+  "hint": "It's round, flat, and cut into slices.",
+  "why": "Dough, tomato, cheese and a very hot oven. The most famous ones come from Naples, in Italy."
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🍋 🍯 💧 🧊",
+  "right": "Lemonade",
+  "wrong1": "Hot chocolate",
+  "wrong2": "Tomato soup",
+  "hint": "You drink it on a hot day. Brrr, sour!",
+  "why": "Lemon, something sweet, water and ice. Somebody always squirts their eye."
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🌽 🔥 💥",
+  "right": "Popcorn",
+  "wrong1": "Corn soup",
+  "wrong2": "Pancakes",
+  "hint": "Listen! What does it say in the pot?",
+  "why": "Each grain of corn has a drop of water inside. It gets hot, turns to steam, and… pop!"
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🥑 🧅 🍋 🥣",
+  "right": "Guacamole",
+  "wrong1": "Lemonade",
+  "wrong2": "Porridge",
+  "hint": "It's green, and you dip things in it.",
+  "why": "Mash, mix, dip! It's from Mexico, and the name comes from very old words for avocado sauce."
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🥔 🧈 🥛 💪",
+  "right": "Mashed potatoes",
+  "wrong1": "Potato crisps",
+  "wrong2": "Samosa",
+  "hint": "It's soft, and you need strong arms.",
+  "why": "Potatoes, butter, milk and a good squash. Make a hole in the middle for the sauce!"
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🥕 🥔 🧅 💧 🔥",
+  "right": "Vegetable soup",
+  "wrong1": "Carrot cake",
+  "wrong2": "Fruit salad",
+  "hint": "You need a spoon, and you blow on it first.",
+  "why": "All in one pot. Whatever is left in the kitchen can join in."
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🍞 🧀 🍞 🔥",
+  "right": "Cheese toastie",
+  "wrong1": "Pizza",
+  "wrong2": "Banana bread",
+  "hint": "It's crunchy outside. Pull it, and it stretches!",
+  "why": "Bread, cheese, bread, hot pan. How long is your cheese string?"
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🍚 🥒 🥑 🥢",
+  "right": "Veggie sushi",
+  "wrong1": "Rice pudding",
+  "wrong2": "Guacamole",
+  "hint": "It's from Japan, rolled up and cut into little rounds.",
+  "why": "The word sushi is about the rice, with a little vinegar in it. So it needn't have any fish!"
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🍚 🥣 😴 🍳",
+  "right": "Dosa",
+  "wrong1": "Rice pudding",
+  "wrong2": "Popcorn",
+  "hint": "The batter sleeps all night. And it looks a bit like me!",
+  "why": "That's me! Rice and lentils, ground up, left to bubble all night, then spread thin in a hot pan."
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🥭 🥛 🌪️ 🥤",
+  "right": "Mango lassi",
+  "wrong1": "Lemonade",
+  "wrong2": "Tomato soup",
+  "hint": "It's a yellow drink, from India and Pakistan.",
+  "why": "Mango and yoghurt, whizzed until it's smooth. A yellow moustache comes free."
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🍫 🥛 🔥 ☕",
+  "right": "Hot chocolate",
+  "wrong1": "Chocolate cake",
+  "wrong2": "Mango lassi",
+  "hint": "You drink it when it's cold outside.",
+  "why": "People in Mexico were drinking chocolate long before anybody made a chocolate bar!"
+ },
+ {
+  "kind": "🍲 What's cooking?",
+  "pictures": "🥔 🌶️ 🔺 🔥",
+  "right": "Samosa",
+  "wrong1": "Mashed potatoes",
+  "wrong2": "Cheese toastie",
+  "hint": "It has three corners, and it's crispy.",
+  "why": "A crunchy little parcel with spicy potato inside. It travelled to India from further west, long ago."
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

@@ -5,7 +5,7 @@ name: pictures
 # Picture puzzles
 
 Set by Dosa in the chat at /fun/pictures/. Emoji to work out, no reading needed. `kind` is the button. `hint` comes when it's asked for, or after a wrong guess. In a word sum, the two pictures
-are said one after the other. Only emoji from 2019 or before (an older phone shows a box for newer ones), and wrong answers that are clearly wrong.
+are said one after the other. A dish is what goes in, then what happens to it; vegetarian, and from many countries. Only emoji from 2019 or before (an older phone shows a box for newer ones), and wrong answers that are clearly wrong.
 
 | kind | pictures | right | wrong1 | wrong2 | hint | why |
 |---|---|---|---|---|---|---|
@@ -43,3 +43,15 @@ are said one after the other. Only emoji from 2019 or before (an older phone sho
 | 💬 A saying | 🐟 🏜️ 😳 | A fish out of water | A big fish in a small pond | Early bird | Where should it be? | It's how you feel somewhere new, where you don't know anybody yet. It passes. |
 | 💬 A saying | 😄 🚀 🌙 | Over the moon | Down to earth | Once in a blue moon | How happy? This happy! | It means very, very happy. |
 | 💬 A saying | 🛋️ 🥔 📺 | Couch potato | Hot potato | A piece of cake | It's a person who doesn't move much. | It means somebody who sits about all day. Up you get, potato! |
+| 🍲 What's cooking? | 🌾 🍅 🧀 🔥 | Pizza | Pancakes | Fruit salad | It's round, flat, and cut into slices. | Dough, tomato, cheese and a very hot oven. The most famous ones come from Naples, in Italy. |
+| 🍲 What's cooking? | 🍋 🍯 💧 🧊 | Lemonade | Hot chocolate | Tomato soup | You drink it on a hot day. Brrr, sour! | Lemon, something sweet, water and ice. Somebody always squirts their eye. |
+| 🍲 What's cooking? | 🌽 🔥 💥 | Popcorn | Corn soup | Pancakes | Listen! What does it say in the pot? | Each grain of corn has a drop of water inside. It gets hot, turns to steam, and… pop! |
+| 🍲 What's cooking? | 🥑 🧅 🍋 🥣 | Guacamole | Lemonade | Porridge | It's green, and you dip things in it. | Mash, mix, dip! It's from Mexico, and the name comes from very old words for avocado sauce. |
+| 🍲 What's cooking? | 🥔 🧈 🥛 💪 | Mashed potatoes | Potato crisps | Samosa | It's soft, and you need strong arms. | Potatoes, butter, milk and a good squash. Make a hole in the middle for the sauce! |
+| 🍲 What's cooking? | 🥕 🥔 🧅 💧 🔥 | Vegetable soup | Carrot cake | Fruit salad | You need a spoon, and you blow on it first. | All in one pot. Whatever is left in the kitchen can join in. |
+| 🍲 What's cooking? | 🍞 🧀 🍞 🔥 | Cheese toastie | Pizza | Banana bread | It's crunchy outside. Pull it, and it stretches! | Bread, cheese, bread, hot pan. How long is your cheese string? |
+| 🍲 What's cooking? | 🍚 🥒 🥑 🥢 | Veggie sushi | Rice pudding | Guacamole | It's from Japan, rolled up and cut into little rounds. | The word sushi is about the rice, with a little vinegar in it. So it needn't have any fish! |
+| 🍲 What's cooking? | 🍚 🥣 😴 🍳 | Dosa | Rice pudding | Popcorn | The batter sleeps all night. And it looks a bit like me! | That's me! Rice and lentils, ground up, left to bubble all night, then spread thin in a hot pan. |
+| 🍲 What's cooking? | 🥭 🥛 🌪️ 🥤 | Mango lassi | Lemonade | Tomato soup | It's a yellow drink, from India and Pakistan. | Mango and yoghurt, whizzed until it's smooth. A yellow moustache comes free. |
+| 🍲 What's cooking? | 🍫 🥛 🔥 ☕ | Hot chocolate | Chocolate cake | Mango lassi | You drink it when it's cold outside. | People in Mexico were drinking chocolate long before anybody made a chocolate bar! |
+| 🍲 What's cooking? | 🥔 🌶️ 🔺 🔥 | Samosa | Mashed potatoes | Cheese toastie | It has three corners, and it's crispy. | A crunchy little parcel with spicy potato inside. It travelled to India from further west, long ago. |

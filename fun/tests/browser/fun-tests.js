@@ -91,7 +91,7 @@
     });
   } else if (TOOL === "pictures") {
     const row = () => { const p = $$(".bubble.pictures").pop(); return rows.find((r) => r.pictures === p.textContent); };
-    test("three kinds and a mix, and the puzzle is big", async () => {
+    test("every kind and a mix, and the puzzle is big", async () => {
       await ready();
       assert(labels().join() === ["🎲 Mix them up", ...new Set(rows.map((r) => r.kind))].join(), String(labels()));
       await tap("Word sums");
@@ -114,6 +114,16 @@
         await tap(row().right);
       }
       assert(/That's 4! Now make one yourself/.test(lastBubble()), lastBubble());
+    });
+    test("what's cooking: after four, a dinner to write in pictures", async () => {
+      await tap("Other puzzles");
+      await tap("What's cooking?");
+      assert(row().kind === "🍲 What's cooking?" && $$(".bubble").slice(-2)[0].textContent.includes("What comes out?"), lastBubble());
+      for (let i = 0; i < 4; i++) {
+        await tap(row().right);
+        if (i < 3) await tap("Next one");
+      }
+      assert(/That's 8!.*today's dinner/.test(lastBubble()), lastBubble());
     });
     test("every puzzle comes, and its answer is accepted", async () => {
       await tap("Other puzzles");

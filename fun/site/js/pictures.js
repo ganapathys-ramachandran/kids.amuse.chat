@@ -11,7 +11,8 @@
   const YES = ["Yes!", "You cracked it!", "That's it!", "Clever!"];
   const NO = ["Not that one.", "Good idea, but no.", "Nearly!"];
   const kinds = [["🎲 Mix them up", () => { kind = null; ask(); }], ...L.groups(PICTURES, "kind").map((k) => [k, () => { kind = k; ask(); }])];
-  const QUESTION = { "🧩": "Which word is it?", "📖": "Which story is it?", "💬": "What do people say?" };
+  const QUESTION = { "🧩": "Which word is it?", "📖": "Which story is it?", "💬": "What do people say?", "🍲": "All this goes in. What comes out?" };
+  const MAKE = { "🍲": "write today's dinner in pictures, and let somebody guess it." }; // the others: a word
 
   function ask() {
     const p = deal(kind);
@@ -32,7 +33,7 @@
       say(lines, [["Next one ▶", ask], ["Other puzzles", pick]]);
       return;
     }
-    say(lines.concat([["pongal", `That's ${solved}! Now make one yourself: draw two pictures on paper, and let somebody guess the word. ✏️`]]), [["More puzzles ▶", ask], ["Other puzzles", pick]]);
+    say(lines.concat([["pongal", `That's ${solved}! Now make one yourself: ${MAKE[p.kind.split(" ")[0]] || "draw two pictures on paper, and let somebody guess the word."} ✏️`]]), [["More puzzles ▶", ask], ["Other puzzles", pick]]);
   }
   function pick() {
     say([["dosa", "Which kind?"]], kinds);
