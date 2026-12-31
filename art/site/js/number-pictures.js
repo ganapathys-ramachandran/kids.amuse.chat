@@ -13,9 +13,13 @@
     { name: "a fish", emoji: "🐟", rows: ["bwbbbbbbbb", "bbbbbbbbbb", "bbboooobbo", "bboooooboo", "bokoyooooo", "boooyooooo", "bboooooboo", "bbboooobbo", "bbbbbbbbbb", "yyyyyyyyyy"] },
     { name: "a mushroom", emoji: "🍄", rows: ["ssssssssss", "sssrrrrsss", "ssrrwrrrss", "srrrrrrwrs", "rrwrrrrrrr", "rrrrrwwrrr", "ssswwwwsss", "ssskwwksss", "ssswwwwsss", "gggggggggg"] },
     { name: "a duck", emoji: "🦆", rows: ["sssyyyssss", "ssyyyyysss", "ooykyyysss", "ssyyyyysss", "sssyyyssyy", "ssyyyyyyyy", "syyyooyyyy", "syyyyyyyys", "bbbbbbbbbb", "bbbbbbbbbb"] },
+    { name: "a ladybird", emoji: "🐞", rows: ["gggkggkggg", "ggggkkgggg", "gggkkkkggg", "ggkwkkwkgg", "grrrkkrrrg", "grkrkkrkrg", "grrrkkrrrg", "grkrkkrkrg", "ggrrkkrrgg", "gggrkkrggg"] },
+    { name: "an umbrella in the rain", emoji: "☔", rows: ["sbssssssbs", "sssrrrrsss", "bsrryyrrsb", "srryyyyrrs", "rrryyyyrrr", "ssssnsssss", "ssssnsssss", "ssssnsssss", "ssnsnsssss", "sssnssssss"] },
     { name: "a little house", emoji: "🏠", rows: ["yyssssssss", "yysrrrrsss", "ssrrrrrrss", "srrrrrrrrs", "rrrrrrrrrr", "soooooooos", "sobboonnos", "sobboonnos", "sooooonnos", "gggggggggg"] },
+    { name: "a cat", emoji: "🐱", rows: ["ssssssssss", "soossssoos", "soiossoios", "soooooooos", "soogoogoos", "soooooooos", "sowwiiwwos", "sowwwwwwos", "ssoowwooss", "sssoooosss"] },
     { name: "a sailing boat", emoji: "⛵", rows: ["ssssnsssyy", "ssssnwssyy", "ssssnwwsss", "sssrnwwwss", "ssrrnwwwws", "ssssnsssss", "oooooooooo", "soooooooos", "bbbbbbbbbb", "bbbbbbbbbb"] },
     { name: "a butterfly", emoji: "🦋", rows: ["ssksssskss", "ssskssksss", "pppskksppp", "pypskkspyp", "ppppkkpppp", "siiikkiiis", "iiyikkiyii", "iiiskksiii", "siiskksiis", "ssssssssss"] },
+    { name: "a rainbow", emoji: "🌈", rows: ["ssssssssss", "ssrrrrrrss", "sroooooors", "royyyyyyor", "royggggyor", "roygbbgyor", "roygssgyor", "wwwwsswwww", "wwwwsswwww", "swwsssswws"] },
     { name: "a rocket", emoji: "🚀", rows: ["kkkkrrkkky", "kykrrrrkkk", "kkkwwwwkkk", "kkkwbbwkky", "ykkwbbwkkk", "kkkwwwwkkk", "kkrwwwwrkk", "krrwwwwrrk", "kkkoyyokkk", "kykkyykkkk"] },
   ]);
   // The letters of a picture, the most squares first: the first is number 1.

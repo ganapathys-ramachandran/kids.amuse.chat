@@ -266,6 +266,9 @@ test("fill: stops at a line, paints its soft rim, says when it reached the sides
 test("colour by number: ten by ten, known colours, few enough paints, and no picture twice", () => {
   const { INKS, PICTURES, lettersOf } = require("../site/js/number-pictures.js");
   assert.equal(new Set(PICTURES.map((p) => p.name)).size, PICTURES.length);
+  assert.ok(PICTURES.length >= 14 && new Set(PICTURES.map((p) => p.emoji)).size === PICTURES.length, "enough for a few afternoons");
+  const rain = PICTURES.find((p) => p.name === "an umbrella in the rain").rows;
+  assert.ok(rain.slice(4).every((r) => !r.includes("b")), "it's dry under the umbrella");
   for (const { name, rows } of PICTURES) {
     assert.equal(rows.length, 10, name);
     for (const r of rows) assert.match(r, new RegExp(`^[${Object.keys(INKS).join("")}]{10}$`), `${name}: ${r}`);
