@@ -378,7 +378,7 @@
     { id: "clair", group: "start", title: "Au clair de la lune", from: "an old French folk song", bpm: 120,
       notes: "F F F G A- G- | F A G G F--- | F F F G A- G- | F A G G F--- | G G G G D- D- | G F E D C--- | F F F G A- G- | F A G G F---" },
     // Two beats here are one in the score, so that the frogs can hop in half beats.
-    { id: "frogs", group: "start", title: "The Frogs' Song", from: "an old German round that children in Japan sing too", bpm: 160,
+    { id: "frogs", group: "start", round: true, title: "The Frogs' Song", from: "an old German round, sung in Japan too", bpm: 160,
       notes: "C- D- E- F- E- D- C--- | E- F- G- A- G- F- E--- | C--- C--- C--- C--- | C C D D E E F F E- D- C---" },
     { id: "london", group: "start", title: "London Bridge", from: "an old English singing game", bpm: 120,
       notes: "G A G F E F G- | D E F- E F G- | G A G F E F G- | D- G- E C--" },
@@ -388,8 +388,9 @@
       notes: "C C G G A A G- | F F E E D D C- | G G F F E E D- | G G F F E E D- | C C G G A A G- | F F E E D D C-" },
     { id: "saints", group: "start", title: "When the Saints", from: "an African American spiritual", bpm: 130,
       notes: "C E F G---- | C E F G---- | C E F G- E- C- E- D---- | E E D C-- C E- G G G F---- | E F G- E- C- D- C---" },
-    { id: "boat", group: "more", title: "Row Your Boat", from: "an old American round, 1852", bpm: 100,
-      notes: "C- C- C D E- | E D E F G-- | C' C' C' G G G E E E C C C | G F E D C--" },
+    // It rocks in 6/8: a beat here is an eighth note in the score, so every line is 12 long.
+    { id: "boat", group: "more", round: true, title: "Row Your Boat", from: "an old American round, in print by 1881", bpm: 160,
+      notes: "C-- C-- C- D E-- | E- D E- F G----- | C' C' C' G G G E E E C C C | G- F E- D C-----" },
     { id: "macdonald", group: "more", title: "Old MacDonald", from: "a traditional farm song", bpm: 110,
       notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
     { id: "oldman", group: "more", title: "This Old Man", from: "an old English counting song", bpm: 160,
@@ -432,8 +433,8 @@
   const songById = (id) => SONGS.find((s) => s.id === id) || null;
 
   /** A lesson waits for the right key each time: no timer, no score to lose, only progress. */
-  function createLesson(song, byHeart = false) {
-    return { kind: "song", song, piece: song, notes: parseSong(song.notes), ...fresh(byHeart) };
+  function createLesson(song, byHeart = false, round = false) {
+    return { kind: "song", song, piece: song, notes: parseSong(song.notes), round: Boolean(round && song.round), ...fresh(byHeart) };
   }
 
   // `tries` counts wrong tries at the note it waits for now; `helped`, the notes the glow had to show by heart.
@@ -482,6 +483,45 @@
       t += n.beats * beat;
       return item;
     });
+  }
+
+  /* ---------- A round: the parrot sings the same song, one line behind ---------- */
+
+  // A song with `round: true` has lines of one length that sound good on top of each other (tested).
+  const ROUND = { level: 0.55, gap: 0.15 }; // gap: seconds
+  const lineBeats = (notes) => notes.filter((n) => n.phrase === 0).reduce((sum, n) => sum + n.beats, 0);
+
+  /** What the parrot sings while you hold note `i`: [{ midi, at, dur }] in seconds. After your last note, it finishes alone. */
+  function parrotBehind(notes, i, beat) {
+    const starts = [];
+    notes.reduce((t, n) => (starts.push(t), t + n.beats), 0);
+    const from = starts[i] - lineBeats(notes);
+    const to = i + 1 < notes.length ? from + notes[i].beats : Infinity;
+    return notes.map((n, k) => ({ midi: n.midi, at: (starts[k] - from) * beat, dur: n.beats * beat * 0.9, k }))
+      .filter(({ k }) => starts[k] >= from && starts[k] < to).map(({ midi, at, dur }) => ({ midi, at, dur }));
+  }
+
+  /** Seconds in one beat, the way you play: half the speed so far, half your last note. Never wildly fast or slow. */
+  function followPace(lesson, at) {
+    const usual = 60 / clampTempo(lesson.song.bpm);
+    const last = lesson.last;
+    const yours = last ? (at - last.at) / last.beats : usual;
+    lesson.pace = Math.min(usual * 2, Math.max(usual / 2, ((lesson.pace || usual) + yours) / 2));
+    lesson.last = { at, beats: lesson.notes[lesson.index - 1].beats };
+    return lesson.pace;
+  }
+
+  /** If you play faster than it can sing, its notes queue up: never two at once, never out of order. */
+  function afterLast(lesson, when) {
+    lesson.sung = Math.max(when, (lesson.sung || 0) + ROUND.gap);
+    return lesson.sung;
+  }
+
+  /** Both voices, for Listen. */
+  function roundTimeline(notes, bpm) {
+    const one = songTimeline(notes, bpm);
+    const later = lineBeats(notes) * 60 / clampTempo(bpm);
+    return one.concat(one.map((n) => ({ ...n, at: n.at + later, parrot: true })));
   }
 
   /* ---------- Copy the parrot: an ear game ---------- */
@@ -643,7 +683,7 @@
     createLoop, isRunning, passAt, positionAt, beatAt, recordEvent, noteLength, eventsBetween, beatsBetween,
     clampTempo, setTempo, setBars, STEPS_PER_BAR, BEATS, layBeat, gridSteps, stepIsOn, toggleStep, stepAt,
     SARGAM, sargamName, NAMINGS, nameOf, fullName, SONG_GROUPS, SONGS, parseSong, songById, createLesson, lessonTarget, lessonGlows,
-    lessonPress, songTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
+    lessonPress, songTimeline, ROUND, lineBeats, parrotBehind, followPace, afterLast, roundTimeline, octaveForSong, EXPORT, exportPlan, encodeWav, RHYTHMS, STROKES, parseRhythm, rhythmById, createRhythmLesson,
     rhythmPress, rhythmTimeline, PARROT, createParrot, parrotPress,
     RAGAS, TUNE, TAMBURA, ragaById, createTune, inRaga, tunePress, tuneTimeline,
   };

@@ -710,3 +710,60 @@ test("make up a tune: keys of the raga join in any octave, the last ones are kep
   assert.equal(t.notes.length, L.TUNE.most);
   assert.deepEqual(L.tuneTimeline([]), []);
 });
+
+/* ---------- A round ---------- */
+
+test("a round: every line is as long as the first, and the lines sound good together", () => {
+  const rounds = L.SONGS.filter((s) => s.round);
+  assert.deepEqual(rounds.map((s) => s.id).sort(), ["boat", "frogs"]);
+  for (const song of rounds) {
+    const notes = L.parseSong(song.notes);
+    const lines = [];
+    let t = 0;
+    for (const n of notes) {
+      const line = (lines[n.phrase] = lines[n.phrase] || []);
+      if (!line.length) t = 0;
+      line.push({ midi: n.midi, from: t, to: (t += n.beats) });
+    }
+    for (const line of lines) assert.equal(line.at(-1).to, L.lineBeats(notes), song.id);
+    const at = (line, beat) => line.find((n) => n.from <= beat && beat < n.to).midi;
+    const strong = song.id === "boat" ? 6 : 8; // the big beats
+    for (let i = 1; i < lines.length; i++) for (let b = 0; b < L.lineBeats(notes); b += strong) {
+      const apart = Math.abs(at(lines[i], b) - at(lines[i - 1], b)) % 12;
+      assert.ok([0, 3, 4, 5, 7, 8, 9].includes(apart), `${song.id}, line ${i + 1}, beat ${b}: ${apart} apart`);
+    }
+  }
+});
+
+test("a round: the parrot sings the whole song, in order, one line behind, whatever the lengths", () => {
+  for (const song of L.SONGS.filter((s) => s.round)) {
+    const notes = L.parseSong(song.notes);
+    const sung = [];
+    let t = 0;
+    notes.forEach((n, i) => {
+      for (const p of L.parrotBehind(notes, i, 1)) sung.push({ midi: p.midi, at: t + p.at });
+      t += n.beats;
+    });
+    let at = L.lineBeats(notes);
+    assert.deepEqual(sung, notes.map((n) => ({ midi: n.midi, at: (at += n.beats) - n.beats })), song.id);
+    const both = L.roundTimeline(notes, song.bpm);
+    assert.equal(both.filter((n) => n.parrot).length * 2, both.length);
+  }
+});
+
+test("a round: the parrot keeps your speed, but never runs or falls asleep", () => {
+  const lesson = L.createLesson(L.songById("boat"), false, true);
+  assert.ok(lesson.round && !L.createLesson(L.songById("buns"), false, true).round, "only a song that is a round");
+  const usual = 60 / 160;
+  const press = (at) => {
+    L.lessonPress(lesson, L.lessonTarget(lesson).midi);
+    return L.followPace(lesson, at);
+  };
+  assert.equal(press(0), usual);
+  assert.ok(press(3 * usual * 1.5) > usual, "slower with you");
+  assert.equal(press(500), usual * 2, "a long think");
+  let at = 500;
+  for (let i = 0; i < 8; i++) assert.ok(press((at += 0.01)) >= usual / 2);
+  const when = [1, 0.9, 0.9, 5].map((t) => L.afterLast(lesson, t));
+  assert.ok(when.every((t, i) => !i || t - when[i - 1] > 0.14) && when[3] === 5, "in order, one at a time, and it catches up");
+});

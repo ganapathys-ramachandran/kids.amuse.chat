@@ -47,6 +47,9 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
 - **🦜 Copy the parrot** (2026-12-30: once a child knew the songs there was nothing more to play *with*): an ear game in the lesson box, button under the keys. The parrot plays 2 notes of C D E G A
   (`createParrot`, `parrotPress` in `logic.js`), the child plays them back, and the tune grows by one, up to 10. Keys pressed in the parrot's turn are only sounds. A slip loses nothing: it plays again, and after
   two the keys glow. Any octave counts. (Games has the same idea for drums: Rhythm copycat.)
+- **🦜 Play it as a round** (2026-12-30: two songs said "round" and never explained it): a button in the lesson of a song with `round: true` in `SONGS` (Row Your Boat, The Frogs' Song). The parrot sings the
+  same song one line behind, softly, in a voice that isn't yours, and sits on the key it sings. It follows the child (`parrotBehind`, `followPace`): it sings only what fits under the note just played, so nobody
+  has to keep time. Listen plays both voices. Tests check that the lines are equally long and fit together. Row Your Boat was written in even beats; it is in 6/8 now, from the score on Wikipedia.
 - **🎶 Make up a tune** (2026-12-30: everything else has a next note to find; this has none): button under the keys, lesson box of kind `tune`. Pick a raga; its five keys wear a dot, the others turn grey
   (they still sound, and never count as a mistake), and a soft tambura plays underneath (`TAMBURA`, `strings`: low Pa Sa Sa, low Sa; Ma instead of Pa in Hindolam, which has no Pa). It falls asleep after a few
   plucks with nobody playing, and stops on Done, another lesson or a hidden page. **Listen** plays the tune back (the last 32 notes, long waits shortened). No score, nothing kept. A new raga is one row in `RAGAS`:

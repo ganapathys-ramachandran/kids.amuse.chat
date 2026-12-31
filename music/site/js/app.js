@@ -102,7 +102,7 @@
     keyEls[index].classList.add("down");
     showNote(midi);
     if (entry.ev) updateLoopUi();
-    if (lesson && lesson.kind === "song") lessonKey(midi);
+    if (lesson && lesson.kind === "song") lessonKey(midi, t);
     if (lesson && lesson.kind === "parrot") parrotKey(midi);
     if (lesson && lesson.kind === "tune") tuneKey(midi, t);
   }
@@ -441,17 +441,46 @@
     for (const r of L.RHYTHMS) $("rhythm-" + r.id).setAttribute("aria-pressed", String("rhythm-" + r.id === id));
   }
 
-  const startAgain = (byHeart) => (lesson.kind === "song" ? startLesson : startRhythm)(lesson.piece.id, byHeart);
+  const startAgain = (byHeart) => (lesson.kind === "song" ? startLesson : startRhythm)(lesson.piece.id, byHeart, lesson.round);
   const ASLEEP = "The glow is asleep 🙈. Play what you remember. If you're stuck, it wakes up.";
 
-  function startLesson(id, byHeart = false) {
+  function startLesson(id, byHeart = false, round = false) {
     const song = L.songById(id);
     if (!song) return;
     stopListening();
-    lesson = L.createLesson(song, byHeart);
+    lesson = L.createLesson(song, byHeart, round);
     markPicked("song-" + id);
     setOctave(L.octaveForSong(lesson.notes));
-    openLesson(byHeart ? ASLEEP : `From ${song.from}. Play the glowing key; take your time, it waits for you.`, $("keyboard"));
+    const about = byHeart ? ASLEEP : lesson.round ? "The parrot starts one line after you, at your speed."
+      : `From ${song.from}. Play the glowing key${song.round ? "." : "; take your time, it waits for you."}`;
+    openLesson(song.round ? [about + " ", roundButton()] : about, $("keyboard"));
+  }
+
+  /* A round: the same song twice, one line apart. The parrot follows you, so it never runs away. */
+  function roundButton() {
+    const b = button("raga", "🦜 Play it as a round");
+    b.setAttribute("aria-pressed", String(lesson.round));
+    b.addEventListener("click", () => {
+      startLesson(lesson.piece.id, lesson.byHeart, !lesson.round);
+      $("lesson-from").querySelector("button").focus({ preventScroll: true });
+    });
+    return b;
+  }
+
+  const parrotVoice = () => (state.voice === "flute" ? "piano" : "flute"); // never yours, so you can tell the two apart
+
+  function parrotSings(e, n, when) {
+    e.playNote(n.midi, parrotVoice(), when, n.dur, L.ROUND.level);
+    light(keyFor(n.midi), "parrot-on", when - e.now(), n.dur);
+  }
+
+  function parrotFollows(at) {
+    const e = sound();
+    if (!e) return;
+    for (const n of L.parrotBehind(lesson.notes, lesson.index - 1, L.followPace(lesson, at))) {
+      const when = L.afterLast(lesson, at + n.at);
+      listenTimers.push(root.setTimeout(() => parrotSings(e, n, when), Math.max(0, (when - at) * 1000 - 100)));
+    }
   }
 
   /** A mridangam rhythm: same lesson box, but the pads glow instead of the keys. */
@@ -602,13 +631,14 @@
     showGuide();
   }
 
-  function lessonKey(midi) {
+  function lessonKey(midi, at) {
     const res = L.lessonPress(lesson, midi);
     if (!res.ok && !res.done) {
       $("lesson-status").textContent = L.lessonGlows(lesson) ? `Almost! The glowing key is a little ${res.hint}. Try again.` : `Almost! It's a little ${res.hint}. Try again.`;
       showGuide();
       return;
     }
+    if (res.ok && lesson.round) parrotFollows(at);
     renderLesson();
     if (res.ok && res.done) lightWave(keyEls);
   }
@@ -635,6 +665,7 @@
 
   /** What to say at the end, in two short lines on a small phone. By heart, the glow's help is counted kindly, never scolded. */
   function applause(what) {
+    if (lesson.round && !lesson.byHeart) return "👏 You held your tune! Shh, the parrot has one more line.";
     if (!lesson.byHeart) return `👏 You played all ${lesson.notes.length} ${what}! Now try it 🙈 by heart.`;
     if (!lesson.mistakes) return "🌟 By heart, and not one slip! Play it for somebody.";
     if (!lesson.helped) return "🌟 You played it all by heart! Play it for somebody.";
@@ -759,10 +790,11 @@
       $("lesson-status").textContent = "Play a few keys with a dot first. Then I'll play them back!";
       return;
     }
-    const timeline = lesson.kind === "tune" ? L.tuneTimeline(lesson.notes) : L.songTimeline(lesson.notes, lesson.song.bpm);
+    const timeline = lesson.kind === "tune" ? L.tuneTimeline(lesson.notes) : (lesson.round ? L.roundTimeline : L.songTimeline)(lesson.notes, lesson.song.bpm);
     for (const n of timeline) {
       // Hand each note to the engine just before it's due, so Stop can cancel the rest.
       listenTimers.push(root.setTimeout(() => {
+        if (n.parrot) return parrotSings(e, n, start + n.at);
         e.playNote(n.midi + up, state.voice, start + n.at, n.dur);
         light(keyFor(n.midi + up), "loop-lit", start + n.at - e.now(), n.dur);
       }, Math.max(0, n.at * 1000 - 100)));

@@ -391,6 +391,10 @@ f.onload = async () => {
   computer("a song"); whole("the song's title", d.getElementById("lesson-title")); whole("the piano", d.getElementById("keyboard"));
   press("parrot"); await rest(300);
   computer("the parrot"); whole("the parrot's title", d.getElementById("lesson-title")); whole("the parrot's piano", d.getElementById("keyboard"));
+  for (const song of ["frogs", "boat"]) for (const how of ["alone", "as a round"]) {
+    if (how === "alone") press("song-" + song); else d.querySelector("#lesson-from button").click();
+    await rest(300); whole(`${song} ${how}: the title`, d.getElementById("lesson-title")); whole(`${song} ${how}: the piano`, d.getElementById("keyboard"));
+  }
   press("tune"); await rest(300);
   computer("a tune"); whole("the tune's title", d.getElementById("lesson-title")); whole("the tune's piano", d.getElementById("keyboard"));
   press("lesson-stop"); if (!seen(d.querySelector(".loop-bar"))) out.push("the recording bar did not come back");

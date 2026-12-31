@@ -935,6 +935,48 @@
     eq([plucked().length, dots()], [before, []], "a song sends the tambura away");
   });
 
+  test("🦜 a round: the parrot comes in one line after you, softly, in another voice, and Done sends it away", async () => {
+    fresh();
+    $("#song-buns").click();
+    assert(!$("#lesson-from button"), "only for a song that is a round");
+    $("#song-boat").click();
+    const sung = () => since().filter((c) => c.fn === "playNote" && c.level < 1);
+    const play = async (n) => {
+      for (let i = 0; i < n; i++) {
+        keys()[L.lessonTarget(app.lesson).midi - 60].click();
+        await sleep(400);
+      }
+    };
+    await play(6);
+    eq(sung().length, 0, "alone at first");
+    $("#lesson-from button").click();
+    eq([app.lesson.index, $("#lesson-from button").getAttribute("aria-pressed"), document.activeElement === $("#lesson-from button")], [0, "true", true]);
+    await play(5);
+    await sleep(2000);
+    eq(sung().length, 0, "it waits for its line");
+    await play(1);
+    await sleep(100);
+    eq(sung().map((c) => [c.midi, c.voice]), [[60, "flute"]], "your second line, its first note");
+    assert(keys()[0].classList.contains("parrot-on"), "it sits on its key");
+    const before = sung().length;
+    keys()[1].click();
+    await sleep(1500);
+    eq(sung().length, before, "a wrong key: it waits, too");
+    await play(app.lesson.notes.length - 6);
+    assert(app.lesson.done && /one more line/.test($("#lesson-status").textContent), $("#lesson-status").textContent);
+    await sleep(12000);
+    eq(sung().map((c) => c.midi), app.lesson.notes.map((n) => n.midi), "it sings the whole song, too");
+    $("#lesson-heart").click();
+    assert(app.lesson.round && app.lesson.byHeart, "by heart, still a round");
+    $("#lesson-listen").click();
+    await sleep(6000);
+    const some = sung().length;
+    assert(some > app.lesson.notes.length, "Listen has both voices");
+    $("#lesson-stop").click();
+    await sleep(4000);
+    eq(sung().length, some, "Done sends it away");
+  });
+
   test("a quieter note really is quieter", async () => {
     const loud = await render(1, (e) => e.playNote(60, "veena", 0, 0.8));
     const soft = await render(1, (e) => e.playNote(60, "veena", 0, 0.8, 0.3));
