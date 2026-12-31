@@ -22,7 +22,8 @@
   "sortGame",
   "finale",
   "lampGame",
-  "letterGame"
+  "letterGame",
+  "findGame"
  ],
  "characters": {
   "idly": {
@@ -112,7 +113,8 @@
    "secret9": 0.5,
    "secret10": 0.5,
    "secret11": 0.5,
-   "secret12": 0.5
+   "secret12": 0.5,
+   "secret13": 0.5
   }
  },
  "chapters": [
@@ -613,6 +615,44 @@
     "c12q3Yes",
     "c12q3No"
    ]
+  },
+  {
+   "n": 13,
+   "title": "The big recipe book",
+   "hub": "code13",
+   "ends": [
+    "c13q3Yes",
+    "c13q3No"
+   ],
+   "solved": [
+    "c13find"
+   ],
+   "secrets": [
+    "c13secret"
+   ],
+   "words": [
+    "sorted",
+    "half",
+    "binary search"
+   ],
+   "scenes": [
+    "code13",
+    "c13a",
+    "c13b",
+    "c13find",
+    "c13secret",
+    "c13end",
+    "c13home",
+    "c13q1",
+    "c13q1Yes",
+    "c13q1No",
+    "c13q2",
+    "c13q2Yes",
+    "c13q2No",
+    "c13q3",
+    "c13q3Yes",
+    "c13q3No"
+   ]
   }
  ],
  "scenes": {
@@ -709,7 +749,7 @@
   },
   "games3": {
    "say": [
-    "The trickiest four! 🎮 And two more games are hiding in the story… 🔍"
+    "The trickiest five! 🎮 And two more games are hiding in the story… 🔍"
    ],
    "replies": [
     {
@@ -729,6 +769,10 @@
      "to": "c12letters"
     },
     {
+     "label": "📖 The big recipe book",
+     "to": "c13find"
+    },
+    {
      "label": "The first games",
      "to": "games1"
     },
@@ -740,7 +784,7 @@
   },
   "menu": {
    "say": [
-    "Pick a chapter! 📚 Each one is a little trickier than the last. There are 12 in all."
+    "Pick a chapter! 📚 Each one is a little trickier than the last. There are 13 in all."
    ],
    "replies": [
     {
@@ -752,7 +796,7 @@
      "to": "menuB"
     },
     {
-     "label": "Chapters 9 to 12",
+     "label": "Chapters 9 to 13",
      "to": "menuC"
     },
     {
@@ -818,14 +862,14 @@
      "to": "menuA"
     },
     {
-     "label": "Chapters 9 to 12",
+     "label": "Chapters 9 to 13",
      "to": "menuC"
     }
    ]
   },
   "menuC": {
    "say": [
-    "Chapters 9 to 12: big plans, small lamps, and a secret. 🤫"
+    "Chapters 9 to 13: big plans, small lamps, a secret and a very thick book. 📖"
    ],
    "replies": [
     {
@@ -843,6 +887,10 @@
     {
      "label": "Chapter 12 · Secret letter",
      "to": "code12"
+    },
+    {
+     "label": "Chapter 13 · Recipe book",
+     "to": "code13"
     },
     {
      "label": "Chapters 5 to 8",
@@ -1046,7 +1094,7 @@
    "say": [
     "*Under the stove, something sparkled…* ✨ I crawled in with my torch. 🔦",
     "It was the legendary **golden spatula**! Whoever finds it flips the best dosas in Tiffin Town. 🏆",
-    "🔍 *Secret 1 of 12 found! The others only appear in some stories. Keep playing to find them all.*"
+    "🔍 *Secret 1 of 13 found! The others only appear in some stories. Keep playing to find them all.*"
    ],
    "replies": [
     {
@@ -1428,7 +1476,7 @@
    "say": [
     "*Behind a jar of pickles there was a tiny door, exactly Botty-sized.* 🚪",
     "Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️",
-    "🔍 *Secret 2 of 12 found! Remember that X…*"
+    "🔍 *Secret 2 of 13 found! Remember that X…*"
    ],
    "replies": [
     {
@@ -1738,7 +1786,7 @@
     {
      "widget": "robotSecret"
     },
-    "🔍 *Secret 3 of 12 found!*"
+    "🔍 *Secret 3 of 13 found!*"
    ],
    "replies": [
     {
@@ -2139,7 +2187,7 @@
     {
      "widget": "ifElseIf"
     },
-    "🔍 *Secret 4 of 12 found! More are hiding in Chapters 5 to 10.*"
+    "🔍 *Secret 4 of 13 found! More are hiding in Chapters 5 to 10.*"
    ],
    "replies": [
     {
@@ -2489,7 +2537,7 @@
    "say": [
     "*A tiny red ladybug landed right on Botty's screen!* 🐞",
     "Vadai here. Not every bug is a problem! Ladybugs help gardens by eating tiny pests. 🌿 And some companies give prizes to people who find bugs in their programs. They're called **bug bounties**! 🏆",
-    "🔍 *Secret 5 of 12 found! More are hiding in Chapters 6 to 10.*"
+    "🔍 *Secret 5 of 13 found! More are hiding in Chapters 6 to 10.*"
    ],
    "replies": [
     {
@@ -2859,7 +2907,7 @@
    "say": [
     "*Vadai found a box with a different kind of label: favourite food.* 🕵️📦",
     "Inside it wasn't a number at all. It was a word: *dosa*! Boxes can hold words too. Coders call a word or sentence in a box a **string**, like letters on a string of beads. 📿",
-    "🔍 *Secret 6 of 12 found! More are hiding in Chapters 7 to 10.*"
+    "🔍 *Secret 6 of 13 found! More are hiding in Chapters 7 to 10.*"
    ],
    "replies": [
     {
@@ -3212,7 +3260,7 @@
    "say": [
     "*Vadai found an old recipe card in Paati's (that's Grandma's) kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
     "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
-    "🔍 *Secret 7 of 12 found! More are hiding in Chapters 8 to 10.*"
+    "🔍 *Secret 7 of 13 found! More are hiding in Chapters 8 to 10.*"
    ],
    "replies": [
     {
@@ -3560,7 +3608,7 @@
    "say": [
     "*Vadai pressed a key on the Amuse music keyboard, and it played a note.* 🎹🕵️",
     "Every key is waiting for an event: *when this key is pressed, play this note.* Your tap is the trigger! Games, music apps and websites are full of handlers, all quietly waiting for you. 👂",
-    "🔍 *Secret 8 of 12 found! More are hiding in Chapters 9 and 10.*"
+    "🔍 *Secret 8 of 13 found! More are hiding in Chapters 9 and 10.*"
    ],
    "replies": [
     {
@@ -3914,7 +3962,7 @@
    "say": [
     "*Vadai visited the Tiffin Town library. The librarian found a book among thousands in seconds!* 📚🕵️",
     "Her trick works because the books are **sorted**! Look in the middle. Too far? Try the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍",
-    "🔍 *Secret 9 of 12 found! More are hiding in Chapters 10 to 12.*"
+    "🔍 *Secret 9 of 13 found! More are hiding in Chapters 10 to 13.*"
    ],
    "replies": [
     {
@@ -4246,7 +4294,7 @@
    "say": [
     "*Behind the stage, Vadai found a little box with a bow. Inside was a tiny tag that said: for the coder who helped Botty.* 🎁🕵️",
     "That's you! You've learned instructions, sequences, loops, if/else, debugging, variables, functions, events and algorithms. Real coders use exactly these every day. 🌟",
-    "🔍 *Secret 10 of 12 found! Two more are waiting…*"
+    "🔍 *Secret 10 of 13 found! Three more are waiting…*"
    ],
    "replies": [
     {
@@ -4561,7 +4609,7 @@
    "say": [
     "*Vadai found four more lamps in the cellar.* Eight in a row! The new ones are worth 16, 32, 64 and 128.",
     "Eight switches together are called a **byte**. One byte can be any number from 0 to 255. And one photo on a phone? That takes *millions* of bytes. 🤯",
-    "🔍 *Secret 11 of 12 found! One more is waiting…*"
+    "🔍 *Secret 11 of 13 found! Two more are waiting…*"
    ],
    "replies": [
     {
@@ -4843,7 +4891,7 @@
    "say": [
     "*Vadai found a very old book in the cellar.* More than 2,000 years ago, Julius Caesar in Rome moved his letters, too. His key was 3!",
     "You cracked a key like that by trying them all. Today's computers use keys so long that nobody could ever try them all, not even with every computer on Earth. 🤯",
-    "🔍 *Secret 12 of 12 found! Found them all? You're a true Tiffin Town explorer.*"
+    "🔍 *Secret 12 of 13 found! One more is waiting…*"
    ],
    "replies": [
     {
@@ -4860,9 +4908,13 @@
    "who": "dosa",
    "say": [
     "*That night the lamps blinked again: QBSUZ. \"Gesundheit!\" said forty windows, and went back to bed.* 🏘️",
-    "Only the ones with the key knew. So when {friend} opened the door… SURPRISE! 🎉 \"How did you keep it a secret?\" Botty blinked at you, very slowly. One lamp only. 💛 **The end… for now!**"
+    "Only the ones with the key knew. So when {friend} opened the door… SURPRISE! 🎉 \"How did you keep it a secret?\" Botty blinked at you, very slowly. One lamp only. 💛 *To be continued…*"
    ],
    "replies": [
+    {
+     "label": "Go to Chapter 13 ▶",
+     "to": "code13"
+    },
     {
      "label": "Chapter 12 quiz",
      "to": "c12q1"
@@ -4998,12 +5050,12 @@
    "who": "pongal",
    "say": [
     "Correct! ✅ There are only 25 keys to try. So this kind of secret is for fun, not for treasure.",
-    "You finished **Chapter 12**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+    "You finished **Chapter 12**! 🏆 Next: one page is hiding in a book with 1,000 pages. How do you find it?"
    ],
    "replies": [
     {
-     "label": "Chapter 12 start",
-     "to": "code12"
+     "label": "Go to Chapter 13 ▶",
+     "to": "code13"
     },
     {
      "label": "Show me the menu",
@@ -5015,12 +5067,290 @@
    "who": "pongal",
    "say": [
     "It's worth a try! But no: you turned the key, one step at a time, until a word came out.",
-    "You finished **Chapter 12**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+    "You finished **Chapter 12**! 🏆 Next: one page is hiding in a book with 1,000 pages. How do you find it?"
    ],
    "replies": [
     {
-     "label": "Chapter 12 start",
-     "to": "code12"
+     "label": "Go to Chapter 13 ▶",
+     "to": "code13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "code13": {
+   "who": "dosa",
+   "say": [
+    "📖 **Chapter 13: The big recipe book**",
+    "After the party, {friend} had one more wish: mango payasam! 🥭 The recipe is in Grandma's book. It has 1,000 pages, from A to Z.",
+    "Botty opened page 1. Apples. Page 2. Apples again. Page 3… At bedtime it had got to *beans*. 🥱"
+   ],
+   "replies": [
+    {
+     "label": "Is there a quicker way? ▶",
+     "to": "c13a"
+    },
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13a": {
+   "who": "vada",
+   "say": [
+    "Look, the pages are **sorted**: they're in ABC order. 🕵️ So don't start at the front. Open the book in the *middle*!",
+    "It says *lemons*. M comes after L. So mango can't be in the front part. That's 500 pages you never have to look at!"
+   ],
+   "replies": [
+    {
+     "label": "And then? ▶",
+     "to": "c13b"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    }
+   ]
+  },
+  "c13b": {
+   "who": "vada",
+   "say": [
+    "Then do it again! Open what's left in the middle. Every look throws away **half** of the pages: 1,000, 500, 250, 125… After ten looks, only one page is left. 🤯",
+    "Coders call this trick **binary search**."
+   ],
+   "replies": [
+    {
+     "label": "Find the page ▶",
+     "to": "c13find"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    }
+   ]
+  },
+  "c13find": {
+   "who": "dosa",
+   "say": [
+    "Your turn! 📖 The pages are in ABC order, but they're all closed. Tap one to open it. How few looks do you need?",
+    {
+     "widget": "findGame"
+    }
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c13end"
+    },
+    {
+     "label": "🌍 A very long line?",
+     "to": "c13secret",
+     "when": "secret13"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    },
+    {
+     "label": "More games 🎮",
+     "to": "games3"
+    }
+   ]
+  },
+  "c13secret": {
+   "who": "vada",
+   "say": [
+    "*Vadai tapped his nose.* Imagine everybody on Earth in one line, in ABC order. That's more than 8 billion people! 🌍",
+    "How many looks would Botty need to find *you*? Only 33. Every look sends half of the line home.",
+    "🔍 *Secret 13 of 13 found! Found them all? You're a true Tiffin Town explorer.*"
+   ],
+   "replies": [
+    {
+     "label": "What happens next? ▶",
+     "to": "c13end"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    }
+   ]
+  },
+  "c13end": {
+   "who": "dosa",
+   "say": [
+    "*Ten looks later: MANGO PAYASAM!* 🥭 Botty stirred, {friend} tasted, and everybody got a bowl.",
+    "\"And who wrote this one?\" asked {friend}. At the bottom of the page stood, in tiny letters: *Grandma, and a small helper called Botty.* 💛 **The end… for now!**"
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 quiz",
+     "to": "c13q1"
+    },
+    {
+     "label": "Try it at home 🏠",
+     "to": "c13home"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13home": {
+   "who": "dosa",
+   "say": [
+    "🏠 **Do it together:** think of a number from 1 to 100. The other one guesses, and you only say *higher* or *lower*. If they always guess the middle, seven guesses are enough!",
+    "Got a thick dictionary? Find *mango* in it. Who needs fewer looks?"
+   ],
+   "replies": [
+    {
+     "label": "Find the page ▶",
+     "to": "c13find"
+    },
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    }
+   ]
+  },
+  "c13q1": {
+   "who": "pongal",
+   "say": [
+    "Book quiz! 🥣 I'm thinking of a number from 1 to 100, and I'll say higher or lower. What's the best first guess?"
+   ],
+   "replies": [
+    {
+     "label": "50",
+     "to": "c13q1Yes"
+    },
+    {
+     "label": "1",
+     "to": "c13q1No"
+    }
+   ]
+  },
+  "c13q1Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ Whatever I say, half of the numbers are gone."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c13q2"
+    }
+   ]
+  },
+  "c13q1No": {
+   "who": "pongal",
+   "say": [
+    "You might be lucky! But if it isn't 1, there are still 99 left. With 50, half of them are gone at once."
+   ],
+   "replies": [
+    {
+     "label": "Next question",
+     "to": "c13q2"
+    }
+   ]
+  },
+  "c13q2": {
+   "who": "pongal",
+   "say": [
+    "Poori dropped the book, and now the pages are all mixed up. Does the middle trick still work?"
+   ],
+   "replies": [
+    {
+     "label": "No, not any more",
+     "to": "c13q2Yes"
+    },
+    {
+     "label": "Yes, it always works",
+     "to": "c13q2No"
+    }
+   ]
+  },
+  "c13q2Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ It only works when things are in order. So thank you to everybody who tidies up."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c13q3"
+    }
+   ]
+  },
+  "c13q2No": {
+   "who": "pongal",
+   "say": [
+    "I wish it did! But if the pages are mixed up, mango could be anywhere. First sort them, then search."
+   ],
+   "replies": [
+    {
+     "label": "Last question",
+     "to": "c13q3"
+    }
+   ]
+  },
+  "c13q3": {
+   "who": "pongal",
+   "say": [
+    "Grandma's book has 1,000 pages. How many looks does the middle trick need?"
+   ],
+   "replies": [
+    {
+     "label": "About 10",
+     "to": "c13q3Yes"
+    },
+    {
+     "label": "About 500",
+     "to": "c13q3No"
+    }
+   ]
+  },
+  "c13q3Yes": {
+   "who": "pongal",
+   "say": [
+    "Correct! ✅ And for 2,000 pages? Only one look more!",
+    "You finished **Chapter 13**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
+    },
+    {
+     "label": "Show me the menu",
+     "to": "menu"
+    }
+   ]
+  },
+  "c13q3No": {
+   "who": "pongal",
+   "say": [
+    "It sounds like that many! But halve 1,000 again and again, and after about 10 times there's only one page left.",
+    "You finished **Chapter 13**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time."
+   ],
+   "replies": [
+    {
+     "label": "Chapter 13 start",
+     "to": "code13"
     },
     {
      "label": "Show me the menu",

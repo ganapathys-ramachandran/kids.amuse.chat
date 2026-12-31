@@ -481,6 +481,24 @@
     ].map((r) => ({ ...r, code: moveLetters(r.word, r.key) }));
   }
 
+  /* ---------- Chapter 13: a page in a sorted book (binary search) ---------- */
+
+  // In ABC order. As many as the biggest book has pages.
+  const PAGES = ["Apple 🍎", "Avocado 🥑", "Banana 🍌", "Bread 🍞", "Broccoli 🥦", "Carrot 🥕", "Cheese 🧀", "Cherry 🍒", "Chilli 🌶️", "Coconut 🥥", "Corn 🌽",
+    "Cucumber 🥒", "Garlic 🧄", "Grapes 🍇", "Honey 🍯", "Kiwi 🥝", "Lemon 🍋", "Mango 🥭", "Melon 🍈", "Mushroom 🍄", "Onion 🧅", "Orange 🍊", "Peach 🍑", "Peanut 🥜",
+    "Pear 🍐", "Pineapple 🍍", "Potato 🥔", "Rice 🍚", "Strawberry 🍓", "Tomato 🍅", "Watermelon 🍉"].map((p) => { const [name, emoji] = p.split(" "); return { name, emoji }; });
+
+  /** Three books that `looks` looks in the middle always settle. The wanted page is one the middle comes to last, so nobody finds it by luck in one. */
+  function findRounds(rand) {
+    return [3, 4, 5].map((looks) => {
+      const pages = PAGES.slice();
+      while (pages.length > 2 ** looks - 1) pages.splice(Math.floor(rand() * pages.length), 1);
+      return { looks, pages, want: 2 * Math.floor(rand() * 2 ** (looks - 1)) };
+    });
+  }
+  /** What is still possible after opening page i: from `lo` to `hi`. */
+  const findStep = ({ lo, hi }, want, i) => (i < want ? { lo: Math.max(lo, i + 1), hi } : i > want ? { lo, hi: Math.min(hi, i - 1) } : { lo: i, hi: i });
+
   /* ---------- Chapter 11: numbers and letters with lamps (binary) ---------- */
 
   const LAMPS = Object.freeze([8, 4, 2, 1]);
@@ -503,7 +521,7 @@
     MOVES, MAGIC_NAMES, makeFunctionPuzzle, moveOf, moveLabel,
     EVENTS, ACTIONS, makeEventPuzzle, fireEvents, eventOrder,
     makeSortPuzzle, inversions, swapNeighbours, isSorted,
-    LAMPS, lampSum, lampBits, lampRounds, moveLetters, letterWindow, letterRounds,
+    LAMPS, lampSum, lampBits, lampRounds, moveLetters, letterWindow, letterRounds, PAGES, findRounds, findStep,
     WEATHER, ITEMS, GOOD, OOPS, RULE_KINDS, isRule, decide, checkRule, makeDays, cycle,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

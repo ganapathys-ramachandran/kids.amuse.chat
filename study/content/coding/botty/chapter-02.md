@@ -107,7 +107,7 @@ Finding and fixing it is called **debugging**. Every coder does it, all the time
 
 Inside was a map of Tiffin Town with a big **X** in the middle of the {place}. 🗺️
 
-🔍 *Secret 2 of 12 found! Remember that X…*
+🔍 *Secret 2 of 13 found! Remember that X…*
 
 → [What happens next? ▶](#c2paths)
 → [Chapter 2 start](#code2)

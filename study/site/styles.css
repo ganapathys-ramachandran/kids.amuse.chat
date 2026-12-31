@@ -400,6 +400,13 @@ a.lesson:hover { border-color: var(--accent); }
 .code-pick { flex: none; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem; border: 2px solid var(--accent); border-radius: 0.8rem; background: none; color: var(--accent); font: inherit; font-size: 1.15rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
 .code-pick:disabled { opacity: 0.45; cursor: default; }
 .code-key { min-width: 3.2rem; text-align: center; font-weight: 800; }
+/* Coding 13: closed pages in a row; the ones that can't be it fade */
+.find-book { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr)); gap: 0.3rem; margin: 0.6rem 0; }
+.find-page { display: grid; place-content: center; justify-items: center; min-height: 2.75rem; padding: 0; border: 2px solid var(--accent); border-radius: 0.5rem; background: none; color: var(--accent); font: inherit; font-weight: 800; line-height: 1.1; cursor: pointer; touch-action: manipulation; }
+.find-page small { font-size: 0.65rem; }
+.find-page:disabled { border-color: var(--rule); color: var(--muted); opacity: 0.5; cursor: default; }
+.find-page.open:disabled { opacity: 0.85; }
+.find-page.found:disabled { opacity: 1; border-color: var(--accent); color: inherit; }
 .sort-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; row-gap: 0.5rem; max-width: 24rem; margin: 0.6rem auto; }
 .sort-item { grid-row: 1; display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
 .sort-item small { color: var(--muted); font-weight: 700; margin-top: 0.2rem; }

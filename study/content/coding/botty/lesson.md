@@ -3,7 +3,7 @@ lesson: coding
 start: start
 narrator: dosa
 count: /study/coding
-widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf | bugHunt | memoryBox | magicWords | eventGame | sortGame | finale | lampGame | letterGame
+widgets: recipe | robot | robotLoop | robotSecret | ifElse | ifElseIf | bugHunt | memoryBox | magicWords | eventGame | sortGame | finale | lampGame | letterGame | findGame
 order: 1
 page: coding
 pageTitle: Lesson 2: Coding
@@ -80,6 +80,7 @@ Each secret's hidden reply shows in this share of plays (0.5 = about half).
 | secret10 | 0.5 |
 | secret11 | 0.5 |
 | secret12 | 0.5 |
+| secret13 | 0.5 |
 
 # Scenes
 
@@ -123,22 +124,23 @@ A bit trickier! 🎮 Bumped into something? Good. Every coder does that all day.
 
 ## games3
 
-The trickiest four! 🎮 And two more games are hiding in the story… 🔍
+The trickiest five! 🎮 And two more games are hiding in the story… 🔍
 
 → [🍱 Sort the tiffins](#c9sort)
 → [🗼 The big tower maze](#c10build)
 → [💡 Lamps in the night](#c11lamps)
 → [💌 Secret letters](#c12letters)
+→ [📖 The big recipe book](#c13find)
 → [The first games](#games1)
 → [Pick a chapter](#menu)
 
 ## menu
 
-Pick a chapter! 📚 Each one is a little trickier than the last. There are 12 in all.
+Pick a chapter! 📚 Each one is a little trickier than the last. There are 13 in all.
 
 → [Chapters 1 to 4](#menuA)
 → [Chapters 5 to 8](#menuB)
-→ [Chapters 9 to 12](#menuC)
+→ [Chapters 9 to 13](#menuC)
 → [Meet the gang](#friends)
 → [I'm a grown-up](#grownups)
 
@@ -161,16 +163,17 @@ Chapters 5 to 8: Botty gets clever. 🧠
 → [Chapter 7 · Magic words](#code7)
 → [Chapter 8 · Busy house](#code8)
 → [Chapters 1 to 4](#menuA)
-→ [Chapters 9 to 12](#menuC)
+→ [Chapters 9 to 13](#menuC)
 
 ## menuC
 
-Chapters 9 to 12: big plans, small lamps, and a secret. 🤫
+Chapters 9 to 13: big plans, small lamps, a secret and a very thick book. 📖
 
 → [Chapter 9 · Tiffin sort](#code9)
 → [Chapter 10 · Grand finale](#code10)
 → [Chapter 11 · The lamps](#code11)
 → [Chapter 12 · Secret letter](#code12)
+→ [Chapter 13 · Recipe book](#code13)
 → [Chapters 5 to 8](#menuB)
 
 ## friends

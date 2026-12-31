@@ -56,7 +56,7 @@ Three secret letters from Botty! 💌 The first two come with a key. The third o
 
 You cracked a key like that by trying them all. Today's computers use keys so long that nobody could ever try them all, not even with every computer on Earth. 🤯
 
-🔍 *Secret 12 of 12 found! Found them all? You're a true Tiffin Town explorer.*
+🔍 *Secret 12 of 13 found! One more is waiting…*
 
 → [What happens next? ▶](#c12end)
 → [Chapter 12 start](#code12)
@@ -65,8 +65,9 @@ You cracked a key like that by trying them all. Today's computers use keys so lo
 
 *That night the lamps blinked again: QBSUZ. "Gesundheit!" said forty windows, and went back to bed.* 🏘️
 
-Only the ones with the key knew. So when {friend} opened the door… SURPRISE! 🎉 "How did you keep it a secret?" Botty blinked at you, very slowly. One lamp only. 💛 **The end… for now!**
+Only the ones with the key knew. So when {friend} opened the door… SURPRISE! 🎉 "How did you keep it a secret?" Botty blinked at you, very slowly. One lamp only. 💛 *To be continued…*
 
+→ [Go to Chapter 13 ▶](#code13)
 → [Chapter 12 quiz](#c12q1)
 → [Try it at home 🏠](#c12home)
 → [Chapter 12 start](#code12)
@@ -130,16 +131,16 @@ Somebody lost the key. How did you read the letter anyway?
 
 Correct! ✅ There are only 25 keys to try. So this kind of secret is for fun, not for treasure.
 
-You finished **Chapter 12**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
+You finished **Chapter 12**! 🏆 Next: one page is hiding in a book with 1,000 pages. How do you find it?
 
-→ [Chapter 12 start](#code12)
+→ [Go to Chapter 13 ▶](#code13)
 → [Show me the menu](#menu)
 
 ## c12q3No @pongal
 
 It's worth a try! But no: you turned the key, one step at a time, until a word came out.
 
-You finished **Chapter 12**, the last one! 🏆 You're a real Tiffin Town coder. Play again: the story and puzzles change every time.
+You finished **Chapter 12**! 🏆 Next: one page is hiding in a book with 1,000 pages. How do you find it?
 
-→ [Chapter 12 start](#code12)
+→ [Go to Chapter 13 ▶](#code13)
 → [Show me the menu](#menu)

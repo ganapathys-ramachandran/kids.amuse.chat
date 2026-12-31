@@ -65,7 +65,7 @@ You're at the lamps now! 💡 First three numbers, then a secret word for the wh
 
 Eight switches together are called a **byte**. One byte can be any number from 0 to 255. And one photo on a phone? That takes *millions* of bytes. 🤯
 
-🔍 *Secret 11 of 12 found! One more is waiting…*
+🔍 *Secret 11 of 13 found! Two more are waiting…*
 
 → [What happens next? ▶](#c11end)
 → [Chapter 11 start](#code11)

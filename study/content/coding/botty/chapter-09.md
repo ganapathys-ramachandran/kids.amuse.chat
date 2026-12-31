@@ -78,7 +78,7 @@ Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to bi
 
 Her trick works because the books are **sorted**! Look in the middle. Too far? Try the left half. Not far enough? The right half. Halve it again and again. Coders call it **binary search**. 🔍
 
-🔍 *Secret 9 of 12 found! More are hiding in Chapters 10 to 12.*
+🔍 *Secret 9 of 13 found! More are hiding in Chapters 10 to 13.*
 
 → [What happens next? ▶](#c9efficient)
 → [Chapter 9 start](#code9)

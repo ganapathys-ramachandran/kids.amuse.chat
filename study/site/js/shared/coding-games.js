@@ -694,6 +694,76 @@
     return card;
   }
 
+  /* ---------- Chapter 13: a page in a sorted book (binary search) ---------- */
+
+  function findGame(opts) {
+    const solved = (opts && opts.solved) || noop;
+    const rand = (opts && typeof opts.rand === "function" && opts.rand) || Math.random;
+    let rounds = [];
+    let at = 0;
+    let left = null;
+    let looks = 0;
+    const goal = el("p", { className: "quiz-ask" });
+    const line = el("p", { className: "bot-line", "aria-live": "polite" });
+    const book = el("div", { className: "find-book", role: "group", "aria-label": "Pages in ABC order" });
+    const next = el("button", { type: "button", className: "btn small", hidden: true });
+    const card = el("div", { className: "widget var-card find-card" }, el("h3", { textContent: "Grandma's recipe book 📖" }), goal, book, line, next);
+    const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+    function shut() { // pages that can't be it any more
+      [...book.children].forEach((b, i) => { b.disabled = i < left.lo || i > left.hi; });
+    }
+    function open(i) {
+      const { pages, want, looks: enough } = rounds[at];
+      const page = pages[i], b = book.children[i];
+      looks++;
+      left = L.findStep(left, want, i);
+      b.replaceChildren(el("small", { textContent: i + 1 }), page.emoji);
+      b.setAttribute("aria-label", `Page ${i + 1}: ${page.name}`);
+      b.classList.add(i === want ? "found" : "open");
+      shut();
+      if (i !== want) {
+        const n = left.hi - left.lo + 1;
+        book.children[left.lo].focus({ preventScroll: true });
+        return say(line, `${page.name} ${page.emoji}! ${pages[want].name} comes ${want > i ? "after" : "before"} that. ${many(n, "page")} left.`);
+      }
+      b.disabled = true;
+      say(line, `${page.name} ${page.emoji}! Found in ${many(looks, "look")}. 🎉 ${looks <= enough ? `And there were ${pages.length} pages!` : `Always tap the middle, and ${enough} are enough.`}`);
+      const last = at === rounds.length - 1;
+      next.textContent = last ? "🔀 Play again" : "A thicker book ▶";
+      next.hidden = false;
+      reveal(next);
+      if (last) solved();
+    }
+    function show() {
+      const { pages, want } = rounds[at];
+      card.round = rounds[at]; // read-only hook for the browser tests
+      left = { lo: 0, hi: pages.length - 1 };
+      looks = 0;
+      goal.textContent = `${at + 1} of ${rounds.length} · Find ${pages[want].name} ${pages[want].emoji} in ${pages.length} pages!`;
+      line.textContent = `They go from ${pages[0].name[0]} to ${pages[pages.length - 1].name[0]}. Where will you open the book?`;
+      book.replaceChildren(...pages.map((_, i) => {
+        const b = el("button", { type: "button", className: "find-page", textContent: i + 1, "aria-label": `Page ${i + 1}, closed` });
+        b.addEventListener("click", () => open(i));
+        return b;
+      }));
+      next.hidden = true;
+    }
+    function begin() {
+      rounds = L.findRounds(rand);
+      at = 0;
+      show();
+    }
+    next.addEventListener("click", () => {
+      at++;
+      if (at < rounds.length) show();
+      else begin();
+      reveal(goal);
+    });
+    begin();
+    return card;
+  }
+
   /* ---------- Chapter 11: Botty's lamps (binary) ---------- */
 
   function lampGame(opts) {
@@ -853,5 +923,5 @@
   const ifElse = (opts) => ruleGame("ifElse", opts);
   const ifElseIf = (opts) => ruleGame("ifElseIf", opts);
 
-  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, lampGame, letterGame, ifElse, ifElseIf, el };
+  root.IdlyGames = { recipe, robot, robotLoop, robotSecret, bugHunt, memoryBox, magicWords, eventGame, sortGame, finale, lampGame, letterGame, findGame, ifElse, ifElseIf, el };
 })(typeof window !== "undefined" ? window : undefined);

@@ -50,8 +50,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   10 grand finale (2026-12-07: plan, write, test, debug, share; `finale` widget = robot card on a 6x6 loops maze
   (makeMaze "secret" recipe); secret 10 = a present for the coder). One secret per chapter.
   Tests handle two-digit chapters (c10q1, secret10).
-  11 binary (2026-12-30: nothing said how a machine of switches holds a number or a word; `lampGame` widget: lamps worth 8, 4, 2, 1, three numbers, then a two-letter word, A = 1; secret 11 = a byte). Menu: `menuA` 1-4, `menuB` 5-8, `menuC` 9-12.
+  11 binary (2026-12-30: nothing said how a machine of switches holds a number or a word; `lampGame` widget: lamps worth 8, 4, 2, 1, three numbers, then a two-letter word, A = 1; secret 11 = a byte). Menu: `menuA` 1-4, `menuB` 5-8, `menuC` 9-13.
   12 secret letters (2026-12-30: everybody can read the lamps, so how do you keep a secret?): `letterGame`, a Caesar cipher with key 1, key 2, then a lost key found by trying; secret 12 = Caesar's key was 3 (Suetonius).
+  13 the big recipe book (2026-12-31: sorting was there, but not what it's good for): `findGame`, binary search in 7, 15 and 31 closed pages; the wanted page is always one that the middle trick finds last, so 3, 4 and 5 looks; secret 13 = 33 looks for 8 billion people.
   Finger counting was left out on purpose: 4 on one hand is a rude sign.
   Add a chapter: new `content/coding/botty/chapter-NN.md`, add it to `menu` in `lesson.md`, point the last
   chapter's ending to it, rebuild. Counting follows from the front matter; widgets call `opts.solved()`.

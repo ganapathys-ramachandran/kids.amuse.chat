@@ -70,7 +70,7 @@ The big tower maze! 🗼 It's 6 squares wide and twisty. Plan a route, use **loo
 
 That's you! You've learned instructions, sequences, loops, if/else, debugging, variables, functions, events and algorithms. Real coders use exactly these every day. 🌟
 
-🔍 *Secret 10 of 12 found! Two more are waiting…*
+🔍 *Secret 10 of 13 found! Three more are waiting…*
 
 → [What happens next? ▶](#c10share)
 → [Chapter 10 start](#code10)

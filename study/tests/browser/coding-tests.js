@@ -389,6 +389,33 @@
     }
     assert(/^1 of 5/.test($(".quiz-ask", w).textContent), "and again");
   });
+  test("the big recipe book: a wrong page closes one side, the middle finds it in time, and the long way does, too", async () => {
+    await goTo("c13find");
+    const w = lastWidget();
+    assert(w.classList.contains("find-card"), "the book");
+    const line = () => $(".bot-line", w).textContent, pages = () => $$(".find-page", w), free = () => pages().map((b, i) => (b.disabled ? -1 : i)).filter((i) => i >= 0);
+    for (const [size, looks] of [[7, 3], [15, 4]]) {
+      eq(pages().length, size);
+      for (let k = 1; k <= looks; k++) {
+        const now = free(), middle = now[(now.length - 1) / 2];
+        pages()[middle].click();
+        if (k < looks) assert(free().length === (now.length - 1) / 2 && /comes (after|before) that/.test(line()), line());
+      }
+      assert(line().includes(`Found in ${looks} looks`) && free().length === 0, line());
+      $(".btn", w).click();
+    }
+    w.style.width = "255px"; // the smallest phone
+    const edge = w.getBoundingClientRect().right;
+    assert(pages().length === 31 && pages().every((b) => b.getBoundingClientRect().right <= edge && b.getBoundingClientRect().width >= 38), "31 pages fit");
+    w.style.width = "";
+    const { want } = w.round;
+    if (want !== 0) pages()[0].click();
+    if (want !== 30) pages()[30].click();
+    for (let i = 1; i < 30 && free().length; i++) if (!pages()[i].disabled) pages()[i].click();
+    assert(/Found in \d+ look/.test(line()), line());
+    $(".btn", w).click();
+    assert(/^1 of 3/.test($(".quiz-ask", w).textContent), "and again");
+  });
   test("secret letters: read two with their keys, then turn the wheel for the lost one", async () => {
     await goTo("c12letters");
     const w = lastWidget();

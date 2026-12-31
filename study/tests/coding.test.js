@@ -576,6 +576,28 @@ test("tiffin sort: jumbles need at least 3 swaps, and swapping wrong-way neighbo
   assert.equal(L.moveLabel("nope"), "");
 });
 
+test("a page in a sorted book: the pages are in order, and the middle trick needs exactly the looks we say", () => {
+  const names = L.PAGES.map((p) => p.name);
+  assert.deepEqual(names, [...names].sort());
+  assert.equal(new Set(L.PAGES.map((p) => p.emoji)).size, 31);
+  for (let seed = 1; seed <= 200; seed++) {
+    const rounds = L.findRounds(L.seeded(seed));
+    assert.deepEqual(rounds.map((r) => [r.pages.length, r.looks]), [[7, 3], [15, 4], [31, 5]]);
+    for (const { pages, want, looks } of rounds) {
+      assert.ok(pages[want] && pages.every((p, i) => !i || pages[i - 1].name < p.name));
+      let left = { lo: 0, hi: pages.length - 1 }, n = 0;
+      for (let i = -1; i !== want; n++) {
+        i = (left.lo + left.hi) / 2;
+        left = L.findStep(left, want, i);
+        assert.ok(left.lo <= want && want <= left.hi);
+      }
+      assert.equal(n, looks);
+    }
+  }
+  const halvings = (n) => { let k = 0; for (; n >= 1; n = Math.floor(n / 2)) k++; return k; };
+  assert.deepEqual([100, 1000, 2000, 8.2e9].map(halvings), [7, 10, 11, 33], "the numbers in the story");
+});
+
 test("secret letters: a word comes back with its key, the answer is among the letters, and one key only gives the word", () => {
   assert.equal(L.moveLetters("CAT", 1), "DBU");
   assert.equal(L.moveLetters("XYZ", 3), "ABC");
