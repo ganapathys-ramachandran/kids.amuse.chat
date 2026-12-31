@@ -41,7 +41,7 @@ He jumped off and ran. Brihannala ran after him, plait flying, and caught him af
 They stopped at the shami tree. Uttara climbed up and opened the bundle, and the bows shone like the sun. "Whose are these?" he gasped. "Mine," said Brihannala, and took the biggest one. "I'm Arjuna."
 
 ## 🐚😴
-Uttara's hands still shook, but he held the reins and drove straight ahead. Twang! sang the bow, and the cows turned round and ran for home. Then Arjuna blew his conch, with a magic so strong that the whole army fell asleep on its feet.
+Uttara's hands still shook, but he held the reins and drove straight ahead. Twang! sang the bow, and the cows turned round and ran for home. Then Arjuna blew his conch, with a magic so strong that the whole army sat down on the hill and fell asleep.
 
 ## 🧣🧸
 "Quick, the dolls!" said Arjuna. So Uttara tiptoed between the sleeping heroes, and gathered their fine scarves: white, yellow and blue. Only old Bhishma was awake, so he went round him in a very big circle.

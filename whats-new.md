@@ -7,6 +7,7 @@ On the same day, whole new games, stories and chapters come before small additio
 
 | date | emoji | title | words | link |
 |---|---|---|---|---|
+| 2026-12-31 | 🐄 | The prince's big words | he'll beat an army. Then he sees it! | stories/mahabharata/big-words/ |
 | 2026-12-31 | 🎭 | Act it out | a frog waiting for a fly. No talking! | fun/act/ |
 | 2026-12-31 | 🦶 | Angada's foot | ropes, red ears, and it won't budge | stories/ramayana/angadas-foot/ |
 | 2026-12-31 | 🤖 | May I? | the robot asks. Go ahead, or wait? | study/ai/ |
@@ -18,4 +19,3 @@ On the same day, whole new games, stories and chapters come before small additio
 | 2026-12-30 | 👃 | Pongal says! | touch your nose, in Tamil | study/tamil/ |
 | 2026-12-30 | 🌀 | The looping kolam | one line round every dot. Can you? | art/kolam/ |
 | 2026-12-30 | 🔑 | The secret letter | coding: can you read QBSUZ? | study/coding/ |
-| 2026-12-30 | 👸 | Savitri's clever wish | she walks behind Yama, and talks | stories/mahabharata/savitri/ |
