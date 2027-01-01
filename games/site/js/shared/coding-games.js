@@ -98,7 +98,7 @@
   /* ---------- Chapters 2 and 3: program Botty the robot ---------- */
 
   // Story details (who Botty visits, what's in the way) come from the chat's story for this play.
-  const DEFAULT_LOOK = Object.freeze({ friend: "Idly", face: "idly", obstacle: "tiffin tower", obstacles: "tiffin towers", wall: "🍱" });
+  const DEFAULT_LOOK = Object.freeze({ friend: "Idly", face: "idly", obstacle: "tiffin tower", obstacles: "tiffin towers", wall: "🥡" });
   const TITLES = Object.freeze({ first: "Botty's big delivery 🤖", loops: "Botty's long journey 🔁", secret: "The secret tunnel 🕳️", bug: "Botty's bug hunt 🐛", finale: "Botty's grand finale 🎆" });
 
   function robotGame(kind, opts) {
@@ -548,7 +548,7 @@
       const done = L.isSorted(boxes);
       const parts = [];
       boxes.forEach((size, i) => {
-        const box = el("span", { className: "sort-box", textContent: "🍱", "aria-label": `Box size ${size}` });
+        const box = el("span", { className: "sort-box", textContent: "🥡", "aria-label": `Box size ${size}` });
         box.style.fontSize = `min(${sizes[size]}rem, ${sizes[size] * 4.4}vw)`;
         const item = el("span", { className: "sort-item" }, box, el("small", { textContent: String(size) }));
         item.style.gridColumn = `${2 * i + 1} / span 2`;
@@ -589,7 +589,7 @@
     const card = el(
       "div",
       { className: "widget var-card sort-card" },
-      el("h3", { textContent: "Botty's tiffin sort 🍱" }),
+      el("h3", { textContent: "Botty's tiffin sort 🥡" }),
       el("p", { className: "hint", textContent: "Swap neighbours until the boxes go from smallest to biggest." }),
       row,
       el("div", { className: "row-buttons" }, newBtn),

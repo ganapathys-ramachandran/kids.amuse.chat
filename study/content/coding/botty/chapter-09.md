@@ -12,7 +12,7 @@ words: algorithm | sorting | efficient
 
 📖 **Chapter 9: The great tiffin sort**
 
-*{friend} tipped out a huge jumble of tiffin boxes: tiny ones, big ones, middle-sized ones.* 🍱🍱🍱
+*{friend} tipped out a huge jumble of tiffin boxes: tiny ones, big ones, middle-sized ones.* 🥡🥡🥡
 
 "Botty, line them up from smallest to biggest!" Botty's lights spun. "WHERE DO I EVEN START?" 🤖🌀
 
@@ -63,7 +63,7 @@ Not quite! The bigger box is on the left, so they're the wrong way round: swap t
 
 ## c9sort @dosa
 
-Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to biggest, in as few swaps as you can. 🍱
+Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to biggest, in as few swaps as you can. 🥡
 
 {{widget sortGame}}
 
@@ -94,7 +94,7 @@ An algorithm that gets the job done with fewer steps is called **efficient**. Co
 
 ## c9end @dosa
 
-*Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🍱🎉
+*Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🥡🎉
 
 Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. "I THINK… I COULD BUILD SOMETHING OF MY OWN." 🛠️ *To be continued…*
 

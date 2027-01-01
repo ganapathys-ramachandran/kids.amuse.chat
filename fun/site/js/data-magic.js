@@ -256,6 +256,36 @@
   "tap": "A new code"
  },
  {
+  "topic": "➰ One-sided paper",
+  "who": "brezel",
+  "say": "**They see:** you hold up a ring of paper and say: \"This paper has only ONE side.\" Nobody believes you. Paper has two sides!",
+  "tap": "How?!"
+ },
+ {
+  "topic": "➰ One-sided paper",
+  "who": "brezel",
+  "say": "**How to make it:** take a long strip of paper, about as wide as two fingers. Bring the ends together, but turn one end over, *once*, before you tape them. Now your ring has a twist.",
+  "tap": "Twisted!"
+ },
+ {
+  "topic": "➰ One-sided paper",
+  "who": "brezel",
+  "say": "**Your show:** somebody puts a pencil in the middle of the strip and draws a line along it, on and on, and never lifts the pencil. What happens?",
+  "tap": "It's back!"
+ },
+ {
+  "topic": "➰ One-sided paper",
+  "who": "brezel",
+  "say": "The line meets its own beginning! Open the ring and look: there's a line on *both* sides of the paper, and nobody ever went over the edge.",
+  "tap": "Ta-daa!"
+ },
+ {
+  "topic": "➰ One-sided paper",
+  "who": "brezel",
+  "say": "**Why it works:** the twist joins the front to the back, so they are one long side. It's called a Möbius strip (*mer-bee-us*), after a German who studied it in 1858. An ant could walk all over it!",
+  "tap": "Go, ant, go!"
+ },
+ {
   "topic": "bye",
   "who": "churro",
   "say": "Thank you, thank you! 🎩 A real magician gives the secret to anybody who asks *very* nicely. Shall we learn another?",

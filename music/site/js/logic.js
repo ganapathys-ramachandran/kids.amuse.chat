@@ -409,6 +409,9 @@
     // Half beats. The first half of it: the second goes below the lowest key. Five notes only, and one octave, so a phone has them all.
     { id: "jasmine", group: "more", emoji: "🌼", title: "Jasmine Flower", from: "China, where it's called Mo Li Hua. More than 200 years old", bpm: 190,
       notes: "E- E G A C' C' A G- G A G--- | E- E G A C' C' A G- G A G--- | G- G- G- E G A- A- G--- | E- D E G- E D C- C D C---" },
+    // Half beats, two bars a line. On these keys it goes from C# to D', one key past a phone's last one: see isLong.
+    { id: "sakura", group: "more", emoji: "🌸", title: "Sakura", from: "Japan, for the cherry blossoms. About 200 years old", bpm: 180,
+      notes: "B- B- C#'--- B- B- C#'--- | B- C#'- D'- C#'- B- C#' B G--- | F#- D- F#- G- F#- F# D C#--- | B- C#'- D'- C#'- B- C#' B G--- | F#- D- F#- G- F#- F# D C#--- | B- B- C#'--- B- B- C#'--- | F#- G- C#' B G- F#-------" },
     { id: "macdonald", group: "more", emoji: "🐮", title: "Old MacDonald", from: "a traditional farm song", bpm: 110,
       notes: "F F F C D D C- | A A G G F-- | C F F F C D D C- | A A G G F--" },
     { id: "oldman", group: "more", emoji: "👴", title: "This Old Man", from: "an old English counting song", bpm: 160,

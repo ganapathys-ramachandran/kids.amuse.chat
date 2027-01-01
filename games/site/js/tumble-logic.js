@@ -23,7 +23,7 @@
   const COLOURS = Object.freeze({ two: "pink", three: "blue", bend: "green", box: "yellow", long: "blue", tee: "purple", zig: "green", zag: "red", hook: "orange", crook: "pink" });
   const LEVELS = Object.freeze({
     easy: { pieces: SMALL, ms: 900, label: "🌱 Beginner" },
-    normal: { pieces: FOUR, ms: 700, label: "🍱 Intermediate" },
+    normal: { pieces: FOUR, ms: 700, label: "🥡 Intermediate" },
     fast: { pieces: FOUR, ms: 480, label: "🚀 Advanced" },
   });
   const POINTS = [0, 10, 30, 60, 100];

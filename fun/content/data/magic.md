@@ -52,4 +52,9 @@ fun of. A new trick needs no code: add its rows, and do it with your own hands f
 | 🤝 The secret helper | vada | **The secret:** you have a helper, and a plan. The helper points at things and asks, "Is it this?" The right thing always comes straight after something *red*. | A code! |
 | 🤝 The secret helper | vada | **Your show:** "Is it the clock?" No. "Is it the *red* cup?" No. "Is it the chair?" Yes! And everybody asks how you did it. | Ta-daa! |
 | 🤝 The secret helper | vada | They may guess the code after a while. Good! Change the colour, and they can be your helpers. | A new code |
+| ➰ One-sided paper | brezel | **They see:** you hold up a ring of paper and say: "This paper has only ONE side." Nobody believes you. Paper has two sides! | How?! |
+| ➰ One-sided paper | brezel | **How to make it:** take a long strip of paper, about as wide as two fingers. Bring the ends together, but turn one end over, *once*, before you tape them. Now your ring has a twist. | Twisted! |
+| ➰ One-sided paper | brezel | **Your show:** somebody puts a pencil in the middle of the strip and draws a line along it, on and on, and never lifts the pencil. What happens? | It's back! |
+| ➰ One-sided paper | brezel | The line meets its own beginning! Open the ring and look: there's a line on *both* sides of the paper, and nobody ever went over the edge. | Ta-daa! |
+| ➰ One-sided paper | brezel | **Why it works:** the twist joins the front to the back, so they are one long side. It's called a Möbius strip (*mer-bee-us*), after a German who studied it in 1858. An ant could walk all over it! | Go, ant, go! |
 | bye | churro | Thank you, thank you! 🎩 A real magician gives the secret to anybody who asks *very* nicely. Shall we learn another? | - |

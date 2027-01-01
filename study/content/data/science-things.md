@@ -139,4 +139,4 @@ Used by the Science lesson's games. `set` is the game, `group` the right answer,
 | tiny | 🦷 | The ones that eat the sugar on your teeth | Trouble | They make acid, and that makes holes. So we brush! |
 | tiny | 🩹 | Germs in the dirt on a scraped knee | Trouble | Clean water washes them out. |
 | tiny | 🚽 | Germs on hands after the toilet | Trouble | Soap, twenty seconds, rinse and dry. |
-| tiny | 🍱 | Germs in lunch left in the hot sun | Trouble | They love the warm, and there are soon a lot of them. Keep lunch cool. |
+| tiny | 🥡 | Germs in lunch left in the hot sun | Trouble | They love the warm, and there are soon a lot of them. Keep lunch cool. |

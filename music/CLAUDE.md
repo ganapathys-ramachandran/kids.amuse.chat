@@ -45,7 +45,7 @@ a 2-bar loop recorder. Every sound is synthesized with the Web Audio API. Starte
   half beats. No words on the site: the Japanese ones are by Okamoto Toshiaki.
   Au clair de la lune (2026-12-30): from the score on French Wikipedia, moved down from C to F so it needs only the white keys C to A. 
   Auld Lang Syne (2026-12-30, for New Year's Eve): in F, white keys only, notes compared with noobnotes.net (in G there; its small ornaments left out), in half beats. It spans 14 semitones: `isLong` gives the
-  keyboard the class `longer`, and a phone shows two keys more, C# and D (nine narrower white keys), until the lesson closes. Frère Jacques (2026-12-30, 14, in F with one black key, a round; the score on English Wikipedia) came the same way; Sakura (13) could.
+  keyboard the class `longer`, and a phone shows two keys more, C# and D (nine narrower white keys), until the lesson closes. Frère Jacques (2026-12-30, 14, in F with one black key, a round; the score on English Wikipedia) came the same way, and Sakura (2027-01-01, 13): every note read from the score on English Wikipedia, moved up two keys.
 - **The Carnatic exercises are in raga Mayamalavagowla** (2026-12-29): they were written on the white keys only, which is another scale. Checked with
   NIOS's Carnatic course and Wikipedia: Sa Ri₁ Ga₃ Ma₁ Pa Da₁ Ni₃, so C# and G#. A test keeps every exercise to those notes.
 - In the browser tests `eq` compares elements themselves (2026-12-29): as text every element was "{}", so a check like "this key glows" could never fail.

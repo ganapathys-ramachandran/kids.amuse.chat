@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MEAT = "🍖🍗🥩🥓🍔🌭🍤🍣🍢"  # 🍳 stays: it's the only frying pan there is
+MEAT = "🍖🍗🥩🥓🍔🌭🍤🍣🍢🍱"  # 🍳 stays: it's the only frying pan there is
 
 
 class VegetarianTests(unittest.TestCase):

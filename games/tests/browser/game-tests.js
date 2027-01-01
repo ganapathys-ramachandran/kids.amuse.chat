@@ -123,7 +123,7 @@
 
     test("a child builds a maze: boxes on and off, a blocked way is told, somebody solves it, and it can be changed", async () => {
       const stars = window.MazeGame.total();
-      button("🍱 Build my own").click();
+      button("🥡 Build my own").click();
       const line = () => $(".bot-line.above", stage).textContent;
       const box = (x, y) => button(`Tiffin box in row ${y + 1}, column ${x + 1}`).click();
       const who = () => button("🙋 Who can solve it?");
@@ -141,7 +141,7 @@
       const msg = await enterAndRun(L.solve(card().puzzle));
       assert(msg.startsWith("⭐⭐⭐ Perfect!"), msg);
       eq(window.MazeGame.total(), stars, "their stars aren't the child's");
-      button("🍱 Change my maze").click();
+      button("🥡 Change my maze").click();
       eq($$(".cell.wall", stage).length, 8, "still there");
       button("Clear").click();
       eq([$$(".cell.wall", stage).length, who().disabled], [0, true]);
@@ -1726,7 +1726,7 @@
       assert(!TG.running() && TG.state().over, "game over");
       assert(/tiffin box is full! Score \d+/.test($(".bot-line").textContent), $(".bot-line").textContent);
       onBoard("▶ Play again");
-      button("🍱 Intermediate").click();
+      button("🥡 Intermediate").click();
       eq(TG.state().level, "normal");
       noNull();
     });

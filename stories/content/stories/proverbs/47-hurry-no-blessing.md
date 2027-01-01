@@ -17,7 +17,7 @@ Everyone was going to the river. "Hurry, hurry!" shouted Arun, hopping from one 
 ## 👟❓
 He put his shoes on so fast that they were on the wrong feet. He ran so fast that he went past the turning. He had to run all the way back.
 
-## 🍱😮
+## 🥡😮
 At the river, Arun opened the lunch box. It was Paati's button box. There were a great many buttons, and no lemon rice at all.
 
 ## 👵🍋

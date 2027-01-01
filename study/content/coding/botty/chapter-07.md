@@ -74,7 +74,7 @@ Here's one of Botty's dances. 🪄 The dashed box is the magic word; the list is
 
 *Vadai found an old recipe card in Paati's (that's Grandma's) kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳
 
-A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱
+A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🥡
 
 🔍 *Secret 7 of 13 found! More are hiding in Chapters 8 to 10.*
 

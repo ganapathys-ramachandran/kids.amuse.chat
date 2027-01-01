@@ -915,6 +915,19 @@
         ...t.move("wag", [90, 268], t.path("M 88 262 Q 116 274 124 248 L 132 252 Q 124 286 86 274 Z")),
       ];
     } },
+    ricefield: { label: "🌾 The rice field", group: "stories", story: "mahabharata/boy-in-the-mud", draw: (t) => { // the wall, the water and the frog who thought Aruni was one
+      const sprout = (x, y) => t.move("sway", [x, y], t.path(`M ${x - 5} ${y} Q ${x - 10} ${y - 30} ${x - 30} ${y - 42} Q ${x - 28} ${y - 14} ${x - 5} ${y} Z`), t.path(`M ${x + 5} ${y} Q ${x + 10} ${y - 30} ${x + 30} ${y - 42} Q ${x + 28} ${y - 14} ${x + 5} ${y} Z`), t.path(`M ${x - 7} ${y} Q ${x - 12} ${y - 34} ${x} ${y - 58} Q ${x + 12} ${y - 34} ${x + 7} ${y} Z`));
+      const drop = (x, y) => t.path(`M ${x} ${y - 14} Q ${x + 13} ${y + 4} ${x} ${y + 9} Q ${x - 13} ${y + 4} ${x} ${y - 14} Z`);
+      return [
+        t.sky(), t.path("M 0 128 Q 60 92 128 120 Q 200 84 300 124 L 300 150 L 0 150 Z"), // hills
+        ...t.move("drift", null, t.path("M 42 62 Q 30 34 60 32 Q 74 8 100 24 Q 130 14 134 40 Q 156 48 144 66 Z")), ...t.move("drift", null, t.path("M 176 56 Q 168 32 196 30 Q 212 12 234 28 Q 262 24 258 56 Z")),
+        ...t.move("bob", null, drop(64, 92), drop(112, 88), drop(200, 82), drop(246, 92)),
+        t.path("M 0 146 L 300 146 L 300 226 L 0 226 Z"), // the water in the field
+        ...sprout(40, 208), ...sprout(108, 212), ...sprout(176, 208),
+        t.path("M 0 222 Q 40 208 84 220 Q 130 208 172 220 Q 216 208 300 222 L 300 262 L 0 262 Z"), t.path("M 0 262 L 300 262 L 300 300 L 0 300 Z"), t.ellipse(48, 282, 20, 9), t.ellipse(112, 284, 14, 8), t.ellipse(188, 281, 22, 9), // the wall of earth, and the path with its stones
+        ...t.move("bob", null, t.ellipse(226, 250, 15, 9), t.ellipse(284, 250, 15, 9), t.ellipse(255, 226, 34, 27), t.ellipse(255, 236, 19, 14), t.circle(239, 198, 13), t.circle(271, 198, 13), t.circle(239, 197, 6), t.circle(271, 197, 6), t.path("M 236 214 Q 255 230 274 214 Q 255 221 236 214 Z")),
+      ];
+    } },
     tailchair: { label: "🐒 Tail chair", group: "stories", story: "ramayana/angadas-foot", draw: (t) => { // nobody gave Angada a chair, so he rolled one out of his tail
       const pillar = (x) => [t.rect(x - 14, 44, 28, 212), t.rect(x - 21, 28, 42, 18), t.rect(x - 21, 244, 42, 18)];
       const lamp = (x) => t.move("sway", [x, 0], t.rect(x - 2, 0, 4, 30), t.path(`M ${x} 20 Q ${x + 18} 44 ${x} 52 Q ${x - 18} 44 ${x} 20 Z`), t.path(`M ${x - 16} 48 L ${x + 16} 48 Q ${x + 14} 68 ${x} 70 Q ${x - 14} 68 ${x - 16} 48 Z`));

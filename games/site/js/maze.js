@@ -38,7 +38,7 @@
       },
     });
     const hint = kind === "first" ? "" : kind === "loops" ? "New: loops! Tap an arrow, then ×2, ×3 or ×4." : "Big tunnels now. Use loops to keep it short.";
-    const parts = [card, hint ? el("p", { className: "hint", textContent: hint }) : null, result, el("div", { className: "row-buttons" }, next, btn("🍱 Build my own", build, " ghost"))];
+    const parts = [card, hint ? el("p", { className: "hint", textContent: hint }) : null, result, el("div", { className: "row-buttons" }, next, btn("🥡 Build my own", build, " ghost"))];
     stage.replaceChildren(...parts.filter(Boolean));
     showTally();
   }
@@ -87,13 +87,13 @@
         const on = at(x, y) >= 0;
         cell.classList.toggle("wall", on);
         cell.setAttribute("aria-pressed", String(on));
-        cell.textContent = on ? "🍱" : "";
+        cell.textContent = on ? "🥡" : "";
       }
       const { moves } = L.ownMaze(boxes);
       ready.disabled = moves === null || !boxes.length;
       clear.disabled = !boxes.length;
       line.textContent = !boxes.length ? "Tap the squares to put tiffin boxes in Botty's way!"
-        : moves === null ? "Oh no, Botty can't get through! Take a box away. 🍱"
+        : moves === null ? "Oh no, Botty can't get through! Take a box away. 🥡"
         : moves > 8 ? `Ooh, twisty! Botty has to walk ${moves} squares. 🌀`
         : `Botty walks ${moves} squares. Can you make the way longer?`;
     }
@@ -114,7 +114,7 @@
         root.GamesUI.inSight(result);
       },
     });
-    stage.replaceChildren(card, result, el("div", { className: "row-buttons" }, btn("🍱 Change my maze", build), btn("🤖 Botty's mazes", play, " ghost")));
+    stage.replaceChildren(card, result, el("div", { className: "row-buttons" }, btn("🥡 Change my maze", build), btn("🤖 Botty's mazes", play, " ghost")));
     root.GamesUI.inSight(card.querySelector(".bot-line"));
     root.GamesUI.showBoard();
   }

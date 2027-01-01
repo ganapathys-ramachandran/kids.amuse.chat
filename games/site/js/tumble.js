@@ -114,7 +114,7 @@
     go.disabled = true;
     for (const b of Object.values(levels)) b.disabled = true;
     board.hide();
-    line.textContent = "Stack the blocks! Fill a whole row to clear it. 🍱";
+    line.textContent = "Stack the blocks! Fill a whole row to clear it. 🥡";
     timer = setInterval(fall, T.speed(state));
     draw();
   }
@@ -154,7 +154,7 @@
     if (carryOn) {
       go.disabled = true;
       board.hide();
-      line.textContent = "Off we go again! 🍱";
+      line.textContent = "Off we go again! 🥡";
       for (const b of Object.values(levels)) b.disabled = true;
       timer = setInterval(fall, T.speed(state));
       return;

@@ -485,13 +485,13 @@ test("every song parses, fits on the keys at its octave, and has a credit", () =
       const index = n.midi - L.BASE_MIDI - 12 * o;
       assert.ok(index >= 0 && index <= (L.isLong(notes) ? 14 : 12), `${song.id}: ${n.midi} is on the phone-sized keyboard`);
     }
-    assert.equal(L.isLong(notes), ["auld", "gananatha", "jacques"].includes(song.id), `${song.id}: a phone shows two more keys only where they are needed`);
+    assert.equal(L.isLong(notes), ["auld", "gananatha", "jacques", "sakura"].includes(song.id), `${song.id}: a phone shows two more keys only where they are needed`);
   }
 });
 
 test("the lines of a song are equally long, so its beat never stumbles", () => {
   // Not here: songs that start with an upbeat, whose lines share a bar.
-  const even = { mary: 8, haenschen: 8, clair: 8, frogs: 16, london: 8, ode: 16, twinkle: 8, boat: 12, jacques: 16, jingle: 16, birthday: 12, lullaby: 12 };
+  const even = { mary: 8, haenschen: 8, clair: 8, frogs: 16, london: 8, ode: 16, twinkle: 8, boat: 12, jacques: 16, jingle: 16, birthday: 12, lullaby: 12, sakura: 16 };
   for (const [id, long] of Object.entries(even)) {
     const lines = [];
     for (const n of L.parseSong(L.songById(id).notes)) lines[n.phrase] = (lines[n.phrase] || 0) + n.beats;
@@ -528,6 +528,15 @@ test("Sarali varisai 1 goes up raga Mayamalavagowla and back down, and every Car
   const raga = ["Sa", "Ri₁", "Ga", "Ma", "Pa", "Da₁", "Ni"];
   assert.deepEqual(names("sarali1"), [...raga, "Sa", "Sa", ...raga.slice().reverse()]);
   for (const s of L.SONGS.filter((x) => x.group === "carnatic")) assert.deepEqual([...new Set(names(s.id))].sort(), raga.slice().sort(), s.id);
+});
+
+test("Sakura: fourteen bars, only the five notes of its Japanese scale, and the blossoms call at both ends", () => {
+  const notes = L.parseSong(L.songById("sakura").notes);
+  assert.deepEqual([...new Set(notes.map((n) => n.midi % 12))].sort((a, b) => a - b), [1, 2, 6, 7, 11], "the in scale");
+  assert.equal(notes.reduce((n, x) => n + x.beats, 0), 14 * 8);
+  const line = (k) => notes.filter((n) => n.phrase === k).map((n) => [n.midi, n.beats]);
+  assert.deepEqual(line(0), line(5));
+  assert.deepEqual([line(1), line(2)], [line(3), line(4)]);
 });
 
 test("Jasmine Flower: five notes only, a phone's one octave, lines of the same length, home at the end", () => {

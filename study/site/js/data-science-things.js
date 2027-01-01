@@ -922,7 +922,7 @@
  },
  {
   "set": "tiny",
-  "emoji": "🍱",
+  "emoji": "🥡",
   "name": "Germs in lunch left in the hot sun",
   "group": "Trouble",
   "why": "They love the warm, and there are soon a lot of them. Keep lunch cool."

@@ -50,7 +50,7 @@ Every play picks one row from each table below. Use a column in the story as `{c
 
 | obstacle | obstacles | wall |
 |---|---|---|
-| tiffin tower | tiffin towers | 🍱 |
+| tiffin tower | tiffin towers | 🥡 |
 | sleeping cat | sleeping cats | 😺 |
 | pickle jar | pickle jars | 🏺 |
 
@@ -126,7 +126,7 @@ A bit trickier! 🎮 Bumped into something? Good. Every coder does that all day.
 
 The trickiest five! 🎮 And two more games are hiding in the story… 🔍
 
-→ [🍱 Sort the tiffins](#c9sort)
+→ [🥡 Sort the tiffins](#c9sort)
 → [🗼 The big tower maze](#c10build)
 → [💡 Lamps in the night](#c11lamps)
 → [💌 Secret letters](#c12letters)

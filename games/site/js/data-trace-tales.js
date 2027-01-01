@@ -2931,6 +2931,28 @@
  },
  {
   "lang": "en",
+  "book": "mahabharata",
+  "shelf": "🐚 Mahabharata",
+  "story": "boy-in-the-mud",
+  "title": "17. The Boy Who Lay Down in the Mud",
+  "picture": "🌧️🌾",
+  "riddle": "What was running out of the field?",
+  "hint": "It falls from the clouds, and rice loves to stand in it.",
+  "answer": "water"
+ },
+ {
+  "lang": "ta",
+  "book": "mahabharata",
+  "shelf": "🐚 மகாபாரதம்",
+  "story": "boy-in-the-mud",
+  "title": "17. சேற்றில் படுத்த சிறுவன்",
+  "picture": "🌧️🌾",
+  "riddle": "வயலிலிருந்து வெளியே ஓடியது எது?",
+  "hint": "மேகத்திலிருந்து விழும். நெற்பயிருக்கு மிகவும் பிடிக்கும்.",
+  "answer": "தண்ணீர்"
+ },
+ {
+  "lang": "en",
   "book": "little-gods",
   "shelf": "🪔 Little Stories of the Gods",
   "story": "mango-of-wisdom",

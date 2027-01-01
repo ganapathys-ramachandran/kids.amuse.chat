@@ -73,7 +73,7 @@
     {
      "obstacle": "tiffin tower",
      "obstacles": "tiffin towers",
-     "wall": "🍱"
+     "wall": "🥡"
     },
     {
      "obstacle": "sleeping cat",
@@ -753,7 +753,7 @@
    ],
    "replies": [
     {
-     "label": "🍱 Sort the tiffins",
+     "label": "🥡 Sort the tiffins",
      "to": "c9sort"
     },
     {
@@ -3259,7 +3259,7 @@
    "who": "vada",
    "say": [
     "*Vadai found an old recipe card in Paati's (that's Grandma's) kitchen. It said: make dough, then fry. And at the bottom: make dough means mix flour, water, salt.* 🕵️🧑‍🍳",
-    "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🍱",
+    "A recipe inside a recipe! Functions can call other functions too. Big programs are built from little magic words, stacked up like tiffin boxes. 🥡",
     "🔍 *Secret 7 of 13 found! More are hiding in Chapters 8 to 10.*"
    ],
    "replies": [
@@ -3823,7 +3823,7 @@
    "who": "dosa",
    "say": [
     "📖 **Chapter 9: The great tiffin sort**",
-    "*{friend} tipped out a huge jumble of tiffin boxes: tiny ones, big ones, middle-sized ones.* 🍱🍱🍱",
+    "*{friend} tipped out a huge jumble of tiffin boxes: tiny ones, big ones, middle-sized ones.* 🥡🥡🥡",
     "\"Botty, line them up from smallest to biggest!\" Botty's lights spun. \"WHERE DO I EVEN START?\" 🤖🌀"
    ],
    "replies": [
@@ -3932,7 +3932,7 @@
   "c9sort": {
    "who": "dosa",
    "say": [
-    "Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to biggest, in as few swaps as you can. 🍱",
+    "Your turn! Tap ⇄ to swap two neighbours. Line the boxes up from smallest to biggest, in as few swaps as you can. 🥡",
     {
      "widget": "sortGame"
     }
@@ -3995,7 +3995,7 @@
   "c9end": {
    "who": "dosa",
    "say": [
-    "*Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🍱🎉",
+    "*Swap, swap, swap! In no time the tiffin boxes stood in a perfect line, smallest to biggest.* 🥡🎉",
     "Botty beamed. It had learned instructions, loops, ifs, bugs, boxes, magic words, events and now algorithms. \"I THINK… I COULD BUILD SOMETHING OF MY OWN.\" 🛠️ *To be continued…*"
    ],
    "replies": [
