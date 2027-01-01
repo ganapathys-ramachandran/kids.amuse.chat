@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>What time is it there? · Amuse Games</title>
+  <meta name="description" content="A time zone game for kids: it's breakfast in Chennai, so what are people in New York doing? Guess the time, or even the day, in 16 cities. Free, no sign-up.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23fff7e6'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%231c7ed6' stroke-width='10'/%3E%3Cpath d='M50 34v18l12 8' fill='none' stroke='%231c7ed6' stroke-width='8'/%3E%3C/svg%3E">
+  <meta name="author" content="Ganapathy Subramanian Ramachandran">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../js/games-logic.js" defer></script>
+  <script src="../js/games-ui.js" defer></script>
+  <script src="../js/shared/keep-place.js" defer></script>
+  <script src="../js/timezones.js" defer></script>
+  <script src="../js/clocks.js" defer></script>
+  <script src="../js/shared/visits.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../"><span class="logo" aria-hidden="true">🎮</span> <span>Amuse <small><span>What time there?</span></small></span></a>
+      <a class="kofi kofi-small" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Buy me a coffee</a>
+    </div>
+  </header>
+
+  <main class="wrap game-page" id="main">
+    <h1>🌍 What time is it there?</h1>
+    <section id="game" class="widget game"></section>
+    <noscript><p class="noscript">This game needs JavaScript turned on. Ask a grown-up to help!</p></noscript>
+    <p class="back"><a href="../">← All games</a></p>
+    <details class="how">
+      <summary>How to play</summary>
+      <ul>
+        <li>The Earth spins like a slow top. Where it faces the sun it's day, and on the other side it's night.</li>
+        <li>So every place has its own clock. Look at the time here, then guess the time there.</li>
+        <li>Places further east get the morning first. Japan is awake while London sleeps.</li>
+        <li>Advanced asks for the day, too. It can be Monday here and already Tuesday there!</li>
+      </ul>
+      <p>Try it with an orange and a torch: the orange is the Earth, the torch is the sun. Turn the orange slowly. Who wakes up next? And if somebody you love lives far away, work out what they're doing right now.</p>
+    </details>
+    <p class="small-print">Scores aren't saved. Nothing about you is stored or sent.</p>
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
+  </main>
+
+  <!-- Visit counter: one fixed, no-JavaScript, no-cookie request per page load. Nothing about the
+       visitor is put in the URL, and no referrer is sent. Only a total is kept. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p=/games/clocks" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>

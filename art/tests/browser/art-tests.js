@@ -916,6 +916,41 @@
       send("pointerup", [100, 20]);
       assert(F.isEmpty(B.pages[1]) && !inked(40, 20) && !inked(80, 20) && !inked(80, 20, thumb(2).querySelector("canvas")));
     });
+    test("sizes: a big sticker and a giant line cover more, and stay as they are when the size changes", () => {
+      const high = () => { let n = 0; for (let y = 2; y < F.H; y += 2) if (inked(150, y)) n++; return n; };
+      stroke([140, 100], [160, 100]);
+      const small = high();
+      button("↩️ Undo").click();
+      button("Giant").click();
+      stroke([140, 100], [160, 100]);
+      button("Small").click();
+      assert(high() > small * 2, `${high()} against ${small}`);
+      eq(button("Small").getAttribute("aria-pressed"), "true");
+      button("↩️ Undo").click();
+      assert(F.isEmpty(B.pages[1]));
+    });
+    test("🔍 Big page: it fills the screen, the ink is still under the finger, and everything goes back", () => {
+      const before = B.canvas.getBoundingClientRect();
+      const upright = window.innerHeight > window.innerWidth;
+      button("🔍 Big page").click();
+      const r = B.canvas.getBoundingClientRect();
+      assert(r.width * r.height > before.width * before.height, `${r.width}x${r.height} against ${before.width}x${before.height}`);
+      assert(r.left >= 0 && r.top >= 0 && r.right <= window.innerWidth + 1 && r.bottom <= window.innerHeight + 1, "all of it on the screen");
+      eq(r.height > r.width, upright, "on its side on a phone held upright");
+      const put = (type, [x, y]) => B.canvas.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, clientX: upright ? r.right - (y / F.H) * r.width : r.left + (x / F.W) * r.width, clientY: upright ? r.top + (x / F.W) * r.height : r.top + (y / F.H) * r.height }));
+      put("pointerdown", [40, 30]);
+      put("pointermove", [90, 30]);
+      put("pointerup", [90, 30]);
+      assert(inked(60, 30) && !inked(60, 170) && !inked(240, 30), "under the finger");
+      const tool = (name) => $$(".flip-tool").find((b) => b.getAttribute("aria-label") === name);
+      tool("Undo").click();
+      tool("Next page").click();
+      eq([B.now(), $(".flip-number").textContent], [2, "3/8"]);
+      tool("Page before").click();
+      tool("Small page again").click();
+      const after = B.canvas.getBoundingClientRect();
+      eq([Math.round(after.width), B.now(), $(".flip-big").hidden, F.isEmpty(B.pages[1])], [Math.round(before.width), 1, true, true]);
+    });
     test("copy, the eraser, clear and undo", () => {
       button("📋 Copy page before").click();
       assert(inked(100, 100) && /one thing/.test(said()), said());

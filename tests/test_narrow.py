@@ -475,6 +475,7 @@ const out = [], pages = {
   "games/twins/index.html": ["", ".twins", ".bot-line", ".twins + .row-buttons"],
   "games/twins/index.html#mine": [".twins + .row-buttons .btn:last-child", ".twins", ".bot-line", ".twins + .row-buttons"],
   "games/tower/index.html": ["", ".tower", ".bot-line", ".tower-score"],
+  "games/clocks/index.html": ["", ".zone-board", ".zone-choices", ".bot-line"],
   "games/three/index.html": ["", ".three", ".bot-line", ".three-score"],
   "games/boxes/index.html": [".row-buttons .btn:nth-child(2)", ".boxes", ".bot-line", ".boxes + .row-buttons"],
   "games/trail/index.html": ["", ".trail", ".bot-line", ".trail ~ .row-buttons"],

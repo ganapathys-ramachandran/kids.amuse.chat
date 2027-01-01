@@ -35,6 +35,7 @@
   let now = 0;
   let colour = 5;
   let sticker = "";
+  let size = "Small";
   let slow = false;
   let playing = null; // { timer }
   const fingers = new Map(); // pointerId -> the line it is drawing
@@ -44,7 +45,7 @@
   function drawMark(ctx, m, from = 0) {
     ctx.globalCompositeOperation = m.rub ? "destination-out" : "source-over"; // the eraser takes ink away, so the page before still shows through
     if (m.sticker) {
-      ctx.font = `${F.STICKER}px system-ui, sans-serif`;
+      ctx.font = `${F.STICKER * m.size}px system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#000000";
@@ -52,7 +53,7 @@
       return;
     }
     ctx.strokeStyle = m.colour || "#000000";
-    ctx.lineWidth = m.rub ? F.RUBBER : F.LINE;
+    ctx.lineWidth = (m.rub ? F.RUBBER : F.LINE) * (m.size || 1);
     ctx.lineCap = ctx.lineJoin = "round";
     ctx.beginPath();
     const [x, y] = m.points[from];
@@ -106,6 +107,12 @@
     });
     return b;
   });
+  const sizes = Object.keys(F.SIZES).map((name) => button(name, () => {
+    stop();
+    size = name;
+    sync();
+    line.textContent = `${name} pencil, eraser and stickers now.`;
+  }));
   const thumbs = pages.map((_, i) => {
     const small = sheet(0.5, { "aria-hidden": "true" });
     const b = el("button", { type: "button", className: "flip-thumb" }, small, el("span", { textContent: String(i + 1) }));
@@ -164,6 +171,11 @@
   function sync() {
     swatches.forEach((b, k) => b.setAttribute("aria-pressed", String(!sticker && k === colour)));
     stickers.forEach((b, k) => b.setAttribute("aria-pressed", String(F.STICKERS[k] === sticker)));
+    sizes.forEach((b, k) => {
+      const on = Object.keys(F.SIZES)[k] === size;
+      b.className = `btn small${on ? "" : " ghost"}`;
+      b.setAttribute("aria-pressed", String(on));
+    });
     thumbs.forEach(({ b, small }, i) => {
       const empty = F.isEmpty(pages[i]);
       if (i === now) drawPage(small, pages[i]); // the others have not changed
@@ -179,6 +191,7 @@
     speed.setAttribute("aria-pressed", String(slow));
     speed.className = "btn small" + (slow ? "" : " ghost");
     play.textContent = playing ? "⏹️ Stop" : "🎬 Play";
+    syncBig();
   }
 
   function turnTo(i) {
@@ -249,10 +262,74 @@
     return sheetOfAll;
   }
 
+  /* ---------- 🔍 The page as big as the screen. On a phone held upright it lies on its side: turn the phone. ---------- */
+
+  const tool = (icon, name, press) => {
+    const b = el("button", { type: "button", className: "flip-tool", textContent: icon, "aria-label": name });
+    b.addEventListener("click", press);
+    return b;
+  };
+  const colours = el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches);
+  const bigPlay = tool("🎬", "Play", () => play.click());
+  const bigBack = tool("◀", "Page before", () => turnTo(now - 1));
+  const bigNext = tool("▶", "Next page", () => turnTo(now + 1));
+  const bigUndo = tool("↩️", "Undo", () => undo.click());
+  const bigPage = el("p", { className: "flip-number" });
+  const close = tool("✖", "Small page again", () => shrink());
+  const room = el("div", { className: "flip-big", role: "dialog", "aria-modal": "true", "aria-label": "Big page", hidden: true });
+  const tools = el("div", { className: "flip-tools" }, close, bigPlay, bigUndo, bigBack, bigPage, bigNext);
+  const big = button("🔍 Big page", () => grow());
+  const homes = [colours, paper].map((node) => [node, doc.createComment("")]); // where they go back to
+  let turned = false;
+
+  function syncBig() {
+    bigPlay.textContent = playing ? "⏹️" : "🎬";
+    bigPlay.setAttribute("aria-label", playing ? "Stop" : "Play");
+    bigUndo.disabled = undo.disabled;
+    bigBack.disabled = now === 0;
+    bigNext.disabled = next.disabled;
+    bigPage.textContent = `${now + 1}/${F.PAGES}`;
+  }
+  function fit() {
+    if (room.hidden) return;
+    const [w, h] = [root.innerWidth, root.innerHeight];
+    turned = h > w;
+    room.classList.toggle("turned", turned);
+    const [long, short] = turned ? [h, w] : [w, h];
+    room.style.width = `${long}px`;
+    room.style.height = `${short}px`;
+    paper.style.width = `${Math.floor(Math.min(long - 116, ((short - 12) * F.W) / F.H))}px`; // 116: the colours on one side, the buttons on the other
+  }
+  function grow() {
+    stop();
+    for (const [node, mark] of homes) node.replaceWith(mark);
+    room.replaceChildren(colours, paper, tools);
+    room.hidden = false;
+    doc.documentElement.classList.add("flip-open");
+    fit();
+    show();
+    close.focus();
+  }
+  function shrink() {
+    stop();
+    for (const [node, mark] of homes) mark.replaceWith(node);
+    room.hidden = true;
+    turned = false;
+    paper.style.width = "";
+    doc.documentElement.classList.remove("flip-open");
+    show();
+    big.focus();
+  }
+  root.addEventListener("resize", fit);
+  doc.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !room.hidden) shrink();
+  });
+
   /* ---------- Fingers ---------- */
 
   function place(e) {
     const r = canvas.getBoundingClientRect();
+    if (turned) return [((e.clientY - r.top) / r.height) * F.W, ((r.right - e.clientX) / r.width) * F.H]; // the big page lies on its side
     return [((e.clientX - r.left) / r.width) * F.W, ((e.clientY - r.top) / r.height) * F.H];
   }
 
@@ -260,7 +337,7 @@
     e.preventDefault();
     stop();
     const at = place(e);
-    const m = sticker ? { sticker, at } : colour === RUB ? { rub: true, points: [at] } : { colour: A.COLOURS[colour], points: [at] };
+    const m = sticker ? { sticker, at, size: F.SIZES[size] } : colour === RUB ? { rub: true, points: [at], size: F.SIZES[size] } : { colour: A.COLOURS[colour], points: [at], size: F.SIZES[size] };
     pages[now].push(m);
     drawMark(canvas.getContext("2d"), m);
     sync();
@@ -293,13 +370,15 @@
   });
 
   stage.replaceChildren(
-    el("div", { className: "swatches", role: "group", "aria-label": "Colours" }, ...swatches),
+    colours,
     el("div", { className: "idea" }, idea, line),
     paper,
     el("div", { className: "flip-thumbs", role: "group", "aria-label": "Pages" }, ...thumbs.map((t) => t.b)),
-    el("div", { className: "row-buttons flip-main" }, play, next, showMe),
+    el("div", { className: "row-buttons flip-main" }, play, next, big),
     el("div", { className: "stickers", role: "group", "aria-label": "Stickers" }, ...stickers),
-    el("div", { className: "row-buttons flip-main" }, undo, copy, wipe, speed, save)
+    el("div", { className: "row-buttons flip-main", role: "group", "aria-label": "Size" }, ...sizes),
+    el("div", { className: "row-buttons flip-main" }, undo, copy, wipe, showMe, speed, save),
+    room
   );
   show();
   if (root.matchMedia("(min-width: 35rem) and (max-height: 28rem)").matches) paper.scrollIntoView({ block: "center" }); // a phone turned sideways: all of the paper

@@ -1,5 +1,5 @@
 // Pure logic for the Flip book: pages of strokes, what shows on each, and how they play. No DOM, no storage.
-// A page is a list of marks, oldest first: a line { colour, points }, a sticker { sticker, at }, { wipe: true } for an
+// A page is a list of marks, oldest first: a line { colour, points }, a sticker { sticker, at } (both with a size), { wipe: true } for an
 // empty page, or { copy: [marks] } from the page before. ↩️ takes the last one off, whichever it is.
 // Places are in paper units: the paper is W wide and H high on every screen.
 (function (root) {
@@ -10,6 +10,7 @@
   const LINE = 5;
   const RUBBER = 18; // the eraser is wider than the pencil
   const STICKER = 40;
+  const SIZES = { Small: 1, Big: 2, Giant: 3.2 }; // how many times bigger a line, the eraser or a sticker is
   // Milliseconds a page stays. Never quicker: pages that go light and dark faster than three times a second can make some people ill.
   const SPEEDS = { fast: 200, slow: 420 };
   const ROUNDS = 6; // then it rests, on its own
@@ -25,6 +26,7 @@
     "🍪 A biscuit: one more bite on each page.",
     "🌧️ Rain! Drops a bit lower on every page.",
     "🚀 3, 2, 1… a rocket leaves the ground.",
+    "🦋 Small, then big, then giant: it's coming!",
     "👋 A hand waves: left, right, left, right.",
     "⛄ Snow falls, and a snowman grows.",
   ];
@@ -68,7 +70,7 @@
     });
   }
 
-  const api = { W, H, PAGES, LINE, RUBBER, STICKER, SPEEDS, ROUNDS, STICKERS, IDEAS, book, shown, isEmpty, filled, copyBefore, sample };
+  const api = { W, H, PAGES, LINE, RUBBER, STICKER, SIZES, SPEEDS, ROUNDS, STICKERS, IDEAS, book, shown, isEmpty, filled, copyBefore, sample };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.FlipLogic = api;
 })(typeof window !== "undefined" ? window : undefined);

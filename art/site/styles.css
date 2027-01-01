@@ -356,6 +356,18 @@ body { word-spacing: 0.06em; }
 @media (max-width: 30rem) { .flip-main + .stickers { flex-wrap: nowrap; gap: 0.15rem; } .flip-main + .stickers .sticker { flex: 1 1 0; min-width: 0; padding: 0.1rem 0; font-size: 1.35rem; } }
 @media screen and (min-width: 56rem) { #art > .flip-paper { max-width: min(100%, 150vh - 16rem); } }
 @media screen and (min-width: 35rem) and (max-height: 28rem) { #art > .flip-paper { max-width: min(100%, 150vh - 1rem); max-width: min(100%, 150svh - 1rem); } }
+/* 🔍 the page as big as the screen; on a phone held upright it lies on its side (.turned) */
+.flip-open { overflow: hidden; }
+.flip-big { position: fixed; top: 0; left: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 6px; background: var(--bg); touch-action: none; }
+.flip-big.turned { left: 100%; transform-origin: 0 0; transform: rotate(90deg); }
+#art .flip-big .flip-paper { flex: none; max-width: none; margin: 0; }
+.flip-big .swatches { flex: none; flex-direction: column; flex-wrap: nowrap; justify-content: space-evenly; width: 2.2rem; height: 100%; margin: 0; gap: 0; }
+.flip-big .swatch { width: 1.9rem; height: 1.9rem; }
+.flip-big .swatch::after { inset: -2px -4px; }
+.flip-tools { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; width: 3.1rem; height: 100%; }
+.flip-tool { width: 2.9rem; height: 2.9rem; padding: 0; border: 2px solid var(--rule); border-radius: 50%; background: var(--card); color: var(--fg); font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.flip-tool:disabled { opacity: 0.4; cursor: default; }
+.flip-number { margin: 0; font-weight: 800; }
 @media (max-width: 30rem) { .flip-main .btn { padding: 0.3em 0.7em; font-size: 0.85rem; } }
 
 /* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */

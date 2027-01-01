@@ -2116,6 +2116,47 @@
     });
   }
 
+  if (GAME === "clocks") {
+    const C = window.ClocksGame;
+    const picks = () => $$(".zone-pick", stage);
+    const words = () => $(".bot-line").textContent;
+    test("it says the time here, and asks about there", async () => {
+      const r = C.round();
+      eq($$(".zone strong", stage).map((n) => n.textContent), [r.now, "❓"]);
+      eq(picks().map((b) => b.textContent), r.options);
+      noNull();
+    });
+    test("a wrong tap helps, the right one shows the time there and why", async () => {
+      const r = C.round();
+      const wrong = r.answer ? 0 : 1;
+      picks()[wrong].click();
+      assert(picks()[wrong].disabled && words().includes(r.tips[wrong]), words());
+      picks()[r.answer].click();
+      eq($$(".zone strong", stage)[1].textContent, r.then);
+      assert(words().includes(r.why) && shown(button("Next ▶")), words());
+    });
+    test("six questions, then a party and another go", async () => {
+      button("Next ▶").click();
+      for (let i = 1; i < 6; i++) {
+        eq(C.at(), i);
+        picks()[C.round().answer].click();
+        if (i < 5) button("Next ▶").click();
+      }
+      assert(/5 of 6 at the first tap/.test(words()), words());
+      assert(window.GamesUI.celebrations().stickers.length === 1);
+      button("Play again 🔄").click();
+      eq(C.at(), 0);
+    });
+    test("each level asks its own kind of question", async () => {
+      button("Intermediate").click();
+      eq(C.round().kind, "time");
+      button("Advanced").click();
+      eq([C.round().kind, picks().length], ["day", 3]);
+      button("Beginner").click();
+      eq(C.round().kind, "doing");
+    });
+  }
+
   if (GAME === "three") {
     const TG = window.ThreeGame;
     const cell = (i) => $(`.three-cell[data-i="${i}"]`, stage);

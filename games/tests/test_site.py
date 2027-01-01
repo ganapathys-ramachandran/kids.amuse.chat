@@ -41,6 +41,7 @@ PAGES = {
     "learnchess/index.html": "/games/learnchess",
     "pallanguzhi/index.html": "/games/pallanguzhi",
     "three/index.html": "/games/three",
+    "clocks/index.html": "/games/clocks",
     "boxes/index.html": "/games/boxes",
     "tower/index.html": "/games/tower",
     "jigsaw/index.html": "/games/jigsaw",
