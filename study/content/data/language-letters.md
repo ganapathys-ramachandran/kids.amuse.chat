@@ -14,14 +14,14 @@ A fluent reader is welcome to check and fix.
 
 | lang | set | letter | sound | word | wordsound | emoji | meaning |
 |---|---|---|---|---|---|---|---|
-| ta | vowels | அ | a | அம்மா | ammaa | 👩 | mother |
-| ta | vowels | ஆ | aa | ஆடு | aadu | 🐐 | goat |
-| ta | vowels | இ | i | இலை | ilai | 🍃 | leaf |
+| ta | vowels | அ | ah | அம்மா | ammaa | 👩 | mother |
+| ta | vowels | ஆ | aah | ஆடு | aadu | 🐐 | goat |
+| ta | vowels | இ | ih | இலை | ilai | 🍃 | leaf |
 | ta | vowels | ஈ | ee | ஈ | ee | 🪰 | fly |
 | ta | vowels | உ | u | உப்பு | uppu | 🧂 | salt |
 | ta | vowels | ஊ | oo | ஊசி | oosi | 🪡 | needle |
-| ta | vowels | எ | e | எலி | eli | 🐭 | mouse |
-| ta | vowels | ஏ | ae | ஏணி | aeni | 🪜 | ladder |
+| ta | vowels | எ | eh | எலி | eli | 🐭 | mouse |
+| ta | vowels | ஏ | ehh | ஏணி | ehni | 🪜 | ladder |
 | ta | vowels | ஐ | ai | ஐந்து | aindhu | 5️⃣ | five |
 | ta | vowels | ஒ | o | ஒட்டகம் | ottagam | 🐫 | camel |
 | ta | vowels | ஓ | oh | ஓடம் | ohdam | 🛶 | boat |
@@ -49,20 +49,20 @@ A fluent reader is welcome to check and fix.
 | ta | joins | கீ | kee | - | - | - | - |
 | ta | joins | கு | ku | - | - | - | - |
 | ta | joins | கூ | koo | - | - | - | - |
-| ta | joins | கெ | ke | - | - | - | - |
-| ta | joins | கே | kae | - | - | - | - |
+| ta | joins | கெ | keh | - | - | - | - |
+| ta | joins | கே | kehh | - | - | - | - |
 | ta | joins | கை | kai | - | - | - | - |
 | ta | joins | கொ | ko | - | - | - | - |
 | ta | joins | கோ | koh | - | - | - | - |
 | ta | joins | கௌ | kau | - | - | - | - |
-| hi | vowels | अ | a | अनानास | anaanaas | 🍍 | pineapple |
-| hi | vowels | आ | aa | आम | aam | 🥭 | mango |
-| hi | vowels | इ | i | इमारत | imaarat | 🏢 | building |
+| hi | vowels | अ | ah | अनानास | anaanaas | 🍍 | pineapple |
+| hi | vowels | आ | aah | आम | aam | 🥭 | mango |
+| hi | vowels | इ | ih | इमारत | imaarat | 🏢 | building |
 | hi | vowels | ई | ee | ईंट | eent | 🧱 | brick |
 | hi | vowels | उ | u | उल्लू | ulloo | 🦉 | owl |
 | hi | vowels | ऊ | oo | ऊँट | oont | 🐫 | camel |
 | hi | vowels | ऋ | ri | ऋषि | rishi | 🧘 | wise sage |
-| hi | vowels | ए | e | एक | ek | 1️⃣ | one |
+| hi | vowels | ए | ehh | एक | ek | 1️⃣ | one |
 | hi | vowels | ऐ | ai | ऐनक | ainak | 👓 | glasses |
 | hi | vowels | ओ | o | ओस | os | 💧 | dew |
 | hi | vowels | औ | au | औज़ार | auzaar | 🔧 | tool |
@@ -109,14 +109,14 @@ A fluent reader is welcome to check and fix.
 | hi | joins | कै | kai | - | - | - | - |
 | hi | joins | को | ko | - | - | - | - |
 | hi | joins | कौ | kau | - | - | - | - |
-| sa | vowels | अ | a | अश्वः | ashvah | 🐎 | horse |
-| sa | vowels | आ | aa | आम्रम् | aamram | 🥭 | mango |
-| sa | vowels | इ | i | इष्टका | ishtakaa | 🧱 | brick |
+| sa | vowels | अ | ah | अश्वः | ashvah | 🐎 | horse |
+| sa | vowels | आ | aah | आम्रम् | aamram | 🥭 | mango |
+| sa | vowels | इ | ih | इष्टका | ishtakaa | 🧱 | brick |
 | sa | vowels | ई | ee | ईश्वरः | eeshvarah | 🙏 | God |
 | sa | vowels | उ | u | उलूकः | ulookah | 🦉 | owl |
 | sa | vowels | ऊ | oo | ऊर्णा | oornaa | 🧶 | wool |
 | sa | vowels | ऋ | ri | ऋषिः | rishih | 🧘 | wise sage |
-| sa | vowels | ए | e | एकम् | ekam | 1️⃣ | one |
+| sa | vowels | ए | ehh | एकम् | ekam | 1️⃣ | one |
 | sa | vowels | ऐ | ai | ऐरावतः | airaavatah | 🐘 | Indra's elephant |
 | sa | vowels | ओ | o | ओदनम् | odanam | 🍚 | rice |
 | sa | vowels | औ | au | औषधम् | aushadham | 💊 | medicine |

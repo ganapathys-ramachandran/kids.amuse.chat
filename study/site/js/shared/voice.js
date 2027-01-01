@@ -32,8 +32,12 @@
   function speaker(win) {
     const synth = win.speechSynthesis;
     const able = Boolean(synth && win.SpeechSynthesisUtterance);
-    let heard = false;
-    let talking = null; // kept, or some browsers forget it half way through a word
+    let heard = false; // has this page made a sound yet?
+    let batch = []; // what was asked for last; kept, or some browsers forget it half way through a word
+    let asked = false; // is the first sound still waiting for a finger?
+    let tried = 0;
+    let late = null;
+    let hush = null; // kept, as batch is
     // Sanskrit has hardly any voices. A Hindi one says its letters well, but drops the last “a” of its words: letters only.
     const voiceFor = (lang, letter) => {
       if (!able) return null;
@@ -41,27 +45,78 @@
       return pick(voices, lang) || (lang === "sa" && letter ? pick(voices, "hi") : null);
     };
     function stop() {
+      clearTimeout(late);
+      batch = [];
+      asked = false;
       if (able && (synth.speaking || synth.pending)) synth.cancel();
     }
+    function utter(one) {
+      const u = new win.SpeechSynthesisUtterance(one.text);
+      u.voice = one.voice;
+      u.lang = one.voice.lang;
+      u.rate = 0.8;
+      u.onstart = () => { heard = true; asked = false; one.begun = true; };
+      one.u = u;
+      synth.speak(u);
+    }
+    // Stopping one word and starting the next at once can lose the new one on an iPhone: if it never begins, ask once more.
+    function again(mine) {
+      clearTimeout(late);
+      late = setTimeout(() => {
+        if (batch !== mine || mine[0].begun) return;
+        synth.cancel();
+        late = setTimeout(() => { if (batch === mine) mine.forEach(utter); }, 100);
+      }, 1200);
+    }
+    // An iPhone stays silent until a page has spoken during a finger's lift, a tap or a key, and it says nothing about it. So the first
+    // sound waits for one of those, and for the next one if it still wasn't heard.
+    function touched(e) {
+      if (heard || synth.speaking || synth.pending || Date.now() - tried < 700) return;
+      if (asked) batch.forEach(utter);
+      else if (e.type === "click") warmUp();
+      else return;
+      tried = Date.now();
+    }
+    // Any tap will do to wake it: one letter with no volume, so that a first letter drawn in one long line isn't lost.
+    function warmUp() {
+      const voice = pick(synth.getVoices(), "en") || synth.getVoices().find((v) => v.localService === true);
+      if (!voice) return;
+      const u = new win.SpeechSynthesisUtterance("a");
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.volume = 0;
+      u.onstart = () => { heard = true; };
+      hush = u;
+      synth.speak(u);
+    }
+    if (able && win.addEventListener) for (const kind of ["touchend", "click", "keyup"]) win.addEventListener(kind, touched);
     // Says it now, or after what is being said (wait).
     function say(text, lang, { letter = false, wait = false } = {}) {
       const voice = text ? voiceFor(lang, letter) : null;
       if (!voice) return false;
+      const one = { text: letter ? text.toLowerCase() : text, voice }; // “A” can come out as “capital A”
       if (!wait) stop();
-      const u = new win.SpeechSynthesisUtterance(letter ? text.toLowerCase() : text); // “A” can come out as “capital A”
-      u.voice = voice;
-      u.lang = voice.lang;
-      u.rate = 0.8;
-      u.onstart = () => { heard = true; };
-      talking = u;
-      synth.speak(talking);
+      batch.push(one);
+      if (!heard) {
+        asked = true;
+        tried = 0;
+        return true;
+      }
+      utter(one);
+      if (batch[0] === one) again(batch);
       return true;
+    }
+    // Some browsers find their voices a moment after the page opens, and older iPhones never say when.
+    function onVoices(go) {
+      if (!able) return;
+      if (synth.addEventListener) synth.addEventListener("voiceschanged", go);
+      else synth.onvoiceschanged = go;
+      if (!synth.getVoices().length) for (const ms of [300, 1000, 3000]) setTimeout(go, ms);
     }
     return {
       say, stop,
       can: (lang, letter) => voiceFor(lang, letter) !== null,
-      heard: () => heard, // has this page made a sound yet? A phone keeps quiet until a finger has tapped and lifted
-      onVoices: (go) => { if (able && synth.addEventListener) synth.addEventListener("voiceschanged", go); },
+      onVoices,
     };
   }
 

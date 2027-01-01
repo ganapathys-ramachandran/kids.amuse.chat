@@ -1116,7 +1116,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is a story and a Thirukkural verse. Go by what your child can read, not by age.",
-    "There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
+    "Tap a word in bold to hear it, if your device has a voice for it. Then say it aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
    "replies": [
@@ -1177,12 +1177,12 @@
   },
   "c1a": {
    "say": [
-    "These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!",
+    "These letters come in pairs: a short sound, then a long one. Say *ah*, then *aaaah*!",
     {
      "list": [
-      "**அ** (*a*) · அம்மா (*ammaa*), mother 👩",
-      "**ஆ** (*aa*) · ஆடு (*aadu*), goat 🐐",
-      "**இ** (*i*) · இலை (*ilai*), leaf 🍃",
+      "**அ** (*ah*) · அம்மா (*ammaa*), mother 👩",
+      "**ஆ** (*aah*) · ஆடு (*aadu*), goat 🐐",
+      "**இ** (*ih*) · இலை (*ilai*), leaf 🍃",
       "**ஈ** (*ee*) · ஈ (*ee*), fly 🪰",
       "**உ** (*u*) · உப்பு (*uppu*), salt 🧂",
       "**ஊ** (*oo*) · ஊசி (*oosi*), needle 🪡"
@@ -1205,8 +1205,8 @@
     "Six more. Poori, no puffing in class, please.",
     {
      "list": [
-      "**எ** (*e*) · எலி (*eli*), mouse 🐭",
-      "**ஏ** (*ae*) · ஏணி (*aeni*), ladder 🪜",
+      "**எ** (*eh*) · எலி (*eli*), mouse 🐭",
+      "**ஏ** (*ehh*) · ஏணி (*ehni*), ladder 🪜",
       "**ஐ** (*ai*) · ஐந்து (*aindhu*), five 5️⃣",
       "**ஒ** (*o*) · ஒட்டகம் (*ottagam*), camel 🐫",
       "**ஓ** (*oh*) · ஓடம் (*ohdam*), boat 🛶",
@@ -1814,8 +1814,8 @@
     "Look where the sign goes: in front, or on both sides like a hug! 🤗",
     {
      "list": [
-      "**கெ** (*ke*)",
-      "**கே** (*kae*)",
+      "**கெ** (*keh*)",
+      "**கே** (*kehh*)",
       "**கை** (*kai*)",
       "**கொ** (*ko*)",
       "**கோ** (*koh*)",
@@ -2104,7 +2104,7 @@
   "c4c": {
    "say": [
     "Tamil letters are round and curly. One old story says it's because people wrote on palm leaves, and straight lines could tear them! 🌴",
-    "Look at அம்மா again. You know its first letter already: **அ** (*a*)!"
+    "Look at அம்மா again. You know its first letter already: **அ** (*ah*)!"
    ],
    "replies": [
     {
@@ -3414,7 +3414,7 @@
     {
      "list": [
       "**நீ எப்படி இருக்கிறாய்?** (*nee eppadi irukkiraay?*) · how are you? 🙂",
-      "**தண்ணீர் வேண்டும்** (*thanneer vaendum*) · I want water 💧",
+      "**தண்ணீர் வேண்டும்** (*thanneer vehndum*) · I want water 💧",
       "**வா, விளையாடலாம்** (*vaa, vilaiyaadalaam*) · come, let's play ⚽"
      ]
     },
@@ -3434,7 +3434,7 @@
   "c9c": {
    "say": [
     "Tamil needs no word for *is*. **இது பூனை** just says *this cat*! Now swap the last word: இது **யானை**, இது **மயில்**.",
-    "And **வேண்டும்** (*vaendum*) means *want*. Put anything before it: பால் வேண்டும், I want milk! 🥛"
+    "And **வேண்டும்** (*vehndum*) means *want*. Put anything before it: பால் வேண்டும், I want milk! 🥛"
    ],
    "replies": [
     {
@@ -3658,9 +3658,9 @@
     "**நான்** (*naan*) means **I**. Now act these out!",
     {
      "list": [
-      "**நான் படிக்கிறேன்** (*naan padikkiraen*) · I read 📖",
-      "**நான் எழுதுகிறேன்** (*naan ezhudhugiraen*) · I write ✍️",
-      "**நான் சாப்பிடுகிறேன்** (*naan saappidugiraen*) · I eat 🍽️"
+      "**நான் படிக்கிறேன்** (*naan padikkirehn*) · I read 📖",
+      "**நான் எழுதுகிறேன்** (*naan ezhudhugirehn*) · I write ✍️",
+      "**நான் சாப்பிடுகிறேன்** (*naan saappidugirehn*) · I eat 🍽️"
      ]
     }
    ],
@@ -3680,9 +3680,9 @@
     "Three more. No running while drinking, Poori.",
     {
      "list": [
-      "**நான் குடிக்கிறேன்** (*naan kudikkiraen*) · I drink 🥛",
-      "**நான் ஓடுகிறேன்** (*naan ohdugiraen*) · I run 🏃",
-      "**நான் பாடுகிறேன்** (*naan paadugiraen*) · I sing 🎤"
+      "**நான் குடிக்கிறேன்** (*naan kudikkirehn*) · I drink 🥛",
+      "**நான் ஓடுகிறேன்** (*naan ohdugirehn*) · I run 🏃",
+      "**நான் பாடுகிறேன்** (*naan paadugirehn*) · I sing 🎤"
      ]
     }
    ],
@@ -3699,7 +3699,7 @@
   },
   "c10c": {
    "say": [
-    "Look at the end of each word: **-ஏன்** (*-aen*) says **I** am doing it. Change the end, change the person: **ஓடுகிறாய்** (*ohdugiraay*), you run. **ஓடுகிறோம்** (*ohdugirohm*), we run!",
+    "Look at the end of each word: **-ஏன்** (*-ehn*) says **I** am doing it. Change the end, change the person: **ஓடுகிறாய்** (*ohdugiraay*), you run. **ஓடுகிறோம்** (*ohdugirohm*), we run!",
     "And in Tamil the action comes **last**: நான் தோசை சாப்பிடுகிறேன். *I dosai eat!*"
    ],
    "replies": [
@@ -3925,7 +3925,7 @@
     {
      "list": [
       "**யார்** (*yaar*) · who 🧑",
-      "**எங்கே** (*engae*) · where 📍",
+      "**எங்கே** (*engeh*) · where 📍",
       "**எப்போது** (*eppohdhu*) · when ⏰"
      ]
     }
@@ -3946,7 +3946,7 @@
     "And three more for the notebook:",
     {
      "list": [
-      "**ஏன்** (*aen*) · why 🤔",
+      "**ஏன்** (*ehn*) · why 🤔",
       "**எத்தனை** (*eththanai*) · how many 🔢",
       "**எது** (*edhu*) · which one 👉"
      ]
@@ -3966,7 +3966,7 @@
   "c11c": {
    "say": [
     "Most Tamil question words begin with **எ** or **ஏ**. **யார்** is the odd one out!",
-    "You can also turn a sentence into a question: put **ஆ** (*aa*) on the end. **இது பூனை**, this is a cat. **இது பூனையா?** (*idhu poonaiyaa?*), is this a cat? 🐱"
+    "You can also turn a sentence into a question: put **ஆ** (*aah*) on the end. **இது பூனை**, this is a cat. **இது பூனையா?** (*idhu poonaiyaa?*), is this a cat? 🐱"
    ],
    "replies": [
     {
@@ -4007,7 +4007,7 @@
   },
   "c11home": {
    "say": [
-    "🏠 **Do it together:** Hide a spoon. The others may only ask **எங்கே?** (*engae?*), where? You answer *hot* or *cold*. Then somebody else hides it."
+    "🏠 **Do it together:** Hide a spoon. The others may only ask **எங்கே?** (*engeh?*), where? You answer *hot* or *cold*. Then somebody else hides it."
    ],
    "replies": [
     {
@@ -4190,9 +4190,9 @@
     "**நேற்று** is yesterday, **இன்று** is today, **நாளை** is tomorrow. Watch the end of the word change!",
     {
      "list": [
-      "**நேற்று விளையாடினேன்** (*naetru vilaiyaadinaen*) · yesterday I played ⏪",
-      "**இன்று விளையாடுகிறேன்** (*indru vilaiyaadugiraen*) · today I am playing ⚽",
-      "**நாளை விளையாடுவேன்** (*naalai vilaiyaaduvaen*) · tomorrow I will play ⏩"
+      "**நேற்று விளையாடினேன்** (*nehtru vilaiyaadinehn*) · yesterday I played ⏪",
+      "**இன்று விளையாடுகிறேன்** (*indru vilaiyaadugirehn*) · today I am playing ⚽",
+      "**நாளை விளையாடுவேன்** (*naalai vilaiyaaduvehn*) · tomorrow I will play ⏩"
      ]
     }
    ],
@@ -4212,9 +4212,9 @@
     "The same trick with reading:",
     {
      "list": [
-      "**நேற்று படித்தேன்** (*naetru padiththaen*) · yesterday I read 📕",
-      "**இன்று படிக்கிறேன்** (*indru padikkiraen*) · today I am reading 📖",
-      "**நாளை படிப்பேன்** (*naalai padippaen*) · tomorrow I will read 🔖"
+      "**நேற்று படித்தேன்** (*nehtru padiththehn*) · yesterday I read 📕",
+      "**இன்று படிக்கிறேன்** (*indru padikkirehn*) · today I am reading 📖",
+      "**நாளை படிப்பேன்** (*naalai padippehn*) · tomorrow I will read 🔖"
      ]
     }
    ],
@@ -4458,7 +4458,7 @@
      "list": [
       "**ஆனால்** (*aanaal*) · but ↩️",
       "**அதனால்** (*adhanaal*) · so ➡️",
-      "**ஏனென்றால்** (*aenendraal*) · because 💡"
+      "**ஏனென்றால்** (*ehnendraal*) · because 💡"
      ]
     }
    ],
@@ -4480,7 +4480,7 @@
      "list": [
       "**பிறகு** (*piragu*) · after that ⏭️",
       "**அல்லது** (*alladhu*) · or 🔀",
-      "**ஒருவேளை** (*oruvaelai*) · maybe 🤷"
+      "**ஒருவேளை** (*oruvehlai*) · maybe 🤷"
      ]
     }
    ],
@@ -4504,7 +4504,7 @@
       "மழை பெய்கிறது, **ஆனால்** விளையாடுகிறேன். It's raining, **but** I'm playing."
      ]
     },
-    "Books and talking differ, too. Books say சாப்பிடுகிறேன். Out loud, many people say **சாப்பிடுறேன்** (*saappiduraen*). Both are real Tamil!"
+    "Books and talking differ, too. Books say சாப்பிடுகிறேன். Out loud, many people say **சாப்பிடுறேன்** (*saappidurehn*). Both are real Tamil!"
    ],
    "replies": [
     {
@@ -4545,7 +4545,7 @@
   },
   "c13home": {
    "say": [
-    "🏠 **Do it together:** Play *because* chains. *I'm happy.* **ஏனென்றால்** (*aenendraal*)… Give a reason, and then a reason for the reason. How long can you keep it going?"
+    "🏠 **Do it together:** Play *because* chains. *I'm happy.* **ஏனென்றால்** (*ehnendraal*)… Give a reason, and then a reason for the reason. How long can you keep it going?"
    ],
    "replies": [
     {
@@ -4751,7 +4751,7 @@
     {
      "list": [
       "**காகம் கற்களைப் போட்டது** (*kaagam karkalaip pohttadhu*) · the crow dropped stones in 🪨",
-      "**தண்ணீர் மேலே வந்தது** (*thanneer maelae vandhadhu*) · the water came up ⬆️",
+      "**தண்ணீர் மேலே வந்தது** (*thanneer mehleh vandhadhu*) · the water came up ⬆️",
       "**காகம் தண்ணீர் குடித்தது** (*kaagam thanneer kudiththadhu*) · the crow drank the water 💧"
      ]
     }

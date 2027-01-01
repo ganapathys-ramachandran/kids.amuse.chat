@@ -43,7 +43,7 @@ And two of the first words most children say: **அம்மா** (*ammaa*), mot
 
 Tamil letters are round and curly. One old story says it's because people wrote on palm leaves, and straight lines could tear them! 🌴
 
-Look at அம்மா again. You know its first letter already: **அ** (*a*)!
+Look at அம்மா again. You know its first letter already: **அ** (*ah*)!
 
 → [Play the word game ▶](#c4game)
 → [Chapter 4 start](#tamil4)

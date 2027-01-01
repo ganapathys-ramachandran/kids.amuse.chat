@@ -1122,7 +1122,7 @@
    "say": [
     "Hello, grown-up! 👋 **Elementary** is characters, words and a few sentences. **Middle** is verbs, questions and time. **High** is a story and a poem by Li Bai. Go by what your child can read, not by age.",
     "We teach **simplified** characters, with **pinyin** for the sounds and a mark for each tone, as schools in mainland China do. A song or a friend who speaks it helps with the tones.",
-    "There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
+    "Tap a word in bold to hear it, if your device has a voice for it. Then say it aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
    "replies": [

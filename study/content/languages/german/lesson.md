@@ -231,7 +231,7 @@ Here's my team! 🍽️ They're helping with the case.
 
 Hello, grown-up! 👋 **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is a story and an old bedtime song. Go by what your child can read, not by age.
 
-There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!
+Tap a word in bold to hear it, if your device has a voice for it. Then say it aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!
 
 The **ch** in *ich* is softer than our *kh*: like the start of *huge*.
 

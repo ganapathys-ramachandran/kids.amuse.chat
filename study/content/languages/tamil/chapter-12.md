@@ -23,9 +23,9 @@ Then we need words that can travel in time. ⏰
 
 **நேற்று** is yesterday, **இன்று** is today, **நாளை** is tomorrow. Watch the end of the word change!
 
-- **நேற்று விளையாடினேன்** (*naetru vilaiyaadinaen*) · yesterday I played ⏪
-- **இன்று விளையாடுகிறேன்** (*indru vilaiyaadugiraen*) · today I am playing ⚽
-- **நாளை விளையாடுவேன்** (*naalai vilaiyaaduvaen*) · tomorrow I will play ⏩
+- **நேற்று விளையாடினேன்** (*nehtru vilaiyaadinehn*) · yesterday I played ⏪
+- **இன்று விளையாடுகிறேன்** (*indru vilaiyaadugirehn*) · today I am playing ⚽
+- **நாளை விளையாடுவேன்** (*naalai vilaiyaaduvehn*) · tomorrow I will play ⏩
 
 → [More ▶](#c12b)
 → [Chapter 12 start](#tamil12)
@@ -34,9 +34,9 @@ Then we need words that can travel in time. ⏰
 
 The same trick with reading:
 
-- **நேற்று படித்தேன்** (*naetru padiththaen*) · yesterday I read 📕
-- **இன்று படிக்கிறேன்** (*indru padikkiraen*) · today I am reading 📖
-- **நாளை படிப்பேன்** (*naalai padippaen*) · tomorrow I will read 🔖
+- **நேற்று படித்தேன்** (*nehtru padiththehn*) · yesterday I read 📕
+- **இன்று படிக்கிறேன்** (*indru padikkirehn*) · today I am reading 📖
+- **நாளை படிப்பேன்** (*naalai padippehn*) · tomorrow I will read 🔖
 
 → [Did you know? ▶](#c12c)
 → [Chapter 12 start](#tamil12)

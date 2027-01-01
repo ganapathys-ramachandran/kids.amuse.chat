@@ -1111,7 +1111,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is a story and two famous old lines. Go by what your child can read, not by age.",
-    "There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
+    "Tap a word in bold to hear it, if your device has a voice for it. Then say it aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
    "replies": [
@@ -1172,12 +1172,12 @@
   },
   "c1a": {
    "say": [
-    "Many come in pairs: a short sound, then a long one that lasts two claps. Clap for *a*. Clap clap for *aa*!",
+    "Many come in pairs: a short sound, then a long one that lasts two claps. Clap for *ah*. Clap clap for *aah*!",
     {
      "list": [
-      "**अ** (*a*) · अश्वः (*ashvah*), horse 🐎",
-      "**आ** (*aa*) · आम्रम् (*aamram*), mango 🥭",
-      "**इ** (*i*) · इष्टका (*ishtakaa*), brick 🧱",
+      "**अ** (*ah*) · अश्वः (*ashvah*), horse 🐎",
+      "**आ** (*aah*) · आम्रम् (*aamram*), mango 🥭",
+      "**इ** (*ih*) · इष्टका (*ishtakaa*), brick 🧱",
       "**ई** (*ee*) · ईश्वरः (*eeshvarah*), God 🙏",
       "**उ** (*u*) · उलूकः (*ulookah*), owl 🦉",
       "**ऊ** (*oo*) · ऊर्णा (*oornaa*), wool 🧶"
@@ -1201,7 +1201,7 @@
     {
      "list": [
       "**ऋ** (*ri*) · ऋषिः (*rishih*), wise sage 🧘",
-      "**ए** (*e*) · एकम् (*ekam*), one 1️⃣",
+      "**ए** (*ehh*) · एकम् (*ekam*), one 1️⃣",
       "**ऐ** (*ai*) · ऐरावतः (*airaavatah*), Indra's elephant 🐘",
       "**ओ** (*o*) · ओदनम् (*odanam*), rice 🍚",
       "**औ** (*au*) · औषधम् (*aushadham*), medicine 💊"

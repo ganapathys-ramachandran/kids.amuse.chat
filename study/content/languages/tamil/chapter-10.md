@@ -23,9 +23,9 @@ Perfect. Today is all about doing things. 🏃
 
 **நான்** (*naan*) means **I**. Now act these out!
 
-- **நான் படிக்கிறேன்** (*naan padikkiraen*) · I read 📖
-- **நான் எழுதுகிறேன்** (*naan ezhudhugiraen*) · I write ✍️
-- **நான் சாப்பிடுகிறேன்** (*naan saappidugiraen*) · I eat 🍽️
+- **நான் படிக்கிறேன்** (*naan padikkirehn*) · I read 📖
+- **நான் எழுதுகிறேன்** (*naan ezhudhugirehn*) · I write ✍️
+- **நான் சாப்பிடுகிறேன்** (*naan saappidugirehn*) · I eat 🍽️
 
 → [More ▶](#c10b)
 → [Chapter 10 start](#tamil10)
@@ -34,16 +34,16 @@ Perfect. Today is all about doing things. 🏃
 
 Three more. No running while drinking, Poori.
 
-- **நான் குடிக்கிறேன்** (*naan kudikkiraen*) · I drink 🥛
-- **நான் ஓடுகிறேன்** (*naan ohdugiraen*) · I run 🏃
-- **நான் பாடுகிறேன்** (*naan paadugiraen*) · I sing 🎤
+- **நான் குடிக்கிறேன்** (*naan kudikkirehn*) · I drink 🥛
+- **நான் ஓடுகிறேன்** (*naan ohdugirehn*) · I run 🏃
+- **நான் பாடுகிறேன்** (*naan paadugirehn*) · I sing 🎤
 
 → [Did you know? ▶](#c10c)
 → [Chapter 10 start](#tamil10)
 
 ## c10c
 
-Look at the end of each word: **-ஏன்** (*-aen*) says **I** am doing it. Change the end, change the person: **ஓடுகிறாய்** (*ohdugiraay*), you run. **ஓடுகிறோம்** (*ohdugirohm*), we run!
+Look at the end of each word: **-ஏன்** (*-ehn*) says **I** am doing it. Change the end, change the person: **ஓடுகிறாய்** (*ohdugiraay*), you run. **ஓடுகிறோம்** (*ohdugirohm*), we run!
 
 And in Tamil the action comes **last**: நான் தோசை சாப்பிடுகிறேன். *I dosai eat!*
 

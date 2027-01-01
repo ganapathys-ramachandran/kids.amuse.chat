@@ -35,7 +35,7 @@ Point at things and ask!
 And three more to use every day:
 
 - **நீ எப்படி இருக்கிறாய்?** (*nee eppadi irukkiraay?*) · how are you? 🙂
-- **தண்ணீர் வேண்டும்** (*thanneer vaendum*) · I want water 💧
+- **தண்ணீர் வேண்டும்** (*thanneer vehndum*) · I want water 💧
 - **வா, விளையாடலாம்** (*vaa, vilaiyaadalaam*) · come, let's play ⚽
 
 **நீ** is for friends. To Paatti, be polite: **நீங்கள் எப்படி இருக்கிறீர்கள்?** (*neengal eppadi irukkireergal?*) She may give you an extra murukku.
@@ -47,7 +47,7 @@ And three more to use every day:
 
 Tamil needs no word for *is*. **இது பூனை** just says *this cat*! Now swap the last word: இது **யானை**, இது **மயில்**.
 
-And **வேண்டும்** (*vaendum*) means *want*. Put anything before it: பால் வேண்டும், I want milk! 🥛
+And **வேண்டும்** (*vehndum*) means *want*. Put anything before it: பால் வேண்டும், I want milk! 🥛
 
 → [Play the word game ▶](#c9game)
 → [Chapter 9 start](#tamil9)

@@ -113,6 +113,8 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
 - **🔊 Magic pencil's voice** (user, 2026-12-31: "the letters should have a sound on what the kid is writing"): `shared/js/voice.js`, the browser's own `speechSynthesis`. It says a letter at its first
   line and its word at the end; a word or sentence bit by bit (half a word says the whole word), then whole. 🔊 says it again. Only voices inside the device (`localService`): the others send the words away.
   No voice for a language: no sound and no button. Sanskrit borrows a Hindi voice for letters only (Hindi drops the last "a" of a word). Nothing plays before a touch. Tests use a pretend voice; real ones need a person's ear.
+  **On an iPhone** (user, 2027-01-01: "the sound is not playing"): it ignores a page that speaks outside a finger's lift or a tap, and never says so. So `voice.js` keeps the first sound until `touchend`, `click` or `keyup`, any tap wakes it without a sound,
+  and a word lost after stopping another is asked for once more. Silent mode can't be seen from a page: the note at the bottom (`.trace-quiet`) says so. `tests/voice.test.js` has a pretend iPhone; the real one needs a person.
 - **Games page** (2026-12-28, seen as a new parent on a phone): small cards, two in a row as in Fun, and jump links to each category (tested). It was 18 full-width cards in one long scroll.
 - **What a child taps next is on the screen** (loop, 2026-12-28; measured at 375x667, 375x553 and 1180x720, the car): the maze's ▶ Run is in one
   row with the arrows, under the board (in Study, too), the maze sits beside its buttons on a wide screen, "Next maze" scrolls into view, and the ladders and chess boards follow the screen's height.

@@ -152,6 +152,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **🔊 Say it** (user, 2026-12-31: "when kids learn language it needs to have sound for letters, words so that they know how to pronounce"): `js/say-it.js` with `shared/js/voice.js`. In the chat a taught word is a button (`IdlyWord`, called by
   `chat.js`); in the games 🔊 says what the question already tells, and every answer tapped in the language is said (`IdlySay`). Only a voice inside the device, so nothing is sent; without one the word is plain bold.
   Sanskrit: letters only, in a Hindi voice. Stories stay silent until there is a voice that sounds human (user, 2026-12-31: that was the reason for turning it down); `voice.js` takes the most natural voice a device has. Sounds are still written out. Ask a fluent person to check, and to listen.
+- **Sounds a parent can't misread** (user, 2027-01-01: எ "is showing as I", அ "as A"): a lone English letter is read by its name, so letters are *ah, aah, ih, ee, eh, ehh* in Tamil, Hindi and Sanskrit, and ஏ in a Tamil word is *eh* (ஏணி *ehni*, எங்கே *engeh*), never *ae*.
 - Add a language: copy a lesson folder, add rows to `language-words.md` and `language-letters.md`, its code to `quiz-games.js`, its page to `PAGES`.
 
 - **The first minute** (2026-12-28): Science and Maths had 7 taps and about 260 words before the first game. Science now opens with a guess (magic? breath?

@@ -311,7 +311,7 @@
   "lang": "ta",
   "set": "talk",
   "word": "தண்ணீர் வேண்டும்",
-  "sound": "thanneer vaendum",
+  "sound": "thanneer vehndum",
   "emoji": "💧",
   "meaning": "I want water"
  },
@@ -327,7 +327,7 @@
   "lang": "ta",
   "set": "actions",
   "word": "நான் படிக்கிறேன்",
-  "sound": "naan padikkiraen",
+  "sound": "naan padikkirehn",
   "emoji": "📖",
   "meaning": "I read"
  },
@@ -335,7 +335,7 @@
   "lang": "ta",
   "set": "actions",
   "word": "நான் எழுதுகிறேன்",
-  "sound": "naan ezhudhugiraen",
+  "sound": "naan ezhudhugirehn",
   "emoji": "✍️",
   "meaning": "I write"
  },
@@ -343,7 +343,7 @@
   "lang": "ta",
   "set": "actions",
   "word": "நான் சாப்பிடுகிறேன்",
-  "sound": "naan saappidugiraen",
+  "sound": "naan saappidugirehn",
   "emoji": "🍽️",
   "meaning": "I eat"
  },
@@ -351,7 +351,7 @@
   "lang": "ta",
   "set": "actions",
   "word": "நான் குடிக்கிறேன்",
-  "sound": "naan kudikkiraen",
+  "sound": "naan kudikkirehn",
   "emoji": "🥛",
   "meaning": "I drink"
  },
@@ -359,7 +359,7 @@
   "lang": "ta",
   "set": "actions",
   "word": "நான் ஓடுகிறேன்",
-  "sound": "naan ohdugiraen",
+  "sound": "naan ohdugirehn",
   "emoji": "🏃",
   "meaning": "I run"
  },
@@ -367,7 +367,7 @@
   "lang": "ta",
   "set": "actions",
   "word": "நான் பாடுகிறேன்",
-  "sound": "naan paadugiraen",
+  "sound": "naan paadugirehn",
   "emoji": "🎤",
   "meaning": "I sing"
  },
@@ -383,7 +383,7 @@
   "lang": "ta",
   "set": "questions",
   "word": "எங்கே",
-  "sound": "engae",
+  "sound": "engeh",
   "emoji": "📍",
   "meaning": "where"
  },
@@ -399,7 +399,7 @@
   "lang": "ta",
   "set": "questions",
   "word": "ஏன்",
-  "sound": "aen",
+  "sound": "ehn",
   "emoji": "🤔",
   "meaning": "why"
  },
@@ -423,7 +423,7 @@
   "lang": "ta",
   "set": "time",
   "word": "நேற்று விளையாடினேன்",
-  "sound": "naetru vilaiyaadinaen",
+  "sound": "nehtru vilaiyaadinehn",
   "emoji": "⏪",
   "meaning": "yesterday I played"
  },
@@ -431,7 +431,7 @@
   "lang": "ta",
   "set": "time",
   "word": "இன்று விளையாடுகிறேன்",
-  "sound": "indru vilaiyaadugiraen",
+  "sound": "indru vilaiyaadugirehn",
   "emoji": "⚽",
   "meaning": "today I am playing"
  },
@@ -439,7 +439,7 @@
   "lang": "ta",
   "set": "time",
   "word": "நாளை விளையாடுவேன்",
-  "sound": "naalai vilaiyaaduvaen",
+  "sound": "naalai vilaiyaaduvehn",
   "emoji": "⏩",
   "meaning": "tomorrow I will play"
  },
@@ -447,7 +447,7 @@
   "lang": "ta",
   "set": "time",
   "word": "நேற்று படித்தேன்",
-  "sound": "naetru padiththaen",
+  "sound": "nehtru padiththehn",
   "emoji": "📕",
   "meaning": "yesterday I read"
  },
@@ -455,7 +455,7 @@
   "lang": "ta",
   "set": "time",
   "word": "இன்று படிக்கிறேன்",
-  "sound": "indru padikkiraen",
+  "sound": "indru padikkirehn",
   "emoji": "📖",
   "meaning": "today I am reading"
  },
@@ -463,7 +463,7 @@
   "lang": "ta",
   "set": "time",
   "word": "நாளை படிப்பேன்",
-  "sound": "naalai padippaen",
+  "sound": "naalai padippehn",
   "emoji": "🔖",
   "meaning": "tomorrow I will read"
  },
@@ -487,7 +487,7 @@
   "lang": "ta",
   "set": "joining",
   "word": "ஏனென்றால்",
-  "sound": "aenendraal",
+  "sound": "ehnendraal",
   "emoji": "💡",
   "meaning": "because"
  },
@@ -511,7 +511,7 @@
   "lang": "ta",
   "set": "joining",
   "word": "ஒருவேளை",
-  "sound": "oruvaelai",
+  "sound": "oruvehlai",
   "emoji": "🤷",
   "meaning": "maybe"
  },
@@ -551,7 +551,7 @@
   "lang": "ta",
   "set": "story",
   "word": "தண்ணீர் மேலே வந்தது",
-  "sound": "thanneer maelae vandhadhu",
+  "sound": "thanneer mehleh vandhadhu",
   "emoji": "⬆️",
   "meaning": "the water came up"
  },

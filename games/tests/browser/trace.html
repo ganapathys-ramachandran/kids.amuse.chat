@@ -30,7 +30,7 @@
     Object.defineProperty(window, "speechSynthesis", { value: {
       speaking: false, pending: false, cancel() {}, addEventListener() {},
       getVoices: () => ["en-US", "ta-IN", "hi-IN", "zh-CN"].map((lang) => ({ lang, name: lang, localService: true })).concat({ lang: "es-ES", name: "From the internet", localService: false }),
-      speak(u) { window.__said.push(`${u.lang}: ${u.text}`); if (u.onstart) u.onstart(); },
+      speak(u) { if (u.volume !== 0) window.__said.push(`${u.lang}: ${u.text}`); if (u.onstart) u.onstart(); },
     } });
   </script>
   <script src="../../site/js/data-trace-words.js"></script>

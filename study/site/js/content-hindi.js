@@ -1112,7 +1112,7 @@
    "who": "pongal",
    "say": [
     "Hello, grown-up! 👋 **Elementary** is letters, words and a few sentences. **Middle** is verbs, questions and tenses. **High** is a story and a poem by Kabir. Go by what your child can read, not by age.",
-    "There's no audio, so please say it all aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
+    "Tap a word in bold to hear it, if your device has a voice for it. Then say it aloud together. Each chapter has a 🏠 **Do it together** game. If you speak it better than we do, tell us on GitHub!",
     "It's scripted, not a real AI. There's nothing to type, and no accounts, ads or cookies. We only keep **counts** (visits, and how often chapters are opened, finished and won). No names, answers or locations."
    ],
    "replies": [
@@ -1173,12 +1173,12 @@
   },
   "c1a": {
    "say": [
-    "Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!",
+    "Many come in pairs: a short sound, then a long one. Say *ah*, then *aaaah*!",
     {
      "list": [
-      "**अ** (*a*) · अनानास (*anaanaas*), pineapple 🍍",
-      "**आ** (*aa*) · आम (*aam*), mango 🥭",
-      "**इ** (*i*) · इमारत (*imaarat*), building 🏢",
+      "**अ** (*ah*) · अनानास (*anaanaas*), pineapple 🍍",
+      "**आ** (*aah*) · आम (*aam*), mango 🥭",
+      "**इ** (*ih*) · इमारत (*imaarat*), building 🏢",
       "**ई** (*ee*) · ईंट (*eent*), brick 🧱",
       "**उ** (*u*) · उल्लू (*ulloo*), owl 🦉",
       "**ऊ** (*oo*) · ऊँट (*oont*), camel 🐫"
@@ -1202,7 +1202,7 @@
     {
      "list": [
       "**ऋ** (*ri*) · ऋषि (*rishi*), wise sage 🧘",
-      "**ए** (*e*) · एक (*ek*), one 1️⃣",
+      "**ए** (*ehh*) · एक (*ek*), one 1️⃣",
       "**ऐ** (*ai*) · ऐनक (*ainak*), glasses 👓",
       "**ओ** (*o*) · ओस (*os*), dew 💧",
       "**औ** (*au*) · औज़ार (*auzaar*), tool 🔧"

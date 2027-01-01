@@ -771,6 +771,7 @@
     });
     test("the voice says the letter as you start it and its word at the end, only with a voice inside the device", async () => {
       const said = window.__said;
+      window.dispatchEvent(new Event("click")); // the first tap wakes the voice
       const now = (go) => { said.length = 0; go(); return said.slice(); };
       const hear = () => button("🔊");
       button("🔤 Letters").click();

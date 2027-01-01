@@ -35,7 +35,7 @@ Read slowly. Then read it again, faster.
 What did the clever crow do?
 
 - **காகம் கற்களைப் போட்டது** (*kaagam karkalaip pohttadhu*) · the crow dropped stones in 🪨
-- **தண்ணீர் மேலே வந்தது** (*thanneer maelae vandhadhu*) · the water came up ⬆️
+- **தண்ணீர் மேலே வந்தது** (*thanneer mehleh vandhadhu*) · the water came up ⬆️
 - **காகம் தண்ணீர் குடித்தது** (*kaagam thanneer kudiththadhu*) · the crow drank the water 💧
 
 → [Did you know? ▶](#c14c)

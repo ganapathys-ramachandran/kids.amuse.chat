@@ -21,11 +21,11 @@ Help me learn the letters before the train comes! 🚉
 
 ## c1a
 
-Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
+Many come in pairs: a short sound, then a long one. Say *ah*, then *aaaah*!
 
-- **अ** (*a*) · अनानास (*anaanaas*), pineapple 🍍
-- **आ** (*aa*) · आम (*aam*), mango 🥭
-- **इ** (*i*) · इमारत (*imaarat*), building 🏢
+- **अ** (*ah*) · अनानास (*anaanaas*), pineapple 🍍
+- **आ** (*aah*) · आम (*aam*), mango 🥭
+- **इ** (*ih*) · इमारत (*imaarat*), building 🏢
 - **ई** (*ee*) · ईंट (*eent*), brick 🧱
 - **उ** (*u*) · उल्लू (*ulloo*), owl 🦉
 - **ऊ** (*oo*) · ऊँट (*oont*), camel 🐫
@@ -38,7 +38,7 @@ Many come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
 Five more. I can do this without puffing. Probably.
 
 - **ऋ** (*ri*) · ऋषि (*rishi*), wise sage 🧘
-- **ए** (*e*) · एक (*ek*), one 1️⃣
+- **ए** (*ehh*) · एक (*ek*), one 1️⃣
 - **ऐ** (*ai*) · ऐनक (*ainak*), glasses 👓
 - **ओ** (*o*) · ओस (*os*), dew 💧
 - **औ** (*au*) · औज़ार (*auzaar*), tool 🔧

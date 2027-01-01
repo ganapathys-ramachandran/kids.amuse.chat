@@ -18,7 +18,7 @@ question in `trace-book.md`. Real, friendly things a child might say.
 | ta | இது என் வீடு. | idhu en veedu | 🏠 | this is my house |
 | ta | இவர் என் அம்மா. | ivar en ammaa | 👩 | this is my mother |
 | ta | என் பெயர் மீனா. | en peyar meenaa | 🙋 | my name is Meena |
-| ta | தண்ணீர் வேண்டும். | thanneer vaendum | 💧 | I want water |
+| ta | தண்ணீர் வேண்டும். | thanneer vehndum | 💧 | I want water |
 | hi | यह बिल्ली है। | yeh billee hai | 🐱 | this is a cat |
 | hi | यह मेरा घर है। | yeh meraa ghar hai | 🏠 | this is my house |
 | hi | मेरा नाम मीना है। | meraa naam meenaa hai | 🙋 | my name is Meena |

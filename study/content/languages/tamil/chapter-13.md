@@ -25,7 +25,7 @@ Glue words, part one:
 
 - **ஆனால்** (*aanaal*) · but ↩️
 - **அதனால்** (*adhanaal*) · so ➡️
-- **ஏனென்றால்** (*aenendraal*) · because 💡
+- **ஏனென்றால்** (*ehnendraal*) · because 💡
 
 → [More ▶](#c13b)
 → [Chapter 13 start](#tamil13)
@@ -36,7 +36,7 @@ Glue words, part two:
 
 - **பிறகு** (*piragu*) · after that ⏭️
 - **அல்லது** (*alladhu*) · or 🔀
-- **ஒருவேளை** (*oruvaelai*) · maybe 🤷
+- **ஒருவேளை** (*oruvehlai*) · maybe 🤷
 
 → [Did you know? ▶](#c13c)
 → [Chapter 13 start](#tamil13)
@@ -48,7 +48,7 @@ Now stick two ideas together:
 - எனக்குப் பசி, **அதனால்** சாப்பிடுகிறேன். I'm hungry, **so** I'm eating.
 - மழை பெய்கிறது, **ஆனால்** விளையாடுகிறேன். It's raining, **but** I'm playing.
 
-Books and talking differ, too. Books say சாப்பிடுகிறேன். Out loud, many people say **சாப்பிடுறேன்** (*saappiduraen*). Both are real Tamil!
+Books and talking differ, too. Books say சாப்பிடுகிறேன். Out loud, many people say **சாப்பிடுறேன்** (*saappidurehn*). Both are real Tamil!
 
 → [Play the word game ▶](#c13game)
 → [Chapter 13 start](#tamil13)
@@ -66,7 +66,7 @@ Read the glue word. How does it join two ideas? 🧩
 
 ## c13home
 
-🏠 **Do it together:** Play *because* chains. *I'm happy.* **ஏனென்றால்** (*aenendraal*)… Give a reason, and then a reason for the reason. How long can you keep it going?
+🏠 **Do it together:** Play *because* chains. *I'm happy.* **ஏனென்றால்** (*ehnendraal*)… Give a reason, and then a reason for the reason. How long can you keep it going?
 
 → [Chapter 13 quiz ▶](#c13q1)
 → [Chapter 13 start](#tamil13)

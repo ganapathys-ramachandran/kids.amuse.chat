@@ -84,7 +84,7 @@ def make_lesson_harness(lesson, out):
     tags += ('<script>window.__said = []; window.SpeechSynthesisUtterance = function (text) { this.text = text; }; '
              'Object.defineProperty(window, "speechSynthesis", { value: { speaking: false, pending: false, cancel() {}, addEventListener() {}, '
              'getVoices: () => ["ta-IN", "hi-IN"].map((lang) => ({ lang, name: lang, localService: true })), '
-             'speak(u) { window.__said.push(u.text); } } });</script>\n')
+             'speak(u) { if (u.volume !== 0) window.__said.push(u.text); u.onstart(); } } });</script>\n')
     for src in scripts:
         tags += f'<script src="../../site/{src}"></script>\n'
         if src.endswith("/counter.js"):

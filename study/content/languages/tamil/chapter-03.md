@@ -36,8 +36,8 @@ Remember **க்**, with its dot? Give it அ and it's க. Give it ஆ and it'
 
 Look where the sign goes: in front, or on both sides like a hug! 🤗
 
-- **கெ** (*ke*)
-- **கே** (*kae*)
+- **கெ** (*keh*)
+- **கே** (*kehh*)
 - **கை** (*kai*)
 - **கொ** (*ko*)
 - **கோ** (*koh*)

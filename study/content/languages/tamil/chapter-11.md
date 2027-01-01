@@ -24,7 +24,7 @@ A detective needs question words! 🕵️
 Three words to start any case:
 
 - **யார்** (*yaar*) · who 🧑
-- **எங்கே** (*engae*) · where 📍
+- **எங்கே** (*engeh*) · where 📍
 - **எப்போது** (*eppohdhu*) · when ⏰
 
 → [More ▶](#c11b)
@@ -34,7 +34,7 @@ Three words to start any case:
 
 And three more for the notebook:
 
-- **ஏன்** (*aen*) · why 🤔
+- **ஏன்** (*ehn*) · why 🤔
 - **எத்தனை** (*eththanai*) · how many 🔢
 - **எது** (*edhu*) · which one 👉
 
@@ -45,7 +45,7 @@ And three more for the notebook:
 
 Most Tamil question words begin with **எ** or **ஏ**. **யார்** is the odd one out!
 
-You can also turn a sentence into a question: put **ஆ** (*aa*) on the end. **இது பூனை**, this is a cat. **இது பூனையா?** (*idhu poonaiyaa?*), is this a cat? 🐱
+You can also turn a sentence into a question: put **ஆ** (*aah*) on the end. **இது பூனை**, this is a cat. **இது பூனையா?** (*idhu poonaiyaa?*), is this a cat? 🐱
 
 → [Play the word game ▶](#c11game)
 → [Chapter 11 start](#tamil11)
@@ -63,7 +63,7 @@ Read the question word. What is it asking? 🔎
 
 ## c11home
 
-🏠 **Do it together:** Hide a spoon. The others may only ask **எங்கே?** (*engae?*), where? You answer *hot* or *cold*. Then somebody else hides it.
+🏠 **Do it together:** Hide a spoon. The others may only ask **எங்கே?** (*engeh?*), where? You answer *hot* or *cold*. Then somebody else hides it.
 
 → [Chapter 11 quiz ▶](#c11q1)
 → [Chapter 11 start](#tamil11)

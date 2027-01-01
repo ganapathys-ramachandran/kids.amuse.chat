@@ -43,7 +43,12 @@
     sayWhole();
   });
   hear.setAttribute("aria-label", "Say it");
-  const showHear = () => { hear.hidden = step === "ask" || !voice.can(set.lang, isLetter()); }; // no voice on this device, or it would give the answer away
+  const quiet = el("p", { className: "trace-quiet" });
+  const showHear = () => {
+    const can = voice.can(set.lang, isLetter());
+    hear.hidden = step === "ask" || !can; // no voice on this device, or it would give the answer away
+    quiet.textContent = can ? "🔇 No sound? Turn the volume up. On an iPhone, turn silent mode off, too." : "🔇 This device has no voice of its own for this one, so it stays quiet.";
+  };
   voice.onVoices(showHear);
   document.addEventListener("visibilitychange", () => { if (document.hidden) voice.stop(); });
   root.addEventListener("pagehide", voice.stop);
@@ -469,7 +474,6 @@
         return draw();
       }
       if (step !== "trace") return;
-      if (!voice.heard()) sayBit();
       if (tap) tracer.add(p, p);
       hint = false;
       guide.lift();
@@ -542,7 +546,7 @@
 
   stage.replaceChildren(
     el("div", { className: "row-buttons trace-kinds", role: "group", "aria-label": "What to write" }, ...kindButtons),
-    setRow, page, pad, bar, foot, levelRow, tally, bookRow, shelf, sheet);
+    setRow, page, pad, bar, foot, levelRow, tally, bookRow, shelf, quiet, sheet);
   mark(levelButtons, level);
   // trace/#ta opens on Tamil, #ta-book on its book, #ta-words/numbers on that shelf, and #ta-tales/blue-jackal on that story's page.
   const places = SETS.flatMap((s) => [[s, 0, s.key], ...s.letters.map((r, i) => [s, i, r.key])]);

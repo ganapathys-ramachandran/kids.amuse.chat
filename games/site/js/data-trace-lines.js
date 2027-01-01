@@ -69,7 +69,7 @@
  {
   "lang": "ta",
   "word": "தண்ணீர் வேண்டும்.",
-  "sound": "thanneer vaendum",
+  "sound": "thanneer vehndum",
   "picture": "💧",
   "meaning": "I want water"
  },

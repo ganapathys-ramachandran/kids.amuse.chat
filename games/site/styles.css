@@ -188,6 +188,7 @@ a.corner:hover { border-color: var(--accent); }
 /* A game */
 .game { background: var(--card); border: 2px solid var(--rule); border-radius: 16px; padding: 0.9rem 1rem; }
 .tally { font-weight: 700; color: var(--muted); margin: 0 0 0.5rem; }
+.trace-quiet { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Memory match */
 .players { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; } /* who has how many pairs; the one whose turn it is stands out */

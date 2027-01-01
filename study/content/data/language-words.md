@@ -47,37 +47,37 @@ English readers. A fluent reader is welcome to check and add more.
 | ta | talk | இது பூனை | idhu poonai | 🐱 | this is a cat |
 | ta | talk | என் பெயர் மீனா | en peyar meenaa | 🙋 | my name is Meena |
 | ta | talk | நீ எப்படி இருக்கிறாய்? | nee eppadi irukkiraay? | 🙂 | how are you? |
-| ta | talk | தண்ணீர் வேண்டும் | thanneer vaendum | 💧 | I want water |
+| ta | talk | தண்ணீர் வேண்டும் | thanneer vehndum | 💧 | I want water |
 | ta | talk | வா, விளையாடலாம் | vaa, vilaiyaadalaam | ⚽ | come, let's play |
-| ta | actions | நான் படிக்கிறேன் | naan padikkiraen | 📖 | I read |
-| ta | actions | நான் எழுதுகிறேன் | naan ezhudhugiraen | ✍️ | I write |
-| ta | actions | நான் சாப்பிடுகிறேன் | naan saappidugiraen | 🍽️ | I eat |
-| ta | actions | நான் குடிக்கிறேன் | naan kudikkiraen | 🥛 | I drink |
-| ta | actions | நான் ஓடுகிறேன் | naan ohdugiraen | 🏃 | I run |
-| ta | actions | நான் பாடுகிறேன் | naan paadugiraen | 🎤 | I sing |
+| ta | actions | நான் படிக்கிறேன் | naan padikkirehn | 📖 | I read |
+| ta | actions | நான் எழுதுகிறேன் | naan ezhudhugirehn | ✍️ | I write |
+| ta | actions | நான் சாப்பிடுகிறேன் | naan saappidugirehn | 🍽️ | I eat |
+| ta | actions | நான் குடிக்கிறேன் | naan kudikkirehn | 🥛 | I drink |
+| ta | actions | நான் ஓடுகிறேன் | naan ohdugirehn | 🏃 | I run |
+| ta | actions | நான் பாடுகிறேன் | naan paadugirehn | 🎤 | I sing |
 | ta | questions | யார் | yaar | 🧑 | who |
-| ta | questions | எங்கே | engae | 📍 | where |
+| ta | questions | எங்கே | engeh | 📍 | where |
 | ta | questions | எப்போது | eppohdhu | ⏰ | when |
-| ta | questions | ஏன் | aen | 🤔 | why |
+| ta | questions | ஏன் | ehn | 🤔 | why |
 | ta | questions | எத்தனை | eththanai | 🔢 | how many |
 | ta | questions | எது | edhu | 👉 | which one |
-| ta | time | நேற்று விளையாடினேன் | naetru vilaiyaadinaen | ⏪ | yesterday I played |
-| ta | time | இன்று விளையாடுகிறேன் | indru vilaiyaadugiraen | ⚽ | today I am playing |
-| ta | time | நாளை விளையாடுவேன் | naalai vilaiyaaduvaen | ⏩ | tomorrow I will play |
-| ta | time | நேற்று படித்தேன் | naetru padiththaen | 📕 | yesterday I read |
-| ta | time | இன்று படிக்கிறேன் | indru padikkiraen | 📖 | today I am reading |
-| ta | time | நாளை படிப்பேன் | naalai padippaen | 🔖 | tomorrow I will read |
+| ta | time | நேற்று விளையாடினேன் | nehtru vilaiyaadinehn | ⏪ | yesterday I played |
+| ta | time | இன்று விளையாடுகிறேன் | indru vilaiyaadugirehn | ⚽ | today I am playing |
+| ta | time | நாளை விளையாடுவேன் | naalai vilaiyaaduvehn | ⏩ | tomorrow I will play |
+| ta | time | நேற்று படித்தேன் | nehtru padiththehn | 📕 | yesterday I read |
+| ta | time | இன்று படிக்கிறேன் | indru padikkirehn | 📖 | today I am reading |
+| ta | time | நாளை படிப்பேன் | naalai padippehn | 🔖 | tomorrow I will read |
 | ta | joining | ஆனால் | aanaal | ↩️ | but |
 | ta | joining | அதனால் | adhanaal | ➡️ | so |
-| ta | joining | ஏனென்றால் | aenendraal | 💡 | because |
+| ta | joining | ஏனென்றால் | ehnendraal | 💡 | because |
 | ta | joining | பிறகு | piragu | ⏭️ | after that |
 | ta | joining | அல்லது | alladhu | 🔀 | or |
-| ta | joining | ஒருவேளை | oruvaelai | 🤷 | maybe |
+| ta | joining | ஒருவேளை | oruvehlai | 🤷 | maybe |
 | ta | story | ஒரு காகம் பறந்தது | oru kaagam parandhadhu | 🐦 | a crow flew by |
 | ta | story | காகத்துக்குத் தாகம் | kaagaththukkuth thaagam | 🥵 | the crow was thirsty |
 | ta | story | பானையில் தண்ணீர் இருந்தது | paanaiyil thanneer irundhadhu | 🏺 | there was water in the pot |
 | ta | story | காகம் கற்களைப் போட்டது | kaagam karkalaip pohttadhu | 🪨 | the crow dropped stones in |
-| ta | story | தண்ணீர் மேலே வந்தது | thanneer maelae vandhadhu | ⬆️ | the water came up |
+| ta | story | தண்ணீர் மேலே வந்தது | thanneer mehleh vandhadhu | ⬆️ | the water came up |
 | ta | story | காகம் தண்ணீர் குடித்தது | kaagam thanneer kudiththadhu | 💧 | the crow drank the water |
 | ta | poem | எழுத்து | ezhuththu | 🔤 | letter |
 | ta | poem | கல்வி | kalvi | 🎓 | learning |

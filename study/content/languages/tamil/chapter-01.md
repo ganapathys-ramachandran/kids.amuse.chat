@@ -21,11 +21,11 @@ Welcome to class! We begin with the letters. 🥭
 
 ## c1a
 
-These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa*!
+These letters come in pairs: a short sound, then a long one. Say *ah*, then *aaaah*!
 
-- **அ** (*a*) · அம்மா (*ammaa*), mother 👩
-- **ஆ** (*aa*) · ஆடு (*aadu*), goat 🐐
-- **இ** (*i*) · இலை (*ilai*), leaf 🍃
+- **அ** (*ah*) · அம்மா (*ammaa*), mother 👩
+- **ஆ** (*aah*) · ஆடு (*aadu*), goat 🐐
+- **இ** (*ih*) · இலை (*ilai*), leaf 🍃
 - **ஈ** (*ee*) · ஈ (*ee*), fly 🪰
 - **உ** (*u*) · உப்பு (*uppu*), salt 🧂
 - **ஊ** (*oo*) · ஊசி (*oosi*), needle 🪡
@@ -37,8 +37,8 @@ These letters come in pairs: a short sound, then a long one. Say *a*, then *aaaa
 
 Six more. Poori, no puffing in class, please.
 
-- **எ** (*e*) · எலி (*eli*), mouse 🐭
-- **ஏ** (*ae*) · ஏணி (*aeni*), ladder 🪜
+- **எ** (*eh*) · எலி (*eli*), mouse 🐭
+- **ஏ** (*ehh*) · ஏணி (*ehni*), ladder 🪜
 - **ஐ** (*ai*) · ஐந்து (*aindhu*), five 5️⃣
 - **ஒ** (*o*) · ஒட்டகம் (*ottagam*), camel 🐫
 - **ஓ** (*oh*) · ஓடம் (*ohdam*), boat 🛶
