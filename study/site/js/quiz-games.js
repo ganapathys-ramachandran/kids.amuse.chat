@@ -142,9 +142,17 @@
     if (round.big) return el("p", { className: `quiz-big${round.big.small ? " quiz-pile" : ""}`, role: "img", "aria-label": round.big.label, textContent: round.big.text });
     if (round.trail) return el("p", { className: "quiz-big", textContent: `${round.trail.join("  →  ")}  →  ❓` });
     if (round.word) {
-      return el("p", { className: `quiz-big${Q.isLong(round.word.text) ? " quiz-long" : ""}` }, el("span", { textContent: round.word.text, lang: round.word.lang, translate: false }), ...(round.word.sound ? [el("small", { textContent: round.word.sound })] : []));
+      return el("p", { className: `quiz-big${Q.isLong(round.word.text) ? " quiz-long" : ""}` }, el("span", { textContent: round.word.text, lang: round.word.lang, translate: false }), ...(round.word.sound ? [el("small", { textContent: round.word.sound })] : []), sayButton(round));
     }
     return el("p", { className: "quiz-big quiz-emoji", textContent: round.emoji, "aria-hidden": "true" });
+  }
+
+  // The language lessons can say their words (say-it.js); Maths and Science have no voice.
+  const V = root.IdlySay || { say: noop, button: () => null };
+  // 🔊 for what the question already tells: a word, or the sound to look for. Not when the sound is the question.
+  function sayButton(round) {
+    if (round.optionLang && round.word.lang === "en") return V.button(round.options[round.answer]);
+    return round.word.sound ? V.button(round.word.text) : null;
   }
 
   function quiz(title, hint, make, cheer) {
@@ -178,6 +186,8 @@
             b.translate = false; // the word to learn, not one to change
           }
           b.addEventListener("click", () => {
+            if (round.optionLang) V.say(text); // whatever you tap, you hear
+            else if (i === round.answer && round.word) V.say(round.word.text);
             if (i !== round.answer) {
               b.disabled = true;
               say(line, `Not quite. ${round.tips[i]} 🔍`);
@@ -366,8 +376,9 @@
         b.addEventListener("click", go);
         return b;
       };
-      const back = button("◀ Back", () => show(at - 1));
-      const next = button("Next letter ▶", () => show((at + 1) % letters.length));
+      const hear = () => { if (letters[at].sound !== "silent") V.say(letters[at].letter); };
+      const back = button("◀ Back", () => { show(at - 1); hear(); });
+      const next = button("Next letter ▶", () => { show((at + 1) % letters.length); hear(); });
 
       function show(i) {
         at = i;
@@ -378,6 +389,8 @@
         pad.setAttribute("aria-label", `The letter ${r.letter}, to trace`);
         count.textContent = `${at + 1} of ${letters.length}`;
         sound.textContent = r.sound === "silent" ? `${r.letter} is silent` : `${r.letter} says “${r.sound}”`;
+        const say = r.sound === "silent" ? null : V.button(r.letter);
+        if (say) sound.append(" ", say);
         back.disabled = at === 0;
         next.textContent = at === letters.length - 1 ? "🔀 Start again" : "Next letter ▶";
       }
@@ -397,7 +410,10 @@
         const line = lines.get(e.pointerId);
         if (line) line.setAttribute("points", `${line.getAttribute("points")} ${point(e)}`);
       });
-      for (const end of ["pointerup", "pointercancel"]) pad.addEventListener(end, (e) => lines.delete(e.pointerId));
+      for (const end of ["pointerup", "pointercancel"]) pad.addEventListener(end, (e) => {
+        lines.delete(e.pointerId);
+        if (ink.children.length === 1) hear(); // the first line of a letter
+      });
       show(0);
       return el("div", { className: "widget quiz trace" }, el("h3", { textContent: "Trace the letters ✍️" }),
         el("p", { className: "hint", textContent: "Draw over the pale letter. Wobbly is fine!" }), count, pad, sound,

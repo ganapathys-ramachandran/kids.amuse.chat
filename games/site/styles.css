@@ -276,6 +276,9 @@ a.corner:hover { border-color: var(--accent); }
 .trace-bar { max-width: 26rem; height: 0.7rem; margin: 0.3rem auto; border-radius: 999px; background: var(--rule); overflow: hidden; }
 .trace-bar i { display: block; width: 0; height: 100%; border-radius: 999px; background: var(--good); transition: width 0.2s; }
 .trace-buttons, .trace-levels { justify-content: center; }
+.trace-says { display: flex; align-items: center; gap: 0.4rem; }
+.trace-says .bot-line { flex: 1; min-width: 0; }
+.trace-says .btn { flex: none; }
 .trace-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.35rem; }
 .trace-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; } /* two rows of three */
 .trace-kinds .btn { padding: 0.35rem 0.1rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.25; }

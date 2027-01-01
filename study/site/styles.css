@@ -168,6 +168,11 @@ a { color: var(--accent); }
 .msg.cont .avatar { visibility: hidden; height: 0; margin-top: 0; }
 .msg.cont .who-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* 🔊 A word the language lessons can say. Without a voice on the device it is only a bold word. */
+.say-it { display: inline; margin: 0; padding: 0.3rem 0.1rem; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: start; overflow-wrap: anywhere; }
+.say-it:not(:disabled) { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.25em; }
+.say-it:not(:disabled)::after { content: "\202F🔊"; font-size: 0.75em; font-weight: 400; }
+.say-button { min-width: 2.75rem; min-height: 2.75rem; margin: 0 0.25rem; padding: 0.25rem; border: 1px solid var(--rule); border-radius: 50%; background: var(--card); color: inherit; font-size: 1.25rem; line-height: 1; vertical-align: middle; cursor: pointer; }
 .bubble-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
 
 .dots { display: inline-flex; gap: 0.25rem; padding: 0.2rem 0; }

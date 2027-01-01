@@ -13,7 +13,7 @@ subtitle: Lesson 5 · Sanskrit with Idly
 subtitleShort: Sanskrit
 heading: Amuse: learn Sanskrit with Idly
 chatWith: Idly
-games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | shared/voice.js | say-it.js | quiz-logic.js | quiz-games.js
 cardName: Sanskrit
 cardNative: संस्कृतम्
 cardLang: sa

@@ -287,7 +287,7 @@ class QuizLessonPageTests(unittest.TestCase):
         for lesson in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish", "german", "mandarin"):
             words = data.get(lesson, ["language-letters", "language-words"])
             order = [s.get("src") for s in parse_page(f"{lesson}/index.html").scripts]
-            self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
+            self.assertEqual(order, [f"../js/data-{d}.js" for d in words] + (["../js/shared/voice.js", "../js/say-it.js"] if "language-words" in words else []) + ["../js/quiz-logic.js", "../js/quiz-games.js", f"../js/content-{lesson}.js"]
                              + [f"../js/engine/{e}.js" for e in ("lesson", "counter", "story", "chat")] + ["../js/shared/keep-place.js"], lesson)
 
     def test_lesson_numbers_match_the_lessons_page(self):

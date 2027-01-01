@@ -279,6 +279,40 @@
     assert(/You remembered so much/.test(card.querySelector(".bot-line").textContent), "a cheer at the end");
   });
 
+  if (window.IdlySay) test("🔊 a taught word is said when you tap it, and so is every answer in the language; without a voice it is only a bold word", async () => {
+    const said = window.__said;
+    const able = /^(tamil|hindi)$/.test(F.LESSON);
+    let words = 0;
+    for (const id of F.CHAPTER_INFO[3].scenes.slice(0, 4)) {
+      await go(id);
+      for (const b of $$("#log .say-it")) {
+        words++;
+        assert(b.disabled === !(able || (F.LESSON === "sanskrit" && b.textContent.length < 3)), `${b.textContent}: ${b.disabled}`);
+        if (b.disabled) continue;
+        said.length = 0;
+        b.click();
+        assert(said.join() === b.textContent && !b.translate, `${b.textContent}: ${said}`);
+      }
+    }
+    assert(words > 3, `${words} words to tap`);
+    if (F.LESSON === "tamil") {
+      await go("c1a");
+      assert($$("#log .say-it").map((b) => b.textContent).join().includes("அ,அம்மா,ஆ,ஆடு"), "the letter, and its example word");
+    }
+    for (const { widget } of Object.values(F.FLOW).flatMap((n) => n.say.filter((i) => i && i.widget))) {
+      const card = window.IdlyGames[widget]({ rand: () => 0.3 });
+      if (!card.round) continue;
+      const { round } = card;
+      const hear = card.querySelector(".say-button");
+      if (hear) assert(hear.hidden || able || F.LESSON === "sanskrit", "no button without a voice");
+      if (!able) continue;
+      said.length = 0;
+      $$(".quiz-choices button", card)[round.answer].click();
+      const what = round.optionLang ? round.options[round.answer] : round.word && round.word.text;
+      assert(said.join() === (what || ""), `${widget}: ${said} is not ${what}`);
+    }
+  });
+
   test("PRIVACY: nothing stored or sent but the fixed chapter counts", async () => {
     assert(window.__spy.calls.length === 0, JSON.stringify(window.__spy.calls.slice(0, 3)));
     assert(window.__spy.errors.length === 0, JSON.stringify(window.__spy.errors.slice(0, 3)));

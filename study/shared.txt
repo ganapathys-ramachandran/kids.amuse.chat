@@ -2,3 +2,4 @@
 coding-logic.js
 coding-games.js
 keep-place.js
+voice.js

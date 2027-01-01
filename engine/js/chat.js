@@ -36,11 +36,19 @@
   /** Turn "**bold** and *soft*" into text, <strong> and <em> nodes. Builds nodes, never parses HTML. */
   function rich(text) {
     const frag = document.createDocumentFragment();
-    text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach((part) => {
+    const word = root.IdlyWord || (() => null); // a language lesson brings a button that says the word (say-it.js)
+    text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach((part, i, all) => {
       if (!part) return;
-      if (part.startsWith("**")) frag.append(el("strong", { textContent: part.slice(2, -2) }));
+      // **word** (*how it sounds*) is how a lesson teaches a word
+      if (part.startsWith("**")) frag.append(word(part.slice(2, -2), all[i + 1] === " (" && /^\*[^*]/.test(all[i + 2] || "")) || el("strong", { textContent: part.slice(2, -2) }));
       else if (part.startsWith("*")) frag.append(el("em", { textContent: part.slice(1, -1) }));
-      else frag.append(part);
+      else {
+        // "· word (*how it sounds*), what it means": an example word, not in bold
+        const [, before, example] = (all[i + 1] || "").startsWith("*") && !all[i + 1].startsWith("**") && /^(.*· )([^·]+) \($/.exec(part) || [];
+        const node = example && word(example, true);
+        if (node) frag.append(before, node, " (");
+        else frag.append(part);
+      }
     });
     return frag;
   }

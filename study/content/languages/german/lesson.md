@@ -13,7 +13,7 @@ subtitle: Lesson 5 · German with Vadai
 subtitleShort: German
 heading: Amuse: learn German with Vadai
 chatWith: Vadai
-games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | shared/voice.js | say-it.js | quiz-logic.js | quiz-games.js
 cardName: German
 cardNative: Deutsch
 cardLang: de

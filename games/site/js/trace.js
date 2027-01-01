@@ -32,6 +32,21 @@
   const rub = button("🧽 Rub out", () => (step === "trace" ? startBit(bit) : blank(step)));
   const peek = button("👀 Peek", () => { hidden = false; draw(); });
   const show = button("▶ Show me", () => demo());
+  // 🔊 The voice says what you're writing: a letter when you start it and its word when it's done; a word or sentence bit by bit, then whole.
+  const voice = root.AmuseVoice.speaker(root);
+  const isLetter = () => set.kind === "letters";
+  const sayBit = () => { const now = set.letters[at]; if (!now.silent) voice.say(isLetter() ? now.letter : aloud[bit], set.lang, { letter: isLetter() }); };
+  const sayWhole = () => { const now = set.letters[at]; voice.say(isLetter() ? now.word : now.letter, set.lang, { wait: true }); };
+  const hear = button("🔊", () => {
+    voice.stop();
+    if (isLetter()) sayBit();
+    sayWhole();
+  });
+  hear.setAttribute("aria-label", "Say it");
+  const showHear = () => { hear.hidden = step === "ask" || !voice.can(set.lang, isLetter()); }; // no voice on this device, or it would give the answer away
+  voice.onVoices(showHear);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) voice.stop(); });
+  root.addEventListener("pagehide", voice.stop);
   const next = button("Skip ▶", () => start(after()), "btn small");
   // The page above the pad: the word or sentence, with the bit you're on marked; in the book, the question first.
   const page = el("div", { className: "trace-page", "aria-live": "polite" });
@@ -46,7 +61,7 @@
     root.print();
   });
   // What the pencil says and its buttons go together: a phone keeps both at the bottom of the screen, because the paper doesn't scroll under a finger.
-  const foot = el("div", { className: "trace-foot" }, line,
+  const foot = el("div", { className: "trace-foot" }, el("div", { className: "trace-says" }, line, hear),
     el("div", { className: "row-buttons trace-buttons" }, hintButton, answer, show, rub, peek, alone, print, next));
   function fillSheet() {
     const now = set.letters[at];
@@ -72,6 +87,8 @@
   let hinted = false;
   let bits = []; // the word or sentence in finger-sized bits
   let bit = 0;
+  let aloud = []; // what the voice says for each bit
+  let said = false; // has it said this bit?
   let homes = []; // in a paragraph: which sentence each bit is in
   let stars = []; // for each bit
   const rules = () => L.LEVELS[isBook() ? "Beginner" : level];
@@ -231,11 +248,13 @@
   }
 
   function start(i) {
+    voice.stop();
     at = i;
     hinted = false;
     const text = set.letters[at].letter;
     const parts = (set.letters[at].parts || [{ text }]).map((p) => (set.kind === "letters" ? [p.text] : L.bits(p.text, STROKES, SIGNS)));
     bits = parts.flat();
+    aloud = root.AmuseVoice.spoken(bits, text);
     homes = parts.flatMap((p, i) => p.map(() => i));
     if (isBook()) return blank("ask");
     step = "trace";
@@ -268,6 +287,7 @@
   function startBit(n) {
     clean();
     bit = n;
+    said = false;
     if (n === 0) stars = [];
     const how = rules();
     shape = L.fitStrokes(strokesFor(bits[bit]), W, H, 62, 3.2);
@@ -320,6 +340,7 @@
     show.hidden = !tracing || done;
     rub.hidden = tracing && done;
     peek.hidden = !tracing || done || !rules().memory;
+    showHear();
     print.hidden = typeof root.print !== "function" || step === "ask";
     bar.hidden = !tracing;
     next.textContent = book || done ? "Next ▶" : "Skip ▶";
@@ -372,6 +393,7 @@
     draw();
     showTally();
     showPage();
+    sayWhole();
     const says = set.letters[at].say;
     say(line, `${starsText(best)} ${says}${/[.!?。।！]( \S+)?$/.test(says) && set.kind !== "letters" || /[.!]$/.test(says) ? "" : "."}${order}${all ? " You lit the whole shelf! 🏆" : ""}`);
   }
@@ -400,6 +422,8 @@
     stroke = [p];
     strokes.push(stroke);
     if (step !== "trace") return draw();
+    if (!said) sayBit();
+    said = true;
     if (rules().memory) hidden = true;
     lost = !guide.starts(p);
     hint = lost && !hidden;
@@ -445,6 +469,7 @@
         return draw();
       }
       if (step !== "trace") return;
+      if (!voice.heard()) sayBit();
       if (tap) tracer.add(p, p);
       hint = false;
       guide.lift();

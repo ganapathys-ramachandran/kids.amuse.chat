@@ -395,7 +395,7 @@
   const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
   const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["paras", "📝 Paragraphs"], ["book", "📖 Book"], ["tales", "📚 Stories"]];
   function sets({ words, letters, spell, lines, paras = [], book, tales = [], shelves = [], taught = [] }) {
-    const english = (which) => words.map((r) => ({ letter: r[which], say: `${r[which]} is for ${r.word} ${r.picture}` }));
+    const english = (which) => words.map((r) => ({ letter: r[which], word: r.word, say: `${r[which]} is for ${r.word} ${r.picture}` }));
     const list = [
       { key: "ABC", label: "ABC", lang: "en", kind: "letters", letters: english("capital") },
       { key: "abc", label: "abc", lang: "en", kind: "letters", letters: english("small") },
@@ -404,7 +404,7 @@
     const page = new Map(book.map((r) => [r.meaning, r]));
     for (const [lang, label] of LANGS) {
       const own = letters.filter((r) => r.lang === lang && r.set !== "joins");
-      if (own.length) list.push({ key: lang, label, lang, kind: "letters", letters: own.map((r) => ({ letter: r.letter, say: sound(r) })) });
+      if (own.length) list.push({ key: lang, label, lang, kind: "letters", letters: own.map((r) => ({ letter: r.letter, silent: r.sound === "silent", word: r.word === "-" || r.word === r.letter ? "" : r.word, say: sound(r) })) });
       const mine = (rows) => rows.filter((r) => r.lang === lang).map((r) => {
         const means = lang === "en" ? "" : ` (${r.sound}): ${r.meaning}`;
         return { letter: r.word, say: `You wrote ${r.word}${means}! ${r.picture}`.replace(/([.!?।。！])!/, "$1"), picture: r.picture, about: lang === "en" ? "" : `${r.sound} · ${r.meaning}`, meaning: r.meaning };

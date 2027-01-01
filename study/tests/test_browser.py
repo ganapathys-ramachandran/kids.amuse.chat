@@ -80,6 +80,11 @@ def make_lesson_harness(lesson, out):
     scripts = re.findall(r'  <script src="\.\./(js/[^"]+)" defer></script>\n', page)
     page = re.sub(r'  <script src="[^"]+" defer></script>\n', "", page).replace('href="../styles.css"', 'href="../../site/styles.css"')
     tags = '<pre id="results" data-status="running">[]</pre>\n<script src="spy.js"></script>\n'
+    # A pretend voice, so the tests know what was said and nobody has to listen. Only Tamil and Hindi have one.
+    tags += ('<script>window.__said = []; window.SpeechSynthesisUtterance = function (text) { this.text = text; }; '
+             'Object.defineProperty(window, "speechSynthesis", { value: { speaking: false, pending: false, cancel() {}, addEventListener() {}, '
+             'getVoices: () => ["ta-IN", "hi-IN"].map((lang) => ({ lang, name: lang, localService: true })), '
+             'speak(u) { window.__said.push(u.text); } } });</script>\n')
     for src in scripts:
         tags += f'<script src="../../site/{src}"></script>\n'
         if src.endswith("/counter.js"):

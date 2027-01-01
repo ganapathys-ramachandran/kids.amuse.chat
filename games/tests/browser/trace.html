@@ -22,6 +22,17 @@
   </script>
   <script src="../../site/js/trace-logic.js"></script>
   <script src="../../site/js/trace-sheet.js"></script>
+  <script src="../../site/js/shared/voice.js"></script>
+  <script>
+    // A pretend voice, so the tests know what was said and nobody has to listen. Sanskrit, Spanish and German have none of their own.
+    window.__said = [];
+    window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    Object.defineProperty(window, "speechSynthesis", { value: {
+      speaking: false, pending: false, cancel() {}, addEventListener() {},
+      getVoices: () => ["en-US", "ta-IN", "hi-IN", "zh-CN"].map((lang) => ({ lang, name: lang, localService: true })).concat({ lang: "es-ES", name: "From the internet", localService: false }),
+      speak(u) { window.__said.push(`${u.lang}: ${u.text}`); if (u.onstart) u.onstart(); },
+    } });
+  </script>
   <script src="../../site/js/data-trace-words.js"></script>
   <script src="../../site/js/data-trace-strokes.js"></script>
   <script src="../../site/js/data-trace-signs.js"></script>

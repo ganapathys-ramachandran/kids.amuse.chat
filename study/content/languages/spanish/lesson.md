@@ -13,7 +13,7 @@ subtitle: Lesson 5 · Spanish with Dosai
 subtitleShort: Spanish
 heading: Amuse: learn Spanish with Dosai
 chatWith: Dosai
-games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | shared/voice.js | say-it.js | quiz-logic.js | quiz-games.js
 cardName: Spanish
 cardNative: español
 cardLang: es

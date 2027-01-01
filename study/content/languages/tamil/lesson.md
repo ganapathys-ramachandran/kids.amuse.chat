@@ -13,7 +13,7 @@ subtitle: Lesson 5 · Tamil with Pongal
 subtitleShort: Tamil
 heading: Amuse: learn Tamil with Pongal
 chatWith: Pongal
-games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | shared/voice.js | say-it.js | quiz-logic.js | quiz-games.js
 cardName: Tamil
 cardNative: தமிழ்
 cardLang: ta

@@ -769,6 +769,34 @@
         }
       }
     });
+    test("the voice says the letter as you start it and its word at the end, only with a voice inside the device", async () => {
+      const said = window.__said;
+      const now = (go) => { said.length = 0; go(); return said.slice(); };
+      const hear = () => button("🔊");
+      button("🔤 Letters").click();
+      button("ABC").click();
+      button("Beginner").click();
+      $$(".trace-tile", stage)[1].click();
+      eq(now(() => follow(T.strokes()[0])), ["en-US: b"], "once, at the first line");
+      eq(now(() => { for (const s of T.strokes().slice(1)) follow(s); }), ["en-US: ball"]);
+      eq(now(() => hear().click()), ["en-US: b", "en-US: ball"]);
+      button("தமிழ்").click();
+      eq(now(trace), ["ta-IN: அ", "ta-IN: அம்மா"]);
+      button("संस्कृतम्").click();
+      assert(now(trace).length === 1 && /^hi-IN: .$/.test(said[0]), `Sanskrit: the letter only: ${said}`);
+      button("español").click();
+      eq(now(trace), [], "a voice from the internet is never used");
+      assert(!shown(hear()), "so no button either");
+      button("ABC").click();
+      button("📖 Book").click();
+      assert(!shown(hear()), "it would give the answer away");
+      button("🔑 Answer").click();
+      assert(shown(hear()));
+      eq(now(() => follow(T.strokes()[0])), ["en-US: cat"]);
+      button("🔤 Letters").click();
+      button("ABC").click();
+      $$(".trace-tile", stage)[1].click();
+    });
     test("a slow tablet tells the pencil only now and then: the places in between still count", async () => {
       const at = ([x, y]) => {
         const box = pad.getBoundingClientRect();

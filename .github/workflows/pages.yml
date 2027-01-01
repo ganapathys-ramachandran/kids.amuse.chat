@@ -59,7 +59,7 @@ jobs:
       - name: Home page and the assembled site
         run: |
           python -m unittest discover tests -v
-          node --test tests/fonts.test.js tests/updated.test.js
+          node --test tests/fonts.test.js tests/updated.test.js tests/links.test.js tests/newyear.test.js tests/quickgame.test.js tests/sound-again.test.js tests/voice.test.js
       - name: Engine (and every generated file is up to date)
         if: ${{ !cancelled() }} # one run shows every failure; any of them still stops the publishing
         run: |
@@ -70,7 +70,7 @@ jobs:
         working-directory: study
         run: |
           python -m unittest discover tests -v
-          node --test tests/app.test.js tests/visits.test.js tests/counter.test.js tests/coding.test.js tests/every-lesson.test.js tests/quiz.test.js
+          node --test tests/app.test.js tests/visits.test.js tests/counter.test.js tests/coding.test.js tests/every-lesson.test.js tests/quiz.test.js tests/say-it.test.js
         env:
           VERBOSE_BROWSER_TESTS: "1"
       - name: Games

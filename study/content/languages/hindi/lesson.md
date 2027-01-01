@@ -13,7 +13,7 @@ subtitle: Lesson 5 · Hindi with Poori
 subtitleShort: Hindi
 heading: Amuse: learn Hindi with Poori
 chatWith: Poori
-games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | shared/voice.js | say-it.js | quiz-logic.js | quiz-games.js
 cardName: Hindi
 cardNative: हिन्दी
 cardLang: hi

@@ -13,7 +13,7 @@ subtitle: Lesson 5 · Mandarin with Idly
 subtitleShort: Mandarin
 heading: Amuse: learn Mandarin with Idly
 chatWith: Idly
-games: data-language-letters.js | data-language-words.js | quiz-logic.js | quiz-games.js
+games: data-language-letters.js | data-language-words.js | shared/voice.js | say-it.js | quiz-logic.js | quiz-games.js
 cardName: Mandarin
 cardNative: 中文
 cardLang: zh
