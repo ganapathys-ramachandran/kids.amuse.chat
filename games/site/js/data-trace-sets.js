@@ -7,79 +7,79 @@
   "kind": "words",
   "set": "hello",
   "name": "👋 First words",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "numbers",
   "name": "🔢 Numbers",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "animals",
   "name": "🐾 Animals",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "family",
   "name": "👵 Family",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "colours",
   "name": "🌈 Colours",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "questions",
   "name": "❓ Questions",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "joining",
   "name": "🧩 Glue words",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "poem",
   "name": "📜 Poem words",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "words",
   "set": "body",
   "name": "👃 Head to toe",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "lines",
   "set": "talk",
   "name": "💬 Talk time",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "lines",
   "set": "actions",
   "name": "🏃 Action time",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "lines",
   "set": "time",
   "name": "⏰ Time travel",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  },
  {
   "kind": "lines",
   "set": "story",
   "name": "📖 A little story",
-  "langs": "ta hi sa es de zh"
+  "langs": "ta hi sa es de fr zh"
  }
 ];
   if (typeof module !== "undefined" && module.exports) module.exports = DATA;

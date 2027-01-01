@@ -214,6 +214,41 @@
   "meaning": "how are you?"
  },
  {
+  "lang": "fr",
+  "word": "C'est un chat.",
+  "sound": "say tuhn shah",
+  "picture": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "fr",
+  "word": "C'est ma maison.",
+  "sound": "say mah may zohn",
+  "picture": "🏠",
+  "meaning": "this is my house"
+ },
+ {
+  "lang": "fr",
+  "word": "Je m'appelle Meena.",
+  "sound": "zhuh mah pel meena",
+  "picture": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "fr",
+  "word": "Je veux de l'eau.",
+  "sound": "zhuh vuh duh loh",
+  "picture": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "fr",
+  "word": "Comment ça va?",
+  "sound": "koh mahn sah vah?",
+  "picture": "🙂",
+  "meaning": "how are you?"
+ },
+ {
   "lang": "zh",
   "word": "你好！",
   "sound": "nǐ hǎo",

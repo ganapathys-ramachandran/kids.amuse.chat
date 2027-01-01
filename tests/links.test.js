@@ -13,7 +13,7 @@ test("each Study word game links to the Magic pencil shelf that holds exactly it
   const words = require(from("study/site/js/data-language-words.js"));
   const sets = L.sets({ words: data("trace-words"), letters: data("language-letters"), spell: data("trace-spell"), lines: data("trace-lines"), book: data("trace-book"), shelves: data("trace-sets"), taught: data("language-words") });
   const linked = [];
-  for (const lang of ["ta", "hi", "sa", "es", "de", "zh"]) {
+  for (const lang of ["ta", "hi", "sa", "es", "de", "fr", "zh"]) {
     for (const [set, to] of Object.entries(WRITE)) {
       if (!words.some((r) => r.lang === lang && r.set === set)) continue; // body words: not every language teaches them yet
       const key = lang + to;

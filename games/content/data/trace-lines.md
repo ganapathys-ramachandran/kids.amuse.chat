@@ -39,6 +39,11 @@ question in `trace-book.md`. Real, friendly things a child might say.
 | de | Ich heiße Meena. | ikh high seh meena | 🙋 | my name is Meena |
 | de | Ich möchte Wasser. | ikh murkhteh vasser | 💧 | I want water |
 | de | Wie geht es dir? | vee gayt es deer? | 🙂 | how are you? |
+| fr | C'est un chat. | say tuhn shah | 🐱 | this is a cat |
+| fr | C'est ma maison. | say mah may zohn | 🏠 | this is my house |
+| fr | Je m'appelle Meena. | zhuh mah pel meena | 🙋 | my name is Meena |
+| fr | Je veux de l'eau. | zhuh vuh duh loh | 💧 | I want water |
+| fr | Comment ça va? | koh mahn sah vah? | 🙂 | how are you? |
 | zh | 你好！ | nǐ hǎo | 👋 | hello |
 | zh | 我是小鱼。 | wǒ shì xiǎoyú | 🐟 | I am a little fish |
 | zh | 你是小马。 | nǐ shì xiǎomǎ | 🐴 | you are a little horse |

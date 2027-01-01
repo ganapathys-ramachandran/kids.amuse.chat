@@ -611,7 +611,7 @@
       }
       eq(T.traced(), before + 1);
     };
-    const LANGUAGES = ["English", "தமிழ்", "हिन्दी", "संस्कृतम्", "español", "Deutsch", "中文"];
+    const LANGUAGES = ["English", "தமிழ்", "हिन्दी", "संस्कृतम्", "español", "Deutsch", "français", "中文"];
     test("every whole English word can be written, at every level", async () => {
       button("🐱 Words").click();
       const n = $$(".trace-tile", stage).length;

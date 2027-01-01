@@ -599,6 +599,90 @@
   "meaning": "cat"
  },
  {
+  "lang": "fr",
+  "word": "chat",
+  "sound": "shah",
+  "picture": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "fr",
+  "word": "chien",
+  "sound": "shyan",
+  "picture": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "fr",
+  "word": "vache",
+  "sound": "vash",
+  "picture": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "fr",
+  "word": "soleil",
+  "sound": "soh lay",
+  "picture": "☀️",
+  "meaning": "sun"
+ },
+ {
+  "lang": "fr",
+  "word": "lune",
+  "sound": "lewn",
+  "picture": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "fr",
+  "word": "pain",
+  "sound": "pan",
+  "picture": "🍞",
+  "meaning": "bread"
+ },
+ {
+  "lang": "fr",
+  "word": "poisson",
+  "sound": "pwah sohn",
+  "picture": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "fr",
+  "word": "maison",
+  "sound": "may zohn",
+  "picture": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "fr",
+  "word": "eau",
+  "sound": "oh",
+  "picture": "💧",
+  "meaning": "water"
+ },
+ {
+  "lang": "fr",
+  "word": "fleur",
+  "sound": "flur",
+  "picture": "🌸",
+  "meaning": "flower"
+ },
+ {
+  "lang": "fr",
+  "word": "livre",
+  "sound": "leevr",
+  "picture": "📖",
+  "meaning": "book"
+ },
+ {
+  "lang": "fr",
+  "word": "arbre",
+  "sound": "arbr",
+  "picture": "🌳",
+  "meaning": "tree"
+ },
+ {
   "lang": "zh",
   "word": "大人",
   "sound": "dàrén",

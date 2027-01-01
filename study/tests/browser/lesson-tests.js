@@ -189,7 +189,7 @@
       assert(card.querySelector(".trace-guide").textContent === first, "round again");
     });
     test("the Magic pencil is linked, on this lesson's own alphabet", async () => {
-      const key = { tamil: "ta", hindi: "hi", sanskrit: "sa", spanish: "es", german: "de", mandarin: "zh" }[F.COUNT_BASE.split("/").pop()];
+      const key = { tamil: "ta", hindi: "hi", sanskrit: "sa", spanish: "es", german: "de", french: "fr", mandarin: "zh" }[F.COUNT_BASE.split("/").pop()];
       for (const scene of ["pencil", "c1write", "c2write"]) {
         await go(scene);
         const link = $$("#log .pencil-link a").pop();

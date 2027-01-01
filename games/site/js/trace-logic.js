@@ -392,7 +392,7 @@
   // sentences that belong together: `parts`, one { text, about } each) or
   // book (a question and a hint for each word and sentence; the answer is what you write).
   const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-  const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["zh", "中文"]];
+  const LANGS = [["en", "English"], ["ta", "தமிழ்"], ["hi", "हिन्दी"], ["sa", "संस्कृतम्"], ["es", "español"], ["de", "Deutsch"], ["fr", "français"], ["zh", "中文"]];
   const KINDS = [["letters", "🔤 Letters"], ["words", "🐱 Words"], ["lines", "💬 Sentences"], ["paras", "📝 Paragraphs"], ["book", "📖 Book"], ["tales", "📚 Stories"]];
   function sets({ words, letters, spell, lines, paras = [], book, tales = [], shelves = [], taught = [] }) {
     const english = (which) => words.map((r) => ({ letter: r[which], word: r.word, say: `${r[which]} is for ${r.word} ${r.picture}` }));

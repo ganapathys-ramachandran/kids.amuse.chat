@@ -4,7 +4,7 @@ start: start
 narrator: idly
 count: /study/mandarin
 widgets: zhPencil | zhWrite | zhVowels | zhWrite2 | zhConsonants | zhJoins | zhHello | zhNumbers | zhAnimals | zhFamily | zhColours | zhTalk | zhActions | zhQuestions | zhTime | zhJoining | zhStory | zhPoem | zhBody | mixEasy | mixMiddle | mixHigh
-order: 6
+order: 7
 page: mandarin
 pageTitle: Lesson 5: Mandarin
 description: A little Mandarin school on Amuse in three levels, Elementary, Middle and High: draw the first characters, read first words, make sentences, then read a 2,000-year-old story and a moon poem by Li Bai. Free for kids, no sign-up.

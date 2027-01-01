@@ -166,6 +166,33 @@
   "meaning": "it is raining today / the frogs are singing / my umbrella is red / come, let us hop"
  },
  {
+  "lang": "fr",
+  "key": "me",
+  "title": "Moi",
+  "picture": "🙋",
+  "text": "Je m'appelle Meena. / J'ai un petit frère. / Ma maison est petite. / Nous aimons lire.",
+  "sound": "zhuh mah pel meena / zhay uhn puh tee frair / mah may zohn eh puh teet / noo zay mohn leer",
+  "meaning": "my name is Meena / I have a little brother / my house is small / we like to read"
+ },
+ {
+  "lang": "fr",
+  "key": "cat",
+  "title": "Mon chat",
+  "picture": "🐱",
+  "text": "C'est mon chat. / Il est petit et noir. / Il aime jouer. / Maintenant, il dort.",
+  "sound": "say mohn shah / eel eh puh tee ay nwahr / eel ehm zhoo ay / man tuh nahn, eel dor",
+  "meaning": "this is my cat / he is small and black / he likes to play / now he is asleep"
+ },
+ {
+  "lang": "fr",
+  "key": "rain",
+  "title": "Un jour de pluie",
+  "picture": "🌧️",
+  "text": "Il pleut. / Les grenouilles chantent. / Mon parapluie est rouge. / Viens, on saute!",
+  "sound": "eel pluh / lay gruh noo ee shahnt / mohn pah rah plew ee eh roozh / vyan, ohn soht",
+  "meaning": "it is raining / the frogs are singing / my umbrella is red / come, let us jump"
+ },
+ {
   "lang": "zh",
   "key": "me",
   "title": "我",

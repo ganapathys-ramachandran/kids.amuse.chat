@@ -2304,6 +2304,416 @@
   "meaning": "-"
  },
  {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "a",
+  "sound": "ah",
+  "word": "sac",
+  "wordsound": "sak",
+  "emoji": "🎒",
+  "meaning": "bag"
+ },
+ {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "e",
+  "sound": "uh",
+  "word": "cheval",
+  "wordsound": "shuhval",
+  "emoji": "🐴",
+  "meaning": "horse"
+ },
+ {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "é",
+  "sound": "ay",
+  "word": "étoile",
+  "wordsound": "aytwahl",
+  "emoji": "⭐",
+  "meaning": "star"
+ },
+ {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "è",
+  "sound": "eh",
+  "word": "chèvre",
+  "wordsound": "shehvr",
+  "emoji": "🐐",
+  "meaning": "goat"
+ },
+ {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "i",
+  "sound": "ee",
+  "word": "lit",
+  "wordsound": "lee",
+  "emoji": "🛏️",
+  "meaning": "bed"
+ },
+ {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "o",
+  "sound": "oh",
+  "word": "moto",
+  "wordsound": "mohtoh",
+  "emoji": "🏍️",
+  "meaning": "motorbike"
+ },
+ {
+  "lang": "fr",
+  "set": "vowels",
+  "letter": "u",
+  "sound": "ew",
+  "word": "lune",
+  "wordsound": "lewn",
+  "emoji": "🌙",
+  "meaning": "moon"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "b",
+  "sound": "b",
+  "word": "bateau",
+  "wordsound": "bahtoh",
+  "emoji": "⛵",
+  "meaning": "boat"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "c",
+  "sound": "k",
+  "word": "carotte",
+  "wordsound": "kahrot",
+  "emoji": "🥕",
+  "meaning": "carrot"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "ç",
+  "sound": "s",
+  "word": "garçon",
+  "wordsound": "garsohn",
+  "emoji": "👦",
+  "meaning": "boy"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "d",
+  "sound": "d",
+  "word": "dé",
+  "wordsound": "day",
+  "emoji": "🎲",
+  "meaning": "dice"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "f",
+  "sound": "f",
+  "word": "fleur",
+  "wordsound": "flur",
+  "emoji": "🌸",
+  "meaning": "flower"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "g",
+  "sound": "g",
+  "word": "gâteau",
+  "wordsound": "gahtoh",
+  "emoji": "🎂",
+  "meaning": "cake"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "h",
+  "sound": "silent",
+  "word": "hibou",
+  "wordsound": "eeboo",
+  "emoji": "🦉",
+  "meaning": "owl"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "j",
+  "sound": "zh",
+  "word": "jus",
+  "wordsound": "zhew",
+  "emoji": "🧃",
+  "meaning": "juice"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "k",
+  "sound": "k",
+  "word": "koala",
+  "wordsound": "koala",
+  "emoji": "🐨",
+  "meaning": "koala"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "l",
+  "sound": "l",
+  "word": "livre",
+  "wordsound": "leevr",
+  "emoji": "📖",
+  "meaning": "book"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "m",
+  "sound": "m",
+  "word": "maison",
+  "wordsound": "mayzohn",
+  "emoji": "🏠",
+  "meaning": "house"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "n",
+  "sound": "n",
+  "word": "nuage",
+  "wordsound": "newahzh",
+  "emoji": "☁️",
+  "meaning": "cloud"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "p",
+  "sound": "p",
+  "word": "pomme",
+  "wordsound": "pom",
+  "emoji": "🍎",
+  "meaning": "apple"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "q",
+  "sound": "k",
+  "word": "coq",
+  "wordsound": "kok",
+  "emoji": "🐓",
+  "meaning": "rooster"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "r",
+  "sound": "r",
+  "word": "robot",
+  "wordsound": "rohboh",
+  "emoji": "🤖",
+  "meaning": "robot"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "s",
+  "sound": "s",
+  "word": "soleil",
+  "wordsound": "sohlay",
+  "emoji": "☀️",
+  "meaning": "sun"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "t",
+  "sound": "t",
+  "word": "tortue",
+  "wordsound": "tortew",
+  "emoji": "🐢",
+  "meaning": "tortoise"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "v",
+  "sound": "v",
+  "word": "vélo",
+  "wordsound": "vayloh",
+  "emoji": "🚲",
+  "meaning": "bicycle"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "w",
+  "sound": "w",
+  "word": "kiwi",
+  "wordsound": "keewee",
+  "emoji": "🥝",
+  "meaning": "kiwi"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "x",
+  "sound": "ks",
+  "word": "taxi",
+  "wordsound": "taksee",
+  "emoji": "🚕",
+  "meaning": "taxi"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "y",
+  "sound": "y",
+  "word": "yoyo",
+  "wordsound": "yohyoh",
+  "emoji": "🪀",
+  "meaning": "yo-yo"
+ },
+ {
+  "lang": "fr",
+  "set": "consonants",
+  "letter": "z",
+  "sound": "z",
+  "word": "zèbre",
+  "wordsound": "zehbr",
+  "emoji": "🦓",
+  "meaning": "zebra"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "ou",
+  "sound": "oo",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "oi",
+  "sound": "wah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "au",
+  "sound": "oh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "ai",
+  "sound": "eh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "on",
+  "sound": "ohn",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "an",
+  "sound": "ahn",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "cha",
+  "sound": "shah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "gne",
+  "sound": "nyuh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "que",
+  "sound": "kuh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "ge",
+  "sound": "zhuh",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "ca",
+  "sound": "kah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
+  "lang": "fr",
+  "set": "joins",
+  "letter": "ça",
+  "sound": "sah",
+  "word": "-",
+  "wordsound": "-",
+  "emoji": "-",
+  "meaning": "-"
+ },
+ {
   "lang": "zh",
   "set": "vowels",
   "letter": "人",

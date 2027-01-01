@@ -3284,6 +3284,662 @@
   "meaning": "leg"
  },
  {
+  "lang": "fr",
+  "set": "hello",
+  "word": "bonjour",
+  "sound": "bohn zhoor",
+  "emoji": "👋",
+  "meaning": "hello"
+ },
+ {
+  "lang": "fr",
+  "set": "hello",
+  "word": "merci",
+  "sound": "mair see",
+  "emoji": "💛",
+  "meaning": "thank you"
+ },
+ {
+  "lang": "fr",
+  "set": "hello",
+  "word": "oui",
+  "sound": "wee",
+  "emoji": "👍",
+  "meaning": "yes"
+ },
+ {
+  "lang": "fr",
+  "set": "hello",
+  "word": "non",
+  "sound": "nohn",
+  "emoji": "✋",
+  "meaning": "no"
+ },
+ {
+  "lang": "fr",
+  "set": "hello",
+  "word": "maman",
+  "sound": "mah mahn",
+  "emoji": "👩",
+  "meaning": "mother"
+ },
+ {
+  "lang": "fr",
+  "set": "hello",
+  "word": "papa",
+  "sound": "pah pah",
+  "emoji": "👨",
+  "meaning": "father"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "un",
+  "sound": "uhn",
+  "emoji": "1️⃣",
+  "meaning": "one"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "deux",
+  "sound": "duh",
+  "emoji": "2️⃣",
+  "meaning": "two"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "trois",
+  "sound": "trwah",
+  "emoji": "3️⃣",
+  "meaning": "three"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "quatre",
+  "sound": "katr",
+  "emoji": "4️⃣",
+  "meaning": "four"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "cinq",
+  "sound": "sank",
+  "emoji": "5️⃣",
+  "meaning": "five"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "six",
+  "sound": "sees",
+  "emoji": "6️⃣",
+  "meaning": "six"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "sept",
+  "sound": "set",
+  "emoji": "7️⃣",
+  "meaning": "seven"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "huit",
+  "sound": "weet",
+  "emoji": "8️⃣",
+  "meaning": "eight"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "neuf",
+  "sound": "nuhf",
+  "emoji": "9️⃣",
+  "meaning": "nine"
+ },
+ {
+  "lang": "fr",
+  "set": "numbers",
+  "word": "dix",
+  "sound": "dees",
+  "emoji": "🔟",
+  "meaning": "ten"
+ },
+ {
+  "lang": "fr",
+  "set": "animals",
+  "word": "chien",
+  "sound": "shyan",
+  "emoji": "🐶",
+  "meaning": "dog"
+ },
+ {
+  "lang": "fr",
+  "set": "animals",
+  "word": "chat",
+  "sound": "shah",
+  "emoji": "🐱",
+  "meaning": "cat"
+ },
+ {
+  "lang": "fr",
+  "set": "animals",
+  "word": "éléphant",
+  "sound": "ay lay fahn",
+  "emoji": "🐘",
+  "meaning": "elephant"
+ },
+ {
+  "lang": "fr",
+  "set": "animals",
+  "word": "vache",
+  "sound": "vash",
+  "emoji": "🐄",
+  "meaning": "cow"
+ },
+ {
+  "lang": "fr",
+  "set": "animals",
+  "word": "paon",
+  "sound": "pahn",
+  "emoji": "🦚",
+  "meaning": "peacock"
+ },
+ {
+  "lang": "fr",
+  "set": "animals",
+  "word": "poisson",
+  "sound": "pwah sohn",
+  "emoji": "🐟",
+  "meaning": "fish"
+ },
+ {
+  "lang": "fr",
+  "set": "family",
+  "word": "grand-père",
+  "sound": "grahn pair",
+  "emoji": "👴",
+  "meaning": "grandfather"
+ },
+ {
+  "lang": "fr",
+  "set": "family",
+  "word": "grand-mère",
+  "sound": "grahn mair",
+  "emoji": "👵",
+  "meaning": "grandmother"
+ },
+ {
+  "lang": "fr",
+  "set": "family",
+  "word": "grand frère",
+  "sound": "grahn frair",
+  "emoji": "👦",
+  "meaning": "big brother"
+ },
+ {
+  "lang": "fr",
+  "set": "family",
+  "word": "grande sœur",
+  "sound": "grahnd sur",
+  "emoji": "👧",
+  "meaning": "big sister"
+ },
+ {
+  "lang": "fr",
+  "set": "family",
+  "word": "bébé",
+  "sound": "bay bay",
+  "emoji": "👶",
+  "meaning": "baby"
+ },
+ {
+  "lang": "fr",
+  "set": "family",
+  "word": "ami",
+  "sound": "ah mee",
+  "emoji": "🤝",
+  "meaning": "friend"
+ },
+ {
+  "lang": "fr",
+  "set": "colours",
+  "word": "rouge",
+  "sound": "roozh",
+  "emoji": "🔴",
+  "meaning": "red"
+ },
+ {
+  "lang": "fr",
+  "set": "colours",
+  "word": "jaune",
+  "sound": "zhohn",
+  "emoji": "🟡",
+  "meaning": "yellow"
+ },
+ {
+  "lang": "fr",
+  "set": "colours",
+  "word": "vert",
+  "sound": "vair",
+  "emoji": "🟢",
+  "meaning": "green"
+ },
+ {
+  "lang": "fr",
+  "set": "colours",
+  "word": "bleu",
+  "sound": "bluh",
+  "emoji": "🔵",
+  "meaning": "blue"
+ },
+ {
+  "lang": "fr",
+  "set": "colours",
+  "word": "blanc",
+  "sound": "blahn",
+  "emoji": "⚪",
+  "meaning": "white"
+ },
+ {
+  "lang": "fr",
+  "set": "colours",
+  "word": "noir",
+  "sound": "nwahr",
+  "emoji": "⚫",
+  "meaning": "black"
+ },
+ {
+  "lang": "fr",
+  "set": "talk",
+  "word": "Qu'est-ce que c'est?",
+  "sound": "kess kuh say?",
+  "emoji": "❓",
+  "meaning": "what is this?"
+ },
+ {
+  "lang": "fr",
+  "set": "talk",
+  "word": "C'est un chat",
+  "sound": "say tuhn shah",
+  "emoji": "🐱",
+  "meaning": "this is a cat"
+ },
+ {
+  "lang": "fr",
+  "set": "talk",
+  "word": "Je m'appelle Meena",
+  "sound": "zhuh mah pel meena",
+  "emoji": "🙋",
+  "meaning": "my name is Meena"
+ },
+ {
+  "lang": "fr",
+  "set": "talk",
+  "word": "Comment ça va?",
+  "sound": "koh mahn sah vah?",
+  "emoji": "🙂",
+  "meaning": "how are you?"
+ },
+ {
+  "lang": "fr",
+  "set": "talk",
+  "word": "Je veux de l'eau",
+  "sound": "zhuh vuh duh loh",
+  "emoji": "💧",
+  "meaning": "I want water"
+ },
+ {
+  "lang": "fr",
+  "set": "talk",
+  "word": "Viens, on joue",
+  "sound": "vyan, ohn zhoo",
+  "emoji": "⚽",
+  "meaning": "come, let's play"
+ },
+ {
+  "lang": "fr",
+  "set": "actions",
+  "word": "Je lis",
+  "sound": "zhuh lee",
+  "emoji": "📖",
+  "meaning": "I read"
+ },
+ {
+  "lang": "fr",
+  "set": "actions",
+  "word": "J'écris",
+  "sound": "zhay kree",
+  "emoji": "✍️",
+  "meaning": "I write"
+ },
+ {
+  "lang": "fr",
+  "set": "actions",
+  "word": "Je mange",
+  "sound": "zhuh mahnzh",
+  "emoji": "🍽️",
+  "meaning": "I eat"
+ },
+ {
+  "lang": "fr",
+  "set": "actions",
+  "word": "Je bois",
+  "sound": "zhuh bwah",
+  "emoji": "🥛",
+  "meaning": "I drink"
+ },
+ {
+  "lang": "fr",
+  "set": "actions",
+  "word": "Je cours",
+  "sound": "zhuh koor",
+  "emoji": "🏃",
+  "meaning": "I run"
+ },
+ {
+  "lang": "fr",
+  "set": "actions",
+  "word": "Je chante",
+  "sound": "zhuh shahnt",
+  "emoji": "🎤",
+  "meaning": "I sing"
+ },
+ {
+  "lang": "fr",
+  "set": "questions",
+  "word": "qui",
+  "sound": "kee",
+  "emoji": "🧑",
+  "meaning": "who"
+ },
+ {
+  "lang": "fr",
+  "set": "questions",
+  "word": "où",
+  "sound": "oo",
+  "emoji": "📍",
+  "meaning": "where"
+ },
+ {
+  "lang": "fr",
+  "set": "questions",
+  "word": "quand",
+  "sound": "kahn",
+  "emoji": "⏰",
+  "meaning": "when"
+ },
+ {
+  "lang": "fr",
+  "set": "questions",
+  "word": "pourquoi",
+  "sound": "poor kwah",
+  "emoji": "🤔",
+  "meaning": "why"
+ },
+ {
+  "lang": "fr",
+  "set": "questions",
+  "word": "combien",
+  "sound": "kohm byan",
+  "emoji": "🔢",
+  "meaning": "how many"
+ },
+ {
+  "lang": "fr",
+  "set": "questions",
+  "word": "lequel",
+  "sound": "luh kel",
+  "emoji": "👉",
+  "meaning": "which one"
+ },
+ {
+  "lang": "fr",
+  "set": "time",
+  "word": "Hier, j'ai joué",
+  "sound": "yair, zhay zhoo ay",
+  "emoji": "⏪",
+  "meaning": "yesterday I played"
+ },
+ {
+  "lang": "fr",
+  "set": "time",
+  "word": "Aujourd'hui, je joue",
+  "sound": "oh zhoor dwee, zhuh zhoo",
+  "emoji": "⚽",
+  "meaning": "today I am playing"
+ },
+ {
+  "lang": "fr",
+  "set": "time",
+  "word": "Demain, je jouerai",
+  "sound": "duh man, zhuh zhoo ray",
+  "emoji": "⏩",
+  "meaning": "tomorrow I will play"
+ },
+ {
+  "lang": "fr",
+  "set": "time",
+  "word": "Hier, j'ai lu",
+  "sound": "yair, zhay lew",
+  "emoji": "📕",
+  "meaning": "yesterday I read"
+ },
+ {
+  "lang": "fr",
+  "set": "time",
+  "word": "Aujourd'hui, je lis",
+  "sound": "oh zhoor dwee, zhuh lee",
+  "emoji": "📖",
+  "meaning": "today I am reading"
+ },
+ {
+  "lang": "fr",
+  "set": "time",
+  "word": "Demain, je lirai",
+  "sound": "duh man, zhuh lee ray",
+  "emoji": "🔖",
+  "meaning": "tomorrow I will read"
+ },
+ {
+  "lang": "fr",
+  "set": "joining",
+  "word": "mais",
+  "sound": "meh",
+  "emoji": "↩️",
+  "meaning": "but"
+ },
+ {
+  "lang": "fr",
+  "set": "joining",
+  "word": "donc",
+  "sound": "dohnk",
+  "emoji": "➡️",
+  "meaning": "so"
+ },
+ {
+  "lang": "fr",
+  "set": "joining",
+  "word": "parce que",
+  "sound": "parss kuh",
+  "emoji": "💡",
+  "meaning": "because"
+ },
+ {
+  "lang": "fr",
+  "set": "joining",
+  "word": "après",
+  "sound": "ah preh",
+  "emoji": "⏭️",
+  "meaning": "after that"
+ },
+ {
+  "lang": "fr",
+  "set": "joining",
+  "word": "ou",
+  "sound": "oo",
+  "emoji": "🔀",
+  "meaning": "or"
+ },
+ {
+  "lang": "fr",
+  "set": "joining",
+  "word": "peut-être",
+  "sound": "puh tetr",
+  "emoji": "🤷",
+  "meaning": "maybe"
+ },
+ {
+  "lang": "fr",
+  "set": "story",
+  "word": "Le corbeau a un fromage",
+  "sound": "luh kor boh ah uhn froh mahzh",
+  "emoji": "🧀",
+  "meaning": "the crow has a cheese"
+ },
+ {
+  "lang": "fr",
+  "set": "story",
+  "word": "Le renard a faim",
+  "sound": "luh ruh nar ah fan",
+  "emoji": "🦊",
+  "meaning": "the fox is hungry"
+ },
+ {
+  "lang": "fr",
+  "set": "story",
+  "word": "Tu es si beau, dit-il",
+  "sound": "tew ay see boh, dee teel",
+  "emoji": "🥰",
+  "meaning": "you are so beautiful, he says"
+ },
+ {
+  "lang": "fr",
+  "set": "story",
+  "word": "Le corbeau chante",
+  "sound": "luh kor boh shahnt",
+  "emoji": "🎶",
+  "meaning": "the crow sings"
+ },
+ {
+  "lang": "fr",
+  "set": "story",
+  "word": "Le fromage tombe",
+  "sound": "luh froh mahzh tohnb",
+  "emoji": "⬇️",
+  "meaning": "the cheese falls"
+ },
+ {
+  "lang": "fr",
+  "set": "story",
+  "word": "Le renard mange",
+  "sound": "luh ruh nar mahnzh",
+  "emoji": "😋",
+  "meaning": "the fox eats"
+ },
+ {
+  "lang": "fr",
+  "set": "poem",
+  "word": "ciel",
+  "sound": "syel",
+  "emoji": "🌌",
+  "meaning": "sky"
+ },
+ {
+  "lang": "fr",
+  "set": "poem",
+  "word": "toit",
+  "sound": "twah",
+  "emoji": "🏠",
+  "meaning": "roof"
+ },
+ {
+  "lang": "fr",
+  "set": "poem",
+  "word": "arbre",
+  "sound": "arbr",
+  "emoji": "🌳",
+  "meaning": "tree"
+ },
+ {
+  "lang": "fr",
+  "set": "poem",
+  "word": "cloche",
+  "sound": "klosh",
+  "emoji": "🔔",
+  "meaning": "bell"
+ },
+ {
+  "lang": "fr",
+  "set": "poem",
+  "word": "oiseau",
+  "sound": "wah zoh",
+  "emoji": "🐦",
+  "meaning": "bird"
+ },
+ {
+  "lang": "fr",
+  "set": "poem",
+  "word": "calme",
+  "sound": "kalm",
+  "emoji": "😌",
+  "meaning": "calm"
+ },
+ {
+  "lang": "fr",
+  "set": "body",
+  "word": "œil",
+  "sound": "uh ee",
+  "emoji": "👁️",
+  "meaning": "eye"
+ },
+ {
+  "lang": "fr",
+  "set": "body",
+  "word": "oreille",
+  "sound": "oh ray",
+  "emoji": "👂",
+  "meaning": "ear"
+ },
+ {
+  "lang": "fr",
+  "set": "body",
+  "word": "nez",
+  "sound": "nay",
+  "emoji": "👃",
+  "meaning": "nose"
+ },
+ {
+  "lang": "fr",
+  "set": "body",
+  "word": "bouche",
+  "sound": "boosh",
+  "emoji": "👄",
+  "meaning": "mouth"
+ },
+ {
+  "lang": "fr",
+  "set": "body",
+  "word": "main",
+  "sound": "man",
+  "emoji": "✋",
+  "meaning": "hand"
+ },
+ {
+  "lang": "fr",
+  "set": "body",
+  "word": "jambe",
+  "sound": "zhahnb",
+  "emoji": "🦵",
+  "meaning": "leg"
+ },
+ {
   "lang": "zh",
   "set": "hello",
   "word": "你好",

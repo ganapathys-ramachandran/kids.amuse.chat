@@ -95,6 +95,18 @@ question in `trace-book.md`. `sound` is `-` in English. A fluent reader is welco
 | de | Stern | shtern | ⭐ | star |
 | de | Apfel | apfel | 🍎 | apple |
 | de | Katze | katseh | 🐱 | cat |
+| fr | chat | shah | 🐱 | cat |
+| fr | chien | shyan | 🐶 | dog |
+| fr | vache | vash | 🐄 | cow |
+| fr | soleil | soh lay | ☀️ | sun |
+| fr | lune | lewn | 🌙 | moon |
+| fr | pain | pan | 🍞 | bread |
+| fr | poisson | pwah sohn | 🐟 | fish |
+| fr | maison | may zohn | 🏠 | house |
+| fr | eau | oh | 💧 | water |
+| fr | fleur | flur | 🌸 | flower |
+| fr | livre | leevr | 📖 | book |
+| fr | arbre | arbr | 🌳 | tree |
 | zh | 大人 | dàrén | 🧑 | grown-up |
 | zh | 大山 | dàshān | ⛰️ | big mountain |
 | zh | 火山 | huǒshān | 🌋 | volcano |

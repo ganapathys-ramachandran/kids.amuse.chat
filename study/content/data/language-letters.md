@@ -5,8 +5,8 @@ name: language-letters
 # Letters for the language lessons
 
 Used by the letter games and the tracing card in the Tamil (`ta`), Hindi (`hi`),
-Sanskrit (`sa`), Spanish (`es`), German (`de`) and Mandarin (`zh`) lessons. Sets:
-`vowels`, `consonants` and `joins` (a consonant with each vowel sign; in Spanish and German, letter teams; in Mandarin,
+Sanskrit (`sa`), Spanish (`es`), German (`de`), French (`fr`) and Mandarin (`zh`) lessons. Sets:
+`vowels`, `consonants` and `joins` (a consonant with each vowel sign; in Spanish, German and French, letter teams; in Mandarin,
 two pictures in one character). Mandarin has characters, not letters: `vowels` are the first eight, `consonants` the next sixteen, sounds are
 pinyin, and the word is the character itself). Each word has the letter in it; `-` means no
 easy word. `sound` is a simple guide for English readers, so two letters can share one (ट and त are both "ta").
@@ -244,6 +244,47 @@ A fluent reader is welcome to check and fix.
 | de | joins | tz | ts | - | - | - | - |
 | de | joins | zw | tsv | - | - | - | - |
 | de | joins | tsch | tch | - | - | - | - |
+| fr | vowels | a | ah | sac | sak | 🎒 | bag |
+| fr | vowels | e | uh | cheval | shuhval | 🐴 | horse |
+| fr | vowels | é | ay | étoile | aytwahl | ⭐ | star |
+| fr | vowels | è | eh | chèvre | shehvr | 🐐 | goat |
+| fr | vowels | i | ee | lit | lee | 🛏️ | bed |
+| fr | vowels | o | oh | moto | mohtoh | 🏍️ | motorbike |
+| fr | vowels | u | ew | lune | lewn | 🌙 | moon |
+| fr | consonants | b | b | bateau | bahtoh | ⛵ | boat |
+| fr | consonants | c | k | carotte | kahrot | 🥕 | carrot |
+| fr | consonants | ç | s | garçon | garsohn | 👦 | boy |
+| fr | consonants | d | d | dé | day | 🎲 | dice |
+| fr | consonants | f | f | fleur | flur | 🌸 | flower |
+| fr | consonants | g | g | gâteau | gahtoh | 🎂 | cake |
+| fr | consonants | h | silent | hibou | eeboo | 🦉 | owl |
+| fr | consonants | j | zh | jus | zhew | 🧃 | juice |
+| fr | consonants | k | k | koala | koala | 🐨 | koala |
+| fr | consonants | l | l | livre | leevr | 📖 | book |
+| fr | consonants | m | m | maison | mayzohn | 🏠 | house |
+| fr | consonants | n | n | nuage | newahzh | ☁️ | cloud |
+| fr | consonants | p | p | pomme | pom | 🍎 | apple |
+| fr | consonants | q | k | coq | kok | 🐓 | rooster |
+| fr | consonants | r | r | robot | rohboh | 🤖 | robot |
+| fr | consonants | s | s | soleil | sohlay | ☀️ | sun |
+| fr | consonants | t | t | tortue | tortew | 🐢 | tortoise |
+| fr | consonants | v | v | vélo | vayloh | 🚲 | bicycle |
+| fr | consonants | w | w | kiwi | keewee | 🥝 | kiwi |
+| fr | consonants | x | ks | taxi | taksee | 🚕 | taxi |
+| fr | consonants | y | y | yoyo | yohyoh | 🪀 | yo-yo |
+| fr | consonants | z | z | zèbre | zehbr | 🦓 | zebra |
+| fr | joins | ou | oo | - | - | - | - |
+| fr | joins | oi | wah | - | - | - | - |
+| fr | joins | au | oh | - | - | - | - |
+| fr | joins | ai | eh | - | - | - | - |
+| fr | joins | on | ohn | - | - | - | - |
+| fr | joins | an | ahn | - | - | - | - |
+| fr | joins | cha | shah | - | - | - | - |
+| fr | joins | gne | nyuh | - | - | - | - |
+| fr | joins | que | kuh | - | - | - | - |
+| fr | joins | ge | zhuh | - | - | - | - |
+| fr | joins | ca | kah | - | - | - | - |
+| fr | joins | ça | sah | - | - | - | - |
 | zh | vowels | 人 | rén | 人 | rén | 🧑 | person |
 | zh | vowels | 口 | kǒu | 口 | kǒu | 👄 | mouth |
 | zh | vowels | 日 | rì | 日 | rì | ☀️ | sun |

@@ -2,11 +2,11 @@
 // A voice that works over the internet would send the words away, so those are never used. No voice for a language: no sound.
 (function (root) {
   "use strict";
-  const CLEAR = /samantha|karen|daniel|rishi|tara|m[oó]nica|paulina|anna|lekha|vani|tingting|meijia|google|microsoft/i;
+  const CLEAR = /samantha|karen|daniel|rishi|tara|m[oó]nica|thomas|am[eé]lie|audrey|marie|paulina|anna|lekha|vani|tingting|meijia|google|microsoft/i;
   const HUMAN = /siri|natural|neural|enhanced|premium/i; // the ones that sound most like a person (user, 2026-12-31: the old one "wasn't sounding human")
   // Some computers list joke voices (bells, bubbles, a whisper) before the clear ones.
   const SILLY = /albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|rocko/i;
-  const HOME = { en: "en-us", es: "es-es", de: "de-de", zh: "zh-cn", ta: "ta-in", hi: "hi-in" };
+  const HOME = { en: "en-us", es: "es-es", de: "de-de", fr: "fr-fr", zh: "zh-cn", ta: "ta-in", hi: "hi-in" };
   const tag = (v) => String(v.lang).toLowerCase().replace(/_/g, "-"); // some phones write ta_IN
 
   // The clearest voice inside this device for a language, or null. Android's "zh-hk" is Cantonese, another language.

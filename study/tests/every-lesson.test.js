@@ -155,7 +155,7 @@ for (const L of lessons) {
 }
 
 // A child who just wants to play: every chapter's game is in the games menus, and each game leads back to them. Coding's hidden games stay hidden; writing isn't one of the games (Magic pencil has its own button). Maths has one more than its chapters: chapter 18's lunch box.
-const PLAY = { maths: 19, science: 18, coding: 13, tamil: 16, hindi: 16, sanskrit: 16, spanish: 16, german: 16, mandarin: 16 };
+const PLAY = { maths: 19, science: 18, coding: 13, tamil: 16, hindi: 16, sanskrit: 16, spanish: 16, german: 16, french: 16, mandarin: 16 };
 for (const L of lessons.filter((x) => PLAY[x.LESSON])) {
   test(`[${L.LESSON}] every chapter's game is in "Let's play a game!", and leads back to the games`, () => {
     const F = L.FLOW;

@@ -73,10 +73,10 @@ test("a wander costs a star, a big scribble costs two, but both still pass", () 
   assert.ok(s.look().done && s.look().stars === 1, JSON.stringify(s.look()));
 });
 
-test("nine alphabets, and words, sentences and a book in all seven languages, each once and with something to say", () => {
+test("ten alphabets, and words, sentences and a book in all eight languages, each once and with something to say", () => {
   const all = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, tales: TALES, shelves: SHELVES, taught: TAUGHT });
   assert.equal(new Set(all.map((s) => s.key)).size, all.length);
-  for (const [kind] of L.KINDS.slice(1, -1)) assert.deepEqual(all.filter((s) => s.kind === kind).map((s) => s.lang), ["en", "ta", "hi", "sa", "es", "de", "zh"], kind);
+  for (const [kind] of L.KINDS.slice(1, -1)) assert.deepEqual(all.filter((s) => s.kind === kind).map((s) => s.lang), ["en", "ta", "hi", "sa", "es", "de", "fr", "zh"], kind);
   for (const s of all.filter((x) => !["letters", "tales", "paras"].includes(x.kind))) {
     assert.ok(s.letters.length >= 5, s.key);
     assert.equal(new Set(s.letters.map((r) => `${r.shelf} ${r.letter}`)).size, s.letters.length, `${s.key}: no repeats on a shelf`);
@@ -86,13 +86,14 @@ test("nine alphabets, and words, sentences and a book in all seven languages, ea
     }
   }
   const sets = all.filter((s) => s.kind === "letters");
-  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "ta", "hi", "sa", "es", "de", "zh"]);
+  assert.deepEqual(sets.map((s) => s.key), ["ABC", "abc", "123", "ta", "hi", "sa", "es", "de", "fr", "zh"]);
   assert.equal(sets[0].letters.map((r) => r.letter).join(""), "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
   assert.equal(sets[1].letters.map((r) => r.letter).join(""), "abcdefghijklmnopqrstuvwxyz");
   assert.equal(sets[2].letters.map((r) => r.letter).join(""), "0123456789");
   assert.equal(sets[6].letters.length, 27, "Spanish has 27 letters");
   assert.equal(sets[7].letters.length, 30, "German has 30: 26, three with dots, and ß");
-  assert.equal(sets[8].letters.length, 24, "the first 24 Chinese characters");
+  assert.equal(sets[8].letters.length, 29, "French has 29 here: 26, and é, è, ç");
+  assert.equal(sets[9].letters.length, 24, "the first 24 Chinese characters");
   for (const s of sets) {
     assert.ok(s.letters.length >= 10, s.key);
     assert.equal(new Set(s.letters.map((r) => r.letter)).size, s.letters.length, `${s.key}: no repeats`);
@@ -316,7 +317,7 @@ test("📝 paragraphs: the same ones in every language, three or four sentences,
   const S = require("../site/js/trace-sheet.js");
   const sets = L.sets({ words: WORDS, letters: LETTERS, spell: SPELL, lines: LINES, paras: PARAS, book: BOOK, shelves: SHELVES, taught: TAUGHT }).filter((s) => s.kind === "paras");
   const keys = sets[0].letters.map((r) => r.key.split("/")[1]);
-  assert.ok(sets.length === 7 && keys.length >= 3);
+  assert.ok(sets.length === 8 && keys.length >= 3);
   for (const r of PARAS) {
     const n = r.text.split(" / ").length;
     assert.ok(n >= 3 && n <= 4, r.text);

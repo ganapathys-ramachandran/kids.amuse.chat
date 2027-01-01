@@ -4,7 +4,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 (tap-to-reply, no real AI, no backend). Started 2026-12-02. Stories live at `/stories/` on the same domain, never a separate one.
 
 ## Stories are Markdown, code is code (user, 2026-12-05: "story as configuration MD files, don't mix code and data")
-- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit,spanish,german,mandarin}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
+- **All lesson copy lives in `content/<subject>/<lesson>/`** (subjects `ai/idly`, `coding/botty`, `maths/vadai`, `science/poori`, `languages/{tamil,hindi,sanskrit,spanish,german,french,mandarin}`; `content/site.md` = site settings): `lesson.md` (front matter settings, `# Characters`,
   `# Story pieces`, `# Secrets` tables, shared `# Scenes`) and `chapter-NN.md` (front matter: chapter,
   title, hub, ends, solved, secrets, words; then `## scene @speaker` blocks). Format: `content/README.md`.
 - `engine/build.py` (repo root, stdlib) validates and writes `site/js/content-<lesson>.js` (data only),
@@ -22,7 +22,7 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
 - **Cards are chosen in a glance** (2026-12-28): `card:` is at most 90 letters (the builder checks), one hook, not a list of topics; two in a row on a phone.
   "New here?" says any lesson can come first, because the numbers looked like steps.
 - `site/index.html`: "Pick a lesson" page. Its only script is `js/visits.js` (footer visit total).
-  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit, Spanish, German, Mandarin). A subject without lessons is a "coming soon" card.
+  Lessons: 1 AI, 2 Coding, 3 Maths, 4 Science, 5 Languages (Tamil, Hindi, Sanskrit, Spanish, German, French, Mandarin). A subject without lessons is a "coming soon" card.
 - Each lesson: its own folder (`site/ai/`, `site/coding/`) and its own `content/<lesson>/`.
 - New pages must be added to `PAGES` in `tests/test_site.py` with their own fixed counter path
   (`/study`, `/study/ai`, `/study/coding`).
@@ -153,6 +153,9 @@ Static site teaching kids (about 8 to 13) how AI works, as a **scripted** chat
   `chat.js`); in the games 🔊 says what the question already tells, and every answer tapped in the language is said (`IdlySay`). Only a voice inside the device, so nothing is sent; without one the word is plain bold.
   Sanskrit: letters only, in a Hindi voice. Stories stay silent until there is a voice that sounds human (user, 2026-12-31: that was the reason for turning it down); `voice.js` takes the most natural voice a device has. Sounds are still written out. Ask a fluent person to check, and to listen.
 - **Sounds a parent can't misread** (user, 2027-01-01: எ "is showing as I", அ "as A"): a lone English letter is read by its name, so letters are *ah, aah, ih, ee, eh, ehh* in Tamil, Hindi and Sanskrit, and ஏ in a Tamil word is *eh* (ஏணி *ehni*, எங்கே *engeh*), never *ae*.
+- **French** (user, 2027-01-01: "Also add French"): `fr`, Poori and Baguette, 16 chapters like the others. Poori puffs up and floats to France (the 1783 balloon with a sheep, a duck and a rooster). Its vowels are 7 (é and è too), ç is a consonant,
+  `joins` are letter teams. u is *ew*, j is *zh*, on/an are *ohn/ahn* (through the nose), e is *uh*. 14 is La Fontaine's crow and fox in our own six lines, 15 the start of Verlaine's "Le ciel est, par-dessus le toit" (1880), 16 "Jacques a dit". No space before ? and !, as in Canada, so Magic pencil
+  never leaves a mark alone. Twelve new shapes in `trace-strokes.md` (à â ç è ê î ô ù û œ, ' and -). Written from general knowledge: a fluent reader's check is welcome.
 - Add a language: copy a lesson folder, add rows to `language-words.md` and `language-letters.md`, its code to `quiz-games.js`, its page to `PAGES`.
 
 - **The first minute** (2026-12-28): Science and Maths had 7 taps and about 260 words before the first game. Science now opens with a guess (magic? breath?

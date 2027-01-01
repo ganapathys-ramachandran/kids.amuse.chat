@@ -419,6 +419,88 @@ English readers. A fluent reader is welcome to check and add more.
 | de | body | Mund | moont | 👄 | mouth |
 | de | body | Hand | hant | ✋ | hand |
 | de | body | Bein | bine | 🦵 | leg |
+| fr | hello | bonjour | bohn zhoor | 👋 | hello |
+| fr | hello | merci | mair see | 💛 | thank you |
+| fr | hello | oui | wee | 👍 | yes |
+| fr | hello | non | nohn | ✋ | no |
+| fr | hello | maman | mah mahn | 👩 | mother |
+| fr | hello | papa | pah pah | 👨 | father |
+| fr | numbers | un | uhn | 1️⃣ | one |
+| fr | numbers | deux | duh | 2️⃣ | two |
+| fr | numbers | trois | trwah | 3️⃣ | three |
+| fr | numbers | quatre | katr | 4️⃣ | four |
+| fr | numbers | cinq | sank | 5️⃣ | five |
+| fr | numbers | six | sees | 6️⃣ | six |
+| fr | numbers | sept | set | 7️⃣ | seven |
+| fr | numbers | huit | weet | 8️⃣ | eight |
+| fr | numbers | neuf | nuhf | 9️⃣ | nine |
+| fr | numbers | dix | dees | 🔟 | ten |
+| fr | animals | chien | shyan | 🐶 | dog |
+| fr | animals | chat | shah | 🐱 | cat |
+| fr | animals | éléphant | ay lay fahn | 🐘 | elephant |
+| fr | animals | vache | vash | 🐄 | cow |
+| fr | animals | paon | pahn | 🦚 | peacock |
+| fr | animals | poisson | pwah sohn | 🐟 | fish |
+| fr | family | grand-père | grahn pair | 👴 | grandfather |
+| fr | family | grand-mère | grahn mair | 👵 | grandmother |
+| fr | family | grand frère | grahn frair | 👦 | big brother |
+| fr | family | grande sœur | grahnd sur | 👧 | big sister |
+| fr | family | bébé | bay bay | 👶 | baby |
+| fr | family | ami | ah mee | 🤝 | friend |
+| fr | colours | rouge | roozh | 🔴 | red |
+| fr | colours | jaune | zhohn | 🟡 | yellow |
+| fr | colours | vert | vair | 🟢 | green |
+| fr | colours | bleu | bluh | 🔵 | blue |
+| fr | colours | blanc | blahn | ⚪ | white |
+| fr | colours | noir | nwahr | ⚫ | black |
+| fr | talk | Qu'est-ce que c'est? | kess kuh say? | ❓ | what is this? |
+| fr | talk | C'est un chat | say tuhn shah | 🐱 | this is a cat |
+| fr | talk | Je m'appelle Meena | zhuh mah pel meena | 🙋 | my name is Meena |
+| fr | talk | Comment ça va? | koh mahn sah vah? | 🙂 | how are you? |
+| fr | talk | Je veux de l'eau | zhuh vuh duh loh | 💧 | I want water |
+| fr | talk | Viens, on joue | vyan, ohn zhoo | ⚽ | come, let's play |
+| fr | actions | Je lis | zhuh lee | 📖 | I read |
+| fr | actions | J'écris | zhay kree | ✍️ | I write |
+| fr | actions | Je mange | zhuh mahnzh | 🍽️ | I eat |
+| fr | actions | Je bois | zhuh bwah | 🥛 | I drink |
+| fr | actions | Je cours | zhuh koor | 🏃 | I run |
+| fr | actions | Je chante | zhuh shahnt | 🎤 | I sing |
+| fr | questions | qui | kee | 🧑 | who |
+| fr | questions | où | oo | 📍 | where |
+| fr | questions | quand | kahn | ⏰ | when |
+| fr | questions | pourquoi | poor kwah | 🤔 | why |
+| fr | questions | combien | kohm byan | 🔢 | how many |
+| fr | questions | lequel | luh kel | 👉 | which one |
+| fr | time | Hier, j'ai joué | yair, zhay zhoo ay | ⏪ | yesterday I played |
+| fr | time | Aujourd'hui, je joue | oh zhoor dwee, zhuh zhoo | ⚽ | today I am playing |
+| fr | time | Demain, je jouerai | duh man, zhuh zhoo ray | ⏩ | tomorrow I will play |
+| fr | time | Hier, j'ai lu | yair, zhay lew | 📕 | yesterday I read |
+| fr | time | Aujourd'hui, je lis | oh zhoor dwee, zhuh lee | 📖 | today I am reading |
+| fr | time | Demain, je lirai | duh man, zhuh lee ray | 🔖 | tomorrow I will read |
+| fr | joining | mais | meh | ↩️ | but |
+| fr | joining | donc | dohnk | ➡️ | so |
+| fr | joining | parce que | parss kuh | 💡 | because |
+| fr | joining | après | ah preh | ⏭️ | after that |
+| fr | joining | ou | oo | 🔀 | or |
+| fr | joining | peut-être | puh tetr | 🤷 | maybe |
+| fr | story | Le corbeau a un fromage | luh kor boh ah uhn froh mahzh | 🧀 | the crow has a cheese |
+| fr | story | Le renard a faim | luh ruh nar ah fan | 🦊 | the fox is hungry |
+| fr | story | Tu es si beau, dit-il | tew ay see boh, dee teel | 🥰 | you are so beautiful, he says |
+| fr | story | Le corbeau chante | luh kor boh shahnt | 🎶 | the crow sings |
+| fr | story | Le fromage tombe | luh froh mahzh tohnb | ⬇️ | the cheese falls |
+| fr | story | Le renard mange | luh ruh nar mahnzh | 😋 | the fox eats |
+| fr | poem | ciel | syel | 🌌 | sky |
+| fr | poem | toit | twah | 🏠 | roof |
+| fr | poem | arbre | arbr | 🌳 | tree |
+| fr | poem | cloche | klosh | 🔔 | bell |
+| fr | poem | oiseau | wah zoh | 🐦 | bird |
+| fr | poem | calme | kalm | 😌 | calm |
+| fr | body | œil | uh ee | 👁️ | eye |
+| fr | body | oreille | oh ray | 👂 | ear |
+| fr | body | nez | nay | 👃 | nose |
+| fr | body | bouche | boosh | 👄 | mouth |
+| fr | body | main | man | ✋ | hand |
+| fr | body | jambe | zhahnb | 🦵 | leg |
 | zh | hello | 你好 | nǐ hǎo | 👋 | hello |
 | zh | hello | 谢谢 | xièxie | 💛 | thank you |
 | zh | hello | 是 | shì | 👍 | yes |

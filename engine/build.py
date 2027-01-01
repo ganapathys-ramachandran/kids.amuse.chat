@@ -621,7 +621,7 @@ def chats_for(part: Path) -> dict[Path, str]:
     return out
 
 
-PENCIL_LANGS = ("en", "ta", "hi", "sa", "es", "de", "zh")  # the languages the Magic pencil can write
+PENCIL_LANGS = ("en", "ta", "hi", "sa", "es", "de", "fr", "zh")  # the languages the Magic pencil can write
 
 
 def riddle_of(meta: dict, where: str) -> dict | None:

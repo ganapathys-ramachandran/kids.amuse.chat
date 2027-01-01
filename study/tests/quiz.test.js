@@ -12,10 +12,10 @@ function seeded(seed) {
   let s = seed % 2147483647 || 1;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
-const SCRIPT = { ta: "\\u0B80-\\u0BFF", hi: "\\u0900-\\u097F", sa: "\\u0900-\\u097F", es: "A-Za-zÁÉÍÓÚáéíóúüñ", de: "A-Za-zÄÖÜäöüß", zh: "\\u4E00-\\u9FFF" };
+const SCRIPT = { ta: "\\u0B80-\\u0BFF", hi: "\\u0900-\\u097F", sa: "\\u0900-\\u097F", es: "A-Za-zÁÉÍÓÚáéíóúüñ", de: "A-Za-zÄÖÜäöüß", fr: "A-Za-zÀ-ÿœ'\\-", zh: "\\u4E00-\\u9FFF" };
 // How sounds are written: plain letters, or pinyin with its tone marks for Mandarin.
 const SOUND = (l) => (l === "zh" ? "a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ" : "a-z");
-const LESSONS = [["tamil", "ta"], ["hindi", "hi"], ["sanskrit", "sa"], ["spanish", "es"], ["german", "de"], ["mandarin", "zh"]];
+const LESSONS = [["tamil", "ta"], ["hindi", "hi"], ["sanskrit", "sa"], ["spanish", "es"], ["german", "de"], ["french", "fr"], ["mandarin", "zh"]];
 const right = (r) => r.options[r.answer];
 function wellFormed(rounds, n, options = 3) {
   assert.equal(rounds.length, n);
@@ -326,6 +326,8 @@ test("letters: the full alphabet, each word has its letter, all in the right scr
   assert.equal(order("es", "consonants"), "bcdfghjklmnñpqrstvwxyz");
   assert.equal(order("de", "vowels"), "aeiouäöü");
   assert.equal(order("de", "consonants"), "bcdfghjklmnpqrsßtvwxyz");
+  assert.equal(order("fr", "vowels"), "aeéèiou");
+  assert.equal(order("fr", "consonants"), "bcçdfghjklmnpqrstvwxyz");
   assert.equal(order("zh", "vowels") + order("zh", "consonants"), "人口日月山水火木大小上下天土田手目女子门马鱼雨牛");
   for (const r of LETTERS) {
     assert.match(r.letter, new RegExp(`^[${SCRIPT[r.lang]}]+$`), r.letter);

@@ -117,7 +117,7 @@ class BrowserTests(unittest.TestCase):
         self.check(CODING_HARNESS, 15)
 
     def test_quiz_lessons_in_a_real_browser(self):
-        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish", "german", "mandarin"):
+        for lesson in ("maths", "science", "tamil", "hindi", "sanskrit", "spanish", "german", "french", "mandarin"):
             with self.subTest(lesson=lesson):
                 harness = make_lesson_harness(lesson, HARNESS.parent / f"_{lesson}.html")
                 try:

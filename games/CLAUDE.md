@@ -90,7 +90,7 @@ Read the root `CLAUDE.md` first. Copy style: quirky, humble, kid-friendly.
   the end of `styles.css`, `window.print()` only. Look at a sample with headless Chrome's `--print-to-pdf` and `trace/index.html#ta`.
 - **Magic pencil: words, sentences and the book** (user, 2026-12-28: "Words in magic pencil works only with English. We should add words and then
   sentences… a book view where there is a question with hint and answer and kid can trace and write"). Modes (🔤 Letters, 🐱 Words, 💬 Sentences,
-  📝 Paragraphs, 📖 Book) x seven languages; links: `trace/#ta`, `#ta-words`, `#ta-lines`, `#ta-paras`, `#ta-book`.
+  📝 Paragraphs, 📖 Book) x eight languages (French since 2027-01-01); links: `trace/#ta`, `#ta-words`, `#ta-lines`, `#ta-paras`, `#ta-book`.
   - **Paragraphs** (user, 2026-12-29: "we can write words or a paragraph"): `trace-paras.md`, the same three (About me, My cat, A rainy day) in every
     language, four short sentences each. The page shows one sentence at a time so the paper stays on a phone's screen, and the whole paragraph at the end.
     The print sheet has each sentence to trace with an empty line under it (`planRows`). `#ta-paras/cat` opens one.

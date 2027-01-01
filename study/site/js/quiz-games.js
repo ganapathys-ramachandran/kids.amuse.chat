@@ -422,7 +422,7 @@
   }
 
   // Magic pencil, in the Games corner, teaches each letter stroke by stroke. It opens on this lesson's alphabet.
-  const PENCIL = { ta: "../../games/trace/#ta", hi: "../../games/trace/#hi", sa: "../../games/trace/#sa", es: "../../games/trace/#es", de: "../../games/trace/#de", zh: "../../games/trace/#zh" };
+  const PENCIL = { ta: "../../games/trace/#ta", hi: "../../games/trace/#hi", sa: "../../games/trace/#sa", es: "../../games/trace/#es", de: "../../games/trace/#de", fr: "../../games/trace/#fr", zh: "../../games/trace/#zh" };
   const pencilLink = (lang) => el("p", { className: "pencil-link" }, el("a", { href: PENCIL[lang], textContent: "✨ Magic pencil: follow the arrows" }));
   // It also has a shelf with each word chapter's own words (games/content/data/trace-sets.md; tests/links.test.js checks both agree).
   const WRITE = { hello: "-words/hello", numbers: "-words/numbers", animals: "-words/animals", family: "-words/family", colours: "-words/colours", questions: "-words/questions", joining: "-words/joining", talk: "-lines/talk", actions: "-lines/actions", time: "-lines/time", story: "-lines/story", poem: "-words/poem", body: "-words/body" };
@@ -503,7 +503,7 @@
   };
   const letterGame = (lang, set, title) =>
     quiz(title, `Look closely at the ${lang === "zh" ? "picture" : "letter"}, then tap.`, (rand) => Q.letters(data["language-letters"], lang, set, rand), "Letter star! 🌟");
-  for (const lang of ["ta", "hi", "sa", "es", "de", "zh"]) {
+  for (const lang of ["ta", "hi", "sa", "es", "de", "fr", "zh"]) {
     games[`${lang}Pencil`] = pencilCard(lang);
     games[`${lang}Write`] = tracing(lang, "vowels");
     games[`${lang}Write2`] = tracing(lang, "consonants");
